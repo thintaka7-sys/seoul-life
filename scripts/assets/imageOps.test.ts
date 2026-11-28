@@ -283,6 +283,7 @@ describe('設定（assets.config.json）', () => {
     furnitureData: 'src/data/furniture',
     furnitureSize: 640,
     furnitureTone: { lift: { r: [0.2, 1], g: [0.1, 1], b: [0.1, 1] }, saturate: 0.65, sepia: 0.14, contrast: 0.92, keepColor: ['check_rug'], keepColorAmount: 0.5 },
+    roomCut: { base: 'bg_home_room', slots: { wall_left: { guide: [4, 18, 15, 46], limit: [3, 12, 16, 48], search: [0, 6, 26, 56] } } },
     cellSheets: [{ kind: 'menu', file: 'menu.png', rows: 1, cols: 2, inset: 4, keys: ['americano', 'cookie'] }],
     characters: [{ id: 'neighbor', sheet: 's.png', expressions: ['normal', 'smile'], keepGreen: [{ x: 1, y: 2, w: 3, h: 4 }] }],
     backgrounds: [{ id: 'home', file: 'bg.png' }],

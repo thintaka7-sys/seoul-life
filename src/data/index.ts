@@ -98,9 +98,14 @@ export function characterImage(characterId: string, expression: Expression) {
   return images?.[expression] ?? images?.normal
 }
 
-/** 家具の絵。なければ undefined（仮の絵を出す） */
+/** 家具の絵（カタログ・持ち物の小さな絵）。なければ undefined（仮の絵を出す） */
 export function furnitureImage(key: string) {
   return assets.furniture[key]
+}
+
+/** 部屋に描き込んで切り出した家具（部屋に置いたときの絵）。なければ undefined（家具の絵を、置き方の計算で重ねる） */
+export function roomFurnitureImage(key: string) {
+  return assets.roomFurniture[key]
 }
 
 /** おはなしの一枚絵。なければ undefined（背景だけで進む） */

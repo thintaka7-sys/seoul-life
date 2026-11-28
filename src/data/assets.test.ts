@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { emptyAssetManifest, parseAssetManifest } from './assets'
-import { assetIssues, assets, characterImage } from './index'
+import { assetIssues, assets, characterImage, content } from './index'
 
 const ids = { characterIds: new Set(['cafe_staff']), backgroundIds: new Set(['cafe', 'entrance']) }
 const image = { src: 'assets/char/cafe_staff/normal.webp?v=abc123', width: 718, height: 1200 }
@@ -34,6 +34,15 @@ describe('画像の一覧', () => {
     expect(manifest.map).toBeNull()
     expect(issues.map((i) => i.path)).toEqual(['characters.friend', 'characters.cafe_staff.angry', 'characters.cafe_staff.normal', 'backgrounds.park', 'backgrounds.cafe', 'map'])
   })
+
+  it('部屋に描き込んだ家具：家具・影・光と範囲を読む。範囲が絵の外・画像の情報が壊れているものは除いて知らせる', () => {
+    const layer = (name: string) => ({ src: `assets/room/${name}.webp?v=abc`, width: 90, height: 120 })
+    const cut = { box: { x: 4, y: 20, w: 12.5, h: 7 }, itemBox: { x: 5, y: 21, w: 9, h: 5 }, item: layer('wall_clock'), shadow: layer('wall_clock_shadow'), glow: null }
+    const raw = { roomFurniture: { wall_clock: cut, out: { ...cut, box: { x: 95, y: 20, w: 10, h: 7 } }, broken: { ...cut, shadow: { src: 'x.png' } } } }
+    const { manifest, issues } = parseAssetManifest(raw, ids)
+    expect(manifest.roomFurniture).toEqual({ wall_clock: cut })
+    expect(issues.map((i) => i.path)).toEqual(['roomFurniture.out', 'roomFurniture.broken'])
+  })
 })
 
 describe('実際の画像の一覧（src/data/assets/manifest.json）', () => {
@@ -48,6 +57,29 @@ describe('実際の画像の一覧（src/data/assets/manifest.json）', () => {
     }
   })
 
+  it('部屋に描き込んだ家具：家具の絵のキーで、家具そのものの範囲は切り出した範囲の中', () => {
+    const keys = new Set(content.furniture.map((f) => f.image))
+    for (const [key, cut] of Object.entries(assets.roomFurniture)) {
+      expect(keys.has(key), key).toBe(true)
+      const { box, itemBox } = cut
+      expect(itemBox.x >= box.x && itemBox.y >= box.y && itemBox.x + itemBox.w <= box.x + box.w + 1e-6 && itemBox.y + itemBox.h <= box.y + box.h + 1e-6, key).toBe(true)
+    }
+  })
+
+  it('部屋に描き込んだ家具：ラグでない場所どうしの家具は重ならない（組み合わせても、ほかの場所の家具を隠さない）', () => {
+    const slotOf = new Map(content.furniture.map((f) => [f.image, content.balance.room.slots.find((s) => s.id === f.slot)]))
+    const cuts = Object.entries(assets.roomFurniture).filter(([key]) => slotOf.get(key)?.kind !== 'rug')
+    for (const [i, [a, ca]] of cuts.entries()) {
+      for (const [b, cb] of cuts.slice(i + 1)) {
+        if (slotOf.get(a)?.id === slotOf.get(b)?.id) continue
+        const A = ca.itemBox
+        const B = cb.itemBox
+        const overlap = A.x < B.x + B.w && B.x < A.x + A.w && A.y < B.y + B.h && B.y < A.y + A.h
+        expect(overlap, `${a} と ${b}`).toBe(false)
+      }
+    }
+  })
+
   it('表情の画像がなければ通常の画像を使う', () => {
     const normal = assets.characters['cafe_staff']?.normal
     if (normal === undefined) return
@@ -58,7 +90,12 @@ describe('実際の画像の一覧（src/data/assets/manifest.json）', () => {
 
 describe('一覧の画像ファイル', () => {
   it('public/ に実際にある', () => {
-    const all = [...Object.values(assets.characters).flatMap((c) => Object.values(c)), ...Object.values(assets.backgrounds), ...(assets.map === null ? [] : [assets.map])]
+    const all = [
+      ...Object.values(assets.characters).flatMap((c) => Object.values(c)),
+      ...Object.values(assets.backgrounds),
+      ...(assets.map === null ? [] : [assets.map]),
+      ...Object.values(assets.roomFurniture).flatMap((c) => [c.item, c.shadow, c.glow].flatMap((l) => (l === null ? [] : [l]))),
+    ]
     for (const image of all) {
       const path = fileURLToPath(new URL(`../../public/${image.src.replace(/\?.*$/, '')}`, import.meta.url))
       expect(existsSync(path), image.src).toBe(true)

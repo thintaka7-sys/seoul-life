@@ -1008,8 +1008,34 @@ export interface AssetManifest {
   menu: Record<string, ImageAsset>
   /** 説明の図の絵（図の image のキー → 画像。元の画像は fig_…_sheet のマス） */
   figures: Record<string, ImageAsset>
-  /** 家具の絵（家具の image のキー → 背景を透明にした画像。元の画像は fur_キー） */
+  /** 家具の絵（家具の image のキー → 背景を透明にした画像。元の画像は fur_キー）。カタログ・持ち物の小さな絵と、roomFurniture がまだない家具の部屋の絵に使う */
   furniture: Record<string, ImageAsset>
+  /** 部屋に描き込んで切り出した家具（家具の image のキー → 家具・影・光。元の画像は room_キー）。部屋に置いたときの絵に使う */
+  roomFurniture: Record<string, RoomCutAsset>
+}
+
+/** 部屋の絵に対する範囲（%。左・上・幅・高さ） */
+export interface RoomBox {
+  x: number
+  y: number
+  w: number
+  h: number
+}
+
+/**
+ * 部屋の絵に家具を1つ描き込んだ絵と、元の部屋の絵の差から切り出した家具（docs/PHASE4_HOME_PLAN.md 2-6）。
+ * 3枚とも box の範囲に重ねる：影（乗算）→ 家具（ふつう）→ 光（スクリーン）
+ */
+export interface RoomCutAsset {
+  box: RoomBox
+  /** 家具そのものの範囲（場所の枠に使う） */
+  itemBox: RoomBox
+  /** 家具（透明の所は部屋が見える） */
+  item: ImageAsset
+  /** 影（白い所は変えない）。影がなければ null */
+  shadow: ImageAsset | null
+  /** 光（黒い所は変えない）。光がなければ null */
+  glow: ImageAsset | null
 }
 
 /** ゲームの調整用の数値（src/data/game/balance.json） */

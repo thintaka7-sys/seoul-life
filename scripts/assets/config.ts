@@ -2,6 +2,7 @@
 
 import { EXPRESSIONS, type Expression } from '../../src/data/types.ts'
 import type { Box, FurnitureTone } from './imageOps.ts'
+import { DEFAULT_ROOM_CUT, type RoomCutParams } from './roomCut.ts'
 
 export interface CharacterSheetConfig {
   /** キャラクターID（src/data/characters） */
@@ -46,6 +47,33 @@ export interface AssetConfig {
    * （チェック柄のラグ・チョガクポ・パンダジなど、色が持ち味の物）
    */
   furnitureTone: FurnitureTone & { keepColor: string[]; keepColorAmount: number }
+  /** 部屋に描き込んだ家具（room_キー）の切り出し（docs/PHASE4_HOME_PLAN.md 2-6） */
+  roomCut: RoomCutConfig
+}
+
+/** 部屋の絵に対する範囲（%）：[左, 上, 右, 下] */
+export type PctRect = [number, number, number, number]
+
+export interface RoomCutSlotConfig {
+  /** 目安（docs/ART_GUIDE.md 4-5-2 の表。Gemini に伝える範囲）。家具がはみ出したら知らせる */
+  guide: PctRect
+  /** 限界：家具がここからはみ出したら取り込まない（ほかの場所の家具と重ならないための範囲） */
+  limit: PctRect
+  /** 変わった所を探す範囲（影・光が落ちる所まで広め）。変わった所がこの端まで続いていたら取り込まない */
+  search: PctRect
+  /** いちばん下に敷く物（ラグ）。ほかの場所の限界と重なってよい */
+  bottom: boolean
+}
+
+export interface RoomCutConfig {
+  /** 元の部屋の絵（家具のない部屋） */
+  base: string
+  /** 場所のID（balance.json の room.slots）ごとの範囲 */
+  slots: Record<string, RoomCutSlotConfig>
+  /** 切り出しの値 */
+  params: RoomCutParams
+  /** 家具（絵のキー）ごとに変える値 */
+  items: Record<string, Partial<RoomCutParams>>
 }
 
 export interface CellSheetConfig {
@@ -102,6 +130,71 @@ function parseTone(raw: unknown): AssetConfig['furnitureTone'] {
     keepColor,
     keepColorAmount: unit(raw, 'keepColorAmount', where),
   }
+}
+
+function pctRect(v: unknown, where: string): PctRect {
+  if (!Array.isArray(v) || v.length !== 4 || !v.every((n) => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 100)) throw new Error(`${where} は 0〜100 の数4つ [左, 上, 右, 下] にしてください`)
+  const [x0, y0, x1, y1] = v as PctRect
+  if (!(x0 < x1 && y0 < y1)) throw new Error(`${where} は 左 < 右、上 < 下 にしてください`)
+  return [x0, y0, x1, y1]
+}
+
+const inside = (a: PctRect, b: PctRect) => a[0] >= b[0] && a[1] >= b[1] && a[2] <= b[2] && a[3] <= b[3]
+/** 2つの範囲が重なるか（辺が接するだけなら重ならない） */
+export const pctOverlap = (a: PctRect, b: PctRect) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3]
+
+function parseCutParams(raw: unknown, where: string, base: RoomCutParams | null): Partial<RoomCutParams> {
+  if (!isObj(raw)) throw new Error(`${where} はオブジェクトにしてください`)
+  const out: Partial<RoomCutParams> = {}
+  for (const [k, v] of Object.entries(raw)) {
+    if (!(k in DEFAULT_ROOM_CUT)) throw new Error(`${where}.${k} は切り出しの値ではありません（${Object.keys(DEFAULT_ROOM_CUT).join(', ')}）`)
+    if (typeof v !== 'number' || !Number.isFinite(v) || v < 0) throw new Error(`${where}.${k} は0以上の数にしてください`)
+    out[k as keyof RoomCutParams] = v
+  }
+  if (base !== null) {
+    const missing = Object.keys(DEFAULT_ROOM_CUT).filter((k) => !(k in out))
+    if (missing.length > 0) throw new Error(`${where} に ${missing.join(', ')} がありません`)
+  }
+  return out
+}
+
+function parseRoomCut(raw: unknown): RoomCutConfig {
+  const where = 'roomCut'
+  if (!isObj(raw)) throw new Error(`${where} はオブジェクトにしてください`)
+  const rawSlots = raw['slots']
+  if (!isObj(rawSlots)) throw new Error(`${where}.slots は場所のIDごとのオブジェクトにしてください`)
+  const slots: Record<string, RoomCutSlotConfig> = {}
+  for (const [id, s] of Object.entries(rawSlots)) {
+    const at = `${where}.slots.${id}`
+    if (!isObj(s)) throw new Error(`${at} はオブジェクトにしてください`)
+    const guide = pctRect(s['guide'], `${at}.guide`)
+    const limit = pctRect(s['limit'], `${at}.limit`)
+    const search = pctRect(s['search'], `${at}.search`)
+    if (!inside(guide, limit)) throw new Error(`${at}：guide（目安）は limit（限界）の中にしてください`)
+    if (!inside(limit, search)) throw new Error(`${at}：limit（限界）は search（探す範囲）の中にしてください`)
+    const bottom = s['bottom'] ?? false
+    if (typeof bottom !== 'boolean') throw new Error(`${at}.bottom は true か false にしてください`)
+    slots[id] = { guide, limit, search, bottom }
+  }
+  // ほかの場所の家具と重ならないように：いちばん下に敷く物（ラグ）でない場所どうしの限界は、重ならないこと
+  const ids = Object.keys(slots)
+  for (const [i, a] of ids.entries()) {
+    for (const b of ids.slice(i + 1)) {
+      const sa = slots[a]
+      const sb = slots[b]
+      if (sa === undefined || sb === undefined || sa.bottom || sb.bottom) continue
+      if (pctOverlap(sa.limit, sb.limit)) throw new Error(`${where}.slots：${a} と ${b} の limit（限界）が重なっています`)
+    }
+  }
+  const params = { ...DEFAULT_ROOM_CUT, ...parseCutParams(raw['params'] ?? DEFAULT_ROOM_CUT, `${where}.params`, DEFAULT_ROOM_CUT) }
+  const rawItems = raw['items'] ?? {}
+  if (!isObj(rawItems)) throw new Error(`${where}.items は絵のキーごとのオブジェクトにしてください`)
+  const items: Record<string, Partial<RoomCutParams>> = {}
+  for (const [key, v] of Object.entries(rawItems)) {
+    if (!/^[a-z][a-z0-9_]*$/.test(key)) throw new Error(`${where}.items の「${key}」は絵のキー（英小文字・数字・_）にしてください`)
+    items[key] = parseCutParams(v, `${where}.items.${key}`, null)
+  }
+  return { base: str(raw, 'base', where), slots, params, items }
 }
 
 function list(o: Record<string, unknown>, key: string): Record<string, unknown>[] {
@@ -183,5 +276,6 @@ export function parseAssetConfig(raw: unknown): AssetConfig {
     furnitureData: str(raw, 'furnitureData', ''),
     furnitureSize: posInt(raw, 'furnitureSize'),
     furnitureTone: parseTone(raw['furnitureTone']),
+    roomCut: parseRoomCut(raw['roomCut']),
   }
 }

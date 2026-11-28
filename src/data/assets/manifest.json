@@ -312,5 +312,206 @@
       "width": 640,
       "height": 515
     }
+  },
+  "roomFurniture": {
+    "wall_clock": {
+      "box": {
+        "x": 4.1667,
+        "y": 20.9302,
+        "w": 12.5,
+        "h": 6.9767
+      },
+      "itemBox": {
+        "x": 5.6641,
+        "y": 20.9666,
+        "w": 9.2448,
+        "h": 5.5233
+      },
+      "item": {
+        "src": "assets/room/wall_clock.webp?v=77d6cad440",
+        "width": 135,
+        "height": 135
+      },
+      "shadow": {
+        "src": "assets/room/wall_clock_shadow.webp?v=20cb113e98",
+        "width": 135,
+        "height": 135
+      },
+      "glow": null
+    },
+    "tall_plant": {
+      "box": {
+        "x": 70.8333,
+        "y": 27.907,
+        "w": 25,
+        "h": 48.8372
+      },
+      "itemBox": {
+        "x": 72.0703,
+        "y": 29.0334,
+        "w": 21.6146,
+        "h": 31.4317
+      },
+      "item": {
+        "src": "assets/room/tall_plant.webp?v=8512589de0",
+        "width": 270,
+        "height": 945
+      },
+      "shadow": {
+        "src": "assets/room/tall_plant_shadow.webp?v=562dfd3428",
+        "width": 270,
+        "height": 945
+      },
+      "glow": {
+        "src": "assets/room/tall_plant_glow.webp?v=2688b5ae95",
+        "width": 270,
+        "height": 945
+      }
+    },
+    "armchair": {
+      "box": {
+        "x": 0,
+        "y": 60.4651,
+        "w": 50,
+        "h": 37.2093
+      },
+      "itemBox": {
+        "x": 0.3906,
+        "y": 62.3183,
+        "w": 46.6797,
+        "h": 28.7064
+      },
+      "item": {
+        "src": "assets/room/armchair.webp?v=dec9831a32",
+        "width": 540,
+        "height": 720
+      },
+      "shadow": {
+        "src": "assets/room/armchair_shadow.webp?v=b3e1562195",
+        "width": 540,
+        "height": 720
+      },
+      "glow": {
+        "src": "assets/room/armchair_glow.webp?v=e6cc2af648",
+        "width": 540,
+        "height": 720
+      }
+    },
+    "humidifier": {
+      "box": {
+        "x": 79.1667,
+        "y": 67.4419,
+        "w": 20.8333,
+        "h": 27.907
+      },
+      "itemBox": {
+        "x": 80.1432,
+        "y": 78.3794,
+        "w": 13.3464,
+        "h": 12.1366
+      },
+      "item": {
+        "src": "assets/room/humidifier.webp?v=442ca92e4f",
+        "width": 225,
+        "height": 540
+      },
+      "shadow": {
+        "src": "assets/room/humidifier_shadow.webp?v=87ba2eed61",
+        "width": 225,
+        "height": 540
+      },
+      "glow": {
+        "src": "assets/room/humidifier_glow.webp?v=2e060b2c5c",
+        "width": 225,
+        "height": 540
+      }
+    },
+    "round_rug": {
+      "box": {
+        "x": 4.1667,
+        "y": 67.4419,
+        "w": 95.8333,
+        "h": 30.2326
+      },
+      "itemBox": {
+        "x": 4.4922,
+        "y": 68.0233,
+        "w": 92.513,
+        "h": 28.7064
+      },
+      "item": {
+        "src": "assets/room/round_rug.webp?v=b3fcbf9431",
+        "width": 1035,
+        "height": 585
+      },
+      "shadow": {
+        "src": "assets/room/round_rug_shadow.webp?v=0b222468c6",
+        "width": 1035,
+        "height": 585
+      },
+      "glow": {
+        "src": "assets/room/round_rug_glow.webp?v=77705afd76",
+        "width": 1035,
+        "height": 585
+      }
+    },
+    "moon_lamp": {
+      "box": {
+        "x": 70.8333,
+        "y": 20.9302,
+        "w": 25,
+        "h": 41.8605
+      },
+      "itemBox": {
+        "x": 72.6563,
+        "y": 30.8503,
+        "w": 16.276,
+        "h": 29.8328
+      },
+      "item": {
+        "src": "assets/room/moon_lamp.webp?v=969a574143",
+        "width": 270,
+        "height": 810
+      },
+      "shadow": {
+        "src": "assets/room/moon_lamp_shadow.webp?v=ebfa3c261d",
+        "width": 270,
+        "height": 810
+      },
+      "glow": {
+        "src": "assets/room/moon_lamp_glow.webp?v=da1c0472bc",
+        "width": 270,
+        "height": 810
+      }
+    },
+    "fluffy_rug": {
+      "box": {
+        "x": 25,
+        "y": 58.1395,
+        "w": 75,
+        "h": 27.907
+      },
+      "itemBox": {
+        "x": 26.3021,
+        "y": 60.1381,
+        "w": 72.4609,
+        "h": 25.3997
+      },
+      "item": {
+        "src": "assets/room/fluffy_rug.webp?v=85dce73d71",
+        "width": 810,
+        "height": 540
+      },
+      "shadow": {
+        "src": "assets/room/fluffy_rug_shadow.webp?v=6eb3406e8e",
+        "width": 810,
+        "height": 540
+      },
+      "glow": {
+        "src": "assets/room/fluffy_rug_glow.webp?v=b71dbf2aa7",
+        "width": 810,
+        "height": 540
+      }
+    }
   }
 }

@@ -3837,6 +3837,8 @@ body:has(.audio-debug) {
   overflow: hidden;
   /* 影のぼかしなどを、部屋の幅に対する大きさ（cqw）で決める（スマホでも PC でも同じ見た目にする） */
   container-type: inline-size;
+  /* 切り出した家具の影（乗算）・光（スクリーン）を、部屋の絵と、その下の家具に重ねる */
+  isolation: isolate;
 }
 
 .room .room__bg {
@@ -3901,6 +3903,28 @@ body:has(.audio-debug) {
 
 .room .room__shadow--cast {
   filter: blur(0.67cqw);
+}
+
+/* 部屋に描き込んで切り出した家具（docs/PHASE4_HOME_PLAN.md 2-6）：影（乗算）→ 家具 → 光（スクリーン）を、部屋の絵に直接重ねる。
+   入れ物（.room__cut）は箱を作らない（重ねる層が部屋の絵と混ざるように） */
+.room .room__cut {
+  display: contents;
+}
+
+.room .room__layer {
+  position: absolute;
+  inset: auto;
+  display: block;
+  max-width: none;
+  pointer-events: none;
+}
+
+.room .room__layer--shadow {
+  mix-blend-mode: multiply;
+}
+
+.room .room__layer--glow {
+  mix-blend-mode: screen;
 }
 
 /* 家具より手前にある物（ベッドなど）：部屋の絵の同じ所を、家具の上に描き直す */

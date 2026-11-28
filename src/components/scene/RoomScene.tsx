@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
-import { content, furnitureImage } from '../../data'
-import type { Furniture, ImageAsset, RoomSlot } from '../../data/types'
+import { content, furnitureImage, roomFurnitureImage } from '../../data'
+import type { Furniture, ImageAsset, RoomBox, RoomCutAsset, RoomSlot } from '../../data/types'
 import type { PlacedFurniture } from '../../game/home/home'
 import { furnitureRect, lightAngle, toneSampleRect, unionRect, type RoomRect } from '../../game/home/layout'
 import { assetUrl } from './assetUrl'
@@ -51,8 +51,23 @@ function ratioOf(item: Furniture): number {
   return image === undefined ? 1 : image.height / image.width
 }
 
-function rectStyle(r: RoomRect): CSSProperties {
+function rectStyle(r: RoomRect | RoomBox): CSSProperties {
   return { left: `${r.x}%`, top: `${r.y}%`, width: `${r.w}%`, height: `${r.h}%` }
+}
+
+/**
+ * 部屋に描き込んで切り出した家具（docs/PHASE4_HOME_PLAN.md 2-6）。光・向き・影は部屋の絵の中で描かれているので、そのまま重ねる：
+ * 影（乗算）→ 家具 → 光（スクリーン）。手前の物（冷蔵庫など）に隠れる所は、描き込んだ絵ですでに隠れている
+ */
+function CutPiece({ slot, item, cut }: PlacedFurniture & { cut: RoomCutAsset }) {
+  const style: CSSProperties = { ...rectStyle(cut.box), zIndex: slot.layer }
+  return (
+    <span className="room__cut" data-furniture={item.id} aria-hidden="true">
+      {cut.shadow !== null && <img className="room__layer room__layer--shadow" src={assetUrl(cut.shadow.src)} style={style} alt="" decoding="async" />}
+      <img className="room__layer room__item" src={assetUrl(cut.item.src)} style={style} alt="" decoding="async" />
+      {cut.glow !== null && <img className="room__layer room__layer--glow" src={assetUrl(cut.glow.src)} style={style} alt="" decoding="async" />}
+    </span>
+  )
 }
 
 function Piece({ slot, item, roomAspect, sampler }: PlacedFurniture & { roomAspect: number; sampler: RoomSampler | null }) {
@@ -111,7 +126,7 @@ function Piece({ slot, item, roomAspect, sampler }: PlacedFurniture & { roomAspe
   )
 }
 
-/** 家具より手前にある物（ベッドなど）。部屋の絵のその形の所を、家具の上に描き直す */
+/** 家具より手前にある物（ベッドなど）。部屋の絵のその形の所を、家具の上に描き直す（切り出した家具には要らない） */
 function Occluders({ placed, src }: { placed: readonly PlacedFurniture[]; src: string }) {
   const used = new Set(placed.flatMap((p) => p.slot.behind ?? []))
   return content.balance.room.occluders
@@ -127,10 +142,10 @@ function Occluders({ placed, src }: { placed: readonly PlacedFurniture[]; src: s
     ))
 }
 
-/** 場所の枠（部屋を飾る画面）：その場所に置ける家具を置いたときの範囲をすべて囲む */
+/** 場所の枠（部屋を飾る画面）：その場所に置ける家具を置いたときの範囲をすべて囲む（切り出した家具は、家具そのものの範囲） */
 function slotArea(slot: RoomSlot, roomAspect: number): RoomRect | null {
   const room = content.balance.room
-  return unionRect(content.furniture.filter((f) => f.slot === slot.id).map((f) => furnitureRect(slot, f, ratioOf(f), room, roomAspect)))
+  return unionRect(content.furniture.filter((f) => f.slot === slot.id).map((f) => roomFurnitureImage(f.image)?.itemBox ?? furnitureRect(slot, f, ratioOf(f), room, roomAspect)))
 }
 
 interface RoomSceneProps {
@@ -146,7 +161,8 @@ interface RoomSceneProps {
 
 /**
  * 部屋の絵に、置いた家具を重ねたもの（docs/PHASE4_HOME_PLAN.md 2章）。
- * 家具は本当の大きさで、奥ほど小さく置く（壁の物は正面の壁、床の物は床に触れる所）。
+ * 部屋に描き込んで切り出した絵（roomFurniture）がある家具は、それをそのまま重ねる（2-6）。
+ * ない家具は、本当の大きさで、奥ほど小さく置く（壁の物は正面の壁、床の物は床に触れる所）。
  * その場所の光の色・窓からの光の向き・床に触れる影で、部屋になじませる。手前にある物（ベッドなど）は家具の上に描き直す。
  * 大きさは親が決める（--room-aspect に絵の縦横の比を入れる）
  */
@@ -158,10 +174,11 @@ export function RoomScene({ image, placed, imageClassName, slots, selected = nul
   return (
     <div className="room" style={style} data-room-items={placed.length}>
       <img className={`room__bg${imageClassName === undefined ? '' : ` ${imageClassName}`}`} src={src} alt="" decoding="async" />
-      {placed.map((p) => (
-        <Piece key={p.slot.id} {...p} roomAspect={roomAspect} sampler={sampler} />
-      ))}
-      <Occluders placed={placed} src={src} />
+      {placed.map((p) => {
+        const cut = roomFurnitureImage(p.item.image)
+        return cut === undefined ? <Piece key={p.slot.id} {...p} roomAspect={roomAspect} sampler={sampler} /> : <CutPiece key={p.slot.id} {...p} cut={cut} />
+      })}
+      <Occluders placed={placed.filter((p) => roomFurnitureImage(p.item.image) === undefined)} src={src} />
       {slots?.map((s, i) => {
         const area = slotArea(s, roomAspect)
         if (area === null) return null

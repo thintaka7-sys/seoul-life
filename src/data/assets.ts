@@ -1,7 +1,7 @@
 // 加工済みの画像の一覧（src/data/assets/manifest.json。npm run assets が書き出す）を読み、確かめる。
 // 一覧がない・壊れている・知らないキャラクターや背景を指している場合は、その画像を使わない（画面では仮の絵を出す）。
 
-import { BGM_IDS, EXPRESSIONS, MENU_IMAGES, SCENE_SOUNDS, type AssetManifest, type BgmId, type Expression, type ImageAsset, type SceneSound, type ValidationIssue } from './types'
+import { BGM_IDS, EXPRESSIONS, MENU_IMAGES, SCENE_SOUNDS, type AssetManifest, type BgmId, type Expression, type ImageAsset, type RoomBox, type RoomCutAsset, type SceneSound, type ValidationIssue } from './types'
 
 const FILE = 'assets/manifest.json'
 
@@ -17,8 +17,29 @@ function parseImage(v: unknown): ImageAsset | null {
   return { src, width, height }
 }
 
+function parseBox(v: unknown): RoomBox | null {
+  if (!isObj(v)) return null
+  const { x, y, w, h } = v
+  if (![x, y, w, h].every((n) => typeof n === 'number' && Number.isFinite(n))) return null
+  const box = { x: x as number, y: y as number, w: w as number, h: h as number }
+  const eps = 1e-6
+  if (box.x < -eps || box.y < -eps || box.w <= 0 || box.h <= 0 || box.x + box.w > 100 + eps || box.y + box.h > 100 + eps) return null
+  return box
+}
+
+function parseRoomCut(v: unknown): RoomCutAsset | null {
+  if (!isObj(v)) return null
+  const box = parseBox(v['box'])
+  const itemBox = parseBox(v['itemBox'])
+  const item = parseImage(v['item'])
+  const shadow = v['shadow'] === null ? null : parseImage(v['shadow'])
+  const glow = v['glow'] === null ? null : parseImage(v['glow'])
+  if (box === null || itemBox === null || item === null || (v['shadow'] !== null && shadow === null) || (v['glow'] !== null && glow === null)) return null
+  return { box, itemBox, item, shadow, glow }
+}
+
 export function emptyAssetManifest(): AssetManifest {
-  return { characters: {}, backgrounds: {}, map: null, cg: {}, menu: {}, figures: {}, furniture: {} }
+  return { characters: {}, backgrounds: {}, map: null, cg: {}, menu: {}, figures: {}, furniture: {}, roomFurniture: {} }
 }
 
 /** 画像の一覧を確かめる。使えない項目は除き、問題の一覧を返す */
@@ -87,6 +108,13 @@ export function parseAssetManifest(
     const parsed = parseImage(image)
     if (!/^[a-z][a-z0-9_]*$/.test(key) || parsed === null) issue(`furniture.${key}`, '家具の絵のキーか画像の情報が正しくありません')
     else manifest.furniture[key] = parsed
+  }
+
+  const roomFurniture = isObj(raw['roomFurniture']) ? raw['roomFurniture'] : {}
+  for (const [key, entry] of Object.entries(roomFurniture)) {
+    const parsed = parseRoomCut(entry)
+    if (!/^[a-z][a-z0-9_]*$/.test(key) || parsed === null) issue(`roomFurniture.${key}`, '部屋に描き込んだ家具のキーか、画像の情報が正しくありません')
+    else manifest.roomFurniture[key] = parsed
   }
 
   if (raw['map'] !== null && raw['map'] !== undefined) {
