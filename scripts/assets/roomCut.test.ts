@@ -130,6 +130,23 @@ describe('部屋に描き込んだ家具を切り出す', () => {
     expect(r?.pixels.glow).toBeLessThan(100)
   })
 
+  it('影の色みは shadowSaturate の量だけ残す（1 でそのまま、0 で灰色）', () => {
+    const tinted = room()
+    for (let y = 140; y < 190; y++) for (let x = 40; x < 160; x++) set(tinted, x, y, at(tinted, x, y).map((v, c) => v * [0.9, 0.7, 0.7][c]!) as Color)
+    const shadowAt = (k: number) => {
+      const r = cutRoomItem(room(), tinted, ALL, { ...SMALL, shadowSaturate: k })
+      if (r === null || r.shadow === null) throw new Error('影がない')
+      const w = r.box.x1 - r.box.x0
+      const o = ((165 - r.box.y0) * w + (100 - r.box.x0)) * 3
+      return Array.from(r.shadow.subarray(o, o + 3))
+    }
+    const [r1, g1, b1] = shadowAt(1)
+    expect((r1 ?? 0) - (g1 ?? 0)).toBeGreaterThan(40)
+    expect(Math.abs((g1 ?? 0) - (b1 ?? 0))).toBeLessThanOrEqual(2)
+    const gray = shadowAt(0)
+    expect(Math.max(...gray) - Math.min(...gray)).toBeLessThanOrEqual(2)
+  })
+
   it('何も描き込まれていなければ null', () => {
     expect(cutRoomItem(room(), room(), ALL, SMALL)).toBeNull()
   })

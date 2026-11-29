@@ -66,7 +66,7 @@ describe('実際の画像の一覧（src/data/assets/manifest.json）', () => {
     }
   })
 
-  it('部屋に描き込んだ家具：ラグでない場所どうしの家具は重ならない（組み合わせても、ほかの場所の家具を隠さない）', () => {
+  it('部屋に描き込んだ家具：ラグでない場所どうしの家具は重ならない（組み合わせても、ほかの場所の家具を隠さない。接する所の 0.4% までは認める）', () => {
     const slotOf = new Map(content.furniture.map((f) => [f.image, content.balance.room.slots.find((s) => s.id === f.slot)]))
     const cuts = Object.entries(assets.roomFurniture).filter(([key]) => slotOf.get(key)?.kind !== 'rug')
     for (const [i, [a, ca]] of cuts.entries()) {
@@ -74,7 +74,8 @@ describe('実際の画像の一覧（src/data/assets/manifest.json）', () => {
         if (slotOf.get(a)?.id === slotOf.get(b)?.id) continue
         const A = ca.itemBox
         const B = cb.itemBox
-        const overlap = A.x < B.x + B.w && B.x < A.x + A.w && A.y < B.y + B.h && B.y < A.y + A.h
+        const e = 0.4
+        const overlap = A.x + e < B.x + B.w && B.x + e < A.x + A.w && A.y + e < B.y + B.h && B.y + e < A.y + A.h
         expect(overlap, `${a} と ${b}`).toBe(false)
       }
     }

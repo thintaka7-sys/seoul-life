@@ -22,13 +22,13 @@
     "base": "bg_home_room",
     "slots": {
       "wall_left": { "guide": [4, 18, 15, 46], "limit": [3, 12, 16, 48], "search": [0, 6, 26, 56] },
-      "wall_right": { "guide": [77, 14, 89, 29], "limit": [76, 8, 90, 29], "search": [68, 4, 100, 46] },
-      "window": { "guide": [68, 29, 86, 60], "limit": [62, 29, 95, 63], "search": [55, 20, 100, 82] },
-      "floor_left": { "guide": [0, 70, 38, 100], "limit": [0, 56, 48, 100], "search": [0, 44, 64, 100] },
-      "floor_right": { "guide": [72, 76, 100, 100], "limit": [66, 64, 100, 100], "search": [52, 50, 100, 100] },
-      "rug": { "guide": [48, 68, 86, 95], "limit": [0, 55, 100, 100], "search": [0, 45, 100, 100], "bottom": true }
+      "wall_right": { "guide": [77, 13, 89, 26], "limit": [76, 8, 90, 29], "search": [68, 4, 100, 46] },
+      "window": { "guide": [68, 29, 95, 60], "limit": [62, 29, 95, 64], "search": [55, 20, 100, 82] },
+      "floor_left": { "guide": [0, 56, 48, 100], "limit": [0, 56, 48, 100], "search": [0, 44, 64, 100] },
+      "floor_right": { "guide": [72, 76, 100, 100], "limit": [50, 64, 100, 100], "search": [40, 50, 100, 100] },
+      "rug": { "guide": [26, 58, 99, 95], "limit": [0, 55, 100, 100], "search": [0, 45, 100, 100], "bottom": true }
     },
-    "params": { "shift": 2, "noise": 12, "seed": 35, "minArea": 600, "line": 28, "feather": 1.2, "enclosed": 0.6, "smallHole": 300, "lightSmooth": 0.05, "foreign": 0.6 },
+    "params": { "shift": 2, "noise": 12, "seed": 35, "minArea": 600, "line": 28, "feather": 1.2, "enclosed": 0.6, "smallHole": 300, "lightSmooth": 0.05, "foreign": 0.6, "shadowSaturate": 0.5 },
     "items": {}
   },
   "characters": [

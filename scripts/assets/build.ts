@@ -180,6 +180,8 @@ const pxOf = (p: PctRect, w: number, h: number): PxRect => ({ x0: Math.round((p[
 const showPct = (r: PxRect, w: number, h: number) =>
   `x ${((r.x0 / w) * 100).toFixed(1)}〜${((r.x1 / w) * 100).toFixed(1)}%・y ${((r.y0 / h) * 100).toFixed(1)}〜${((r.y1 / h) * 100).toFixed(1)}%`
 const showRange = (p: PctRect) => `x ${p[0]}〜${p[2]}%・y ${p[1]}〜${p[3]}%`
+/** 限界からのはみ出しを認める量（%。元の絵で5画素ほど。接する場所どうしの家具が、同じ高さで接するため） */
+const LIMIT_TOLERANCE = 0.2
 /** はみ出した量（%。はみ出していなければ 0） */
 const overflow = (r: PxRect, p: PctRect, w: number, h: number) => Math.max(p[0] - (r.x0 / w) * 100, (r.x1 / w) * 100 - p[2], p[1] - (r.y0 / h) * 100, (r.y1 / h) * 100 - p[3], 0)
 const grayOf = (p: RGBPlanes) => p.planes[0].map((v, i) => 0.299 * v + 0.587 * (p.planes[1][i] ?? 0) + 0.114 * (p.planes[2][i] ?? 0))
@@ -268,7 +270,7 @@ if (roomBaseFile === null) {
       notes.push(`room_${key}：変わった所が、探す範囲（${showRange(slot.search)}）の外まで続いています。取り込みません（家具が大きすぎるか、場所の外に描かれています）`)
       continue
     }
-    if (overflow(result.itemBox, slot.limit, W, H) > 0) {
+    if (overflow(result.itemBox, slot.limit, W, H) > LIMIT_TOLERANCE) {
       notes.push(`room_${key}：家具（${showPct(result.itemBox, W, H)}）が、ほかの場所と重ならない範囲（${showRange(slot.limit)}）からはみ出しています。取り込みません`)
       continue
     }
