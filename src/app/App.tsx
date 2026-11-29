@@ -37,6 +37,8 @@ import { OVERLAY_ROOT_ID } from '../components/Overlay'
 import { backdropFor, isRoomBackdrop, sceneBackground } from './backdrop'
 import { nowIso, useGame } from './GameContext'
 import { backTarget, type GameState, type Scene } from './gameState'
+import { setUpdated, setUpdatePoint } from '../pwa/pwaState'
+import { showsUpdatedNotice, updatePoint } from './updatePoint'
 
 function SceneView({ scene }: { scene: Scene }) {
   switch (scene.name) {
@@ -144,6 +146,12 @@ export function App() {
   const { state, dispatch } = useGame()
 
   useBrowserBack(state, () => dispatch({ type: 'back', now: nowIso() }))
+
+  // 新しい版に切り替えてよい画面か（やりかけの物の途中なら、終わるまで待つ）。「新しい版に切り替えました」は、タイトル画面と自宅を離れたら消す
+  useEffect(() => {
+    setUpdatePoint(updatePoint(state.scene))
+    if (!showsUpdatedNotice(state.scene)) setUpdated(null)
+  }, [state.scene])
 
   // 画面が切り替わったら先頭に戻す（イベントの段階が進んだときも）
   useEffect(() => {

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { applyUpdate, getPwaState, installGuide, isIos, markUpdateReady, promptInstall, resetPwaStateForTest, setInstallPrompt, subscribePwa, type InstallPromptEvent } from './pwaState'
+import { getPwaState, installGuide, isIos, newVersionActivated, promptInstall, resetPwaStateForTest, setInstallPrompt, setUpdated, setUpdatePoint, subscribePwa, takeResume, type InstallPromptEvent } from './pwaState'
 
 const iphone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1'
 const android = 'Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Mobile Safari/537.36'
@@ -25,16 +25,43 @@ describe('ホーム画面への追加の案内', () => {
 describe('新しい版と追加の確認', () => {
   beforeEach(() => resetPwaStateForTest())
 
-  it('新しい版を受け取ったら知らせ、「更新する」で切り替える', () => {
+  it('新しい版が受け持ったとき、タイトル画面・一覧などの画面なら、すぐに読み直す（どの画面だったかを渡す）', () => {
+    const reloads: string[] = []
+    setUpdatePoint('title')
+    newVersionActivated((at) => reloads.push(at))
+    expect(reloads).toEqual(['title'])
+    setUpdatePoint('safe')
+    newVersionActivated((at) => reloads.push(at))
+    expect(reloads).toEqual(['title', 'safe'])
+  })
+
+  it('やりかけの物の途中なら読み直さず、終わって一覧などの画面に戻ったときに1回だけ読み直す', () => {
+    const reloads: string[] = []
+    setUpdatePoint('busy')
+    newVersionActivated((at) => reloads.push(at))
+    expect(reloads).toEqual([])
+    setUpdatePoint('busy')
+    expect(reloads).toEqual([])
+    setUpdatePoint('safe')
+    expect(reloads).toEqual(['safe'])
+    setUpdatePoint('title')
+    expect(reloads).toEqual(['safe'])
+  })
+
+  it('読み直した後：「新しい版に切り替えました」を知らせ、ほかの画面で切り替えたときだけ1回「つづきから」と同じく続ける', () => {
     let notified = 0
     const off = subscribePwa(() => notified++)
-    let applied = 0
-    expect(getPwaState().updateReady).toBe(false)
-    markUpdateReady(() => applied++)
-    expect(getPwaState().updateReady).toBe(true)
+    expect(getPwaState().updated).toBe(null)
+    expect(takeResume()).toBe(false)
+    setUpdated('resume')
+    expect(getPwaState().updated).toBe('resume')
     expect(notified).toBe(1)
-    applyUpdate()
-    expect(applied).toBe(1)
+    expect(takeResume()).toBe(true)
+    expect(takeResume()).toBe(false)
+    setUpdated('title')
+    expect(takeResume()).toBe(false)
+    setUpdated(null)
+    expect(getPwaState().updated).toBe(null)
     off()
   })
 

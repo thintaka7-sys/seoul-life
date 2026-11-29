@@ -5,7 +5,7 @@ import { Hud } from '../components/Hud'
 import { Notice } from '../components/Notice'
 import { Stage } from '../components/scene/Stage'
 import { ScreenLayout } from '../components/ScreenLayout'
-import { UpdateBanner } from '../components/UpdateBanner'
+import { UpdatedNotice } from '../components/UpdatedNotice'
 import { backgroundImage, content, findConversation, findLocation } from '../data'
 import type { GameEvent } from '../data/types'
 import { completedEventsAt, nextEventAt } from '../game/events/events'
@@ -50,7 +50,7 @@ export function LocationPage({ locationId }: { locationId: string }) {
       <Hud />
       {locationId === 'home' && (
         <>
-          <UpdateBanner />
+          <UpdatedNotice />
           <ExportReminder />
         </>
       )}

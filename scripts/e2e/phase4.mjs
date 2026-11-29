@@ -2,7 +2,7 @@
 // - 書き出し：ダウンロードのリンクを横取りして中身を読む（ヘッドレスは指の端末ではないので、共有シートではなくダウンロードになる）
 // - 読み込み：書き出したファイルを e2e-output に置き、ファイルの選択に入れる（DOM.setFileInputFiles）
 // - PWA：manifest・Service Worker の登録、オフラインで開き直してもタイトルが出ること、iPhone の案内
-// 新しい版の知らせ（「更新する」）は、新しい版を公開しないと出ないので、ここでは確かめない（単体テストと実機）
+// 新しい版への切り替えは、前の版と新しい版の2つの build が要るので、pwa-update.mjs で確かめる
 
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'

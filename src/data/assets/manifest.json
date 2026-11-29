@@ -525,25 +525,25 @@
     "tall_bookshelf": {
       "box": {
         "x": 75,
-        "y": 37.2093,
+        "y": 41.8605,
         "w": 20.8333,
-        "h": 27.907
+        "h": 23.2558
       },
       "itemBox": {
-        "x": 76.1719,
-        "y": 39.4985,
-        "w": 18.0339,
-        "h": 24.1279
+        "x": 75.9766,
+        "y": 43.0233,
+        "w": 17.9036,
+        "h": 20.6395
       },
       "item": {
-        "src": "assets/room/tall_bookshelf.webp?v=df0086e5b8",
+        "src": "assets/room/tall_bookshelf.webp?v=84446bb4e3",
         "width": 225,
-        "height": 540
+        "height": 450
       },
       "shadow": {
-        "src": "assets/room/tall_bookshelf_shadow.webp?v=9072c59e91",
+        "src": "assets/room/tall_bookshelf_shadow.webp?v=184360056c",
         "width": 225,
-        "height": 540
+        "height": 450
       },
       "glow": null
     },

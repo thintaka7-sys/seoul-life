@@ -8,7 +8,7 @@ import { parseExport, type ImportFailure, type ImportResult } from '../storage/s
 import { Button } from './Button'
 import { Notice } from './Notice'
 
-const NEWER = '新しい版のゲームで書き出したファイルです。ページを読み直して（「新しい版があります」が出ていれば「更新する」を押して）から、もう一度お試しください。'
+const NEWER = '新しい版のゲームで書き出したファイルです。ページを読み直して（新しい版に切り替わるまで少し待って）から、もう一度お試しください。'
 
 const FAILURE_TEXT: Record<ImportFailure, string> = {
   parse_error: 'ファイルが壊れていて読めません。',

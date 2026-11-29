@@ -9,8 +9,9 @@ export default defineConfig({
     react(),
     // PWA（ホーム画面への追加・オフラインでの起動。GAME_SPEC 10-1・10-6。Phase 4 計画 Q10〜Q13）
     VitePWA({
-      // 新しい版を見つけても勝手に読み直さず、画面で「更新する」を押してもらう（Q12。src/pwa/pwa.ts）
-      registerType: 'prompt',
+      // 新しい版を受け取ったら、すぐに受け持つ（skipWaiting・clientsClaim）。ページは、やりかけの物の途中でなければ読み直す（src/pwa/register.ts）。
+      // 2026-11-30 に 'prompt'（「更新する」を押すまで切り替えない）から変えた。iPhone で、押さないまま古い版の絵が残ったため
+      registerType: 'autoUpdate',
       // 登録は src/pwa/pwa.ts で行う（更新の知らせを画面に出すため）
       injectRegister: false,
       manifest: {
@@ -33,9 +34,17 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,webp,ico}', 'audio/sfx/*.mp3'],
         // アイコンは manifest の分を vite-plugin-pwa が足すので、ここでは数えない（二重に入れない）。ほかは vite-plugin-pwa の初期値
         globIgnores: ['**/node_modules/**', 'sw.js', 'workbox-*.js', 'icons/**'],
+        // 中身の印（revision）を付けずに保存してよいのは、名前に中身の印が入っている Vite のゲーム本体（assets/index-XXXXXXXX.js など）だけ。
+        // vite-plugin-pwa の初期値は assets/ の下すべてで、差し替えても名前の変わらない絵（assets/room/…・assets/fur/…・assets/bg/… など）まで
+        // 印なしになり、新しい版でも前に保存した古い絵を使い続けていた（2026-11-30。iPhone で木の引き出しが古いまま）
+        dontCacheBustURLsMatching: /^assets\/[^/]+-[A-Za-z0-9_-]{8}\.(?:js|css)$/,
         // 絵・音の URL には、差し替えたときのための ?v=… が付いている。保存したファイルと同じものとして扱う
+        // （保存したファイルには上の印が付くので、新しい版の Service Worker は、変わった絵を必ず取り直す）
         ignoreURLParametersMatching: [/^v$/],
         cleanupOutdatedCaches: true,
+        // 新しい版を受け取ったら、待たずに受け持つ（registerType: 'autoUpdate' でも、登録を自分で行う injectRegister: false のときは、ここで指定しないと付かない）
+        skipWaiting: true,
+        clientsClaim: true,
         // ゲーム本体（JS）は 1MB 近いので、上限を上げる
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
       },

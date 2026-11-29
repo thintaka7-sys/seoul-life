@@ -1,4 +1,4 @@
-// PWA の状態（GAME_SPEC 10-6。Phase 4）：新しい版があるか・ホーム画面に追加できるか。
+// PWA の状態（GAME_SPEC 10-6。Phase 4）：新しい版に切り替えるか・ホーム画面に追加できるか。
 // 登録（Service Worker）は register.ts。ここはブラウザの外でもテストできるように、状態と判断だけを持つ。
 
 export type InstallGuide =
@@ -36,15 +36,32 @@ export interface InstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>
 }
 
+/**
+ * 新しい版に切り替えて読み直したときの印（読み直した後のページに sessionStorage で渡す）。
+ * title：タイトル画面で切り替えた。resume：ほかの画面で切り替えたので、読み直した後は「つづきから」と同じく自宅から続ける
+ */
+export type UpdatedMark = 'title' | 'resume'
+
+/** 今の画面で、新しい版に切り替えて読み直してよいか（register.ts の切り替えの判断に使う） */
+export type UpdatePoint =
+  /** タイトル画面：そのまま読み直す */
+  | 'title'
+  /** 一覧・自宅・部屋など：読み直して、自宅から続ける */
+  | 'safe'
+  /** 会話・おはなし・レッスン・テスト・復習などの途中：終わって safe・title の画面に戻るまで待つ */
+  | 'busy'
+
 interface PwaState {
-  /** 新しい版を受け取り、更新を待っている */
-  updateReady: boolean
+  /** 新しい版に切り替えた直後（「新しい版に切り替えました」を出す） */
+  updated: UpdatedMark | null
   /** ブラウザが追加の確認を出せる */
   canPrompt: boolean
 }
 
-let state: PwaState = { updateReady: false, canPrompt: false }
-let applyUpdateFn: (() => void) | null = null
+let state: PwaState = { updated: null, canPrompt: false }
+let point: UpdatePoint = 'busy'
+let pendingReload: ((at: Exclude<UpdatePoint, 'busy'>) => void) | null = null
+let resumeTaken = false
 let installEvent: InstallPromptEvent | null = null
 const listeners = new Set<() => void>()
 
@@ -64,15 +81,39 @@ export function subscribePwa(listener: () => void): () => void {
   }
 }
 
-/** 新しい版を受け取った（register.ts から）。apply は、更新して読み直す関数 */
-export function markUpdateReady(apply: () => void): void {
-  applyUpdateFn = apply
-  set({ updateReady: true })
+function runPendingReload() {
+  if (pendingReload === null || point === 'busy') return
+  const reload = pendingReload
+  pendingReload = null
+  reload(point)
 }
 
-/** 「更新する」：新しい版に切り替えて読み直す */
-export function applyUpdate(): void {
-  applyUpdateFn?.()
+/**
+ * 新しい版がページを受け持った（register.ts から）。reload は、読み直す関数（どの画面で読み直したかを受け取る）。
+ * 今の画面が title・safe ならすぐ読み直し、busy なら、その画面が終わるまで待つ（GAME_SPEC 10-6。2026-11-30 の iPhone での確認）
+ */
+export function newVersionActivated(reload: (at: Exclude<UpdatePoint, 'busy'>) => void): void {
+  pendingReload = reload
+  runPendingReload()
+}
+
+/** 今の画面を知らせる（App から、画面が変わるたびに） */
+export function setUpdatePoint(next: UpdatePoint): void {
+  point = next
+  runPendingReload()
+}
+
+/** 新しい版に切り替えた直後か（register.ts が、読み直した後のページで1回だけ呼ぶ）。null で知らせを消す */
+export function setUpdated(mark: UpdatedMark | null): void {
+  resumeTaken = false
+  set({ updated: mark })
+}
+
+/** ほかの画面で切り替えて読み直したなら、1回だけ true（タイトル画面が「つづきから」と同じく自宅から続ける） */
+export function takeResume(): boolean {
+  if (state.updated !== 'resume' || resumeTaken) return false
+  resumeTaken = true
+  return true
 }
 
 /** ブラウザの追加の確認を受け取った（register.ts から） */
@@ -92,8 +133,10 @@ export async function promptInstall(): Promise<boolean> {
 
 /** テスト用：状態を最初に戻す */
 export function resetPwaStateForTest(): void {
-  state = { updateReady: false, canPrompt: false }
-  applyUpdateFn = null
+  state = { updated: null, canPrompt: false }
+  point = 'busy'
+  pendingReload = null
+  resumeTaken = false
   installEvent = null
 }
 

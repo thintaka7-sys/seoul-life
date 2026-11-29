@@ -3698,15 +3698,7 @@ body:has(.audio-debug) {
   padding-left: 1.4em;
 }
 
-.update-banner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.update-banner > p {
+.update-notice {
   margin: 0;
 }
 
