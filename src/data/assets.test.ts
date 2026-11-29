@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { emptyAssetManifest, parseAssetManifest } from './assets'
@@ -66,12 +66,15 @@ describe('実際の画像の一覧（src/data/assets/manifest.json）', () => {
     }
   })
 
-  it('部屋に描き込んだ家具：ラグでない場所どうしの家具は重ならない（組み合わせても、ほかの場所の家具を隠さない。接する所の 0.4% までは認める）', () => {
+  it('部屋に描き込んだ家具：ラグでない場所どうしの家具は重ならない（組み合わせても、ほかの場所の家具を隠さない。接する所の 0.4% と、重なってよい場所を除く）', () => {
     const slotOf = new Map(content.furniture.map((f) => [f.image, content.balance.room.slots.find((s) => s.id === f.slot)]))
+    // 重なってよい場所（scripts/assets/assets.config.json の roomCut.slots の overlaps。壁の物は、窓のそばの家具の奥にある）
+    const cutSlots = (JSON.parse(readFileSync(fileURLToPath(new URL('../../scripts/assets/assets.config.json', import.meta.url)), 'utf8')) as { roomCut: { slots: Record<string, { overlaps?: string[] }> } }).roomCut.slots
+    const allowed = (a?: string, b?: string) => a !== undefined && b !== undefined && ((cutSlots[a]?.overlaps ?? []).includes(b) || (cutSlots[b]?.overlaps ?? []).includes(a))
     const cuts = Object.entries(assets.roomFurniture).filter(([key]) => slotOf.get(key)?.kind !== 'rug')
     for (const [i, [a, ca]] of cuts.entries()) {
       for (const [b, cb] of cuts.slice(i + 1)) {
-        if (slotOf.get(a)?.id === slotOf.get(b)?.id) continue
+        if (slotOf.get(a)?.id === slotOf.get(b)?.id || allowed(slotOf.get(a)?.id, slotOf.get(b)?.id)) continue
         const A = ca.itemBox
         const B = cb.itemBox
         const e = 0.4

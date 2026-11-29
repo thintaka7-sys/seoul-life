@@ -328,14 +328,89 @@
         "h": 5.5233
       },
       "item": {
-        "src": "assets/room/wall_clock.webp?v=7843536932",
+        "src": "assets/room/wall_clock.webp?v=d0bbe417b0",
         "width": 135,
         "height": 135
       },
       "shadow": {
-        "src": "assets/room/wall_clock_shadow.webp?v=e198997245",
+        "src": "assets/room/wall_clock_shadow.webp?v=a8ddb78cb1",
         "width": 135,
         "height": 135
+      },
+      "glow": null
+    },
+    "seoul_poster": {
+      "box": {
+        "x": 0,
+        "y": 18.6047,
+        "w": 8.3333,
+        "h": 30.2326
+      },
+      "itemBox": {
+        "x": 0,
+        "y": 19.2224,
+        "w": 6.5104,
+        "h": 27.689
+      },
+      "item": {
+        "src": "assets/room/seoul_poster.webp?v=a70f691157",
+        "width": 90,
+        "height": 585
+      },
+      "shadow": null,
+      "glow": null
+    },
+    "cork_board": {
+      "box": {
+        "x": 0,
+        "y": 18.6047,
+        "w": 8.3333,
+        "h": 34.8837
+      },
+      "itemBox": {
+        "x": 0,
+        "y": 18.7137,
+        "w": 6.9661,
+        "h": 33.1759
+      },
+      "item": {
+        "src": "assets/room/cork_board.webp?v=4fce5f1c55",
+        "width": 90,
+        "height": 675
+      },
+      "shadow": {
+        "src": "assets/room/cork_board_shadow.webp?v=9d88e997c5",
+        "width": 90,
+        "height": 675
+      },
+      "glow": {
+        "src": "assets/room/cork_board_glow.webp?v=e48145b2ee",
+        "width": 90,
+        "height": 675
+      }
+    },
+    "wall_shelf": {
+      "box": {
+        "x": 75,
+        "y": 20.9302,
+        "w": 20.8333,
+        "h": 18.6047
+      },
+      "itemBox": {
+        "x": 78.2552,
+        "y": 21.5116,
+        "w": 16.862,
+        "h": 15.407
+      },
+      "item": {
+        "src": "assets/room/wall_shelf.webp?v=4c22c4bac4",
+        "width": 225,
+        "height": 360
+      },
+      "shadow": {
+        "src": "assets/room/wall_shelf_shadow.webp?v=c570515c31",
+        "width": 225,
+        "height": 360
       },
       "glow": null
     },
@@ -353,14 +428,39 @@
         "h": 6.5044
       },
       "item": {
-        "src": "assets/room/flower_wreath.webp?v=b40fb53abc",
+        "src": "assets/room/flower_wreath.webp?v=16a7a12a60",
         "width": 180,
         "height": 180
       },
       "shadow": {
-        "src": "assets/room/flower_wreath_shadow.webp?v=f94e9022e4",
+        "src": "assets/room/flower_wreath_shadow.webp?v=a41b47d87e",
         "width": 180,
         "height": 180
+      },
+      "glow": null
+    },
+    "round_mirror": {
+      "box": {
+        "x": 75,
+        "y": 25.5814,
+        "w": 16.6667,
+        "h": 6.9767
+      },
+      "itemBox": {
+        "x": 77.7995,
+        "y": 26.4172,
+        "w": 9.5052,
+        "h": 5.7776
+      },
+      "item": {
+        "src": "assets/room/round_mirror.webp?v=ac267441e4",
+        "width": 180,
+        "height": 135
+      },
+      "shadow": {
+        "src": "assets/room/round_mirror_shadow.webp?v=7c1c6b8be5",
+        "width": 180,
+        "height": 135
       },
       "glow": null
     },
@@ -378,7 +478,7 @@
         "h": 31.4317
       },
       "item": {
-        "src": "assets/room/tall_plant.webp?v=ee6803023d",
+        "src": "assets/room/tall_plant.webp?v=28a13a20d7",
         "width": 270,
         "height": 945
       },
@@ -388,7 +488,7 @@
         "height": 945
       },
       "glow": {
-        "src": "assets/room/tall_plant_glow.webp?v=a695a5f769",
+        "src": "assets/room/tall_plant_glow.webp?v=f6218bd4c1",
         "width": 270,
         "height": 945
       }
@@ -407,7 +507,7 @@
         "h": 31.5044
       },
       "item": {
-        "src": "assets/room/floor_lamp.webp?v=0e23b7c361",
+        "src": "assets/room/floor_lamp.webp?v=cf1b8f7c03",
         "width": 225,
         "height": 675
       },
@@ -417,7 +517,7 @@
         "height": 675
       },
       "glow": {
-        "src": "assets/room/floor_lamp_glow.webp?v=83733787aa",
+        "src": "assets/room/floor_lamp_glow.webp?v=877b597dcd",
         "width": 225,
         "height": 675
       }
@@ -436,7 +536,7 @@
         "h": 33.8663
       },
       "item": {
-        "src": "assets/room/tall_bookshelf.webp?v=d77ca4f3eb",
+        "src": "assets/room/tall_bookshelf.webp?v=87a4f4fdfe",
         "width": 225,
         "height": 720
       },
@@ -461,7 +561,7 @@
         "h": 31.9041
       },
       "item": {
-        "src": "assets/room/wood_chest.webp?v=370f925df7",
+        "src": "assets/room/wood_chest.webp?v=2166a12e10",
         "width": 405,
         "height": 720
       },
@@ -486,7 +586,7 @@
         "h": 28.7064
       },
       "item": {
-        "src": "assets/room/armchair.webp?v=0c26a3d6af",
+        "src": "assets/room/armchair.webp?v=5e4c1d983e",
         "width": 540,
         "height": 720
       },
@@ -496,7 +596,7 @@
         "height": 720
       },
       "glow": {
-        "src": "assets/room/armchair_glow.webp?v=89c5fad9c8",
+        "src": "assets/room/armchair_glow.webp?v=ea40f74789",
         "width": 540,
         "height": 720
       }
@@ -515,7 +615,7 @@
         "h": 22.5291
       },
       "item": {
-        "src": "assets/room/low_bookcase.webp?v=2c21677772",
+        "src": "assets/room/low_bookcase.webp?v=817e2dd7f7",
         "width": 540,
         "height": 630
       },
@@ -525,7 +625,7 @@
         "height": 630
       },
       "glow": {
-        "src": "assets/room/low_bookcase_glow.webp?v=38c6e17ac3",
+        "src": "assets/room/low_bookcase_glow.webp?v=423697a2fe",
         "width": 540,
         "height": 630
       }
@@ -544,7 +644,7 @@
         "h": 16.0974
       },
       "item": {
-        "src": "assets/room/floor_cushion.webp?v=76c6171c6e",
+        "src": "assets/room/floor_cushion.webp?v=8d0e64e592",
         "width": 450,
         "height": 405
       },
@@ -554,7 +654,7 @@
         "height": 405
       },
       "glow": {
-        "src": "assets/room/floor_cushion_glow.webp?v=bf6fa8f11c",
+        "src": "assets/room/floor_cushion_glow.webp?v=72aeda3151",
         "width": 450,
         "height": 405
       }
@@ -573,7 +673,7 @@
         "h": 16.4608
       },
       "item": {
-        "src": "assets/room/potted_plant.webp?v=35ce3a62cc",
+        "src": "assets/room/potted_plant.webp?v=8f0609f659",
         "width": 270,
         "height": 495
       },
@@ -583,7 +683,7 @@
         "height": 495
       },
       "glow": {
-        "src": "assets/room/potted_plant_glow.webp?v=50fa0d597d",
+        "src": "assets/room/potted_plant_glow.webp?v=2c99113eda",
         "width": 270,
         "height": 495
       }
@@ -602,7 +702,7 @@
         "h": 12.1366
       },
       "item": {
-        "src": "assets/room/humidifier.webp?v=917630f76f",
+        "src": "assets/room/humidifier.webp?v=f4258b2fb4",
         "width": 225,
         "height": 540
       },
@@ -612,7 +712,7 @@
         "height": 540
       },
       "glow": {
-        "src": "assets/room/humidifier_glow.webp?v=b9ef28ee02",
+        "src": "assets/room/humidifier_glow.webp?v=4d28c3fff9",
         "width": 225,
         "height": 540
       }
@@ -631,7 +731,7 @@
         "h": 22.9288
       },
       "item": {
-        "src": "assets/room/round_rug.webp?v=e9faa73e8c",
+        "src": "assets/room/round_rug.webp?v=24bf489f01",
         "width": 810,
         "height": 495
       },
@@ -641,7 +741,7 @@
         "height": 495
       },
       "glow": {
-        "src": "assets/room/round_rug_glow.webp?v=0bee43e864",
+        "src": "assets/room/round_rug_glow.webp?v=46a3839041",
         "width": 810,
         "height": 495
       }
@@ -660,7 +760,7 @@
         "h": 26.0901
       },
       "item": {
-        "src": "assets/room/check_rug.webp?v=e6c5f9fad4",
+        "src": "assets/room/check_rug.webp?v=4ef181ecd9",
         "width": 1035,
         "height": 540
       },
@@ -670,9 +770,38 @@
         "height": 540
       },
       "glow": {
-        "src": "assets/room/check_rug_glow.webp?v=8d2a960fc7",
+        "src": "assets/room/check_rug_glow.webp?v=8c513ca906",
         "width": 1035,
         "height": 540
+      }
+    },
+    "pojagi": {
+      "box": {
+        "x": 0,
+        "y": 13.9535,
+        "w": 8.3333,
+        "h": 37.2093
+      },
+      "itemBox": {
+        "x": 0,
+        "y": 15.1526,
+        "w": 6.901,
+        "h": 35.2471
+      },
+      "item": {
+        "src": "assets/room/pojagi.webp?v=8883618097",
+        "width": 90,
+        "height": 720
+      },
+      "shadow": {
+        "src": "assets/room/pojagi_shadow.webp?v=b0d5bf643d",
+        "width": 90,
+        "height": 720
+      },
+      "glow": {
+        "src": "assets/room/pojagi_glow.webp?v=cb664f696b",
+        "width": 90,
+        "height": 720
       }
     },
     "moon_lamp": {
@@ -689,7 +818,7 @@
         "h": 29.8328
       },
       "item": {
-        "src": "assets/room/moon_lamp.webp?v=46b12d8469",
+        "src": "assets/room/moon_lamp.webp?v=6f1aeca4c5",
         "width": 270,
         "height": 810
       },
@@ -699,7 +828,7 @@
         "height": 810
       },
       "glow": {
-        "src": "assets/room/moon_lamp_glow.webp?v=14f0a89d00",
+        "src": "assets/room/moon_lamp_glow.webp?v=a7a227b592",
         "width": 270,
         "height": 810
       }
@@ -718,7 +847,7 @@
         "h": 25.3997
       },
       "item": {
-        "src": "assets/room/fluffy_rug.webp?v=984a81627d",
+        "src": "assets/room/fluffy_rug.webp?v=ef19b18a4f",
         "width": 810,
         "height": 540
       },
@@ -728,7 +857,7 @@
         "height": 540
       },
       "glow": {
-        "src": "assets/room/fluffy_rug_glow.webp?v=b71dbf2aa7",
+        "src": "assets/room/fluffy_rug_glow.webp?v=a9d9fc24f4",
         "width": 810,
         "height": 540
       }
@@ -747,7 +876,7 @@
         "h": 19.1134
       },
       "item": {
-        "src": "assets/room/bandaji.webp?v=057ae2d6a9",
+        "src": "assets/room/bandaji.webp?v=1d277fb200",
         "width": 495,
         "height": 540
       },
@@ -757,7 +886,7 @@
         "height": 540
       },
       "glow": {
-        "src": "assets/room/bandaji_glow.webp?v=b85b71a874",
+        "src": "assets/room/bandaji_glow.webp?v=eb2b0e8b4a",
         "width": 495,
         "height": 540
       }

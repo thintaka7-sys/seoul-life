@@ -50,9 +50,11 @@ export interface RoomCutParams {
    * 白いラグなど、ほかの色の物の上に落ちると赤みがかって見えるため、半分にする（2026-11-29 に決定）
    */
   shadowSaturate: number
+  /** 光の色みを残す量（shadowSaturate と同じ計算）。湯気が白いラグの上で水色に見えたため、半分にする（2026-11-29 に決定） */
+  glowSaturate: number
 }
 
-export const DEFAULT_ROOM_CUT: RoomCutParams = { shift: 2, noise: 12, seed: 35, minArea: 600, line: 28, feather: 1.2, enclosed: 0.6, smallHole: 300, lightSmooth: 0.05, foreign: 0.6, shadowSaturate: 0.5 }
+export const DEFAULT_ROOM_CUT: RoomCutParams = { shift: 2, noise: 12, seed: 35, minArea: 600, line: 28, feather: 1.2, enclosed: 0.6, smallHole: 300, lightSmooth: 0.05, foreign: 0.6, shadowSaturate: 0.5, glowSaturate: 0.5 }
 
 export interface RoomCutResult {
   /** 切り出した範囲（元の絵の画素）。家具・影・光の3枚とも、この範囲の大きさ */
@@ -389,6 +391,19 @@ export function toPlanes(width: number, height: number, data: Uint8ClampedArray 
   return { width, height, planes }
 }
 
+/** 色みを k だけ残す（CSS の saturate と同じ行列。値は 0〜1。そのまま書き換える） */
+function saturatePlanes(planes: RGBPlanes['planes'], k: number): void {
+  const [pr, pg, pb] = planes
+  for (let i = 0; i < pr.length; i++) {
+    const r = pr[i] ?? 0
+    const g = pg[i] ?? 0
+    const b = pb[i] ?? 0
+    pr[i] = clamp((0.213 + 0.787 * k) * r + (0.715 - 0.715 * k) * g + (0.072 - 0.072 * k) * b, 0, 1)
+    pg[i] = clamp((0.213 - 0.213 * k) * r + (0.715 + 0.285 * k) * g + (0.072 - 0.072 * k) * b, 0, 1)
+    pb[i] = clamp((0.213 - 0.213 * k) * r + (0.715 - 0.715 * k) * g + (0.072 + 0.928 * k) * b, 0, 1)
+  }
+}
+
 // ---------- 切り出し ----------
 
 /**
@@ -566,19 +581,8 @@ export function cutRoomItem(base: RGBPlanes, drawn: RGBPlanes, search: PxRect, p
     }
     return out
   })
-  // 影の色みを減らす（CSS の saturate の行列。家具の縁・光の計算も、この影で行う）
-  {
-    const k = P.shadowSaturate
-    const [mr, mg, mb] = mul as [Float32Array, Float32Array, Float32Array]
-    for (let i = 0; i < N; i++) {
-      const r = mr[i] ?? 1
-      const g = mg[i] ?? 1
-      const b = mb[i] ?? 1
-      mr[i] = clamp((0.213 + 0.787 * k) * r + (0.715 - 0.715 * k) * g + (0.072 - 0.072 * k) * b, 0, 1)
-      mg[i] = clamp((0.213 - 0.213 * k) * r + (0.715 + 0.285 * k) * g + (0.072 - 0.072 * k) * b, 0, 1)
-      mb[i] = clamp((0.213 - 0.213 * k) * r + (0.715 - 0.715 * k) * g + (0.072 + 0.928 * k) * b, 0, 1)
-    }
-  }
+  // 影の色みを減らす（家具の縁・光の計算も、この影で行う）
+  saturatePlanes(mul as RGBPlanes['planes'], P.shadowSaturate)
   // 光：スクリーンの値 G = 1 − (255 − im)/(255 − 影を付けた bg)。縁をなめらかに
   const gm = gaussianBlur(toFloat(glow), W, H, 2.5)
   const G = bg.map((b, c) => {
@@ -588,6 +592,8 @@ export function cutRoomItem(base: RGBPlanes, drawn: RGBPlanes, search: PxRect, p
     for (let i = 0; i < N; i++) blurred[i] = obj[i] ? 0 : (blurred[i] ?? 0) * (gm[i] ?? 0)
     return blurred
   })
+  // 光の色みを減らす（家具の縁の計算も、この光で行う）
+  saturatePlanes(G as RGBPlanes['planes'], P.glowSaturate)
 
   // 6) 家具の不透明度：縁をなめらかに。半透明の所の色は、下の部屋（影・光を重ねたもの）との混ざりを外して求める
   const aBlur = gaussianBlur(toFloat(obj), W, H, P.feather)

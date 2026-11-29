@@ -215,7 +215,7 @@ describe('切り出しの道具', () => {
 describe('切り出しの設定（assets.config.json の roomCut）', () => {
   const raw = JSON.parse(readFileSync('scripts/assets/assets.config.json', 'utf8')) as Record<string, unknown>
   const config = parseAssetConfig(raw)
-  const balance = JSON.parse(readFileSync('src/data/game/balance.json', 'utf8')) as { room: { slots: { id: string; kind: string }[] } }
+  const balance = JSON.parse(readFileSync('src/data/game/balance.json', 'utf8')) as { room: { slots: { id: string; kind: string; layer: number }[] } }
   const roomCut = raw['roomCut'] as Record<string, unknown> & { slots: Record<string, unknown> }
 
   it('部屋の6か所すべてに範囲があり、ラグの場所だけが、いちばん下に敷く物', () => {
@@ -223,11 +223,21 @@ describe('切り出しの設定（assets.config.json の roomCut）', () => {
     for (const s of balance.room.slots) expect(config.roomCut.slots[s.id]?.bottom).toBe(s.kind === 'rug')
   })
 
-  it('ラグでない場所どうしの限界は重ならない（重なる設定は止める）', () => {
-    const slots = Object.values(config.roomCut.slots).filter((s) => !s.bottom)
-    for (const [i, a] of slots.entries()) for (const b of slots.slice(i + 1)) expect(pctOverlap(a.limit, b.limit)).toBe(false)
+  it('ラグでない場所どうしの限界は重ならない（重なってよい場所を除く。重なる設定は止める）', () => {
+    const slots = Object.entries(config.roomCut.slots).filter(([, s]) => !s.bottom)
+    for (const [i, [ia, a]] of slots.entries()) {
+      for (const [ib, b] of slots.slice(i + 1)) if (!a.overlaps.includes(ib) && !b.overlaps.includes(ia)) expect(pctOverlap(a.limit, b.limit), `${ia} と ${ib}`).toBe(false)
+    }
     const bad = { ...roomCut, slots: { ...roomCut.slots, wall_right: { guide: [77, 14, 89, 29], limit: [76, 8, 90, 35], search: [68, 4, 100, 46] } } }
     expect(() => parseAssetConfig({ ...raw, roomCut: bad })).toThrow(/重なっています/)
+  })
+
+  it('重なってよい場所は、重ねる順で、いつも手前にある（壁の物 → 窓のそば）', () => {
+    const layer = (id: string) => (balance.room.slots.find((s) => s.id === id) as { layer?: number } | undefined)?.layer ?? -1
+    const pairs = Object.entries(config.roomCut.slots).flatMap(([id, s]) => s.overlaps.map((o) => [id, o] as const))
+    expect(pairs.length).toBeGreaterThan(0)
+    for (const [back, front] of pairs) expect(layer(back), `${back} → ${front}`).toBeLessThan(layer(front))
+    expect(() => parseAssetConfig({ ...raw, roomCut: { ...roomCut, slots: { ...roomCut.slots, rug: { ...(roomCut.slots['rug'] as object), overlaps: ['nowhere'] } } } })).toThrow(/overlaps/)
   })
 
   it('目安は限界の中、限界は探す範囲の中。知らない値は止める', () => {

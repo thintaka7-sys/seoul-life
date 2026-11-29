@@ -63,6 +63,8 @@ export interface RoomCutSlotConfig {
   search: PctRect
   /** いちばん下に敷く物（ラグ）。ほかの場所の限界と重なってよい */
   bottom: boolean
+  /** 限界が重なってよい場所（この場所の家具が、いつもその奥にある。例：壁の物と、窓のそばの背の高い家具） */
+  overlaps: string[]
 }
 
 export interface RoomCutConfig {
@@ -174,7 +176,12 @@ function parseRoomCut(raw: unknown): RoomCutConfig {
     if (!inside(limit, search)) throw new Error(`${at}：limit（限界）は search（探す範囲）の中にしてください`)
     const bottom = s['bottom'] ?? false
     if (typeof bottom !== 'boolean') throw new Error(`${at}.bottom は true か false にしてください`)
-    slots[id] = { guide, limit, search, bottom }
+    const overlaps = s['overlaps'] ?? []
+    if (!Array.isArray(overlaps) || !overlaps.every((o) => typeof o === 'string')) throw new Error(`${at}.overlaps は場所のIDの配列にしてください`)
+    slots[id] = { guide, limit, search, bottom, overlaps }
+  }
+  for (const [id, s] of Object.entries(slots)) {
+    for (const o of s.overlaps) if (slots[o] === undefined || o === id) throw new Error(`${where}.slots.${id}.overlaps の「${o}」は、ほかの場所のIDにしてください`)
   }
   // ほかの場所の家具と重ならないように：いちばん下に敷く物（ラグ）でない場所どうしの限界は、重ならないこと
   const ids = Object.keys(slots)
@@ -182,7 +189,7 @@ function parseRoomCut(raw: unknown): RoomCutConfig {
     for (const b of ids.slice(i + 1)) {
       const sa = slots[a]
       const sb = slots[b]
-      if (sa === undefined || sb === undefined || sa.bottom || sb.bottom) continue
+      if (sa === undefined || sb === undefined || sa.bottom || sb.bottom || sa.overlaps.includes(b) || sb.overlaps.includes(a)) continue
       if (pctOverlap(sa.limit, sb.limit)) throw new Error(`${where}.slots：${a} と ${b} の limit（限界）が重なっています`)
     }
   }
