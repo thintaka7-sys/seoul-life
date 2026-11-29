@@ -3,31 +3,7 @@ import { content, roomFurnitureImage } from '../../data'
 import type { Furniture, ImageAsset, RoomBox, RoomCutAsset, RoomSlot } from '../../data/types'
 import type { PlacedFurniture } from '../../game/home/home'
 import { assetUrl } from './assetUrl'
-
-/** 部屋に描き込んだ絵（room_〜）が届くまでの仮の絵（場所に出す絵文字） */
-const PLACEHOLDER_ART: Readonly<Record<string, string>> = {
-  furniture_001: '🕰️',
-  furniture_002: '🌃',
-  furniture_003: '📌',
-  furniture_004: '🗃️',
-  furniture_005: '💐',
-  furniture_006: '🪞',
-  furniture_007: '🪴',
-  furniture_008: '💡',
-  furniture_009: '📚',
-  furniture_010: '🗄️',
-  furniture_011: '🛋️',
-  furniture_012: '📚',
-  furniture_013: '🟡',
-  furniture_014: '🌱',
-  furniture_015: '💨',
-  furniture_016: '⭕',
-  furniture_017: '🏁',
-  furniture_018: '🧩',
-  furniture_019: '🌙',
-  furniture_020: '☁️',
-  furniture_021: '🧰',
-}
+import { placeholderArt } from './furnitureArt'
 
 /** 仮の絵の幅（部屋の絵の幅に対する %）。高さは同じ長さ（正方形） */
 const PLACEHOLDER_SIZE = 9
@@ -77,7 +53,7 @@ function CutPiece({ slot, item, cut }: PlacedFurniture & { cut: RoomCutAsset }) 
 function Placeholder({ slot, item, roomAspect }: PlacedFurniture & { roomAspect: number }) {
   return (
     <span className="room__placeholder" style={{ ...rectStyle(placeholderBox(slot, roomAspect)), zIndex: slot.layer }} data-furniture={item.id} aria-hidden="true">
-      {PLACEHOLDER_ART[item.id] ?? '📦'}
+      {placeholderArt(item.id)}
     </span>
   )
 }

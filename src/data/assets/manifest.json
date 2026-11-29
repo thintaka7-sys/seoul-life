@@ -208,109 +208,109 @@
   },
   "furniture": {
     "wall_clock": {
-      "src": "assets/fur/wall_clock.webp?v=3bbc663840",
-      "width": 637,
-      "height": 640
+      "src": "assets/fur/wall_clock.webp?v=70cf6f1168",
+      "width": 255,
+      "height": 256
     },
     "seoul_poster": {
-      "src": "assets/fur/seoul_poster.webp?v=7800ecb7e4",
-      "width": 418,
-      "height": 640
+      "src": "assets/fur/seoul_poster.webp?v=e05969f3f8",
+      "width": 167,
+      "height": 256
     },
     "cork_board": {
-      "src": "assets/fur/cork_board.webp?v=da2121a756",
-      "width": 424,
-      "height": 640
+      "src": "assets/fur/cork_board.webp?v=add52532ab",
+      "width": 169,
+      "height": 256
     },
     "wall_shelf": {
-      "src": "assets/fur/wall_shelf.webp?v=332fc6bce1",
-      "width": 640,
-      "height": 637
+      "src": "assets/fur/wall_shelf.webp?v=cf8c52ea09",
+      "width": 256,
+      "height": 255
     },
     "flower_wreath": {
-      "src": "assets/fur/flower_wreath.webp?v=691ff5102b",
-      "width": 640,
-      "height": 624
+      "src": "assets/fur/flower_wreath.webp?v=9474516c80",
+      "width": 256,
+      "height": 250
     },
     "round_mirror": {
-      "src": "assets/fur/round_mirror.webp?v=f049733cdb",
-      "width": 598,
-      "height": 640
+      "src": "assets/fur/round_mirror.webp?v=8c3b0925e0",
+      "width": 239,
+      "height": 256
     },
     "tall_plant": {
-      "src": "assets/fur/tall_plant.webp?v=39190f2f8f",
-      "width": 225,
-      "height": 640
+      "src": "assets/fur/tall_plant.webp?v=c684c0d69c",
+      "width": 90,
+      "height": 256
     },
     "floor_lamp": {
-      "src": "assets/fur/floor_lamp.webp?v=fca821471a",
-      "width": 142,
-      "height": 640
+      "src": "assets/fur/floor_lamp.webp?v=814fa26dbf",
+      "width": 57,
+      "height": 256
     },
     "tall_bookshelf": {
-      "src": "assets/fur/tall_bookshelf.webp?v=a8e7b32957",
-      "width": 306,
-      "height": 640
+      "src": "assets/fur/tall_bookshelf.webp?v=0ba34bc249",
+      "width": 122,
+      "height": 256
     },
     "wood_chest": {
-      "src": "assets/fur/wood_chest.webp?v=f719596054",
-      "width": 640,
-      "height": 623
+      "src": "assets/fur/wood_chest.webp?v=991c1afc75",
+      "width": 256,
+      "height": 249
     },
     "armchair": {
-      "src": "assets/fur/armchair.webp?v=7bd4b75a22",
-      "width": 640,
-      "height": 611
+      "src": "assets/fur/armchair.webp?v=78a01bb63b",
+      "width": 256,
+      "height": 244
     },
     "low_bookcase": {
-      "src": "assets/fur/low_bookcase.webp?v=878fc3e270",
-      "width": 640,
-      "height": 609
+      "src": "assets/fur/low_bookcase.webp?v=6bbea38357",
+      "width": 256,
+      "height": 244
     },
     "floor_cushion": {
-      "src": "assets/fur/floor_cushion.webp?v=02c0b9a0e0",
-      "width": 640,
-      "height": 524
+      "src": "assets/fur/floor_cushion.webp?v=9eaa985a74",
+      "width": 256,
+      "height": 210
     },
     "potted_plant": {
-      "src": "assets/fur/potted_plant.webp?v=ccdcc45d87",
-      "width": 482,
-      "height": 640
+      "src": "assets/fur/potted_plant.webp?v=48225d8d7b",
+      "width": 193,
+      "height": 256
     },
     "humidifier": {
-      "src": "assets/fur/humidifier.webp?v=b157b37d17",
-      "width": 286,
-      "height": 640
+      "src": "assets/fur/humidifier.webp?v=10ef05ceb1",
+      "width": 114,
+      "height": 256
     },
     "round_rug": {
-      "src": "assets/fur/round_rug.webp?v=aaf6554ce0",
-      "width": 640,
-      "height": 400
+      "src": "assets/fur/round_rug.webp?v=297349faf8",
+      "width": 256,
+      "height": 160
     },
     "check_rug": {
-      "src": "assets/fur/check_rug.webp?v=e58cbe65bb",
-      "width": 640,
-      "height": 347
+      "src": "assets/fur/check_rug.webp?v=6ad2a10574",
+      "width": 256,
+      "height": 139
     },
     "pojagi": {
-      "src": "assets/fur/pojagi.webp?v=bd184ed1c0",
-      "width": 353,
-      "height": 640
+      "src": "assets/fur/pojagi.webp?v=3314b1f7b3",
+      "width": 141,
+      "height": 256
     },
     "moon_lamp": {
-      "src": "assets/fur/moon_lamp.webp?v=68e0edcdec",
-      "width": 133,
-      "height": 640
+      "src": "assets/fur/moon_lamp.webp?v=77c2ab00fc",
+      "width": 53,
+      "height": 256
     },
     "fluffy_rug": {
-      "src": "assets/fur/fluffy_rug.webp?v=f73ca39883",
-      "width": 640,
-      "height": 400
+      "src": "assets/fur/fluffy_rug.webp?v=cbfe631905",
+      "width": 256,
+      "height": 160
     },
     "bandaji": {
-      "src": "assets/fur/bandaji.webp?v=254caec9e4",
-      "width": 640,
-      "height": 515
+      "src": "assets/fur/bandaji.webp?v=d10269db56",
+      "width": 256,
+      "height": 206
     }
   },
   "roomFurniture": {

@@ -4104,8 +4104,39 @@ body:has(.audio-debug) {
 
 .catalog-item__body {
   display: grid;
+  flex: 1 1 0;
   gap: 2px;
   min-width: 0;
+}
+
+/* 家具の小さな絵（カタログは 64px、持ち物は 88px。docs/PHASE4_HOME_PLAN.md 2-6） */
+.furniture-thumb {
+  --thumb: 64px;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface-soft);
+}
+
+.furniture-thumb--large {
+  --thumb: 88px;
+}
+
+.furniture-thumb__img {
+  display: block;
+  width: calc(var(--thumb) - 10px);
+  height: calc(var(--thumb) - 10px);
+  object-fit: contain;
+}
+
+.furniture-thumb__placeholder {
+  font-size: calc(var(--thumb) * 0.5);
+  line-height: 1;
 }
 
 .catalog-item__body > p {

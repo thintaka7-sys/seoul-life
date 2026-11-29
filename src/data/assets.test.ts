@@ -84,6 +84,15 @@ describe('実際の画像の一覧（src/data/assets/manifest.json）', () => {
     }
   })
 
+  it('家具だけの絵（fur_〜）：すべての家具にあり、長い辺は assets.config.json の furnitureSize 以下（カタログ・持ち物の小さな絵）', () => {
+    const { furnitureSize } = JSON.parse(readFileSync(fileURLToPath(new URL('../../scripts/assets/assets.config.json', import.meta.url)), 'utf8')) as { furnitureSize: number }
+    for (const f of content.furniture) {
+      const image = assets.furniture[f.image]
+      expect(image, f.id).toBeDefined()
+      if (image !== undefined) expect(Math.max(image.width, image.height), f.id).toBeLessThanOrEqual(furnitureSize)
+    }
+  })
+
   it('表情の画像がなければ通常の画像を使う', () => {
     const normal = assets.characters['cafe_staff']?.normal
     if (normal === undefined) return

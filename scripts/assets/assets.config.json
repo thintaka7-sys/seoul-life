@@ -9,7 +9,7 @@
   "menuSize": 400,
   "figureWidth": 720,
   "furnitureData": "src/data/furniture",
-  "furnitureSize": 640,
+  "furnitureSize": 256,
   "roomCut": {
     "base": "bg_home_room",
     "slots": {

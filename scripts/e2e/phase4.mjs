@@ -231,6 +231,26 @@ const furnitureRect = (scope, id) =>
     if (!r || !f) return null
     return { x: (f.left - r.left) / r.width * 100, y: (f.top - r.top) / r.height * 100, w: f.width / r.width * 100, h: f.height / r.height * 100 }
   })()`)
+/** 家具の小さな絵（カタログ・持ち物）：数・大きさ（px）と、絵（fur_〜）を読み込めたか。見える所まで送って読み込ませる */
+const thumbs = async (scopes) => {
+  // 範囲（section）ごとに、その中の小さな絵
+  const scope = scopes.split(',').map((x) => x.trim()).join(' .furniture-thumb, ')
+  // 画面の外の絵は、見えるまで読み込まない（loading="lazy"）ので、1つずつ見える所まで送る
+  const n = await evaluate(`document.querySelectorAll(${JSON.stringify(scope)} + ' .furniture-thumb').length`)
+  for (let k = 0; k < n; k++) {
+    await evaluate(`document.querySelectorAll(${JSON.stringify(scope)} + ' .furniture-thumb')[${k}].scrollIntoView({ block: 'center' })`)
+    await sleep(80)
+  }
+  for (let i = 0; i < 20 && !(await evaluate(`[...document.querySelectorAll(${JSON.stringify(scope)} + ' .furniture-thumb')].every((t) => { const i = t.querySelector('img'); return !!i && i.complete && i.naturalWidth > 0 })`)); i++) await sleep(250)
+  const r = await evaluate(`(() => {
+    const list = [...document.querySelectorAll(${JSON.stringify(scope)} + ' .furniture-thumb')]
+    const sizes = [...new Set(list.map((t) => { const b = t.getBoundingClientRect(); return Math.round(b.width) + 'x' + Math.round(b.height) }))]
+    const imgs = list.map((t) => t.querySelector('img'))
+    return { count: list.length, sizes, fur: imgs.every((i) => i && i.getAttribute('src').includes('assets/fur/')), loaded: imgs.every((i) => i && i.complete && i.naturalWidth > 0), inside: imgs.every((i) => { const a = i.getBoundingClientRect(); const b = i.parentElement.getBoundingClientRect(); return a.left >= b.left && a.right <= b.right && a.top >= b.top && a.bottom <= b.bottom }) }
+  })()`)
+  await evaluate('scrollTo(0, 0)')
+  return r
+}
 const near = (rect, want) => rect !== null && Math.abs(rect.x - want.x) < 0.6 && Math.abs(rect.y - want.y) < 0.6 && Math.abs(rect.w - want.w) < 0.6 && Math.abs(rect.h - want.h) < 0.6
 const assetManifest = JSON.parse(readFileSync('src/data/assets/manifest.json', 'utf8'))
 /** 部屋に描き込んで切り出した家具か（docs/PHASE4_HOME_PLAN.md 2-6） */
@@ -298,6 +318,8 @@ for (const [W, H] of [
   await click('覚える（復習に加える）')
   check(`${P} カタログ：「覚える」で見かけた単語に入る`, (await b.saved())?.learning.seen.vocab_064 !== undefined, JSON.stringify((await b.saved())?.learning.seen))
   await click('閉じる', { within: '.overlay' })
+  const catalogThumbs = await thumbs('section[aria-label="カタログ"], section[aria-label="節目のごほうびの家具"]')
+  check(`${P} カタログ：21点すべてに、家具の小さな絵（fur_〜。64px の枠に収まる）`, catalogThumbs.count === 21 && catalogThumbs.sizes.join() === '64x64' && catalogThumbs.fur && catalogThumbs.loaded && catalogThumbs.inside, JSON.stringify(catalogThumbs))
   await sleep(150)
   await click('買う', { within: 'li[data-id="furniture_001"]' })
   await sleep(300)
@@ -375,6 +397,8 @@ for (const [W, H] of [
   await click('持ち物')
   await sleep(200)
   const items = await evaluate(`document.querySelector('section[aria-label="持ち物"]')?.innerText ?? ''`)
+  const itemThumbs = await thumbs('section[aria-label="持ち物"]')
+  check(`${P} 持ち物：持っている家具に、小さな絵（88px の枠に収まる）`, itemThumbs.count === 3 && itemThumbs.sizes.join() === '88x88' && itemThumbs.fur && itemThumbs.loaded && itemThumbs.inside, JSON.stringify(itemThumbs))
   check(`${P} 持ち物：持っている家具（3 / 21）と、置いているか`, items.includes('持っている家具：3 / 21') && items.includes('壁（左）に置いています') && items.includes('しまってあります'), items)
   await click('戻る')
   await sleep(300)

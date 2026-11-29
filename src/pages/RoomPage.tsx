@@ -4,6 +4,7 @@ import { glossSpansOf } from '../app/glossary'
 import { useFuriganaDisplay } from '../app/hooks'
 import { formatDateTime } from '../app/saveSummary'
 import { Button } from '../components/Button'
+import { FurnitureThumb } from '../components/FurnitureThumb'
 import { KoreanText } from '../components/KoreanText'
 import { Notice } from '../components/Notice'
 import { RoomScene } from '../components/scene/RoomScene'
@@ -146,6 +147,7 @@ function CatalogPanel({ save, chapter, onGloss, message, setMessage, onTrial }: 
     const state = purchaseState(f, save, levels)
     return (
       <li key={f.id} className={`catalog-item catalog-item--${state.kind}`} data-id={f.id}>
+        <FurnitureThumb item={f} size="small" />
         <div className="catalog-item__body">
           <p className="catalog-item__name">{f.nameJa}</p>
           <FurnitureKorean item={f} chapter={chapter} onGloss={onGloss} />
@@ -209,6 +211,7 @@ function ItemsPanel({ save, chapter, onGloss }: PanelProps) {
             const at = save.home.owned[f.id]?.at
             return (
               <li key={f.id} className="catalog-item" data-id={f.id}>
+                <FurnitureThumb item={f} size="large" />
                 <div className="catalog-item__body">
                   <p className="catalog-item__name">{f.nameJa}</p>
                   <FurnitureKorean item={f} chapter={chapter} onGloss={onGloss} />
