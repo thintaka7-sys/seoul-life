@@ -153,23 +153,27 @@ function CatalogPanel({ save, chapter, onGloss, message, setMessage, onTrial }: 
           <FurnitureKorean item={f} chapter={chapter} onGloss={onGloss} />
           <p className="catalog-item__meta">
             {slotName(f.slot)}
-            {f.price !== null && `・${f.price} コイン`}
+            {f.price !== null && (
+              <>
+                ・<span className="catalog-item__price">{f.price} コイン</span>
+              </>
+            )}
           </p>
-          {state.kind !== 'owned' && (
+          {state.kind !== 'available' && <p className="catalog-item__state">{stateText(state)}</p>}
+        </div>
+        {/* ボタンは行の下に並べる（絵・名前・説明と重ねない。幅が足りなければボタンごとに次の行へ） */}
+        {state.kind !== 'owned' && (
+          <div className="catalog-item__action">
             <Button className="catalog-item__trial" onClick={() => onTrial(f)}>
               試しに置いてみる
             </Button>
-          )}
-        </div>
-        <div className="catalog-item__action">
-          {state.kind === 'available' ? (
-            <Button variant="primary" onClick={() => buy(save, f, false)}>
-              買う
-            </Button>
-          ) : (
-            <span className="catalog-item__state">{stateText(state)}</span>
-          )}
-        </div>
+            {state.kind === 'available' && (
+              <Button variant="primary" onClick={() => buy(save, f, false)}>
+                買う
+              </Button>
+            )}
+          </div>
+        )}
       </li>
     )
   }

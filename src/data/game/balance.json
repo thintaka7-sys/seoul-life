@@ -41,7 +41,7 @@
     "slots": [
       { "id": "wall_left", "nameJa": "壁（左）", "kind": "wall", "x": 7.5, "y": 34, "layer": 2 },
       { "id": "wall_right", "nameJa": "壁（右）", "kind": "wall", "x": 86.5, "y": 25.5, "layer": 2 },
-      { "id": "window", "nameJa": "窓のそば", "kind": "floor", "x": 81.5, "y": 44.5, "layer": 3 },
+      { "id": "window", "nameJa": "窓のそば", "kind": "floor", "x": 81.5, "y": 49.5, "layer": 3 },
       { "id": "floor_left", "nameJa": "床（左手前）", "kind": "floor", "x": 24, "y": 78, "layer": 6 },
       { "id": "floor_right", "nameJa": "床（右手前）", "kind": "floor", "x": 86, "y": 88, "layer": 6 },
       { "id": "rug", "nameJa": "ラグ", "kind": "rug", "x": 62.5, "y": 76.5, "layer": 1 }

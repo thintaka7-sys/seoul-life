@@ -525,25 +525,25 @@
     "tall_bookshelf": {
       "box": {
         "x": 75,
-        "y": 27.907,
+        "y": 37.2093,
         "w": 20.8333,
-        "h": 37.2093
+        "h": 27.907
       },
       "itemBox": {
-        "x": 76.237,
-        "y": 29.9782,
-        "w": 18.6849,
-        "h": 33.8663
+        "x": 76.1719,
+        "y": 39.4985,
+        "w": 18.0339,
+        "h": 24.1279
       },
       "item": {
-        "src": "assets/room/tall_bookshelf.webp?v=87a4f4fdfe",
+        "src": "assets/room/tall_bookshelf.webp?v=df0086e5b8",
         "width": 225,
-        "height": 720
+        "height": 540
       },
       "shadow": {
-        "src": "assets/room/tall_bookshelf_shadow.webp?v=961f15f5b0",
+        "src": "assets/room/tall_bookshelf_shadow.webp?v=9072c59e91",
         "width": 225,
-        "height": 720
+        "height": 540
       },
       "glow": null
     },
@@ -551,26 +551,30 @@
       "box": {
         "x": 0,
         "y": 62.7907,
-        "w": 37.5,
-        "h": 37.2093
+        "w": 45.8333,
+        "h": 32.5581
       },
       "itemBox": {
-        "x": 0,
-        "y": 64.0262,
-        "w": 37.4349,
-        "h": 31.9041
+        "x": 1.0417,
+        "y": 64.4985,
+        "w": 40.9505,
+        "h": 22.8198
       },
       "item": {
-        "src": "assets/room/wood_chest.webp?v=2166a12e10",
-        "width": 405,
-        "height": 720
+        "src": "assets/room/wood_chest.webp?v=fd03212695",
+        "width": 495,
+        "height": 630
       },
       "shadow": {
-        "src": "assets/room/wood_chest_shadow.webp?v=0b4a5a6b9e",
-        "width": 405,
-        "height": 720
+        "src": "assets/room/wood_chest_shadow.webp?v=ca2f96aaaf",
+        "width": 495,
+        "height": 630
       },
-      "glow": null
+      "glow": {
+        "src": "assets/room/wood_chest_glow.webp?v=14d21853be",
+        "width": 495,
+        "height": 630
+      }
     },
     "armchair": {
       "box": {

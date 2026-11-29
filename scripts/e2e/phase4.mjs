@@ -251,6 +251,59 @@ const thumbs = async (scopes) => {
   await evaluate('scrollTo(0, 0)')
   return r
 }
+/**
+ * カタログ・持ち物の1行の並び方（iPhone での確認 9・10・14）。行ごとに、
+ * - ボタンが行の枠からはみ出さない・ボタンの文字がボタンからはみ出さない
+ * - ボタンの文字が1行（oneLine のとき）
+ * - 文字どうし・文字と絵・文字とほかのボタンが重ならない
+ * を確かめ、問題のある行を返す
+ */
+const rowLayout = (scope, oneLine) => {
+  // 範囲（section）ごとに、その中の行
+  const rowsSelector = scope.split(',').map((x) => `${x.trim()} .catalog-item`).join(', ')
+  return evaluate(`(() => {
+    const hit = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1
+    const inside = (a, b) => a.left >= b.left - 0.5 && a.right <= b.right + 0.5 && a.top >= b.top - 0.5 && a.bottom <= b.bottom + 0.5
+    const textRects = (el) => {
+      const out = []
+      const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+      for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+        if (n.textContent.trim() === '') continue
+        const range = document.createRange()
+        range.selectNodeContents(n)
+        for (const r of range.getClientRects()) if (r.width > 0 && r.height > 0) out.push({ node: n, r })
+      }
+      return out
+    }
+    const rows = [...document.querySelectorAll(${JSON.stringify(rowsSelector)})]
+    const problems = []
+    for (const li of rows) {
+      const box = li.getBoundingClientRect()
+      const texts = textRects(li)
+      const buttons = [...li.querySelectorAll('.catalog-item__action button')]
+      const thumb = li.querySelector('.furniture-thumb').getBoundingClientRect()
+      const bad = []
+      for (const b of buttons) {
+        const br = b.getBoundingClientRect()
+        if (!inside(br, box)) bad.push('ボタンが枠の外：' + b.textContent)
+        const own = textRects(b)
+        if (own.some((t) => !inside(t.r, br))) bad.push('文字がボタンの外：' + b.textContent)
+        if (${oneLine} && new Set(own.map((t) => Math.round(t.r.top))).size > 1) bad.push('ボタンの文字が2行：' + b.textContent)
+        if (texts.some((t) => !b.contains(t.node) && hit(t.r, br))) bad.push('文字がボタンに重なる：' + b.textContent)
+      }
+      if (texts.some((t) => hit(t.r, thumb))) bad.push('文字が絵に重なる')
+      if (texts.some((t) => !inside(t.r, box))) bad.push('文字が枠の外')
+      for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length; j++) {
+        // ふりがな（rt）と、その下の韓国語は、行の高さが接するように組んであるので比べない
+        const ruby = texts[i].node.parentElement.closest('ruby')
+        if (ruby !== null && ruby.contains(texts[j].node)) continue
+        if (texts[i].node !== texts[j].node && hit(texts[i].r, texts[j].r)) bad.push('文字が重なる：' + texts[i].node.textContent.trim() + ' / ' + texts[j].node.textContent.trim())
+      }
+      if (bad.length > 0) problems.push(li.dataset.id + '：' + [...new Set(bad)].join('、'))
+    }
+    return { rows: rows.length, problems, width: innerWidth, overflowX: document.documentElement.scrollWidth > innerWidth }
+  })()`)
+}
 const near = (rect, want) => rect !== null && Math.abs(rect.x - want.x) < 0.6 && Math.abs(rect.y - want.y) < 0.6 && Math.abs(rect.w - want.w) < 0.6 && Math.abs(rect.h - want.h) < 0.6
 const assetManifest = JSON.parse(readFileSync('src/data/assets/manifest.json', 'utf8'))
 /** 部屋に描き込んで切り出した家具か（docs/PHASE4_HOME_PLAN.md 2-6） */
@@ -457,6 +510,37 @@ for (const [W, H] of [
   check(`${P} スタンプカード：節目のごほうびに、節目専用の家具を出す`, ms3.includes(`7個：コイン 50 と 家具「${name('furniture_018')}」`) && ms3.includes(`30個：コイン 120 と 家具「${name('furniture_019')}」`), ms3)
   await click('戻る')
   await sleep(200)
+
+  // カタログ・持ち物の並び方（iPhone での確認 9・10・14）：コインが足りない行・名前の長い行・買える行で、
+  // ボタンが枠からはみ出さず、文字が重ならず、ボタンの文字が折れない。スマホ幅では、Safari で文字を大きくしたとき（見える幅が狭くなる）も確かめる
+  await freshStart({
+    settings: { ...FAST_SETTINGS, lastExportAt: new Date().toISOString() },
+    save: settled({ stats: { xp: 500, coins: 150, levelShown: 4 }, home: { owned: { furniture_001: { at: old }, furniture_002: { at: old }, furniture_018: { at: old }, furniture_011: { at: old } }, placement: { wall_left: 'furniture_018' } } }),
+  })
+  await b.continueToHome()
+  await sleep(300)
+  await click('部屋を飾る（家具）')
+  await sleep(300)
+  // 文字の大きさ：100%・150%・175%・200%（幅375の端末で、見える幅 375・250・214・187）。200% はボタンが1行に入らないので、ボタンの中で折ればよい
+  const zooms = W === 375 ? [[1, true], [1.5, true], [1.75, true], [2, false]] : [[1, true]]
+  for (const [z, oneLine] of zooms) {
+    const Z = z === 1 ? P : `${P}（文字の大きさ ${z * 100}%）`
+    if (z !== 1) await viewport(Math.round(W / z), Math.round(H / z), true)
+    await click('カタログ')
+    await sleep(200)
+    const cat = await rowLayout('section[aria-label="カタログ"], section[aria-label="節目のごほうびの家具"]', oneLine)
+    const catText = await evaluate(`document.querySelector('li[data-id="furniture_017"]')?.innerText ?? ''`)
+    check(
+      `${Z} カタログの並び方：21行とも、ボタンが枠からはみ出さず、文字が重ならない${oneLine ? '。ボタンの文字は1行' : '（ボタンの文字はボタンの中で折る）'}`,
+      cat.rows === 21 && cat.problems.length === 0 && !cat.overflowX && (z !== 1 || W !== 375 || catText.includes('ラグ・180 コイン') && catText.includes('コインが、あと 30 枚 足りません')),
+      JSON.stringify(cat),
+    )
+    await click('持ち物')
+    await sleep(200)
+    const own = await rowLayout('section[aria-label="持ち物"]', oneLine)
+    check(`${Z} 持ち物の並び方：4行とも、文字が重ならず、枠からはみ出さない`, own.rows === 4 && own.problems.length === 0 && !own.overflowX, JSON.stringify(own))
+    if (z !== 1) await viewport(W, H, W < 600)
+  }
 }
 
 // ---------- PWA：manifest と Service Worker ----------

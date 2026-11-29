@@ -4083,19 +4083,15 @@ body:has(.audio-debug) {
   list-style: none;
 }
 
-.catalog-item .catalog-item__trial {
-  align-self: flex-start;
-  margin-top: 4px;
-  padding-inline: 12px;
-  font-size: 0.85rem;
-}
-
+/*
+ * カタログ・持ち物の1行：左に小さな絵、右に名前・韓国語の名前・説明・買えるか（それぞれ別の行）。
+ * ボタンは行の下に、行の幅いっぱいに並べる。2つが1行に入らなければ、ボタンごとに次の行へ（ボタンの文字は折らない）
+ */
 .catalog-item {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px 12px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 8px 12px;
   padding: 10px 12px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
@@ -4104,9 +4100,47 @@ body:has(.audio-debug) {
 
 .catalog-item__body {
   display: grid;
-  flex: 1 1 0;
   gap: 2px;
   min-width: 0;
+}
+
+.catalog-item__action {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.catalog-item__action .button {
+  flex: 1 1 auto;
+  padding-inline: 12px;
+  white-space: nowrap;
+}
+
+/* 幅が狭いとき（Safari で文字を大きくしたときなど）は、絵を上に出し、名前・説明を行の幅いっぱいに使う */
+@media (max-width: 319px) {
+  .catalog-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .catalog-item__action .button {
+    padding-inline: 8px;
+    font-size: 0.9rem;
+  }
+}
+
+/* さらに狭い（幅375の端末で文字の大きさ 200% など）と1行に入らないので、そのときだけボタンの中で折る（ボタンの外にはみ出させない） */
+@media (max-width: 209px) {
+  .catalog-item__action .button {
+    white-space: normal;
+  }
+}
+
+/* 「180 コイン」などは途中で折らない */
+.catalog-item__price {
+  white-space: nowrap;
 }
 
 /* 家具の小さな絵（カタログは 64px、持ち物は 88px。docs/PHASE4_HOME_PLAN.md 2-6） */
@@ -4165,6 +4199,7 @@ body:has(.audio-debug) {
 
 .furniture__korean {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
 }

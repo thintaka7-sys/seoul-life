@@ -15,13 +15,15 @@
     "slots": {
       "wall_left": { "guide": [0, 18, 15, 50], "limit": [0, 10, 16, 55], "search": [0, 4, 26, 60], "overlaps": ["window"] },
       "wall_right": { "guide": [77, 13, 96, 38], "limit": [76, 6, 98, 42], "search": [68, 2, 100, 52], "overlaps": ["window"] },
-      "window": { "guide": [68, 29, 95, 60], "limit": [62, 29, 95, 64], "search": [55, 20, 100, 82] },
+      "window": { "guide": [68, 39, 95, 60], "limit": [62, 29, 95, 64], "search": [55, 20, 100, 82] },
       "floor_left": { "guide": [0, 56, 48, 100], "limit": [0, 56, 48, 100], "search": [0, 44, 64, 100] },
       "floor_right": { "guide": [72, 76, 100, 100], "limit": [50, 64, 100, 100], "search": [40, 50, 100, 100] },
       "rug": { "guide": [26, 58, 99, 95], "limit": [0, 55, 100, 100], "search": [0, 45, 100, 100], "bottom": true }
     },
     "params": { "shift": 2, "noise": 12, "seed": 35, "minArea": 600, "line": 28, "feather": 1.2, "enclosed": 0.6, "smallHole": 300, "lightSmooth": 0.05, "foreign": 0.6, "shadowSaturate": 0.5, "glowSaturate": 0.5 },
-    "items": {}
+    "items": {
+      "wood_chest": { "smallHole": 40000 }
+    }
   },
   "characters": [
     {
