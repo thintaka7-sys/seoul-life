@@ -18,7 +18,6 @@ const item = (id: string, slot: string, price: number | null, level: number | nu
   level,
   milestone,
   image: id.replace('furniture', 'img'),
-  size: 0.5,
   vocab: null,
   reviewed: false,
 })

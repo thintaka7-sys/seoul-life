@@ -215,12 +215,19 @@ describe('切り出しの道具', () => {
 describe('切り出しの設定（assets.config.json の roomCut）', () => {
   const raw = JSON.parse(readFileSync('scripts/assets/assets.config.json', 'utf8')) as Record<string, unknown>
   const config = parseAssetConfig(raw)
-  const balance = JSON.parse(readFileSync('src/data/game/balance.json', 'utf8')) as { room: { slots: { id: string; kind: string; layer: number }[] } }
+  const balance = JSON.parse(readFileSync('src/data/game/balance.json', 'utf8')) as { room: { slots: { id: string; kind: string; x: number; y: number; layer: number }[] } }
   const roomCut = raw['roomCut'] as Record<string, unknown> & { slots: Record<string, unknown> }
 
   it('部屋の6か所すべてに範囲があり、ラグの場所だけが、いちばん下に敷く物', () => {
     expect(Object.keys(config.roomCut.slots).sort()).toEqual(balance.room.slots.map((s) => s.id).sort())
     for (const s of balance.room.slots) expect(config.roomCut.slots[s.id]?.bottom).toBe(s.kind === 'rug')
+  })
+
+  it('部屋に描き込んだ絵がまだない家具の仮の絵（balance.json の場所の x・y）は、その場所の目安の範囲の中', () => {
+    for (const s of balance.room.slots) {
+      const guide = config.roomCut.slots[s.id]?.guide
+      expect(guide !== undefined && s.x > guide[0] && s.x < guide[2] && s.y > guide[1] && s.y < guide[3], s.id).toBe(true)
+    }
   })
 
   it('ラグでない場所どうしの限界は重ならない（重なってよい場所を除く。重なる設定は止める）', () => {

@@ -3849,62 +3849,6 @@ body:has(.audio-debug) {
   object-fit: cover;
 }
 
-/* 置いた家具（大きさと位置は RoomScene が決める）。中に、影・家具の絵・色をのせる層を重ねる */
-.room .room__piece {
-  position: absolute;
-  pointer-events: none;
-}
-
-.room .room__item {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-/* 壁の物：壁に落ちる、ごく薄い影 */
-.room .room__piece--wall .room__item {
-  filter: drop-shadow(0.11cqw 0.32cqw 0.32cqw rgb(60 40 25 / 0.35));
-}
-
-/* ラグ：ふちに沿って、ごく薄い影 */
-.room .room__piece--rug .room__item {
-  filter: drop-shadow(0 0.16cqw 0.21cqw rgb(70 44 24 / 0.36));
-}
-
-/* その場所の光の色・窓からの光の向きを、家具の形のところだけにのせる */
-.room .room__tone {
-  position: absolute;
-  inset: 0;
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-}
-
-.room .room__tone--tint {
-  mix-blend-mode: multiply;
-}
-
-.room .room__tone--light {
-  mix-blend-mode: soft-light;
-}
-
-/* 床の物の影（床に触れる影と、手前へ落ちる薄い影） */
-.room .room__shadow {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  border-radius: 50%;
-}
-
-.room .room__shadow--contact {
-  filter: blur(0.4cqw);
-}
-
-.room .room__shadow--cast {
-  filter: blur(0.67cqw);
-}
-
 /* 部屋に描き込んで切り出した家具（docs/PHASE4_HOME_PLAN.md 2-6）：影（乗算）→ 家具 → 光（スクリーン）を、部屋の絵に直接重ねる。
    入れ物（.room__cut）は箱を作らない（重ねる層が部屋の絵と混ざるように） */
 .room .room__cut {
@@ -3927,16 +3871,10 @@ body:has(.audio-debug) {
   mix-blend-mode: screen;
 }
 
-/* 家具より手前にある物（ベッドなど）：部屋の絵の同じ所を、家具の上に描き直す */
-.room .room__occluder {
-  position: absolute;
-  inset: 0;
-  background-size: 100% 100%;
-  pointer-events: none;
-}
-
-/* 家具の絵が届くまでの仮の絵 */
+/* 部屋に描き込んだ絵（room_〜）が届くまでの仮の絵（場所の真ん中に出す） */
 .room .room__placeholder {
+  position: absolute;
+  pointer-events: none;
   display: flex;
   align-items: center;
   justify-content: center;

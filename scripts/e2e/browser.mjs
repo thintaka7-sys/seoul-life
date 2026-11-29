@@ -3,7 +3,7 @@
 // 追加のパッケージは使わない（Node 22 以降の組み込みの fetch と WebSocket だけを使う）。
 // 使い方は scripts/e2e/README.md。
 
-import { spawn } from 'node:child_process'
+import { spawn, spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
@@ -67,6 +67,26 @@ export function saveAtHome(patch = {}) {
 }
 
 /**
+ * ブラウザを、中で動いている処理（描画・GPU など）ごと止める。
+ * Windows の Edge は、起動した処理がすぐに別の処理へ引き継いで終わるので、起動した処理を止めても残る。
+ * 残ると作業フォルダ（profile）を使い続けて、次の e2e がフォルダを消せなくなる。
+ * そこで、この e2e の作業フォルダを使っている処理だけを止める（ふだん使いのブラウザは止めない）
+ */
+function killBrowser(child, profileDir) {
+  if (process.platform !== 'win32') {
+    if (child !== null && child.exitCode === null && child.signalCode === null) child.kill()
+    return
+  }
+  // 止めてから、終わりきるまで待つ（最大10秒）
+  const script = [
+    "function Find-E2E { Get-CimInstance Win32_Process -Filter \"Name='msedge.exe' OR Name='chrome.exe'\" | Where-Object { $_.CommandLine -and $_.CommandLine.Contains($env:E2E_PROFILE_DIR) } }",
+    'Find-E2E | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }',
+    'for ($i = 0; $i -lt 40 -and @(Find-E2E).Count -gt 0; $i++) { Start-Sleep -Milliseconds 250 }',
+  ].join('; ')
+  spawnSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', script], { stdio: 'ignore', env: { ...process.env, E2E_PROFILE_DIR: profileDir } })
+}
+
+/**
  * ブラウザを開き、確認に使う関数をまとめて返す。
  * @param {string} name 出力フォルダの名前（e2e-output/<name>/ にスクリーンショットを書き出す）
  */
@@ -79,7 +99,17 @@ export async function openBrowser(name) {
   const outDir = resolve('e2e-output', name)
   mkdirSync(outDir, { recursive: true })
   const profileDir = join(outDir, 'profile')
-  rmSync(profileDir, { recursive: true, force: true })
+  // 前の e2e のブラウザが（途中で止まるなどして）残っていたら止める。終わったばかりで、まだファイルを使っていることもあるので、少し待って消し直す
+  killBrowser(null, profileDir)
+  for (let i = 0; ; i++) {
+    try {
+      rmSync(profileDir, { recursive: true, force: true })
+      break
+    } catch (e) {
+      if (i >= 10) throw e
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 500)
+    }
+  }
 
   const exe = BROWSER_CANDIDATES.find((p) => existsSync(p))
   if (exe === undefined) throw new Error('Edge か Chrome が見つかりません。環境変数 E2E_BROWSER に実行ファイルの場所を入れてください')
@@ -88,7 +118,7 @@ export async function openBrowser(name) {
     // スマホと同じく、利用者の操作の前には音を出させない（効果音の確認のため。BUG-002）
     '--autoplay-policy=user-gesture-required', 'about:blank'], { stdio: 'ignore' })
   // 途中でエラーになっても、ブラウザを残さない
-  process.on('exit', () => browser.kill())
+  process.on('exit', () => killBrowser(browser, profileDir))
 
   let target
   for (let i = 0; i < 100 && !target; i++) {
@@ -257,14 +287,16 @@ export async function openBrowser(name) {
   }
 
   /** 結果を表示してブラウザを閉じる。NG かコンソールの問題があれば終了コード 1 */
-  function finish() {
+  async function finish() {
     for (const [label, ok, detail] of results) console.log(`${ok ? 'OK' : 'NG'}  ${label}${detail ? '  ' + detail : ''}`)
     const passed = results.filter((r) => r[1]).length
     console.log(`\n${passed}/${results.length} OK`)
     console.log(problems.length ? 'コンソール・通信の問題:\n' + problems.join('\n') : 'コンソールのエラー・警告、通信の失敗: なし')
     console.log(`スクリーンショット: ${outDir}`)
+    // まずブラウザ自身に閉じてもらい（中の処理もまとめて終わる）、残った処理は止める
+    await Promise.race([send('Browser.close').catch(() => {}), sleep(3000)])
     ws.close()
-    browser.kill()
+    killBrowser(browser, profileDir)
     process.exit(passed === results.length && problems.length === 0 ? 0 : 1)
   }
 

@@ -7,7 +7,6 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { FAST_SETTINGS, SAVE_VERSION, openBrowser, saveAtHome, sleep } from './browser.mjs'
-import { furnitureRect as layoutRect } from '../../src/game/home/layout.ts'
 
 const b = await openBrowser('phase4')
 const { send, evaluate, check, click, freshStart, viewport, load, reload, url, outDir, shot, layoutCheck, mainText } = b
@@ -238,15 +237,17 @@ const assetManifest = JSON.parse(readFileSync('src/data/assets/manifest.json', '
 const isCut = (id) => assetManifest.roomFurniture?.[furnitureData.find((x) => x.id === id).image] !== undefined
 /**
  * 家具を置く位置と大きさ（%）。切り出した家具は、切り出した範囲（manifest.json）。
- * ほかは本当の幅・奥行き・絵の縦横の比から（src/game/home/layout.ts と同じ計算）
+ * まだない家具は、場所の (x, y) を中心にした仮の絵（幅 9% の正方形。src/components/scene/RoomScene.tsx と同じ）
  */
 const expectedRect = (id) => {
   const f = furnitureData.find((x) => x.id === id)
   const cut = assetManifest.roomFurniture?.[f.image]
   if (cut !== undefined) return cut.box
-  const img = assetManifest.furniture[f.image]
+  const slot = room.slots.find((s) => s.id === f.slot)
   const bg = assetManifest.backgrounds.home
-  return layoutRect(room.slots.find((s) => s.id === f.slot), f, img === undefined ? 1 : img.height / img.width, room, bg.height / bg.width)
+  const w = 9
+  const h = w / (bg.height / bg.width)
+  return { x: slot.x - w / 2, y: slot.y - h / 2, w, h }
 }
 
 for (const [W, H] of [
@@ -355,12 +356,12 @@ for (const [W, H] of [
   await sleep(200)
   saved = await b.saved()
   check(`${P} 飾る：壁（左）をポスターに置き換え、部屋の絵に出す`, saved?.home.placement.wall_left === 'furniture_002' && (await evaluate(`!!document.querySelector('.room-view [data-furniture="furniture_002"]') && !document.querySelector('.room-view [data-furniture="furniture_001"]')`)))
-  check(`${P} 飾る：家具は決まった位置・大きさ（本当の幅・奥行き）に出る`, near(await furnitureRect('.room-view', 'furniture_002'), expectedRect('furniture_002')), JSON.stringify([await furnitureRect('.room-view', 'furniture_002'), expectedRect('furniture_002')]))
+  check(`${P} 飾る：家具は、部屋に描き込んだ絵の位置・大きさに出る`, near(await furnitureRect('.room-view', 'furniture_002'), expectedRect('furniture_002')), JSON.stringify([await furnitureRect('.room-view', 'furniture_002'), expectedRect('furniture_002')]))
   check(
-    `${P} 飾る：切り出した家具は、影を乗算・光をスクリーンで重ね、ほかの家具には、その場所の部屋の色と光の向きをのせる`,
+    `${P} 飾る：切り出した家具は、影を乗算・光をスクリーンで重ねる（絵がまだない家具は仮の絵）`,
     await evaluate(`[...document.querySelectorAll('.room-view [data-furniture]')].every((p) => p.classList.contains('room__cut')
       ? !!p.querySelector('.room__item') && [...p.querySelectorAll('.room__layer--shadow')].every((l) => getComputedStyle(l).mixBlendMode === 'multiply') && [...p.querySelectorAll('.room__layer--glow')].every((l) => getComputedStyle(l).mixBlendMode === 'screen')
-      : !!p.querySelector('.room__tone--tint') && !!p.querySelector('.room__tone--light'))`),
+      : p.classList.contains('room__placeholder'))`),
   )
   await click('何も置かない')
   await sleep(200)
@@ -388,8 +389,8 @@ for (const [W, H] of [
   check(`${P} 自宅の背景：部屋の絵は切り取らずに全体を見せる（上にそろえ、左右の中央）`, fit?.inside === true && fit?.top === true && fit?.centered === true && fit?.fills === true, JSON.stringify(fit))
   check(`${P} 自宅の背景：置いた家具（壁かけ時計）が、部屋を飾る画面と同じ位置に重なる`, near(await furnitureRect('.backdrop__room', 'furniture_001'), expectedRect('furniture_001')), JSON.stringify(await furnitureRect('.backdrop__room', 'furniture_001')))
   check(
-    `${P} 自宅の背景：床の家具（クッション）に影（切り出した家具は描き込まれた影、ほかは床に触れる影）`,
-    await evaluate(`!!document.querySelector('.backdrop__room [data-furniture="furniture_013"] ${isCut('furniture_013') ? '.room__layer--shadow' : '.room__shadow--contact'}')`),
+    `${P} 自宅の背景：床の家具（クッション）に、描き込まれた影（乗算）`,
+    isCut('furniture_013') && (await evaluate(`getComputedStyle(document.querySelector('.backdrop__room [data-furniture="furniture_013"] .room__layer--shadow')).mixBlendMode === 'multiply'`)),
   )
   if (W === 375) await shot('375-12-home-with-furniture')
 
@@ -405,17 +406,10 @@ for (const [W, H] of [
   await click(titles.find((s) => s.id === 'story_004').titleJa)
   await sleep(500)
   check(`${P} おはなし（story_004）の自宅の場面にも、置いた家具（ラグ）を重ねる`, await evaluate(`!!document.querySelector('.backdrop__room [data-furniture="furniture_016"]')`))
-  if (isCut('furniture_016')) {
-    check(
-      `${P} ラグ（切り出した家具）は、ベッドとローテーブルの下に描き込まれているので、手前の物を描き直さない`,
-      await evaluate(`!!document.querySelector('.backdrop__room [data-furniture="furniture_016"] .room__item') && !document.querySelector('.backdrop__room [data-occluder]')`),
-    )
-  } else {
-    check(
-      `${P} ラグはベッドとローテーブルの下に入る（手前の物を、ラグの上に描き直す）`,
-      await evaluate(`(() => { const rug = document.querySelector('.backdrop__room [data-furniture="furniture_016"]'); const bed = document.querySelector('.backdrop__room [data-occluder="bed"]'); const table = document.querySelector('.backdrop__room [data-occluder="table"]'); return !!rug && !!bed && !!table && Number(getComputedStyle(bed).zIndex) > Number(getComputedStyle(rug).zIndex) })()`),
-    )
-  }
+  check(
+    `${P} ラグ（切り出した家具）は、ベッドとローテーブルの下に描き込まれた絵をそのまま重ねる`,
+    isCut('furniture_016') && (await evaluate(`!!document.querySelector('.backdrop__room [data-furniture="furniture_016"] .room__item')`)),
+  )
   await load(url)
   await b.continueToHome()
   await click('おはなしのアルバム')
