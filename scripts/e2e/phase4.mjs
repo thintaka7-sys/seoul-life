@@ -546,6 +546,40 @@ for (const [W, H] of [
 // ---------- PWA：manifest と Service Worker ----------
 await viewport(375, 800, true)
 await freshStart({ settings: FAST_SETTINGS, save: PLAYED })
+
+// 初めて開いたとき（プライベートタブと同じ。Service Worker も保存もない）：ゲーム全体の保存（登録）は、最初の画面が出終わってから始める。
+// 登録した時点の画面のようすを記録する（navigator.serviceWorker.register を包む）
+await send('Page.addScriptToEvaluateOnNewDocument', {
+  source: `(() => {
+    const sw = navigator.serviceWorker
+    if (!sw) return
+    const register = sw.register.bind(sw)
+    sw.register = (...args) => {
+      window.__swRegister = { onTitle: !!document.querySelector('.screen--title'), home: !!document.querySelector('.backdrop__room, .backdrop__sharp'), imagesDone: [...document.images].every((i) => i.complete || i.loading === 'lazy'), loaded: document.readyState === 'complete', t: Math.round(performance.now()) }
+      return register(...args)
+    }
+  })()`,
+})
+await evaluate(`(async () => { for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); for (const k of await caches.keys()) await caches.delete(k); return true })()`)
+await reload()
+await sleep(4000)
+const firstTitle = await evaluate(`(async () => ({ controller: !!navigator.serviceWorker.controller, reg: !!(await navigator.serviceWorker.getRegistration()), called: window.__swRegister ?? null, caches: (await caches.keys()).length }))()`)
+check('PWA：初めて開いたとき、タイトル画面の間は、ゲーム全体の保存を始めない', !firstTitle.controller && !firstTitle.reg && firstTitle.called === null && firstTitle.caches === 0, JSON.stringify(firstTitle))
+await b.continueToHome()
+let firstCall = null
+for (let i = 0; i < 80 && firstCall === null; i++) {
+  await sleep(250)
+  firstCall = await evaluate(`window.__swRegister ?? null`)
+}
+check('PWA：初めて開いたとき、「つづきから」の自宅の絵が読み込み終わってから、ゲーム全体の保存を始める', firstCall !== null && !firstCall.onTitle && firstCall.home && firstCall.imagesDone && firstCall.loaded, JSON.stringify(firstCall))
+await evaluate(`Promise.race([navigator.serviceWorker.ready.then(() => true), new Promise((r) => setTimeout(() => r(false), 60000))])`)
+await reload()
+let againCall = null
+for (let i = 0; i < 40 && againCall === null; i++) {
+  await sleep(250)
+  againCall = await evaluate(`window.__swRegister ?? null`)
+}
+check('PWA：前に開いたことがあれば、タイトル画面ですぐ登録する（新しい版に気づくため）', againCall !== null && againCall.onTitle && (await evaluate(`navigator.serviceWorker.controller !== null`)), JSON.stringify(againCall))
 const manifest = await evaluate(`(async () => { const l = document.querySelector('link[rel="manifest"]'); if (!l) return null; return await (await fetch(l.href)).json() })()`)
 check(
   'PWA：manifest（名前「서울에서 살기」・standalone・縦向き・/seoul-life/ の範囲・アイコン3つ）',

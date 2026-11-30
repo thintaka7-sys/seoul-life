@@ -97,6 +97,29 @@ export function newVersionActivated(reload: (at: Exclude<UpdatePoint, 'busy'>) =
   runPendingReload()
 }
 
+/** 今の画面（register.ts が、ゲーム全体の保存を始めてよいかの判断に使う） */
+export function getUpdatePoint(): UpdatePoint {
+  return point
+}
+
+/** 初めて開いたとき、ゲーム全体の保存を始めるまでに、画面の絵が読み込み終わってから待つ時間 */
+export const PRECACHE_QUIET_MS = 3000
+/** タイトル画面のままでも、開いてからこれだけたったら保存を始める */
+export const PRECACHE_TITLE_WAIT_MS = 60000
+/** 絵の読み込みが続いていても、開いてからこれだけたったら保存を始める（オフラインで遊べるように） */
+export const PRECACHE_MAX_WAIT_MS = 120000
+
+/**
+ * 初めて開いたとき（Service Worker がまだない）に、ゲーム全体（約4.4MB）の保存を始めてよいか。
+ * 最初の画面の絵と回線を取り合わないように、タイトル画面を離れ（「つづきから」の自宅など）、その画面の絵が読み込み終わってから
+ * 少し待って始める。タイトル画面のままなら、しばらくしてから始める（2026-11-30。プライベートタブで最初の表示が遅かったため）
+ */
+export function readyToPrecache(s: { point: UpdatePoint; sinceStartMs: number; imagesQuietMs: number }): boolean {
+  if (s.sinceStartMs >= PRECACHE_MAX_WAIT_MS) return true
+  if (s.imagesQuietMs < PRECACHE_QUIET_MS) return false
+  return s.point !== 'title' || s.sinceStartMs >= PRECACHE_TITLE_WAIT_MS
+}
+
 /** 今の画面を知らせる（App から、画面が変わるたびに） */
 export function setUpdatePoint(next: UpdatePoint): void {
   point = next

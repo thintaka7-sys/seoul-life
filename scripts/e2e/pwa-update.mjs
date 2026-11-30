@@ -85,7 +85,17 @@ const cachedUrls = () =>
     return out
   })()`)
 /** 新しい版があるかを確かめる（画面に戻ったとき・1時間ごとと同じ）。待たない（読み直しで、ページが入れ替わることがある） */
-const checkUpdate = () => evaluate(`void navigator.serviceWorker.getRegistration().then((r) => r?.update()); true`)
+/** 自宅へ。タイトル画面なら「つづきから」を押す（新しい版に切り替えた直後は、自分で自宅に戻っていることがある） */
+async function toHome() {
+  for (let i = 0; i < 40; i++) {
+    const at = await evaluate(`document.querySelector('.screen--title .menu button') ? 'title' : document.querySelector('.backdrop__room .room__bg') ? 'home' : ''`).catch(() => '')
+    if (at === 'title') return b.continueToHome()
+    if (at === 'home') return
+    await sleep(250)
+  }
+  return b.continueToHome()
+}
+const checkUpdate =() => evaluate(`void navigator.serviceWorker.getRegistration().then((r) => r?.update()); true`)
 /** ページを読み直したか（読み直す前に印を付けておき、消えたら読み直した） */
 const mark = () => evaluate(`window.__e2eMark = 1; true`)
 const marked = async () => {
@@ -132,6 +142,7 @@ await shot('a1-prev-home')
 // サーバーを新しい版にする（公開した）。画面に戻ったときと同じく、新しい版があるか確かめる
 await serve(nextDir)
 const ctl0 = await controllerId()
+await mark()
 await checkUpdate()
 let switched = false
 for (let i = 0; i < 160 && !switched; i++) {
@@ -141,9 +152,18 @@ for (let i = 0; i < 160 && !switched; i++) {
 }
 check('A 新しい版を受け取ると、新しい版の Service Worker がすぐに受け持ち、前の版の保存を消す（押さなくてよい）', switched, JSON.stringify({ ctl0, now: await controllerId().catch(() => '') }))
 
+// 前の版が 85c28e8 以降なら、前の版のページが自分で読み直して自宅に戻る。それが終わるのを待ってから開き直す（取り合わないように）
+const reloadedA = await waitReloaded(8000)
+if (readFileSync(join(prevDir, prevBundle)).includes('新しい版に切り替えました')) {
+  const homeA = await evaluate(`({ home: !!document.querySelector('.backdrop__room'), title: !!document.querySelector('.screen--title'), notice: document.querySelector('.update-notice')?.textContent ?? '' })`).catch(() => null)
+  check('A 前の版（85c28e8 以降）のページは、自宅で押さなくても新しい版に読み直し、自宅から続けて「新しい版に切り替えました」を出す', reloadedA && homeA?.home && !homeA.title && homeA.notice.includes('新しい版に切り替えました'), JSON.stringify({ reloadedA, homeA }))
+  const bundleA = await bundle()
+  check('A 読み直した後：ゲーム本体は新しい版', bundleA === nextBundle, JSON.stringify({ bundleA, nextBundle }))
+  await shot('a1b-prev-auto-reload')
+}
 // 開き直す（iPhone で Safari に戻る・タブを開き直すのと同じ）
 await load()
-await b.continueToHome()
+await toHome()
 await sleep(500)
 const a2 = { bundle: await bundle(), shelf: await furnitureImage('furniture_009'), chest: await furnitureImage('furniture_010') }
 const nextManifest = JSON.parse(readFileSync('src/data/assets/manifest.json', 'utf8')).roomFurniture
@@ -193,7 +213,9 @@ function variant(name, shelfBytes) {
   writeFileSync(join(dir, 'sw.js'), next)
   return dir
 }
-const v2 = variant('v2', readFileSync(join(prevDir, SHELF)))
+// v2 の本棚は前の版の絵。前の版と新しい版で本棚の絵が同じなら、ほかの絵（本棚の影）を使う（中身が変わらないと、新しい版にならない）
+const prevShelf = readFileSync(join(prevDir, SHELF))
+const v2 = variant('v2', prevShelf.equals(readFileSync(join(nextDir, SHELF))) ? readFileSync(join(nextDir, 'assets/room/tall_bookshelf_shadow.webp')) : prevShelf)
 const v3 = variant('v3', readFileSync(join(nextDir, 'assets/room/wood_chest_shadow.webp')))
 
 // B1. 自宅（読み直してよい画面）で新しい版が届く → 自動で読み直し、自宅から続ける

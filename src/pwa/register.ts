@@ -3,9 +3,11 @@
 // - Service Worker は、新しい版を受け取ったらすぐに受け持つ（vite.config.ts の registerType: 'autoUpdate'）。古い版の保存は消す
 // - ページは、新しい版が受け持ったら読み直す。会話・おはなし・レッスン・テストなどの途中なら、終わるまで待つ（pwaState.ts）
 // 新しい版があるかは、起動時・画面に戻ったとき・1時間ごとに確かめる（ホーム画面のアプリは、開き直さずに使い続けることが多いため）。
+// 初めて開いたとき（Service Worker がまだない。プライベートタブも）は、最初の画面が出終わってから登録する（ゲーム全体の保存と、
+// 最初の画面の絵が回線を取り合わないように。pwaState.ts の readyToPrecache）。前に開いたことがあれば、新しい版に気づけるようすぐに登録する。
 
 import { registerSW } from 'virtual:pwa-register'
-import { newVersionActivated, setInstallPrompt, setUpdated, type InstallPromptEvent, type UpdatedMark } from './pwaState'
+import { getUpdatePoint, newVersionActivated, readyToPrecache, setInstallPrompt, setUpdated, type InstallPromptEvent, type UpdatedMark } from './pwaState'
 
 const CHECK_INTERVAL_MS = 60 * 60 * 1000
 /** 読み直した後のページに「新しい版に切り替えた」を渡す（sessionStorage） */
@@ -32,7 +34,28 @@ export function initPwa(): void {
   })
   window.addEventListener('appinstalled', () => setInstallPrompt(null))
   if (!('serviceWorker' in navigator)) return
+  if (navigator.serviceWorker.controller !== null) register()
+  else void firstScreenDone().then(register)
+}
 
+/** 最初の画面が出終わるまで待つ（画面の絵がすべて読み込み終わり、しばらく新しい絵がないこと。見えるまで読み込まない絵は数えない） */
+function firstScreenDone(): Promise<void> {
+  const start = performance.now()
+  let quietSince: number | null = null
+  return new Promise((resolve) => {
+    const tick = () => {
+      const now = performance.now()
+      const settled = document.readyState === 'complete' && Array.from(document.images).every((img) => img.complete || img.loading === 'lazy')
+      if (!settled) quietSince = null
+      else quietSince ??= now
+      if (readyToPrecache({ point: getUpdatePoint(), sinceStartMs: now - start, imagesQuietMs: quietSince === null ? 0 : now - quietSince })) resolve()
+      else window.setTimeout(tick, 250)
+    }
+    tick()
+  })
+}
+
+function register(): void {
   registerSW({
     // 新しい版が受け持った（読み直さないと、古いゲーム本体のまま新しい絵を読むことがある）
     onNeedReload() {

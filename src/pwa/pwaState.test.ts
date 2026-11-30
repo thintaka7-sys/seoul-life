@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { getPwaState, installGuide, isIos, newVersionActivated, promptInstall, resetPwaStateForTest, setInstallPrompt, setUpdated, setUpdatePoint, subscribePwa, takeResume, type InstallPromptEvent } from './pwaState'
+import { getPwaState, installGuide, isIos, newVersionActivated, PRECACHE_MAX_WAIT_MS, PRECACHE_QUIET_MS, PRECACHE_TITLE_WAIT_MS, readyToPrecache, promptInstall, resetPwaStateForTest, setInstallPrompt, setUpdated, setUpdatePoint, subscribePwa, takeResume, type InstallPromptEvent } from './pwaState'
 
 const iphone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1'
 const android = 'Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Mobile Safari/537.36'
@@ -74,5 +74,21 @@ describe('新しい版と追加の確認', () => {
     expect(shown).toBe(1)
     expect(getPwaState().canPrompt).toBe(false)
     expect(await promptInstall()).toBe(false)
+  })
+})
+
+describe('初めて開いたときに、ゲーム全体の保存を始めるとき', () => {
+  it('タイトル画面を離れ、画面の絵が読み込み終わってから少し待って始める', () => {
+    expect(readyToPrecache({ point: 'title', sinceStartMs: 5000, imagesQuietMs: 5000 })).toBe(false)
+    expect(readyToPrecache({ point: 'safe', sinceStartMs: 5000, imagesQuietMs: 0 })).toBe(false)
+    expect(readyToPrecache({ point: 'safe', sinceStartMs: 5000, imagesQuietMs: PRECACHE_QUIET_MS - 1 })).toBe(false)
+    expect(readyToPrecache({ point: 'safe', sinceStartMs: 5000, imagesQuietMs: PRECACHE_QUIET_MS })).toBe(true)
+    expect(readyToPrecache({ point: 'busy', sinceStartMs: 5000, imagesQuietMs: PRECACHE_QUIET_MS })).toBe(true)
+  })
+
+  it('タイトル画面のままでも、しばらくしたら始める。絵の読み込みが続いていても、もっと待ったら始める', () => {
+    expect(readyToPrecache({ point: 'title', sinceStartMs: PRECACHE_TITLE_WAIT_MS, imagesQuietMs: PRECACHE_QUIET_MS })).toBe(true)
+    expect(readyToPrecache({ point: 'title', sinceStartMs: PRECACHE_TITLE_WAIT_MS, imagesQuietMs: 0 })).toBe(false)
+    expect(readyToPrecache({ point: 'safe', sinceStartMs: PRECACHE_MAX_WAIT_MS, imagesQuietMs: 0 })).toBe(true)
   })
 })
