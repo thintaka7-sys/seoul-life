@@ -3,7 +3,7 @@
 新しいチャットの Claude Code が、これを読めば続きから作業できるようにするためのメモです。
 仕様書（GAME_SPEC.md）・CLAUDE.md・docs/CONTENT_FORMAT.md に書いてあることは繰り返しません。それらに書いていない約束事、判断の理由、手順、注意点をまとめます。
 
-- 最終更新：2026-11-25（Phase 3 の完了時）
+- 最終更新：2026-11-30（Phase 4 の完了時）
 - 更新のきまり：Phase が完了したら（人間の承認後）、このファイルを更新してコミットする（CLAUDE.md）
 
 ---
@@ -12,15 +12,15 @@
 
 | 項目 | 内容 |
 |---|---|
-| 完了した Phase | Phase 0、1、1.5、2（2026-11-20 承認）、2.5（2026-11-21）、2.6（2026-11-22）、3（2026-11-25 承認。Antigravity の検証は合格・不具合なし、そのあと人間が iPhone で確認） |
-| 次の Phase | Phase 4「成長と自宅」。**計画を出し、承認されてから実装する**（5章） |
+| 完了した Phase | Phase 0、1、1.5、2（2026-11-20 承認）、2.5（2026-11-21）、2.6（2026-11-22）、3（2026-11-25 承認）、4（2026-11-30 承認。Antigravity の検証（2026-11-26）は合格・不具合なし。そのあと人間が iPhone で家具の見え方などを確かめ、直した） |
+| 次の Phase | Phase 5「第4章〜第10章と街の拡張」。**計画を出し、承認されてから実装する**（5章） |
 | 公開URL | https://thintaka7-sys.github.io/seoul-life/ （main に push すると GitHub Actions が検査・ビルド・公開する）。検索サイトには載せない（2章） |
 | 最新のコミット | このメモを更新したコミット（`git log -1` で確認） |
-| 画面に出しているバージョン | 「開発版（Phase 3）」（`src/app/gameInfo.ts` の `BUILD_LABEL`。**Phase ごとに変える。忘れると不具合として報告される**（BUG-006）） |
-| 単体テスト | 47ファイル・695件（すべて成功） |
-| ブラウザでの確認 | `scripts/e2e/` の8本（3章）。chapters 269件・phase3 112件・silent-mode 45件・phase2 91件・phase25 252件・phase26 106件・screens 23件・old-saves 14件、すべて成功（2026-11-25。phase25・phase26 は出る問題の形が毎回変わるので件数が少し動く）（各スクリプトの件数は `scripts/e2e/README.md`） |
-| QA_REPORT.md | BUG-001〜010 すべて再検証OK。Phase 3 は Antigravity の検証（2026-11-24）で合格・不具合なし。それより後の直し（マナーモード・メニュー・読み物）は、人間がスマホで確かめた |
-| セーブデータ | **v6**（`seoul-life:save`。v5 に、おはなしを見た記録 `progress.storiesSeen`・お知らせ `progress.notices`・見かけた単語 `learning.seen`・読み物 `learning.readings`・注文 `learning.orders`・形が変わる言葉 `learning.forms` を追加）。設定は **v6**（`seoul-life:settings`。v5 で BGM のオン・オフと音量・効果音の音量、v6 で `quietAfterVoiceInput`） |
+| 画面に出しているバージョン | 「開発版（Phase 4）」（`src/app/gameInfo.ts` の `BUILD_LABEL`。**Phase ごとに変える。忘れると不具合として報告される**（BUG-006）） |
+| 単体テスト | 55ファイル・855件（すべて成功） |
+| ブラウザでの確認 | `scripts/e2e/` の10本（3章）。chapters 269件・phase3 112件・silent-mode 45件・phase2 91件・phase25 254件・phase26 108件・phase4 182件・screens 23件・old-saves 22件、すべて成功。pwa-update は2つの build を渡す（85c28e8 以降の版からなら 18件）（2026-11-30。phase25・phase26 は出る問題の形が毎回変わるので件数が少し動く）（各スクリプトの件数は `scripts/e2e/README.md`） |
+| QA_REPORT.md | BUG-001〜010 すべて再検証OK。Phase 4 は Antigravity の検証（2026-11-26）で合格・不具合なし。それより後の直し（家具の作り方の変更・カタログの並び・新しい版の切り替え）は、人間が iPhone で確かめた |
+| セーブデータ | **v7**（`seoul-life:save`。v6 に、コイン・知らせ済みのレベル `stats.coins`・`stats.levelShown`、実績 `achievements`、自宅 `home.owned`・`home.placement`、スタンプの節目 `daily.rewards` を追加。`src/storage/saveData.ts` の `SaveDataV7`）。設定は **v7**（`seoul-life:settings`。v7 で最後に書き出した日時 `lastExportAt`） |
 
 **中身（第1〜3章）**
 - 章：`src/data/chapters/chapters.json`（第1章「韓国に到着」・第2章「自己紹介」・第3章「初めてのカフェ」）
@@ -30,6 +30,11 @@
 - 施設：自宅・カフェ（カフェは event_009 で開く）。マップにはほかの施設もあるが、まだ開かない
 - 画像：立ち絵（住人・店員・友人・先生）、背景（自宅・カフェ・玄関・空港・タクシーの中・家の前の道）、街のマップ、メニューの品物の絵、説明の図の絵（`public/assets/`）
 - 音：BGM 6曲（title・home・map・cafe・story・study）、場面の効果音6つ（`public/audio/`。素材の一覧は docs/SOUND_GUIDE.md）
+
+**中身（Phase 4 で足したもの）**
+- 家具21点（`src/data/furniture/furniture.json`。部屋の6か所に3〜4点ずつ。うち4点はスタンプの節目（7・30・50・100個）でもらう物）。家具の韓国語の名前は単語の教材（`src/data/vocabulary/home.json`）
+- 実績22個（`src/data/achievements/achievements.json`）。レベル・経験値・コイン・スタンプの節目の数値は `src/data/game/balance.json`
+- 画像：新しい部屋（`bg_home_room`）と、引っ越したばかりの部屋（`home_moving`。event_001 を終えるまで）、家具を描き込んだ部屋の絵から切り出した家具（`assets/room/`）、家具だけの小さな絵（`assets/fur/`）、アプリのアイコン（`npm run icons`）
 
 ---
 
@@ -168,6 +173,21 @@
 - 再生は `src/audio/speechPlayer.ts`。設定の「読み上げの確認」で、1.5倍以上長くなる最初の速さを選び、設定の `slowSpeech` に保存する（なければ「2回くり返す」）。**端末ごとの値なので、Phase 4 で設定を書き出すときは含めない。**
 - 1〜2音節の短い単語の「ゆっくり」は、間を1秒空けてもう1回読む。
 
+### 成長と自宅（Phase 4。GAME_SPEC 6-3・7章）
+- レベルは経験値から計算する（保存しない。`balance.json` の `levels`。表の先は1レベルごとに `stepAfter`）。保存するのは、レベルアップを知らせ済みのレベル（`stats.levelShown`）だけ。
+- v6 のセーブデータを v7 に移すときは、これまでの学習から、コイン・実績・スタンプの節目をさかのぼって付ける。そのときは1つずつ知らせず、自宅にお知らせを1回だけ出す。
+- 部屋は決まった6か所に1つずつ。買った家具は空いている場所に置く（置いてある物は置き換えない）。持ち物から置き換え・外しができる。
+- 「試しに置いてみる」は、セーブデータを変えない。レベルが足りない家具・節目専用の家具も置いて見せ、「Lv.○ で買えます」などを出す。そのまま「買う」で買って置ける。
+- 家具は、自宅の背景・部屋を飾る画面・おはなしの自宅の場面に同じ位置で重ねる。引っ越したばかりの部屋（`home_moving`。event_001 を終えるまで。story_003 も）には重ねない。
+- 家具の絵の作り方（部屋の絵に描き込んで、差から切り出す）と、場所ごとの範囲は docs/PHASE4_HOME_PLAN.md 2-6 と docs/ART_GUIDE.md 4-5-2。家具を足す手順は3章「家具を足すとき」。
+- カタログ・持ち物の1行の並び（iPhone の文字の大きさを変えたときも崩さない決まり）は PHASE4_HOME_PLAN 2-6 の最後。e2e（phase4 の `rowLayout`）で確かめている。
+- セーブデータの書き出し・読み込み（GAME_SPEC 10-2）：
+  - 書き出すファイルは `seoul-life-export` 形式の JSON（`src/storage/saveTransfer.ts`）。セーブデータと設定を入れる。**端末ごとの値（`slowSpeech`・`quietAfterVoiceInput`・`lastExportAt`。`DEVICE_SETTING_KEYS`）は入れず、読み込んでもその端末の値のまま。**
+  - 読み込みは、中身の要約を見せてから上書きする。いまのデータは `seoul-life:save-backup:<日時>:before-import` に退避する。壊れたデータの画面からも読み込める。
+  - 遊び始めて14日以上たち、まだ書き出していなければ、自宅で書き出しを勧める（「あとで」で閉じられる）。
+  - 起動時に、保存データを消さないようブラウザに求める（`src/storage/persist.ts`）。
+- iPhone では、ホーム画面に追加したアプリと Safari とで保存場所が別。設定の「ホーム画面に追加する」で、手順とそのことを伝えている。
+
 ### PWA：新しい版の切り替えと保存（Phase 4。GAME_SPEC 10-6）
 - **新しい版は自動で切り替える**（2026-11-30 に人間が承認。Phase 4 計画 Q12 の「『更新する』を押すまで切り替えない」から変えた）。
   - Service Worker は、新しい版を受け取ったら待たずに受け持つ（`vite.config.ts` の `skipWaiting`・`clientsClaim`。登録を自分で行う `injectRegister: false` なので、`registerType: 'autoUpdate'` だけでは付かない。明示が要る）。
@@ -184,7 +204,7 @@
 - Antigravity の Phase ごとの検証結果は、QA_REPORT.md の後ろに「Phase n 検証結果」として届く。届いたらそのままコミットに含める。
 
 ### 技術
-- 追加したパッケージ：es-hangul（ハングルの組み立て、Phase 1）、sharp（画像の加工。開発用のみ、Phase 1.5）。ほかは追加していない（音声認識の型は `src/audio/recognition.ts` で自前で定義）。追加するときは必ず確認を取る。BGM の加工の ffmpeg はパッケージではなく、PC に入っているものを使う。
+- 追加したパッケージ：es-hangul（ハングルの組み立て、Phase 1）、sharp（画像の加工。開発用のみ、Phase 1.5）、vite-plugin-pwa（PWA。開発用のみ、Phase 4）。ほかは追加していない（音声認識の型は `src/audio/recognition.ts` で自前で定義）。追加するときは必ず確認を取る。BGM の加工の ffmpeg はパッケージではなく、PC に入っているものを使う。
 - ハングルの音節の分解・組み立ては `src/learning/hangul/jamo.ts`。小テストとリスニングの問題は乱数を引数で受け取り、テストでは種を固定する。
 - lint は oxlint（`--deny-warnings`）。`src/game`・`src/learning`・`src/data`・`src/storage` から画面（components・pages・app）を読み込むと lint でエラーになる。
 - TypeScript 7 は `noUncheckedIndexedAccess` あり。`scripts/` は Node 24 で `.ts` を直接動かす（import には `.ts` の拡張子を付ける）。
@@ -208,6 +228,18 @@
 - 이수진 のかんざしの葉は緑なので、`keepGreen`（元の画像の画素の位置）で守っている。**表情の画像を作り直したら、この数値も直す。**
 - 加工のしきい値は `scripts/assets/imageOps.ts`。テストは `imageOps.test.ts`。
 
+### 家具を足すとき（Phase 4 で決めた流れ。2026-11-30 に人間が確認）
+1. **データ**：教材担当が `src/data/furniture/furniture.json` に家具を足す（ID は `furniture_022` から。置く場所 `slot`・値段・レベル・節目・絵のキー `image`・韓国語の名前の単語 `vocab`・本当の幅など。形は docs/CONTENT_FORMAT.md 29章）。韓国語の名前は単語の教材にも足す。絵が届く前でも、場所の真ん中に仮の絵（絵文字）で出る。
+2. **家具だけの絵 `fur_〈キー〉`**：人間が Gemini で、docs/ART_GUIDE.md 4-5 の作り方で作る（カタログ・持ち物の小さな絵になる）。
+3. **部屋に描き込んだ絵 `room_〈キー〉`**：人間が Gemini で、部屋の絵（`bg_home_room`）を1枚目、手順2の `fur_〜` を2枚目に添付して作る（ART_GUIDE 4-5-2 の指示文。場所の目安の範囲を伝える）。
+4. 両方を `assets-inbox/` に置き、Claude Code が `npm run assets` で取り込む。家具の小さな絵（`assets/fur/`）と、切り出した家具・影・光（`assets/room/`）、`manifest.json` の `roomFurniture` ができる。設定を書き足す必要はない（`image` のキーから探す）。
+5. **取り込みの知らせを読み、人間に伝える**（ログの `room_〜：…`）。
+   - 取り込まない（作り直しが要る）：部屋の絵と大きさが違う・ずれている、探す範囲の外まで続いている、ほかの場所と重ならない範囲（限界）からはみ出している、家具が見つからない。
+   - 取り込むが知らせる：目安の範囲より大きい、探す範囲の外も変わっている（Gemini が家具以外を描き変えていないか）。
+   - 分け方を目で確かめるときは `npm run assets -- --preview <フォルダ>`（赤＝家具、青＝影、黄＝光）。
+6. 幅375で、ほかの場所の家具と組み合わせた画面写真（重なり・光・影）を撮って人間に見せ、iPhone で確かめてもらう。切り出しがうまくいかない家具だけ、`roomCut.items` でその家具の `params` を変える（例：木の引き出しの `smallHole`）。
+7. WebP と manifest.json をコミットする（元の PNG は入れない）。絵の中身が変わっても、新しい版の切り替え（2章「PWA」）で端末の絵も入れ替わる。
+
 ### 音の取り込み（`npm run audio`）
 - 元の音を `assets-inbox/audio/` に置き、`scripts/audio/audio.config.json` に書いて `npm run audio`。`public/audio/` に MP3、`src/data/assets/audio.json` に一覧ができる。素材の名前・入手先・ライセンスは docs/SOUND_GUIDE.md の一覧に足す。
 
@@ -230,7 +262,8 @@
 
 ### ブラウザでの確認（`scripts/e2e/`）
 - 使い方と各スクリプトの中身・件数は `scripts/e2e/README.md`。`npm run build` → `npm run preview` → `node scripts/e2e/chapters.mjs http://localhost:4173/seoul-life/`。公開URLでも同じように動かせる。
-- 8本：chapters（第1〜3章を通して遊ぶ。旧 first-day）・phase3（読み物・注文・図・形が変わる言葉など）・silent-mode（マナーモード・マイク・`?debug=audio`）・phase2・phase25・phase26・screens・old-saves、と共通の部品 browser.mjs・practice-answers.mjs。
+- 10本：chapters（第1〜3章を通して遊ぶ。旧 first-day）・phase3（読み物・注文・図・形が変わる言葉など）・phase4（書き出し・読み込み・PWA・成長・部屋を飾る）・pwa-update（新しい版への切り替え。2つの build を渡す）・silent-mode（マナーモード・マイク・`?debug=audio`）・phase2・phase25・phase26・screens・old-saves、と共通の部品 browser.mjs・practice-answers.mjs・staticServer.mjs（pwa-update が使う）。
+- pwa-update の前の版の build は `git worktree add <場所> <前のコミット>` で取り出して作る（README）。Windows の Node 24 の `fs.cpSync` は、日本語を含む場所で落ちる（終了コードだけ残る）ことがあったので、e2e では使わない。
 - ヘッドレスの Edge（なければ Chrome）を使う。追加のパッケージは不要。
 - **ヘッドレスでは音が聞けず、韓国語の音声もない**。読み上げ・音声認識・`navigator.audioSession` は偽物を入れて流れを確かめる（phase2・phase26・silent-mode）。実際の音・認識のよさ・マナーモードの効き方は、報告で「未確認」に入れる。
 - 効果音は、ブラウザを「操作の前は音を出さない」設定で起動し、本物のマウス・指の操作（`Input.dispatchMouseEvent`・`dispatchTouchEvent`）で確かめる。
@@ -262,7 +295,8 @@
 
 | 課題 | 今の動き | いつ決めるか |
 |---|---|---|
-| 設定の書き出し（Phase 4）での端末ごとの値 | `slowSpeech`（読み上げの速さ）と `quietAfterVoiceInput`（iPhone かどうかで初期値が違う）は、書き出しに含めない案 | Phase 4 の計画 |
+| 初めて開いたときの表示の速さ | ゲーム本体（約850KB。圧縮前）を一度に読む。画面ごとに分けて必要な分だけ読む変更は、今は入れない（2026-11-30 の人間の判断） | 必要になったら人間が依頼する |
+| 家具・アイテムの種類 | アイテムは家具だけ（部屋の6か所）。衣装・小物は作っていない（GAME_SPEC 7-3・15章） | Phase 5 の計画（「家具・アイテムの追加」） |
 | 飛行機の音 | 使える素材がなく、空港のおはなしでは鳴らさない | 素材が見つかったら |
 | ページを開いた最初からマナーモードで鳴る件（2026-11-25） | 再現せず。起動時の処理は変えていない | また起きたら `?debug=audio` の記録をもらって決める |
 | 書く問題の違う文字の印の細かさ | 音節ごと | 困るという声があれば、字母ごとの印を提案する |
@@ -276,16 +310,16 @@
 ほかに覚えておくこと：
 - Phase 2〜2.6 の確認で、人間がスマホ実機で、読み上げ・聞き分け・小テスト・マイク・ホーム画面からの起動（ブックマークとして）・効果音・キーボードなどを確かめた（2026-11-20〜22）。
 - Phase 3 の確認で、人間が iPhone（Safari）で次を確かめた（2026-11-23〜25）：おはなしと先生の通話の枠、BGM と場面の効果音、マナーモード（読み上げの間・開き直したとき・マイクを使った後の設定オン）、マイクを使った後にオレンジの点が消えること、カフェの注文、メニューの見せ方と読み物の問題。
-- 未確認のまま：「動きを減らす」がオンの端末での演出の初期値、音声認識のないブラウザ（Firefox など）でマイクと「話す」が出ないこと（単体テストだけ）、Android の実機、iPhone 実機での `?debug=audio` の欄の見え方。
+- Phase 4 の確認で、人間が iPhone（Safari）で次を確かめた（2026-11-29〜30）：部屋の家具の見え方（光・向き・影・重なり・ラグの下）と重さ、自宅とおはなしの背景の家具、場所の枠、カタログ・持ち物の小さな絵と1行の並び（文字を大きくしたときも）、試しに置いてみる、書き出し・読み込みで家具が戻ること、作り直した本棚・木の引き出し、何も押さずに新しい版に切り替わり「新しい版に切り替えました」が出ること。
+- 未確認のまま：「動きを減らす」がオンの端末での演出の初期値、音声認識のないブラウザ（Firefox など）でマイクと「話す」が出ないこと（単体テストだけ）、Android の実機（ホーム画面への追加を含む）、iPhone 実機での `?debug=audio` の欄の見え方、iPhone でホーム画面に追加したアプリとして起動したときの新しい版の切り替え。
 
 ---
 
-## 5. 次の Phase（Phase 4：成長と自宅）について
+## 5. 次の Phase（Phase 5：第4章〜第10章と街の拡張）について
 
-- 人間から「Phase 4 の計画を出す」指示が来た（2026-11-25）。**計画を承認されるまで実装しない。**
-- GAME_SPEC 12章の Phase 4：レベル・コイン・アイテム・実績、自宅の家具の配置、スタンプの節目のごほうび（7-6）、セーブデータの書き出し・読み込み、PWA（ホーム画面への追加）。関係する章は 3-1（F 自宅・G 設定）、6-3、7章、10-1（vite-plugin-pwa は候補。導入は承認が要る）、10-2（書き出し・読み込み、`navigator.storage.persist`、書き出しの案内）、10-6。
+- 人間から「Phase 5 の計画を出す」指示が来た（2026-11-30）。**計画を承認されるまで実装しない。**
+- GAME_SPEC 12章の Phase 5：1章ずつ「教材の用意 → 確認 → 実装 → 検証」を繰り返す。第4〜10章、施設（市場・屋台・居酒屋・地下鉄・病院など。6-1）・キャラクター・会話イベント・おはなし・読み物、マップの解放（地区ごとのマップ）、基礎ドリルのテーマ、本屋の絵本コーナー（4-7）、家具・アイテムの追加。完了条件は「10章分のストーリーを通して遊べる」「ゲームに入っている教材がすべて reviewed: true」。
 - 気をつけること：
-  - セーブデータ（v7）と設定の形式を変えることになるので、計画で確認を取る。
-  - iPhone では、ホーム画面に追加したアプリと Safari とで保存場所が別になる。Safari で遊んだ続きをホーム画面のアプリで遊ぶには、書き出し・読み込みが要る。
-  - Service Worker を入れると、古い版が端末に残るようになる。更新の知らせ方を決めてから入れる（マナーモードの調べもののときに「古い版が残っていないか」を確かめたことがある）。
-  - 画面の表示「開発版（Phase 4）」に変える（BUG-006）。
+  - 章の中身は5章、施設は 6-1・6-2、ハナのタメ口への切り替え（第5章ごろ）は 2-3。
+  - 新しい教材の種類（絵本など）やマップの形を変えるときは、教材データの構造の変更なので確認を取る。
+  - 画面の表示「開発版（Phase 5）」に変える（BUG-006）。
