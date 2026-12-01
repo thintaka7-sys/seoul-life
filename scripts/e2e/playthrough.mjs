@@ -1,0 +1,351 @@
+// 第4章以降の物語を、教材のデータ（src/data/events など）に沿って最初から最後まで遊ぶ（Phase 5 区切り0）。
+// chapters.mjs（第1〜3章）は画面の細かい動きを章ごとに書いて確かめる。こちらは教材を足すだけで動くよう、
+// イベントの段階（steps）を順に進めて、次のことを確かめる：
+// - 前提（requires）を満たしたイベントを、マップから施設に行って始められる（start: "auto" は自動で始まる）
+// - おはなし・案内文・単語カード・コラムを進められる。会話は正解の選択肢で答え、ふり返りが出ない
+// - 読み物の問題に教材の答えで全問正解できる。注文は、メニューの最初の品物を書いて注文できる
+// - 聞き取りは、読み上げが使えれば全問正解、使えなければ飛ばす案内が出る
+// - 章の終わりの画面に「第N章 クリア」と章の題が出る。unlocks の施設が開いた知らせが出る
+// - イベントを終えると施設の画面に戻り、終えたイベントとして記録される
+// - 段階の種類ごとに、横スクロールなし・ボタン44px以上。仮データの印（reviewed: false）が出ない
+// 使い方: node scripts/e2e/playthrough.mjs <URL> [--from 4] [--to 10] [--width 375|1280|both]
+//   --from 1 にすると、はじめから（第1章）遊ぶ。2以上なら、その前の章のイベントを終えたセーブデータから始める。
+//   教材が --from の章にまだなければ、その旨を出して終わる（終了コード 0）。
+
+import { readFileSync, readdirSync } from 'node:fs'
+import { openBrowser, saveAtHome, sleep } from './browser.mjs'
+
+const args = process.argv.slice(3)
+const option = (name, fallback) => {
+  const i = args.indexOf(name)
+  return i >= 0 && args[i + 1] !== undefined ? args[i + 1] : fallback
+}
+const FROM = Number(option('--from', '4'))
+const TO = Number(option('--to', '99'))
+const WIDTHS = { 375: [[375, 760, true]], 1280: [[1280, 800, false]], both: [[375, 760, true], [1280, 800, false]] }[option('--width', 'both')]
+if (!Number.isInteger(FROM) || FROM < 1 || !Number.isInteger(TO) || TO < FROM || WIDTHS === undefined) {
+  console.error('使い方: node scripts/e2e/playthrough.mjs <URL> [--from 4] [--to 10] [--width 375|1280|both]')
+  process.exit(2)
+}
+
+// ---------- 教材（データの並び順は、ファイル名順 → ファイルの中の順。ゲームと同じ） ----------
+const readJson = (p) => JSON.parse(readFileSync(new URL(`../../src/data/${p}`, import.meta.url), 'utf8'))
+const readDir = (d) =>
+  readdirSync(new URL(`../../src/data/${d}/`, import.meta.url))
+    .filter((f) => f.endsWith('.json'))
+    .sort()
+    .flatMap((f) => readJson(`${d}/${f}`))
+const byId = (list) => new Map(list.map((x) => [x.id, x]))
+const events = readDir('events')
+const eventsById = byId(events)
+const convs = byId(readDir('scenarios'))
+const readings = byId(readDir('readings'))
+const orders = byId(readDir('orders'))
+const menus = byId(readDir('menus'))
+const vocab = byId(readDir('vocabulary'))
+const locations = byId(readDir('locations'))
+const listeningSentences = readDir('listening')
+const chapterTitles = new Map(readDir('chapters').map((c) => [c.chapter, c.titleJa]))
+
+const targets = events.filter((e) => e.chapter >= FROM && e.chapter <= TO)
+if (targets.length === 0) {
+  console.log(`第${FROM}章${TO === 99 ? '以降' : `〜第${TO}章`}のイベントは、まだ教材（src/data/events）にありません。確かめることはないので終わります。`)
+  process.exit(0)
+}
+const chaptersInRange = [...new Set(targets.map((e) => e.chapter))].sort((a, b) => a - b)
+
+const b = await openBrowser('playthrough')
+const { evaluate, click, clickChoice, chooseMode, mainText, saved, viewport, shot, freshStart, check, layoutCheck } = b
+
+// ---------- 画面の様子 ----------
+const running = `!!document.querySelector('.event-header')`
+const atLocationScreen = `!document.querySelector('.event-header') && !!document.querySelector('.actions')`
+const has = (selector) => evaluate(`!!document.querySelector(${JSON.stringify(selector)})`)
+const toast = () => evaluate(`document.querySelector('.toast')?.textContent ?? ''`)
+const squash = (t) => t.replace(/\s+/g, '')
+const fillInput = (selector, value) =>
+  evaluate(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; set.call(el, ${JSON.stringify(value)}); el.dispatchEvent(new Event('input', { bubbles: true })) })()`)
+/** 選択肢の文字（フリガナを除く） */
+const choiceTexts = () =>
+  evaluate(`[...document.querySelectorAll('.choice__button')].map((b) => { const c = b.cloneNode(true); c.querySelectorAll('rt').forEach((r) => r.remove()); return c.textContent.replace(/\\s+/g, ' ').trim() })`)
+
+/** 条件を満たすまで待つ（満たさなければ false） */
+async function waitFor(cond, ms = 3000) {
+  for (let t = 0; t < ms; t += 100) {
+    if (await evaluate(cond)) return true
+    await sleep(100)
+  }
+  return false
+}
+
+/** 画面の出入りの動き（有限のアニメーション）が終わるまで待つ（最大2秒）。動きの途中で大きさを測ると、44px が 43.99px になるため */
+const settle = () =>
+  evaluate(`Promise.race([
+    Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().endTime !== Infinity).map((a) => a.finished.catch(() => {}))),
+    new Promise((r) => setTimeout(r, 2000)),
+  ])`)
+
+/** 進めなくなったら、画面写真と画面の文字を残して止める */
+async function stuck(message) {
+  await shot('stuck')
+  const text = await evaluate(`document.body.innerText.slice(0, 600)`)
+  throw new Error(`${message}
+--- 画面の文字 ---
+${text}`)
+}
+
+/** 進めるボタン（おはなしの選択・台詞の次へ・カードの「覚えた！」・案内文の「次へ」など）を1つ押す。押せたら true */
+async function advanceOnce() {
+  const did = await evaluate(`(() => {
+    const byText = (t) => [...document.querySelectorAll('main button, .overlay button')].find((b) => b.textContent.replace(/▼/g, '').trim() === t && !b.disabled)
+    const c = document.querySelector('.story__choice-button'); if (c) { c.click(); return 'choice' }
+    const n = document.querySelector('.dialogue__next'); if (n) { n.click(); return 'next' }
+    for (const t of ['覚えた！', '次へ', '会話をはじめる', 'このまま物語を進める']) { const b = byText(t); if (b) { b.click(); return t } }
+    return '' })()`)
+  await sleep(did ? 120 : 250)
+  return did !== ''
+}
+
+/** マップから施設へ行く（いまその施設の画面にいれば何もしない） */
+async function goTo(locationId, P) {
+  const name = locations.get(locationId)?.nameJa ?? locationId
+  if ((await evaluate(atLocationScreen)) && (await evaluate(`document.querySelector('h1')?.textContent.trim() === ${JSON.stringify(name)}`))) return
+  if (!(await has('.town-map'))) await click('外に出る（マップへ）')
+  const ok = await evaluate(`(() => {
+    const b = [...document.querySelectorAll('.town-map button')].find((b) => b.querySelector('.town-map__label')?.textContent.replace('目標', '').trim() === ${JSON.stringify(name)})
+    if (!b || b.disabled) return false; b.click(); return true })()`)
+  check(`${P}：マップから「${name}」に行ける`, ok)
+  if (!ok) throw new Error(`マップから行けません: ${name}`)
+  await sleep(200)
+}
+
+// ---------- 段階ごとの遊び方 ----------
+
+/** 会話を最後まで（正解の選択肢で）。会話の段階が終わるまで続ける */
+async function playConversation(id, P, stepIndex, eventId) {
+  const conv = convs.get(id)
+  let answered = 0
+  let review = false
+  let idle = 0
+  for (let guard = 0; guard < 400; guard++) {
+    const a = (await saved()).progress.activeEvent
+    if (a?.id !== eventId || a.step !== stepIndex) break
+    if (await has('.conversation-review')) {
+      review = true
+      await click('次へ', { within: '.conversation-review' })
+      continue
+    }
+    if (await has('.answer')) {
+      // 答え方は「選ぶ」にそろえる（タブがない往復はそのまま）。見えている選択肢の組から、どの往復かを見分ける
+      await chooseMode('選んで答える')
+      const shown = (await choiceTexts()).map(squash).sort()
+      const turn = conv.turns.find((t) => t.choices !== undefined && JSON.stringify(t.choices.map((c) => squash(c.korean)).sort()) === JSON.stringify(shown))
+      if (turn !== undefined) {
+        await clickChoice((turn.choices.find((c) => c.correct) ?? turn.choices[0]).korean)
+      } else {
+        // 選択肢のない往復（書く・話すだけ）：言うことからどの往復かを見分け、正解を書く
+        const task = await evaluate(`document.querySelector('.answer .task__text')?.textContent ?? ''`)
+        const t = conv.turns.find((x) => x.task === task)
+        const answer = t?.freeAnswer?.answers[0] ?? t?.choices?.find((c) => c.correct)?.korean
+        if (answer === undefined || (!(await chooseMode('書いて答える')) && !(await has('.answer-input__field')))) throw new Error(`${id}：答え方が分かりません（${task}）`)
+        await fillInput('.answer-input__field', answer)
+        await click('答える')
+      }
+      answered++
+      idle = 0
+      await sleep(200)
+      continue
+    }
+    if (await advanceOnce()) idle = 0
+    else if (++idle > 40) await stuck(`${id}：会話を進められません`)
+  }
+  const questionTurns = conv.turns.filter((t) => t.choices !== undefined || t.freeAnswer !== undefined).length
+  check(`${P}：会話 ${id}（${questionTurns}往復）に、間違えずに最後まで答えられる（ふり返りが出ない）`, answered === questionTurns && !review, `答えた ${answered}・ふり返り ${review}`)
+}
+
+/** 読み物の問題に、教材の答えで上から順に答える */
+async function playReading(id, P) {
+  const reading = readings.get(id)
+  let correct = 0
+  check(`${P}：読み物 ${id}：答える前は日本語訳を出さない`, !(await has('.reading__ja, .menu-row__ja, .showcase-item__ja')))
+  for (const [i, q] of reading.questions.entries()) {
+    await sleep(150)
+    if (q.type === 'find') {
+      await evaluate(`(() => { const plain = (el) => { const c = el.cloneNode(true); c.querySelectorAll('rt').forEach(r => r.remove()); return c.textContent.replace(/[\\s.,?!]/g, '') }; const b = [...document.querySelectorAll('.find-chip')].find(b => plain(b) === ${JSON.stringify(q.answer)}); if (b) b.click() })()`)
+    } else if (q.type === 'choice') {
+      const c = q.choices.find((x) => x.correct)
+      await clickChoice(c.textJa ?? c.korean)
+    } else if (q.type === 'number') {
+      await fillInput('input[aria-label="答え（数字）"]', q.digits)
+      await click('答える')
+    } else {
+      await fillInput('.answer-input__field', q.answers[0])
+      await click('答える')
+    }
+    await sleep(150)
+    if ((await mainText()).includes('正解！')) correct++
+    await click(i === reading.questions.length - 1 ? '答え合わせを終える' : '次の問題へ')
+  }
+  check(`${P}：読み物 ${id}：${reading.questions.length}問すべて正解し、答え終わったら日本語訳を出す`, correct === reading.questions.length && (await has('.reading__ja, .menu-row__ja, .showcase-item__ja')), `${correct} / ${reading.questions.length}`)
+  await click('読み終える')
+}
+
+/** 注文：メニューの最初の品物を、1つ分の数え方と「〜주세요」で書いて注文する */
+async function playOrder(id, P) {
+  const order = orders.get(id)
+  const item = menus.get(order.menu).items[0]
+  const count = order.counts.find((c) => c.counter === item.counter && c.number === 1) ?? order.counts[0]
+  const ending = order.endings.find((e) => !e.attached) ?? order.endings[0]
+  const answer = `${vocab.get(item.vocab).korean} ${count.korean} ${ending.korean}`
+  await waitFor(`!!document.querySelector('.order-step .answer-input__field')`)
+  await fillInput('.answer-input__field', answer)
+  await click('答える')
+  await sleep(200)
+  check(`${P}：注文 ${id}：「${answer}」で注文できる`, (await mainText()).includes('注文できました'), (await mainText()).slice(0, 200))
+  await click('次へ')
+}
+
+/** イベントの聞き取り：読み上げが使えれば、選択肢の組からどの文かを見分けて答える。使えなければ飛ばす案内 */
+async function playListening(eventId, P) {
+  const sentences = listeningSentences.filter((x) => x.afterEvent === eventId)
+  if (!(await has('.quiz .choice__button'))) {
+    check(`${P}：聞き取り：読み上げが使えない端末では、飛ばす案内を出す`, (await mainText()).includes('聞き取りの問題は飛ばします'))
+    await click('次へ')
+    return
+  }
+  let correct = 0
+  for (let i = 0; i < sentences.length; i++) {
+    const flat = (await choiceTexts()).map(squash)
+    const s = sentences.find((x) => [x.korean, ...x.distractors.map((d) => d.korean)].every((k) => flat.some((c) => c.includes(squash(k)))))
+    if (s === undefined) throw new Error(`聞き取りの問題が分かりません: ${JSON.stringify(flat)}`)
+    await clickChoice(s.korean)
+    if ((await mainText()).includes('正解！')) correct++
+    await click(i === sentences.length - 1 ? '結果を見る' : '次へ')
+  }
+  check(`${P}：聞き取り ${sentences.length}問にすべて正解`, correct === sentences.length, `${correct} / ${sentences.length}`)
+  await click('次へ')
+}
+
+const clearedChapters = new Set()
+/** 章の終わりの画面 */
+async function playChapterEnd(ev, P, W) {
+  const text = await mainText()
+  const title = chapterTitles.get(ev.chapter) ?? ''
+  check(`${P}：章の終わりの画面に「第${ev.chapter}章 クリア」と章の題（${title}）、章末テストの案内`, text.includes(`第${ev.chapter}章 クリア`) && text.includes(title) && text.includes(`第${ev.chapter}章のテスト`), text.slice(0, 200))
+  clearedChapters.add(ev.chapter)
+  await shot(`${W}-chapter${String(ev.chapter).padStart(2, '0')}-end`)
+  await click('次へ')
+}
+
+/** イベントを1つ、始まった状態から終わりまで遊ぶ */
+async function playEvent(ev, W) {
+  const P = `${W} ${ev.id}（第${ev.chapter}章・${locations.get(ev.location)?.nameJa ?? ev.location}）`
+  const laidOut = new Set()
+  let draft = false
+  let idle = 0
+  for (let guard = 0; guard < 3000; guard++) {
+    const s = await saved()
+    const a = s.progress.activeEvent
+    if (s.progress.completedEvents.includes(ev.id) && a?.id !== ev.id) {
+      // 最後の段階の後は、施設の画面に戻る（次のイベントが自動で始まることもある）
+      await waitFor(`${atLocationScreen} || ${running}`)
+      break
+    }
+    if (a?.id !== ev.id) {
+      if (await advanceOnce()) idle = 0
+      else if (++idle > 40) await stuck(`${P}：イベントの段階が分かりません（${JSON.stringify(a)}）`)
+      continue
+    }
+    const step = ev.steps[a.step]
+    if (await has('.draft-badge')) draft = true
+    // 段階の種類ごとに1回、画面の作りを確かめる（その段階の画面が出てから）
+    const ready = {
+      conversation: '.conversation',
+      reading: '.reading-step',
+      order: '.order-step',
+      chapterEnd: '.chapter-end',
+      learn: '.learn-card',
+      story: '.story',
+    }[step.type]
+    if (!laidOut.has(step.type) && step.type !== 'background' && (ready === undefined || (await has(ready)))) {
+      laidOut.add(step.type)
+      await settle()
+      await layoutCheck(`${P} の段階「${step.type}」`)
+    }
+    if (step.type === 'conversation' && (await has('.conversation'))) await playConversation(step.id, P, a.step, ev.id)
+    else if (step.type === 'reading' && (await has('.reading-step'))) await playReading(step.id, P)
+    else if (step.type === 'order' && (await has('.order-step'))) await playOrder(step.id, P)
+    else if (step.type === 'listening' && (await has('.quiz .choice__button, .notice--warn'))) await playListening(ev.id, P)
+    else if (step.type === 'chapterEnd' && (await has('.chapter-end'))) await playChapterEnd(ev, P, W)
+    else if (await advanceOnce()) idle = 0
+    else if (++idle > 40) await stuck(`${P}：段階 ${a.step}（${step.type}）を進められません`)
+    else continue
+    idle = 0
+  }
+  const after = await saved()
+  const nextAuto = after.progress.activeEvent !== null && eventsById.get(after.progress.activeEvent.id)?.start === 'auto'
+  check(`${P}：終えたイベントとして記録し、施設の画面に戻る（次が自動で始まるイベントなら、それが始まる）`, after.progress.completedEvents.includes(ev.id) && (nextAuto || (after.progress.activeEvent === null && (await evaluate(atLocationScreen)))), JSON.stringify(after.progress.activeEvent))
+  check(`${P}：仮データの印（reviewed: false）を出さない`, !draft)
+  for (const id of ev.unlocks ?? []) {
+    const name = locations.get(id)?.nameJa ?? id
+    check(`${P}：「${name}に行けるようになりました」と知らせる`, (await toast()).includes(`${name}に行けるようになりました`), await toast())
+  }
+}
+
+// ---------- 遊ぶ ----------
+for (const [W, H, mobile] of WIDTHS) {
+  await viewport(W, H, mobile)
+  clearedChapters.clear()
+  if (FROM === 1) {
+    await freshStart()
+    await click('はじめから')
+  } else {
+    // 前の章までのイベントを終えたセーブデータ（施設が開くかどうかは、終えたイベントの unlocks から決まる）
+    const before = events.filter((e) => e.chapter < FROM).map((e) => e.id)
+    await freshStart({ save: saveAtHome({ progress: { completedEvents: before } }) })
+    await click('つづきから')
+  }
+  await sleep(300)
+  const xp0 = (await saved())?.stats.xp ?? 0
+
+  for (let guard = 0; guard < targets.length + 5; guard++) {
+    const s = await saved()
+    const completed = new Set(s.progress.completedEvents)
+    if (targets.every((e) => completed.has(e.id))) break
+    let ev
+    if (await evaluate(running)) {
+      ev = eventsById.get(s.progress.activeEvent?.id)
+    } else {
+      ev = targets.find((e) => !completed.has(e.id) && e.requires.every((r) => completed.has(r)))
+      if (ev === undefined) {
+        check(`${W}：次に遊べるイベントがある（前提 requires を満たすもの）`, false, targets.filter((e) => !completed.has(e.id)).map((e) => `${e.id}←${e.requires.join('+')}`).join(' '))
+        break
+      }
+      const P = `${W} ${ev.id}（第${ev.chapter}章）`
+      await goTo(ev.location, P)
+      if (!(await evaluate(running))) {
+        const startOk = await evaluate(`(() => { const b = [...document.querySelectorAll('.actions button')].find((b) => b.textContent.startsWith(${JSON.stringify(ev.actionJa)})); if (!b || b.disabled) return false; b.click(); return true })()`)
+        check(`${P}：施設の画面に「${ev.actionJa}」があり、押すと始まる`, startOk)
+        if (!startOk) break
+        await sleep(200)
+      }
+      const started = eventsById.get((await saved()).progress.activeEvent?.id)
+      if (started !== undefined && started.id !== ev.id) {
+        check(`${P}：始まったのは、前提を満たした最初のイベント`, false, `始まったのは ${started.id}`)
+        ev = started
+      }
+    }
+    if (ev === undefined) throw new Error('始まったイベントが教材にありません')
+    await playEvent(ev, W)
+  }
+
+  const final = await saved()
+  const done = new Set(final.progress.completedEvents)
+  check(`${W}：第${chaptersInRange.join('・')}章のイベント ${targets.length}個をすべて終えた`, targets.every((e) => done.has(e.id)), targets.filter((e) => !done.has(e.id)).map((e) => e.id).join(','))
+  const withEnd = chaptersInRange.filter((c) => targets.some((e) => e.chapter === c && e.steps.some((st) => st.type === 'chapterEnd')))
+  check(`${W}：章の終わりの画面が、章の数（${withEnd.length}）だけ出た`, withEnd.every((c) => clearedChapters.has(c)), [...clearedChapters].join(','))
+  check(`${W}：経験値が増えた`, final.stats.xp > xp0, `${xp0} → ${final.stats.xp}`)
+  await shot(`${W}-last`)
+}
+
+await b.finish()

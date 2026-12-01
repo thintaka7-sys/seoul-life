@@ -16,7 +16,8 @@
     "preview": "vite preview",
     "assets": "node scripts/assets/build.ts",
     "audio": "node scripts/audio/build.ts",
-    "icons": "node scripts/icons/build.ts"
+    "icons": "node scripts/icons/build.ts",
+    "content:status": "node scripts/content/status.ts"
   },
   "dependencies": {
     "es-hangul": "^2.4.0",
