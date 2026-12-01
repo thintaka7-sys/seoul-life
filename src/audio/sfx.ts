@@ -3,7 +3,8 @@
 // iPhone はマナーモード（消音スイッチ）のとき、この音は鳴らない（audioSession.ts で ambient にしている）。
 
 import { logAudio } from './audioDebug'
-import { canStartAudio, ensureAudioEngine } from './engine'
+import { audioEngineSummary, canStartAudio, ensureAudioEngine } from './engine'
+import { renderNotes } from './renderNotes'
 
 export const SFX_NAMES = ['button', 'correct', 'wrong', 'xp', 'fanfare'] as const
 export type SfxName = (typeof SFX_NAMES)[number]
@@ -119,20 +120,33 @@ export function createSfxPlayer(env: SfxEnvironment): SfxPlayer {
       for (const type of UNLOCK_EVENTS) env.target.addEventListener(type, prepare, { passive: true, capture: true })
     },
     play(name) {
-      if (!enabled) return
+      if (!enabled) {
+        logAudio(`効果音：${name}：鳴らさない（設定でオフ）`)
+        return
+      }
       const ctx = prepare()
-      if (ctx === null) return
+      if (ctx === null) {
+        logAudio(`効果音：${name}：鳴らさない（音の出口がまだない）`)
+        return
+      }
+      logAudio(`効果音：${name}：鳴らす前 ${audioEngineSummary()} 操作の最中=${env.isUserActive() ? 'はい' : 'いいえ'}`)
       if (ctx.state === 'running') {
         logAudio(`効果音：${name}`, true)
         ctx.play(SFX_RECIPES[name])
         return
       }
       // 止まっているときは、再開できたら鳴らす（ボタンを押したときなど、操作の最中に呼ばれた場合）
-      if (!env.isUserActive()) return
+      if (!env.isUserActive()) {
+        logAudio(`効果音：${name}：鳴らさない（音の出口が ${ctx.state}・操作の外）`)
+        return
+      }
       ctx
         .resume()
         .then(() => {
-          if (ctx.state !== 'running') return
+          if (ctx.state !== 'running') {
+            logAudio(`効果音：${name}：鳴らさない（動かそうとしたが ${ctx.state} のまま）`)
+            return
+          }
           logAudio(`効果音：${name}（音の出口を動かしてから）`, true)
           ctx.play(SFX_RECIPES[name])
         })
@@ -165,23 +179,30 @@ function wrapAudioContext(ctx: AudioContext, out: AudioNode): SfxContext {
   }
 }
 
-/** 音の並びを、今から鳴らす（効果音と、ゲームの中で作る場面の効果音 sceneSounds.ts で使う） */
+/** 作った波形（作り方ごと・音の出口ごと）。同じ効果音は2回目から作り直さない */
+const rendered = new WeakMap<BaseAudioContext, Map<readonly Note[], AudioBuffer>>()
+
+/**
+ * 音の並びを、今から鳴らす（効果音と、ゲームの中で作る場面の効果音 sceneSounds.ts で使う）。
+ * 波形を先に作り（renderNotes.ts）、音のファイルと同じく時刻を指定しないで鳴らす（iPhone で音の出口の時計が遅れても鳴るように）
+ */
 export function playNotes(ctx: BaseAudioContext, out: AudioNode, notes: readonly Note[]): void {
-  const start = ctx.currentTime + 0.01
-  for (const n of notes) {
-    const osc = ctx.createOscillator()
-    const gain = ctx.createGain()
-    osc.type = n.wave
-    osc.frequency.setValueAtTime(n.freq, start + n.at)
-    if (n.toFreq !== undefined) osc.frequency.exponentialRampToValueAtTime(n.toFreq, start + n.at + n.dur)
-    // 立ち上がりと消え際をなめらかにして、「プツッ」という音が出ないようにする
-    gain.gain.setValueAtTime(0.0001, start + n.at)
-    gain.gain.exponentialRampToValueAtTime(n.gain, start + n.at + 0.012)
-    gain.gain.exponentialRampToValueAtTime(0.0001, start + n.at + n.dur)
-    osc.connect(gain).connect(out)
-    osc.start(start + n.at)
-    osc.stop(start + n.at + n.dur + 0.02)
+  let cache = rendered.get(ctx)
+  if (cache === undefined) {
+    cache = new Map()
+    rendered.set(ctx, cache)
   }
+  let buffer = cache.get(notes)
+  if (buffer === undefined) {
+    const data = renderNotes(notes, ctx.sampleRate)
+    buffer = ctx.createBuffer(1, data.length, ctx.sampleRate)
+    buffer.getChannelData(0).set(data)
+    cache.set(notes, buffer)
+  }
+  const source = ctx.createBufferSource()
+  source.buffer = buffer
+  source.connect(out)
+  source.start()
 }
 
 function browserEnvironment(): SfxEnvironment {

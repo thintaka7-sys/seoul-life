@@ -285,8 +285,12 @@ await viewport(375, 760, true)
 // --- 効果音：スマホの指のタップで音の準備ができ、鳴る（BUG-002） ---
 // 音の部品（AudioContext）を記録する。ブラウザは「操作の前は音を出さない」設定で起動している（browser.mjs）
 await send('Page.addScriptToEvaluateOnNewDocument', {
-  source: `(() => { const C = window.AudioContext; if (!C) return; window.__audio = { contexts: [], oscillators: 0 }
-    window.AudioContext = class extends C { constructor(...a) { super(...a); window.__audio.contexts.push(this) } createOscillator() { window.__audio.oscillators++; return super.createOscillator() } } })()`,
+  source: `(() => { const C = window.AudioContext; if (!C) return; window.__audio = { contexts: [], sounds: 0 }
+    // 効果音は、作った波形を AudioBufferSourceNode で鳴らす（Phase 5：iPhone で時刻を指定した発振器が鳴らなかったため。renderNotes.ts）
+    window.AudioContext = class extends C { constructor(...a) { super(...a); window.__audio.contexts.push(this) } }
+    // 最初の操作で鳴らす無音（長さ1）は数えない
+    const start = AudioBufferSourceNode.prototype.start
+    AudioBufferSourceNode.prototype.start = function (...a) { if ((this.buffer?.length ?? 0) > 1) window.__audio.sounds++; return start.apply(this, a) } })()`,
 })
 await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 })
 await freshStart()
@@ -298,11 +302,11 @@ async function touchButton(text, end = true) {
   if (end) await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
   await sleep(250)
 }
-const audioState = () => evaluate(`window.__audio ? { n: window.__audio.contexts.length, state: window.__audio.contexts[0]?.state ?? null, osc: window.__audio.oscillators } : null`)
+const audioState = () => evaluate(`window.__audio ? { n: window.__audio.contexts.length, state: window.__audio.contexts[0]?.state ?? null, sounds: window.__audio.sounds } : null`)
 check('効果音：画面を開いただけでは音の部品を作らない', (await audioState())?.n === 0, JSON.stringify(await audioState()))
 await touchButton('はじめから')
 const afterTap = await audioState()
-check('効果音：指でタップすると音の準備ができ（running）、ボタンの音が鳴る', afterTap?.n === 1 && afterTap.state === 'running' && afterTap.osc > 0, JSON.stringify(afterTap))
+check('効果音：指でタップすると音の準備ができ（running）、ボタンの音が鳴る', afterTap?.n === 1 && afterTap.state === 'running' && afterTap.sounds > 0, JSON.stringify(afterTap))
 await send('Emulation.setTouchEmulationEnabled', { enabled: false })
 
 // --- 話して答える：聞き取りの流れ（BUG-004） ---

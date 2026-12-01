@@ -5,7 +5,8 @@
 
 import { audioAssets } from '../data'
 import type { SceneSound } from '../data/types'
-import { currentAudioEngine } from './engine'
+import { logAudio } from './audioDebug'
+import { audioEngineSummary, currentAudioEngine, resumeAudioEngineIfAllowed } from './engine'
 import { SCENE_SOUND_RECIPES } from './sceneSoundRecipes'
 import { isSfxEnabled, playNotes } from './sfx'
 
@@ -24,9 +25,26 @@ function load(ctx: AudioContext, url: string): Promise<AudioBuffer | null> {
 }
 
 export function playSceneSound(id: SceneSound): void {
-  if (!isSfxEnabled()) return
+  if (!isSfxEnabled()) {
+    logAudio(`場面の効果音：${id}：鳴らさない（設定でオフ）`)
+    return
+  }
   const engine = currentAudioEngine()
-  if (engine === null || engine.ctx.state !== 'running') return
+  logAudio(`場面の効果音：${id}：鳴らす前 ${audioEngineSummary()}`)
+  if (engine === null) return
+  if (engine.ctx.state === 'running') {
+    start(id, engine)
+    return
+  }
+  // 音の出口が止まっていたら（読み上げの直後など）、動かしてから鳴らす。動かせなければ鳴らさない（おはなしはそのまま進む）
+  void resumeAudioEngineIfAllowed().then(() => {
+    if (engine.ctx.state === 'running') start(id, engine)
+    else logAudio(`場面の効果音：${id}：鳴らさない（音の出口が ${engine.ctx.state} のまま）`)
+  })
+}
+
+function start(id: SceneSound, engine: NonNullable<ReturnType<typeof currentAudioEngine>>): void {
+  logAudio(`場面の効果音：${id}`, true)
   const recipe = SCENE_SOUND_RECIPES[id]
   if (recipe !== undefined) {
     playNotes(engine.ctx, engine.sfx, recipe)

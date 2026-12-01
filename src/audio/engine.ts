@@ -51,6 +51,15 @@ export function ensureAudioEngine(): Engine | null {
   }
 }
 
+/** 音の記録（?debug=audio）用：音の出口の状態と、効果音・BGM のつまみの大きさ */
+export function audioEngineSummary(): string {
+  if (engine === null) return '音の出口：まだない'
+  // 音の出口の時計（currentTime）と、いま実際に出ている音の時刻（getOutputTimestamp）。後者が大きく進んでいれば、時計が遅れている
+  const out = typeof engine.ctx.getOutputTimestamp === 'function' ? engine.ctx.getOutputTimestamp().contextTime : undefined
+  const clock = `時計=${engine.ctx.currentTime.toFixed(2)}${out === undefined ? '' : `（出ている音=${out.toFixed(2)}）`}`
+  return `音の出口=${engine.ctx.state} ${clock} 効果音のつまみ=${engine.sfx.gain.value.toFixed(2)}（設定 ${sfxVolume.toFixed(2)}） BGM のつまみ=${engine.bgm.gain.value.toFixed(2)} 止めておく間=${isSilentModeUnsafe() ? 'はい' : 'いいえ'} 画面が見えない=${pageHidden ? 'はい' : 'いいえ'}`
+}
+
 /** 作ってあれば、その AudioContext の部品。まだなら null（操作の外では作らない） */
 export function currentAudioEngine(): Engine | null {
   return engine
@@ -93,6 +102,7 @@ export function resumeAudioEngine(): void {
 function applyGains(): void {
   if (engine === null) return
   const mute = isSilentModeUnsafe()
+  logAudio(`つまみを ${mute ? '0（止めておく間）' : `効果音 ${sfxVolume.toFixed(2)}・BGM ${bgmVolume.toFixed(2)}`} にする（音の出口=${engine.ctx.state}）`)
   const now = engine.ctx.currentTime
   engine.sfx.gain.setTargetAtTime(mute ? 0 : sfxVolume, now, 0.02)
   engine.bgm.gain.setTargetAtTime(mute ? 0 : bgmVolume, now, mute ? 0.02 : 0.2)

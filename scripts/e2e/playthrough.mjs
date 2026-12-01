@@ -12,7 +12,7 @@
 //   --from 1 にすると、はじめから（第1章）遊ぶ。2以上なら、その前の章のイベントを終えたセーブデータから始める。
 //   教材が --from の章にまだなければ、その旨を出して終わる（終了コード 0）。
 
-import { readFileSync, readdirSync } from 'node:fs'
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { openBrowser, saveAtHome, sleep } from './browser.mjs'
 
 const args = process.argv.slice(3)
@@ -23,6 +23,9 @@ const option = (name, fallback) => {
 const FROM = Number(option('--from', '4'))
 // --shots：--from 以降の章の、イベントごと・段階の種類ごとの最初の画面を撮る（章の見た目の確認用。e2e-output/playthrough/step-幅-イベント-段階.png）
 const SHOTS = args.includes('--shots')
+// --ios：iPhone の音の扱いをまねる（偽の navigator.audioSession を入れ、最初の「はじめから／つづきから」を本物のマウス操作で押して音の出口を作る）。
+//   URL に ?debug=audio を付けると、終わったときに音の記録を e2e-output/playthrough/audio-log-幅.txt に書き出す
+const IOS = args.includes('--ios')
 const TO = Number(option('--to', '99'))
 const WIDTHS = { 375: [[375, 760, true]], 1280: [[1280, 800, false]], both: [[375, 760, true], [1280, 800, false]] }[option('--width', 'both')]
 if (!Number.isInteger(FROM) || FROM < 1 || !Number.isInteger(TO) || TO < FROM || WIDTHS === undefined) {
@@ -57,7 +60,30 @@ if (targets.length === 0) {
 const chaptersInRange = [...new Set(targets.map((e) => e.chapter))].sort((a, b) => a - b)
 
 const b = await openBrowser('playthrough')
-const { evaluate, click, clickChoice, chooseMode, mainText, saved, viewport, shot, freshStart, check, layoutCheck } = b
+const { evaluate, click, clickChoice, chooseMode, mainText, saved, viewport, shot, freshStart, check, layoutCheck, send } = b
+if (IOS) {
+  await send('Page.addScriptToEvaluateOnNewDocument', {
+    source: `(() => {
+      const session = { _type: 'auto', get type() { return this._type }, set type(v) { this._type = v } }
+      Object.defineProperty(navigator, 'audioSession', { value: session, configurable: true })
+      // 効果音（波形を作って鳴らす）と、発振器で鳴らした数を数える
+      window.__bufferStarts = 0
+      window.__oscStarts = 0
+      const bufStart = AudioBufferSourceNode.prototype.start
+      AudioBufferSourceNode.prototype.start = function (...a) { window.__bufferStarts++; return bufStart.apply(this, a) }
+      const oscStart = OscillatorNode.prototype.start
+      OscillatorNode.prototype.start = function (...a) { window.__oscStarts++; return oscStart.apply(this, a) }
+    })()`,
+  })
+}
+/** 本物のマウス操作で押す（ブラウザが「利用者の操作」と認め、音の出口を作れるように）。--ios のときだけ使う */
+async function realClick(text) {
+  const pt = await evaluate(`(() => { const el = [...document.querySelectorAll('button')].find((x) => x.textContent.trim().startsWith(${JSON.stringify(text)})); if (!el) return null; const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 } })()`)
+  if (pt === null) throw new Error(`押せません: ${text}`)
+  await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: pt.x, y: pt.y, button: 'left', clickCount: 1 })
+  await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: pt.x, y: pt.y, button: 'left', clickCount: 1 })
+}
+const start = (text) => (IOS ? realClick(text) : click(text))
 
 // ---------- 画面の様子 ----------
 const running = `!!document.querySelector('.event-header')`
@@ -303,12 +329,12 @@ for (const [W, H, mobile] of WIDTHS) {
   clearedChapters.clear()
   if (FROM === 1) {
     await freshStart()
-    await click('はじめから')
+    await start('はじめから')
   } else {
     // 前の章までのイベントを終えたセーブデータ（施設が開くかどうかは、終えたイベントの unlocks から決まる）
     const before = events.filter((e) => e.chapter < FROM).map((e) => e.id)
     await freshStart({ save: saveAtHome({ progress: { completedEvents: before } }) })
-    await click('つづきから')
+    await start('つづきから')
   }
   await sleep(300)
   const xp0 = (await saved())?.stats.xp ?? 0
@@ -351,6 +377,15 @@ for (const [W, H, mobile] of WIDTHS) {
   check(`${W}：章の終わりの画面が、章の数（${withEnd.length}）だけ出た`, withEnd.every((c) => clearedChapters.has(c)), [...clearedChapters].join(','))
   check(`${W}：経験値が増えた`, final.stats.xp > xp0, `${xp0} → ${final.stats.xp}`)
   await shot(`${W}-last`)
+  // URL に ?debug=audio を付けたときは、音の記録（画面の下の欄）を書き出す（効果音が鳴らない原因を調べるため）
+  if (process.argv[2].includes('debug=audio')) {
+    await evaluate(`(() => { const b = [...document.querySelectorAll('.audio-debug__button')].find((x) => x.textContent.includes('ひらく')); b?.click() })()`)
+    await sleep(200)
+    const log = await evaluate(`[...document.querySelectorAll('.audio-debug__row')].map((r) => r.textContent).reverse()`)
+    writeFileSync(`e2e-output/playthrough/audio-log-${W}.txt`, log.join(String.fromCharCode(10)))
+    console.log(`音の記録：e2e-output/playthrough/audio-log-${W}.txt`)
+    if (IOS) console.log(`鳴らした数：波形 ${await evaluate('window.__bufferStarts')}・発振器 ${await evaluate('window.__oscStarts')}`)
+  }
 }
 
 await b.finish()
