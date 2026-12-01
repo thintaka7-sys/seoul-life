@@ -81,6 +81,15 @@
           "h": 82
         }
       ]
+    },
+    {
+      "id": "store_clerk",
+      "sheet": "char_store_clerk_sheet.png",
+      "expressions": [
+        "normal",
+        "smile",
+        "troubled"
+      ]
     }
   ],
   "backgrounds": [
@@ -96,6 +105,10 @@
     {
       "id": "cafe",
       "file": "bg_cafe.png"
+    },
+    {
+      "id": "convenience_store",
+      "file": "bg_convenience_store"
     },
     {
       "id": "entrance",
@@ -143,6 +156,36 @@
         "macaron",
         "croissant",
         "cookie"
+      ]
+    },
+    {
+      "kind": "menu",
+      "file": "menu_store_1",
+      "rows": 2,
+      "cols": 3,
+      "inset": 14,
+      "keys": [
+        "triangle_gimbap",
+        "lunchbox",
+        "cup_ramyeon",
+        "chips",
+        "chocolate",
+        "gummies"
+      ]
+    },
+    {
+      "kind": "menu",
+      "file": "menu_store_2",
+      "rows": 2,
+      "cols": 3,
+      "inset": 14,
+      "keys": [
+        "banana_milk",
+        "milk",
+        "water",
+        "cola",
+        "orange_juice",
+        "ice_cream"
       ]
     },
     {

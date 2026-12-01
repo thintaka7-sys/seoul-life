@@ -265,7 +265,7 @@ export function RoomPage() {
   const [message, setMessage] = useState<string | null>(null)
   const viewRef = useRef<HTMLDivElement>(null)
   const save = state.save
-  const chapter = save === null ? 1 : (nextEvent(content.events, save.progress)?.chapter ?? content.chapters.at(-1)?.chapter ?? 1)
+  const chapter = save === null ? 1 : (nextEvent(content.events, save.progress)?.chapter ?? content.events.at(-1)?.chapter ?? 1)
   const gloss = useGlossPopup(chapter)
   const buy = useBuy(setMessage)
   if (save === null) return null

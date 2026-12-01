@@ -147,3 +147,6 @@
 | sfx/page.mp3 | ページをめくる音（`page`） | 効果音 | Kenney「RPG Audio」の bookFlip2.ogg | CC0 | 2026-11-23 | 同上 |
 | sfx/car_door.mp3 | 車のドアを閉める音（`car_door`。タクシーに乗る場面） | 効果音 | OpenGameArt「Car_door_SFX」（https://opengameart.org/content/cardoorsfx）の door_closing.wav | CC0 | 2026-11-23 | 同上。車のエンジンの音（`car`）は何の音か分かりにくいという感想で、開発者の指示で差し替えた |
 | sfx/call.mp3 | ビデオ通話の呼び出し音（`call`） | 効果音 | OpenGameArt「Modern Ringtone [Chirptone]」（https://opengameart.org/content/modern-ringtone-chirptone）の chirptone.wav | CC0 | 2026-11-23 | 同上 |
+| sfx/door_chime.mp3 | コンビニのドアのチャイム（`door_chime`。第4章） | 効果音 | **選定待ち**（2026-12-01。候補を開発者に相談中。決まったら入手先を書く） | CC0 の予定 | － | IDだけ先に決めた。音の素材がない間は鳴らない（おはなしはそのまま進む） |
+| sfx/scanner.mp3 | レジでバーコードを読む音（`scanner`。第4章） | 効果音 | **選定待ち**（候補：BigSoundBank「Beep of a Cash Register #1」（https://bigsoundbank.com/bip-de-caisse-s1417.html）。Joseph SARDIN 作、860Hz の短い電子音） | CC0（ページの表示で確認、2026-12-01） | － | 同上 |
+| sfx/microwave.mp3 | 電子レンジの温め終わりの「チン」（`microwave`。第4章） | 効果音 | **選定待ち**（候補を開発者に相談中） | CC0 の予定 | － | 同上 |

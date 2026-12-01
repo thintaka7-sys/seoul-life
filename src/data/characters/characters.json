@@ -44,6 +44,17 @@
     "themeColor": "#2E4A7D"
   },
   {
+    "id": "store_clerk",
+    "roleJa": "コンビニの店員",
+    "name": {
+      "korean": "장시우",
+      "pronunciation": "チャンシウ",
+      "reviewed": false
+    },
+    "profileJa": "22歳の大学生で、コンビニのアルバイト。接客はまじめで少し不器用。新商品やお得な品の話になると、目を輝かせて早口になる。",
+    "themeColor": "#C9A227"
+  },
+  {
     "id": "taxi_driver",
     "roleJa": "タクシーの運転手"
   },

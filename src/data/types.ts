@@ -599,7 +599,7 @@ export const BGM_IDS = ['title', 'home', 'map', 'cafe', 'study', 'story'] as con
 export type BgmId = (typeof BGM_IDS)[number]
 
 /** おはなしで鳴らす場面の効果音のID */
-export const SCENE_SOUNDS = ['door_bell', 'cup', 'buzzer', 'page', 'car_door', 'call'] as const
+export const SCENE_SOUNDS = ['door_bell', 'cup', 'buzzer', 'page', 'car_door', 'call', 'door_chime', 'scanner', 'microwave'] as const
 export type SceneSound = (typeof SCENE_SOUNDS)[number]
 
 /** おはなしの台詞（話者と表情は会話の台詞と同じ） */
@@ -705,7 +705,7 @@ export interface Reading extends ContentBase {
 
 // ---------- メニューと注文（GAME_SPEC 4-4） ----------
 
-/** メニューの絵のキー（menu_cafe_1.png・menu_cafe_2.png のマス。並びは docs/ART_GUIDE.md 4-2） */
+/** メニューの絵のキー（menu_cafe_1・menu_cafe_2 のマス。並びは docs/ART_GUIDE.md 4-2。コンビニの menu_store_1・menu_store_2 は 4-7） */
 export const MENU_IMAGES = [
   'americano',
   'cafe_latte',
@@ -719,6 +719,18 @@ export const MENU_IMAGES = [
   'macaron',
   'croissant',
   'cookie',
+  'triangle_gimbap',
+  'lunchbox',
+  'cup_ramyeon',
+  'chips',
+  'chocolate',
+  'gummies',
+  'banana_milk',
+  'milk',
+  'water',
+  'cola',
+  'orange_juice',
+  'ice_cream',
 ] as const
 
 /**
