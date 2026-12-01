@@ -84,10 +84,17 @@ describe('実際の画像の一覧（src/data/assets/manifest.json）', () => {
     }
   })
 
-  it('家具だけの絵（fur_〜）：すべての家具にあり、長い辺は assets.config.json の furnitureSize 以下（カタログ・持ち物の小さな絵）', () => {
+  // 絵がまだ届いていない家具（届くまでは仮の絵 furnitureArt.ts を出す）。絵を取り込んだら、ここから消す
+  const FURNITURE_IMAGES_PENDING = ['snack_basket']
+
+  it('家具だけの絵（fur_〜）：すべての家具にあり（届く前の絵を除く）、長い辺は assets.config.json の furnitureSize 以下（カタログ・持ち物の小さな絵）', () => {
     const { furnitureSize } = JSON.parse(readFileSync(fileURLToPath(new URL('../../scripts/assets/assets.config.json', import.meta.url)), 'utf8')) as { furnitureSize: number }
     for (const f of content.furniture) {
       const image = assets.furniture[f.image]
+      if (FURNITURE_IMAGES_PENDING.includes(f.image)) {
+        expect(image, `${f.id}：絵を取り込んだら FURNITURE_IMAGES_PENDING から消してください`).toBeUndefined()
+        continue
+      }
       expect(image, f.id).toBeDefined()
       if (image !== undefined) expect(Math.max(image.width, image.height), f.id).toBeLessThanOrEqual(furnitureSize)
     }

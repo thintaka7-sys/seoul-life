@@ -8,7 +8,7 @@
 // - 章の終わりの画面に「第N章 クリア」と章の題が出る。unlocks の施設が開いた知らせが出る
 // - イベントを終えると施設の画面に戻り、終えたイベントとして記録される
 // - 段階の種類ごとに、横スクロールなし・ボタン44px以上。仮データの印（reviewed: false）が出ない
-// 使い方: node scripts/e2e/playthrough.mjs <URL> [--from 4] [--to 10] [--width 375|1280|both]
+// 使い方: node scripts/e2e/playthrough.mjs <URL> [--from 4] [--to 10] [--width 375|1280|both] [--shots]
 //   --from 1 にすると、はじめから（第1章）遊ぶ。2以上なら、その前の章のイベントを終えたセーブデータから始める。
 //   教材が --from の章にまだなければ、その旨を出して終わる（終了コード 0）。
 
@@ -21,10 +21,12 @@ const option = (name, fallback) => {
   return i >= 0 && args[i + 1] !== undefined ? args[i + 1] : fallback
 }
 const FROM = Number(option('--from', '4'))
+// --shots：--from 以降の章の、イベントごと・段階の種類ごとの最初の画面を撮る（章の見た目の確認用。e2e-output/playthrough/step-幅-イベント-段階.png）
+const SHOTS = args.includes('--shots')
 const TO = Number(option('--to', '99'))
 const WIDTHS = { 375: [[375, 760, true]], 1280: [[1280, 800, false]], both: [[375, 760, true], [1280, 800, false]] }[option('--width', 'both')]
 if (!Number.isInteger(FROM) || FROM < 1 || !Number.isInteger(TO) || TO < FROM || WIDTHS === undefined) {
-  console.error('使い方: node scripts/e2e/playthrough.mjs <URL> [--from 4] [--to 10] [--width 375|1280|both]')
+  console.error('使い方: node scripts/e2e/playthrough.mjs <URL> [--from 4] [--to 10] [--width 375|1280|both] [--shots]')
   process.exit(2)
 }
 
@@ -201,7 +203,9 @@ async function playOrder(id, P) {
   await fillInput('.answer-input__field', answer)
   await click('答える')
   await sleep(200)
-  check(`${P}：注文 ${id}：「${answer}」で注文できる`, (await mainText()).includes('注文できました'), (await mainText()).slice(0, 200))
+  // 店で買う場面（kind: "shop"）は「買えました！」、ほかは「注文できました！」（CONTENT_FORMAT 27-2）
+  const done = order.kind === 'shop' ? '買えました' : '注文できました'
+  check(`${P}：注文 ${id}：「${answer}」で${order.kind === 'shop' ? '買える' : '注文できる'}（「${done}」と出る）`, (await mainText()).includes(done), (await mainText()).slice(0, 200))
   await click('次へ')
 }
 
@@ -271,6 +275,7 @@ async function playEvent(ev, W) {
       laidOut.add(step.type)
       await settle()
       await layoutCheck(`${P} の段階「${step.type}」`)
+      if (SHOTS && ev.chapter >= FROM) await shot(`step-${W}-${ev.id}-${String(a.step).padStart(2, '0')}-${step.type}`)
     }
     if (step.type === 'conversation' && (await has('.conversation'))) await playConversation(step.id, P, a.step, ev.id)
     else if (step.type === 'reading' && (await has('.reading-step'))) await playReading(step.id, P)

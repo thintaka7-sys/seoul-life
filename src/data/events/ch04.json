@@ -1,0 +1,232 @@
+[
+  {
+    "id": "event_012",
+    "chapter": 4,
+    "location": "home",
+    "requires": [
+      "event_011"
+    ],
+    "unlocks": [
+      "convenience_store"
+    ],
+    "objectiveJa": "ハナさんの話を聞こう",
+    "actionJa": "外に出てみる",
+    "steps": [
+      {
+        "type": "background",
+        "id": "street"
+      },
+      {
+        "type": "story",
+        "id": "story_010"
+      },
+      {
+        "type": "background",
+        "id": "home"
+      },
+      {
+        "type": "message",
+        "textJa": "ハナさんの話に出てきた言葉を、2つ覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_081",
+          "vocab_093"
+        ]
+      },
+      {
+        "type": "message",
+        "textJa": "近所のコンビニに行けるようになりました。マップから行ってみましょう。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-01）。第4章のはじめ。コンビニを開く"
+  },
+  {
+    "id": "event_013",
+    "chapter": 4,
+    "location": "convenience_store",
+    "requires": [
+      "event_012"
+    ],
+    "objectiveJa": "コンビニで品物を探そう",
+    "actionJa": "店に入る",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "近所のコンビニにやって来ました。レジには、からし色のベストを着た店員さんが立っています。"
+      },
+      {
+        "type": "message",
+        "textJa": "品物があるかどうかの聞き方を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_082",
+          "vocab_083",
+          "vocab_084",
+          "vocab_085",
+          "vocab_086",
+          "vocab_087",
+          "vocab_088"
+        ],
+        "grammar": [
+          "grammar_008"
+        ]
+      },
+      {
+        "type": "conversation",
+        "id": "convenience_store_001"
+      },
+      {
+        "type": "message",
+        "textJa": "お菓子を持ってレジに行きました。値段の聞き方と、「これ・それ・あれ」を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_089",
+          "vocab_090",
+          "vocab_091",
+          "vocab_092",
+          "vocab_094",
+          "vocab_095"
+        ],
+        "grammar": [
+          "grammar_007"
+        ]
+      },
+      {
+        "type": "conversation",
+        "id": "convenience_store_002"
+      },
+      {
+        "type": "message",
+        "textJa": "値段が聞けました。次は、ほしい物を選んで買ってみましょう。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-01）。第4章。品物があるか聞く → 値段を聞く"
+  },
+  {
+    "id": "event_014",
+    "chapter": 4,
+    "location": "convenience_store",
+    "requires": [
+      "event_013"
+    ],
+    "objectiveJa": "コンビニで買い物をしよう",
+    "actionJa": "もう一度店に入る",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "またコンビニに来ました。今日は、品物の名前を覚えて買い物をしましょう。まずは食べ物です。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_096",
+          "vocab_097",
+          "vocab_098",
+          "vocab_099",
+          "vocab_100"
+        ]
+      },
+      {
+        "type": "message",
+        "textJa": "次は飲み物です。ペットボトルの数え方も覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_101",
+          "vocab_102",
+          "vocab_103",
+          "vocab_104"
+        ]
+      },
+      {
+        "type": "order",
+        "id": "order_002"
+      },
+      {
+        "type": "message",
+        "textJa": "お昼ごはんのお弁当とバナナ牛乳も持って、レジに行きました。お会計の言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_105",
+          "vocab_106",
+          "vocab_107"
+        ]
+      },
+      {
+        "type": "conversation",
+        "id": "convenience_store_003"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "コンビニで、ひとりで買い物ができました！"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-01）。第4章。品物の名前 → 買う（注文の形）→ 会計 → 聞き取り"
+  },
+  {
+    "id": "event_015",
+    "chapter": 4,
+    "location": "convenience_store",
+    "requires": [
+      "event_014"
+    ],
+    "objectiveJa": "お知らせを読んでみよう",
+    "actionJa": "レジの横を見る",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "レジの横に、お知らせが貼ってあります。"
+      },
+      {
+        "type": "reading",
+        "id": "reading_002"
+      },
+      {
+        "type": "story",
+        "id": "story_011"
+      },
+      {
+        "type": "column",
+        "id": "column_004"
+      },
+      {
+        "type": "message",
+        "textJa": "家に帰って、先生に話してみましょう。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-01）。第4章。貼り紙を読む → 新商品マニアの店員さんとハナ"
+  },
+  {
+    "id": "event_016",
+    "chapter": 4,
+    "location": "home",
+    "requires": [
+      "event_015"
+    ],
+    "objectiveJa": "先生と第4章をふり返ろう",
+    "actionJa": "ノートパソコンを開く",
+    "steps": [
+      {
+        "type": "story",
+        "id": "story_012"
+      },
+      {
+        "type": "chapterEnd",
+        "textJa": "第4章「コンビニで買い物」、クリアです！値段を聞いて、数を言って買い物ができるようになりました。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-01）。第4章の終わり"
+  }
+]

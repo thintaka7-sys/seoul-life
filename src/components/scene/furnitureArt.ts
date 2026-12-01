@@ -22,6 +22,7 @@ const PLACEHOLDER_ART: Readonly<Record<string, string>> = {
   furniture_019: '🌙',
   furniture_020: '☁️',
   furniture_021: '🧰',
+  furniture_022: '🧺',
 }
 
 /** 家具（ID）の仮の絵。表になければ 📦 */

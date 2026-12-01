@@ -211,6 +211,11 @@ for (const [W, H] of [
 
 // ---------- 区切り3：自宅の家具（部屋を飾る・カタログ・持ち物・節目の家具） ----------
 const furnitureData = JSON.parse(readFileSync('src/data/furniture/furniture.json', 'utf8'))
+// 家具の数（第4章でお菓子のかごを足して22点。カタログで売る家具と、節目でもらえる家具）
+const FURN = furnitureData.length
+const SOLD = furnitureData.filter((f) => f.milestone === null).length
+// 絵（fur_〜）がまだ届いていない家具。仮の絵（絵文字）を出す。絵を取り込んだら消す（src/data/assets.test.ts の FURNITURE_IMAGES_PENDING と同じ）
+const PENDING_THUMBS = ['furniture_022']
 const room = balance.room
 const name = (id) => furnitureData.find((f) => f.id === id)?.nameJa ?? id
 const allAchieved = Object.fromEntries(achievementData.map((a) => [a.id, { at: old }]))
@@ -236,18 +241,21 @@ const furnitureRect = (scope, id) =>
 const thumbs = async (scopes) => {
   // 範囲（section）ごとに、その中の小さな絵
   const scope = scopes.split(',').map((x) => x.trim()).join(' .furniture-thumb, ')
+  const pending = JSON.stringify(PENDING_THUMBS)
   // 画面の外の絵は、見えるまで読み込まない（loading="lazy"）ので、1つずつ見える所まで送る
   const n = await evaluate(`document.querySelectorAll(${JSON.stringify(scope)} + ' .furniture-thumb').length`)
   for (let k = 0; k < n; k++) {
     await evaluate(`document.querySelectorAll(${JSON.stringify(scope)} + ' .furniture-thumb')[${k}].scrollIntoView({ block: 'center' })`)
     await sleep(80)
   }
-  for (let i = 0; i < 20 && !(await evaluate(`[...document.querySelectorAll(${JSON.stringify(scope)} + ' .furniture-thumb')].every((t) => { const i = t.querySelector('img'); return !!i && i.complete && i.naturalWidth > 0 })`)); i++) await sleep(250)
+  for (let i = 0; i < 20 && !(await evaluate(`[...document.querySelectorAll(${JSON.stringify(scope)} + ' .furniture-thumb')].filter((t) => !${pending}.includes(t.dataset.thumb)).every((t) => { const i = t.querySelector('img'); return !!i && i.complete && i.naturalWidth > 0 })`)); i++) await sleep(250)
   const r = await evaluate(`(() => {
-    const list = [...document.querySelectorAll(${JSON.stringify(scope)} + ' .furniture-thumb')]
-    const sizes = [...new Set(list.map((t) => { const b = t.getBoundingClientRect(); return Math.round(b.width) + 'x' + Math.round(b.height) }))]
+    const all = [...document.querySelectorAll(${JSON.stringify(scope)} + ' .furniture-thumb')]
+    const list = all.filter((t) => !${pending}.includes(t.dataset.thumb))
+    const placeholders = all.filter((t) => ${pending}.includes(t.dataset.thumb) && !!t.querySelector('.furniture-thumb__placeholder')).length
+    const sizes = [...new Set(all.map((t) => { const b = t.getBoundingClientRect(); return Math.round(b.width) + 'x' + Math.round(b.height) }))]
     const imgs = list.map((t) => t.querySelector('img'))
-    return { count: list.length, sizes, fur: imgs.every((i) => i && i.getAttribute('src').includes('assets/fur/')), loaded: imgs.every((i) => i && i.complete && i.naturalWidth > 0), inside: imgs.every((i) => { const a = i.getBoundingClientRect(); const b = i.parentElement.getBoundingClientRect(); return a.left >= b.left && a.right <= b.right && a.top >= b.top && a.bottom <= b.bottom }) }
+    return { count: list.length, placeholders, sizes, fur: imgs.every((i) => i && i.getAttribute('src').includes('assets/fur/')), loaded: imgs.every((i) => i && i.complete && i.naturalWidth > 0), inside: imgs.every((i) => { const a = i.getBoundingClientRect(); const b = i.parentElement.getBoundingClientRect(); return a.left >= b.left && a.right <= b.right && a.top >= b.top && a.bottom <= b.bottom }) }
   })()`)
   await evaluate('scrollTo(0, 0)')
   return r
@@ -282,7 +290,8 @@ const rowLayout = (scope, oneLine) => {
       const box = li.getBoundingClientRect()
       const texts = textRects(li)
       const buttons = [...li.querySelectorAll('.catalog-item__action button')]
-      const thumb = li.querySelector('.furniture-thumb').getBoundingClientRect()
+      const thumbEl = li.querySelector('.furniture-thumb')
+      const thumb = thumbEl.getBoundingClientRect()
       const bad = []
       for (const b of buttons) {
         const br = b.getBoundingClientRect()
@@ -292,7 +301,8 @@ const rowLayout = (scope, oneLine) => {
         if (${oneLine} && new Set(own.map((t) => Math.round(t.r.top))).size > 1) bad.push('ボタンの文字が2行：' + b.textContent)
         if (texts.some((t) => !b.contains(t.node) && hit(t.r, br))) bad.push('文字がボタンに重なる：' + b.textContent)
       }
-      if (texts.some((t) => hit(t.r, thumb))) bad.push('文字が絵に重なる')
+      // 絵が届く前の仮の絵（絵文字）は、絵の枠の中の文字なので数えない
+      if (texts.some((t) => !thumbEl.contains(t.node) && hit(t.r, thumb))) bad.push('文字が絵に重なる')
       if (texts.some((t) => !inside(t.r, box))) bad.push('文字が枠の外')
       for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length; j++) {
         // ふりがな（rt）と、その下の韓国語は、行の高さが接するように組んであるので比べない
@@ -356,14 +366,14 @@ for (const [W, H] of [
   await sleep(200)
   const catalog = await evaluate(`[...document.querySelectorAll('.catalog-item')].map((li) => ({ id: li.dataset.id, text: li.innerText, buy: [...li.querySelectorAll('.catalog-item__action button')].some((b) => b.textContent.includes('買う')) }))`)
   const row = (id) => catalog.find((c) => c.id === id)
-  check(`${P} カタログ：21点（売る17点と、節目でもらえる4点）`, catalog.length === 21, String(catalog.length))
+  check(`${P} カタログ：${FURN}点（売る${SOLD}点と、節目でもらえる${FURN - SOLD}点）`, catalog.length === FURN, String(catalog.length))
   check(`${P} カタログ：レベルが足りれば「買う」、足りなければ「Lv.4 で買えます」、節目専用は「スタンプ7個の節目でもらえます」`, row('furniture_001')?.buy === true && (row('furniture_003')?.text ?? '').includes('Lv.4 で買えます') && (row('furniture_018')?.text ?? '').includes('スタンプ7個の節目でもらえます') && row('furniture_018')?.buy === false, JSON.stringify([row('furniture_003'), row('furniture_018')]))
   check(`${P} カタログ：家具18の名前は「${name('furniture_018')}」`, (row('furniture_018')?.text ?? '').includes('チョガクポ（つぎはぎの布）の壁かけ'))
   if (W === 375) await shot('375-10-catalog')
   await layoutCheck(`${P} カタログ`)
   // 家具の韓国語の名前（vocab_064〜080）：押すと意味の窓が出て、「覚える」で見かけた単語に入る
   const koreanNames = await evaluate(`[...document.querySelectorAll('.catalog-item')].filter((li) => li.querySelector('.furniture__korean[lang="ko"] .gloss')).length`)
-  check(`${P} カタログ：21点すべてに、押せる韓国語の名前`, koreanNames === 21, String(koreanNames))
+  check(`${P} カタログ：${FURN}点すべてに、押せる韓国語の名前`, koreanNames === FURN, String(koreanNames))
   await evaluate(`document.querySelector('li[data-id="furniture_001"] .furniture__korean .gloss').click()`)
   await sleep(150)
   const furniturePopup = await evaluate(`document.querySelector('.gloss-popup')?.textContent ?? ''`)
@@ -373,7 +383,7 @@ for (const [W, H] of [
   check(`${P} カタログ：「覚える」で見かけた単語に入る`, (await b.saved())?.learning.seen.vocab_064 !== undefined, JSON.stringify((await b.saved())?.learning.seen))
   await click('閉じる', { within: '.overlay' })
   const catalogThumbs = await thumbs('section[aria-label="カタログ"], section[aria-label="節目のごほうびの家具"]')
-  check(`${P} カタログ：21点すべてに、家具の小さな絵（fur_〜。64px の枠に収まる）`, catalogThumbs.count === 21 && catalogThumbs.sizes.join() === '64x64' && catalogThumbs.fur && catalogThumbs.loaded && catalogThumbs.inside, JSON.stringify(catalogThumbs))
+  check(`${P} カタログ：${FURN}点すべてに、家具の小さな絵（fur_〜。64px の枠に収まる。絵が届く前の ${PENDING_THUMBS.length}点は仮の絵）`, catalogThumbs.count === FURN - PENDING_THUMBS.length && catalogThumbs.placeholders === PENDING_THUMBS.length && catalogThumbs.sizes.join() === '64x64' && catalogThumbs.fur && catalogThumbs.loaded && catalogThumbs.inside, JSON.stringify(catalogThumbs))
   await sleep(150)
   await click('買う', { within: 'li[data-id="furniture_001"]' })
   await sleep(300)
@@ -453,7 +463,7 @@ for (const [W, H] of [
   const items = await evaluate(`document.querySelector('section[aria-label="持ち物"]')?.innerText ?? ''`)
   const itemThumbs = await thumbs('section[aria-label="持ち物"]')
   check(`${P} 持ち物：持っている家具に、小さな絵（88px の枠に収まる）`, itemThumbs.count === 3 && itemThumbs.sizes.join() === '88x88' && itemThumbs.fur && itemThumbs.loaded && itemThumbs.inside, JSON.stringify(itemThumbs))
-  check(`${P} 持ち物：持っている家具（3 / 21）と、置いているか`, items.includes('持っている家具：3 / 21') && items.includes('壁（左）に置いています') && items.includes('しまってあります'), items)
+  check(`${P} 持ち物：持っている家具（3 / ${FURN}）と、置いているか`, items.includes(`持っている家具：3 / ${FURN}`) && items.includes('壁（左）に置いています') && items.includes('しまってあります'), items)
   await click('戻る')
   await sleep(300)
 
@@ -532,8 +542,8 @@ for (const [W, H] of [
     const cat = await rowLayout('section[aria-label="カタログ"], section[aria-label="節目のごほうびの家具"]', oneLine)
     const catText = await evaluate(`document.querySelector('li[data-id="furniture_017"]')?.innerText ?? ''`)
     check(
-      `${Z} カタログの並び方：21行とも、ボタンが枠からはみ出さず、文字が重ならない${oneLine ? '。ボタンの文字は1行' : '（ボタンの文字はボタンの中で折る）'}`,
-      cat.rows === 21 && cat.problems.length === 0 && !cat.overflowX && (z !== 1 || W !== 375 || catText.includes('ラグ・180 コイン') && catText.includes('コインが、あと 30 枚 足りません')),
+      `${Z} カタログの並び方：${FURN}行とも、ボタンが枠からはみ出さず、文字が重ならない${oneLine ? '。ボタンの文字は1行' : '（ボタンの文字はボタンの中で折る）'}`,
+      cat.rows === FURN && cat.problems.length === 0 && !cat.overflowX && (z !== 1 || W !== 375 || catText.includes('ラグ・180 コイン') && catText.includes('コインが、あと 30 枚 足りません')),
       JSON.stringify(cat),
     )
     await click('持ち物')

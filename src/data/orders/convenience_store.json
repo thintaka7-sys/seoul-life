@@ -1,0 +1,154 @@
+[
+  {
+    "id": "order_002",
+    "chapter": 4,
+    "kind": "shop",
+    "location": "convenience_store",
+    "character": "store_clerk",
+    "menu": "menu_002",
+    "task": "棚から好きなものを1つ選んで、買おう",
+    "lines": [
+      {
+        "speaker": "store_clerk",
+        "korean": "뭐 찾으세요?",
+        "pronunciation": "ムォ チャジュセヨ",
+        "japanese": "何かお探しですか？",
+        "glosses": [
+          {
+            "text": "찾으세요",
+            "pronunciation": "チャジュセヨ",
+            "japanese": "お探しですか",
+            "noteJa": "찾다（探す）の、ていねいな言い方"
+          }
+        ]
+      }
+    ],
+    "counts": [
+      {
+        "korean": "한 개",
+        "pronunciation": "ハン ゲ",
+        "number": 1,
+        "confirm": [
+          {
+            "speaker": "store_clerk",
+            "korean": "네, 한 개요.",
+            "pronunciation": "ネ ハン ゲヨ",
+            "japanese": "はい、1つですね。"
+          }
+        ],
+        "counter": "개"
+      },
+      {
+        "korean": "두 개",
+        "pronunciation": "ドゥ ゲ",
+        "number": 2,
+        "confirm": [
+          {
+            "speaker": "store_clerk",
+            "korean": "네, 두 개요.",
+            "pronunciation": "ネ トゥ ゲヨ",
+            "japanese": "はい、2つですね。"
+          }
+        ],
+        "counter": "개"
+      },
+      {
+        "korean": "한 병",
+        "pronunciation": "ハン ビョン",
+        "number": 1,
+        "confirm": [
+          {
+            "speaker": "store_clerk",
+            "korean": "네, 한 병이요.",
+            "pronunciation": "ネ ハン ビョンイヨ",
+            "japanese": "はい、1本ですね。"
+          }
+        ],
+        "counter": "병"
+      },
+      {
+        "korean": "두 병",
+        "pronunciation": "ドゥ ビョン",
+        "number": 2,
+        "confirm": [
+          {
+            "speaker": "store_clerk",
+            "korean": "네, 두 병이요.",
+            "pronunciation": "ネ トゥ ビョンイヨ",
+            "japanese": "はい、2本ですね。"
+          }
+        ],
+        "counter": "병"
+      },
+      {
+        "korean": "하나",
+        "pronunciation": "ハナ",
+        "number": 1,
+        "confirm": [
+          {
+            "speaker": "store_clerk",
+            "korean": "네, 하나 맞으시죠?",
+            "pronunciation": "ネ ハナ マジュシジョ",
+            "japanese": "はい、1つでよろしいですね？"
+          }
+        ]
+      },
+      {
+        "korean": "둘",
+        "pronunciation": "ドゥル",
+        "number": 2,
+        "confirm": [
+          {
+            "speaker": "store_clerk",
+            "korean": "네, 둘 맞으시죠?",
+            "pronunciation": "ネ トゥル マジュシジョ",
+            "japanese": "はい、2つでよろしいですね？"
+          }
+        ]
+      }
+    ],
+    "endings": [
+      {
+        "korean": "주세요",
+        "pronunciation": "ジュセヨ"
+      },
+      {
+        "korean": "요",
+        "attached": true
+      },
+      {
+        "korean": "이요",
+        "attached": true
+      }
+    ],
+    "closing": [
+      {
+        "speaker": "store_clerk",
+        "korean": "네, 여기 있습니다.",
+        "pronunciation": "ネ ヨギ イッスムニダ",
+        "japanese": "はい、どうぞ。"
+      }
+    ],
+    "notOnMenu": [
+      {
+        "speaker": "store_clerk",
+        "korean": "죄송해요. 그건 지금 없어요.",
+        "pronunciation": "チェソンヘヨ クゴン チグム オプソヨ",
+        "japanese": "すみません。それは今ないんです。",
+        "expression": "troubled"
+      }
+    ],
+    "unclear": [
+      {
+        "speaker": "store_clerk",
+        "korean": "네? 다시 한번 말씀해 주시겠어요?",
+        "pronunciation": "ネ タシ ハンボン マルッスメ ジュシゲッソヨ",
+        "japanese": "はい？もう一度おっしゃっていただけますか？",
+        "expression": "troubled"
+      }
+    ],
+    "counterNoteJa": "개 でも通じます。ペットボトルや瓶の飲み物は 병 で数えると、もっと自然ですよ。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章。店で買う場面（\"kind\": \"shop\"。CONTENT_FORMAT 27-2。画面の言葉が「買う」になる）。実際のコンビニでは品物を自分で取るが、ゲームでは店員に言って買う形にした（計画の Q6）。数は 개・병 と、単位なしの 하나・둘。確かめの台詞は第3章の注文（order_001）に合わせた／確認：ChatGPT（2026-12-01）。指摘で直した：数え方の注意に「瓶」を追加。確かめの台詞 하나 맞으시죠? は第3章（order_001）と同じなので、そのままにした"
+  }
+]

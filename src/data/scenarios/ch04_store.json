@@ -1,0 +1,881 @@
+[
+  {
+    "id": "convenience_store_001",
+    "chapter": 4,
+    "location": "convenience_store",
+    "character": "store_clerk",
+    "turns": [
+      {
+        "task": "バナナ牛乳があるか聞こう",
+        "lines": [
+          {
+            "speaker": "store_clerk",
+            "korean": "어서 오세요.",
+            "pronunciation": "オソ オセヨ",
+            "japanese": "いらっしゃいませ。"
+          }
+        ],
+        "choices": [
+          {
+            "korean": "바나나우유 있어요?",
+            "pronunciation": "パナナウユ イッソヨ",
+            "japanese": "バナナ牛乳はありますか？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "네, 저기 있어요.",
+                "pronunciation": "ネ チョギ イッソヨ",
+                "japanese": "はい、あそこにあります。"
+              }
+            ]
+          },
+          {
+            "korean": "바나나우유 없어요.",
+            "pronunciation": "パナナウユ オプソヨ",
+            "japanese": "バナナ牛乳はありません。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "네? 바나나우유 없다고요?",
+                "pronunciation": "ネ パナナウユ オプタゴヨ",
+                "japanese": "えっ？バナナ牛乳がない、っておっしゃいました？",
+                "glosses": [
+                  {
+                    "text": "없다고요",
+                    "pronunciation": "オプタゴヨ",
+                    "japanese": "ないとおっしゃいましたか",
+                    "noteJa": "없다（ない）＋고요。相手の言ったことを聞き返す言い方"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "안녕히 계세요.",
+            "pronunciation": "アンニョンヒ ゲセヨ",
+            "japanese": "さようなら。（その場に残る人に）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "네? 벌써 가세요?",
+                "pronunciation": "ネ ポルッソ ガセヨ",
+                "japanese": "えっ？もうお帰りですか？",
+                "glosses": [
+                  {
+                    "text": "벌써",
+                    "pronunciation": "ポルッソ",
+                    "japanese": "もう"
+                  },
+                  {
+                    "text": "가세요",
+                    "pronunciation": "カセヨ",
+                    "japanese": "行かれますか（お帰りですか）",
+                    "noteJa": "가다（行く）の、ていねいな言い方"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "バナナ牛乳はありますか？",
+          "answers": [
+            "바나나우유 있어요?",
+            "바나나우유 있습니까?",
+            "혹시 바나나우유 있어요?",
+            "바나나우유는 있어요?",
+            "바나나우유가 있어요?",
+            "바나나우유 있나요?",
+            "혹시 바나나우유 있나요?"
+          ]
+        }
+      },
+      {
+        "task": "次は、牛乳があるか聞こう",
+        "choices": [
+          {
+            "korean": "우유 있어요?",
+            "pronunciation": "ウユ イッソヨ",
+            "japanese": "牛乳はありますか？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "아, 죄송합니다. 우유는 지금 없어요.",
+                "pronunciation": "ア チェソンハムニダ ウユヌン ジグム オプソヨ",
+                "japanese": "あ、申し訳ありません。牛乳は今ないんです。",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "우유는",
+                    "vocab": "vocab_082",
+                    "noteJa": "우유（牛乳）＋는（〜は）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "우유예요.",
+            "pronunciation": "ウユエヨ",
+            "japanese": "牛乳です。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "네? 우유 찾으세요?",
+                "pronunciation": "ネ ウユ チャジュセヨ",
+                "japanese": "えっ？牛乳をお探しですか？",
+                "glosses": [
+                  {
+                    "text": "찾으세요",
+                    "pronunciation": "チャジュセヨ",
+                    "japanese": "お探しですか",
+                    "noteJa": "찾다（探す）の、ていねいな言い方"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "저기 있어요.",
+            "pronunciation": "チョギ イッソヨ",
+            "japanese": "あそこにあります。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "네? 뭐가요?",
+                "pronunciation": "ネ ムォガヨ",
+                "japanese": "えっ？何がですか？",
+                "glosses": [
+                  {
+                    "text": "뭐가요",
+                    "pronunciation": "ムォガヨ",
+                    "japanese": "何がですか",
+                    "noteJa": "뭐（何）＋가（〜が）＋요"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "牛乳はありますか？",
+          "answers": [
+            "우유 있어요?",
+            "우유 있습니까?",
+            "우유도 있어요?",
+            "혹시 우유 있어요?",
+            "우유는 있어요?",
+            "우유가 있어요?",
+            "우유 있나요?",
+            "우유도 있나요?"
+          ]
+        }
+      },
+      {
+        "task": "「大丈夫です」と伝えよう",
+        "choices": [
+          {
+            "korean": "아, 괜찮아요.",
+            "pronunciation": "ア ケンチャナヨ",
+            "japanese": "あ、大丈夫です。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "딸기우유는 있어요!",
+                "pronunciation": "ッタルギウユヌン イッソヨ",
+                "japanese": "いちご牛乳ならありますよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "딸기우유는",
+                    "vocab": "vocab_084",
+                    "noteJa": "딸기우유（いちご牛乳）＋는（〜は）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "맛있어요.",
+            "pronunciation": "マシッソヨ",
+            "japanese": "おいしいです。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "네? 우유는 지금 없어요...",
+                "pronunciation": "ネ ウユヌン ジグム オプソヨ",
+                "japanese": "えっ？牛乳は今ないんですが…",
+                "glosses": [
+                  {
+                    "text": "우유는",
+                    "vocab": "vocab_082",
+                    "noteJa": "우유（牛乳）＋는（〜は）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "어서 오세요.",
+            "pronunciation": "オソ オセヨ",
+            "japanese": "いらっしゃいませ。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "어... 그건 제가 하는 말인데요.",
+                "pronunciation": "オ クゴン ジェガ ハヌン マリンデヨ",
+                "japanese": "あの…それは僕が言う言葉なんですけど。",
+                "glosses": [
+                  {
+                    "text": "제가",
+                    "pronunciation": "チェガ",
+                    "japanese": "私が（僕が）",
+                    "noteJa": "저（私）＋가（〜が）。저가 ではなく 제가 になる"
+                  },
+                  {
+                    "text": "하는 말인데요",
+                    "pronunciation": "ハヌン マリンデヨ",
+                    "japanese": "言う言葉なんですけど"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "大丈夫です",
+          "answers": [
+            "괜찮아요.",
+            "아, 괜찮아요.",
+            "네, 괜찮아요.",
+            "괜찮습니다."
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "speaker": "store_clerk",
+            "korean": "딸기우유도 맛있어요.",
+            "pronunciation": "ッタルギウユド マシッソヨ",
+            "japanese": "いちご牛乳もおいしいですよ。",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "딸기우유도",
+                "vocab": "vocab_084",
+                "noteJa": "딸기우유（いちご牛乳）＋도（〜も）"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章。品物があるか聞く（있어요?）。牛乳は品切れで 없어요 を聞かせる（牛乳はコンビニのメニューにも入れていない）。不正解：있어요? と 없어요. の取り違え、店を出るあいさつ、店員が言う 어서 오세요／確認：ChatGPT（2026-12-01）。指摘で直した：往復1の不正解への反応を 없다고요?（聞き返し）に。書く問題に 있나요? などを追加"
+  },
+  {
+    "id": "convenience_store_002",
+    "chapter": 4,
+    "location": "convenience_store",
+    "character": "store_clerk",
+    "turns": [
+      {
+        "task": "手に持っているお菓子の値段を聞こう",
+        "lines": [
+          {
+            "speaker": "store_clerk",
+            "korean": "과자 하나요?",
+            "pronunciation": "クァジャ ハナヨ",
+            "japanese": "お菓子1つですね？",
+            "glosses": [
+              {
+                "text": "하나요",
+                "pronunciation": "ハナヨ",
+                "japanese": "1つですね",
+                "noteJa": "하나（1つ）＋요"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "이거 얼마예요?",
+            "pronunciation": "イゴ オルマエヨ",
+            "japanese": "これはいくらですか？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "그거 이천 원이에요.",
+                "pronunciation": "クゴ イチョ ヌォニエヨ",
+                "japanese": "それは2,000ウォンです。",
+                "glosses": [
+                  {
+                    "text": "이천 원이에요",
+                    "pronunciation": "イチョ ヌォニエヨ",
+                    "japanese": "2,000ウォンです",
+                    "noteJa": "이천（2,000）＋원（ウォン）＋이에요（〜です）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "저거 얼마예요?",
+            "pronunciation": "チョゴ オルマエヨ",
+            "japanese": "あれはいくらですか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "저거요? 어느 거요?",
+                "pronunciation": "チョゴヨ オヌ ゴヨ",
+                "japanese": "あれですか？どれですか？",
+                "glosses": [
+                  {
+                    "text": "저거요",
+                    "vocab": "vocab_090",
+                    "noteJa": "저거（あれ）＋요"
+                  },
+                  {
+                    "text": "어느 거요",
+                    "pronunciation": "オヌ ゴヨ",
+                    "japanese": "どれですか"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "이거 없어요?",
+            "pronunciation": "イゴ オプソヨ",
+            "japanese": "これはありませんか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "네? 그거... 지금 손님 손에 있어요.",
+                "pronunciation": "ネ クゴ チグム ソンニム ソネ イッソヨ",
+                "japanese": "えっ？それ…今、お客さんの手の中にありますよ。",
+                "glosses": [
+                  {
+                    "text": "손님",
+                    "pronunciation": "ソンニム",
+                    "japanese": "お客さん"
+                  },
+                  {
+                    "text": "손에",
+                    "pronunciation": "ソネ",
+                    "japanese": "手に",
+                    "noteJa": "손（手）＋에（〜に）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "これはいくらですか？",
+          "answers": [
+            "이거 얼마예요?",
+            "이건 얼마예요?",
+            "이거 얼마입니까?",
+            "이거 얼마죠?",
+            "과자 얼마예요?",
+            "이 과자 얼마예요?"
+          ]
+        }
+      },
+      {
+        "task": "遠くの冷凍ケースにあるアイスの値段を聞こう",
+        "lines": [
+          {
+            "speaker": "store_clerk",
+            "korean": "아, 저기 아이스크림도 맛있어요.",
+            "pronunciation": "ア チョギ アイスクリムド マシッソヨ",
+            "japanese": "あ、あそこのアイスもおいしいですよ。",
+            "glosses": [
+              {
+                "text": "아이스크림도",
+                "vocab": "vocab_094",
+                "noteJa": "아이스크림＋도（〜も）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "저거 얼마예요?",
+            "pronunciation": "チョゴ オルマエヨ",
+            "japanese": "あれはいくらですか？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "저거요? 이천이백 원이에요.",
+                "pronunciation": "チョゴヨ イチョニベ グォニエヨ",
+                "japanese": "あれですか？2,200ウォンです。",
+                "glosses": [
+                  {
+                    "text": "저거요",
+                    "vocab": "vocab_090",
+                    "noteJa": "저거（あれ）＋요"
+                  },
+                  {
+                    "text": "이천이백 원이에요",
+                    "pronunciation": "イチョニベ グォニエヨ",
+                    "japanese": "2,200ウォンです"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "아이스크림 맛있어요?",
+            "pronunciation": "アイスクリム マシッソヨ",
+            "japanese": "アイスクリームはおいしいですか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "네, 맛있어요!",
+                "pronunciation": "ネ マシッソヨ",
+                "japanese": "はい、おいしいですよ！",
+                "expression": "smile"
+              }
+            ]
+          },
+          {
+            "korean": "아이스크림 있어요?",
+            "pronunciation": "アイスクリム イッソヨ",
+            "japanese": "アイスクリームはありますか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "네, 저기 있어요.",
+                "pronunciation": "ネ チョギ イッソヨ",
+                "japanese": "はい、あそこにあります。",
+                "expression": "normal"
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "あれはいくらですか？",
+          "answers": [
+            "저거 얼마예요?",
+            "저건 얼마예요?",
+            "저거 얼마입니까?",
+            "저거 얼마죠?",
+            "아이스크림 얼마예요?",
+            "저 아이스크림 얼마예요?",
+            "그거 얼마예요?"
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "speaker": "store_clerk",
+            "korean": "그리고 바나나우유는 지금 원 플러스 원이에요. 싸요!",
+            "pronunciation": "クリゴ バナナウユヌン ジグム ウォン プルロス ウォニエヨ ッサヨ",
+            "japanese": "それから、バナナ牛乳は今、1+1（1つ買うと、もう1つおまけ）なんです。安いですよ！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "그리고",
+                "pronunciation": "クリゴ",
+                "japanese": "それから"
+              },
+              {
+                "text": "바나나우유는",
+                "vocab": "vocab_083",
+                "noteJa": "바나나우유（バナナ牛乳）＋는（〜は）"
+              },
+              {
+                "text": "원 플러스 원이에요",
+                "pronunciation": "ウォン プルロス ウォニエヨ",
+                "japanese": "1+1です（1つ買うと、もう1つおまけ）",
+                "noteJa": "원 플러스 원 は「1+1」。英語の one plus one から"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章。値段を聞く（이거・저거 얼마예요?）。自分が持っている物は 이거、店員は「相手の近く」なので 그거 と答える。遠くの物は 저거。お菓子は2,000원、アイスは2,200원（メニュー menu_002 と同じ）／確認：ChatGPT（2026-12-01）。指摘で直した：往復2の不正解 그거 맛있어요?（直前のアイスを指すとも取れる）を 아이스크림 맛있어요? に。書く問題に 얼마죠?・그거 얼마예요? を追加"
+  },
+  {
+    "id": "convenience_store_003",
+    "chapter": 4,
+    "location": "convenience_store",
+    "character": "store_clerk",
+    "turns": [
+      {
+        "task": "エコバッグがあるので、袋はいらないと伝えよう",
+        "lines": [
+          {
+            "speaker": "store_clerk",
+            "korean": "봉투 필요하세요?",
+            "pronunciation": "ポントゥ ピリョハセヨ",
+            "japanese": "袋はご入り用ですか？",
+            "glosses": [
+              {
+                "text": "필요하세요",
+                "pronunciation": "ピリョハセヨ",
+                "japanese": "必要ですか（ご入り用ですか）",
+                "noteJa": "필요하다（必要だ）の、ていねいな言い方"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "아니요, 괜찮아요.",
+            "pronunciation": "アニヨ ケンチャナヨ",
+            "japanese": "いいえ、大丈夫です。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "네.",
+                "pronunciation": "ネ",
+                "japanese": "はい。"
+              }
+            ]
+          },
+          {
+            "korean": "네, 저기 있어요.",
+            "pronunciation": "ネ チョギ イッソヨ",
+            "japanese": "はい、あそこにあります。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "네? 아, 봉투요. 봉투 필요하세요?",
+                "pronunciation": "ネ ア ポントゥヨ ポントゥ ピリョハセヨ",
+                "japanese": "えっ？あ、袋のことです。袋はご入り用ですか？",
+                "glosses": [
+                  {
+                    "text": "봉투요",
+                    "vocab": "vocab_105",
+                    "noteJa": "봉투（袋）＋요"
+                  },
+                  {
+                    "text": "필요하세요",
+                    "pronunciation": "ピリョハセヨ",
+                    "japanese": "必要ですか（ご入り用ですか）",
+                    "noteJa": "필요하다（必要だ）の、ていねいな言い方"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "안녕히 계세요.",
+            "pronunciation": "アンニョンヒ ゲセヨ",
+            "japanese": "さようなら。（その場に残る人に）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "아, 손님! 아직 계산 안 하셨어요!",
+                "pronunciation": "ア ソンニム アジク ケサン アン ハショッソヨ",
+                "japanese": "あ、お客さん！まだお会計がすんでいませんよ！",
+                "glosses": [
+                  {
+                    "text": "손님",
+                    "pronunciation": "ソンニム",
+                    "japanese": "お客さん"
+                  },
+                  {
+                    "text": "아직",
+                    "pronunciation": "アジク",
+                    "japanese": "まだ"
+                  },
+                  {
+                    "text": "계산",
+                    "pronunciation": "ケサン",
+                    "japanese": "お会計"
+                  },
+                  {
+                    "text": "안 하셨어요",
+                    "pronunciation": "アン ハショッソヨ",
+                    "japanese": "なさっていません"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "いいえ、大丈夫です",
+          "answers": [
+            "아니요, 괜찮아요.",
+            "괜찮아요.",
+            "아뇨, 괜찮아요.",
+            "아니요, 필요 없어요.",
+            "필요 없어요.",
+            "아니요, 괜찮습니다.",
+            "봉투는 괜찮아요."
+          ]
+        }
+      },
+      {
+        "task": "お弁当を温めてもらおう",
+        "lines": [
+          {
+            "speaker": "store_clerk",
+            "korean": "도시락 데워 드릴까요?",
+            "pronunciation": "トシラク テウォ ドゥリルッカヨ",
+            "japanese": "お弁当、温めましょうか？",
+            "glosses": [
+              {
+                "text": "데워 드릴까요",
+                "pronunciation": "テウォ ドゥリルッカヨ",
+                "japanese": "温めましょうか",
+                "noteJa": "데우다（温める）＋드리다（〜してさしあげる）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "네, 데워 주세요.",
+            "pronunciation": "ネ テウォ ジュセヨ",
+            "japanese": "はい、温めてください。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "네, 알겠습니다.",
+                "pronunciation": "ネ アルゲッスムニダ",
+                "japanese": "はい、かしこまりました。"
+              }
+            ]
+          },
+          {
+            "korean": "네, 있어요.",
+            "pronunciation": "ネ イッソヨ",
+            "japanese": "はい、あります。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "네? 아... 도시락 데워 드릴까요?",
+                "pronunciation": "ネ ア トシラク テウォ ドゥリルッカヨ",
+                "japanese": "えっ？あの…お弁当、温めましょうか？",
+                "glosses": [
+                  {
+                    "text": "데워 드릴까요",
+                    "pronunciation": "テウォ ドゥリルッカヨ",
+                    "japanese": "温めましょうか",
+                    "noteJa": "데우다（温める）＋드리다（〜してさしあげる）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "이거 얼마예요?",
+            "pronunciation": "イゴ オルマエヨ",
+            "japanese": "これはいくらですか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "도시락은 사천팔백 원이에요. 데워 드릴까요?",
+                "pronunciation": "トシラグン サチョンパルベ グォニエヨ テウォ ドゥリルッカヨ",
+                "japanese": "お弁当は4,800ウォンです。温めましょうか？",
+                "expression": "normal",
+                "glosses": [
+                  {
+                    "text": "도시락은",
+                    "vocab": "vocab_097",
+                    "noteJa": "도시락（お弁当）＋은（〜は）"
+                  },
+                  {
+                    "text": "사천팔백 원이에요",
+                    "pronunciation": "サチョンパルベ グォニエヨ",
+                    "japanese": "4,800ウォンです"
+                  },
+                  {
+                    "text": "데워 드릴까요",
+                    "pronunciation": "テウォ ドゥリルッカヨ",
+                    "japanese": "温めましょうか",
+                    "noteJa": "데우다（温める）＋드리다（〜してさしあげる）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "はい、温めてください",
+          "answers": [
+            "네, 데워 주세요.",
+            "데워 주세요.",
+            "예, 데워 주세요.",
+            "네, 데워 주시겠어요?",
+            "데워 주시겠어요?",
+            "네.",
+            "예."
+          ]
+        }
+      },
+      {
+        "task": "カードで払うと伝えよう",
+        "lines": [
+          {
+            "speaker": "store_clerk",
+            "korean": "모두 육천오백 원입니다.",
+            "pronunciation": "モドゥ ユクチョノベ グォニムニダ",
+            "japanese": "全部で6,500ウォンです。",
+            "glosses": [
+              {
+                "text": "모두",
+                "pronunciation": "モドゥ",
+                "japanese": "全部で"
+              },
+              {
+                "text": "육천오백 원입니다",
+                "pronunciation": "ユクチョノベ グォニムニダ",
+                "japanese": "6,500ウォンです"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "카드요.",
+            "pronunciation": "カドゥヨ",
+            "japanese": "カードで（お願いします）。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "네, 카드로 계산해 드릴게요.",
+                "pronunciation": "ネ カドゥロ ゲサネ ドゥリルッケヨ",
+                "japanese": "はい、カードでお会計しますね。",
+                "glosses": [
+                  {
+                    "text": "카드로",
+                    "vocab": "vocab_106",
+                    "noteJa": "카드（カード）＋로（〜で）"
+                  },
+                  {
+                    "text": "계산해 드릴게요",
+                    "pronunciation": "ケサネ ドゥリルッケヨ",
+                    "japanese": "お会計しますね"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "카페요.",
+            "pronunciation": "カペヨ",
+            "japanese": "カフェです。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "카페요...? 카페는 저기 앞에 있어요.",
+                "pronunciation": "カペヨ カペヌン ジョギ アペ イッソヨ",
+                "japanese": "カフェですか…？カフェなら、あそこの前にありますけど。",
+                "glosses": [
+                  {
+                    "text": "카페요",
+                    "vocab": "vocab_023",
+                    "noteJa": "카페（カフェ）＋요"
+                  },
+                  {
+                    "text": "카페는",
+                    "vocab": "vocab_023",
+                    "noteJa": "카페（カフェ）＋는（〜は）"
+                  },
+                  {
+                    "text": "앞에",
+                    "pronunciation": "アペ",
+                    "japanese": "前に"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "우유요.",
+            "pronunciation": "ウユヨ",
+            "japanese": "牛乳です。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "네? 우유는 지금 없어요...",
+                "pronunciation": "ネ ウユヌン ジグム オプソヨ",
+                "japanese": "えっ？牛乳は今ないんですが…",
+                "glosses": [
+                  {
+                    "text": "우유는",
+                    "vocab": "vocab_082",
+                    "noteJa": "우유（牛乳）＋는（〜は）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "カードで（お願いします）",
+          "answers": [
+            "카드요.",
+            "카드로요.",
+            "카드로 할게요.",
+            "카드로 해 주세요.",
+            "카드로 계산할게요.",
+            "신용카드로 할게요."
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "speaker": "store_clerk",
+            "korean": "카드 받으세요.",
+            "pronunciation": "カドゥ バドゥセヨ",
+            "japanese": "カードをお返しします。",
+            "glosses": [
+              {
+                "text": "받으세요",
+                "pronunciation": "パドゥセヨ",
+                "japanese": "お受け取りください",
+                "noteJa": "받다（受け取る）の、ていねいな言い方"
+              }
+            ]
+          },
+          {
+            "speaker": "store_clerk",
+            "korean": "감사합니다. 안녕히 가세요!",
+            "pronunciation": "カムサハムニダ アンニョンヒ ガセヨ",
+            "japanese": "ありがとうございました。お気をつけて！",
+            "expression": "smile"
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章。会計（袋・温め・支払い）。お弁当4,800원＋バナナ牛乳1,700원＝6,500원（バナナ牛乳は1+1なので2つもらえる）。카드 と 카페 は似た音なので、不正解の選択肢にした（つまずきリスト W08）。名詞＋요 で短く答える形（카드요）は、注文の 아메리카노요 と同じ／確認：ChatGPT（2026-12-01）。指摘で直した：往復2の正解を 네, 데워 주세요. に（아니요, 괜찮아요. は自然な断り方なので不正解に使わない）。往復3の不正解 봉투요.（袋を頼む意味にも取れる）を 우유요. に。カードのあとの台詞を 카드로 계산해 드릴게요／카드 받으세요 に分けた"
+  }
+]

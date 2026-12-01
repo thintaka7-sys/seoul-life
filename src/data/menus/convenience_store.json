@@ -1,0 +1,398 @@
+[
+  {
+    "id": "menu_002",
+    "location": "convenience_store",
+    "titleJa": "コンビニの品物",
+    "currency": {
+      "korean": "원",
+      "pronunciation": "ウォン"
+    },
+    "items": [
+      {
+        "key": "triangle_gimbap",
+        "display": "showcase",
+        "vocab": "vocab_096",
+        "price": 1500,
+        "pricePronunciation": "チョノベグォン",
+        "image": "triangle_gimbap",
+        "counter": "개",
+        "reply": [
+          {
+            "speaker": "store_clerk",
+            "korean": "참치마요가 제일 인기 많아요.",
+            "pronunciation": "チャムチマヨガ ジェイル インッキ マナヨ",
+            "japanese": "ツナマヨがいちばん人気なんです。",
+            "glosses": [
+              {
+                "text": "참치마요가",
+                "pronunciation": "チャムチマヨガ",
+                "japanese": "ツナマヨが",
+                "noteJa": "참치（ツナ）＋마요（マヨネーズ）＋가（〜が）"
+              },
+              {
+                "text": "제일",
+                "pronunciation": "チェイル",
+                "japanese": "いちばん"
+              },
+              {
+                "text": "인기 많아요",
+                "pronunciation": "インッキ マナヨ",
+                "japanese": "人気があります"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "lunchbox",
+        "display": "showcase",
+        "vocab": "vocab_097",
+        "price": 4800,
+        "pricePronunciation": "サチョンパルベグォン",
+        "image": "lunchbox",
+        "counter": "개",
+        "reply": [
+          {
+            "speaker": "store_clerk",
+            "korean": "전자레인지는 저쪽에 있어요.",
+            "pronunciation": "チョンジャレインジヌン ジョッチョゲ イッソヨ",
+            "japanese": "電子レンジはあちらにあります。",
+            "glosses": [
+              {
+                "text": "전자레인지는",
+                "pronunciation": "チョンジャレインジヌン",
+                "japanese": "電子レンジは"
+              },
+              {
+                "text": "저쪽에",
+                "pronunciation": "チョッチョゲ",
+                "japanese": "あちらに"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "cup_ramyeon",
+        "display": "showcase",
+        "vocab": "vocab_098",
+        "price": 1900,
+        "pricePronunciation": "チョングベグォン",
+        "image": "cup_ramyeon",
+        "counter": "개",
+        "reply": [
+          {
+            "speaker": "store_clerk",
+            "korean": "뜨거운 물은 저기 있어요.",
+            "pronunciation": "ットゥゴウン ムルン ジョギ イッソヨ",
+            "japanese": "お湯はあそこにあります。",
+            "glosses": [
+              {
+                "text": "뜨거운",
+                "pronunciation": "ットゥゴウン",
+                "japanese": "熱い〜"
+              },
+              {
+                "text": "물은",
+                "vocab": "vocab_016",
+                "noteJa": "물（水）＋은（〜は）。뜨거운 물 で「お湯」"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "chips",
+        "display": "showcase",
+        "vocab": "vocab_093",
+        "price": 2000,
+        "pricePronunciation": "イチョヌォン",
+        "image": "chips",
+        "counter": "개",
+        "reply": [
+          {
+            "speaker": "store_clerk",
+            "korean": "그거 이번 주 신상이에요!",
+            "pronunciation": "クゴ イボン ッチュ シンサンイエヨ",
+            "japanese": "それ、今週の新商品なんです！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "이번 주",
+                "pronunciation": "イボン ッチュ",
+                "japanese": "今週"
+              },
+              {
+                "text": "신상이에요",
+                "pronunciation": "シンサンイエヨ",
+                "japanese": "新商品です",
+                "noteJa": "신상 は 신상품（新商品）を縮めた言い方"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "chocolate",
+        "display": "showcase",
+        "vocab": "vocab_099",
+        "price": 1200,
+        "pricePronunciation": "チョニベグォン",
+        "image": "chocolate",
+        "counter": "개",
+        "reply": [
+          {
+            "speaker": "store_clerk",
+            "korean": "그거 요즘 인기 많아요.",
+            "pronunciation": "クゴ ヨジュム インッキ マナヨ",
+            "japanese": "それ、最近人気なんですよ。",
+            "glosses": [
+              {
+                "text": "요즘",
+                "pronunciation": "ヨジュム",
+                "japanese": "最近"
+              },
+              {
+                "text": "인기 많아요",
+                "pronunciation": "インッキ マナヨ",
+                "japanese": "人気があります"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "gummies",
+        "display": "showcase",
+        "vocab": "vocab_100",
+        "price": 1300,
+        "pricePronunciation": "チョンサムベグォン",
+        "image": "gummies",
+        "counter": "개",
+        "reply": [
+          {
+            "speaker": "store_clerk",
+            "korean": "저도 젤리 정말 좋아해요.",
+            "pronunciation": "チョド ジェルリ ジョンマル ジョアヘヨ",
+            "japanese": "僕もグミが大好きなんです。",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "정말",
+                "pronunciation": "チョンマル",
+                "japanese": "本当に"
+              },
+              {
+                "text": "좋아해요",
+                "pronunciation": "チョアヘヨ",
+                "japanese": "好きです",
+                "noteJa": "좋아하다（好きだ）の 해요 の形"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "banana_milk",
+        "display": "showcase",
+        "vocab": "vocab_083",
+        "price": 1700,
+        "pricePronunciation": "チョンチルベグォン",
+        "image": "banana_milk",
+        "counter": "개",
+        "reply": [
+          {
+            "speaker": "store_clerk",
+            "korean": "지금 원 플러스 원이에요! 하나 더 드릴게요.",
+            "pronunciation": "チグム ウォン プルロス ウォニエヨ ハナ ド ドゥリルッケヨ",
+            "japanese": "今、1+1なんです！もう1つお渡ししますね。",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "원 플러스 원이에요",
+                "pronunciation": "ウォン プルロス ウォニエヨ",
+                "japanese": "1+1です（1つ買うと、もう1つおまけ）"
+              },
+              {
+                "text": "더",
+                "pronunciation": "ト",
+                "japanese": "もっと・もう"
+              },
+              {
+                "text": "드릴게요",
+                "pronunciation": "トゥリルッケヨ",
+                "japanese": "さしあげますね"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "strawberry_milk",
+        "display": "showcase",
+        "vocab": "vocab_084",
+        "price": 1800,
+        "pricePronunciation": "チョンパルベグォン",
+        "image": "strawberry_milk",
+        "counter": "개",
+        "reply": [
+          {
+            "speaker": "store_clerk",
+            "korean": "딸기우유는 오늘 들어왔어요.",
+            "pronunciation": "ッタルギウユヌン オヌル ドゥロワッソヨ",
+            "japanese": "いちご牛乳は、今日入ってきたんです。",
+            "glosses": [
+              {
+                "text": "딸기우유는",
+                "vocab": "vocab_084",
+                "noteJa": "딸기우유（いちご牛乳）＋는（〜は）"
+              },
+              {
+                "text": "들어왔어요",
+                "pronunciation": "トゥロワッソヨ",
+                "japanese": "入ってきました（入荷しました）"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "water",
+        "display": "showcase",
+        "vocab": "vocab_101",
+        "price": 1000,
+        "pricePronunciation": "チョヌォン",
+        "image": "water",
+        "counter": "병",
+        "reply": [
+          {
+            "speaker": "store_clerk",
+            "korean": "시원한 걸로 드릴게요.",
+            "pronunciation": "シウォナン ゴルロ ドゥリルッケヨ",
+            "japanese": "冷えたのをお渡ししますね。",
+            "glosses": [
+              {
+                "text": "시원한",
+                "pronunciation": "シウォナン",
+                "japanese": "冷たい〜・冷えた〜"
+              },
+              {
+                "text": "걸로",
+                "pronunciation": "コルロ",
+                "japanese": "ものに",
+                "noteJa": "것（もの）＋으로（〜に）が縮んだ形"
+              },
+              {
+                "text": "드릴게요",
+                "pronunciation": "トゥリルッケヨ",
+                "japanese": "さしあげますね"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "cola",
+        "display": "showcase",
+        "vocab": "vocab_102",
+        "price": 2400,
+        "pricePronunciation": "イチョンサベグォン",
+        "image": "cola",
+        "counter": "병",
+        "reply": [
+          {
+            "speaker": "store_clerk",
+            "korean": "콜라는 차가운 게 최고죠.",
+            "pronunciation": "コルラヌン チャガウン ゲ チェゴジョ",
+            "japanese": "コーラは冷たいのがいちばんですよね。",
+            "glosses": [
+              {
+                "text": "콜라는",
+                "vocab": "vocab_102",
+                "noteJa": "콜라（コーラ）＋는（〜は）"
+              },
+              {
+                "text": "차가운",
+                "pronunciation": "チャガウン",
+                "japanese": "冷たい〜"
+              },
+              {
+                "text": "게",
+                "pronunciation": "ケ",
+                "japanese": "ものが",
+                "noteJa": "것이 が縮んだ形"
+              },
+              {
+                "text": "최고죠",
+                "pronunciation": "チェゴジョ",
+                "japanese": "最高ですよね"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "orange_juice",
+        "display": "showcase",
+        "vocab": "vocab_103",
+        "price": 2500,
+        "pricePronunciation": "イチョノベグォン",
+        "image": "orange_juice",
+        "counter": "병",
+        "reply": [
+          {
+            "speaker": "store_clerk",
+            "korean": "비타민 충전이에요!",
+            "pronunciation": "ピタミン チュンジョニエヨ",
+            "japanese": "ビタミン補給ですね！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "비타민",
+                "pronunciation": "ピタミン",
+                "japanese": "ビタミン"
+              },
+              {
+                "text": "충전이에요",
+                "pronunciation": "チュンジョニエヨ",
+                "japanese": "充電です（補給です）"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ice_cream",
+        "display": "showcase",
+        "vocab": "vocab_094",
+        "price": 2200,
+        "pricePronunciation": "イチョニベグォン",
+        "image": "ice_cream",
+        "counter": "개",
+        "reply": [
+          {
+            "speaker": "store_clerk",
+            "korean": "겨울에도 아이스크림은 맛있어요.",
+            "pronunciation": "キョウレド アイスクリムン マシッソヨ",
+            "japanese": "冬でも、アイスはおいしいですよね。",
+            "glosses": [
+              {
+                "text": "겨울에도",
+                "pronunciation": "キョウレド",
+                "japanese": "冬でも",
+                "noteJa": "겨울（冬）＋에도（〜にも）"
+              },
+              {
+                "text": "아이스크림은",
+                "vocab": "vocab_094",
+                "noteJa": "아이스크림＋은（〜は）"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章。値段は2026年ごろのソウルのコンビニの目安（値段の読み問題で区別できるよう、すべて違う値段にした）。12品すべてショーケース（GAME_SPEC 4-4。品物の絵と値札）。絵は ART_GUIDE 4-7（menu_store_1・menu_store_2）。品物のキーは絵のキー（CONTENT_FORMAT 10-14）と同じにした。牛乳（우유）は会話で品切れにするので、メニューに入れず、2枚目の2番目の絵は いちご牛乳（キー strawberry_milk）にした／確認：ChatGPT（2026-12-01）"
+  }
+]

@@ -1,0 +1,209 @@
+[
+  {
+    "id": "reading_002",
+    "chapter": 4,
+    "titleJa": "コンビニのお知らせ",
+    "style": "notice",
+    "lines": [
+      {
+        "korean": "이번 주 행사",
+        "pronunciation": "イボン ッチュ ヘンサ",
+        "japanese": "今週のセール",
+        "glosses": [
+          {
+            "text": "이번 주",
+            "pronunciation": "イボン ッチュ",
+            "japanese": "今週",
+            "noteJa": "基礎ドリル「先週・今月・来年」の言葉"
+          },
+          {
+            "text": "행사",
+            "pronunciation": "ヘンサ",
+            "japanese": "セール（お店のイベント）"
+          }
+        ]
+      },
+      {
+        "korean": "바나나우유 1+1",
+        "pronunciation": "パナナウユ ウォンプルロスウォン",
+        "japanese": "バナナ牛乳 1+1（1つ買うと、もう1つおまけ）",
+        "glosses": [
+          {
+            "text": "1+1",
+            "pronunciation": "ウォンプルロスウォン",
+            "japanese": "1つ買うと、もう1つおまけ",
+            "noteJa": "원 플러스 원 と読む（英語の one plus one）"
+          }
+        ]
+      },
+      {
+        "korean": "과자 2+1",
+        "pronunciation": "クァジャ トゥプルロスウォン",
+        "japanese": "お菓子 2+1（2つ買うと、もう1つおまけ）",
+        "glosses": [
+          {
+            "text": "2+1",
+            "pronunciation": "トゥプルロスウォン",
+            "japanese": "2つ買うと、もう1つおまけ",
+            "noteJa": "투 플러스 원 と読む（英語の two plus one）。3つ持っていくと、2つ分の値段になる"
+          }
+        ]
+      },
+      {
+        "korean": "컵라면 삼각김밥 세트 3,000원",
+        "pronunciation": "コムナミョン サムガクキムバプ セトゥ サムチョヌォン",
+        "japanese": "カップラーメンと三角おにぎりのセット 3,000ウォン",
+        "glosses": [
+          {
+            "text": "세트",
+            "pronunciation": "セトゥ",
+            "japanese": "セット"
+          },
+          {
+            "text": "3,000원",
+            "pronunciation": "サムチョヌォン",
+            "japanese": "3,000ウォン",
+            "noteJa": "삼천 원 と読む"
+          }
+        ]
+      },
+      {
+        "korean": "행사는 일요일까지예요.",
+        "pronunciation": "ヘンサヌン イリョイルッカジエヨ",
+        "japanese": "セールは日曜日までです。",
+        "glosses": [
+          {
+            "text": "행사는",
+            "pronunciation": "ヘンサヌン",
+            "japanese": "セールは"
+          },
+          {
+            "text": "일요일까지예요",
+            "pronunciation": "イリョイルッカジエヨ",
+            "japanese": "日曜日までです",
+            "noteJa": "일요일（日曜日）＋까지（〜まで）＋예요（〜です）"
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "type": "find",
+        "questionJa": "「1+1」になっている品物はどれ？本文から探して押そう",
+        "answer": "바나나우유",
+        "explanationJa": "바나나우유（バナナ牛乳）が 1+1（1つ買うと、もう1つおまけ）です。"
+      },
+      {
+        "type": "find",
+        "questionJa": "質問の答えを、本文から探して押そう",
+        "questionKorean": {
+          "korean": "2+1 상품은 뭐예요?",
+          "pronunciation": "トゥプルロスウォン サンプムン ムォエヨ",
+          "japanese": "2+1の品物は何ですか？",
+          "glosses": [
+            {
+              "text": "2+1",
+              "pronunciation": "トゥプルロスウォン",
+              "japanese": "2つ買うと、もう1つおまけ",
+              "noteJa": "투 플러스 원 と読む（英語の two plus one）。3つ持っていくと、2つ分の値段になる"
+            },
+            {
+              "text": "상품은",
+              "pronunciation": "サンプムン",
+              "japanese": "商品は・品物は"
+            }
+          ]
+        },
+        "answer": "과자",
+        "explanationJa": "2+1 は 과자（お菓子）です。2つ買うと、もう1つおまけ。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "店員さんに、こう聞きました。答えはどれ？",
+        "questionKorean": {
+          "korean": "컵라면하고 삼각김밥은 얼마예요?",
+          "pronunciation": "コムナミョナゴ サムガクキムバブン オルマエヨ",
+          "japanese": "カップラーメンと三角おにぎりは、いくらですか？",
+          "glosses": [
+            {
+              "text": "컵라면하고",
+              "vocab": "vocab_098",
+              "noteJa": "컵라면（カップラーメン）＋하고（〜と）"
+            },
+            {
+              "text": "삼각김밥은",
+              "vocab": "vocab_096",
+              "noteJa": "삼각김밥（三角おにぎり）＋은（〜は）"
+            }
+          ]
+        },
+        "choices": [
+          {
+            "korean": "삼천 원이에요.",
+            "pronunciation": "サムチョ ヌォニエヨ",
+            "japanese": "3,000ウォンです。",
+            "correct": true
+          },
+          {
+            "korean": "삼천사백 원이에요.",
+            "pronunciation": "サムチョンサベ グォニエヨ",
+            "japanese": "3,400ウォンです。",
+            "correct": false
+          },
+          {
+            "korean": "천구백 원이에요.",
+            "pronunciation": "チョングベ グォニエヨ",
+            "japanese": "1,900ウォンです。",
+            "correct": false
+          }
+        ],
+        "explanationJa": "セットだと 3,000원（삼천 원）。別々に買うと、컵라면 1,900원＋삼각김밥 1,500원＝3,400원（삼천사백 원）なので、400ウォンお得です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "質問の答えはどれ？",
+        "questionKorean": {
+          "korean": "행사는 언제까지예요?",
+          "pronunciation": "ヘンサヌン オンジェッカジエヨ",
+          "japanese": "セールはいつまでですか？",
+          "glosses": [
+            {
+              "text": "행사는",
+              "pronunciation": "ヘンサヌン",
+              "japanese": "セールは"
+            },
+            {
+              "text": "언제까지예요",
+              "pronunciation": "オンジェッカジエヨ",
+              "japanese": "いつまでですか",
+              "noteJa": "언제（いつ）＋까지（〜まで）＋예요"
+            }
+          ]
+        },
+        "choices": [
+          {
+            "korean": "일요일까지예요.",
+            "pronunciation": "イリョイルッカジエヨ",
+            "japanese": "日曜日までです。",
+            "correct": true
+          },
+          {
+            "korean": "토요일까지예요.",
+            "pronunciation": "トヨイルッカジエヨ",
+            "japanese": "土曜日までです。",
+            "correct": false
+          },
+          {
+            "korean": "월요일까지예요.",
+            "pronunciation": "ウォリョイルッカジエヨ",
+            "japanese": "月曜日までです。",
+            "correct": false
+          }
+        ],
+        "explanationJa": "일요일（日曜日）までです。曜日の言い方は、基礎ドリル「曜日と今日・明日」で練習できます。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章。コンビニの貼り紙（1+1・2+1・セット）。1+1 は 원 플러스 원、2+1 は 투 플러스 원 と読む。値段の答えは韓国語の読み方で選ぶ（表記ルール3章）。知らない言葉（행사・상품・하고・까지・언제）にはすべて注釈を付けた／確認：ChatGPT（2026-12-01）。指摘で直した：セットの行を 컵라면 삼각김밥 세트 に（貼り紙らしく）。2+1 の注釈に「3つで2つ分の値段」を追加"
+  }
+]

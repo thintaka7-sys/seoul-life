@@ -3382,6 +3382,7 @@ h2.step-heading {
 }
 
 .find-chip {
+  min-width: 44px;
   min-height: 44px;
   padding: 4px 10px;
   border: 2px dashed var(--color-primary);

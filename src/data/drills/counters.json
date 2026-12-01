@@ -1,0 +1,108 @@
+[
+  {
+    "id": "drill_007",
+    "titleJa": "数え方",
+    "introJa": "物を数えるときは、하나・둘…に、物ごとの単位を付けます。個は 개、杯は 잔、瓶やペットボトルは 병、人は 명、動物は 마리、本は 권 です。単位の前では 하나→한、둘→두、셋→세、넷→네 と短くなりますよ。",
+    "questionCount": 10,
+    "items": [
+      {
+        "id": "dq_113",
+        "korean": "한 개",
+        "pronunciation": "ハン ゲ",
+        "japanese": "1個"
+      },
+      {
+        "id": "dq_114",
+        "korean": "두 개",
+        "pronunciation": "トゥ ゲ",
+        "japanese": "2個"
+      },
+      {
+        "id": "dq_115",
+        "korean": "세 개",
+        "pronunciation": "セ ゲ",
+        "japanese": "3個"
+      },
+      {
+        "id": "dq_116",
+        "korean": "네 개",
+        "pronunciation": "ネ ゲ",
+        "japanese": "4個"
+      },
+      {
+        "id": "dq_117",
+        "korean": "한 잔",
+        "pronunciation": "ハン ジャン",
+        "japanese": "1杯"
+      },
+      {
+        "id": "dq_118",
+        "korean": "두 잔",
+        "pronunciation": "トゥ ジャン",
+        "japanese": "2杯"
+      },
+      {
+        "id": "dq_119",
+        "korean": "세 잔",
+        "pronunciation": "セ ジャン",
+        "japanese": "3杯"
+      },
+      {
+        "id": "dq_120",
+        "korean": "한 병",
+        "pronunciation": "ハン ビョン",
+        "japanese": "1本（瓶・ペットボトル）"
+      },
+      {
+        "id": "dq_121",
+        "korean": "두 병",
+        "pronunciation": "トゥ ビョン",
+        "japanese": "2本（瓶・ペットボトル）"
+      },
+      {
+        "id": "dq_122",
+        "korean": "한 명",
+        "pronunciation": "ハン ミョン",
+        "japanese": "1人"
+      },
+      {
+        "id": "dq_123",
+        "korean": "두 명",
+        "pronunciation": "トゥ ミョン",
+        "japanese": "2人"
+      },
+      {
+        "id": "dq_124",
+        "korean": "세 명",
+        "pronunciation": "セ ミョン",
+        "japanese": "3人"
+      },
+      {
+        "id": "dq_125",
+        "korean": "한 마리",
+        "pronunciation": "ハン マリ",
+        "japanese": "1匹"
+      },
+      {
+        "id": "dq_126",
+        "korean": "두 마리",
+        "pronunciation": "トゥ マリ",
+        "japanese": "2匹"
+      },
+      {
+        "id": "dq_127",
+        "korean": "한 권",
+        "pronunciation": "ハン グォン",
+        "japanese": "1冊"
+      },
+      {
+        "id": "dq_128",
+        "korean": "두 권",
+        "pronunciation": "トゥ グォン",
+        "japanese": "2冊"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章で足すテーマ（計画 5-2。つまずきリスト W03・G10）。選択肢は同じドリルの問題から作られるので、「2杯」に 두 개・두 병 などが並ぶ。数字の入力の問題にはしない（単位を選ぶ練習のため）／確認：ChatGPT（2026-12-01）"
+  }
+]

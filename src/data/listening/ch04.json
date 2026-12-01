@@ -1,0 +1,107 @@
+[
+  {
+    "id": "listen_014",
+    "afterEvent": "event_014",
+    "korean": "우유는 지금 없어요.",
+    "pronunciation": "ウユヌン ジグム オプソヨ",
+    "japanese": "牛乳は今ありません。",
+    "distractors": [
+      {
+        "korean": "우유는 지금 있어요.",
+        "pronunciation": "ウユヌン ジグム イッソヨ",
+        "japanese": "牛乳は今あります。"
+      },
+      {
+        "korean": "우유는 저기 있어요.",
+        "pronunciation": "ウユヌン ジョギ イッソヨ",
+        "japanese": "牛乳はあそこにあります。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章。있어요・없어요 の聞き分け／確認：ChatGPT（2026-12-01）"
+  },
+  {
+    "id": "listen_015",
+    "afterEvent": "event_014",
+    "korean": "그거 천칠백 원이에요.",
+    "pronunciation": "クゴ チョンチルベ グォニエヨ",
+    "japanese": "それは1,700ウォンです。",
+    "distractors": [
+      {
+        "korean": "그거 천이백 원이에요.",
+        "pronunciation": "クゴ チョニベ グォニエヨ",
+        "japanese": "それは1,200ウォンです。"
+      },
+      {
+        "korean": "그거 칠백 원이에요.",
+        "pronunciation": "クゴ チルベ グォニエヨ",
+        "japanese": "それは700ウォンです。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章。値段の聞き取り／確認：ChatGPT（2026-12-01）"
+  },
+  {
+    "id": "listen_016",
+    "afterEvent": "event_014",
+    "korean": "생수 두 병 주세요.",
+    "pronunciation": "センス ドゥ ビョン ジュセヨ",
+    "japanese": "ミネラルウォーターを2本ください。",
+    "distractors": [
+      {
+        "korean": "생수 세 병 주세요.",
+        "pronunciation": "センス セ ビョン ジュセヨ",
+        "japanese": "ミネラルウォーターを3本ください。"
+      },
+      {
+        "korean": "생수 두 개 주세요.",
+        "pronunciation": "センス ドゥ ゲ ジュセヨ",
+        "japanese": "ミネラルウォーターを2つください。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章。数と単位の聞き取り／確認：ChatGPT（2026-12-01）"
+  },
+  {
+    "id": "listen_017",
+    "afterEvent": "event_014",
+    "korean": "도시락은 비싸요.",
+    "pronunciation": "トシラグン ビッサヨ",
+    "japanese": "お弁当は高いです。",
+    "distractors": [
+      {
+        "korean": "도시락은 싸요.",
+        "pronunciation": "トシラグン ッサヨ",
+        "japanese": "お弁当は安いです。"
+      },
+      {
+        "korean": "도시락은 맛있어요.",
+        "pronunciation": "トシラグン マシッソヨ",
+        "japanese": "お弁当はおいしいです。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章。비싸요・싸요 の聞き分け／確認：ChatGPT（2026-12-01）"
+  },
+  {
+    "id": "listen_018",
+    "afterEvent": "event_014",
+    "korean": "모두 육천오백 원입니다.",
+    "pronunciation": "モドゥ ユクチョノベ グォニムニダ",
+    "japanese": "全部で6,500ウォンです。",
+    "distractors": [
+      {
+        "korean": "모두 육천 원입니다.",
+        "pronunciation": "モドゥ ユクチョ ヌォニムニダ",
+        "japanese": "全部で6,000ウォンです。"
+      },
+      {
+        "korean": "모두 칠천오백 원입니다.",
+        "pronunciation": "モドゥ チルチョノベ グォニムニダ",
+        "japanese": "全部で7,500ウォンです。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章。会計の金額（convenience_store_003 と同じ）／確認：ChatGPT（2026-12-01）"
+  }
+]

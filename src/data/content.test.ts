@@ -94,9 +94,9 @@ describe('data/ の実データ', () => {
 })
 
 describe('家具と部屋（Phase 4 区切り3）', () => {
-  it('家具は21点（カタログ17点・節目専用4点）。どの場所にも、カタログで買える家具がある', () => {
-    expect(content.furniture).toHaveLength(21)
-    expect(content.furniture.filter((f) => f.milestone === null)).toHaveLength(17)
+  it('家具は22点（カタログ18点・節目専用4点。第4章でお菓子のかご furniture_022 を足した）。どの場所にも、カタログで買える家具がある', () => {
+    expect(content.furniture).toHaveLength(22)
+    expect(content.furniture.filter((f) => f.milestone === null)).toHaveLength(18)
     for (const slot of content.balance.room.slots) {
       expect(content.furniture.some((f) => f.slot === slot.id && f.milestone === null), slot.id).toBe(true)
     }
@@ -112,7 +112,7 @@ describe('家具と部屋（Phase 4 区切り3）', () => {
     expect(shared('vocab_070')).toEqual(['furniture_007', 'furniture_014'])
     expect(shared('vocab_072')).toEqual(['furniture_009', 'furniture_012'])
     expect(shared('vocab_077')).toEqual(['furniture_016', 'furniture_017', 'furniture_020'])
-    expect(new Set(content.furniture.map((f) => f.vocab)).size).toBe(17)
+    expect(new Set(content.furniture.map((f) => f.vocab)).size).toBe(18)
   })
 
   it('節目専用の家具は 7・30・50・100 日（docs/PHASE4_HOME_PLAN.md）', () => {

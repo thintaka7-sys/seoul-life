@@ -1,0 +1,748 @@
+[
+  {
+    "id": "story_010",
+    "chapter": 4,
+    "titleJa": "ハナさんとコンビニのお菓子",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "street",
+        "character": "friend"
+      },
+      {
+        "type": "narration",
+        "textJa": "週末の午後。家の前で、ハナさんに会った。ふくらんだコンビニの袋を、大事そうに抱えている。"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "안녕하세요! 이거 봐요, 편의점 과자예요!",
+        "pronunciation": "アンニョンハセヨ イゴ ボァヨ ピョニジョム グァジャエヨ",
+        "japanese": "こんにちは！見てください、コンビニのお菓子です！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "봐요",
+            "pronunciation": "ポァヨ",
+            "japanese": "見てください",
+            "noteJa": "보다（見る）の 해요 の形。ここでは「見て」という誘い"
+          },
+          {
+            "text": "과자예요",
+            "vocab": "vocab_093",
+            "noteJa": "과자（お菓子）＋예요（〜です）"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "와, 많아요!",
+            "pronunciation": "ワ マナヨ",
+            "japanese": "わあ、たくさんですね！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 신상이 많아서요!",
+                "pronunciation": "ハハ シンサンイ マナソヨ",
+                "japanese": "あはは、新商品がたくさん出てて！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "신상이",
+                    "pronunciation": "シンサンイ",
+                    "japanese": "新商品が",
+                    "noteJa": "신상（新商品）＋이（〜が）"
+                  },
+                  {
+                    "text": "많아서요",
+                    "pronunciation": "マナソヨ",
+                    "japanese": "多くて",
+                    "noteJa": "많다（多い）の形"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "편의점이요?",
+            "pronunciation": "ピョニジョミヨ",
+            "japanese": "コンビニですか？",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "네! 한국 편의점은 최고예요!",
+                "pronunciation": "ネ ハングク ピョニジョムン チェゴエヨ",
+                "japanese": "はい！韓国のコンビニは最高なんです！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "편의점은",
+                    "vocab": "vocab_081",
+                    "noteJa": "편의점（コンビニ）＋은（〜は）"
+                  },
+                  {
+                    "text": "최고예요",
+                    "pronunciation": "チェゴエヨ",
+                    "japanese": "最高です"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "편의점에 신상 박사가 있어요.",
+        "pronunciation": "ピョニジョメ シンサン バクサガ イッソヨ",
+        "japanese": "コンビニに、新商品博士がいるんですよ。",
+        "glosses": [
+          {
+            "text": "편의점에",
+            "vocab": "vocab_081",
+            "noteJa": "편의점（コンビニ）＋에（〜に）"
+          },
+          {
+            "text": "신상",
+            "pronunciation": "シンサン",
+            "japanese": "新商品",
+            "noteJa": "신상품（新商品）を縮めた言い方"
+          },
+          {
+            "text": "박사가",
+            "pronunciation": "パクサガ",
+            "japanese": "博士が"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "알바생이에요. 신상은 다 알아요!",
+        "pronunciation": "アルバセンイエヨ シンサンウン ダ アラヨ",
+        "japanese": "アルバイトの人なんです。新商品のことは全部知ってるんです！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "알바생이에요",
+            "pronunciation": "アルバセンイエヨ",
+            "japanese": "アルバイトの人です",
+            "noteJa": "알바생（アルバイトをしている人）＋이에요（〜です）"
+          },
+          {
+            "text": "신상은",
+            "pronunciation": "シンサンウン",
+            "japanese": "新商品は"
+          },
+          {
+            "text": "다",
+            "pronunciation": "タ",
+            "japanese": "全部"
+          },
+          {
+            "text": "알아요",
+            "pronunciation": "アラヨ",
+            "japanese": "知っています",
+            "noteJa": "알다（知る）の 해요 の形"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "新商品博士……？いったい、どんな店員さんなんだろう。"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "편의점은 저기 있어요. 꼭 가 보세요!",
+        "pronunciation": "ピョニジョムン ジョギ イッソヨ ッコク カ ボセヨ",
+        "japanese": "コンビニはあそこです。ぜひ行ってみてください！",
+        "glosses": [
+          {
+            "text": "편의점은",
+            "vocab": "vocab_081",
+            "noteJa": "편의점（コンビニ）＋은（〜は）"
+          },
+          {
+            "text": "꼭",
+            "pronunciation": "ッコク",
+            "japanese": "ぜひ"
+          },
+          {
+            "text": "가 보세요",
+            "pronunciation": "カ ボセヨ",
+            "japanese": "行ってみてください"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう返事する？",
+        "choices": [
+          {
+            "korean": "네, 가 볼게요!",
+            "pronunciation": "ネ カ ボルッケヨ",
+            "japanese": "はい、行ってみます！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "좋아요! 시우 씨한테 인사해 주세요!",
+                "pronunciation": "チョアヨ シウ ッシハンテ インサヘ ジュセヨ",
+                "japanese": "いいですね！シウさんによろしく！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "시우 씨한테",
+                    "pronunciation": "シウ ッシハンテ",
+                    "japanese": "シウさんに",
+                    "noteJa": "시우（店員さんの名前）＋씨（〜さん）＋한테（〜に）"
+                  },
+                  {
+                    "text": "인사해 주세요",
+                    "pronunciation": "インサヘ ジュセヨ",
+                    "japanese": "あいさつしてください（よろしく伝えてください）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "하나 씨, 과자 좋아해요?",
+            "pronunciation": "ハナ ッシ クァジャ ジョアヘヨ",
+            "japanese": "ハナさん、お菓子が好きなんですか？",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "네! 정말 좋아해요! 하하.",
+                "pronunciation": "ネ チョンマル ジョアヘヨ ハハ",
+                "japanese": "はい！大好きなんです！あはは。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "정말",
+                    "pronunciation": "チョンマル",
+                    "japanese": "本当に"
+                  },
+                  {
+                    "text": "좋아해요",
+                    "pronunciation": "チョアヘヨ",
+                    "japanese": "好きです",
+                    "noteJa": "좋아하다（好きだ）の 해요 の形"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "ハナさんは、袋を抱えて帰っていった。……コンビニ、行ってみよう。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章のはじめ。ハナはコンビニのお菓子が好き（GAME_SPEC 2-3）。店員の名前 시우 を先に聞かせる／確認：ChatGPT（2026-12-01）。指摘のうち 꼭 가 を「ッコッカ」にまとめる案は採らない（空白の位置で区切る決まり。가 は濃音だが、ク のあとなので ッ は付けない）"
+  },
+  {
+    "id": "story_011",
+    "chapter": 4,
+    "titleJa": "新商品マニアの店員さん",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "convenience_store",
+        "character": "store_clerk"
+      },
+      {
+        "type": "sfx",
+        "id": "microwave"
+      },
+      {
+        "type": "narration",
+        "textJa": "お知らせを読み終えたころ、電子レンジが鳴った。温まったお弁当を受け取ると、店員さんが、レジの横のお菓子をそっと指さした。"
+      },
+      {
+        "type": "line",
+        "speaker": "store_clerk",
+        "korean": "혹시... 이거 아세요?",
+        "pronunciation": "ホクシ イゴ アセヨ",
+        "japanese": "もしかして…これ、ご存じですか？",
+        "glosses": [
+          {
+            "text": "혹시",
+            "pronunciation": "ホクシ",
+            "japanese": "もしかして"
+          },
+          {
+            "text": "아세요",
+            "pronunciation": "アセヨ",
+            "japanese": "ご存じですか",
+            "noteJa": "알다（知る）の、ていねいな言い方"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "아니요.",
+            "pronunciation": "アニヨ",
+            "japanese": "いいえ。",
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "그럼 소개할게요!",
+                "pronunciation": "クロム ソゲハルッケヨ",
+                "japanese": "じゃあ、ご紹介しますね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그럼",
+                    "pronunciation": "クロム",
+                    "japanese": "じゃあ"
+                  },
+                  {
+                    "text": "소개할게요",
+                    "pronunciation": "ソゲハルッケヨ",
+                    "japanese": "紹介しますね"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "그거 뭐예요?",
+            "pronunciation": "クゴ ムォエヨ",
+            "japanese": "それは何ですか？",
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "이번 주 신상이에요!",
+                "pronunciation": "イボン ッチュ シンサンイエヨ",
+                "japanese": "今週の新商品です！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "이번 주",
+                    "pronunciation": "イボン ッチュ",
+                    "japanese": "今週"
+                  },
+                  {
+                    "text": "신상이에요",
+                    "pronunciation": "シンサンイエヨ",
+                    "japanese": "新商品です",
+                    "noteJa": "신상 は 신상품（新商品）を縮めた言い方"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "store_clerk",
+        "korean": "바삭하고, 달고, 짜고, 또 바삭하고...",
+        "pronunciation": "パサカゴ タルゴ ッチャゴ ット パサカゴ",
+        "japanese": "サクッとして、甘くて、しょっぱくて、またサクッとして…",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "바삭하고",
+            "pronunciation": "パサカゴ",
+            "japanese": "サクッとして"
+          },
+          {
+            "text": "달고",
+            "pronunciation": "タルゴ",
+            "japanese": "甘くて"
+          },
+          {
+            "text": "짜고",
+            "pronunciation": "ッチャゴ",
+            "japanese": "しょっぱくて",
+            "noteJa": "짜다（しょっぱい）。자다（寝る）・차다（冷たい）と聞き分けよう（聞き分けの組）"
+          },
+          {
+            "text": "또",
+            "pronunciation": "ット",
+            "japanese": "また"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "店員さんは、急に早口で語り始めた。味のこと、食感のこと、袋のデザインのこと……。"
+      },
+      {
+        "type": "narration",
+        "textJa": "（……さっきまで、あんなに静かだったのに）"
+      },
+      {
+        "type": "sfx",
+        "id": "door_chime"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "어! 여기서 만났네요!",
+        "pronunciation": "オ ヨギソ マンナンネヨ",
+        "japanese": "あっ！ここで会いましたね！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "여기서",
+            "pronunciation": "ヨギソ",
+            "japanese": "ここで",
+            "noteJa": "여기（ここ）＋서（〜で）。여기에서 を縮めた形"
+          },
+          {
+            "text": "만났네요",
+            "pronunciation": "マンナンネヨ",
+            "japanese": "会いましたね"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "시우 씨, 오늘도 신상 있어요?",
+        "pronunciation": "シウ ッシ オヌルド シンサン イッソヨ",
+        "japanese": "シウさん、今日も新商品ありますか？",
+        "glosses": [
+          {
+            "text": "시우 씨",
+            "pronunciation": "シウ ッシ",
+            "japanese": "シウさん",
+            "noteJa": "시우（店員さんの名前）＋씨（〜さん）"
+          },
+          {
+            "text": "오늘도",
+            "pronunciation": "オヌルド",
+            "japanese": "今日も",
+            "noteJa": "오늘（今日）＋도（〜も）"
+          },
+          {
+            "text": "신상",
+            "pronunciation": "シンサン",
+            "japanese": "新商品",
+            "noteJa": "신상품（新商品）を縮めた言い方"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "store_clerk",
+        "korean": "네! 이거요, 이거!",
+        "pronunciation": "ネ イゴヨ イゴ",
+        "japanese": "はい！これです、これ！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "이거요",
+            "vocab": "vocab_019",
+            "noteJa": "이거（これ）＋요"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "ふたりは、新しいお菓子の話で盛り上がり始めた。どうやら、お菓子仲間らしい。"
+      },
+      {
+        "type": "choice",
+        "promptJa": "どうする？",
+        "choices": [
+          {
+            "korean": "저도 하나 주세요!",
+            "pronunciation": "チョド ハナ ジュセヨ",
+            "japanese": "私にも1つください！",
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "네! 이천 원입니다!",
+                "pronunciation": "ネ イチョ ヌォニムニダ",
+                "japanese": "はい！2,000ウォンです！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "이천 원입니다",
+                    "pronunciation": "イチョ ヌォニムニダ",
+                    "japanese": "2,000ウォンです"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "두 사람, 친구예요?",
+            "pronunciation": "トゥ サラム チングエヨ",
+            "japanese": "おふたりは、友だちなんですか？",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 과자 친구예요!",
+                "pronunciation": "ハハ クァジャ チングエヨ",
+                "japanese": "あはは、お菓子友だちです！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "과자",
+                    "vocab": "vocab_093"
+                  },
+                  {
+                    "text": "친구예요",
+                    "vocab": "vocab_049",
+                    "noteJa": "친구（友だち）＋예요（〜です）"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "sfx",
+        "id": "scanner"
+      },
+      {
+        "type": "narration",
+        "textJa": "結局、新しいお菓子も買ってしまった。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章。店員 장시우 は新商品マニア（GAME_SPEC 2-3 のE）。ふだんはまじめで静かだが、新商品の話で早口になる。ハナとお菓子仲間。効果音：microwave（お弁当が温まる）・door_chime（ハナが入ってくる）・scanner（お菓子を買う）／確認：ChatGPT（2026-12-01）。指摘のうち 달고 を「タルッコ」にする案は採らない（ㄹ で終わる語幹に 고 が付いても濃音化しない：[달고]）"
+  },
+  {
+    "id": "story_012",
+    "chapter": 4,
+    "titleJa": "先生とふり返り：初めてのコンビニ",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "家に帰ると、ちょうど授業の時間だった。"
+      },
+      {
+        "type": "sfx",
+        "id": "call"
+      },
+      {
+        "type": "scene",
+        "call": "teacher"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "편의점 어땠어요?",
+        "pronunciation": "ピョニジョム オッテッソヨ",
+        "japanese": "コンビニ、どうでしたか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "어땠어요",
+            "pronunciation": "オッテッソヨ",
+            "japanese": "どうでしたか",
+            "noteJa": "어떻다（どうだ）の過去の形"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "신상 과자를 샀어요!",
+            "pronunciation": "シンサン グァジャルル サッソヨ",
+            "japanese": "新商品のお菓子を買いました！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "오, 좋네요! 저도 먹고 싶어요!",
+                "pronunciation": "オ チョンネヨ チョド モッコ シポヨ",
+                "japanese": "おお、いいですね！私も食べたいです！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋네요",
+                    "pronunciation": "チョンネヨ",
+                    "japanese": "いいですね"
+                  },
+                  {
+                    "text": "먹고 싶어요",
+                    "pronunciation": "モッコ シポヨ",
+                    "japanese": "食べたいです"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "바나나우유가 싸요!",
+            "pronunciation": "パナナウユガ ッサヨ",
+            "japanese": "バナナ牛乳が安いんです！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "아, 원 플러스 원이죠? 저도 좋아해요!",
+                "pronunciation": "ア ウォン プルロス ウォニジョ チョド ジョアヘヨ",
+                "japanese": "ああ、1+1ですよね？私も好きです！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "원 플러스 원이죠",
+                    "pronunciation": "ウォン プルロス ウォニジョ",
+                    "japanese": "1+1ですよね"
+                  },
+                  {
+                    "text": "좋아해요",
+                    "pronunciation": "チョアヘヨ",
+                    "japanese": "好きです"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「『あります』『ありません』、それに『これ・それ・あれ』。ばっちり使えていましたね」"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "싸요, 사요... 비슷하죠?",
+        "pronunciation": "ッサヨ サヨ ピスタジョ",
+        "japanese": "ッサヨ（安い）、サヨ（買う）……似てるでしょう？",
+        "glosses": [
+          {
+            "text": "사요",
+            "pronunciation": "サヨ",
+            "japanese": "買います",
+            "noteJa": "사다（買う）の 해요 の形"
+          },
+          {
+            "text": "비슷하죠",
+            "pronunciation": "ピスタジョ",
+            "japanese": "似ていますよね"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「安いと、つい買ってしまう。そして、お財布とは……サヨナラ。なんてね」"
+      },
+      {
+        "type": "narration",
+        "textJa": "「『安い』のほうは、息を強く出すのではなく、のどに力を入れて、最初の音を鋭くこすれるように言うのがこつですよ」"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "하나 씨는 좋은 친구네요.",
+        "pronunciation": "ハナ ッシヌン チョウン チングネヨ",
+        "japanese": "ハナさんは、いい友だちですね。",
+        "glosses": [
+          {
+            "text": "하나 씨는",
+            "pronunciation": "ハナ ッシヌン",
+            "japanese": "ハナさんは"
+          },
+          {
+            "text": "좋은",
+            "pronunciation": "チョウン",
+            "japanese": "いい〜"
+          },
+          {
+            "text": "친구네요",
+            "vocab": "vocab_049",
+            "noteJa": "친구（友だち）＋네요（〜ですね）"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう返事する？",
+        "choices": [
+          {
+            "korean": "네, 좋은 친구예요!",
+            "pronunciation": "ネ チョウン チングエヨ",
+            "japanese": "はい、いい友だちです！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "그럼 다음에는 같이 놀러 가 보세요!",
+                "pronunciation": "クロム タウメヌン ガチ ノルロ ガ ボセヨ",
+                "japanese": "じゃあ今度は、一緒に遊びに行ってみてください！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그럼",
+                    "pronunciation": "クロム",
+                    "japanese": "じゃあ"
+                  },
+                  {
+                    "text": "다음에는",
+                    "pronunciation": "タウメヌン",
+                    "japanese": "次は"
+                  },
+                  {
+                    "text": "놀러 가 보세요",
+                    "pronunciation": "ノルロ ガ ボセヨ",
+                    "japanese": "遊びに行ってみてください"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "과자 친구예요!",
+            "pronunciation": "クァジャ チングエヨ",
+            "japanese": "お菓子友だちです！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 그것도 좋네요!",
+                "pronunciation": "ハハ クゴット ジョンネヨ",
+                "japanese": "あはは、それもいいですね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그것도",
+                    "pronunciation": "クゴット",
+                    "japanese": "それも",
+                    "noteJa": "그것（それ）＋도（〜も）"
+                  },
+                  {
+                    "text": "좋네요",
+                    "pronunciation": "チョンネヨ",
+                    "japanese": "いいですね"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "scene",
+        "call": null
+      },
+      {
+        "type": "narration",
+        "textJa": "通話を切った。今度、ハナさんとどこかへ出かけてみようかな。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章の終わり。先生の親父ギャグ：싸요（安い）と 사요（買う）、そして「サヨナラ」（つまずきリスト S08）。第5章（ハナと公園）へのつなぎ／確認：ChatGPT（2026-12-01）"
+  }
+]

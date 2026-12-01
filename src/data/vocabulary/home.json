@@ -236,5 +236,19 @@
     "exampleJapanese": "これはパンダジです。",
     "reviewed": true,
     "notes": "教材側で作成（2026-11-25）／確認：ChatGPT（2026-11-25）。Phase 4 の家具の名前（furniture_021）。前の板の上半分が開く、韓国の伝統的な木の箱型のたんす"
+  },
+  {
+    "id": "vocab_108",
+    "korean": "바구니",
+    "pronunciation": "パグニ",
+    "japanese": "かご",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "이거 바구니예요.",
+    "examplePronunciation": "イゴ バグニエヨ",
+    "exampleJapanese": "これはかごです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。Phase 5 の家具の名前（furniture_022 お菓子のかご）／確認：ChatGPT（2026-12-01）"
   }
 ]

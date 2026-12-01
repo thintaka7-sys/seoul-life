@@ -22,7 +22,8 @@ const readDir = (d) =>
 const convs = new Map(readDir('scenarios').map((c) => [c.id, c]))
 // 単語カード（learn）で覚える単語。おはなしのタップだけで覚えられる単語（CONTENT_FORMAT 21-2）は、図鑑の「学んだ単語」と経験値に入らない
 const vocabTotal = readDir('vocabulary').length
-const events = readDir('events')
+// このスクリプトが遊ぶのは第1〜3章（第4章以降は playthrough.mjs）。経験値の合計・完了したイベントの数は、第3章までで数える
+const events = readDir('events').filter((e) => e.chapter <= 3)
 const readings = new Map(readDir('readings').map((r) => [r.id, r]))
 const grammarById = new Map(readDir('grammar').map((g) => [g.id, g]))
 const listeningSentences = readDir('listening')

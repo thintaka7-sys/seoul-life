@@ -123,7 +123,8 @@ export function MenuBoard({ menu, display, showJapanese, onFind, onGloss, marked
       )}
       {showcase.length > 0 && (
         <div className="showcase">
-          <p className="showcase__title">ショーケース</p>
+          {/* 品物がショーケースだけの店（コンビニなど）では、メニューの題（例：コンビニの品物）を見出しにする */}
+          <p className="showcase__title">{board.length > 0 ? 'ショーケース' : menu.titleJa}</p>
           <ul className="showcase__items">
             {showcase.map((item) => (
               <ShowcaseItem key={item.key} {...props(item)} />

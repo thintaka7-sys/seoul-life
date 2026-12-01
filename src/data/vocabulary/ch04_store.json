@@ -1,0 +1,520 @@
+[
+  {
+    "id": "vocab_081",
+    "korean": "편의점",
+    "pronunciation": "ピョニジョム",
+    "japanese": "コンビニ",
+    "partOfSpeech": "noun",
+    "genre": "place",
+    "level": 1,
+    "example": "편의점에 우유 있어요.",
+    "examplePronunciation": "ピョニジョメ ウユ イッソヨ",
+    "exampleJapanese": "コンビニに牛乳があります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章。의 は言葉の最初以外では「イ」と発音されることが多いので、ピョニジョム とした（story_009 の注釈・ハングルのレッスンの説明と同じ）／確認：ChatGPT（2026-12-01）"
+  },
+  {
+    "id": "vocab_082",
+    "korean": "우유",
+    "pronunciation": "ウユ",
+    "japanese": "牛乳",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "우유는 지금 없어요.",
+    "examplePronunciation": "ウユヌン ジグム オプソヨ",
+    "exampleJapanese": "牛乳は今ありません。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章／確認：ChatGPT（2026-12-01）"
+  },
+  {
+    "id": "vocab_083",
+    "korean": "바나나우유",
+    "pronunciation": "パナナウユ",
+    "japanese": "バナナ牛乳",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "바나나우유 있어요?",
+    "examplePronunciation": "パナナウユ イッソヨ",
+    "exampleJapanese": "バナナ牛乳はありますか？",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章。韓国のコンビニの定番の飲み物。바나나 우유 と分けて書いても正解（空白の違いはプログラムが吸収する）／確認：ChatGPT（2026-12-01）"
+  },
+  {
+    "id": "vocab_084",
+    "korean": "딸기우유",
+    "pronunciation": "ッタルギウユ",
+    "japanese": "いちご牛乳",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "딸기우유는 있어요.",
+    "examplePronunciation": "ッタルギウユヌン イッソヨ",
+    "exampleJapanese": "いちご牛乳はあります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章／確認：ChatGPT（2026-12-01）"
+  },
+  {
+    "id": "vocab_085",
+    "korean": "저기",
+    "pronunciation": "チョギ",
+    "japanese": "あそこ",
+    "partOfSpeech": "pronoun",
+    "genre": "place",
+    "level": 1,
+    "example": "네, 저기 있어요.",
+    "examplePronunciation": "ネ チョギ イッソヨ",
+    "exampleJapanese": "はい、あそこにあります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章。여기（ここ）・저기（あそこ）。「저기요」と言うと、人を呼び止める「すみません」になる／確認：ChatGPT（2026-12-01）"
+  },
+  {
+    "id": "vocab_086",
+    "korean": "지금",
+    "pronunciation": "チグム",
+    "japanese": "今",
+    "partOfSpeech": "noun",
+    "genre": "time",
+    "level": 1,
+    "example": "지금 없어요.",
+    "examplePronunciation": "チグム オプソヨ",
+    "exampleJapanese": "今はありません。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章／確認：ChatGPT（2026-12-01）"
+  },
+  {
+    "id": "vocab_087",
+    "korean": "있어요",
+    "pronunciation": "イッソヨ",
+    "japanese": "あります・います",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "카페에 물 있어요.",
+    "examplePronunciation": "カペエ ムル イッソヨ",
+    "exampleJapanese": "カフェに水があります。",
+    "base": {
+      "korean": "있다",
+      "pronunciation": "イッタ",
+      "japanese": "ある・いる"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "있어요",
+        "pronunciation": "イッソヨ",
+        "parts": [
+          "있",
+          "어요"
+        ],
+        "wrong": [
+          "있아요"
+        ],
+        "noteJa": "있 の母音は ㅣ なので、어요 が付く。パッチム ㅆ が、次の母音 어 につながって（連音化）「イッソヨ」"
+      },
+      {
+        "kind": "past",
+        "korean": "있었어요",
+        "pronunciation": "イッソッソヨ",
+        "parts": [
+          "있",
+          "었어요"
+        ],
+        "wrong": [
+          "있았어요"
+        ],
+        "noteJa": "過去の形。었어요 が付く"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章。物の「ある」と、人や動物の「いる」の両方を表す。品詞は、ゲームでは日本語の「ある・いる」に合わせて動詞に分類した（韓国語の学校文法では、存在を表す 있다・없다 は形容詞として扱われることがある。分類のしかたの違い）／確認：ChatGPT（2026-12-01）"
+  },
+  {
+    "id": "vocab_088",
+    "korean": "없어요",
+    "pronunciation": "オプソヨ",
+    "japanese": "ありません・いません",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "물은 없어요.",
+    "examplePronunciation": "ムルン オプソヨ",
+    "exampleJapanese": "水はありません。",
+    "base": {
+      "korean": "없다",
+      "pronunciation": "オプタ",
+      "japanese": "ない・いない"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "없어요",
+        "pronunciation": "オプソヨ",
+        "parts": [
+          "없",
+          "어요"
+        ],
+        "wrong": [
+          "없아요"
+        ],
+        "noteJa": "없 の母音は ㅓ なので、어요 が付く。二重パッチム ㅄ のうち ㅅ が、次の母音 어 につながって（連音化）「オプソヨ」"
+      },
+      {
+        "kind": "past",
+        "korean": "없었어요",
+        "pronunciation": "オプソッソヨ",
+        "parts": [
+          "없",
+          "었어요"
+        ],
+        "wrong": [
+          "없았어요"
+        ],
+        "noteJa": "過去の形。었어요 が付く"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章。있어요 の反対。品詞は 있어요 と同じく動詞にした／確認：ChatGPT（2026-12-01）"
+  },
+  {
+    "id": "vocab_089",
+    "korean": "그거",
+    "pronunciation": "クゴ",
+    "japanese": "それ",
+    "partOfSpeech": "pronoun",
+    "genre": "shopping",
+    "level": 1,
+    "example": "그거 천칠백 원이에요.",
+    "examplePronunciation": "クゴ チョンチルベ グォニエヨ",
+    "exampleJapanese": "それは1,700ウォンです。",
+    "base": {
+      "korean": "그것",
+      "pronunciation": "クゴッ",
+      "japanese": "それ（書き言葉・かたい言い方）"
+    },
+    "forms": [
+      {
+        "kind": "contraction",
+        "korean": "그건",
+        "pronunciation": "クゴン",
+        "parts": [
+          "그것",
+          "은"
+        ],
+        "noteJa": "그것은（それは）が、話し言葉で縮んだ形"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章。相手の近くにある物や、話に出てきた物を指す（日本語の「それ」と同じ。つまずきリスト V05）／確認：ChatGPT（2026-12-01）"
+  },
+  {
+    "id": "vocab_090",
+    "korean": "저거",
+    "pronunciation": "チョゴ",
+    "japanese": "あれ",
+    "partOfSpeech": "pronoun",
+    "genre": "shopping",
+    "level": 1,
+    "example": "저거 얼마예요?",
+    "examplePronunciation": "チョゴ オルマエヨ",
+    "exampleJapanese": "あれはいくらですか？",
+    "base": {
+      "korean": "저것",
+      "pronunciation": "チョゴッ",
+      "japanese": "あれ（書き言葉・かたい言い方）"
+    },
+    "forms": [
+      {
+        "kind": "contraction",
+        "korean": "저건",
+        "pronunciation": "チョゴン",
+        "parts": [
+          "저것",
+          "은"
+        ],
+        "noteJa": "저것은（あれは）が、話し言葉で縮んだ形"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章。話す人からも相手からも遠い物（つまずきリスト V05）／確認：ChatGPT（2026-12-01）"
+  },
+  {
+    "id": "vocab_091",
+    "korean": "얼마예요",
+    "pronunciation": "オルマエヨ",
+    "japanese": "いくらですか",
+    "partOfSpeech": "expression",
+    "genre": "shopping",
+    "level": 1,
+    "example": "이거 얼마예요?",
+    "examplePronunciation": "イゴ オルマエヨ",
+    "exampleJapanese": "これはいくらですか？",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章。얼마（いくら）＋예요（〜です）。얼마 はパッチムがないので 예요 が付く。質問なので、語尾を上げて言う／確認：ChatGPT（2026-12-01）"
+  },
+  {
+    "id": "vocab_092",
+    "korean": "원",
+    "pronunciation": "ウォン",
+    "japanese": "ウォン（韓国のお金の単位）",
+    "partOfSpeech": "noun",
+    "genre": "number_money",
+    "level": 1,
+    "example": "천 원이에요.",
+    "examplePronunciation": "チョ ヌォニエヨ",
+    "exampleJapanese": "1,000ウォンです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章。数と続けて言うと、前の音とつながる（천 원＝チョ ヌォン。表記ルール1章）／確認：ChatGPT（2026-12-01）"
+  },
+  {
+    "id": "vocab_093",
+    "korean": "과자",
+    "pronunciation": "クァジャ",
+    "japanese": "お菓子（スナック菓子）",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "과자 하나 주세요.",
+    "examplePronunciation": "クァジャ ハナ ジュセヨ",
+    "exampleJapanese": "お菓子を1つください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章／確認：ChatGPT（2026-12-01）"
+  },
+  {
+    "id": "vocab_094",
+    "korean": "아이스크림",
+    "pronunciation": "アイスクリム",
+    "japanese": "アイスクリーム",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "아이스크림 두 개 주세요.",
+    "examplePronunciation": "アイスクリム ドゥ ゲ ジュセヨ",
+    "exampleJapanese": "アイスクリームを2つください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章。のばす音はないので アイスクリム（つまずきリスト S11・W05）／確認：ChatGPT（2026-12-01）"
+  },
+  {
+    "id": "vocab_095",
+    "korean": "싸요",
+    "pronunciation": "ッサヨ",
+    "japanese": "安いです",
+    "partOfSpeech": "adjective",
+    "genre": "shopping",
+    "level": 1,
+    "example": "바나나우유가 싸요.",
+    "examplePronunciation": "パナナウユガ ッサヨ",
+    "exampleJapanese": "バナナ牛乳が安いです。",
+    "base": {
+      "korean": "싸다",
+      "pronunciation": "ッサダ",
+      "japanese": "安い"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "싸요",
+        "pronunciation": "ッサヨ",
+        "parts": [
+          "싸",
+          "아요"
+        ],
+        "wrong": [
+          "싸아요"
+        ],
+        "noteJa": "ㅏ で終わる語に 아요 が付くと、아 が1つになる"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章。사요（買います）とまちがえやすい。ㅆ は濃音で、息を強く出すのではなく、のどに力を入れて鋭くこすれるように言う（つまずきリスト S08・聞き分けの組 ear_007）／確認：ChatGPT（2026-12-01）"
+  },
+  {
+    "id": "vocab_096",
+    "korean": "삼각김밥",
+    "pronunciation": "サムガクキムバプ",
+    "japanese": "三角おにぎり",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "삼각김밥 하나 주세요.",
+    "examplePronunciation": "サムガクキムバプ ハナ ジュセヨ",
+    "exampleJapanese": "三角おにぎりを1つください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章。삼각（三角）＋김밥（のり巻き）。前の 각 のパッチム ㄱ のあとで、김 の ㄱ が濃音になる（[삼각낌밥]。ク のあとなので、表記ルールどおり ッ は付けない）。김밥 は [김밥] が基本の発音で、[김빱] も広く使われる。読みは基本の発音に合わせて バ にした／確認：ChatGPT（2026-12-01）"
+  },
+  {
+    "id": "vocab_097",
+    "korean": "도시락",
+    "pronunciation": "トシラク",
+    "japanese": "お弁当",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "도시락 하나 주세요.",
+    "examplePronunciation": "トシラク ハナ ジュセヨ",
+    "exampleJapanese": "お弁当を1つください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章／確認：ChatGPT（2026-12-01）"
+  },
+  {
+    "id": "vocab_098",
+    "korean": "컵라면",
+    "pronunciation": "コムナミョン",
+    "japanese": "カップラーメン",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "컵라면 맛있어요.",
+    "examplePronunciation": "コムナミョン マシッソヨ",
+    "exampleJapanese": "カップラーメン、おいしいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章。컵（カップ）＋라면（ラーメン）。컵 のパッチム ㅂ のあとに ㄹ が来ると、ㄹ が ㄴ に変わる。さらに ㅂ も ㅁ に変わって、[컴나면] と発音する（鼻音化）／確認：ChatGPT（2026-12-01）"
+  },
+  {
+    "id": "vocab_099",
+    "korean": "초콜릿",
+    "pronunciation": "チョコルリッ",
+    "japanese": "チョコレート",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "초콜릿 하나 주세요.",
+    "examplePronunciation": "チョコルリッ ハナ ジュセヨ",
+    "exampleJapanese": "チョコレートを1つください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章。日本語の「チョコレート」と違い、最後は舌先を上の歯ぐきに付けて止める（つまずきリスト W05）／確認：ChatGPT（2026-12-01）"
+  },
+  {
+    "id": "vocab_100",
+    "korean": "젤리",
+    "pronunciation": "チェルリ",
+    "japanese": "グミ（ゼリー菓子）",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "젤리 두 개 주세요.",
+    "examplePronunciation": "チェルリ ドゥ ゲ ジュセヨ",
+    "exampleJapanese": "グミを2つください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章。韓国では、かむタイプのグミを 젤리 と呼ぶことが多い／確認：ChatGPT（2026-12-01）"
+  },
+  {
+    "id": "vocab_101",
+    "korean": "생수",
+    "pronunciation": "センス",
+    "japanese": "ミネラルウォーター（ペットボトルの水）",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "생수 한 병 주세요.",
+    "examplePronunciation": "センス ハン ビョン ジュセヨ",
+    "exampleJapanese": "ミネラルウォーターを1本ください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章。店では 물 とも言う／確認：ChatGPT（2026-12-01）"
+  },
+  {
+    "id": "vocab_102",
+    "korean": "콜라",
+    "pronunciation": "コルラ",
+    "japanese": "コーラ",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "콜라 두 병 주세요.",
+    "examplePronunciation": "コルラ ドゥ ビョン ジュセヨ",
+    "exampleJapanese": "コーラを2本ください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章／確認：ChatGPT（2026-12-01）"
+  },
+  {
+    "id": "vocab_103",
+    "korean": "오렌지 주스",
+    "pronunciation": "オレンジ ジュス",
+    "japanese": "オレンジジュース",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "오렌지 주스 한 병 주세요.",
+    "examplePronunciation": "オレンジ ジュス ハン ビョン ジュセヨ",
+    "exampleJapanese": "オレンジジュースを1本ください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章。のばす音はないので ジュス（つまずきリスト S11）／確認：ChatGPT（2026-12-01）"
+  },
+  {
+    "id": "vocab_104",
+    "korean": "병",
+    "pronunciation": "ピョン",
+    "japanese": "〜本（瓶やペットボトルを数える単位）",
+    "partOfSpeech": "noun",
+    "genre": "number_money",
+    "level": 1,
+    "example": "생수 두 병 주세요.",
+    "examplePronunciation": "センス ドゥ ビョン ジュセヨ",
+    "exampleJapanese": "ミネラルウォーターを2本ください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章。数え方の単位（つまずきリスト W03）／確認：ChatGPT（2026-12-01）"
+  },
+  {
+    "id": "vocab_105",
+    "korean": "봉투",
+    "pronunciation": "ポントゥ",
+    "japanese": "袋（レジ袋）",
+    "partOfSpeech": "noun",
+    "genre": "shopping",
+    "level": 1,
+    "example": "봉투 하나 주세요.",
+    "examplePronunciation": "ポントゥ ハナ ジュセヨ",
+    "exampleJapanese": "袋を1つください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章／確認：ChatGPT（2026-12-01）"
+  },
+  {
+    "id": "vocab_106",
+    "korean": "카드",
+    "pronunciation": "カドゥ",
+    "japanese": "カード",
+    "partOfSpeech": "noun",
+    "genre": "shopping",
+    "level": 1,
+    "example": "카드요.",
+    "examplePronunciation": "カドゥヨ",
+    "exampleJapanese": "カードで（お願いします）。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章。카페（カフェ）と似た音なので注意／確認：ChatGPT（2026-12-01）"
+  },
+  {
+    "id": "vocab_107",
+    "korean": "비싸요",
+    "pronunciation": "ピッサヨ",
+    "japanese": "高いです（値段が）",
+    "partOfSpeech": "adjective",
+    "genre": "shopping",
+    "level": 1,
+    "example": "도시락은 비싸요.",
+    "examplePronunciation": "トシラグン ビッサヨ",
+    "exampleJapanese": "お弁当は高いです。",
+    "base": {
+      "korean": "비싸다",
+      "pronunciation": "ピッサダ",
+      "japanese": "（値段が）高い"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "비싸요",
+        "pronunciation": "ピッサヨ",
+        "parts": [
+          "비싸",
+          "아요"
+        ],
+        "wrong": [
+          "비싸아요"
+        ],
+        "noteJa": "ㅏ で終わる語に 아요 が付くと、아 が1つになる"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-01）。第4章。싸요（安い）の反対。背や山の「高い」は別の言葉（높다）／確認：ChatGPT（2026-12-01）"
+  }
+]
