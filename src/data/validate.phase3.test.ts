@@ -377,6 +377,12 @@ describe('注文（27章）', () => {
     expect(r.orders[0]?.endings).toEqual([{ korean: '주세요', pronunciation: 'ジュセヨ' }, { korean: '요', attached: true }])
   })
 
+  it('kind は省略するか "shop"（店で品物を買う場面。Phase 5）だけ', () => {
+    expect(load(validOrder).orders[0]?.kind).toBeUndefined()
+    expect(load({ ...validOrder, kind: 'shop' }).orders[0]?.kind).toBe('shop')
+    expect(load({ ...validOrder, kind: 'buy' }).orders).toEqual([])
+  })
+
   it('メニューの施設と違う・存在しないメニューは使えない', () => {
     expect(load(validOrder, [{ ...validMenu, location: 'home' }]).orders).toEqual([])
     expect(load({ ...validOrder, menu: 'menu_999' }).orders).toEqual([])

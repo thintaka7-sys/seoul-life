@@ -20,6 +20,7 @@ import { useGlossPopup } from '../../components/useGlossPopup'
 import { content, findVocab } from '../../data'
 import type { ConversationLine, Order } from '../../data/types'
 import { judgeOrder, judgeSpokenOrder, orderExample, orderReaction, type OrderContext, type OrderJudge } from '../../learning/order/order'
+import { orderWords } from './orderWords'
 
 type Mode = 'write' | 'speak'
 
@@ -57,6 +58,7 @@ export function OrderStep({ order, onDone, doneLabel = '次へ' }: { order: Orde
   const [given, setGiven] = useState<string | null>(null)
   const [showExample, setShowExample] = useState(false)
   const menu = content.menus.find((m) => m.id === order.menu)
+  const words = orderWords(order)
   const ctx: OrderContext | null = menu === undefined ? null : { order, menu, vocab: findVocab }
   const example = ctx === null ? null : orderExample(ctx)
   const done = judge?.kind === 'ok'
@@ -86,11 +88,11 @@ export function OrderStep({ order, onDone, doneLabel = '次へ' }: { order: Orde
       </div>
 
       {done ? (
-        <section className="panel" aria-label="注文できました">
-          <p className="correct">注文できました！</p>
+        <section className="panel" aria-label={words.done}>
+          <p className="correct">{words.done}</p>
           {given !== null && (
             <p>
-              あなたの注文：「<span lang="ko">{given}</span>」
+              {words.given}：「<span lang="ko">{given}</span>」
             </p>
           )}
           {judge?.kind === 'ok' && judge.counterMismatch && order.counterNoteJa !== undefined && <Notice tone="warn">{order.counterNoteJa}</Notice>}
@@ -101,7 +103,7 @@ export function OrderStep({ order, onDone, doneLabel = '次へ' }: { order: Orde
       ) : (
         <>
           <MenuBoard menu={ctx.menu} display={display} showJapanese={false} onGloss={menuGloss.onGloss} />
-          <section className="answer panel" aria-label="注文する">
+          <section className="answer panel" aria-label={words.title}>
             {canSpeak && (
               <div className="mode-tabs mode-tabs--2" role="group" aria-label="答え方">
                 {(['write', 'speak'] as const).map((m) => (
@@ -131,7 +133,7 @@ export function OrderStep({ order, onDone, doneLabel = '次へ' }: { order: Orde
                     <KoreanText korean={example.korean} reading={example.pronunciation} display={display === 'tap' ? 'show' : display} />
                     <SpeakButton text={example.korean} />
                   </div>
-                  <Button onClick={() => settle(judgeOrder(example.korean, ctx), example.korean, false)}>この言い方で注文する</Button>
+                  <Button onClick={() => settle(judgeOrder(example.korean, ctx), example.korean, false)}>{words.useExample}</Button>
                 </div>
               ) : (
                 <button type="button" className="link-button" onClick={() => setShowExample(true)}>

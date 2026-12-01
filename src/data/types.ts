@@ -726,7 +726,7 @@ export const MENU_IMAGES = [
   'chocolate',
   'gummies',
   'banana_milk',
-  'milk',
+  'strawberry_milk',
   'water',
   'cola',
   'orange_juice',
@@ -797,8 +797,14 @@ export interface OrderModifier {
   counter?: string
 }
 
+/** 注文の種類。shop は店で品物を買う場面（コンビニなど。画面の言葉が「注文」ではなく「買う」になる） */
+export const ORDER_KINDS = ['shop'] as const
+export type OrderKind = (typeof ORDER_KINDS)[number]
+
 export interface Order extends ContentBase {
   chapter: number
+  /** 省略したら、カフェなどで注文する場面。shop なら店で品物を買う場面（Phase 5 第4章） */
+  kind?: OrderKind
   location: string
   /** 注文を受ける人（店員） */
   character: string

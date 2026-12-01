@@ -160,22 +160,27 @@ function wrapAudioContext(ctx: AudioContext, out: AudioNode): SfxContext {
       }
     },
     play(notes) {
-      const start = ctx.currentTime + 0.01
-      for (const n of notes) {
-        const osc = ctx.createOscillator()
-        const gain = ctx.createGain()
-        osc.type = n.wave
-        osc.frequency.setValueAtTime(n.freq, start + n.at)
-        if (n.toFreq !== undefined) osc.frequency.exponentialRampToValueAtTime(n.toFreq, start + n.at + n.dur)
-        // 立ち上がりと消え際をなめらかにして、「プツッ」という音が出ないようにする
-        gain.gain.setValueAtTime(0.0001, start + n.at)
-        gain.gain.exponentialRampToValueAtTime(n.gain, start + n.at + 0.012)
-        gain.gain.exponentialRampToValueAtTime(0.0001, start + n.at + n.dur)
-        osc.connect(gain).connect(out)
-        osc.start(start + n.at)
-        osc.stop(start + n.at + n.dur + 0.02)
-      }
+      playNotes(ctx, out, notes)
     },
+  }
+}
+
+/** 音の並びを、今から鳴らす（効果音と、ゲームの中で作る場面の効果音 sceneSounds.ts で使う） */
+export function playNotes(ctx: BaseAudioContext, out: AudioNode, notes: readonly Note[]): void {
+  const start = ctx.currentTime + 0.01
+  for (const n of notes) {
+    const osc = ctx.createOscillator()
+    const gain = ctx.createGain()
+    osc.type = n.wave
+    osc.frequency.setValueAtTime(n.freq, start + n.at)
+    if (n.toFreq !== undefined) osc.frequency.exponentialRampToValueAtTime(n.toFreq, start + n.at + n.dur)
+    // 立ち上がりと消え際をなめらかにして、「プツッ」という音が出ないようにする
+    gain.gain.setValueAtTime(0.0001, start + n.at)
+    gain.gain.exponentialRampToValueAtTime(n.gain, start + n.at + 0.012)
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + n.at + n.dur)
+    osc.connect(gain).connect(out)
+    osc.start(start + n.at)
+    osc.stop(start + n.at + n.dur + 0.02)
   }
 }
 

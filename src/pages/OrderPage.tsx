@@ -2,6 +2,7 @@ import { useGame } from '../app/GameContext'
 import { Button } from '../components/Button'
 import { content, findLocation } from '../data'
 import { OrderStep } from './event/OrderStep'
+import { orderWords } from './event/orderWords'
 
 /** 施設の画面から、もう一度注文する（GAME_SPEC 4-4。何度でも。経験値は初めて注文できたときだけ） */
 export function OrderPage({ orderId }: { orderId: string }) {
@@ -13,7 +14,7 @@ export function OrderPage({ orderId }: { orderId: string }) {
       <header className="screen__header event-header">
         <div>
           <p className="screen__eyebrow">{findLocation(order?.location ?? null)?.nameJa ?? ''}</p>
-          <h1 className="screen__title">注文する</h1>
+          <h1 className="screen__title">{orderWords(order).title}</h1>
         </div>
         <div className="event-header__actions">
           <button type="button" className="link-button" onClick={close}>

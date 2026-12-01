@@ -15,6 +15,7 @@ import {
   MENU_IMAGES,
   READING_QUESTION_TYPES,
   READING_STYLES,
+  ORDER_KINDS,
   SCENE_SOUNDS,
   STORY_BEAT_TYPES,
   EAR_ITEMS_MAX,
@@ -1788,7 +1789,7 @@ function parseMenu(o: Obj, ctx: ReferenceContext, errs: FieldError[]): Menu | un
 
 // ---------- 注文（GAME_SPEC 4-4） ----------
 
-const ORDER_KEYS = ['id', 'chapter', 'location', 'character', 'menu', 'task', 'lines', 'counts', 'endings', 'modifiers', 'closing', 'notOnMenu', 'unclear', 'counterNoteJa', 'reviewed', 'notes'] as const
+const ORDER_KEYS = ['id', 'chapter', 'kind', 'location', 'character', 'menu', 'task', 'lines', 'counts', 'endings', 'modifiers', 'closing', 'notOnMenu', 'unclear', 'counterNoteJa', 'reviewed', 'notes'] as const
 const ORDER_COUNT_KEYS = ['korean', 'pronunciation', 'number', 'counter', 'confirm'] as const
 const ORDER_ENDING_KEYS = ['korean', 'pronunciation', 'attached'] as const
 const ORDER_MODIFIER_KEYS = ['korean', 'pronunciation', 'counter'] as const
@@ -1808,6 +1809,7 @@ function parseOrder(o: Obj, ctx: ReferenceContext, errs: FieldError[]): Order | 
   checkKnownKeys(o, ORDER_KEYS, '', errs)
   const id = idField(o, ID_PATTERNS.order, 'order_001', errs)
   const chapter = integer(o, 'chapter', '', errs, 1, MAX_CHAPTER)
+  const kind = o['kind'] === undefined ? undefined : oneOf(o, 'kind', '', errs, ORDER_KINDS)
   const location = reference(o, 'location', '', errs, ctx.locationIds, '施設ID')
   const character = reference(o, 'character', '', errs, ctx.characterIds, 'キャラクターID')
   const menuId = reference(o, 'menu', '', errs, new Set(ctx.menus.keys()), 'メニューID')
@@ -1893,6 +1895,7 @@ function parseOrder(o: Obj, ctx: ReferenceContext, errs: FieldError[]): Order | 
     return undefined
   }
   const order: Order = { id, chapter, location, character, menu: menuId, task, lines, counts, endings, closing, notOnMenu, unclear, reviewed }
+  if (kind !== undefined) order.kind = kind
   if (modifiers !== undefined) order.modifiers = modifiers
   if (counterNoteJa !== undefined) order.counterNoteJa = counterNoteJa
   if (notes !== undefined) order.notes = notes

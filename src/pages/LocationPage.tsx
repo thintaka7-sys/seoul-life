@@ -10,6 +10,7 @@ import { backgroundImage, content, findConversation, findLocation } from '../dat
 import type { GameEvent } from '../data/types'
 import { completedEventsAt, nextEventAt } from '../game/events/events'
 import { isMovedIn } from '../game/home/home'
+import { orderWords } from './event/orderWords'
 
 /** 次のイベントで会話する相手（施設にいる人として立ち絵を出す）。会話がなければ null */
 function characterIn(event: GameEvent | undefined): string | null {
@@ -82,7 +83,7 @@ export function LocationPage({ locationId }: { locationId: string }) {
 
         {orders.map((o) => (
           <Button key={o.id} onClick={() => dispatch({ type: 'openOrder', orderId: o.id })}>
-            注文する（メニューを見る）
+            {orderWords(o).open}
           </Button>
         ))}
 
