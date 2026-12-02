@@ -67,6 +67,23 @@
         "width": 646,
         "height": 1200
       }
+    },
+    "store_clerk": {
+      "normal": {
+        "src": "assets/char/store_clerk/normal.webp?v=bf63f6aeed",
+        "width": 626,
+        "height": 1200
+      },
+      "smile": {
+        "src": "assets/char/store_clerk/smile.webp?v=007374cfe5",
+        "width": 626,
+        "height": 1200
+      },
+      "troubled": {
+        "src": "assets/char/store_clerk/troubled.webp?v=9e83fc90c8",
+        "width": 626,
+        "height": 1200
+      }
     }
   },
   "backgrounds": {
