@@ -122,6 +122,20 @@ describe('マナーモードへの対応（audioSession）', () => {
     expect(changes).toBe(2)
   })
 
+  it('マイクで聞いている間とかけ直しの間だけ「マイクを待つ間」。読み上げの間は含めない', () => {
+    const { c, advance } = setupWithLog('ambient')
+    expect(c.voiceInputBusy()).toBe(false)
+    const release = c.hold()
+    expect(c.voiceInputBusy()).toBe(false)
+    release()
+    c.setCapturing(true)
+    expect(c.voiceInputBusy()).toBe(true)
+    c.setCapturing(false)
+    expect(c.voiceInputBusy()).toBe(true)
+    advance(AFTER_CAPTURE_MS)
+    expect(c.voiceInputBusy()).toBe(false)
+  })
+
   it('かけ直しの途中でまたマイクを使い始めたら、前のかけ直しでは音を戻さない', () => {
     const { c, advance } = setupWithLog('ambient')
     c.setCapturing(true)

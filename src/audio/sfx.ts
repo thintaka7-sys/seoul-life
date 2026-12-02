@@ -3,6 +3,7 @@
 // iPhone はマナーモード（消音スイッチ）のとき、この音は鳴らない（audioSession.ts で ambient にしている）。
 
 import { logAudio } from './audioDebug'
+import { isWaitingForVoiceInput, subscribeAudioSession } from './audioSession'
 import { audioEngineSummary, canStartAudio, ensureAudioEngine } from './engine'
 import { renderNotes } from './renderNotes'
 
@@ -77,6 +78,11 @@ export interface SfxEnvironment {
   createContext: () => SfxContext | null
   /** 今が「音を出してよい操作」の最中か。分からない環境では true を返す */
   isUserActive: () => boolean
+  /**
+   * マイクで聞いている間・閉じた後のかけ直しの間か（waiting）と、それが変わった知らせ（subscribe）。
+   * この間に鳴らそうとした効果音（話して答えた正解の音など）は、終わってから鳴らす。ない環境では待たない
+   */
+  voiceInput?: { waiting: () => boolean; subscribe: (listener: () => void) => void }
 }
 
 /**
@@ -97,6 +103,8 @@ export function createSfxPlayer(env: SfxEnvironment): SfxPlayer {
   let context: SfxContext | null = null
   let enabled = true
   let started = false
+  /** マイクの後のかけ直しが終わるのを待っている効果音 */
+  let pending: SfxName[] = []
 
   /** 「音を出してよい操作」の最中なら、音を出せる状態にする。止まっていたら再開する */
   function prepare(): SfxContext | null {
@@ -108,6 +116,38 @@ export function createSfxPlayer(env: SfxEnvironment): SfxPlayer {
     if (context !== null && context.state !== 'running') void context.resume().catch(() => undefined)
     return context
   }
+
+  /** かけ直しが終わったら、待っていた効果音を鳴らす。マイクをまた使い始めたら、待っていた音はやめる */
+  function flush() {
+    if (pending.length === 0) return
+    const names = pending
+    pending = []
+    if (env.voiceInput?.waiting() === true) {
+      logAudio(`効果音：${names.join('・')}：鳴らさない（またマイクを使い始めた）`)
+      return
+    }
+    const ctx = context
+    if (ctx === null) return
+    const playAll = () => {
+      for (const name of names) {
+        logAudio(`効果音：${name}（マイクの後のかけ直しを待ってから）`, true)
+        ctx.play(SFX_RECIPES[name])
+      }
+    }
+    if (ctx.state === 'running') {
+      playAll()
+      return
+    }
+    // 設定「話して答えたあと、BGM・効果音を止める」がオンなら、resume は音の出口を動かさない（鳴らさない）
+    ctx
+      .resume()
+      .then(() => {
+        if (ctx.state === 'running') playAll()
+        else logAudio(`効果音：${names.join('・')}：鳴らさない（マイクの後、音の出口が ${ctx.state} のまま）`)
+      })
+      .catch(() => undefined)
+  }
+  env.voiceInput?.subscribe(flush)
 
   return {
     setEnabled(value) {
@@ -122,6 +162,12 @@ export function createSfxPlayer(env: SfxEnvironment): SfxPlayer {
     play(name) {
       if (!enabled) {
         logAudio(`効果音：${name}：鳴らさない（設定でオフ）`)
+        return
+      }
+      if (env.voiceInput?.waiting() === true) {
+        // 話して答えた直後は、マイクの後のかけ直し（約0.3秒）が終わってから鳴らす（2026-12-03 の人間の判断）
+        logAudio(`効果音：${name}：マイクの後のかけ直しを待つ`)
+        if (!pending.includes(name)) pending.push(name)
         return
       }
       const ctx = prepare()
@@ -216,6 +262,7 @@ function browserEnvironment(): SfxEnvironment {
     },
     // 操作の外で音の準備をすると、ブラウザが警告を出すうえに失敗するので、操作の最中かを確かめる
     isUserActive: () => (navigator as Navigator & { userActivation?: { isActive: boolean } }).userActivation?.isActive ?? true,
+    voiceInput: { waiting: isWaitingForVoiceInput, subscribe: (listener) => void subscribeAudioSession(listener) },
   }
 }
 

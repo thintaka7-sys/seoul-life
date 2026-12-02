@@ -31,6 +31,10 @@ await send('Page.addScriptToEvaluateOnNewDocument', {
       Base.prototype.resume = function () { window.__starts.push({ what: 'resume', type: navigator.audioSession.type, mic: window.__micOpen === true, t: performance.now(), state: this.state }); return resume.call(this) }
       window.AudioContext = class extends Base { constructor(...a) { super(...a); window.__contexts.push(this) } }
     }
+    // 効果音（作った波形）を鳴らした記録。最初の操作の無音（長さ1）は数えない
+    window.__sfx = []
+    const startSource = AudioBufferSourceNode.prototype.start
+    AudioBufferSourceNode.prototype.start = function (...a) { if ((this.buffer?.length ?? 0) > 1) window.__sfx.push({ t: performance.now(), state: this.context.state }); return startSource.apply(this, a) }
     // 偽の読み上げ：window.__endSpeech() で終わる。cancel() では終わりの知らせを出さない（iPhone で来ないことがあるため）
     const voice = { lang: 'ko-KR', name: 'Fake Korean', localService: true, default: false, voiceURI: 'fake-ko' }
     let current = null
@@ -213,6 +217,9 @@ async function speakAndCheck(label, step) {
   })()`)
   check(`${label}：マイクを閉じた後、auto → ambient とかけ直してから、BGM・音の出口を流し始める`, r.reapplied && r.firstStart !== null && r.firstStart > r.lastAmbient, JSON.stringify(r))
   check(`${label}：マイクを開いている間は、BGM の play()・AudioContext の resume() を呼ばない`, r.whileMic.length === 0, JSON.stringify(r.whileMic))
+  // 話して答えた直後の効果音（正解など）は、マイクの後のかけ直し（0.3秒）が終わってから、音の出口を動かして鳴らす（2026-12-03）
+  const sfx = await evaluate(`window.__sfx.filter((s) => s.t >= window.__micClosedAt).map((s) => ({ after: Math.round(s.t - window.__micClosedAt), state: s.state }))`)
+  check(`${label}：答えの効果音を、マイクの後のかけ直しが終わってから鳴らす`, sfx.length > 0 && sfx[0].after >= 290 && sfx[0].state === 'running', JSON.stringify(sfx))
 }
 await speakAndCheck('話して注文', { final: '아메리카노 한 잔 주세요' })
 check('話して注文：注文できる', (await b.mainText()).includes('注文できました'))
@@ -274,6 +281,7 @@ await evaluate(`window.__endSpeech()`)
 await sleep(1200)
 const afterSpeech = await state()
 check('設定オン：読み上げが終わった後も、BGM・音の出口は止めたまま（ambient に戻す）', stopped(afterSpeech) && afterSpeech.type === 'ambient', JSON.stringify(afterSpeech))
+check('設定オン：マイクを閉じた後、効果音を鳴らさない（答えの効果音も）', (await evaluate(`window.__sfx.filter((s) => s.t >= ${quietFrom} - 2000).length`)) === 0, JSON.stringify(await evaluate(`window.__sfx`)))
 check('設定オン：マイクを閉じた後、BGM の play()・AudioContext の resume() を一度も呼ばない', (await evaluate(`window.__starts.filter((s) => s.t >= ${quietFrom}).length`)) === 0, JSON.stringify(await evaluate(`window.__starts.filter((s) => s.t >= ${quietFrom})`)))
 // 設定画面：オンになっている。オフにすると、BGM が戻る
 await mouseClickText('やめる')

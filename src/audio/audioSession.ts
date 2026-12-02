@@ -143,6 +143,8 @@ export function createAudioSessionController(
     quiet: () => quietAfterMic && micUsed,
     /** 読み上げのための扱いにしている間 */
     held: () => holds > 0,
+    /** マイクで聞いている間と、マイクを閉じた後のかけ直しの間 */
+    voiceInputBusy: () => capturing || settling,
     /** BGM・効果音を止めておく間：読み上げの間、マイクで聞いている間、マイクを閉じた後のかけ直しの間 */
     unsafe: () => holds > 0 || capturing || settling,
     /** 定期的に：読み上げが止まって長く経つのに戻っていなければ（終わりの知らせが来なかった）、戻す。「読み上げ中」が長く続きすぎても戻す */
@@ -206,6 +208,14 @@ export function holdAudioForSpeech(): () => void {
  */
 export function isSilentModeUnsafe(): boolean {
   return controller.quiet() || (controller.supported && controller.unsafe())
+}
+
+/**
+ * マイクで聞いている間か、マイクを閉じた後のかけ直しの間か（マナーモードを区別できるブラウザだけ）。
+ * この間に鳴らそうとした効果音（話して答えた正解の音など）は、終わってから鳴らす（sfx.ts）
+ */
+export function isWaitingForVoiceInput(): boolean {
+  return controller.supported && controller.voiceInputBusy()
 }
 
 export function subscribeAudioSession(listener: () => void): () => void {

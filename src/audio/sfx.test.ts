@@ -127,3 +127,92 @@ describe('効果音の準備（BUG-002）', () => {
     expect(f.played).toHaveLength(0)
   })
 })
+
+/** 偽の音の部品に、マイクの後のかけ直しを足したもの */
+function fakeVoiceEnv(options: { allowResume?: boolean } = {}) {
+  const f = fakeEnv(options)
+  let waiting = false
+  let listener: (() => void) | null = null
+  const env = {
+    ...f.env,
+    voiceInput: {
+      waiting: () => waiting,
+      subscribe: (l: () => void) => {
+        listener = l
+      },
+    },
+  }
+  /** マイクの状態を変えて、知らせる（audioSession の changed にあたる） */
+  const setWaiting = (value: boolean) => {
+    waiting = value
+    listener?.()
+  }
+  return { ...f, env, setWaiting }
+}
+
+describe('話して答えた直後の効果音（マイクの後のかけ直しを待つ）', () => {
+  const correct = String(SFX_RECIPES.correct[0]?.freq)
+
+  it('かけ直しの間に鳴らそうとした音は、終わってから鳴らす', async () => {
+    const f = fakeVoiceEnv()
+    const p = createSfxPlayer(f.env)
+    p.init()
+    f.fire('click', true)
+    await Promise.resolve()
+    f.ctx.state = 'suspended' // マイクの間は音の出口を止めている
+    f.setWaiting(true)
+    f.during(() => p.play('correct'))
+    expect(f.played).toEqual([])
+    // iPhone では、マイクの後は操作の外でも音の出口を動かせた（スマホ確認 2026-12-03 の記録）
+    f.ctx.resume = () => {
+      f.ctx.state = 'running'
+      return Promise.resolve()
+    }
+    f.setWaiting(false)
+    await Promise.resolve()
+    await Promise.resolve()
+    expect(f.played).toEqual([correct])
+    // 2回目の知らせでは、もう鳴らさない
+    f.setWaiting(false)
+    await Promise.resolve()
+    expect(f.played).toEqual([correct])
+  })
+
+  it('同じ音は1回だけ。音の出口が動いていれば、すぐ鳴らす', () => {
+    const f = fakeVoiceEnv()
+    const p = createSfxPlayer(f.env)
+    f.ctx.state = 'running'
+    f.during(() => p.play('button'))
+    f.setWaiting(true)
+    p.play('correct')
+    p.play('correct')
+    p.play('xp')
+    f.setWaiting(false)
+    expect(f.played).toEqual([String(SFX_RECIPES.button[0]?.freq), correct, String(SFX_RECIPES.xp[0]?.freq)])
+  })
+
+  it('設定「話して答えたあと止める」がオン（音の出口を動かせない）なら、鳴らさない', async () => {
+    const f = fakeVoiceEnv({ allowResume: false })
+    const p = createSfxPlayer(f.env)
+    f.during(() => p.play('button'))
+    f.setWaiting(true)
+    p.play('correct')
+    f.setWaiting(false)
+    await Promise.resolve()
+    await Promise.resolve()
+    expect(f.played).toEqual([])
+  })
+
+  it('待っている間にまたマイクを使い始めたら、待っていた音はやめる', async () => {
+    const f = fakeVoiceEnv()
+    const p = createSfxPlayer(f.env)
+    f.ctx.state = 'running'
+    f.during(() => p.play('button'))
+    f.setWaiting(true)
+    p.play('correct')
+    f.setWaiting(true)
+    f.setWaiting(false)
+    await Promise.resolve()
+    expect(f.played).toEqual([String(SFX_RECIPES.button[0]?.freq)])
+  })
+})
