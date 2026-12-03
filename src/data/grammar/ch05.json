@@ -1,0 +1,166 @@
+[
+  {
+    "id": "grammar_009",
+    "title": "뭐예요? / 어디예요? / 누구예요?",
+    "level": 1,
+    "explanation": "「何ですか」は 뭐예요?、「どこですか」は 어디예요?、「誰ですか」は 누구예요? です。뭐・어디・누구 は、どれもパッチムがないので 예요 が付きます。日本語と同じように、疑問の言葉を入れて、最後を上げて言えば質問になりますよ。",
+    "connectionJa": "聞きたいものに 은／는 を付けて前に置きます。이 사람은 누구예요?（この人は誰ですか？）、여기는 어디예요?（ここはどこですか？）。答えるときは、疑問の言葉のところに答えを入れるだけ。누구예요? → 제 친구예요.（私の友だちです）",
+    "examples": [
+      {
+        "korean": "이 사람은 누구예요?",
+        "pronunciation": "イ サラムン ヌグエヨ",
+        "japanese": "この人は誰ですか？",
+        "blank": "누구예요",
+        "blankWrong": [
+          "어디예요"
+        ]
+      },
+      {
+        "korean": "여기는 어디예요?",
+        "pronunciation": "ヨギヌン オディエヨ",
+        "japanese": "ここはどこですか？",
+        "blank": "어디예요",
+        "blankWrong": [
+          "누구예요"
+        ]
+      },
+      {
+        "korean": "취미가 뭐예요?",
+        "pronunciation": "チュィミガ ムォエヨ",
+        "japanese": "趣味は何ですか？",
+        "blank": "뭐예요",
+        "blankWrong": [
+          "어디예요"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "type": "compare",
+        "captionJa": "日本語の「何・どこ・誰」と同じように使う",
+        "items": [
+          {
+            "korean": "뭐",
+            "pronunciation": "ムォ",
+            "noteJa": "何"
+          },
+          {
+            "korean": "어디",
+            "pronunciation": "オディ",
+            "noteJa": "どこ"
+          },
+          {
+            "korean": "누구",
+            "pronunciation": "ヌグ",
+            "noteJa": "誰"
+          }
+        ]
+      },
+      {
+        "type": "formation",
+        "parts": [
+          "누구",
+          "예요"
+        ],
+        "result": "누구예요",
+        "resultPronunciation": "ヌグエヨ",
+        "noteJa": "누구 はパッチムがないので 예요"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章。grammar_006（이름이 뭐예요?）の続き。疑問の言葉の聞き分け（つまずきリスト G01：「誰が」は 누가 になることは、単語 누구 の形で見せる）／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "grammar_010",
+    "title": "반말（タメ口）",
+    "level": 1,
+    "explanation": "親しい友達と話すときの、くだけた話し方を 반말（タメ口）と言います。作り方は、動詞・形容詞の 해요 の形から、最後の 요 を取るのが基本です。좋아요 → 좋아、고마워요 → 고마워、있어요 → 있어。ただし、「〜です」の 이에요・예요 は、이에요 → 이야、예요 → 야 に変わります（학생이에요 → 학생이야、친구예요 → 친구야）。",
+    "connectionJa": "「はい・いいえ」と「私」は、言葉そのものが変わります。네 → 응、아니요 → 아니、저 → 나（제 → 내）。タメ口は、親しい友達のほか、家族や親しい年下にも使います。友達とは、「말 놓을까요?」などと話して、おたがいに決めてから使いましょう。お店の人や先生には、これまでどおり 요 を付けて話しましょう。",
+    "examples": [
+      {
+        "korean": "응, 좋아!",
+        "pronunciation": "ウン チョア",
+        "japanese": "うん、いいよ！"
+      },
+      {
+        "korean": "나는 하나야.",
+        "pronunciation": "ナヌン ハナヤ",
+        "japanese": "私はハナだよ。",
+        "blank": "하나야",
+        "blankWrong": [
+          "하나이야"
+        ]
+      },
+      {
+        "korean": "내 취미는 사진이야.",
+        "pronunciation": "ネ チュィミヌン サジニヤ",
+        "japanese": "私の趣味は写真だよ。",
+        "blank": "사진이야",
+        "blankWrong": [
+          "사진야"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "type": "compare",
+        "captionJa": "요 を取ると、タメ口",
+        "items": [
+          {
+            "korean": "좋아요",
+            "pronunciation": "チョアヨ",
+            "noteJa": "丁寧語（いいです）"
+          },
+          {
+            "korean": "좋아",
+            "pronunciation": "チョア",
+            "noteJa": "タメ口（いいよ）"
+          }
+        ]
+      },
+      {
+        "type": "formation",
+        "parts": [
+          "사진",
+          "이야"
+        ],
+        "result": "사진이야",
+        "resultPronunciation": "サジニヤ",
+        "noteJa": "パッチムがあるので 이야（이에요 のタメ口）"
+      },
+      {
+        "type": "formation",
+        "parts": [
+          "하나",
+          "야"
+        ],
+        "result": "하나야",
+        "resultPronunciation": "ハナヤ",
+        "noteJa": "パッチムがないので 야（예요 のタメ口）"
+      },
+      {
+        "type": "compare",
+        "captionJa": "言葉そのものが変わるもの",
+        "items": [
+          {
+            "korean": "응",
+            "pronunciation": "ウン",
+            "noteJa": "네（はい）のタメ口"
+          },
+          {
+            "korean": "아니",
+            "pronunciation": "アニ",
+            "noteJa": "아니요（いいえ）のタメ口"
+          },
+          {
+            "korean": "나",
+            "pronunciation": "ナ",
+            "noteJa": "저（私）のタメ口"
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章の最後（つまずきリスト G11。作り方と、使ってよい相手を一緒に教える）。穴埋めは 이야／야 の使い分け（이에요／예요 と同じ）／確認：ChatGPT（2026-12-04）"
+  }
+]

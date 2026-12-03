@@ -46,7 +46,7 @@ export function practiceAnswers(b) {
     c.turns.forEach((t, i) => {
       if (t.choices === undefined || t.kind === 'decision') return
       const prev = c.turns[i - 1]
-      const context = t.lines.length > 0 ? t.lines : ((prev?.choices?.find((x) => x.correct) ?? prev?.choices?.[0])?.reply ?? [])
+      const context = (t.lines ?? []).length > 0 ? t.lines : ((prev?.choices?.find((x) => x.correct) ?? prev?.choices?.[0])?.reply ?? [])
       const last = context.at(-1)?.korean ?? ''
       const entry = sceneAnswers.get(last) ?? { choices: [], write: [] }
       entry.choices.push(...t.choices.filter((x) => x.correct).map((x) => x.korean))

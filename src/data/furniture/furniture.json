@@ -263,5 +263,31 @@
     "vocab": "vocab_108",
     "reviewed": true,
     "notes": "教材側で作成（2026-12-01）。第4章で足す家具（Phase 5 の計画 5-3。部屋の絵にもう冷蔵庫があるので、小さな冷蔵庫から変えた）。韓国語の名前は vocab_108（바구니）。絵は fur_snack_basket・room_snack_basket（ART_GUIDE 4-8）。値段・レベルは場所5のほかの家具（80〜150、Lv.1〜4）に合わせた／名前の確認：ChatGPT（2026-12-01）"
+  },
+  {
+    "id": "furniture_023",
+    "nameJa": "ギター",
+    "slot": "window",
+    "price": 250,
+    "level": 5,
+    "milestone": null,
+    "afterEvent": "event_018",
+    "image": "guitar",
+    "vocab": "vocab_133",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章で足す家具（Phase 5 の計画 5-3。趣味の話とつなげる）。韓国語の名前は vocab_133（기타）。絵は fur_guitar・room_guitar（ART_GUIDE 4-8）。値段・レベルは場所3のほかの家具（150〜300、Lv.1〜6）に合わせた／出るタイミング：event_018（趣味の話）を終えてからカタログに並ぶ（afterEvent。GAME_SPEC 6-3・CONTENT_FORMAT 29-2）／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "furniture_024",
+    "nameJa": "写真の額",
+    "slot": "wall_right",
+    "price": null,
+    "level": null,
+    "milestone": null,
+    "giftEvent": "event_020",
+    "image": "photo_frame",
+    "vocab": "vocab_134",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章で足す家具（Phase 5 の計画 5-3 の「写真立て」。場所2は壁なので、壁にかける額にした）。中の写真は、ハナがくれたコンの写真（park_003・story_015。主人公は描かないので、計画の「ハナとの写真」から変えた）。韓国語の名前は vocab_134（액자）。絵は fur_photo_frame・room_photo_frame（ART_GUIDE 4-8）／買わずにもらう家具：event_020（先生のふり返り「額に入れて、飾ろうかな」）を終えたときにもらう。もらう前も後もカタログには出ない（giftEvent。GAME_SPEC 6-3・CONTENT_FORMAT 29-2）／確認：ChatGPT（2026-12-04）"
   }
 ]

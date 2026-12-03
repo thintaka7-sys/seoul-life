@@ -50,6 +50,7 @@ const menus = byId(readDir('menus'))
 const vocab = byId(readDir('vocabulary'))
 const locations = byId(readDir('locations'))
 const listeningSentences = readDir('listening')
+const furniture = readDir('furniture')
 const chapterTitles = new Map(readDir('chapters').map((c) => [c.chapter, c.titleJa]))
 
 const targets = events.filter((e) => e.chapter >= FROM && e.chapter <= TO)
@@ -320,6 +321,15 @@ async function playEvent(ev, W) {
   for (const id of ev.unlocks ?? []) {
     const name = locations.get(id)?.nameJa ?? id
     check(`${P}：「${name}に行けるようになりました」と知らせる`, (await toast()).includes(`${name}に行けるようになりました`), await toast())
+  }
+  // 物語の中でもらう家具（giftEvent。GAME_SPEC 6-3）：知らせが出て、持ち物に入り、空いていれば部屋に置く（自宅なら、背景の部屋にも出る）
+  for (const item of furniture.filter((f) => f.giftEvent === ev.id)) {
+    check(`${P}：「🎁 家具「${item.nameJa}」をもらいました」と知らせる`, (await toast()).includes(`🎁 家具「${item.nameJa}」をもらいました`), await toast())
+    const placed = after.home.placement[item.slot] === item.id
+    check(`${P}：もらった家具（${item.id}）が持ち物に入り、部屋（${item.slot}）に置かれる`, after.home.owned[item.id] !== undefined && placed, JSON.stringify(after.home))
+    if (ev.location === 'home' && placed) {
+      check(`${P}：自宅の背景の部屋に、もらった家具（${item.id}）が出る`, await waitFor(`!!document.querySelector('.backdrop [data-furniture="${item.id}"]')`), '')
+    }
   }
 }
 

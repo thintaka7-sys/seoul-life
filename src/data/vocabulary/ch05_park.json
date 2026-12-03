@@ -1,0 +1,409 @@
+[
+  {
+    "id": "vocab_109",
+    "korean": "공원",
+    "pronunciation": "コンウォン",
+    "japanese": "公園",
+    "partOfSpeech": "noun",
+    "genre": "place",
+    "level": 1,
+    "example": "공원에 강아지가 있어요.",
+    "examplePronunciation": "コンウォネ ガンアジガ イッソヨ",
+    "exampleJapanese": "公園に犬がいます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章。공 のパッチム ㅇ は、次の母音とつながらない（コンウォン）。공원에 のように 원 の ㄴ はつながる（コンウォネ）／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "vocab_110",
+    "korean": "산책",
+    "pronunciation": "サンチェク",
+    "japanese": "散歩",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "같이 산책해요!",
+    "examplePronunciation": "カチ サンチェケヨ",
+    "exampleJapanese": "一緒に散歩しましょう！",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章。산책하다 で「散歩する」。산책해요 は、パッチム ㄱ と 하 の ㅎ が合わさって ㅋ の音になる（激音化。サンチェケヨ）／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "vocab_111",
+    "korean": "강아지",
+    "pronunciation": "カンアジ",
+    "japanese": "犬（かわいがって言う）・子犬",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "우리 집 강아지예요.",
+    "examplePronunciation": "ウリ ジプ カンアジエヨ",
+    "exampleJapanese": "うちの犬です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章。もとは「子犬」の意味だが、大人の犬でも、かわいがって 강아지 と呼ぶことが多い。「犬」そのものは 개（数え方の 개 と同じ書き方）／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "vocab_112",
+    "korean": "같이",
+    "pronunciation": "カチ",
+    "japanese": "一緒に",
+    "partOfSpeech": "adverb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "같이 가요!",
+    "examplePronunciation": "カチ ガヨ",
+    "exampleJapanese": "一緒に行きましょう！",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章。같 のパッチム ㅌ に 이 が続くと、ㅌ が ㅊ の音に変わって「カチ」と発音する（口蓋音化）／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "vocab_113",
+    "korean": "좋아요",
+    "pronunciation": "チョアヨ",
+    "japanese": "いいです・いいですね",
+    "partOfSpeech": "adjective",
+    "genre": "feelings",
+    "level": 1,
+    "example": "공원 좋아요!",
+    "examplePronunciation": "コンウォン ジョアヨ",
+    "exampleJapanese": "公園、いいですね！",
+    "base": {
+      "korean": "좋다",
+      "pronunciation": "チョタ",
+      "japanese": "よい・いい"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "좋아요",
+        "pronunciation": "チョアヨ",
+        "parts": [
+          "좋",
+          "아요"
+        ],
+        "wrong": [
+          "좋어요"
+        ],
+        "noteJa": "ㅗ の言葉には 아요 が付く。パッチム ㅎ は、母音の前では発音しない（チョアヨ）。ㄷ・ㄱ・ㅈ の前では激音になる（좋다＝チョタ）"
+      },
+      {
+        "kind": "other",
+        "korean": "좋아",
+        "pronunciation": "チョア",
+        "parts": [
+          "좋",
+          "아"
+        ],
+        "noteJa": "タメ口の形（第5章）。좋아요 から 요 を取る"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章。「〇〇 좋아요?」で「〇〇は好きですか？」の意味にもなる。「好きです」をはっきり言う 좋아해요 は第7章／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "vocab_114",
+    "korean": "취미",
+    "pronunciation": "チュィミ",
+    "japanese": "趣味",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "취미가 뭐예요?",
+    "examplePronunciation": "チュィミガ ムォエヨ",
+    "exampleJapanese": "趣味は何ですか？",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章。「趣味は何ですか？」は、는 ではなく 가 を使って 취미가 뭐예요? と言うのが自然（이름이 뭐예요? と同じ。つまずきリスト G01）。答えは 제 취미는 〇〇예요／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "vocab_115",
+    "korean": "영화",
+    "pronunciation": "ヨンファ",
+    "japanese": "映画",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "제 취미는 영화 감상이에요.",
+    "examplePronunciation": "チェ チュィミヌン ヨンファ ガムサンイエヨ",
+    "exampleJapanese": "私の趣味は映画鑑賞です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章。速く言うと ㅎ が弱くなり「ヨンワ」に近く聞こえることもある。読みは 안녕히（アンニョンヒ）と同じく ㅎ を残した。趣味として言うときは 영화 감상（映画鑑賞）が自然／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "vocab_116",
+    "korean": "음악",
+    "pronunciation": "ウマク",
+    "japanese": "音楽",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "음악 좋아요!",
+    "examplePronunciation": "ウマク チョアヨ",
+    "exampleJapanese": "音楽、いいですね！",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章。趣味として言うときは 음악 감상（音楽鑑賞）が自然／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "vocab_135",
+    "korean": "감상",
+    "pronunciation": "カムサン",
+    "japanese": "鑑賞",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "제 취미는 음악 감상이에요.",
+    "examplePronunciation": "チェ チュィミヌン ウマク カムサンイエヨ",
+    "exampleJapanese": "私の趣味は音楽鑑賞です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章。漢字語で、日本語の「鑑賞」と同じ。영화 감상（映画鑑賞）・음악 감상（音楽鑑賞）。趣味を言うときは、영화・음악 だけより 감상 を付ける方が自然（ChatGPT の確認）。ID は家具の名前（133・134）のあとに足したので、章の中で番号が前後している／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "vocab_117",
+    "korean": "요리",
+    "pronunciation": "ヨリ",
+    "japanese": "料理",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "제 취미는 요리예요.",
+    "examplePronunciation": "チェ チュィミヌン ヨリエヨ",
+    "exampleJapanese": "私の趣味は料理です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "vocab_118",
+    "korean": "운동",
+    "pronunciation": "ウンドン",
+    "japanese": "運動・スポーツ",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "같이 운동해요!",
+    "examplePronunciation": "カチ ウンドンヘヨ",
+    "exampleJapanese": "一緒に運動しましょう！",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章。운동하다 で「運動する」／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "vocab_119",
+    "korean": "게임",
+    "pronunciation": "ケイム",
+    "japanese": "ゲーム",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "게임 좋아요?",
+    "examplePronunciation": "ケイム ジョアヨ",
+    "exampleJapanese": "ゲーム、好きですか？",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "vocab_120",
+    "korean": "사진",
+    "pronunciation": "サジン",
+    "japanese": "写真",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "이거 공원 사진이에요.",
+    "examplePronunciation": "イゴ ゴンウォン サジニエヨ",
+    "exampleJapanese": "これは公園の写真です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章。「公園の写真」は 공원 사진。「の」の 의 は入れない（つまずきリスト G15）。「写真を撮る」は 사진을 찍다／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "vocab_121",
+    "korean": "여행",
+    "pronunciation": "ヨヘン",
+    "japanese": "旅行",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "제 취미는 여행이에요.",
+    "examplePronunciation": "チェ チュィミヌン ヨヘンイエヨ",
+    "exampleJapanese": "私の趣味は旅行です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "vocab_122",
+    "korean": "누구",
+    "pronunciation": "ヌグ",
+    "japanese": "誰",
+    "partOfSpeech": "pronoun",
+    "genre": "people",
+    "level": 1,
+    "example": "이 사람은 누구예요?",
+    "examplePronunciation": "イ サラムン ヌグエヨ",
+    "exampleJapanese": "この人は誰ですか？",
+    "forms": [
+      {
+        "kind": "other",
+        "korean": "누가",
+        "pronunciation": "ヌガ",
+        "parts": [
+          "누구",
+          "가"
+        ],
+        "wrong": [
+          "누구가"
+        ],
+        "noteJa": "「誰が」は 누구가 ではなく 누가 になる"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章。「誰が」は 누가（つまずきリスト G01）。「誰の〜」は 의 を入れずに 누구 강아지（誰の犬）のように言える／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "vocab_123",
+    "korean": "어디",
+    "pronunciation": "オディ",
+    "japanese": "どこ",
+    "partOfSpeech": "pronoun",
+    "genre": "place",
+    "level": 1,
+    "example": "여기는 어디예요?",
+    "examplePronunciation": "ヨギヌン オディエヨ",
+    "exampleJapanese": "ここはどこですか？",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章。어디에（どこに）、어디에서（どこで）／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "vocab_124",
+    "korean": "이",
+    "pronunciation": "イ",
+    "japanese": "この",
+    "partOfSpeech": "determiner",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "이 사진 좋아요!",
+    "examplePronunciation": "イ サジン ジョアヨ",
+    "exampleJapanese": "この写真、いいですね！",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章。名前の前に付けて「この〜」。이거（これ）の 이 と同じ。그（その）・저（あの）もある。助詞の 이（〜が）や、数の 이（2）とは別の言葉／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "vocab_125",
+    "korean": "우리",
+    "pronunciation": "ウリ",
+    "japanese": "私たち・うちの",
+    "partOfSpeech": "pronoun",
+    "genre": "people",
+    "level": 1,
+    "example": "우리 가족 사진이에요.",
+    "examplePronunciation": "ウリ ガジョク サジニエヨ",
+    "exampleJapanese": "うちの家族の写真です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章。「私たち」のほかに、家族・家・国などに付けて「うちの〜」の意味でよく使う（우리 집・우리 오빠）。ひとりっ子でも 우리 엄마（うちの母）と言う／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "vocab_126",
+    "korean": "가족",
+    "pronunciation": "カジョク",
+    "japanese": "家族",
+    "partOfSpeech": "noun",
+    "genre": "people",
+    "level": 1,
+    "example": "가족 사진 있어요?",
+    "examplePronunciation": "カジョク サジン イッソヨ",
+    "exampleJapanese": "家族の写真、ありますか？",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章。家族の呼び方は、基礎ドリル「家族」で練習する／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "vocab_127",
+    "korean": "동생",
+    "pronunciation": "トンセン",
+    "japanese": "弟・妹（年下のきょうだい）",
+    "partOfSpeech": "noun",
+    "genre": "people",
+    "level": 1,
+    "example": "제 동생은 학생이에요.",
+    "examplePronunciation": "チェ ドンセンウン ハクセンイエヨ",
+    "exampleJapanese": "私の弟（妹）は学生です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章。男女を言い分けるときは 남동생（弟）・여동생（妹）（基礎ドリル「家族」）／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "vocab_128",
+    "korean": "반말",
+    "pronunciation": "パンマル",
+    "japanese": "タメ口（くだけた話し方）",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "친구하고 반말해요.",
+    "examplePronunciation": "チングハゴ バンマレヨ",
+    "exampleJapanese": "友だちとはタメ口で話します。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章。丁寧な話し方は 존댓말（チョンデンマル）。반말하다 で「タメ口で話す」／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "vocab_129",
+    "korean": "나",
+    "pronunciation": "ナ",
+    "japanese": "私（タメ口）",
+    "partOfSpeech": "pronoun",
+    "genre": "people",
+    "level": 1,
+    "example": "나도 좋아!",
+    "examplePronunciation": "ナド ジョア",
+    "exampleJapanese": "私も好き！",
+    "forms": [
+      {
+        "kind": "contraction",
+        "korean": "난",
+        "pronunciation": "ナン",
+        "parts": [
+          "나",
+          "는"
+        ],
+        "noteJa": "나는（私は）が、話し言葉で縮んだ形（저는→전 と同じ）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章。저（私）のタメ口の言い方。「私の」は 내、「私が」は 내가（저 → 제・제가 と同じ変わり方。つまずきリスト G11・V04）／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "vocab_130",
+    "korean": "응",
+    "pronunciation": "ウン",
+    "japanese": "うん",
+    "partOfSpeech": "interjection",
+    "genre": "greeting",
+    "level": 1,
+    "example": "응, 좋아!",
+    "examplePronunciation": "ウン チョア",
+    "exampleJapanese": "うん、いいよ！",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章。네（はい）のタメ口の言い方。親しい友達や家族、年下に使う、くだけた返事（つまずきリスト G11）／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "vocab_131",
+    "korean": "아니",
+    "pronunciation": "アニ",
+    "japanese": "ううん・いや",
+    "partOfSpeech": "interjection",
+    "genre": "greeting",
+    "level": 1,
+    "example": "아니, 괜찮아.",
+    "examplePronunciation": "アニ ケンチャナ",
+    "exampleJapanese": "ううん、大丈夫。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章。아니요（いいえ）のタメ口の言い方／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "vocab_132",
+    "korean": "고마워",
+    "pronunciation": "コマウォ",
+    "japanese": "ありがとう（タメ口）",
+    "partOfSpeech": "expression",
+    "genre": "greeting",
+    "level": 1,
+    "example": "정말 고마워!",
+    "examplePronunciation": "チョンマル ゴマウォ",
+    "exampleJapanese": "本当にありがとう！",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章。고마워요（ありがとうございます）から 요 を取った、タメ口の言い方。고맙습니다 と同じ 고맙다（ありがたい）からできた形／確認：ChatGPT（2026-12-04）"
+  }
+]

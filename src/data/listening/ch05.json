@@ -1,0 +1,107 @@
+[
+  {
+    "id": "listen_019",
+    "afterEvent": "event_018",
+    "korean": "이 사람은 누구예요?",
+    "pronunciation": "イ サラムン ヌグエヨ",
+    "japanese": "この人は誰ですか？",
+    "distractors": [
+      {
+        "korean": "여기는 어디예요?",
+        "pronunciation": "ヨギヌン オディエヨ",
+        "japanese": "ここはどこですか？"
+      },
+      {
+        "korean": "이거 뭐예요?",
+        "pronunciation": "イゴ ムォエヨ",
+        "japanese": "これは何ですか？"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章。疑問の言葉（누구・어디・뭐）の聞き分け／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "listen_020",
+    "afterEvent": "event_018",
+    "korean": "제 취미는 요리예요.",
+    "pronunciation": "チェ チュィミヌン ヨリエヨ",
+    "japanese": "私の趣味は料理です。",
+    "distractors": [
+      {
+        "korean": "제 취미는 영화 감상이에요.",
+        "pronunciation": "チェ チュィミヌン ヨンファ ガムサンイエヨ",
+        "japanese": "私の趣味は映画鑑賞です。"
+      },
+      {
+        "korean": "제 취미는 여행이에요.",
+        "pronunciation": "チェ チュィミヌン ヨヘンイエヨ",
+        "japanese": "私の趣味は旅行です。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章。趣味の聞き取り（ヨで始まる言葉の聞き分け）／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "listen_021",
+    "afterEvent": "event_018",
+    "korean": "우리 오빠예요.",
+    "pronunciation": "ウリ オッパエヨ",
+    "japanese": "うちの兄です。",
+    "distractors": [
+      {
+        "korean": "우리 동생이에요.",
+        "pronunciation": "ウリ ドンセンイエヨ",
+        "japanese": "うちの弟（妹）です。"
+      },
+      {
+        "korean": "우리 친구예요.",
+        "pronunciation": "ウリ チングエヨ",
+        "japanese": "私たちの友だちです。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章。家族の聞き取り／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "listen_022",
+    "afterEvent": "event_018",
+    "korean": "여기는 오사카예요.",
+    "pronunciation": "ヨギヌン オサカエヨ",
+    "japanese": "ここは大阪です。",
+    "distractors": [
+      {
+        "korean": "여기는 공원이에요.",
+        "pronunciation": "ヨギヌン ゴンウォニエヨ",
+        "japanese": "ここは公園です。"
+      },
+      {
+        "korean": "여기는 한국이에요.",
+        "pronunciation": "ヨギヌン ハングギエヨ",
+        "japanese": "ここは韓国です。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章。場所の聞き取り／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "listen_023",
+    "afterEvent": "event_018",
+    "korean": "강아지는 저기 있어요.",
+    "pronunciation": "カンアジヌン ジョギ イッソヨ",
+    "japanese": "犬はあそこにいます。",
+    "distractors": [
+      {
+        "korean": "강아지는 여기 있어요.",
+        "pronunciation": "カンアジヌン ヨギ イッソヨ",
+        "japanese": "犬はここにいます。"
+      },
+      {
+        "korean": "강아지는 집에 있어요.",
+        "pronunciation": "カンアジヌン ジベ イッソヨ",
+        "japanese": "犬は家にいます。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章。여기・저기 の聞き分け（있어요 は人や動物にも使う）／確認：ChatGPT（2026-12-04）"
+  }
+]

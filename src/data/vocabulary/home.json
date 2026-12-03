@@ -250,5 +250,33 @@
     "exampleJapanese": "これはかごです。",
     "reviewed": true,
     "notes": "教材側で作成（2026-12-01）。Phase 5 の家具の名前（furniture_022 お菓子のかご）／確認：ChatGPT（2026-12-01）"
+  },
+  {
+    "id": "vocab_133",
+    "korean": "기타",
+    "pronunciation": "キタ",
+    "japanese": "ギター",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "이거 제 기타예요.",
+    "examplePronunciation": "イゴ ジェ ギタエヨ",
+    "exampleJapanese": "これは私のギターです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。Phase 5 の家具の名前（furniture_023 ギター）。「ギターを弾く」は 기타를 치다／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "vocab_134",
+    "korean": "액자",
+    "pronunciation": "エクチャ",
+    "japanese": "額（額縁）",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "액자에 사진이 있어요.",
+    "examplePronunciation": "エクチャエ サジニ イッソヨ",
+    "exampleJapanese": "額に写真が入っています。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。Phase 5 の家具の名前（furniture_024 写真の額）。액 のパッチム ㄱ のあとで、자 が濃音になる（[액짜]。ク のあとなので、表記ルールどおり ッ は付けない）／確認：ChatGPT（2026-12-04）"
   }
 ]

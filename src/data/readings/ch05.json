@@ -1,0 +1,280 @@
+[
+  {
+    "id": "reading_003",
+    "chapter": 5,
+    "titleJa": "ハナさんのSNS",
+    "style": "diary",
+    "lines": [
+      {
+        "korean": "토요일 오후, 공원 산책 중!",
+        "pronunciation": "トヨイル オフ コンウォン サンチェク チュン",
+        "japanese": "土曜日の午後、公園を散歩中！",
+        "glosses": [
+          {
+            "text": "토요일",
+            "pronunciation": "トヨイル",
+            "japanese": "土曜日",
+            "noteJa": "基礎ドリル「曜日と今日・明日」の言葉"
+          },
+          {
+            "text": "오후",
+            "pronunciation": "オフ",
+            "japanese": "午後"
+          },
+          {
+            "text": "중",
+            "pronunciation": "チュン",
+            "japanese": "〜中",
+            "noteJa": "산책 중 で「散歩中」"
+          }
+        ]
+      },
+      {
+        "korean": "우리 집 강아지하고 새 친구하고 같이!",
+        "pronunciation": "ウリ ジプ カンアジハゴ セ チングハゴ ガチ",
+        "japanese": "うちの犬と、新しい友だちと一緒！",
+        "glosses": [
+          {
+            "text": "강아지하고",
+            "vocab": "vocab_111",
+            "noteJa": "강아지（犬）＋하고（〜と）"
+          },
+          {
+            "text": "새",
+            "pronunciation": "セ",
+            "japanese": "新しい〜"
+          },
+          {
+            "text": "친구하고",
+            "vocab": "vocab_049",
+            "noteJa": "친구（友だち）＋하고（〜と）"
+          }
+        ]
+      },
+      {
+        "korean": "강아지 이름은 콩이에요.",
+        "pronunciation": "カンアジ イルムン コンイエヨ",
+        "japanese": "犬の名前は、コンです。",
+        "glosses": [
+          {
+            "text": "이름은",
+            "vocab": "vocab_032",
+            "noteJa": "이름（名前）＋은（〜は）。강아지 이름 で「犬の名前」（의 はいらない）"
+          },
+          {
+            "text": "콩이에요",
+            "pronunciation": "コンイエヨ",
+            "japanese": "コンです",
+            "noteJa": "콩（「豆」という意味）＋이에요"
+          }
+        ]
+      },
+      {
+        "korean": "새 친구는 일본 사람이에요.",
+        "pronunciation": "セ チングヌン イルボン サラミエヨ",
+        "japanese": "新しい友だちは、日本人です。",
+        "glosses": [
+          {
+            "text": "새",
+            "pronunciation": "セ",
+            "japanese": "新しい〜"
+          },
+          {
+            "text": "친구는",
+            "vocab": "vocab_049",
+            "noteJa": "친구（友だち）＋는（〜は）"
+          },
+          {
+            "text": "사람이에요",
+            "vocab": "vocab_033",
+            "noteJa": "사람（人）＋이에요。일본 사람 で「日本人」"
+          }
+        ]
+      },
+      {
+        "korean": "하늘도 정말 예뻐요!",
+        "pronunciation": "ハヌルド ジョンマル イェッポヨ",
+        "japanese": "空も、すごくきれいです！",
+        "glosses": [
+          {
+            "text": "하늘도",
+            "pronunciation": "ハヌルド",
+            "japanese": "空も",
+            "noteJa": "하늘（空）＋도（〜も）"
+          },
+          {
+            "text": "정말",
+            "pronunciation": "チョンマル",
+            "japanese": "本当に・すごく"
+          },
+          {
+            "text": "예뻐요",
+            "pronunciation": "イェッポヨ",
+            "japanese": "きれいです"
+          }
+        ]
+      },
+      {
+        "korean": "#공원 #산책 #강아지 #새친구",
+        "pronunciation": "コンウォン サンチェク カンアジ セチング",
+        "japanese": "#公園 #散歩 #犬 #新しい友だち",
+        "glosses": [
+          {
+            "text": "새친구",
+            "pronunciation": "セチング",
+            "japanese": "#新しい友だち",
+            "noteJa": "새（新しい）＋친구（友だち）。ハッシュタグでは空白を入れずに書く"
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "type": "find",
+        "questionJa": "質問の答えを、本文から探して押そう",
+        "questionKorean": {
+          "korean": "하나 씨는 지금 어디에 있어요?",
+          "pronunciation": "ハナ ッシヌン ジグム オディエ イッソヨ",
+          "japanese": "ハナさんは今、どこにいますか？",
+          "glosses": [
+            {
+              "text": "어디에",
+              "vocab": "vocab_123",
+              "noteJa": "어디（どこ）＋에（〜に）"
+            }
+          ]
+        },
+        "answer": "공원",
+        "explanationJa": "공원（公園）にいます。산책 중 は「散歩中」です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "質問の答えはどれ？",
+        "questionKorean": {
+          "korean": "강아지 이름은 뭐예요?",
+          "pronunciation": "カンアジ イルムン ムォエヨ",
+          "japanese": "犬の名前は何ですか？",
+          "glosses": [
+            {
+              "text": "이름은",
+              "vocab": "vocab_032",
+              "noteJa": "이름（名前）＋은（〜は）"
+            }
+          ]
+        },
+        "choices": [
+          {
+            "korean": "콩이에요.",
+            "pronunciation": "コンイエヨ",
+            "japanese": "コンです。",
+            "correct": true
+          },
+          {
+            "korean": "하나예요.",
+            "pronunciation": "ハナエヨ",
+            "japanese": "ハナです。",
+            "correct": false
+          },
+          {
+            "korean": "토요일이에요.",
+            "pronunciation": "トヨイリエヨ",
+            "japanese": "土曜日です。",
+            "correct": false
+          }
+        ],
+        "explanationJa": "강아지 이름은 콩이에요（犬の名前はコンです）。콩 は「豆」という意味です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "質問の答えはどれ？",
+        "questionKorean": {
+          "korean": "콩은 누구 강아지예요?",
+          "pronunciation": "コンウン ヌグ ガンアジエヨ",
+          "japanese": "コンは、誰の犬ですか？",
+          "glosses": [
+            {
+              "text": "콩은",
+              "pronunciation": "コンウン",
+              "japanese": "コンは"
+            },
+            {
+              "text": "강아지예요",
+              "vocab": "vocab_111",
+              "noteJa": "강아지（犬）＋예요。누구 강아지 で「誰の犬」"
+            }
+          ]
+        },
+        "choices": [
+          {
+            "korean": "하나 씨 강아지예요.",
+            "pronunciation": "ハナ ッシ ガンアジエヨ",
+            "japanese": "ハナさんの犬です。",
+            "correct": true
+          },
+          {
+            "korean": "친구 강아지예요.",
+            "pronunciation": "チング ガンアジエヨ",
+            "japanese": "友だちの犬です。",
+            "correct": false
+          },
+          {
+            "korean": "선생님 강아지예요.",
+            "pronunciation": "ソンセンニム ガンアジエヨ",
+            "japanese": "先生の犬です。",
+            "correct": false
+          }
+        ],
+        "explanationJa": "우리 집 강아지 は「うちの犬」なので、ハナさんの犬です。하나 씨 강아지（ハナさんの犬）のように、「〜の」は 의 を入れずに、言葉を並べるだけで言えます。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "質問の答えはどれ？",
+        "questionKorean": {
+          "korean": "새 친구는 한국 사람이에요?",
+          "pronunciation": "セ チングヌン ハングク サラミエヨ",
+          "japanese": "新しい友だちは、韓国人ですか？",
+          "glosses": [
+            {
+              "text": "새",
+              "pronunciation": "セ",
+              "japanese": "新しい〜"
+            },
+            {
+              "text": "친구는",
+              "vocab": "vocab_049",
+              "noteJa": "친구（友だち）＋는（〜は）"
+            },
+            {
+              "text": "사람이에요",
+              "vocab": "vocab_033",
+              "noteJa": "사람（人）＋이에요"
+            }
+          ]
+        },
+        "choices": [
+          {
+            "korean": "아니요, 일본 사람이에요.",
+            "pronunciation": "アニヨ イルボン サラミエヨ",
+            "japanese": "いいえ、日本人です。",
+            "correct": true
+          },
+          {
+            "korean": "네, 한국 사람이에요.",
+            "pronunciation": "ネ ハングク サラミエヨ",
+            "japanese": "はい、韓国人です。",
+            "correct": false
+          },
+          {
+            "korean": "아니요, 강아지예요.",
+            "pronunciation": "アニヨ カンアジエヨ",
+            "japanese": "いいえ、犬です。",
+            "correct": false
+          }
+        ],
+        "explanationJa": "새 친구는 일본 사람이에요（新しい友だちは日本人です）。この新しい友だちは……あなたのことですね！"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章。ハナの SNS の投稿（style: diary）。問題は 어디・뭐・누구 の質問で答える。「〜の」に 의 を使わない例（우리 집 강아지・강아지 이름・하나 씨 강아지。つまずきリスト G15。第6章で文法カードにする前に、目に触れさせる）。過去の形は使わない（第10章）／確認：ChatGPT（2026-12-04）"
+  }
+]

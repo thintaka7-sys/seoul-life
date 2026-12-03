@@ -103,7 +103,12 @@
       "height": 1935
     },
     "convenience_store": {
-      "src": "assets/bg/convenience_store.webp?v=93540df877",
+      "src": "assets/bg/convenience_store.webp?v=5c0f5f4d02",
+      "width": 1080,
+      "height": 1935
+    },
+    "park": {
+      "src": "assets/bg/park.webp?v=ff00f6b405",
       "width": 1080,
       "height": 1935
     },
@@ -397,6 +402,16 @@
     "snack_basket": {
       "src": "assets/fur/snack_basket.webp?v=bde6054268",
       "width": 255,
+      "height": 256
+    },
+    "guitar": {
+      "src": "assets/fur/guitar.webp?v=bcd4a22c80",
+      "width": 101,
+      "height": 256
+    },
+    "photo_frame": {
+      "src": "assets/fur/photo_frame.webp?v=fc97feb09f",
+      "width": 198,
       "height": 256
     }
   },
@@ -1004,6 +1019,60 @@
         "src": "assets/room/snack_basket_shadow.webp?v=0ef0e942fe",
         "width": 360,
         "height": 450
+      },
+      "glow": null
+    },
+    "guitar": {
+      "box": {
+        "x": 66.6667,
+        "y": 37.2093,
+        "w": 25,
+        "h": 37.2093
+      },
+      "itemBox": {
+        "x": 69.5313,
+        "y": 39.2805,
+        "w": 15.8203,
+        "h": 25.109
+      },
+      "item": {
+        "src": "assets/room/guitar.webp?v=2133a0bb1e",
+        "width": 270,
+        "height": 720
+      },
+      "shadow": {
+        "src": "assets/room/guitar_shadow.webp?v=f97b7ba960",
+        "width": 270,
+        "height": 720
+      },
+      "glow": {
+        "src": "assets/room/guitar_glow.webp?v=750522bc0a",
+        "width": 270,
+        "height": 720
+      }
+    },
+    "photo_frame": {
+      "box": {
+        "x": 75,
+        "y": 20.9302,
+        "w": 16.6667,
+        "h": 11.6279
+      },
+      "itemBox": {
+        "x": 77.6042,
+        "y": 21.8023,
+        "w": 10.4818,
+        "h": 8.3212
+      },
+      "item": {
+        "src": "assets/room/photo_frame.webp?v=954d4212db",
+        "width": 180,
+        "height": 225
+      },
+      "shadow": {
+        "src": "assets/room/photo_frame_shadow.webp?v=05a888d066",
+        "width": 180,
+        "height": 225
       },
       "glow": null
     }

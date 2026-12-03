@@ -29,7 +29,8 @@ for (const l of lessons) {
   for (const r of l.rules ?? []) for (const e of r.examples) answerOf.set(e.korean, { ...answerOf.get(e.korean), spoken: e.spoken })
 }
 const vocabById = new Map(readdirJson('src/data/vocabulary').map((v) => [v.id, v]))
-for (const v of vocabById.values()) answerOf.set(v.korean, { ...answerOf.get(v.korean), reading: v.pronunciation, meaning: v.japanese })
+// 単語帳の意味は、ハングルのレッスンの単語にない言葉だけに使う（小テストはレッスンの意味で出す。第5章の 이（この）とレッスンの 이（歯）など）
+for (const v of vocabById.values()) answerOf.set(v.korean, { ...answerOf.get(v.korean), reading: v.pronunciation, meaning: answerOf.get(v.korean)?.meaning ?? v.japanese })
 
 const target = () => evaluate(`document.querySelector('.quiz-target')?.textContent.trim() ?? ''`)
 

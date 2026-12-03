@@ -559,9 +559,10 @@ for (const [W, H] of [
     if (z !== 1) await viewport(W, H, W < 600)
   }
 
-  // 物語とつながる家具：そのイベントを終えたら、カタログに並ぶ（レベルが届いていれば買える）
-  const storyDone = [...CH1, ...furnitureData.filter((f) => f.afterEvent !== undefined).map((f) => f.afterEvent)]
-  await freshStart({ settings: { ...FAST_SETTINGS, lastExportAt: new Date().toISOString() }, save: settled({ progress: { completedEvents: storyDone }, stats: { xp: 500, coins: 500, levelShown: 4 } }) })
+  // 物語とつながる家具：そのイベントを終えたら、カタログに並ぶ（レベルが届いていれば買える。ギターは Lv.5 なので、経験値を多めにする）
+  const GIFT_FURN = furnitureData.filter((f) => f.giftEvent !== undefined)
+  const storyDone = [...CH1, ...furnitureData.filter((f) => f.afterEvent !== undefined).map((f) => f.afterEvent), ...GIFT_FURN.map((f) => f.giftEvent)]
+  await freshStart({ settings: { ...FAST_SETTINGS, lastExportAt: new Date().toISOString() }, save: settled({ progress: { completedEvents: storyDone }, stats: { xp: 5000, coins: 500, levelShown: 99 } }) })
   await b.continueToHome()
   await sleep(300)
   await click('部屋を飾る（家具）')
@@ -574,6 +575,14 @@ for (const [W, H] of [
     afterStory.length === furnitureData.filter((f) => inCatalog(f, storyDone)).length && STORY_FURN.every((id) => afterStory.find((r) => r.id === id)?.buy === true),
     JSON.stringify(afterStory.filter((r) => STORY_FURN.includes(r.id))),
   )
+  // 物語の中でもらう家具（giftEvent）：イベントを終えたデータで開くと、もらって持ち物に入る。カタログには、もらった後も出さない
+  if (GIFT_FURN.length > 0) {
+    check(`${P} カタログ：物語の中でもらう家具（${GIFT_FURN.map((f) => f.id).join('・')}）は、もらった後もカタログに出さない`, GIFT_FURN.every((f) => afterStory.find((r) => r.id === f.id) === undefined), JSON.stringify(afterStory.map((r) => r.id)))
+    await click('持ち物')
+    await sleep(200)
+    const ownedIds = await evaluate(`[...document.querySelectorAll('section[aria-label="持ち物"] .catalog-item')].map((li) => li.dataset.id)`)
+    check(`${P} 持ち物：前に終えたイベントでもらう家具（${GIFT_FURN.map((f) => f.id).join('・')}）が、開いたときに持ち物に入っている`, GIFT_FURN.every((f) => ownedIds.includes(f.id)), JSON.stringify(ownedIds))
+  }
 }
 
 // ---------- PWA：manifest と Service Worker ----------

@@ -1,0 +1,11 @@
+[
+  {
+    "id": "test_005",
+    "chapter": 5,
+    "titleJa": "第5章のテスト",
+    "questionCount": 10,
+    "passPercent": 80,
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。問題はプログラムが第5章の単語・文法・会話から作る／確認：ChatGPT（2026-12-04）"
+  }
+]

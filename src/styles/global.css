@@ -3488,6 +3488,11 @@ h2.step-heading {
   font-size: 1.15rem;
 }
 
+/* 問題文の単語を押す場所も44px以上にする（第5章 reading_003 で、問題文に押せる単語が入った。お店のメニューと同じ） */
+.reading-question-ko .gloss {
+  min-height: 44px;
+}
+
 .reading-question-ko__ja {
   margin: 0;
   font-size: 0.9rem;

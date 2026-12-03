@@ -1,0 +1,96 @@
+[
+  {
+    "id": "drill_008",
+    "titleJa": "家族",
+    "introJa": "家族の言い方を覚えましょう。お兄さん・お姉さんは、話す人の性別で言葉が変わります（男性から見て 형・누나、女性から見て 오빠・언니）。",
+    "questionCount": 10,
+    "items": [
+      {
+        "id": "dq_129",
+        "korean": "가족",
+        "pronunciation": "カジョク",
+        "japanese": "家族"
+      },
+      {
+        "id": "dq_130",
+        "korean": "아버지",
+        "pronunciation": "アボジ",
+        "japanese": "父・お父さん"
+      },
+      {
+        "id": "dq_131",
+        "korean": "어머니",
+        "pronunciation": "オモニ",
+        "japanese": "母・お母さん"
+      },
+      {
+        "id": "dq_132",
+        "korean": "아빠",
+        "pronunciation": "アッパ",
+        "japanese": "パパ（お父さんのくだけた言い方）"
+      },
+      {
+        "id": "dq_133",
+        "korean": "엄마",
+        "pronunciation": "オムマ",
+        "japanese": "ママ（お母さんのくだけた言い方）"
+      },
+      {
+        "id": "dq_134",
+        "korean": "할아버지",
+        "pronunciation": "ハラボジ",
+        "japanese": "祖父・おじいさん"
+      },
+      {
+        "id": "dq_135",
+        "korean": "할머니",
+        "pronunciation": "ハルモニ",
+        "japanese": "祖母・おばあさん"
+      },
+      {
+        "id": "dq_136",
+        "korean": "형",
+        "pronunciation": "ヒョン",
+        "japanese": "兄（男性から見て）"
+      },
+      {
+        "id": "dq_137",
+        "korean": "오빠",
+        "pronunciation": "オッパ",
+        "japanese": "兄（女性から見て）"
+      },
+      {
+        "id": "dq_138",
+        "korean": "누나",
+        "pronunciation": "ヌナ",
+        "japanese": "姉（男性から見て）"
+      },
+      {
+        "id": "dq_139",
+        "korean": "언니",
+        "pronunciation": "オンニ",
+        "japanese": "姉（女性から見て）"
+      },
+      {
+        "id": "dq_140",
+        "korean": "남동생",
+        "pronunciation": "ナムドンセン",
+        "japanese": "弟"
+      },
+      {
+        "id": "dq_141",
+        "korean": "여동생",
+        "pronunciation": "ヨドンセン",
+        "japanese": "妹"
+      },
+      {
+        "id": "dq_142",
+        "korean": "동생",
+        "pronunciation": "トンセン",
+        "japanese": "弟・妹（年下のきょうだい）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章で足すテーマ（計画 5-2。つまずきリスト W06）。형・오빠・누나・언니 は知識として教える（主人公が使う場面は作らない。GAME_SPEC 2-2）。할아버지 は、ㄹ のあとの ㅇ に ㄹ がつながって [하라버지]（ハラボジ）／確認：ChatGPT（2026-12-04）"
+  }
+]

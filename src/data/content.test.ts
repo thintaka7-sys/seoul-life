@@ -94,17 +94,21 @@ describe('data/ の実データ', () => {
 })
 
 describe('家具と部屋（Phase 4 区切り3）', () => {
-  it('家具は22点（カタログ18点・節目専用4点。第4章でお菓子のかご furniture_022 を足した）。どの場所にも、カタログで買える家具がある', () => {
-    expect(content.furniture).toHaveLength(22)
-    expect(content.furniture.filter((f) => f.milestone === null)).toHaveLength(18)
+  it('家具は24点（カタログ19点・節目専用4点・物語でもらう1点。第4章でお菓子のかご furniture_022、第5章でギター furniture_023・写真の額 furniture_024 を足した）。どの場所にも、カタログで買える家具がある', () => {
+    expect(content.furniture).toHaveLength(24)
+    expect(content.furniture.filter((f) => f.milestone === null && f.giftEvent === undefined)).toHaveLength(19)
+    expect(content.furniture.filter((f) => f.giftEvent !== undefined).map((f) => f.id)).toEqual(['furniture_024'])
     for (const slot of content.balance.room.slots) {
       // 物語とつながる家具（afterEvent）・物語でもらう家具（giftEvent）でなく、最初から並ぶ家具
       expect(content.furniture.some((f) => f.slot === slot.id && f.milestone === null && f.afterEvent === undefined && f.giftEvent === undefined), slot.id).toBe(true)
     }
   })
 
-  it('物語とつながる家具：お菓子のかごは、event_014（第4章でコンビニで買い物をする）のあとでカタログに並ぶ（GAME_SPEC 6-3）', () => {
-    expect(content.furniture.find((f) => f.id === 'furniture_022')?.afterEvent).toBe('event_014')
+  it('物語とつながる家具：お菓子のかごは event_014（第4章）、ギターは event_018（第5章）のあとでカタログに並ぶ。写真の額は買わずに event_020 を終えたときにもらう（GAME_SPEC 6-3）', () => {
+    const find = (id: string) => content.furniture.find((f) => f.id === id)
+    expect(find('furniture_022')?.afterEvent).toBe('event_014')
+    expect(find('furniture_023')).toMatchObject({ afterEvent: 'event_018', price: 250, level: 5 })
+    expect(find('furniture_024')).toMatchObject({ giftEvent: 'event_020', price: null, level: null, milestone: null })
   })
 
   it('どの家具にも、韓国語の名前（確認済みの名詞）がある。観葉植物と鉢植え・本棚2つ・ラグ3つは同じ単語', () => {
@@ -117,7 +121,7 @@ describe('家具と部屋（Phase 4 区切り3）', () => {
     expect(shared('vocab_070')).toEqual(['furniture_007', 'furniture_014'])
     expect(shared('vocab_072')).toEqual(['furniture_009', 'furniture_012'])
     expect(shared('vocab_077')).toEqual(['furniture_016', 'furniture_017', 'furniture_020'])
-    expect(new Set(content.furniture.map((f) => f.vocab)).size).toBe(18)
+    expect(new Set(content.furniture.map((f) => f.vocab)).size).toBe(20)
   })
 
   it('節目専用の家具は 7・30・50・100 日（docs/PHASE4_HOME_PLAN.md）', () => {

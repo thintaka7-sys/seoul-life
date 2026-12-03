@@ -1,0 +1,709 @@
+[
+  {
+    "id": "story_013",
+    "chapter": 5,
+    "titleJa": "ハナさんからのお誘い",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home",
+        "character": null
+      },
+      {
+        "type": "narration",
+        "textJa": "土曜日の朝。のんびりしていると、スマホが鳴った。"
+      },
+      {
+        "type": "sfx",
+        "id": "phone_message"
+      },
+      {
+        "type": "narration",
+        "textJa": "ハナさんからのメッセージだ。"
+      },
+      {
+        "type": "sign",
+        "korean": "오늘 시간 있어요?",
+        "pronunciation": "オヌル シガン イッソヨ",
+        "japanese": "今日、時間ありますか？",
+        "glosses": [
+          {
+            "text": "시간",
+            "pronunciation": "シガン",
+            "japanese": "時間"
+          }
+        ]
+      },
+      {
+        "type": "sign",
+        "korean": "같이 공원에서 산책해요!",
+        "pronunciation": "カチ ゴンウォネソ サンチェケヨ",
+        "japanese": "一緒に公園で散歩しましょう！",
+        "glosses": [
+          {
+            "text": "공원에서",
+            "vocab": "vocab_109",
+            "noteJa": "공원（公園）＋에서（〜で）"
+          },
+          {
+            "text": "산책해요",
+            "vocab": "vocab_110",
+            "noteJa": "산책하다（散歩する）の 해요 の形。誘うときにも使う"
+          }
+        ]
+      },
+      {
+        "type": "sign",
+        "korean": "우리 강아지 콩도 같이 가요!",
+        "pronunciation": "ウリ ガンアジ コンド ガチ ガヨ",
+        "japanese": "うちの犬のコンも一緒に行きます！",
+        "glosses": [
+          {
+            "text": "콩도",
+            "pronunciation": "コンド",
+            "japanese": "コンも",
+            "noteJa": "콩（ハナさんの犬の名前。「豆」という意味）＋도（〜も）"
+          },
+          {
+            "text": "가요",
+            "pronunciation": "カヨ",
+            "japanese": "行きます",
+            "noteJa": "가다（行く）の 해요 の形"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう返事する？",
+        "choices": [
+          {
+            "korean": "좋아요!",
+            "pronunciation": "チョアヨ",
+            "japanese": "いいですね！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "좋아요! 그럼 공원에서 만나요!",
+                "pronunciation": "チョアヨ クロム ゴンウォネソ マンナヨ",
+                "japanese": "やった！じゃあ、公園で会いましょう！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그럼",
+                    "pronunciation": "クロム",
+                    "japanese": "じゃあ"
+                  },
+                  {
+                    "text": "공원에서",
+                    "vocab": "vocab_109",
+                    "noteJa": "공원（公園）＋에서（〜で）"
+                  },
+                  {
+                    "text": "만나요",
+                    "pronunciation": "マンナヨ",
+                    "japanese": "会いましょう",
+                    "noteJa": "만나다（会う）の 해요 の形"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "강아지요?",
+            "pronunciation": "カンアジヨ",
+            "japanese": "犬ですか？",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "네! 콩이에요. 정말 귀여워요!",
+                "pronunciation": "ネ コンイエヨ チョンマル グィヨウォヨ",
+                "japanese": "はい！コンです。すっごくかわいいんですよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "콩이에요",
+                    "pronunciation": "コンイエヨ",
+                    "japanese": "コンです"
+                  },
+                  {
+                    "text": "정말",
+                    "pronunciation": "チョンマル",
+                    "japanese": "本当に・すごく"
+                  },
+                  {
+                    "text": "귀여워요",
+                    "pronunciation": "クィヨウォヨ",
+                    "japanese": "かわいいです"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "sign",
+        "korean": "공원에서 기다릴게요!",
+        "pronunciation": "コンウォネソ ギダリルッケヨ",
+        "japanese": "公園で待ってますね！",
+        "glosses": [
+          {
+            "text": "공원에서",
+            "vocab": "vocab_109",
+            "noteJa": "공원（公園）＋에서（〜で）"
+          },
+          {
+            "text": "기다릴게요",
+            "pronunciation": "キダリルッケヨ",
+            "japanese": "待っていますね"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "近所の公園は、家から歩いてすぐだ。さっそく出かけよう。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章のはじめ。ハナからのメッセージ（画面の文字として出す）。効果音 phone_message（スマホのメッセージの通知音）は新しく足す。ハナの犬 콩（豆）は第5章で初めて出す（立ち絵は作らず、地の文と台詞だけ）／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "story_014",
+    "chapter": 5,
+    "titleJa": "タメ口にしませんか？",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "park",
+        "character": "friend"
+      },
+      {
+        "type": "sfx",
+        "id": "birds"
+      },
+      {
+        "type": "narration",
+        "textJa": "ベンチにすわって、ひと休み。コンは、足もとで気持ちよさそうに寝ている。"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "오늘 정말 재미있었어요.",
+        "pronunciation": "オヌル チョンマル ジェミイッソッソヨ",
+        "japanese": "今日、すごく楽しかったです。",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "정말",
+            "pronunciation": "チョンマル",
+            "japanese": "本当に・すごく"
+          },
+          {
+            "text": "재미있었어요",
+            "pronunciation": "チェミイッソッソヨ",
+            "japanese": "楽しかったです",
+            "noteJa": "재미있다（おもしろい・楽しい）の過去の形"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "우리... 이제 친구죠?",
+        "pronunciation": "ウリ イジェ チングジョ",
+        "japanese": "私たち…もう友だちですよね？",
+        "glosses": [
+          {
+            "text": "이제",
+            "pronunciation": "イジェ",
+            "japanese": "もう・これから"
+          },
+          {
+            "text": "친구죠",
+            "vocab": "vocab_049",
+            "noteJa": "친구（友だち）＋죠（〜ですよね）"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "네, 친구예요!",
+            "pronunciation": "ネ チングエヨ",
+            "japanese": "はい、友だちです！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "헤헤, 좋아요!",
+                "pronunciation": "ヘヘ チョアヨ",
+                "japanese": "えへへ、うれしいです！",
+                "expression": "smile"
+              }
+            ]
+          },
+          {
+            "korean": "네, 좋은 친구예요!",
+            "pronunciation": "ネ チョウン チングエヨ",
+            "japanese": "はい、いい友だちです！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "와, 고마워요!",
+                "pronunciation": "ワ コマウォヨ",
+                "japanese": "わあ、ありがとうございます！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "고마워요",
+                    "pronunciation": "コマウォヨ",
+                    "japanese": "ありがとうございます",
+                    "noteJa": "고맙다（ありがたい）の 해요 の形"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "그럼... 우리 말 놓을까요?",
+        "pronunciation": "クロム ウリ マル ノウルッカヨ",
+        "japanese": "じゃあ…私たち、タメ口にしませんか？",
+        "glosses": [
+          {
+            "text": "그럼",
+            "pronunciation": "クロム",
+            "japanese": "じゃあ"
+          },
+          {
+            "text": "말 놓을까요",
+            "pronunciation": "マル ノウルッカヨ",
+            "japanese": "タメ口にしましょうか",
+            "noteJa": "말（言葉）＋놓다（置く・ゆるめる）＋을까요（〜しましょうか）。「言葉をくずしましょうか」で、タメ口にしようという誘い"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "タメ口（パンマル）は、親しい友だちどうしの、くだけた話し方だ。"
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう返事する？",
+        "choices": [
+          {
+            "korean": "네, 좋아요!",
+            "pronunciation": "ネ チョアヨ",
+            "japanese": "はい、いいですよ！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "진짜? 그럼 이제부터 반말이야!",
+                "pronunciation": "チンッチャ クロム イジェブト パンマリヤ",
+                "japanese": "ほんと？じゃあ、今からタメ口ね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "진짜",
+                    "pronunciation": "チンッチャ",
+                    "japanese": "本当？・ほんと？"
+                  },
+                  {
+                    "text": "이제부터",
+                    "pronunciation": "イジェブト",
+                    "japanese": "今から"
+                  },
+                  {
+                    "text": "반말이야",
+                    "vocab": "vocab_128",
+                    "noteJa": "반말（タメ口）＋이야（〜だよ。이에요 のタメ口）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "말... 놓아요?",
+            "pronunciation": "マル ノアヨ",
+            "japanese": "言葉を…置くんですか？",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 반말로 이야기하자는 거예요. 친구처럼!",
+                "pronunciation": "ハハ パンマルロ イヤギハジャヌン ゴエヨ チングチョロム",
+                "japanese": "あはは、タメ口で話そう、ってことです。友だちみたいに！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "반말로",
+                    "vocab": "vocab_128",
+                    "noteJa": "반말（タメ口）＋로（〜で）"
+                  },
+                  {
+                    "text": "이야기하자는 거예요",
+                    "pronunciation": "イヤギハジャヌン ゴエヨ",
+                    "japanese": "話そうということです"
+                  },
+                  {
+                    "text": "친구처럼",
+                    "vocab": "vocab_049",
+                    "noteJa": "친구（友だち）＋처럼（〜のように）"
+                  }
+                ]
+              },
+              {
+                "speaker": "friend",
+                "korean": "어때요? 좋아요?",
+                "pronunciation": "オッテヨ チョアヨ",
+                "japanese": "どうですか？いいですか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "어때요",
+                    "pronunciation": "オッテヨ",
+                    "japanese": "どうですか"
+                  }
+                ]
+              },
+              {
+                "speaker": "player",
+                "korean": "아, 네! 좋아요!",
+                "pronunciation": "ア ネ チョアヨ",
+                "japanese": "あ、はい！いいですよ！"
+              },
+              {
+                "speaker": "friend",
+                "korean": "진짜? 그럼 이제부터 반말이야!",
+                "pronunciation": "チンッチャ クロム イジェブト パンマリヤ",
+                "japanese": "ほんと？じゃあ、今からタメ口ね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "진짜",
+                    "pronunciation": "チンッチャ",
+                    "japanese": "本当？・ほんと？"
+                  },
+                  {
+                    "text": "이제부터",
+                    "pronunciation": "イジェブト",
+                    "japanese": "今から"
+                  },
+                  {
+                    "text": "반말이야",
+                    "vocab": "vocab_128",
+                    "noteJa": "반말（タメ口）＋이야（〜だよ。이에요 のタメ口）"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "나도 반말할게!",
+        "pronunciation": "ナド バンマラルッケ",
+        "japanese": "私もタメ口で話すね！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "나도",
+            "vocab": "vocab_129",
+            "noteJa": "나（私。タメ口）＋도（〜も）"
+          },
+          {
+            "text": "반말할게",
+            "pronunciation": "パンマラルッケ",
+            "japanese": "タメ口で話すね",
+            "noteJa": "반말하다（タメ口で話す）のタメ口"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "ハナさんと、タメ口で話す友だちになった。"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "앞으로 잘 부탁해!",
+        "pronunciation": "アプロ ジャル ブタケ",
+        "japanese": "これからよろしくね！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "앞으로",
+            "pronunciation": "アプロ",
+            "japanese": "これから"
+          },
+          {
+            "text": "잘 부탁해",
+            "pronunciation": "チャル ブタケ",
+            "japanese": "よろしくね",
+            "noteJa": "잘 부탁해요（よろしくお願いします）のタメ口"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "（タメ口……どうやって話せばいいんだろう？）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章。ハナがタメ口に切り替わる（GAME_SPEC 2-3・2-4）。2つ目の返事は「選択」で、どれを選んでもタメ口になる。ハナがタメ口に変わるのは、主人公が「좋아요」と答えてから（どちらを選んでも。ChatGPT の確認）。このあと、タメ口の作り方を覚えて、短いタメ口の会話（park_003）。効果音 birds（鳥の声）は新しく足す／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "story_015",
+    "chapter": 5,
+    "titleJa": "先生とふり返り：初めてのタメ口",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "家に帰ると、ちょうど授業の時間だった。"
+      },
+      {
+        "type": "sfx",
+        "id": "call"
+      },
+      {
+        "type": "scene",
+        "call": "teacher"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "공원은 어땠어요?",
+        "pronunciation": "コンウォヌン オッテッソヨ",
+        "japanese": "公園は、どうでしたか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "공원은",
+            "vocab": "vocab_109",
+            "noteJa": "공원（公園）＋은（〜は）"
+          },
+          {
+            "text": "어땠어요",
+            "pronunciation": "オッテッソヨ",
+            "japanese": "どうでしたか",
+            "noteJa": "어떻다（どうだ）の過去の形"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "하나 씨하고 산책했어요!",
+            "pronunciation": "ハナ ッシハゴ サンチェケッソヨ",
+            "japanese": "ハナさんと散歩しました！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "오, 좋네요!",
+                "pronunciation": "オ チョンネヨ",
+                "japanese": "おお、いいですね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋네요",
+                    "pronunciation": "チョンネヨ",
+                    "japanese": "いいですね"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "강아지가 귀여웠어요!",
+            "pronunciation": "カンアジガ グィヨウォッソヨ",
+            "japanese": "犬がかわいかったです！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 저도 강아지 좋아해요!",
+                "pronunciation": "ハハ チョド ガンアジ ジョアヘヨ",
+                "japanese": "あはは、私も犬が好きです！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "저도",
+                    "pronunciation": "チョド",
+                    "japanese": "私も",
+                    "noteJa": "저（私）＋도（〜も）"
+                  },
+                  {
+                    "text": "좋아해요",
+                    "pronunciation": "チョアヘヨ",
+                    "japanese": "好きです",
+                    "noteJa": "좋아하다（好きだ）の 해요 の形（第7章）"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「ハナさんと、タメ口で話す友だちになったんですね。おめでとうございます！」"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "반말은 쉬워요. 보통은 요만 빼면 돼요!",
+        "pronunciation": "パンマルン シウォヨ ポトンウン ヨマン ッペミョン ドェヨ",
+        "japanese": "タメ口はかんたんです。たいていは、요 を取るだけでいいんです！",
+        "glosses": [
+          {
+            "text": "반말은",
+            "vocab": "vocab_128",
+            "noteJa": "반말（タメ口）＋은（〜は）"
+          },
+          {
+            "text": "쉬워요",
+            "pronunciation": "シウォヨ",
+            "japanese": "かんたんです"
+          },
+          {
+            "text": "보통은",
+            "pronunciation": "ポトンウン",
+            "japanese": "たいていは・ふつうは",
+            "noteJa": "「〜です」の 이에요・예요 は 이야・야 になるので「たいていは」"
+          },
+          {
+            "text": "요만",
+            "pronunciation": "ヨマン",
+            "japanese": "요 だけ",
+            "noteJa": "요＋만（〜だけ）"
+          },
+          {
+            "text": "빼면 돼요",
+            "pronunciation": "ッペミョン ドェヨ",
+            "japanese": "取ればいいです",
+            "noteJa": "빼다（取る・抜く）＋면 돼요（〜すればいいです）"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「でも、ヨ を取っていいのは、ヨっぽど仲よくなってから。……なんてね」"
+      },
+      {
+        "type": "narration",
+        "textJa": "「お店の人や年上の人、それに先生には、これまでどおり ヨ を付けて話しましょう。タメ口は、おたがいに決めた、親しい友だちとだけですよ」"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "그럼, 저한테는 어떻게 말해요?",
+        "pronunciation": "クロム チョハンテヌン オットケ マレヨ",
+        "japanese": "では、私には、どう話しますか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "그럼",
+            "pronunciation": "クロム",
+            "japanese": "では・じゃあ"
+          },
+          {
+            "text": "저한테는",
+            "pronunciation": "チョハンテヌン",
+            "japanese": "私には",
+            "noteJa": "저（私）＋한테（〜に）＋는（〜は）"
+          },
+          {
+            "text": "어떻게",
+            "pronunciation": "オットケ",
+            "japanese": "どうやって"
+          },
+          {
+            "text": "말해요",
+            "pronunciation": "マレヨ",
+            "japanese": "話しますか",
+            "noteJa": "말하다（話す）の 해요 の形"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "선생님, 감사합니다!",
+            "pronunciation": "ソンセンニム カムサハムニダ",
+            "japanese": "先生、ありがとうございます！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "네, 정답이에요!",
+                "pronunciation": "ネ チョンダビエヨ",
+                "japanese": "はい、正解です！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "정답이에요",
+                    "pronunciation": "チョンダビエヨ",
+                    "japanese": "正解です"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "선생님, 고마워!",
+            "pronunciation": "ソンセンニム コマウォ",
+            "japanese": "先生、ありがとう！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 저한테는 요를 붙여 주세요!",
+                "pronunciation": "ハハ チョハンテヌン ヨルル ブチョ ジュセヨ",
+                "japanese": "あはは、私には 요 を付けてくださいね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "저한테는",
+                    "pronunciation": "チョハンテヌン",
+                    "japanese": "私には"
+                  },
+                  {
+                    "text": "요를",
+                    "pronunciation": "ヨルル",
+                    "japanese": "요 を"
+                  },
+                  {
+                    "text": "붙여 주세요",
+                    "pronunciation": "プチョ ジュセヨ",
+                    "japanese": "付けてください",
+                    "noteJa": "붙이다（付ける）＋주세요（〜してください）"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "scene",
+        "call": null
+      },
+      {
+        "type": "narration",
+        "textJa": "通話を切った。机の上には、ハナさんがくれたコンの写真。……額に入れて、飾ろうかな。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-02）。第5章の終わり。先生の親父ギャグ：요 を取っていいのは「요っぽど（よっぽど）」仲よくなってから（タメ口を使う相手。つまずきリスト G11）。家具の「写真の額」（액자）につなげる／確認：ChatGPT（2026-12-04）"
+  }
+]

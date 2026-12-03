@@ -17,6 +17,10 @@ describe('場面の効果音', () => {
     for (const id of ['door_chime', 'scanner', 'microwave'] as const) expect(SCENE_SOUND_RECIPES[id], id).toBeDefined()
   })
 
+  it('第5章の2つの音（鳥の声・メッセージの通知音）も、ゲームの中で作る', () => {
+    for (const id of ['birds', 'phone_message'] as const) expect(SCENE_SOUND_RECIPES[id], id).toBeDefined()
+  })
+
   it('作る音は短く、大きすぎない（2秒以内・1音の大きさ 0.25 以下）', () => {
     for (const [id, notes] of Object.entries(SCENE_SOUND_RECIPES)) {
       expect(recipeLength(notes), id).toBeLessThanOrEqual(2)

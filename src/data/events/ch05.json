@@ -1,0 +1,183 @@
+[
+  {
+    "id": "event_017",
+    "chapter": 5,
+    "location": "home",
+    "requires": [
+      "event_016"
+    ],
+    "unlocks": [
+      "park"
+    ],
+    "objectiveJa": "ハナさんのメッセージを読もう",
+    "actionJa": "スマホを見る",
+    "steps": [
+      {
+        "type": "story",
+        "id": "story_013"
+      },
+      {
+        "type": "message",
+        "textJa": "メッセージに出てきた言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_109",
+          "vocab_110",
+          "vocab_111",
+          "vocab_112",
+          "vocab_113"
+        ]
+      },
+      {
+        "type": "message",
+        "textJa": "近所の公園に行けるようになりました。マップから行ってみましょう。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-02）。第5章のはじめ。公園を開く"
+  },
+  {
+    "id": "event_018",
+    "chapter": 5,
+    "location": "park",
+    "requires": [
+      "event_017"
+    ],
+    "objectiveJa": "ハナさんと公園を散歩しよう",
+    "actionJa": "公園に入る",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "公園に着きました。ベンチの前で、ハナさんが手をふっています。足もとには、小さな茶色い犬。コンです。"
+      },
+      {
+        "type": "message",
+        "textJa": "散歩しながら、趣味の話をしましょう。趣味の言い方を覚えます。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_114",
+          "vocab_115",
+          "vocab_116",
+          "vocab_135",
+          "vocab_117",
+          "vocab_118",
+          "vocab_119",
+          "vocab_120",
+          "vocab_121"
+        ]
+      },
+      {
+        "type": "conversation",
+        "id": "park_001"
+      },
+      {
+        "type": "message",
+        "textJa": "ハナさんが、スマホの写真を見せてくれます。「誰」「どこ」の聞き方を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_122",
+          "vocab_123",
+          "vocab_124",
+          "vocab_125",
+          "vocab_126",
+          "vocab_127"
+        ],
+        "grammar": [
+          "grammar_009"
+        ]
+      },
+      {
+        "type": "conversation",
+        "id": "park_002"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "「何・どこ・誰」で、質問ができるようになりました！"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-02）。第5章。趣味 → 写真で質問し合う → 聞き取り"
+  },
+  {
+    "id": "event_019",
+    "chapter": 5,
+    "location": "park",
+    "requires": [
+      "event_018"
+    ],
+    "objectiveJa": "ハナさんとベンチで話そう",
+    "actionJa": "ベンチにすわる",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "ベンチでひと休み。ハナさんが、さっき撮った写真を SNS に投稿したようです。"
+      },
+      {
+        "type": "reading",
+        "id": "reading_003"
+      },
+      {
+        "type": "story",
+        "id": "story_014"
+      },
+      {
+        "type": "message",
+        "textJa": "タメ口の作り方を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_128",
+          "vocab_129",
+          "vocab_130",
+          "vocab_131",
+          "vocab_132"
+        ],
+        "grammar": [
+          "grammar_010"
+        ]
+      },
+      {
+        "type": "conversation",
+        "id": "park_003"
+      },
+      {
+        "type": "column",
+        "id": "column_005"
+      },
+      {
+        "type": "message",
+        "textJa": "家に帰って、先生に話してみましょう。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-02）。第5章。SNS の投稿を読む → 말 놓을까요? → タメ口の作り方 → 初めてのタメ口の会話"
+  },
+  {
+    "id": "event_020",
+    "chapter": 5,
+    "location": "home",
+    "requires": [
+      "event_019"
+    ],
+    "objectiveJa": "先生と第5章をふり返ろう",
+    "actionJa": "ノートパソコンを開く",
+    "steps": [
+      {
+        "type": "story",
+        "id": "story_015"
+      },
+      {
+        "type": "chapterEnd",
+        "textJa": "第5章「友達ができた」、クリアです！何・どこ・誰で質問ができて、ハナさんとタメ口で話す友だちになりました。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-02）。第5章の終わり"
+  }
+]
