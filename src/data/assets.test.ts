@@ -85,7 +85,7 @@ describe('実際の画像の一覧（src/data/assets/manifest.json）', () => {
   })
 
   // 絵がまだ届いていない家具（届くまでは仮の絵 furnitureArt.ts を出す）。絵を取り込んだら、ここから消す
-  const FURNITURE_IMAGES_PENDING = ['snack_basket']
+  const FURNITURE_IMAGES_PENDING: string[] = []
 
   it('家具だけの絵（fur_〜）：すべての家具にあり（届く前の絵を除く）、長い辺は assets.config.json の furnitureSize 以下（カタログ・持ち物の小さな絵）', () => {
     const { furnitureSize } = JSON.parse(readFileSync(fileURLToPath(new URL('../../scripts/assets/assets.config.json', import.meta.url)), 'utf8')) as { furnitureSize: number }

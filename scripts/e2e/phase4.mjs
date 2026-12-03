@@ -215,7 +215,7 @@ const furnitureData = JSON.parse(readFileSync('src/data/furniture/furniture.json
 const FURN = furnitureData.length
 const SOLD = furnitureData.filter((f) => f.milestone === null).length
 // 絵（fur_〜）がまだ届いていない家具。仮の絵（絵文字）を出す。絵を取り込んだら消す（src/data/assets.test.ts の FURNITURE_IMAGES_PENDING と同じ）
-const PENDING_THUMBS = ['furniture_022']
+const PENDING_THUMBS = []
 const room = balance.room
 const name = (id) => furnitureData.find((f) => f.id === id)?.nameJa ?? id
 const allAchieved = Object.fromEntries(achievementData.map((a) => [a.id, { at: old }]))

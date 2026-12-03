@@ -102,6 +102,11 @@
       "width": 1080,
       "height": 1935
     },
+    "convenience_store": {
+      "src": "assets/bg/convenience_store.webp?v=93540df877",
+      "width": 1080,
+      "height": 1935
+    },
     "entrance": {
       "src": "assets/bg/entrance.webp?v=810b7db841",
       "width": 1080,
@@ -187,6 +192,66 @@
     },
     "cookie": {
       "src": "assets/menu/cookie.webp?v=857b3c6d0e",
+      "width": 400,
+      "height": 400
+    },
+    "triangle_gimbap": {
+      "src": "assets/menu/triangle_gimbap.webp?v=b60eeca3b1",
+      "width": 400,
+      "height": 400
+    },
+    "lunchbox": {
+      "src": "assets/menu/lunchbox.webp?v=ca87610313",
+      "width": 400,
+      "height": 400
+    },
+    "cup_ramyeon": {
+      "src": "assets/menu/cup_ramyeon.webp?v=336f0d4f74",
+      "width": 400,
+      "height": 400
+    },
+    "chips": {
+      "src": "assets/menu/chips.webp?v=ec36b13ac8",
+      "width": 400,
+      "height": 400
+    },
+    "chocolate": {
+      "src": "assets/menu/chocolate.webp?v=727a5f63df",
+      "width": 400,
+      "height": 400
+    },
+    "gummies": {
+      "src": "assets/menu/gummies.webp?v=cbb72c4a1d",
+      "width": 400,
+      "height": 400
+    },
+    "banana_milk": {
+      "src": "assets/menu/banana_milk.webp?v=df0a63cccc",
+      "width": 400,
+      "height": 400
+    },
+    "strawberry_milk": {
+      "src": "assets/menu/strawberry_milk.webp?v=47bff6ec01",
+      "width": 400,
+      "height": 400
+    },
+    "water": {
+      "src": "assets/menu/water.webp?v=46c4466cc2",
+      "width": 400,
+      "height": 400
+    },
+    "cola": {
+      "src": "assets/menu/cola.webp?v=d01d9aabf5",
+      "width": 400,
+      "height": 400
+    },
+    "orange_juice": {
+      "src": "assets/menu/orange_juice.webp?v=e703e9dc11",
+      "width": 400,
+      "height": 400
+    },
+    "ice_cream": {
+      "src": "assets/menu/ice_cream.webp?v=ba366f0883",
       "width": 400,
       "height": 400
     }
@@ -328,6 +393,11 @@
       "src": "assets/fur/bandaji.webp?v=d10269db56",
       "width": 256,
       "height": 206
+    },
+    "snack_basket": {
+      "src": "assets/fur/snack_basket.webp?v=bde6054268",
+      "width": 255,
+      "height": 256
     }
   },
   "roomFurniture": {
@@ -911,6 +981,31 @@
         "width": 495,
         "height": 540
       }
+    },
+    "snack_basket": {
+      "box": {
+        "x": 66.6667,
+        "y": 76.7442,
+        "w": 33.3333,
+        "h": 23.2558
+      },
+      "itemBox": {
+        "x": 68.8151,
+        "y": 76.8895,
+        "w": 29.9479,
+        "h": 17.0058
+      },
+      "item": {
+        "src": "assets/room/snack_basket.webp?v=b656d2e52e",
+        "width": 360,
+        "height": 450
+      },
+      "shadow": {
+        "src": "assets/room/snack_basket_shadow.webp?v=0ef0e942fe",
+        "width": 360,
+        "height": 450
+      },
+      "glow": null
     }
   }
 }
