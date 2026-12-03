@@ -382,7 +382,19 @@ export function createGameReducer(deps: GameDeps) {
     const save = next.save
     if (growth === undefined || save === null) return next
     if (save === prev.save && save.stats.levelShown !== 0 && !always) return next
-    const g = settleGrowth(save, { balance, events, achievements: growth.achievements, chapters: growth.chapters, ...(growth.furniture === undefined ? {} : { furniture: growth.furniture }) })
+    // この操作で新しく終えたイベント（物語とつながる家具が、カタログに並んだことを知らせる）。
+    // 別のセーブデータに替わったとき（読み込み・はじめから）は、比べない
+    const same = prev.save !== null && prev.save.createdAt === save.createdAt
+    const before = new Set(same && prev.save !== null ? prev.save.progress.completedEvents : save.progress.completedEvents)
+    const justCompleted = save.progress.completedEvents.filter((id) => !before.has(id))
+    const g = settleGrowth(save, {
+      balance,
+      events,
+      achievements: growth.achievements,
+      chapters: growth.chapters,
+      justCompleted,
+      ...(growth.furniture === undefined ? {} : { furniture: growth.furniture }),
+    })
     if (g.save === save) return next
     if (g.retroactive) return { ...next, save: g.save }
     const gained: Reward = { xp: 0, newWords: 0 }

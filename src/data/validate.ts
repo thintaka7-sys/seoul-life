@@ -2104,7 +2104,7 @@ function loadChapters(files: FileMap, issues: ValidationIssue[]): Chapter[] {
 
 // ---------- 実績（GAME_SPEC 7-2・7-3。Phase 4） ----------
 
-const FURNITURE_KEYS = ['id', 'nameJa', 'slot', 'price', 'level', 'milestone', 'image', 'vocab', 'reviewed', 'notes'] as const
+const FURNITURE_KEYS = ['id', 'nameJa', 'slot', 'price', 'level', 'milestone', 'afterEvent', 'giftEvent', 'image', 'vocab', 'reviewed', 'notes'] as const
 const FURNITURE_ID = /^furniture_\d{3}$/
 const FURNITURE_IMAGE = /^[a-z][a-z0-9_]*$/
 
@@ -2117,9 +2117,11 @@ function nullableInteger(o: Obj, key: string, base: string, errs: FieldError[], 
 /**
  * 家具・小物（src/data/furniture/）。ID は furniture_001 の形で重ねない。ファイルの名前順・ファイル内の順。
  * 置く場所は balance の room の場所。節目専用（milestone に日数）なら price・level は null で、その日数の節目が balance にあること。
- * それ以外は price（1以上）と level（1以上）を書く。vocab は単語ID か null
+ * 物語の中でもらう家具（giftEvent にイベントID）なら price・level・milestone は null。
+ * それ以外は price（1以上）と level（1以上）を書く。afterEvent（省略可）は、カタログに並ぶ前に終えるイベントのID（カタログで売る家具だけ）。
+ * vocab は単語ID か null
  */
-function loadFurniture(files: FileMap, balance: Balance, vocabularyIds: ReadonlySet<string>, issues: ValidationIssue[]): Furniture[] {
+function loadFurniture(files: FileMap, balance: Balance, vocabularyIds: ReadonlySet<string>, eventIds: ReadonlySet<string>, issues: ValidationIssue[]): Furniture[] {
   const furniture: Furniture[] = []
   const slotIds = new Set(balance.room.slots.map((s) => s.id))
   const milestoneDays = new Set(balance.stampMilestones.map((m) => m.days))
@@ -2148,7 +2150,15 @@ function loadFurniture(files: FileMap, balance: Balance, vocabularyIds: Readonly
         if (!milestoneDays.has(milestone)) errs.push({ path: 'milestone', message: `${milestone}日の節目が balance の stampMilestones にありません` })
         if (price !== null || level !== null) errs.push({ path: 'milestone', message: '節目専用の家具は、price と level を null にしてください（カタログでは売りません）' })
       }
-      if (milestone === null && (price === null || level === null)) errs.push({ path: price === null ? 'price' : 'level', message: 'カタログで売る家具は、price と level を書いてください（節目専用なら milestone に日数）' })
+      const afterEvent = entry['afterEvent'] === undefined ? undefined : reference(entry, 'afterEvent', '', errs, eventIds, 'イベントID')
+      const giftEvent = entry['giftEvent'] === undefined ? undefined : reference(entry, 'giftEvent', '', errs, eventIds, 'イベントID')
+      if (entry['giftEvent'] !== undefined) {
+        if (price !== null || level !== null || milestone !== null) errs.push({ path: 'giftEvent', message: '物語の中でもらう家具は、price・level・milestone を null にしてください（カタログでは売りません）' })
+        if (entry['afterEvent'] !== undefined) errs.push({ path: 'afterEvent', message: 'afterEvent と giftEvent は、どちらか一方にしてください（もらう家具は、giftEvent のイベントを終えたときにもらいます）' })
+      } else {
+        if (entry['afterEvent'] !== undefined && milestone !== null) errs.push({ path: 'afterEvent', message: 'afterEvent は、カタログで売る家具だけに書けます（節目専用の家具には書けません）' })
+        if (milestone === null && (price === null || level === null)) errs.push({ path: price === null ? 'price' : 'level', message: 'カタログで売る家具は、price と level を書いてください（節目専用なら milestone に日数、物語の中でもらうなら giftEvent にイベントID）' })
+      }
       const image = text(entry, 'image', '', errs)
       if (image !== undefined && !FURNITURE_IMAGE.test(image)) errs.push({ path: 'image', message: '英小文字・数字・_ のキーにしてください（元の画像は fur_キー）' })
       if (image !== undefined && furniture.some((f) => f.image === image)) errs.push({ path: 'image', message: `絵のキー ${image} が、ほかの家具と重なっています` })
@@ -2172,7 +2182,11 @@ function loadFurniture(files: FileMap, balance: Balance, vocabularyIds: Readonly
       ) {
         return
       }
-      furniture.push({ id, nameJa, slot, price, level, milestone, image, vocab, reviewed, ...(notes === undefined ? {} : { notes }) })
+      const item: Furniture = { id, nameJa, slot, price, level, milestone, image, vocab, reviewed }
+      if (afterEvent !== undefined) item.afterEvent = afterEvent
+      if (giftEvent !== undefined) item.giftEvent = giftEvent
+      if (notes !== undefined) item.notes = notes
+      furniture.push(item)
     })
   }
   return furniture
@@ -2947,9 +2961,10 @@ export function loadContent(input: ContentInput): LoadedContent {
   const parsedTests = validateKind('chapterTests', input.chapterTests, ctx, contentIds, issues)
   const chapterTests = checkOneTestPerChapter(checkDrillItemIds(parsedTests, contentIds, issues), contentIds, issues).sort((a, b) => a.chapter - b.chapter)
   const earSets = validateKind('earSets', input.earSets, ctx, contentIds, issues)
-  const balance = loadBalance(input.balance, { ...ctx, eventIds: new Set(events.map((e) => e.id)) }, issues)
+  const eventIds = new Set(events.map((e) => e.id))
+  const balance = loadBalance(input.balance, { ...ctx, eventIds }, issues)
   const achievements = loadAchievements(input.achievements, chapters, issues)
-  const furniture = loadFurniture(input.furniture, balance, ctx.vocabularyIds, issues)
+  const furniture = loadFurniture(input.furniture, balance, ctx.vocabularyIds, eventIds, issues)
 
   return {
     vocabulary,

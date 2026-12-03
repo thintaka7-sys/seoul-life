@@ -213,13 +213,18 @@ for (const [W, H] of [
 const furnitureData = JSON.parse(readFileSync('src/data/furniture/furniture.json', 'utf8'))
 // 家具の数（第4章でお菓子のかごを足して22点。カタログで売る家具と、節目でもらえる家具）
 const FURN = furnitureData.length
-const SOLD = furnitureData.filter((f) => f.milestone === null).length
+// カタログに出る家具：物語の中でもらう家具（giftEvent）は出さず、物語とつながる家具（afterEvent）は、そのイベントを終えてから（GAME_SPEC 6-3）
+const inCatalog = (f, done) => f.giftEvent === undefined && (f.afterEvent === undefined || done.includes(f.afterEvent))
+const STORY_FURN = furnitureData.filter((f) => f.afterEvent !== undefined).map((f) => f.id)
 // 絵（fur_〜）がまだ届いていない家具。仮の絵（絵文字）を出す。絵を取り込んだら消す（src/data/assets.test.ts の FURNITURE_IMAGES_PENDING と同じ）
 const PENDING_THUMBS = []
 const room = balance.room
 const name = (id) => furnitureData.find((f) => f.id === id)?.nameJa ?? id
 const allAchieved = Object.fromEntries(achievementData.map((a) => [a.id, { at: old }]))
 const CH1 = ['event_004', 'event_005', 'event_001', 'event_006']
+// 第1章を終えたときに、カタログに出る家具の数（売る家具と、節目でもらえる家具）
+const LISTED = furnitureData.filter((f) => inCatalog(f, CH1)).length
+const SOLD = furnitureData.filter((f) => inCatalog(f, CH1) && f.milestone === null).length
 const settled = (patch = {}) =>
   saveAtHome({
     ...patch,
@@ -366,14 +371,15 @@ for (const [W, H] of [
   await sleep(200)
   const catalog = await evaluate(`[...document.querySelectorAll('.catalog-item')].map((li) => ({ id: li.dataset.id, text: li.innerText, buy: [...li.querySelectorAll('.catalog-item__action button')].some((b) => b.textContent.includes('買う')) }))`)
   const row = (id) => catalog.find((c) => c.id === id)
-  check(`${P} カタログ：${FURN}点（売る${SOLD}点と、節目でもらえる${FURN - SOLD}点）`, catalog.length === FURN, String(catalog.length))
+  check(`${P} カタログ：${LISTED}点（売る${SOLD}点と、節目でもらえる${LISTED - SOLD}点）`, catalog.length === LISTED, String(catalog.length))
+  check(`${P} カタログ：物語とつながる家具（${STORY_FURN.join('・')}）は、そのイベントの前には出さない`, STORY_FURN.length > 0 && STORY_FURN.every((id) => row(id) === undefined), JSON.stringify(STORY_FURN))
   check(`${P} カタログ：レベルが足りれば「買う」、足りなければ「Lv.4 で買えます」、節目専用は「スタンプ7個の節目でもらえます」`, row('furniture_001')?.buy === true && (row('furniture_003')?.text ?? '').includes('Lv.4 で買えます') && (row('furniture_018')?.text ?? '').includes('スタンプ7個の節目でもらえます') && row('furniture_018')?.buy === false, JSON.stringify([row('furniture_003'), row('furniture_018')]))
   check(`${P} カタログ：家具18の名前は「${name('furniture_018')}」`, (row('furniture_018')?.text ?? '').includes('チョガクポ（つぎはぎの布）の壁かけ'))
   if (W === 375) await shot('375-10-catalog')
   await layoutCheck(`${P} カタログ`)
   // 家具の韓国語の名前（vocab_064〜080）：押すと意味の窓が出て、「覚える」で見かけた単語に入る
   const koreanNames = await evaluate(`[...document.querySelectorAll('.catalog-item')].filter((li) => li.querySelector('.furniture__korean[lang="ko"] .gloss')).length`)
-  check(`${P} カタログ：${FURN}点すべてに、押せる韓国語の名前`, koreanNames === FURN, String(koreanNames))
+  check(`${P} カタログ：${LISTED}点すべてに、押せる韓国語の名前`, koreanNames === LISTED, String(koreanNames))
   await evaluate(`document.querySelector('li[data-id="furniture_001"] .furniture__korean .gloss').click()`)
   await sleep(150)
   const furniturePopup = await evaluate(`document.querySelector('.gloss-popup')?.textContent ?? ''`)
@@ -383,7 +389,7 @@ for (const [W, H] of [
   check(`${P} カタログ：「覚える」で見かけた単語に入る`, (await b.saved())?.learning.seen.vocab_064 !== undefined, JSON.stringify((await b.saved())?.learning.seen))
   await click('閉じる', { within: '.overlay' })
   const catalogThumbs = await thumbs('section[aria-label="カタログ"], section[aria-label="節目のごほうびの家具"]')
-  check(`${P} カタログ：${FURN}点すべてに、家具の小さな絵（fur_〜。64px の枠に収まる。絵が届く前の ${PENDING_THUMBS.length}点は仮の絵）`, catalogThumbs.count === FURN - PENDING_THUMBS.length && catalogThumbs.placeholders === PENDING_THUMBS.length && catalogThumbs.sizes.join() === '64x64' && catalogThumbs.fur && catalogThumbs.loaded && catalogThumbs.inside, JSON.stringify(catalogThumbs))
+  check(`${P} カタログ：${LISTED}点すべてに、家具の小さな絵（fur_〜。64px の枠に収まる。絵が届く前の ${PENDING_THUMBS.length}点は仮の絵）`, catalogThumbs.count === LISTED - PENDING_THUMBS.length && catalogThumbs.placeholders === PENDING_THUMBS.length && catalogThumbs.sizes.join() === '64x64' && catalogThumbs.fur && catalogThumbs.loaded && catalogThumbs.inside, JSON.stringify(catalogThumbs))
   await sleep(150)
   await click('買う', { within: 'li[data-id="furniture_001"]' })
   await sleep(300)
@@ -542,8 +548,8 @@ for (const [W, H] of [
     const cat = await rowLayout('section[aria-label="カタログ"], section[aria-label="節目のごほうびの家具"]', oneLine)
     const catText = await evaluate(`document.querySelector('li[data-id="furniture_017"]')?.innerText ?? ''`)
     check(
-      `${Z} カタログの並び方：${FURN}行とも、ボタンが枠からはみ出さず、文字が重ならない${oneLine ? '。ボタンの文字は1行' : '（ボタンの文字はボタンの中で折る）'}`,
-      cat.rows === FURN && cat.problems.length === 0 && !cat.overflowX && (z !== 1 || W !== 375 || catText.includes('ラグ・180 コイン') && catText.includes('コインが、あと 30 枚 足りません')),
+      `${Z} カタログの並び方：${LISTED}行とも、ボタンが枠からはみ出さず、文字が重ならない${oneLine ? '。ボタンの文字は1行' : '（ボタンの文字はボタンの中で折る）'}`,
+      cat.rows === LISTED && cat.problems.length === 0 && !cat.overflowX && (z !== 1 || W !== 375 || catText.includes('ラグ・180 コイン') && catText.includes('コインが、あと 30 枚 足りません')),
       JSON.stringify(cat),
     )
     await click('持ち物')
@@ -552,6 +558,22 @@ for (const [W, H] of [
     check(`${Z} 持ち物の並び方：4行とも、文字が重ならず、枠からはみ出さない`, own.rows === 4 && own.problems.length === 0 && !own.overflowX, JSON.stringify(own))
     if (z !== 1) await viewport(W, H, W < 600)
   }
+
+  // 物語とつながる家具：そのイベントを終えたら、カタログに並ぶ（レベルが届いていれば買える）
+  const storyDone = [...CH1, ...furnitureData.filter((f) => f.afterEvent !== undefined).map((f) => f.afterEvent)]
+  await freshStart({ settings: { ...FAST_SETTINGS, lastExportAt: new Date().toISOString() }, save: settled({ progress: { completedEvents: storyDone }, stats: { xp: 500, coins: 500, levelShown: 4 } }) })
+  await b.continueToHome()
+  await sleep(300)
+  await click('部屋を飾る（家具）')
+  await sleep(300)
+  await click('カタログ')
+  await sleep(200)
+  const afterStory = await evaluate(`[...document.querySelectorAll('.catalog-item')].map((li) => ({ id: li.dataset.id, buy: [...li.querySelectorAll('.catalog-item__action button')].some((b) => b.textContent.includes('買う')) }))`)
+  check(
+    `${P} カタログ：イベントを終えたら、物語とつながる家具（${STORY_FURN.join('・')}）が並び、買える`,
+    afterStory.length === furnitureData.filter((f) => inCatalog(f, storyDone)).length && STORY_FURN.every((id) => afterStory.find((r) => r.id === id)?.buy === true),
+    JSON.stringify(afterStory.filter((r) => STORY_FURN.includes(r.id))),
+  )
 }
 
 // ---------- PWA：manifest と Service Worker ----------

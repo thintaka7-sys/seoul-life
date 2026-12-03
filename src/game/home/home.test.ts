@@ -3,7 +3,7 @@ import type { Balance, Furniture } from '../../data/types'
 import { DEFAULT_BALANCE } from '../../data/validate'
 import { createNewSave, type SaveData } from '../../storage/saveData'
 import { settleGrowth } from '../progression/growth'
-import { acquireFurniture, buyFurniture, isMovedIn, newlyBuyable, placeFurniture, placedFurniture, purchaseState } from './home'
+import { acquireFurniture, buyFurniture, isInCatalog, isMovedIn, newlyBuyable, newlyListedByEvents, placeFurniture, placedFurniture, purchaseState } from './home'
 
 const T = '2026-11-25T10:00:00.000Z'
 const NOW = '2026-11-26T09:00:00.000Z'
@@ -73,9 +73,9 @@ describe('カタログで買う', () => {
   })
 
   it('レベルが上がって新しく買えるようになる家具（節目専用は入れない）', () => {
-    expect(newlyBuyable(furniture, 1, 3).map((f) => f.id)).toEqual(['furniture_002', 'furniture_016'])
-    expect(newlyBuyable(furniture, 2, 3).map((f) => f.id)).toEqual(['furniture_016'])
-    expect(newlyBuyable(furniture, 3, 3)).toEqual([])
+    expect(newlyBuyable(furniture, 1, 3, []).map((f) => f.id)).toEqual(['furniture_002', 'furniture_016'])
+    expect(newlyBuyable(furniture, 2, 3, []).map((f) => f.id)).toEqual(['furniture_016'])
+    expect(newlyBuyable(furniture, 3, 3, [])).toEqual([])
   })
 })
 
@@ -149,5 +149,69 @@ describe('節目専用の家具', () => {
     const g = settleGrowth(s, ctx)
     expect(g.levelUp).toBe(3)
     expect(g.catalog).toEqual(['furniture_002', 'furniture_016'])
+  })
+})
+
+describe('物語とつながる家具（afterEvent）・物語の中でもらう家具（giftEvent）。GAME_SPEC 6-3', () => {
+  // お菓子のかご（Lv.2。event_014 のあとでカタログに並ぶ）と、写真の額（event_020 を終えたときにもらう）
+  const basket: Furniture = { ...item('furniture_022', 'floor_right', 150, 2), afterEvent: 'event_014' }
+  const frame: Furniture = { ...item('furniture_024', 'wall_right', null, null), giftEvent: 'event_020' }
+  const all = [...furniture, basket, frame]
+  const balance: Balance = { ...DEFAULT_BALANCE, levels, stampMilestones: [] }
+  const ctx = { balance, achievements: [], events: [], chapters: [], furniture: all }
+  const done = (ids: string[], coins = 1000, xp = 300) => save(coins, xp, { stats: { xp, coins, levelShown: levelShownFor(xp) }, progress: { ...createNewSave(T).progress, completedEvents: ids } })
+  const levelShownFor = (xp: number) => (xp >= 250 ? 3 : xp >= 100 ? 2 : 1)
+
+  it('物語とつながる家具は、イベントを終えるまでカタログに出さず、買えない。終えたら、レベルの条件と両方で買える', () => {
+    const before = done([])
+    expect(isInCatalog(basket, before.progress.completedEvents)).toBe(false)
+    expect(purchaseState(basket, before, levels)).toEqual({ kind: 'story', eventId: 'event_014' })
+    expect(buyFurniture(before, basket, levels, NOW)).toBe(before)
+    const after = done(['event_014'])
+    expect(isInCatalog(basket, after.progress.completedEvents)).toBe(true)
+    expect(purchaseState(basket, after, levels)).toEqual({ kind: 'available', price: 150 })
+    const low = done(['event_014'], 1000, 0)
+    expect(purchaseState(basket, low, levels)).toEqual({ kind: 'level', level: 2 })
+    // afterEvent のない家具は、今までどおり
+    expect(isInCatalog(clock, [])).toBe(true)
+  })
+
+  it('物語の中でもらう家具は、カタログに出さず、買えない（もらった後も、カタログには出さない）', () => {
+    const s = done(['event_020'])
+    expect(isInCatalog(frame, [])).toBe(false)
+    expect(isInCatalog(frame, ['event_020'])).toBe(false)
+    expect(purchaseState(frame, done([]), levels)).toEqual({ kind: 'gift', eventId: 'event_020' })
+    expect(buyFurniture(s, frame, levels, NOW)).toBe(s)
+  })
+
+  it('イベントを終えたら、物語の家具をもらい、空いていれば置く。2回はもらわない。前に終えたイベントの分も、あとから渡す', () => {
+    expect(settleGrowth(done(['event_019']), ctx).furniture).toEqual([])
+    const s = done(['event_019', 'event_020'])
+    const g = settleGrowth(s, { ...ctx, justCompleted: ['event_020'] })
+    expect(g.furniture).toEqual(['furniture_024'])
+    expect(g.save.home.owned['furniture_024']).toEqual({ at: s.updatedAt })
+    expect(g.save.home.placement['wall_right']).toBe('furniture_024')
+    expect(g.save.stats.coins).toBe(1000)
+    expect(settleGrowth(g.save, ctx).save).toBe(g.save)
+    // この操作で終えたのでなくても（前の版で終えていた）、渡す
+    expect(settleGrowth(s, ctx).furniture).toEqual(['furniture_024'])
+  })
+
+  it('イベントを終えて、物語とつながる家具がカタログに並んだら知らせる（レベルが届いていれば）', () => {
+    expect(newlyListedByEvents(all, ['event_014'], 2).map((f) => f.id)).toEqual(['furniture_022'])
+    expect(newlyListedByEvents(all, ['event_014'], 1)).toEqual([])
+    expect(newlyListedByEvents(all, ['event_013'], 3)).toEqual([])
+    const g = settleGrowth(done(['event_014']), { ...ctx, justCompleted: ['event_014'] })
+    expect(g.catalog).toEqual(['furniture_022'])
+    expect(g.levelUp).toBeNull()
+    // 知らせるのは、その操作のときだけ
+    expect(settleGrowth(done(['event_014']), ctx).catalog).toEqual([])
+  })
+
+  it('レベルが上がったときも、イベントを終えていない物語の家具は知らせない。終えていれば知らせる', () => {
+    const up = (ids: string[]) => save(0, 260, { stats: { xp: 260, coins: 0, levelShown: 1 }, progress: { ...createNewSave(T).progress, completedEvents: ids } })
+    expect(settleGrowth(up([]), ctx).catalog).toEqual(['furniture_002', 'furniture_016'])
+    expect(settleGrowth(up(['event_014']), ctx).catalog).toEqual(['furniture_002', 'furniture_016', 'furniture_022'])
+    expect(newlyBuyable(all, 1, 3, []).map((f) => f.id)).toEqual(['furniture_002', 'furniture_016'])
   })
 })

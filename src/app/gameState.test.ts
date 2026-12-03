@@ -723,6 +723,19 @@ describe('部屋を飾る（家具。Phase 4 区切り3）', () => {
     expect(s.save?.home.placement['wall_left']).toBeUndefined()
   })
 
+  it('物語とつながる家具（お菓子のかご）は、event_014 を終えるまで買えない。終えたら「カタログに新しい家具」を知らせ、買える', () => {
+    const xp = content.balance.levels.thresholds[2] ?? 0
+    const state = stateBefore('event_014')
+    const save = state.save ?? createNewSave(T0)
+    const before: GameState = { ...state, save: { ...save, stats: { xp, coins: 1000, levelShown: 3 }, achievements: Object.fromEntries(content.achievements.map((a) => [a.id, { at: T0 }])) } }
+    expect(reducer(before, { type: 'buyFurniture', furnitureId: 'furniture_022', now: T1 })).toBe(before)
+    const done = playWholeEvent(before, 'event_014')
+    expect(done.save?.progress.completedEvents).toContain('event_014')
+    expect(done.reward?.catalog).toEqual(['furniture_022'])
+    const bought = reducer(done, { type: 'buyFurniture', furnitureId: 'furniture_022', now: T1 })
+    expect(bought.save?.home.owned['furniture_022']).toEqual({ at: T1 })
+  })
+
   it('スタンプ7個の節目で、節目専用の家具をもらい、知らせに出る', () => {
     const state = movedIn(0)
     const save = state.save ?? createNewSave(T0)

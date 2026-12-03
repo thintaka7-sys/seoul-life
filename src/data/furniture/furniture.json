@@ -258,6 +258,7 @@
     "price": 120,
     "level": 3,
     "milestone": null,
+    "afterEvent": "event_014",
     "image": "snack_basket",
     "vocab": "vocab_108",
     "reviewed": true,

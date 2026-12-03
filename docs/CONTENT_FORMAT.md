@@ -2055,16 +2055,18 @@ Phase 3 から、物語は「1日目」ではなく**章**で進みます。章�
 
 ## 29. 家具・小物（GAME_SPEC 6-3・7-3。Phase 4）
 
-家具は開発側のデータ（`src/data/furniture/`）です。自宅の「部屋を飾る」で、カタログでコインを使って買い、部屋の決まった場所に置きます。節目専用の家具は、カタログでは売らず、スタンプの節目でもらえます。一覧と絵の決まりは docs/PHASE4_HOME_PLAN.md、絵の指示文は docs/ART_GUIDE.md 4-5 にあります。
+家具は開発側のデータ（`src/data/furniture/`）です。自宅の「部屋を飾る」で、カタログでコインを使って買い、部屋の決まった場所に置きます。節目専用の家具は、カタログでは売らず、スタンプの節目でもらえます。物語とつながる家具は、そのイベントを終えてからカタログに並びます。物語の中で手に入る家具は、買わずに、そのイベントを終えたときにもらえます（29-2）。一覧と絵の決まりは docs/PHASE4_HOME_PLAN.md、絵の指示文は docs/ART_GUIDE.md 4-5 にあります。
 
 | 項目 | 必須 | 型 | 意味 |
 |---|---|---|---|
 | `id` | 必須 | 文字列 | `furniture_001` の形。後から変えない（セーブデータが持ち物と置き場所に使う） |
 | `nameJa` | 必須 | 文字列 | 家具の名前。ハングルは入れない |
 | `slot` | 必須 | 文字列 | 置く場所（29-1 の場所のID） |
-| `price` | 必須 | 整数か null | 値段（コイン、1以上）。節目専用なら `null` |
-| `level` | 必須 | 整数か null | カタログで買えるようになるレベル（1以上）。節目専用なら `null` |
-| `milestone` | 必須 | 整数か null | 節目専用なら、もらえる節目（スタンプを集めた合計の数。`balance.json` の `stampMilestones` の `days`）。カタログで売るなら `null` |
+| `price` | 必須 | 整数か null | 値段（コイン、1以上）。節目専用・物語の中でもらう家具なら `null` |
+| `level` | 必須 | 整数か null | カタログで買えるようになるレベル（1以上）。節目専用・物語の中でもらう家具なら `null` |
+| `milestone` | 必須 | 整数か null | 節目専用なら、もらえる節目（スタンプを集めた合計の数。`balance.json` の `stampMilestones` の `days`）。カタログで売る家具・物語の中でもらう家具なら `null` |
+| `afterEvent` | 任意 | 文字列 | 物語とつながる家具：このイベント（イベントID）を終えてから、カタログに並ぶ。`level` の条件と両方を満たしたときに買える。カタログで売る家具（`price`・`level` あり）だけに書ける。書かなければ、今までどおり `level` だけ（29-2） |
+| `giftEvent` | 任意 | 文字列 | 物語の中で手に入る家具：買わずに、このイベント（イベントID）を終えたときにもらう。`price`・`level`・`milestone` は `null`。`afterEvent` と一緒には書けない（29-2） |
 | `image` | 必須 | 文字列 | 絵のキー（英小文字・数字・`_`）。元の画像は2つ：家具だけの絵 `fur_キー`（例：`wall_clock` → `fur_wall_clock.png`。カタログ・持ち物の小さな絵）と、部屋の絵に家具を描き込んだ絵 `room_キー`（部屋に置いたときの絵。docs/ART_GUIDE.md 4-5・4-5-2）。部屋に描き込んだ絵がまだなければ、ゲームでは場所の真ん中に仮の絵を出す |
 | `vocab` | 必須 | 文字列か null | 韓国語の名前（単語ID）。押すと意味が出て、「覚える」で見かけた単語に入る。まだなければ `null` |
 | `reviewed` | 必須 | 真偽値 | 名前・値段・レベルを確かめたか |
@@ -2088,12 +2090,31 @@ Phase 3 から、物語は「1日目」ではなく**章**で進みます。章�
 
 - 2026-11-29 に、前の置き方（本当の幅 `size` と奥行きから大きさを決め、色と光をのせる）と、それに使う項目（家具の `size`、`room` の `perspective`・`light`・`occluders`、場所の `maxW`・`maxH`・`scale`・`behind`）を消しました。書くと「知らない項目です」と出ます。
 
+### 29-2. 物語とつながる家具・物語の中でもらう家具（GAME_SPEC 6-3。2026-12-03）
+
+物語より先に家具が出て、話とずれる（話の先取りになる）のを防ぐための項目です。
+
+| 家具の種類 | 書き方 | カタログ | 手に入れ方 |
+|---|---|---|---|
+| ふつうの家具 | `price`・`level` | 最初から並ぶ（レベルが足りなければ「Lv.n で買えます」） | 買う |
+| 物語とつながる家具 | `price`・`level` ＋ `afterEvent` | `afterEvent` のイベントを終えるまで**出さない**。終えたら並ぶ | 買う（レベルの条件も満たしたとき） |
+| 物語の中でもらう家具 | `price`・`level`・`milestone` を `null` ＋ `giftEvent` | **出さない**（もらう前も、もらった後も） | `giftEvent` のイベントを終えたときにもらう |
+| 節目専用の家具 | `price`・`level` を `null` ＋ `milestone` | 「節目でもらえる家具」に並ぶ | スタンプの節目でもらう |
+
+- **もらったときの見せ方**：イベントを終えたときの知らせ（画面の上に少しの間浮かぶ枠）に「🎁 家具「写真の額」をもらいました」と出ます。節目の家具をもらうときと同じ形です。その場所が空いていれば部屋に置き、空いていなければ持ち物に入ります（どちらも持ち物の一覧に出ます）。
+- **カタログに並んだときの知らせ**：`afterEvent` のイベントを終えたとき、レベルが届いていれば、同じ知らせに「カタログに新しい家具が n 点」と出ます。レベルが届いていなければ、レベルが上がったときに出ます。
+- 前の版でそのイベントを終えていた人にも、次に開いたときに渡します（もらう家具）。カタログには、そのときから並びます（並んだ知らせは出しません）。
+- イベントの文（おはなしの台詞など）で家具を渡す場面を書くときは、そのイベントのID を `giftEvent` にします。家具の名前（`nameJa`）は、知らせにそのまま出ます。
+- 例：お菓子のかご（furniture_022）は `"afterEvent": "event_014"`（第4章でコンビニで買い物をしたあと）。第5章で入れる予定のギター（furniture_023）は `"afterEvent": "event_018"`（Lv.5・250コイン）、写真の額（furniture_024）は `"giftEvent": "event_020"`（`price`・`level`・`milestone` は `null`）。
+
 ### 見本（`src/data/furniture/furniture.json` など）
 
 <!-- sample: furniture -->
 ```json
 [
   { "id": "furniture_001", "nameJa": "壁かけ時計", "slot": "wall_left", "price": 80, "level": 1, "milestone": null, "image": "wall_clock", "vocab": null, "reviewed": false },
-  { "id": "furniture_018", "nameJa": "チョガクポ（つぎはぎの布）の壁かけ", "slot": "wall_left", "price": null, "level": null, "milestone": 7, "image": "pojagi", "vocab": null, "reviewed": false, "notes": "見本。節目専用" }
+  { "id": "furniture_018", "nameJa": "チョガクポ（つぎはぎの布）の壁かけ", "slot": "wall_left", "price": null, "level": null, "milestone": 7, "image": "pojagi", "vocab": null, "reviewed": false, "notes": "見本。節目専用" },
+  { "id": "furniture_022", "nameJa": "お菓子のかご", "slot": "floor_right", "price": 120, "level": 3, "milestone": null, "afterEvent": "event_001", "image": "snack_basket", "vocab": null, "reviewed": false, "notes": "見本。物語とつながる家具（event_001 のあとでカタログに並ぶ）" },
+  { "id": "furniture_024", "nameJa": "写真の額", "slot": "wall_right", "price": null, "level": null, "milestone": null, "giftEvent": "event_002", "image": "photo_frame", "vocab": null, "reviewed": false, "notes": "見本。物語の中でもらう家具（event_002 を終えたときにもらう）" }
 ]
 ```

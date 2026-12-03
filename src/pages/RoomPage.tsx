@@ -14,7 +14,7 @@ import { useGlossPopup } from '../components/useGlossPopup'
 import { backgroundImage, content, findVocab } from '../data'
 import type { Furniture, RoomSlot } from '../data/types'
 import { nextEvent } from '../game/events/events'
-import { placedFurniture, purchaseState, type PurchaseState } from '../game/home/home'
+import { isInCatalog, placedFurniture, purchaseState, type PurchaseState } from '../game/home/home'
 import { levelOf } from '../game/progression/level'
 import type { GlossSpan } from '../learning/gloss/resolve'
 import type { SaveData } from '../storage/saveData'
@@ -51,6 +51,11 @@ function stateText(state: PurchaseState): string {
       return '持っています'
     case 'milestone':
       return `スタンプ${state.days}個の節目でもらえます`
+    // 次の2つはカタログに出さない（isInCatalog）。念のための言葉
+    case 'gift':
+      return 'おはなしの中でもらえます'
+    case 'story':
+      return 'おはなしを進めると、カタログに並びます'
     case 'level':
       return `Lv.${state.level} で買えます`
     case 'coins':
@@ -139,8 +144,10 @@ function DecoratePanel({ save, slot, onSlot, onCatalog }: PanelProps & { slot: R
  */
 function CatalogPanel({ save, chapter, onGloss, message, setMessage, onTrial }: PanelProps & { message: string | null; setMessage: (m: string) => void; onTrial: (item: Furniture) => void }) {
   const levels = content.balance.levels
-  const sold = content.furniture.filter((f) => f.milestone === null).sort((a, b) => (a.level ?? 0) - (b.level ?? 0))
-  const gifts = content.furniture.filter((f) => f.milestone !== null).sort((a, b) => (a.milestone ?? 0) - (b.milestone ?? 0))
+  // 物語の中でもらう家具と、まだ物語が進んでいない家具は出さない（話の先取りになるので。GAME_SPEC 6-3）
+  const listed = content.furniture.filter((f) => isInCatalog(f, save.progress.completedEvents))
+  const sold = listed.filter((f) => f.milestone === null).sort((a, b) => (a.level ?? 0) - (b.level ?? 0))
+  const gifts = listed.filter((f) => f.milestone !== null).sort((a, b) => (a.milestone ?? 0) - (b.milestone ?? 0))
   const buy = useBuy(setMessage)
 
   const row = (f: Furniture) => {

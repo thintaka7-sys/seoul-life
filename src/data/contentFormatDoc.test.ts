@@ -132,7 +132,9 @@ describe('docs/CONTENT_FORMAT.md の見本', () => {
     expect(items.some((i) => i.digits === undefined)).toBe(true)
     expect(result.chapterTests.length).toBeGreaterThan(0)
     expect(result.achievements.length).toBe(2)
-    expect(result.furniture.map((f) => f.milestone)).toEqual([null, 7])
+    expect(result.furniture.map((f) => f.milestone)).toEqual([null, 7, null, null])
+    // 見本の家具は、物語とつながる家具（afterEvent）と、物語の中でもらう家具（giftEvent）を含む（29-2）
+    expect(result.furniture.map((f) => f.afterEvent ?? f.giftEvent ?? null)).toEqual([null, null, 'event_001', 'event_002'])
     // 見本の聞き分けの組は、3つの音の組と2つの音の組を含む
     expect([...new Set(result.earSets.map((e) => e.items.length))].sort((a, b) => a - b)).toEqual([2, 3])
     // Phase 3 の見本：おはなしの段階・読み物の問題・図の種類をすべて含み、注文・メニュー・形が変わる言葉・glosses がある

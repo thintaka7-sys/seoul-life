@@ -927,6 +927,16 @@ export interface Furniture {
   level: number | null
   /** 節目専用：スタンプを集めた合計の日数（balance の stampMilestones の days）。カタログでは売らない */
   milestone: number | null
+  /**
+   * 物語とつながる家具：このイベントを終えてから、カタログに並ぶ（level の条件と両方を満たしたとき）。
+   * 省略したら、今までどおり level だけ（GAME_SPEC 6-3。2026-12-03）
+   */
+  afterEvent?: string
+  /**
+   * 物語の中で手に入る家具：買わずに、このイベントを終えたときにもらう。price・level・milestone は null。
+   * もらう前はカタログに出さない（話の先取りになるので。GAME_SPEC 6-3。2026-12-03）
+   */
+  giftEvent?: string
   /** 絵のキー（元の画像は fur_キー と room_キー。assets の furniture・roomFurniture） */
   image: string
   /** 韓国語の名前（単語ID）。まだなければ null */

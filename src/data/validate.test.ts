@@ -1236,6 +1236,34 @@ describe('家具・小物（src/data/furniture/。Phase 4）', () => {
     expect(result.issues[0]?.path).toBe(path)
   })
 
+  it('物語とつながる家具（afterEvent）・物語の中でもらう家具（giftEvent）を読む', () => {
+    const after = f({ afterEvent: 'event_001' })
+    const story = f({ id: 'furniture_024', image: 'photo_frame', price: null, level: null, giftEvent: 'event_001' })
+    const result = loadContent({ ...base, furniture: { 'f.json': [after, story] } })
+    expect(result.issues).toEqual([])
+    expect(result.furniture[0]).toMatchObject({ afterEvent: 'event_001', price: 80, level: 1 })
+    expect(result.furniture[0]?.giftEvent).toBeUndefined()
+    expect(result.furniture[1]).toMatchObject({ giftEvent: 'event_001', price: null, level: null, milestone: null })
+    expect(result.furniture[1]?.afterEvent).toBeUndefined()
+    // 書かなければ、項目そのものがない（今までの家具）
+    expect('afterEvent' in (loadContent({ ...base, furniture: { 'f.json': [f()] } }).furniture[0] ?? {})).toBe(false)
+  })
+
+  it.each([
+    [f({ afterEvent: 'event_999' }), 'afterEvent'],
+    [f({ afterEvent: 1 }), 'afterEvent'],
+    [f({ price: null, level: null, milestone: 3, afterEvent: 'event_001' }), 'afterEvent'],
+    [f({ giftEvent: 'event_999', price: null, level: null }), 'giftEvent'],
+    [f({ giftEvent: 'event_001' }), 'giftEvent'],
+    [f({ giftEvent: 'event_001', price: null, level: null, milestone: 3 }), 'giftEvent'],
+    [f({ giftEvent: 'event_001', price: null, level: null, afterEvent: 'event_001' }), 'afterEvent'],
+    [f({ price: null, level: null }), 'price'],
+  ])('物語の家具の誤りは除外する %#', (entry, path) => {
+    const result = loadContent({ ...base, furniture: { 'f.json': [entry] } })
+    expect(result.furniture).toEqual([])
+    expect(result.issues[0]?.path).toBe(path)
+  })
+
   it('同じ ID・同じ絵のキーは、後のほうを除外する', () => {
     const result = loadContent({ ...base, furniture: { 'f.json': [f(), f({ nameJa: '二つ目', image: 'other' }), f({ id: 'furniture_002' })] } })
     expect(result.furniture.map((x) => x.id)).toEqual(['furniture_001'])

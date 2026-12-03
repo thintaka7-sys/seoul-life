@@ -1,5 +1,7 @@
 // 自宅の家具（GAME_SPEC 6-3・7-3。Phase 4）：カタログで買う・部屋の場所に置く・外す。
 // 買えるのは、レベルが届いていて、コインが足りていて、まだ持っていない、節目専用でない家具だけ。
+// 物語とつながる家具（afterEvent）は、そのイベントを終えてからカタログに並ぶ。物語の中でもらう家具（giftEvent）は売らず、
+// イベントを終えたときにもらう（growth.ts）。もらう前はカタログに出さない（GAME_SPEC 6-3。2026-12-03）。
 // 置けるのは、持っていて、その家具の場所に合うものだけ（1か所に1つ）。
 
 import type { Balance, Furniture, Room, RoomSlot } from '../../data/types'
@@ -16,19 +18,34 @@ export type PurchaseState =
   | { kind: 'owned' }
   /** 節目専用（カタログでは売らない） */
   | { kind: 'milestone'; days: number }
+  /** 物語の中でもらう（カタログでは売らない） */
+  | { kind: 'gift'; eventId: string }
+  /** 物語とつながる家具で、まだそのイベントを終えていない（カタログに出さない） */
+  | { kind: 'story'; eventId: string }
   | { kind: 'level'; level: number }
   | { kind: 'coins'; short: number }
   | { kind: 'available'; price: number }
 
 export function purchaseState(item: Furniture, save: SaveData, levels: Balance['levels']): PurchaseState {
   if (save.home.owned[item.id] !== undefined) return { kind: 'owned' }
+  if (item.giftEvent !== undefined) return { kind: 'gift', eventId: item.giftEvent }
   if (item.milestone !== null || item.price === null || item.level === null) return { kind: 'milestone', days: item.milestone ?? 0 }
+  if (item.afterEvent !== undefined && !save.progress.completedEvents.includes(item.afterEvent)) return { kind: 'story', eventId: item.afterEvent }
   if (levelOf(save.stats.xp, levels) < item.level) return { kind: 'level', level: item.level }
   if (save.stats.coins < item.price) return { kind: 'coins', short: item.price - save.stats.coins }
   return { kind: 'available', price: item.price }
 }
 
-/** 家具を手に入れる（買ったとき・節目でもらったとき）。その場所が空いていれば、そこに置く */
+/**
+ * カタログに出すか。物語の中でもらう家具は出さない。物語とつながる家具は、そのイベントを終えるまで出さない。
+ * 節目専用の家具は、もらえる節目を見せるために出す
+ */
+export function isInCatalog(item: Furniture, completedEvents: readonly string[]): boolean {
+  if (item.giftEvent !== undefined) return false
+  return item.afterEvent === undefined || completedEvents.includes(item.afterEvent)
+}
+
+/** 家具を手に入れる（買ったとき・節目や物語でもらったとき）。その場所が空いていれば、そこに置く */
 export function acquireFurniture(save: SaveData, item: Furniture, at: string): SaveData {
   if (save.home.owned[item.id] !== undefined) return save
   const placement = save.home.placement[item.slot] === undefined ? { ...save.home.placement, [item.slot]: item.id } : save.home.placement
@@ -80,7 +97,17 @@ export function placedFurniture(save: SaveData, room: Room, furniture: readonly 
   return placed.sort((a, b) => a.slot.layer - b.slot.layer)
 }
 
-/** レベルが from より上がって to になったときに、新しくカタログで買えるようになる家具 */
-export function newlyBuyable(furniture: readonly Furniture[], from: number, to: number): Furniture[] {
-  return furniture.filter((f) => f.milestone === null && f.level !== null && f.level > from && f.level <= to)
+/** カタログで売る家具（節目専用・物語の中でもらう家具でない） */
+function isSold(f: Furniture): f is Furniture & { level: number } {
+  return f.milestone === null && f.giftEvent === undefined && f.level !== null
+}
+
+/** レベルが from より上がって to になったときに、新しくカタログで買えるようになる家具（物語とつながる家具は、イベントを終えていれば） */
+export function newlyBuyable(furniture: readonly Furniture[], from: number, to: number, completedEvents: readonly string[]): Furniture[] {
+  return furniture.filter((f) => isSold(f) && f.level > from && f.level <= to && isInCatalog(f, completedEvents))
+}
+
+/** イベント（justCompleted）を終えて、新しくカタログで買えるようになった家具（物語とつながる家具で、レベルが届いているもの） */
+export function newlyListedByEvents(furniture: readonly Furniture[], justCompleted: readonly string[], level: number): Furniture[] {
+  return furniture.filter((f) => isSold(f) && f.afterEvent !== undefined && justCompleted.includes(f.afterEvent) && f.level <= level)
 }

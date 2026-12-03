@@ -98,8 +98,13 @@ describe('家具と部屋（Phase 4 区切り3）', () => {
     expect(content.furniture).toHaveLength(22)
     expect(content.furniture.filter((f) => f.milestone === null)).toHaveLength(18)
     for (const slot of content.balance.room.slots) {
-      expect(content.furniture.some((f) => f.slot === slot.id && f.milestone === null), slot.id).toBe(true)
+      // 物語とつながる家具（afterEvent）・物語でもらう家具（giftEvent）でなく、最初から並ぶ家具
+      expect(content.furniture.some((f) => f.slot === slot.id && f.milestone === null && f.afterEvent === undefined && f.giftEvent === undefined), slot.id).toBe(true)
     }
+  })
+
+  it('物語とつながる家具：お菓子のかごは、event_014（第4章でコンビニで買い物をする）のあとでカタログに並ぶ（GAME_SPEC 6-3）', () => {
+    expect(content.furniture.find((f) => f.id === 'furniture_022')?.afterEvent).toBe('event_014')
   })
 
   it('どの家具にも、韓国語の名前（確認済みの名詞）がある。観葉植物と鉢植え・本棚2つ・ラグ3つは同じ単語', () => {
