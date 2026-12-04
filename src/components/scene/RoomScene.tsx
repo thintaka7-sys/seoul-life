@@ -72,6 +72,8 @@ interface RoomSceneProps {
   /** 枠を見せる場所（部屋を飾る画面）。selected の場所は濃く見せる */
   slots?: readonly RoomSlot[]
   selected?: string | null
+  /** 置き場所の印（部屋を飾る画面）。あれば6か所それぞれに押せる印を出し、押した場所の ID を渡す */
+  markers?: { slots: readonly RoomSlot[]; selected: string | null; onPick: (slotId: string) => void }
 }
 
 /**
@@ -79,7 +81,7 @@ interface RoomSceneProps {
  * 家具は、部屋に描き込んで切り出した絵（roomFurniture）をそのまま重ねる。その絵がまだない家具は、場所の真ん中に仮の絵を出す。
  * 大きさは親が決める（--room-aspect に絵の縦横の比を入れる）
  */
-export function RoomScene({ image, placed, imageClassName, slots, selected = null }: RoomSceneProps) {
+export function RoomScene({ image, placed, imageClassName, slots, selected = null, markers }: RoomSceneProps) {
   const src = assetUrl(image.src)
   const roomAspect = image.height / image.width
   const style = { '--room-aspect': `${image.width} / ${image.height}` } as CSSProperties
@@ -99,6 +101,23 @@ export function RoomScene({ image, placed, imageClassName, slots, selected = nul
           </span>
         )
       })}
+      {/* 置き場所の印（GAME_SPEC 6-3）。場所の範囲は重なることがあるので、範囲ではなく、場所の中心の印を押して選ぶ */}
+      {markers?.slots.map((s, i) => (
+        <button
+          key={s.id}
+          type="button"
+          className="room__marker"
+          style={{ left: `${s.x}%`, top: `${s.y}%` }}
+          aria-label={`${i + 1}. ${s.nameJa}に置く家具を選ぶ`}
+          aria-pressed={s.id === markers.selected}
+          data-slot-marker={s.id}
+          onClick={() => markers.onPick(s.id)}
+        >
+          <span className="room__marker-dot" aria-hidden="true">
+            ＋
+          </span>
+        </button>
+      ))}
     </div>
   )
 }

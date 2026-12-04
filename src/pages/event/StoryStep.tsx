@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
 import { useGame } from '../../app/GameContext'
 import { glossSpansOf } from '../../app/glossary'
 import { useFuriganaDisplay } from '../../app/hooks'
-import { backdropOverride, bgmOverride } from '../../app/overrides'
+import { backdropOverride, bgmOverride, cgOverride } from '../../app/overrides'
 import { playSceneSound } from '../../audio/sceneSounds'
 import { Button } from '../../components/Button'
 import { characterColors } from '../../components/dialogue/characterColors'
@@ -106,15 +106,26 @@ export function StoryStep({ story, background, onDone }: StoryStepProps) {
   const typing = useTypewriter(key, totalChars(segments), msPerChar)
 
   // 舞台の背景と BGM は、画面の一番外側に伝える（おはなしを閉じたら元に戻す）
+  // 一枚絵は、画像があるものだけ背景の上に重ねる（ないときは背景と立ち絵のまま進む）
+  const cg = run.stage.image === null || cgImage(run.stage.image) === undefined ? null : run.stage.image
   useEffect(() => backdropOverride.set(run.stage.background), [run.stage.background])
+  useEffect(() => cgOverride.set(cg), [cg])
   useEffect(() => bgmOverride.set(run.bgm), [run.bgm])
   useEffect(
     () => () => {
       backdropOverride.set(null)
+      cgOverride.set(null)
       bgmOverride.set(null)
     },
     [],
   )
+  // このおはなしの一枚絵を先に読み込んでおく（出すときに、読み込み待ちで背景だけが見えないように）
+  useEffect(() => {
+    for (const beat of story.beats) {
+      const image = beat.type === 'scene' && typeof beat.image === 'string' ? cgImage(beat.image) : undefined
+      if (image !== undefined) new Image().src = assetUrl(image.src)
+    }
+  }, [story])
   const lastSfx = useRef(0)
   useEffect(() => {
     if (run.sfx !== null && run.sfx.seq !== lastSfx.current) {
@@ -150,18 +161,12 @@ export function StoryStep({ story, background, onDone }: StoryStepProps) {
   }
 
   const stage = run.stage
-  const cg = stage.image === null ? undefined : cgImage(stage.image)
   const portraitId = stage.character !== null && assets.characters[stage.character] !== undefined ? stage.character : null
 
   return (
-    <div className="story">
+    <div className={`story${cg === null ? '' : ' story--cg'}`}>
       {!story.reviewed && <DraftBadge />}
-      <div className="story__stage">
-        {cg !== undefined && <img className="story__cg" src={assetUrl(cg.src)} width={cg.width} height={cg.height} alt="" decoding="async" />}
-        {stage.call !== null && <CallFrame characterId={stage.call} expression={stage.callExpression} />}
-        {cg === undefined && portraitId !== null && <Portrait key={portraitId} characterId={portraitId} expression={stage.expression} className="story__portrait" />}
-      </div>
-
+      {/* 操作の列は、立ち絵の枠の上に置く（一枚絵の真ん中や、文字の窓のすぐ上の立ち絵に重ならないように） */}
       <div className="story__toolbar" role="toolbar" aria-label="おはなしの操作">
         <button type="button" className="chip-toggle" aria-pressed={display === 'show'} onClick={() => setFurigana(display === 'show' ? 'hide' : 'show')}>
           ふりがな
@@ -178,6 +183,12 @@ export function StoryStep({ story, background, onDone }: StoryStepProps) {
         <button type="button" className="chip-toggle" onClick={() => setSkipAsk(true)}>
           飛ばす
         </button>
+      </div>
+
+      {/* 一枚絵を出している間は、立ち絵もビデオ通話の枠も出さない（話す人が変わっても切り替えない）。台詞は名札と文字の窓で進む */}
+      <div className="story__stage">
+        {cg === null && stage.call !== null && <CallFrame characterId={stage.call} expression={stage.callExpression} />}
+        {cg === null && portraitId !== null && <Portrait key={portraitId} characterId={portraitId} expression={stage.expression} className="story__portrait" />}
       </div>
 
       {shown?.kind === 'narration' && (

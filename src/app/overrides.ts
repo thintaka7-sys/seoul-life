@@ -30,11 +30,18 @@ function createStore<T>(initial: T): Store<T> {
 /** おはなしで変えた背景のID（場面の背景か施設ID）。null なら変えていない */
 export const backdropOverride = createStore<string | null>(null)
 
+/** おはなしで出している一枚絵のキー（画像があるものだけ）。null なら出していない */
+export const cgOverride = createStore<string | null>(null)
+
 /** おはなしで変えた BGM。null なら場所の曲のまま、none なら止める */
 export const bgmOverride = createStore<BgmId | 'none' | null>(null)
 
 export function useBackdropOverride(): string | null {
   return useSyncExternalStore(backdropOverride.subscribe, backdropOverride.get, backdropOverride.get)
+}
+
+export function useCgOverride(): string | null {
+  return useSyncExternalStore(cgOverride.subscribe, cgOverride.get, cgOverride.get)
 }
 
 export function useBgmOverride(): BgmId | 'none' | null {

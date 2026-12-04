@@ -45,6 +45,17 @@ describe('renderNotes', () => {
     expect(envelope(0.6, n)).toBe(0)
   })
 
+  it('sustain を付けると、その間は gain のまま保ち、その後に下がる', () => {
+    const n = { dur: 0.3, gain: 0.1, sustain: 0.1 }
+    expect(envelope(0.05, n)).toBeCloseTo(0.1, 6)
+    expect(envelope(0.1, n)).toBeCloseTo(0.1, 6)
+    expect(envelope(0.2, n)).toBeLessThan(0.1)
+    expect(envelope(0.3, n)).toBeCloseTo(0.0001, 6)
+    // 保つ時間が長すぎても、dur を超えない
+    expect(envelope(0.3, { ...n, sustain: 5 })).toBeCloseTo(0.1, 6)
+    expect(envelope(0.31, { ...n, sustain: 5 })).toBe(0)
+  })
+
   it('いまの効果音と場面の効果音は、どれも音が出て、割れない（1.0 を超えない）', () => {
     for (const [name, notes] of [...Object.entries(SFX_RECIPES), ...Object.entries(SCENE_SOUND_RECIPES)]) {
       if (notes === undefined) continue

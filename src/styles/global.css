@@ -947,6 +947,54 @@ h2.step-heading {
   animation: fade-in var(--duration-move) ease-out;
 }
 
+/* おはなしの一枚絵（CgLayer。docs/ART_GUIDE.md 4-9）：背景の上に重ねる。絵は縦16：横9。
+   スマホでは画面いっぱい（左右が少し切れる）。横に広い画面では、縦いっぱいに全体を出し、外側にぼかした同じ絵を敷く */
+.cg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  animation: cg-in 400ms ease-out;
+}
+
+.cg-layer--leaving {
+  opacity: 0;
+  animation: cg-out 400ms ease-in;
+}
+
+.cg-layer img {
+  position: absolute;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cg-layer__blur {
+  inset: 0;
+  width: 100%;
+  filter: blur(14px) brightness(0.85);
+  transform: scale(1.08);
+}
+
+.cg-layer__image {
+  top: 0;
+  left: 50%;
+  aspect-ratio: 9 / 16;
+  max-width: min(100%, calc(var(--content-width) + 2 * var(--gutter)));
+  translate: -50% 0;
+}
+
+@keyframes cg-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes cg-out {
+  from {
+    opacity: 1;
+  }
+}
+
 .app--backdrop .screen__header,
 .app--backdrop .screen__footer,
 .app--backdrop .hud,
@@ -2584,15 +2632,6 @@ h2.step-heading {
   animation: portrait-enter var(--duration-move) ease-out;
 }
 
-.story__cg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: var(--radius);
-  animation: fade-in var(--duration-fade) ease-out;
-}
 
 .story__stage .call-frame--story {
   position: absolute;
@@ -3913,6 +3952,52 @@ body:has(.audio-debug) {
 
 .room__slot--selected .room__slot-number {
   background: var(--color-primary);
+}
+
+/* 置き場所の印（部屋を飾る画面。GAME_SPEC 6-3）：場所の中心に出す。押せる範囲は 44px、見える丸は小さめ */
+.room .room__marker {
+  position: absolute;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  padding: 0;
+  border: none;
+  background: none;
+  translate: -50% -50%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.room__marker-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: rgb(40 24 10 / 0.55);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.room__marker[aria-pressed='true'] .room__marker-dot {
+  background: var(--color-primary);
+}
+
+.room__marker:focus-visible {
+  outline: none;
+}
+
+.room__marker:focus-visible .room__marker-dot {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 /* 背景に敷くとき：くっきりした絵（.backdrop__sharp）と同じ範囲に置く。

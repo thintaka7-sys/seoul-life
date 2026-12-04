@@ -138,7 +138,23 @@
     "width": 1080,
     "height": 1935
   },
-  "cg": {},
+  "cg": {
+    "croffle": {
+      "src": "assets/cg/croffle.webp?v=3d09338aff",
+      "width": 1080,
+      "height": 1935
+    },
+    "hana_snacks": {
+      "src": "assets/cg/hana_snacks.webp?v=41eca6e22e",
+      "width": 1080,
+      "height": 1935
+    },
+    "kong": {
+      "src": "assets/cg/kong.webp?v=ed12a58069",
+      "width": 1080,
+      "height": 1935
+    }
+  },
   "menu": {
     "americano": {
       "src": "assets/menu/americano.webp?v=eabeef6144",

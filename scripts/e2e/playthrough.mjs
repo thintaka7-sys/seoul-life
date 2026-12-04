@@ -51,6 +51,15 @@ const vocab = byId(readDir('vocabulary'))
 const locations = byId(readDir('locations'))
 const listeningSentences = readDir('listening')
 const furniture = readDir('furniture')
+const stories = byId(readDir('stories'))
+const cgManifest = readJson('assets/manifest.json').cg ?? {}
+/** そのイベントのおはなしで出す一枚絵のキー（画像があるものだけ。GAME_SPEC 3-2） */
+const cgOfEvent = (ev) =>
+  ev.steps.filter((s) => s.type === 'story').flatMap((s) => (stories.get(s.id)?.beats ?? []).filter((b) => b.type === 'scene' && typeof b.image === 'string' && cgManifest[b.image] !== undefined).map((b) => b.image))
+/** 確認待ち（reviewed: false）のおはなしがあるイベント。仮データの印が出てよい（story_016 は第6章と一緒に ChatGPT の確認を受ける） */
+const DRAFT_EVENTS = new Set(events.filter((e) => e.steps.some((s) => s.type === 'story' && stories.get(s.id)?.reviewed === false)).map((e) => e.id))
+/** 場所の曲を確かめた場所（幅ごと） */
+const bgmChecked = new Set()
 const chapterTitles = new Map(readDir('chapters').map((c) => [c.chapter, c.titleJa]))
 
 const targets = events.filter((e) => e.chapter >= FROM && e.chapter <= TO)
@@ -133,6 +142,21 @@ async function advanceOnce() {
     return '' })()`)
   await sleep(did ? 120 : 250)
   return did !== ''
+}
+
+/**
+ * 場所の曲（GAME_SPEC 10-4）：その場所の曲を読み込む。曲を決めていない場所は、街のマップの曲のまま。
+ * ブラウザは「操作の前は音を出さない」設定なので、本物のマウス操作（題の文字の上。何も起きない所）を1回してから確かめる
+ */
+async function checkLocationBgm(locationId, W, P) {
+  const key = `${W}:${locationId}`
+  if (bgmChecked.has(key) || !(await evaluate(atLocationScreen))) return
+  bgmChecked.add(key)
+  const track = locations.get(locationId)?.bgm ?? 'map'
+  const pt = await evaluate(`(() => { const r = document.querySelector('h1').getBoundingClientRect(); return { x: r.left + 2, y: r.top + r.height / 2 } })()`)
+  await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: pt.x, y: pt.y, button: 'left', clickCount: 1 })
+  await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: pt.x, y: pt.y, button: 'left', clickCount: 1 })
+  check(`${P}：「${locations.get(locationId)?.nameJa ?? locationId}」の曲（bgm_${track}）を流す`, await waitFor(`performance.getEntriesByType('resource').some((e) => e.name.includes('audio/bgm_${track}.mp3'))`, 5000))
 }
 
 /** マップから施設へ行く（いまその施設の画面にいれば何もしない） */
@@ -272,6 +296,9 @@ async function playChapterEnd(ev, P, W) {
 async function playEvent(ev, W) {
   const P = `${W} ${ev.id}（第${ev.chapter}章・${locations.get(ev.location)?.nameJa ?? ev.location}）`
   const laidOut = new Set()
+  // おはなしの一枚絵：出した絵のキーと、一枚絵と一緒に立ち絵・通話の枠を出したか
+  const cgSeen = new Set()
+  let cgWithPortrait = false
   let draft = false
   let idle = 0
   for (let guard = 0; guard < 3000; guard++) {
@@ -304,6 +331,15 @@ async function playEvent(ev, W) {
       await layoutCheck(`${P} の段階「${step.type}」`)
       if (SHOTS && ev.chapter >= FROM) await shot(`step-${W}-${ev.id}-${String(a.step).padStart(2, '0')}-${step.type}`)
     }
+    if (step.type === 'story') {
+      const cg = await evaluate(`(() => { const l = document.querySelector('.cg-layer:not(.cg-layer--leaving)'); if (!l) return null; return { src: l.dataset.cg ?? '', portrait: !!document.querySelector('.story__portrait, .story__stage .call-frame') } })()`)
+      if (cg !== null) {
+        const key = Object.entries(cgManifest).find(([, v]) => cg.src.endsWith(v.src))?.[0] ?? cg.src
+        if (!cgSeen.has(key) && SHOTS && ev.chapter >= FROM) await shot(`cg-${W}-${ev.id}-${key}`)
+        cgSeen.add(key)
+        if (cg.portrait) cgWithPortrait = true
+      }
+    }
     if (step.type === 'conversation' && (await has('.conversation'))) await playConversation(step.id, P, a.step, ev.id)
     else if (step.type === 'reading' && (await has('.reading-step'))) await playReading(step.id, P)
     else if (step.type === 'order' && (await has('.order-step'))) await playOrder(step.id, P)
@@ -317,7 +353,13 @@ async function playEvent(ev, W) {
   const after = await saved()
   const nextAuto = after.progress.activeEvent !== null && eventsById.get(after.progress.activeEvent.id)?.start === 'auto'
   check(`${P}：終えたイベントとして記録し、施設の画面に戻る（次が自動で始まるイベントなら、それが始まる）`, after.progress.completedEvents.includes(ev.id) && (nextAuto || (after.progress.activeEvent === null && (await evaluate(atLocationScreen)))), JSON.stringify(after.progress.activeEvent))
-  check(`${P}：仮データの印（reviewed: false）を出さない`, !draft)
+  check(`${P}：仮データの印（reviewed: false）を出さない`, !draft || DRAFT_EVENTS.has(ev.id), DRAFT_EVENTS.has(ev.id) ? 'ChatGPT の確認待ちのおはなしがあるイベント' : '')
+  const expectedCg = cgOfEvent(ev)
+  if (expectedCg.length > 0) {
+    check(`${P}：おはなしの一枚絵（${expectedCg.join('・')}）を、画面いっぱいに出す`, expectedCg.every((k) => cgSeen.has(k)) && cgSeen.size === expectedCg.length, [...cgSeen].join('・'))
+    check(`${P}：一枚絵を出している間は、立ち絵・通話の枠を出さない`, !cgWithPortrait)
+    check(`${P}：おはなしが終わったら、一枚絵は消える`, await waitFor(`!document.querySelector('.cg-layer')`))
+  }
   for (const id of ev.unlocks ?? []) {
     const name = locations.get(id)?.nameJa ?? id
     check(`${P}：「${name}に行けるようになりました」と知らせる`, (await toast()).includes(`${name}に行けるようになりました`), await toast())
@@ -364,6 +406,7 @@ for (const [W, H, mobile] of WIDTHS) {
       }
       const P = `${W} ${ev.id}（第${ev.chapter}章）`
       await goTo(ev.location, P)
+      await checkLocationBgm(ev.location, W, P)
       if (!(await evaluate(running))) {
         const startOk = await evaluate(`(() => { const b = [...document.querySelectorAll('.actions button')].find((b) => b.textContent.startsWith(${JSON.stringify(ev.actionJa)})); if (!b || b.disabled) return false; b.click(); return true })()`)
         check(`${P}：施設の画面に「${ev.actionJa}」があり、押すと始まる`, startOk)

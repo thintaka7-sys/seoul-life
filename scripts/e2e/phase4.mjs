@@ -366,6 +366,22 @@ for (const [W, H] of [
   check(`${P} 飾る：まだ持っていなければ「カタログを見る」`, (await mainText()).includes('まだ持っていません'))
   if (W === 375) await shot('375-09-room-empty')
 
+  // 置き場所の印（GAME_SPEC 6-3。2026-12-04）：6か所それぞれに、44px 以上の押せる印。印どうしは重ならない。押すと、その場所の家具を選ぶところになる
+  const markers = await evaluate(`[...document.querySelectorAll('.room-view .room__marker')].map((m) => { const r = m.getBoundingClientRect(); const room = document.querySelector('.room-view .room').getBoundingClientRect(); return { id: m.dataset.slotMarker, w: r.width, h: r.height, cx: r.left + r.width / 2, cy: r.top + r.height / 2, inside: r.left >= room.left - 1 && r.right <= room.right + 1 && r.top >= room.top - 1 && r.bottom <= room.bottom + 1 } })`)
+  const apart = markers.every((a, i) => markers.every((m, j) => i === j || Math.hypot(a.cx - m.cx, a.cy - m.cy) >= Math.max(a.w, m.w)))
+  check(`${P} 部屋の印：6か所それぞれに1つ（44px 以上・部屋の絵の中・重ならない）`, markers.length === 6 && markers.every((m) => m.w >= 44 && m.h >= 44 && m.inside) && apart, JSON.stringify(markers))
+  await click('カタログ')
+  await sleep(200)
+  await evaluate(`document.querySelector('.room-view .room__marker[data-slot-marker="rug"]').click()`)
+  await sleep(600)
+  const picked = await evaluate(`(() => { const sec = document.querySelector('section[aria-label="ラグに置く家具"]'); const r = sec?.getBoundingClientRect(); return { tab: [...document.querySelectorAll('.mode-tab')].find((t) => t.getAttribute('aria-pressed') === 'true')?.textContent, section: !!sec, visible: r !== undefined && r.top < innerHeight && r.bottom > 0, marker: document.querySelector('.room__marker[data-slot-marker="rug"]')?.getAttribute('aria-pressed'), list: document.querySelector('.slot-tab[data-slot="rug"]')?.getAttribute('aria-pressed'), frame: !!document.querySelector('.room__slot--selected[data-slot-area="rug"]') } })()`)
+  check(`${P} 部屋の印：「ラグ」の印を押すと（カタログを見ていても）、飾るに切り替わり、「ラグに置く」が見える。リストと枠も同じ場所を選ぶ`, picked.tab === '飾る' && picked.section && picked.visible && picked.marker === 'true' && picked.list === 'true' && picked.frame, JSON.stringify(picked))
+  if (W === 375) await shot('375-09b-room-marker')
+  await click('壁（左）', { within: '.slot-tabs' }).catch(() => evaluate(`document.querySelector('.slot-tab[data-slot="wall_left"]').click()`))
+  await sleep(200)
+  check(`${P} 部屋の印：リストから場所を選ぶ方法も残っている（壁（左）を選ぶと、印も壁（左））`, (await evaluate(`document.querySelector('.room__marker[data-slot-marker="wall_left"]')?.getAttribute('aria-pressed')`)) === 'true')
+  await evaluate(`scrollTo(0, 0)`)
+
   // カタログ
   await click('カタログ')
   await sleep(200)

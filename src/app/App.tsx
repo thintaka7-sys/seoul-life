@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Notice } from '../components/Notice'
 import { RewardToast } from '../components/RewardToast'
 import { Backdrop } from '../components/scene/Backdrop'
+import { CgLayer } from '../components/scene/CgLayer'
 import { DictionaryPage } from '../pages/DictionaryPage'
 import { EventPage } from '../pages/event/EventPage'
 import { LocationPage } from '../pages/LocationPage'
@@ -29,9 +30,9 @@ import { AlbumPage } from '../pages/AlbumPage'
 import { OrderPage } from '../pages/OrderPage'
 import { StoryReplayPage } from '../pages/StoryReplayPage'
 import { setBgm } from '../audio/bgm'
-import { content } from '../data'
+import { cgImage, content } from '../data'
 import { bgmFor } from './bgmScene'
-import { useBackdropOverride, useBgmOverride } from './overrides'
+import { useBackdropOverride, useBgmOverride, useCgOverride } from './overrides'
 import { TitlePage } from '../pages/TitlePage'
 import { OVERLAY_ROOT_ID } from '../components/Overlay'
 import { backdropFor, isRoomBackdrop, sceneBackground } from './backdrop'
@@ -165,6 +166,9 @@ export function App() {
   const backdrop = (override === null ? undefined : sceneBackground(override, movedIn)) ?? backdropFor(state.scene, state.run, movedIn)
   // 自宅の部屋の絵なら、置いた家具を重ねる（おはなしの自宅の場面も）
   const room = save !== null && isRoomBackdrop(backdrop) ? placedFurniture(save, content.balance.room, content.furniture) : undefined
+  // おはなしの一枚絵（背景の上に重ねる）
+  const cgKey = useCgOverride()
+  const cg = cgKey === null ? undefined : cgImage(cgKey)
 
   // 場面に合わせて BGM を流す（おはなしで指定した曲があれば、それ）
   const bgmOverride = useBgmOverride()
@@ -176,6 +180,7 @@ export function App() {
   return (
     <div className={`app${backdrop === undefined ? '' : ' app--backdrop'}`} data-effects={state.settings.effects}>
       <Backdrop image={backdrop} room={room} />
+      <CgLayer image={cg} />
       {(!state.storageAvailable || state.saveFailure !== null) && (
         <div className="app__banners">
           {!state.storageAvailable && (

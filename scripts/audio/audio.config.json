@@ -26,6 +26,16 @@
     {
       "id": "story",
       "file": "bgm_story.mp3"
+    },
+    {
+      "id": "convenience_store",
+      "file": "bgm_convenience_store.mp3",
+      "end": 176
+    },
+    {
+      "id": "park",
+      "file": "bgm_park.mp3",
+      "end": 172
     }
   ],
   "sfx": [

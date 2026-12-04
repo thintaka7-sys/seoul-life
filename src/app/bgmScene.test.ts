@@ -8,7 +8,10 @@ describe('bgmFor', () => {
     expect(bgmFor({ name: 'main' })).toEqual({ track: 'map', level: 1 })
     expect(bgmFor({ name: 'location', locationId: 'home' })).toEqual({ track: 'home', level: 1 })
     expect(bgmFor({ name: 'location', locationId: 'cafe' })).toEqual({ track: 'cafe', level: 1 })
-    expect(bgmFor({ name: 'location', locationId: 'park' })).toEqual({ track: 'map', level: 1 })
+    // 場所ごとの曲（GAME_SPEC 10-4。2026-12-04）。曲がまだない場所は、街のマップの曲
+    expect(bgmFor({ name: 'location', locationId: 'convenience_store' })).toEqual({ track: 'convenience_store', level: 1 })
+    expect(bgmFor({ name: 'location', locationId: 'park' })).toEqual({ track: 'park', level: 1 })
+    expect(bgmFor({ name: 'location', locationId: 'station' })).toEqual({ track: 'map', level: 1 })
   })
 
   it('イベントは施設の曲。おはなしで指定した曲があればそれ、none なら止める', () => {

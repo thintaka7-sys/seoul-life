@@ -17,18 +17,20 @@ await send('Page.addScriptToEvaluateOnNewDocument', {
   source: `(() => {
     // 偽の audioSession：type を変えた記録を残す。e2e:sessionType で、開いたときの値を決める（前のページの値が残っている端末をまねる）
     window.__sessionLog = []
-    const session = { _type: localStorage.getItem('e2e:sessionType') ?? 'auto', get type() { return this._type }, set type(v) { this._type = v; window.__sessionLog.push({ type: v, t: performance.now() }) } }
+    // 記録の順番の番号（時刻は 0.1 ミリ秒まで同じになることがあり、前後を比べられないため）
+    window.__seq = 0
+    const session = { _type: localStorage.getItem('e2e:sessionType') ?? 'auto', get type() { return this._type }, set type(v) { this._type = v; window.__sessionLog.push({ type: v, t: performance.now(), seq: ++window.__seq }) } }
     Object.defineProperty(navigator, 'audioSession', { value: session, configurable: true })
     // BGM の audio 要素と AudioContext：流し始めたときの扱いを記録する
     window.__audios = new Set()
     window.__starts = []
     const play = HTMLMediaElement.prototype.play
-    HTMLMediaElement.prototype.play = function () { window.__audios.add(this); window.__starts.push({ what: 'play', type: navigator.audioSession.type, mic: window.__micOpen === true, t: performance.now(), src: (this.src || '').split('/').pop() }); return play.call(this) }
+    HTMLMediaElement.prototype.play = function () { window.__audios.add(this); window.__starts.push({ what: 'play', type: navigator.audioSession.type, mic: window.__micOpen === true, t: performance.now(), seq: ++window.__seq, src: (this.src || '').split('/').pop() }); return play.call(this) }
     window.__contexts = []
     const Base = window.AudioContext
     if (Base) {
       const resume = Base.prototype.resume
-      Base.prototype.resume = function () { window.__starts.push({ what: 'resume', type: navigator.audioSession.type, mic: window.__micOpen === true, t: performance.now(), state: this.state }); return resume.call(this) }
+      Base.prototype.resume = function () { window.__starts.push({ what: 'resume', type: navigator.audioSession.type, mic: window.__micOpen === true, t: performance.now(), seq: ++window.__seq, state: this.state }); return resume.call(this) }
       window.AudioContext = class extends Base { constructor(...a) { super(...a); window.__contexts.push(this) } }
     }
     // 効果音（作った波形）を鳴らした記録。最初の操作の無音（長さ1）は数えない
@@ -213,9 +215,11 @@ async function speakAndCheck(label, step) {
     const autoAt = log.findIndex((e) => e.type === 'auto')
     const ambientAfter = autoAt >= 0 ? log.slice(autoAt + 1).find((e) => e.type === 'ambient') : undefined
     const firstStart = window.__starts.find((s) => s.t >= closedAt)
-    return { log: log.map((e) => e.type), reapplied: ambientAfter !== undefined, lastAmbient: Math.max(...log.filter((e) => e.type === 'ambient').map((e) => e.t)), firstStart: firstStart?.t ?? null, whileMic: window.__starts.filter((s) => s.mic) }
+    // 流し始める前の最後の扱いの変更（記録の順番で比べる）
+    const before = firstStart === undefined ? undefined : log.filter((e) => e.seq < firstStart.seq).at(-1)
+    return { log: log.map((e) => e.type), reapplied: ambientAfter !== undefined, ambientBeforeStart: before?.type === 'ambient' && ambientAfter !== undefined && ambientAfter.seq <= before.seq, firstStart: firstStart?.type ?? null, whileMic: window.__starts.filter((s) => s.mic) }
   })()`)
-  check(`${label}：マイクを閉じた後、auto → ambient とかけ直してから、BGM・音の出口を流し始める`, r.reapplied && r.firstStart !== null && r.firstStart > r.lastAmbient, JSON.stringify(r))
+  check(`${label}：マイクを閉じた後、auto → ambient とかけ直してから、BGM・音の出口を流し始める`, r.reapplied && r.firstStart === 'ambient' && r.ambientBeforeStart, JSON.stringify(r))
   check(`${label}：マイクを開いている間は、BGM の play()・AudioContext の resume() を呼ばない`, r.whileMic.length === 0, JSON.stringify(r.whileMic))
   // 話して答えた直後の効果音（正解など）は、マイクの後のかけ直し（0.3秒）が終わってから、音の出口を動かして鳴らす（2026-12-03）
   const sfx = await evaluate(`window.__sfx.filter((s) => s.t >= window.__micClosedAt).map((s) => ({ after: Math.round(s.t - window.__micClosedAt), state: s.state }))`)

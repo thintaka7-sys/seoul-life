@@ -2,7 +2,7 @@
 // CI で失敗すると公開されないため、壊れた教材が公開URLに出ることはない。
 
 import { describe, expect, it } from 'vitest'
-import { content } from './index'
+import { audioAssets, cgImage, content } from './index'
 import { contrastRatio, readableTextOn } from '../game/theme/color'
 import { formatIssue } from './validate'
 import { chapterTestKeys, chapterTurnIds, testSettings } from '../game/tests/chapterTest'
@@ -144,5 +144,35 @@ describe('家具と部屋（Phase 4 区切り3）', () => {
     expect(homes('story_003')).toContain('home_moving')
     expect(homes('story_004')).toContain('home')
     expect(homes('story_004')).not.toContain('home_moving')
+  })
+})
+
+describe('おはなしの一枚絵と場所の BGM（GAME_SPEC v2.13）', () => {
+  /** おはなしの中の一枚絵のキー（消す指定 null は除く） */
+  const cgKeys = (storyId: string) =>
+    (content.stories.find((s) => s.id === storyId)?.beats ?? []).flatMap((b) => (b.type === 'scene' && typeof b.image === 'string' ? [b.image] : []))
+
+  it('一枚絵は第3〜5章に1枚ずつ（クロッフル・ハナさんのお菓子・コン）。どれも画像があり、おはなしの中で消している', () => {
+    expect(cgKeys('story_008')).toEqual(['croffle'])
+    expect(cgKeys('story_010')).toEqual(['hana_snacks'])
+    expect(cgKeys('story_016')).toEqual(['kong'])
+    for (const key of ['croffle', 'hana_snacks', 'kong']) expect(cgImage(key), key).toBeDefined()
+    for (const id of ['story_008', 'story_010', 'story_016']) {
+      const images = (content.stories.find((s) => s.id === id)?.beats ?? []).flatMap((b) => (b.type === 'scene' && b.image !== undefined ? [b.image] : []))
+      expect(images.at(-1), id).toBeNull()
+    }
+  })
+
+  it('コンに会うおはなし（story_016）は event_018 のはじめ。犬の声が2回鳴る', () => {
+    const event = content.events.find((e) => e.id === 'event_018')
+    expect(event?.steps[0]).toEqual({ type: 'story', id: 'story_016' })
+    const story = content.stories.find((s) => s.id === 'story_016')
+    expect(story?.beats.filter((b) => b.type === 'sfx' && b.id === 'dog')).toHaveLength(2)
+  })
+
+  it('コンビニと公園は、その場所の曲。施設の曲には、どれも音のファイルがある', () => {
+    expect(content.locations.find((l) => l.id === 'convenience_store')?.bgm).toBe('convenience_store')
+    expect(content.locations.find((l) => l.id === 'park')?.bgm).toBe('park')
+    for (const l of content.locations) if (l.bgm !== undefined) expect(audioAssets.bgm[l.bgm], l.id).toBeDefined()
   })
 })

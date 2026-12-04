@@ -131,6 +131,11 @@
       "file": "bg_street"
     }
   ],
+  "cg": [
+    { "id": "croffle", "file": "cg_croffle" },
+    { "id": "hana_snacks", "file": "cg_hana_snacks" },
+    { "id": "kong", "file": "cg_kong" }
+  ],
   "cellSheets": [
     {
       "kind": "menu",

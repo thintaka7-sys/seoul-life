@@ -31,11 +31,13 @@ function sample(wave: OscillatorType, phase: number, freq: number, nyquist: numb
   return (2 / Math.PI) * v
 }
 
-/** 音の大きさ：始まりから ATTACK 秒で gain まで上がり、dur 秒で FLOOR まで下がる（指数）。その後は 0 */
-export function envelope(t: number, n: Pick<Note, 'dur' | 'gain'>): number {
+/** 音の大きさ：始まりから ATTACK 秒で gain まで上がり、sustain 秒そのまま保ち、dur 秒で FLOOR まで下がる（指数）。その後は 0 */
+export function envelope(t: number, n: Pick<Note, 'dur' | 'gain' | 'sustain'>): number {
   if (t < 0 || t > n.dur) return 0
   if (t < ATTACK) return FLOOR * Math.pow(n.gain / FLOOR, t / ATTACK)
-  return n.gain * Math.pow(FLOOR / n.gain, (t - ATTACK) / Math.max(n.dur - ATTACK, 1e-6))
+  const hold = ATTACK + Math.min(n.sustain ?? 0, Math.max(n.dur - ATTACK, 0))
+  if (t < hold) return n.gain
+  return n.gain * Math.pow(FLOOR / n.gain, (t - hold) / Math.max(n.dur - hold, 1e-6))
 }
 
 /** 効果音の作り方から、1チャンネルの波形を作る */

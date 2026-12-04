@@ -705,5 +705,154 @@
     ],
     "reviewed": true,
     "notes": "教材側で作成（2026-12-02）。第5章の終わり。先生の親父ギャグ：요 を取っていいのは「요っぽど（よっぽど）」仲よくなってから（タメ口を使う相手。つまずきリスト G11）。家具の「写真の額」（액자）につなげる／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "story_016",
+    "chapter": 5,
+    "titleJa": "コンに会う",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "park",
+        "character": "friend"
+      },
+      {
+        "type": "narration",
+        "textJa": "公園に着くと、ベンチの前で、ハナさんが手をふっていた。"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "안녕하세요! 여기예요!",
+        "pronunciation": "アンニョンハセヨ ヨギエヨ",
+        "japanese": "こんにちは！こっちです！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "여기예요",
+            "vocab": "vocab_044",
+            "noteJa": "여기（ここ）＋예요。「こっちです」と呼ぶときの言い方"
+          }
+        ]
+      },
+      {
+        "type": "sfx",
+        "id": "dog"
+      },
+      {
+        "type": "narration",
+        "textJa": "足もとで、小さな茶色い犬が「ワン！」とほえた。"
+      },
+      {
+        "type": "scene",
+        "image": "kong"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "우리 강아지 콩이에요!",
+        "pronunciation": "ウリ ガンアジ コンイエヨ",
+        "japanese": "うちの犬の、コンです！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "콩이에요",
+            "pronunciation": "コンイエヨ",
+            "japanese": "コンです",
+            "noteJa": "콩（「豆」という意味）＋이에요"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どうする？",
+        "choices": [
+          {
+            "korean": "와, 귀여워요!",
+            "pronunciation": "ワ クィヨウォヨ",
+            "japanese": "わあ、かわいいです！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "헤헤, 콩, 인사해!",
+                "pronunciation": "ヘヘ コン インサヘ",
+                "japanese": "えへへ、コン、ごあいさつして！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "인사해",
+                    "pronunciation": "インサヘ",
+                    "japanese": "あいさつして",
+                    "noteJa": "인사하다（あいさつする）のタメ口。ハナは、犬にはタメ口で話しかける"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "안녕, 콩!",
+            "pronunciation": "アンニョン コン",
+            "japanese": "やあ、コン！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "와, 콩도 좋아해요!",
+                "pronunciation": "ワ コンド ジョアヘヨ",
+                "japanese": "わあ、コンも喜んでます！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "콩도",
+                    "pronunciation": "コンド",
+                    "japanese": "コンも"
+                  },
+                  {
+                    "text": "좋아해요",
+                    "pronunciation": "チョアヘヨ",
+                    "japanese": "喜んでいます・好きです",
+                    "noteJa": "좋아하다（好きだ）の 해요 の形（第7章）"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "sfx",
+        "id": "dog"
+      },
+      {
+        "type": "narration",
+        "textJa": "コンが、しっぽをぶんぶんふった。"
+      },
+      {
+        "type": "scene",
+        "image": null
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "그럼 같이 걸어요!",
+        "pronunciation": "クロム ガチ ゴロヨ",
+        "japanese": "じゃあ、一緒に歩きましょう！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "그럼",
+            "pronunciation": "クロム",
+            "japanese": "じゃあ"
+          },
+          {
+            "text": "걸어요",
+            "pronunciation": "コロヨ",
+            "japanese": "歩きましょう",
+            "noteJa": "걷다（歩く）の 해요 の形。ㄷ が ㄹ に変わる"
+          }
+        ]
+      }
+    ],
+    "reviewed": false,
+    "notes": "教材側で作成（2026-12-04）。第5章。開発者の希望で、コンの一枚絵（cg_kong）と犬の声（効果音 dog）を入れるために、event_018 のはじめの説明の文（公園に着いた・コンがいる）を、このおはなしにした。「안녕, 콩!」は、犬にはタメ口で話しかけるのがふつうなので、そのまま（このあと第5章でタメ口を学ぶ）。ChatGPT の確認は第6章と一緒に受ける"
   }
 ]

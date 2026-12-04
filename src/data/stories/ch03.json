@@ -328,6 +328,10 @@
         ]
       },
       {
+        "type": "scene",
+        "image": "croffle"
+      },
+      {
         "type": "line",
         "speaker": "cafe_staff",
         "korean": "겉은 바삭, 속은 촉촉!",
@@ -366,6 +370,10 @@
       {
         "type": "narration",
         "textJa": "（……注文、まだかな）"
+      },
+      {
+        "type": "scene",
+        "image": null
       },
       {
         "type": "line",
@@ -412,7 +420,7 @@
       }
     ],
     "reviewed": true,
-    "notes": "教材側で作成（2026-11-24）／確認：ChatGPT（2026-11-24）。店員 한지훈 は甘いものに目がない（GAME_SPEC 2-3）"
+    "notes": "教材側で作成（2026-11-24）／確認：ChatGPT（2026-11-24）。店員 한지훈 は甘いものに目がない（GAME_SPEC 2-3）／2026-12-04：一枚絵 cg_croffle を足した（開発者の希望。ART_GUIDE 4-9）"
   },
   {
     "id": "story_009",

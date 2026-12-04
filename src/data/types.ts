@@ -595,11 +595,11 @@ export type Figure =
 // ---------- おはなし（GAME_SPEC 3-2） ----------
 
 /** BGM のID（曲のファイルとループの位置は src/data/game/audio.json） */
-export const BGM_IDS = ['title', 'home', 'map', 'cafe', 'study', 'story'] as const
+export const BGM_IDS = ['title', 'home', 'map', 'cafe', 'study', 'story', 'convenience_store', 'park'] as const
 export type BgmId = (typeof BGM_IDS)[number]
 
 /** おはなしで鳴らす場面の効果音のID */
-export const SCENE_SOUNDS = ['door_bell', 'cup', 'buzzer', 'page', 'car_door', 'call', 'door_chime', 'scanner', 'microwave', 'birds', 'phone_message'] as const
+export const SCENE_SOUNDS = ['door_bell', 'cup', 'buzzer', 'page', 'car_door', 'call', 'door_chime', 'scanner', 'microwave', 'birds', 'phone_message', 'dog'] as const
 export type SceneSound = (typeof SCENE_SOUNDS)[number]
 
 /** おはなしの台詞（話者と表情は会話の台詞と同じ） */

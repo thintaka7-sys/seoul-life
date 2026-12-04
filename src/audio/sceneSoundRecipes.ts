@@ -39,4 +39,15 @@ export const SCENE_SOUND_RECIPES: Readonly<Partial<Record<SceneSound, readonly N
     { freq: 1976, at: 0.13, dur: 0.45, wave: 'sine', gain: 0.14 },
     { freq: 3952, at: 0.13, dur: 0.12, wave: 'sine', gain: 0.025 },
   ],
+  // 小さな犬の「ワン、ワン」（第5章 story_016。ハナさんの犬のコン）。怖くないよう、高めの声で短く、うなりを入れない。
+  // 1回の「ワン」：低めから一気に上がる「ゥ」のあと、高い声を少し保ちながら下がる。倍音（2〜5倍）を重ねて声らしくする
+  dog: [...bark(0, 900, 600), ...bark(0.3, 1000, 660)],
+}
+
+/** 「ワン」1回ぶん。from から to へ下がる声（基本の高さ）に倍音を重ね、はじめに短い上がり（ゥ）を付ける */
+function bark(at: number, from: number, to: number): Note[] {
+  const partials = [0.075, 0.065, 0.045, 0.025, 0.012]
+  const onset: Note[] = [0.03, 0.018].map((gain, i) => ({ freq: from * 0.65 * (i + 1), toFreq: from * (i + 1), at, dur: 0.045, wave: 'sine', gain }))
+  const body: Note[] = partials.map((gain, i) => ({ freq: from * (i + 1), toFreq: to * (i + 1), at: at + 0.025, dur: 0.19, sustain: 0.05, wave: 'sine', gain }))
+  return [...onset, ...body]
 }

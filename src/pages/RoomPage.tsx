@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import { useGame, nowIso } from '../app/GameContext'
 import { glossSpansOf } from '../app/glossary'
 import { useFuriganaDisplay } from '../app/hooks'
@@ -84,7 +84,13 @@ function useBuy(setMessage: (m: string) => void) {
 }
 
 /** 飾る：場所を選んで、持っている家具を置く・外す */
-function DecoratePanel({ save, slot, onSlot, onCatalog }: PanelProps & { slot: RoomSlot; onSlot: (id: string) => void; onCatalog: () => void }) {
+function DecoratePanel({
+  save,
+  slot,
+  onSlot,
+  onCatalog,
+  pickRef,
+}: PanelProps & { slot: RoomSlot; onSlot: (id: string) => void; onCatalog: () => void; pickRef: RefObject<HTMLElement | null> }) {
   const { dispatch } = useGame()
   const room = content.balance.room
   const owned = content.furniture.filter((f) => f.slot === slot.id && save.home.owned[f.id] !== undefined)
@@ -107,7 +113,7 @@ function DecoratePanel({ save, slot, onSlot, onCatalog }: PanelProps & { slot: R
           })}
         </div>
       </section>
-      <section className="panel" aria-label={`${slot.nameJa}に置く家具`}>
+      <section className="panel" aria-label={`${slot.nameJa}に置く家具`} ref={pickRef}>
         <h2 className="section-title">{slot.nameJa}に置く</h2>
         {owned.length === 0 ? (
           <>
@@ -271,6 +277,14 @@ export function RoomPage() {
   const [trialId, setTrialId] = useState<string | null>(null)
   const [message, setMessage] = useState<string | null>(null)
   const viewRef = useRef<HTMLDivElement>(null)
+  const pickRef = useRef<HTMLElement>(null)
+  // 部屋の絵の印を押したら、その場所の家具を選ぶところ（「○○に置く」）が見えるようにする
+  const [picked, setPicked] = useState(0)
+  useEffect(() => {
+    if (picked === 0) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    pickRef.current?.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' })
+  }, [picked])
   const save = state.save
   const chapter = save === null ? 1 : (nextEvent(content.events, save.progress)?.chapter ?? content.events.at(-1)?.chapter ?? 1)
   const gloss = useGlossPopup(chapter)
@@ -303,7 +317,25 @@ export function RoomPage() {
         {image === undefined ? (
           <p className="muted">部屋の絵がまだありません。</p>
         ) : (
-          <RoomScene image={image} placed={placed} slots={showSlots ? room.slots : undefined} selected={showSlots ? (slot?.id ?? null) : null} />
+          <RoomScene
+            image={image}
+            placed={placed}
+            slots={showSlots ? room.slots : undefined}
+            selected={showSlots ? (slot?.id ?? null) : null}
+            markers={
+              trial === null
+                ? {
+                    slots: room.slots,
+                    selected: tab === 'decorate' ? (slot?.id ?? null) : null,
+                    onPick: (id) => {
+                      setTab('decorate')
+                      setSlotId(id)
+                      setPicked((n) => n + 1)
+                    },
+                  }
+                : undefined
+            }
+          />
         )}
       </div>
       {trial !== null && (
@@ -333,7 +365,7 @@ export function RoomPage() {
           </button>
         ))}
       </div>
-      {tab === 'decorate' && slot !== undefined && <DecoratePanel {...props} slot={slot} onSlot={setSlotId} onCatalog={() => setTab('catalog')} />}
+      {tab === 'decorate' && slot !== undefined && <DecoratePanel {...props} slot={slot} onSlot={setSlotId} onCatalog={() => setTab('catalog')} pickRef={pickRef} />}
       {tab === 'catalog' && <CatalogPanel {...props} message={message} setMessage={setMessage} onTrial={startTrial} />}
       {tab === 'items' && <ItemsPanel {...props} />}
       {gloss.popup}

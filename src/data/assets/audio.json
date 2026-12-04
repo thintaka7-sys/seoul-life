@@ -23,6 +23,14 @@
     "story": {
       "src": "audio/bgm_story.mp3?v=becd352331",
       "duration": 153
+    },
+    "convenience_store": {
+      "src": "audio/bgm_convenience_store.mp3?v=553c510bca",
+      "duration": 175
+    },
+    "park": {
+      "src": "audio/bgm_park.mp3?v=fe29ed811d",
+      "duration": 172
     }
   },
   "sfx": {
