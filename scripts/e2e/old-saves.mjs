@@ -1,6 +1,7 @@
 // 教材が差し替わる前のセーブデータ（古い会話IDの記録・ずれた段階の番号・旧形式 v2）を読み込めることを確かめる。
 // Phase 3（セーブデータ v6）で物語を章立てに組み直したので、物語の進み具合は最初から（第1章の空港）になり、
 // 覚えた単語・会話の記録・経験値は残り、「物語が新しくなりました」と「レベル・コイン・実績が加わりました」を一度だけ知らせる（Phase 3 計画 Q5・Phase 4）。
+// v7 のセーブデータが v8（第6章。読んだ絵本の記録）に移ることも確かめる。
 // 使い方: node scripts/e2e/old-saves.mjs <URL>
 
 import { SAVE_VERSION, openBrowser, sleep } from './browser.mjs'
@@ -75,5 +76,35 @@ await click('つづきから')
 await click('勉強する（復習・練習・ハングル）')
 const reviewLabel = await evaluate(`[...document.querySelectorAll('main button')].map((x) => x.textContent.trim()).find((t) => t.startsWith('今日の復習')) ?? ''`)
 check('教材から消えた会話の往復は、今日の復習に出さない（単語1問だけ）', reviewLabel === '今日の復習（1問）', reviewLabel)
+
+// v7（Phase 4〜第5章）→ v8（第6章）：読んだ絵本の記録を空で足すだけ。進み具合・経験値・家具はそのまま、お知らせも出さない
+// （コインは、読み込んだ後の精算で、まだ記録していない実績の分が増えることがある。これは v7 のときと同じ動き）
+const v7Events = ['event_004', 'event_005', 'event_001', 'event_006', 'event_007']
+const v7 = {
+  version: 7,
+  ...base,
+  progress: { currentLocationId: 'home', completedEvents: v7Events, activeEvent: null, storiesSeen: { story_001: { seenAt: T } }, notices: [] },
+  learning: { words: {}, grammar: {}, conversations: {}, hangul: {}, listening: {}, review: {}, drills: {}, tests: {}, seen: {}, readings: {}, orders: {}, forms: {} },
+  stats: { xp: 300, coins: 120, levelShown: 3 },
+  achievements: {},
+  home: { owned: { furniture_001: { at: T } }, placement: { wall_left: 'furniture_001' } },
+  daily: { stamps: [], rewards: {} },
+}
+await freshStart({ save: v7 })
+await click('つづきから')
+await sleep(300)
+const v8 = await saved()
+check(
+  `v7 → v${SAVE_VERSION}：読んだ絵本の記録（空）を足し、進み具合・経験値・家具はそのまま。お知らせは出さない`,
+  v8.version === SAVE_VERSION &&
+    JSON.stringify(v8.progress.booksRead) === '{}' &&
+    JSON.stringify(v8.progress.completedEvents) === JSON.stringify(v7Events) &&
+    v8.stats.xp === 300 &&
+    v8.stats.coins >= 120 &&
+    v8.home.placement.wall_left === 'furniture_001' &&
+    v8.progress.notices.length === 0 &&
+    (await evaluate(`document.querySelector('h1')?.textContent`)) === '自宅',
+  JSON.stringify({ version: v8.version, progress: v8.progress, stats: v8.stats }),
+)
 
 b.finish()

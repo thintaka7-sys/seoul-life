@@ -1,0 +1,535 @@
+[
+  {
+    "id": "story_017",
+    "chapter": 6,
+    "titleJa": "2階の絵本コーナー",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "bookstore",
+        "character": null
+      },
+      {
+        "type": "narration",
+        "textJa": "店員さんに教えてもらった階段を上がると、2階は、子ども向けの本の売り場だった。"
+      },
+      {
+        "type": "scene",
+        "image": "picture_book_corner"
+      },
+      {
+        "type": "narration",
+        "textJa": "低い棚に、色とりどりの絵本が、表紙を前にして並んでいる。"
+      },
+      {
+        "type": "narration",
+        "textJa": "まん中の段の1冊だけが、少し飛び出している。表紙には、大きな桃の絵。"
+      },
+      {
+        "type": "sign",
+        "korean": "모모타로",
+        "pronunciation": "モモタロ",
+        "japanese": "桃太郎",
+        "glosses": [
+          {
+            "text": "모모타로",
+            "pronunciation": "モモタロ",
+            "japanese": "桃太郎",
+            "noteJa": "日本の昔話「桃太郎」の、韓国語での書き方"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "（桃太郎だ！日本の昔話が、韓国語の絵本になっている。）"
+      },
+      {
+        "type": "narration",
+        "textJa": "さっきの店員さんが、本をかかえて上がってきた。"
+      },
+      {
+        "type": "line",
+        "speaker": "bookstore_clerk",
+        "korean": "아, 그 그림책 인기 많아요!",
+        "pronunciation": "ア ク グリムチェク インッキ マナヨ",
+        "japanese": "あ、その絵本、人気なんですよ！",
+        "glosses": [
+          {
+            "text": "그",
+            "pronunciation": "ク",
+            "japanese": "その"
+          },
+          {
+            "text": "인기 많아요",
+            "pronunciation": "インッキ マナヨ",
+            "japanese": "人気があります",
+            "noteJa": "인기（人気）＋많아요（多いです）"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "bookstore_clerk",
+        "korean": "일본 옛날이야기예요.",
+        "pronunciation": "イルボン イェンナルリヤギエヨ",
+        "japanese": "日本の昔話です。",
+        "glosses": [
+          {
+            "text": "옛날이야기예요",
+            "pronunciation": "イェンナルリヤギエヨ",
+            "japanese": "昔話です",
+            "noteJa": "옛날（昔）＋이야기（話）＋예요。[옌날리야기]：ㄹ のあとの 이 が「リ」になる"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "이거 알아요!",
+            "pronunciation": "イゴ アラヨ",
+            "japanese": "これ、知ってます！",
+            "reply": [
+              {
+                "speaker": "bookstore_clerk",
+                "korean": "아, 그래요? 그럼 한국어로 읽어 보세요!",
+                "pronunciation": "ア クレヨ クロム ハングゴロ イルゴ ボセヨ",
+                "japanese": "あ、そうなんですか？じゃあ、韓国語で読んでみてください！",
+                "glosses": [
+                  {
+                    "text": "그래요",
+                    "pronunciation": "クレヨ",
+                    "japanese": "そうですか"
+                  },
+                  {
+                    "text": "그럼",
+                    "pronunciation": "クロム",
+                    "japanese": "じゃあ"
+                  },
+                  {
+                    "text": "한국어로",
+                    "vocab": "vocab_047",
+                    "noteJa": "한국어（韓国語）＋로（〜で）"
+                  },
+                  {
+                    "text": "읽어 보세요",
+                    "pronunciation": "イルゴ ボセヨ",
+                    "japanese": "読んでみてください",
+                    "noteJa": "읽다（読む）＋보세요（〜してみてください）。읽 は ㄹ だけを発音して「イル」"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "그림 예뻐요!",
+            "pronunciation": "クリム イェッポヨ",
+            "japanese": "絵がきれいですね！",
+            "reply": [
+              {
+                "speaker": "bookstore_clerk",
+                "korean": "그렇죠? 글도 쉬워요. 읽어 보세요!",
+                "pronunciation": "クロチョ クルド シウォヨ イルゴ ボセヨ",
+                "japanese": "でしょう？文もやさしいですよ。読んでみてください！",
+                "glosses": [
+                  {
+                    "text": "그렇죠",
+                    "pronunciation": "クロチョ",
+                    "japanese": "そうでしょう"
+                  },
+                  {
+                    "text": "글도",
+                    "pronunciation": "クルド",
+                    "japanese": "文も",
+                    "noteJa": "글（文・文字）＋도（〜も）"
+                  },
+                  {
+                    "text": "쉬워요",
+                    "pronunciation": "シウォヨ",
+                    "japanese": "やさしいです・かんたんです"
+                  },
+                  {
+                    "text": "읽어 보세요",
+                    "pronunciation": "イルゴ ボセヨ",
+                    "japanese": "読んでみてください",
+                    "noteJa": "읽다（読む）＋보세요（〜してみてください）。읽 は ㄹ だけを発音して「イル」"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "bookstore_clerk",
+        "korean": "여기 앉아서 읽어도 돼요.",
+        "pronunciation": "ヨギ アンジャソ イルゴド ドェヨ",
+        "japanese": "ここに座って読んでもいいですよ。",
+        "glosses": [
+          {
+            "text": "앉아서",
+            "pronunciation": "アンジャソ",
+            "japanese": "座って",
+            "noteJa": "앉다（座る）＋아서（〜して）"
+          },
+          {
+            "text": "읽어도 돼요",
+            "pronunciation": "イルゴド ドェヨ",
+            "japanese": "読んでもいいです",
+            "noteJa": "읽다（読む）＋어도 돼요（〜してもいいです）"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "丸いクッションにすわって、絵本の最初のページを開いた。"
+      },
+      {
+        "type": "sfx",
+        "id": "page"
+      },
+      {
+        "type": "scene",
+        "image": null
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-05）。第6章。一枚絵 cg_picture_book_corner（2階の絵本コーナー。ART_GUIDE 4-9）。第6章の一枚絵はこの1枚（絵本の8枚があるため）。本屋の店員は名札だけ（bookstore_clerk）。このあとイベントの段階 book で絵本 book_001 を読む／確認：ChatGPT（2026-12-05）"
+  },
+  {
+    "id": "story_018",
+    "chapter": 6,
+    "titleJa": "先生とふり返り：街を散歩",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "家に帰ると、ちょうど授業の時間だった。"
+      },
+      {
+        "type": "sfx",
+        "id": "call"
+      },
+      {
+        "type": "scene",
+        "call": "teacher"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "오늘은 어디에 갔어요?",
+        "pronunciation": "オヌルン オディエ ガッソヨ",
+        "japanese": "今日は、どこに行きましたか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "갔어요",
+            "pronunciation": "カッソヨ",
+            "japanese": "行きましたか",
+            "noteJa": "가다（行く）の過去の形（第10章）"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "서점에 갔어요!",
+            "pronunciation": "ソジョメ ガッソヨ",
+            "japanese": "本屋に行きました！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "오, 서점! 무슨 책을 봤어요?",
+                "pronunciation": "オ ソジョム ムスン チェグル ボァッソヨ",
+                "japanese": "おお、本屋！どんな本を見ましたか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "무슨",
+                    "pronunciation": "ムスン",
+                    "japanese": "どんな・何の"
+                  },
+                  {
+                    "text": "봤어요",
+                    "pronunciation": "ポァッソヨ",
+                    "japanese": "見ましたか",
+                    "noteJa": "보다（見る）の過去の形"
+                  }
+                ]
+              },
+              {
+                "speaker": "player",
+                "korean": "모모타로 그림책이요!",
+                "pronunciation": "モモタロ グリムチェギヨ",
+                "japanese": "桃太郎の絵本です！",
+                "glosses": [
+                  {
+                    "text": "그림책이요",
+                    "vocab": "vocab_150",
+                    "noteJa": "그림책（絵本）＋이요"
+                  }
+                ]
+              },
+              {
+                "speaker": "teacher",
+                "korean": "하하, 일본 사람은 다 아는 이야기네요!",
+                "pronunciation": "ハハ イルボン サラムン ダ アヌン イヤギネヨ",
+                "japanese": "あはは、日本の人なら、みんな知っている話ですね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "다",
+                    "pronunciation": "タ",
+                    "japanese": "みんな・全部"
+                  },
+                  {
+                    "text": "아는",
+                    "pronunciation": "アヌン",
+                    "japanese": "知っている〜",
+                    "noteJa": "알다（知る）の形"
+                  },
+                  {
+                    "text": "이야기네요",
+                    "pronunciation": "イヤギネヨ",
+                    "japanese": "話ですね"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "역에도 갔어요!",
+            "pronunciation": "ヨゲド ガッソヨ",
+            "japanese": "駅にも行きました！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "오, 지하철역이요? 출구 번호도 봤어요?",
+                "pronunciation": "オ チハチョルリョギヨ チュルグ ボノド ボァッソヨ",
+                "japanese": "おお、地下鉄の駅ですか？出口の番号も見ましたか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "지하철역이요",
+                    "vocab": "vocab_138",
+                    "noteJa": "지하철（地下鉄）＋역（駅）＋이요。ㄹ のあとの 역 は「リョク」と発音する"
+                  },
+                  {
+                    "text": "번호도",
+                    "pronunciation": "ポノド",
+                    "japanese": "番号も",
+                    "noteJa": "번호（番号）＋도（〜も）。ㄴ のあとの ㅎ が弱くなって「ポノ」"
+                  },
+                  {
+                    "text": "봤어요",
+                    "pronunciation": "ポァッソヨ",
+                    "japanese": "見ましたか",
+                    "noteJa": "보다（見る）の過去の形"
+                  }
+                ]
+              },
+              {
+                "speaker": "player",
+                "korean": "네, 3번 출구요!",
+                "pronunciation": "ネ サムボン チュルグヨ",
+                "japanese": "はい、3番出口です！",
+                "glosses": [
+                  {
+                    "text": "출구요",
+                    "vocab": "vocab_160",
+                    "noteJa": "출구（出口）＋요"
+                  }
+                ]
+              },
+              {
+                "speaker": "teacher",
+                "korean": "좋아요! 한국에서는 출구 번호가 아주 중요해요.",
+                "pronunciation": "チョアヨ ハングゲソヌン チュルグ ボノガ アジュ ジュンヨヘヨ",
+                "japanese": "いいですね！韓国では、出口の番号がとても大事なんです。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "한국에서는",
+                    "vocab": "vocab_029",
+                    "noteJa": "한국（韓国）＋에서（〜で）＋는（〜は）"
+                  },
+                  {
+                    "text": "번호가",
+                    "pronunciation": "ポノガ",
+                    "japanese": "番号が"
+                  },
+                  {
+                    "text": "아주",
+                    "pronunciation": "アジュ",
+                    "japanese": "とても"
+                  },
+                  {
+                    "text": "중요해요",
+                    "pronunciation": "チュンヨヘヨ",
+                    "japanese": "大事です",
+                    "noteJa": "漢字語で「重要」"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「本屋も駅も、自分で道を聞いて、たどり着けたんですね。すばらしい！」"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "앞, 뒤, 옆, 위, 아래. 다 기억나요?",
+        "pronunciation": "アプ トゥィ ヨプ ウィ アレ タ ギオンナヨ",
+        "japanese": "前、後ろ、横、上、下。全部、覚えていますか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "다",
+            "pronunciation": "タ",
+            "japanese": "全部"
+          },
+          {
+            "text": "기억나요",
+            "pronunciation": "キオンナヨ",
+            "japanese": "覚えています・思い出せます",
+            "noteJa": "기억（記憶）＋나다（出てくる）"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「上の ウィ は、日本語の『うえ』とそっくり。下の アレ は……『下に何か落ちてる、アレ何？』で覚えましょう。……なんてね」"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "편의점 옆에 있어요. 여기서는 의를 보통 쓰지 않아요!",
+        "pronunciation": "ピョニジョム ヨペ イッソヨ ヨギソヌン ウィルル ボトン ッスジ アナヨ",
+        "japanese": "コンビニの横にあります。ここでは、ふつう 의 は使いません！",
+        "glosses": [
+          {
+            "text": "여기서는",
+            "pronunciation": "ヨギソヌン",
+            "japanese": "ここでは"
+          },
+          {
+            "text": "의를",
+            "pronunciation": "ウィルル",
+            "japanese": "의 を",
+            "noteJa": "「〜の」にあたる 의＋를（〜を）。助詞の 의 は「エ」と発音することが多い"
+          },
+          {
+            "text": "보통",
+            "pronunciation": "ポトン",
+            "japanese": "ふつう"
+          },
+          {
+            "text": "쓰지 않아요",
+            "pronunciation": "ッスジ アナヨ",
+            "japanese": "使いません",
+            "noteJa": "쓰다（使う）＋지 않아요（〜しません）"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "그럼, 서점은 어디에 있어요?",
+        "pronunciation": "クロム ソジョムン オディエ イッソヨ",
+        "japanese": "では、本屋はどこにありますか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "그럼",
+            "pronunciation": "クロム",
+            "japanese": "では"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "역 앞에 있어요!",
+            "pronunciation": "ヨク アペ イッソヨ",
+            "japanese": "駅の前にあります！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "네, 정답이에요!",
+                "pronunciation": "ネ チョンダビエヨ",
+                "japanese": "はい、正解です！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "정답이에요",
+                    "pronunciation": "チョンダビエヨ",
+                    "japanese": "正解です"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "역의 앞에 있어요!",
+            "pronunciation": "ヨゲ アペ イッソヨ",
+            "japanese": "駅の前にあります！（「の」を入れて）",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 보통은 역 앞에라고 해요!",
+                "pronunciation": "ハハ ポトンウン ヨク アペラゴ ヘヨ",
+                "japanese": "あはは、ふつうは「역 앞에」と言いますよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "보통은",
+                    "pronunciation": "ポトンウン",
+                    "japanese": "ふつうは"
+                  },
+                  {
+                    "text": "앞에라고",
+                    "vocab": "vocab_139",
+                    "noteJa": "앞에（前に）＋라고（〜と）"
+                  },
+                  {
+                    "text": "해요",
+                    "pronunciation": "ヘヨ",
+                    "japanese": "言います",
+                    "noteJa": "하다（する・言う）の 해요 の形"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「道が聞けると、行ける場所がどんどん増えますよ。次は、ハナさんと出かけてみてはどうですか？」"
+      },
+      {
+        "type": "scene",
+        "call": null
+      },
+      {
+        "type": "narration",
+        "textJa": "通話を切った。……家でも絵本を読むなら、ちゃんとした机があるといいな。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-05）。第6章の終わり。先生の親父ギャグ：아래（アレ）は「下に何か落ちてる、アレ何？」。位置の言葉の前では、ふつう「の」を入れない注意（つまずきリスト G15）。出口の番号は、第8・9章の待ち合わせにつながる。最後の地の文は、家具の「小さな勉強机」（책상。afterEvent: event_024）につなげる。2つ目の選択は、正解・不正解はなく反応だけが変わる（第5章の story_015 と同じ形）／ChatGPT の確認で、先生の「の」の説明を「ここでは、ふつう 의 は使わない」に和らげ、역의 앞에 への反応も「ふつうは 역 앞에 と言う」にした／確認：ChatGPT（2026-12-05）"
+  }
+]

@@ -5,7 +5,7 @@
 
 import { isDateString } from '../learning/review/dates'
 
-export const CURRENT_SAVE_VERSION = 7
+export const CURRENT_SAVE_VERSION = 8
 
 /** v1（Phase 0）。移行のために型を残しておく */
 export interface SaveDataV1 {
@@ -224,8 +224,23 @@ export interface SaveDataV7 extends Omit<SaveDataV6, 'version' | 'stats' | 'dail
   }
 }
 
+/** 読んだ絵本の記録（本屋の絵本コーナー。GAME_SPEC 4-7） */
+export interface BookReadRecord {
+  /** 初めて最後まで読んだ日時（ISO形式） */
+  readAt: string
+}
+
+/** v8（Phase 5 の第6章）：読んだ絵本の記録を追加 */
+export interface SaveDataV8 extends Omit<SaveDataV7, 'version' | 'progress'> {
+  version: 8
+  progress: SaveDataV7['progress'] & {
+    /** 絵本ID → 初めて最後まで読んだ記録（絵本コーナーで読み返せる。経験値は初めての1回だけ） */
+    booksRead: Record<string, BookReadRecord>
+  }
+}
+
 /** 現在のバージョンのセーブデータ */
-export type SaveData = SaveDataV7
+export type SaveData = SaveDataV8
 
 /** 会話の記録のキー（会話ID#往復の番号） */
 export function conversationTurnKey(conversationId: string, turn: number): string {
@@ -234,10 +249,10 @@ export function conversationTurnKey(conversationId: string, turn: number): strin
 
 export function createNewSave(nowIso: string): SaveData {
   return {
-    version: 7,
+    version: 8,
     createdAt: nowIso,
     updatedAt: nowIso,
-    progress: { currentLocationId: null, completedEvents: [], activeEvent: null, storiesSeen: {}, notices: [] },
+    progress: { currentLocationId: null, completedEvents: [], activeEvent: null, storiesSeen: {}, booksRead: {}, notices: [] },
     learning: { words: {}, grammar: {}, conversations: {}, hangul: {}, listening: {}, review: {}, drills: {}, tests: {}, seen: {}, readings: {}, orders: {}, forms: {} },
     stats: { xp: 0, coins: 0, levelShown: 1 },
     achievements: {},
@@ -294,6 +309,10 @@ function isStorySeenRecord(v: unknown): boolean {
   return isObj(v) && isIsoDate(v['seenAt'])
 }
 
+function isBookReadRecord(v: unknown): boolean {
+  return isObj(v) && isIsoDate(v['readAt'])
+}
+
 function isOrderRecord(v: unknown): boolean {
   const items = isObj(v) ? v['items'] : undefined
   return isObj(v) && isIsoDate(v['firstAt']) && Array.isArray(items) && items.every((i) => typeof i === 'string')
@@ -325,6 +344,7 @@ export function isSaveData(v: unknown): v is SaveData {
   const active = progress['activeEvent']
   if (!(active === null || (isObj(active) && typeof active['id'] === 'string' && isNonNegativeInt(active['step'])))) return false
   if (!isRecordOf(progress['storiesSeen'], isStorySeenRecord)) return false
+  if (!isRecordOf(progress['booksRead'], isBookReadRecord)) return false
   const notices = progress['notices']
   if (!Array.isArray(notices) || !notices.every((n) => (SAVE_NOTICES as readonly unknown[]).includes(n))) return false
 

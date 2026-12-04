@@ -12,7 +12,11 @@ describe('bgmFor', () => {
     // 場所ごとの曲（GAME_SPEC 10-4。2026-12-04）。曲がまだない場所は、街のマップの曲
     expect(bgmFor({ name: 'location', locationId: 'convenience_store' })).toEqual({ track: 'convenience_store', level: 1 })
     expect(bgmFor({ name: 'location', locationId: 'park' })).toEqual({ track: 'park', level: 1 })
-    expect(bgmFor({ name: 'location', locationId: 'station' })).toEqual({ track: 'map', level: 1 })
+    // 第6章（2026-12-05）：本屋・駅
+    expect(bgmFor({ name: 'location', locationId: 'bookstore' })).toEqual({ track: 'bookstore', level: 1 })
+    expect(bgmFor({ name: 'location', locationId: 'station' })).toEqual({ track: 'station', level: 1 })
+    // 曲の指定がない場所（これから足す施設）は、街のマップの曲
+    expect(bgmFor({ name: 'location', locationId: 'school' })).toEqual({ track: 'map', level: 1 })
   })
 
   it('イベントは施設の曲。おはなしで指定した曲があればそれ、none なら止める', () => {
@@ -49,6 +53,11 @@ describe('bgmFor', () => {
       expect(replay('story_010')).toEqual({ track: 'home', level: 1 })
     })
 
+    it('第6章：story_017（本屋の絵本コーナー）を見返すと bookstore、story_018（先生とふり返り）は home', () => {
+      expect(replay('story_017')).toEqual({ track: 'bookstore', level: 1 })
+      expect(replay('story_018')).toEqual({ track: 'home', level: 1 })
+    })
+
     it('曲の指定があれば、その曲', () => {
       expect(replay('story_008')).toEqual({ track: 'cafe', level: 1 })
       expect(replay('story_001')).toEqual({ track: 'story', level: 1 })
@@ -69,5 +78,12 @@ describe('bgmFor', () => {
         }
       }
     })
+  })
+
+  it('絵本を読む画面は book の曲（施設の絵本コーナーから読み返すとき）', () => {
+    const bookstore = { name: 'location', locationId: 'bookstore' } as const
+    expect(bgmFor({ name: 'bookReplay', bookId: 'book_001', back: bookstore })).toEqual({ track: 'book', level: 1 })
+    // イベントの book の段階では、絵本の画面が override に book を入れる
+    expect(bgmFor({ name: 'event', locationId: 'bookstore' }, 'book')).toEqual({ track: 'book', level: 1 })
   })
 })

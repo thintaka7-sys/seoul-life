@@ -20,6 +20,7 @@ const gameReducer = createGameReducer({
   locationIds: new Set(content.locations.map((l) => l.id)),
   firstHangulLessonId: content.hangulLessons[0]?.id ?? null,
   storyIds: new Set(content.stories.map((s) => s.id)),
+  bookLocations: new Map(content.books.map((b) => [b.id, b.location])),
   formKeysOf: (vocabId) => formKeysOf(findVocab(vocabId)),
   growth: { achievements: content.achievements, chapters: content.chapters, furniture: content.furniture },
 })

@@ -10,7 +10,8 @@
     "drillItem": 2,
     "chapterTest": 30,
     "readingQuestion": 5,
-    "order": 15
+    "order": 15,
+    "book": 20
   },
   "furiganaAlwaysUntilChapter": 3,
   "initialLocations": ["home"],

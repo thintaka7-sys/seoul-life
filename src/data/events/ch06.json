@@ -1,0 +1,199 @@
+[
+  {
+    "id": "event_021",
+    "chapter": 6,
+    "location": "home",
+    "requires": [
+      "event_020"
+    ],
+    "unlocks": [
+      "bookstore"
+    ],
+    "objectiveJa": "韓国語の本を探しに行こう",
+    "actionJa": "玄関を出る",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "韓国語の本を読んでみたくなりました。でも、近くの本屋がどこにあるのか分かりません。お隣のスジンさんに聞いてみましょう。"
+      },
+      {
+        "type": "background",
+        "id": "entrance"
+      },
+      {
+        "type": "message",
+        "textJa": "玄関を出ると、ちょうどスジンさんがいました。まず、場所の言い方を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_136",
+          "vocab_137",
+          "vocab_138",
+          "vocab_139",
+          "vocab_140",
+          "vocab_141"
+        ],
+        "grammar": [
+          "grammar_011"
+        ]
+      },
+      {
+        "type": "conversation",
+        "id": "home_009"
+      },
+      {
+        "type": "message",
+        "textJa": "スジンさんが、道順をメモに書いてくれます。道案内の言い方を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_142",
+          "vocab_143",
+          "vocab_144",
+          "vocab_145",
+          "vocab_146",
+          "vocab_147"
+        ],
+        "grammar": [
+          "grammar_012"
+        ]
+      },
+      {
+        "type": "reading",
+        "id": "reading_004"
+      },
+      {
+        "type": "message",
+        "textJa": "本屋に行けるようになりました。マップから行ってみましょう。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-05）。第6章のはじめ。本屋を開く"
+  },
+  {
+    "id": "event_022",
+    "chapter": 6,
+    "location": "bookstore",
+    "requires": [
+      "event_021"
+    ],
+    "objectiveJa": "本屋で韓国語の本を探そう",
+    "actionJa": "本屋に入る",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "本屋に着きました。木の本棚がずらりと並んでいます。店員さんに、韓国語の本の場所を聞いてみましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_148",
+          "vocab_149",
+          "vocab_150",
+          "vocab_151",
+          "vocab_152",
+          "vocab_153",
+          "vocab_154"
+        ]
+      },
+      {
+        "type": "conversation",
+        "id": "bookstore_001"
+      },
+      {
+        "type": "story",
+        "id": "story_017"
+      },
+      {
+        "type": "book",
+        "id": "book_001"
+      },
+      {
+        "type": "message",
+        "textJa": "「桃太郎」を、韓国語で最後まで読めました！この絵本は、本屋の絵本コーナーで、いつでも読み返せます。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-05）。第6章。本屋の店員に聞く → 2階の絵本コーナー（一枚絵）→ 絵本を読む。段階 book は新しい種類（Claude Code に足してもらう）"
+  },
+  {
+    "id": "event_023",
+    "chapter": 6,
+    "location": "bookstore",
+    "requires": [
+      "event_022"
+    ],
+    "unlocks": [
+      "station"
+    ],
+    "objectiveJa": "駅への道を聞こう",
+    "actionJa": "本屋を出る",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "本屋を出ると、もう夕方。せっかくなので、駅も見てみたくなりました。通りかかった人に、道を聞いてみましょう。"
+      },
+      {
+        "type": "background",
+        "id": "street"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_155",
+          "vocab_156",
+          "vocab_157",
+          "vocab_158",
+          "vocab_159",
+          "vocab_160",
+          "vocab_161"
+        ]
+      },
+      {
+        "type": "conversation",
+        "id": "bookstore_002"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "銀行の向かい側に、地下鉄の入口がありました。入口の上には、出口の番号「3」。地下鉄の出口には、ひとつずつ番号が付いています。"
+      },
+      {
+        "type": "background",
+        "id": "station"
+      },
+      {
+        "type": "column",
+        "id": "column_006"
+      },
+      {
+        "type": "message",
+        "textJa": "駅に行けるようになりました！"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-05）。第6章。通行人に駅の場所を聞く → 道案内の聞き取り → 駅を開く"
+  },
+  {
+    "id": "event_024",
+    "chapter": 6,
+    "location": "home",
+    "requires": [
+      "event_023"
+    ],
+    "objectiveJa": "先生と第6章をふり返ろう",
+    "actionJa": "ノートパソコンを開く",
+    "steps": [
+      {
+        "type": "story",
+        "id": "story_018"
+      },
+      {
+        "type": "chapterEnd",
+        "textJa": "第6章「街を散歩」、クリアです！場所を聞いて、道案内を聞き取れるようになりました。本屋と駅にも行けるようになりました。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-05）。第6章の終わり"
+  }
+]

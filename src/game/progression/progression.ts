@@ -235,6 +235,13 @@ export function recordOrder(save: SaveData, orderId: string, itemKey: string, ba
   return { save: addXp(next, balance.xp.order, now), reward: { xp: balance.xp.order, newWords: 0 } }
 }
 
+/** 絵本を最後まで読んだ記録を付ける（絵本コーナーで読み返せる）。初めて読み終えたときだけ経験値（GAME_SPEC 4-7） */
+export function readBook(save: SaveData, bookId: string, balance: Balance, now: string): Updated {
+  if (save.progress.booksRead[bookId] !== undefined) return { save, reward: NO_REWARD }
+  const next: SaveData = { ...save, updatedAt: now, progress: { ...save.progress, booksRead: { ...save.progress.booksRead, [bookId]: { readAt: now } } } }
+  return { save: addXp(next, balance.xp.book, now), reward: { xp: balance.xp.book, newWords: 0 } }
+}
+
 /** おはなしを見た記録を付ける（アルバムに入る）。2回目以降は変えない */
 export function seeStory(save: SaveData, storyId: string, now: string): SaveData {
   if (save.progress.storiesSeen[storyId] !== undefined) return save

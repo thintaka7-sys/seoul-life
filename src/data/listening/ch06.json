@@ -1,0 +1,107 @@
+[
+  {
+    "id": "listen_024",
+    "afterEvent": "event_023",
+    "korean": "오른쪽으로 가세요.",
+    "pronunciation": "オルンッチョグロ ガセヨ",
+    "japanese": "右へ行ってください。",
+    "distractors": [
+      {
+        "korean": "왼쪽으로 가세요.",
+        "pronunciation": "ウェンッチョグロ ガセヨ",
+        "japanese": "左へ行ってください。"
+      },
+      {
+        "korean": "이 길로 쭉 가세요.",
+        "pronunciation": "イ ギルロ ッチュク カセヨ",
+        "japanese": "この道をまっすぐ行ってください。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-05）。第6章。方向（右・左・まっすぐ）の聞き分け／確認：ChatGPT（2026-12-05）"
+  },
+  {
+    "id": "listen_025",
+    "afterEvent": "event_023",
+    "korean": "서점은 역 뒤에 있어요.",
+    "pronunciation": "ソジョムン ヨク トゥィエ イッソヨ",
+    "japanese": "本屋は駅の後ろにあります。",
+    "distractors": [
+      {
+        "korean": "서점은 역 앞에 있어요.",
+        "pronunciation": "ソジョムン ヨク アペ イッソヨ",
+        "japanese": "本屋は駅の前にあります。"
+      },
+      {
+        "korean": "서점은 역 옆에 있어요.",
+        "pronunciation": "ソジョムン ヨク ヨペ イッソヨ",
+        "japanese": "本屋は駅の横にあります。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-05）。第6章。位置（前・後ろ・横）の聞き分け／確認：ChatGPT（2026-12-05）"
+  },
+  {
+    "id": "listen_026",
+    "afterEvent": "event_023",
+    "korean": "그림책은 3층에 있어요.",
+    "pronunciation": "クリムチェグン サムチュンエ イッソヨ",
+    "japanese": "絵本は3階にあります。",
+    "distractors": [
+      {
+        "korean": "그림책은 2층에 있어요.",
+        "pronunciation": "クリムチェグン イチュンエ イッソヨ",
+        "japanese": "絵本は2階にあります。"
+      },
+      {
+        "korean": "그림책은 1층에 있어요.",
+        "pronunciation": "クリムチェグン イルチュンエ イッソヨ",
+        "japanese": "絵本は1階にあります。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-05）。第6章。漢数詞の 층 の聞き取り（つまずきリスト G09）／確認：ChatGPT（2026-12-05）"
+  },
+  {
+    "id": "listen_027",
+    "afterEvent": "event_023",
+    "korean": "4번 출구는 저기 있어요.",
+    "pronunciation": "サボン チュルグヌン ジョギ イッソヨ",
+    "japanese": "4番出口はあそこにあります。",
+    "distractors": [
+      {
+        "korean": "3번 출구는 저기 있어요.",
+        "pronunciation": "サムボン チュルグヌン ジョギ イッソヨ",
+        "japanese": "3番出口はあそこにあります。"
+      },
+      {
+        "korean": "1번 출구는 저기 있어요.",
+        "pronunciation": "イルボン チュルグヌン ジョギ イッソヨ",
+        "japanese": "1番出口はあそこにあります。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-05）。第6章。漢数詞の 번 の聞き取り（삼 번・사 번 の聞き分け）／確認：ChatGPT（2026-12-05）"
+  },
+  {
+    "id": "listen_028",
+    "afterEvent": "event_023",
+    "korean": "은행은 편의점 건너편에 있어요.",
+    "pronunciation": "ウネンウン ピョニジョム ゴンノピョネ イッソヨ",
+    "japanese": "銀行はコンビニの向かい側にあります。",
+    "distractors": [
+      {
+        "korean": "은행은 편의점 옆에 있어요.",
+        "pronunciation": "ウネンウン ピョニジョム ヨペ イッソヨ",
+        "japanese": "銀行はコンビニの横にあります。"
+      },
+      {
+        "korean": "은행은 편의점 안에 있어요.",
+        "pronunciation": "ウネンウン ピョニジョム アネ イッソヨ",
+        "japanese": "銀行はコンビニの中にあります。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-05）。第6章。位置（向かい側・横・中）の聞き分け／確認：ChatGPT（2026-12-05）"
+  }
+]

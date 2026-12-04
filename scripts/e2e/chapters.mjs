@@ -631,6 +631,7 @@ await shot('375-06-settings')
     ['story_011', 'convenience_store'],
     ['story_008', 'cafe'],
     ['story_010', 'home'],
+    ['story_017', 'bookstore'],
   ]
   // 教材から求めた曲と、上の表が合っているか（教材を変えたら表を直す）
   for (const [id, track] of replays) {
@@ -639,7 +640,9 @@ await shot('375-06-settings')
     check(`アルバムの曲：${id} は ${track}（教材から求めた曲と同じ）`, (story?.bgm ?? locationBgm.get(event?.location) ?? 'map') === track, `${story?.bgm} / ${event?.location}`)
   }
   await freshStart({
-    save: saveAtHome({ progress: { completedEvents: eventList.map((e) => e.id), currentLocationId: 'home', storiesSeen: Object.fromEntries(replays.map(([id]) => [id, { seenAt: T }])) } }),
+    save: saveAtHome({
+      progress: { completedEvents: eventList.map((e) => e.id), currentLocationId: 'home', storiesSeen: Object.fromEntries(replays.map(([id]) => [id, { seenAt: T }])), booksRead: { book_001: { readAt: T } } },
+    }),
   })
   await clickByMouse('つづきから')
   if (await evaluate(`!!document.querySelector('.event-header')`)) await clickByMouse('やめる')
@@ -661,6 +664,15 @@ await shot('375-06-settings')
     await click('閉じる')
     check(`アルバムの曲：「${title}」を閉じると、自宅の曲に戻る`, await waitPlaying('home'), JSON.stringify(await audioState()))
   }
+  // 本屋の曲と、絵本コーナーで読み返すときの絵本の曲（GAME_SPEC 4-7・10-4）
+  await click('戻る')
+  await click('外に出る（マップへ）')
+  await click('本屋', { exact: false, within: '.town-map' })
+  check('本屋では本屋の曲', await waitPlaying('bookstore'), JSON.stringify(await audioState()))
+  await evaluate(`document.querySelector('.book-corner__item')?.click()`)
+  check('絵本コーナーで絵本を読み返すと、絵本の曲', await waitPlaying('book'), JSON.stringify(await audioState()))
+  await click('閉じる')
+  check('絵本を閉じると、本屋の曲に戻る', await waitPlaying('bookstore'), JSON.stringify(await audioState()))
 }
 
 b.finish()

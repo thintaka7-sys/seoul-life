@@ -73,7 +73,7 @@ function inputPath(file: string): string | null {
   return null
 }
 
-const manifest: AssetManifest = { characters: {}, backgrounds: {}, map: null, cg: {}, menu: {}, figures: {}, furniture: {}, roomFurniture: {} }
+const manifest: AssetManifest = { characters: {}, backgrounds: {}, map: null, cg: {}, books: {}, menu: {}, figures: {}, furniture: {}, roomFurniture: {} }
 /** 最後にまとめて知らせること */
 const notes: string[] = []
 
@@ -320,6 +320,13 @@ for (const c of config.cg) {
   const file = inputPath(c.file)
   if (file === null) continue
   manifest.cg[c.id] = await writeWebp(sharp(file).resize({ width: config.backgroundWidth, withoutEnlargement: true }), `cg/${c.id}.webp`)
+}
+
+for (const b of config.books) {
+  console.log(`絵本の絵：${b.id}（${b.file}）`)
+  const file = inputPath(b.file)
+  if (file === null) continue
+  manifest.books[b.id] = await writeWebp(sharp(file).resize({ width: config.bookWidth, withoutEnlargement: true }), `books/${b.id}.webp`)
 }
 
 for (const s of config.cellSheets) {

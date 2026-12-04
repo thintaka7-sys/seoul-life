@@ -65,5 +65,13 @@
   {
     "id": "announcement",
     "roleJa": "館内放送"
+  },
+  {
+    "id": "bookstore_clerk",
+    "roleJa": "本屋の店員"
+  },
+  {
+    "id": "passerby",
+    "roleJa": "通行人"
   }
 ]

@@ -69,6 +69,9 @@ const T = '2026-11-20T10:00:00.000Z'
 const allDone = events.map((e) => e.id)
 const words = Object.fromEntries(vocab.map((v) => [v.id, { learnedAt: T, chapter: 2 }]))
 const formKeys = withForms.flatMap((v) => v.forms.map((f) => `form:${v.id}#${f.korean}`))
+/** 今日の復習に出す問題の数の上限（balance.json の review.dailyLimit）。形の問題がこれより多ければ、上限まで出る（第6章で22問になった） */
+const dailyLimit = JSON.parse(readFileSync(new URL('../../src/data/game/balance.json', import.meta.url), 'utf8')).review.dailyLimit
+const shownForms = Math.min(formKeys.length, dailyLimit)
 /** 形の問題だけを、今日の復習に出す */
 const review = Object.fromEntries(formKeys.map((k) => [k, { stage: 0, due: '2000-01-01', correct: 0, wrong: 0, lastAt: null }]))
 const SAVE = saveAtHome({ progress: { completedEvents: allDone, currentLocationId: 'home' }, learning: { words, review } })
@@ -154,7 +157,7 @@ for (const [W, H, mobile] of [
 
   // --- 形が変わる言葉：今日の復習に形の問題が出る ---
   const reviewButton = await evaluate(`[...document.querySelectorAll('button')].find(b => b.textContent.startsWith('今日の復習'))?.textContent.trim() ?? ''`)
-  check(`${P} 形が変わる言葉の問題が、今日の復習に出る（${formKeys.length}問）`, reviewButton === `今日の復習（${formKeys.length}問）`, reviewButton)
+  check(`${P} 形が変わる言葉の問題が、今日の復習に出る（${formKeys.length}問のうち、1日の上限までの${shownForms}問）`, reviewButton === `今日の復習（${shownForms}問）`, reviewButton)
   await click(reviewButton)
   await click('はじめる').catch(() => undefined)
   let answered = 0
@@ -180,9 +183,9 @@ for (const [W, H, mobile] of [
   }
   // どちらの問題になるかはランダムなので、出た見出しが2種類のどちらかであることを確かめる（作り分けは forms.test.ts で確かめる）
   const knownHeading = (h) => h.includes('元の形') || h.includes('縮める前の形') || h.includes('くっつけた')
-  check(`${P} 形の問題：元の形（縮める前の形）を選ぶ・部品から形を選ぶ問題が出て、すべて正解できる`, answered === formKeys.length && headings.size > 0 && [...headings].every(knownHeading), JSON.stringify({ answered, headings: [...headings] }))
+  check(`${P} 形の問題：元の形（縮める前の形）を選ぶ・部品から形を選ぶ問題が出て、すべて正解できる`, answered === shownForms && headings.size > 0 && [...headings].every(knownHeading), JSON.stringify({ answered, headings: [...headings] }))
   const forms = (await saved()).learning.forms
-  check(`${P} 形の問題に初めて正解した記録を付ける`, formKeys.every((k) => forms[k.slice('form:'.length)] !== undefined), JSON.stringify(forms))
+  check(`${P} 形の問題に初めて正解した記録を付ける（出た${shownForms}問）`, formKeys.filter((k) => forms[k.slice('form:'.length)] !== undefined).length === shownForms, JSON.stringify(forms))
   await evaluate(`[...document.querySelectorAll('button')].find(b => b.textContent.trim() === '戻る')?.click()`)
   await sleep(150)
   await evaluate(`[...document.querySelectorAll('button')].find(b => b.textContent.trim() === '戻る')?.click()`)

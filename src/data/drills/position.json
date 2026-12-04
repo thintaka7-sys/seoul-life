@@ -1,0 +1,132 @@
+[
+  {
+    "id": "drill_009",
+    "titleJa": "方向・位置",
+    "introJa": "位置と方向の言葉を覚えましょう。「〜の前に」は 〇〇 앞에 のように、ふつう「の」を入れずに言います。〜階（층）と〜番（번）は、漢数詞（일・이・삼…）で数えます。",
+    "questionCount": 10,
+    "items": [
+      {
+        "id": "dq_143",
+        "korean": "앞",
+        "pronunciation": "アプ",
+        "japanese": "前"
+      },
+      {
+        "id": "dq_144",
+        "korean": "뒤",
+        "pronunciation": "トゥィ",
+        "japanese": "後ろ"
+      },
+      {
+        "id": "dq_145",
+        "korean": "옆",
+        "pronunciation": "ヨプ",
+        "japanese": "横・隣"
+      },
+      {
+        "id": "dq_146",
+        "korean": "위",
+        "pronunciation": "ウィ",
+        "japanese": "上"
+      },
+      {
+        "id": "dq_147",
+        "korean": "아래",
+        "pronunciation": "アレ",
+        "japanese": "下"
+      },
+      {
+        "id": "dq_148",
+        "korean": "안",
+        "pronunciation": "アン",
+        "japanese": "中"
+      },
+      {
+        "id": "dq_149",
+        "korean": "밖",
+        "pronunciation": "パク",
+        "japanese": "外"
+      },
+      {
+        "id": "dq_150",
+        "korean": "오른쪽",
+        "pronunciation": "オルンッチョク",
+        "japanese": "右・右側"
+      },
+      {
+        "id": "dq_151",
+        "korean": "왼쪽",
+        "pronunciation": "ウェンッチョク",
+        "japanese": "左・左側"
+      },
+      {
+        "id": "dq_152",
+        "korean": "건너편",
+        "pronunciation": "コンノピョン",
+        "japanese": "向かい側"
+      },
+      {
+        "id": "dq_153",
+        "korean": "앞에",
+        "pronunciation": "アペ",
+        "japanese": "前に"
+      },
+      {
+        "id": "dq_154",
+        "korean": "옆에",
+        "pronunciation": "ヨペ",
+        "japanese": "横に"
+      },
+      {
+        "id": "dq_155",
+        "korean": "위에",
+        "pronunciation": "ウィエ",
+        "japanese": "上に"
+      },
+      {
+        "id": "dq_156",
+        "korean": "오른쪽으로",
+        "pronunciation": "オルンッチョグロ",
+        "japanese": "右へ"
+      },
+      {
+        "id": "dq_157",
+        "korean": "왼쪽으로",
+        "pronunciation": "ウェンッチョグロ",
+        "japanese": "左へ"
+      },
+      {
+        "id": "dq_158",
+        "korean": "1층",
+        "pronunciation": "イルチュン",
+        "japanese": "1階"
+      },
+      {
+        "id": "dq_159",
+        "korean": "2층",
+        "pronunciation": "イチュン",
+        "japanese": "2階"
+      },
+      {
+        "id": "dq_160",
+        "korean": "3층",
+        "pronunciation": "サムチュン",
+        "japanese": "3階"
+      },
+      {
+        "id": "dq_161",
+        "korean": "3번 출구",
+        "pronunciation": "サムボン チュルグ",
+        "japanese": "3番出口"
+      },
+      {
+        "id": "dq_162",
+        "korean": "4번 출구",
+        "pronunciation": "サボン チュルグ",
+        "japanese": "4番出口"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-05）。第6章で足すテーマ（計画 5-2）。층・번 は漢数詞（つまずきリスト G09）。앞에・옆에・위에 は、パッチムが 에 につながる音（연음）も一緒に練習する／ChatGPT の確認で、説明を「ふつう『の』を入れずに」に和らげた／確認：ChatGPT（2026-12-05）"
+  }
+]

@@ -23,6 +23,7 @@ export const content: LoadedContent = loadContent({
   readings: import.meta.glob<unknown>('./readings/*.json', { eager: true, import: 'default' }),
   menus: import.meta.glob<unknown>('./menus/*.json', { eager: true, import: 'default' }),
   orders: import.meta.glob<unknown>('./orders/*.json', { eager: true, import: 'default' }),
+  books: import.meta.glob<unknown>('./books/*.json', { eager: true, import: 'default' }),
   chapters: import.meta.glob<unknown>('./chapters/*.json', { eager: true, import: 'default' }),
   achievements: import.meta.glob<unknown>('./achievements/*.json', { eager: true, import: 'default' }),
   furniture: import.meta.glob<unknown>('./furniture/*.json', { eager: true, import: 'default' }),
@@ -108,9 +109,18 @@ export function roomFurnitureImage(key: string) {
   return assets.roomFurniture[key]
 }
 
+/** 絵本のページの絵。なければ undefined（仮の絵を出す） */
+export function bookImage(key: string) {
+  return assets.books[key]
+}
+
 /** おはなしの一枚絵。なければ undefined（背景だけで進む） */
 export function cgImage(key: string) {
   return assets.cg[key]
+}
+
+export function findBook(id: string) {
+  return content.books.find((b) => b.id === id)
 }
 
 export function findStory(id: string) {

@@ -81,9 +81,9 @@ function labelsInSection(markdown: string, headingPrefix: string): Record<string
 
 describe('docs/CONTENT_FORMAT.md の見本', () => {
   const samples = extractSamples(doc)
-  const kinds = ['vocabulary', 'grammar', 'conversations', 'columns', 'events', 'hangulLessons', 'listening', 'drills', 'chapterTests', 'earSets', 'stories', 'readings', 'menus', 'orders', 'achievements', 'furniture'] as const
+  const kinds = ['vocabulary', 'grammar', 'conversations', 'columns', 'events', 'hangulLessons', 'listening', 'drills', 'chapterTests', 'earSets', 'stories', 'readings', 'menus', 'orders', 'books', 'achievements', 'furniture'] as const
 
-  it('単語・文法・会話・コラム・イベント・ハングルのレッスン・リスニングの文・基礎ドリル・章末テスト・聞き分けの組・おはなし・読み物・メニュー・注文・実績の見本がそろっている', () => {
+  it('単語・文法・会話・コラム・イベント・ハングルのレッスン・リスニングの文・基礎ドリル・章末テスト・聞き分けの組・おはなし・読み物・メニュー・注文・絵本・実績の見本がそろっている', () => {
     expect(sorted(samples.keys())).toEqual(sorted(kinds))
   })
 
@@ -103,6 +103,7 @@ describe('docs/CONTENT_FORMAT.md の見本', () => {
       readings: { 'sample-readings': samples.get('readings') },
       menus: { 'sample-menus': samples.get('menus') },
       orders: { 'sample-orders': samples.get('orders') },
+      books: { 'sample-books': samples.get('books') },
       // 施設・キャラクター・章・調整値は実際のデータを使う
       locations: { 'locations.json': content.locations },
       characters: { 'characters.json': content.characters },
@@ -152,7 +153,8 @@ describe('docs/CONTENT_FORMAT.md の見本', () => {
     expect(result.conversations.some((c) => c.turns.some((t) => t.lines.some((l) => l.glosses !== undefined)))).toBe(true)
     // 見本のイベントは、新しい段階と start・unlocks を使う
     const stepTypes = new Set(result.events.flatMap((e) => e.steps.map((st) => st.type)))
-    for (const t of ['story', 'reading', 'order', 'listening', 'chapterEnd', 'hangulIntro'] as const) expect(stepTypes.has(t), t).toBe(true)
+    for (const t of ['story', 'reading', 'order', 'listening', 'chapterEnd', 'hangulIntro', 'book'] as const) expect(stepTypes.has(t), t).toBe(true)
+    expect(result.books.length).toBeGreaterThan(0)
     expect(result.events.some((e) => e.start === 'auto' && e.unlocks !== undefined)).toBe(true)
   })
 

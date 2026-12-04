@@ -36,7 +36,7 @@ export const FAST_SETTINGS = {
 }
 
 /** いまのセーブデータの版（src/storage/saveData.ts の CURRENT_SAVE_VERSION） */
-export const SAVE_VERSION = 7
+export const SAVE_VERSION = 8
 
 /**
  * いまの版のセーブデータ。第1章のはじめ（空港・タクシー・先生の授業。event_004・005）を終えて、自宅にいる。
@@ -49,7 +49,7 @@ export function saveAtHome(patch = {}) {
     version: SAVE_VERSION,
     createdAt: now,
     updatedAt: now,
-    progress: { currentLocationId: 'home', completedEvents: ['event_004', 'event_005'], activeEvent: null, storiesSeen: {}, notices: [] },
+    progress: { currentLocationId: 'home', completedEvents: ['event_004', 'event_005'], activeEvent: null, storiesSeen: {}, booksRead: {}, notices: [] },
     learning: { words: {}, grammar: {}, conversations: {}, hangul: {}, listening: {}, review: {}, drills: {}, tests: {}, seen: {}, readings: {}, orders: {}, forms: {} },
     stats: { xp: 0, coins: 0, levelShown: 0 },
     achievements: {},

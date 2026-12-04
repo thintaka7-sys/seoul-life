@@ -39,7 +39,7 @@ function parseRoomCut(v: unknown): RoomCutAsset | null {
 }
 
 export function emptyAssetManifest(): AssetManifest {
-  return { characters: {}, backgrounds: {}, map: null, cg: {}, menu: {}, figures: {}, furniture: {}, roomFurniture: {} }
+  return { characters: {}, backgrounds: {}, map: null, cg: {}, books: {}, menu: {}, figures: {}, furniture: {}, roomFurniture: {} }
 }
 
 /** 画像の一覧を確かめる。使えない項目は除き、問題の一覧を返す */
@@ -86,6 +86,13 @@ export function parseAssetManifest(
     const parsed = parseImage(image)
     if (!/^[a-z][a-z0-9_]*$/.test(key) || parsed === null) issue(`cg.${key}`, '一枚絵のキーか画像の情報が正しくありません')
     else manifest.cg[key] = parsed
+  }
+
+  const books = isObj(raw['books']) ? raw['books'] : {}
+  for (const [key, image] of Object.entries(books)) {
+    const parsed = parseImage(image)
+    if (!/^[a-z][a-z0-9_]*$/.test(key) || parsed === null) issue(`books.${key}`, '絵本の絵のキーか画像の情報が正しくありません')
+    else manifest.books[key] = parsed
   }
 
   const menu = isObj(raw['menu']) ? raw['menu'] : {}

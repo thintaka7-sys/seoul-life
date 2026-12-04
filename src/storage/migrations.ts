@@ -106,6 +106,11 @@ export const MIGRATIONS: MigrationTable = {
       daily: { ...daily, rewards: {} },
     }
   },
+  // v7（Phase 4）→ v8（Phase 5 の第6章）：読んだ絵本の記録を空で足す。ほかはそのまま
+  7: (d) => {
+    const progress = isObj(d['progress']) ? d['progress'] : {}
+    return { ...d, version: 8, progress: { ...progress, booksRead: {} } }
+  },
 }
 
 export type MigrateResult =

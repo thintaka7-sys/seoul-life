@@ -98,6 +98,7 @@ export const ID_PATTERNS = {
   reading: /^reading_\d{3,}$/,
   menu: /^menu_\d{3,}$/,
   order: /^order_\d{3,}$/,
+  book: /^book_\d{3,}$/,
   /** つまずきリスト（docs/STUMBLING_POINTS.md）のID */
   stumbling: /^[SGVWH]\d{2}$/,
   key: /^[a-z][a-z0-9_]*$/,
@@ -523,8 +524,10 @@ export type EventStep =
   | { type: 'chapterEnd'; textJa: string }
   /** 「ハングルは読めますか？」と聞き、学ぶならハングルのレッスン1へ案内する（ゲーム全体で1回だけ） */
   | { type: 'hangulIntro' }
+  /** 絵本を1冊、最後まで読む（GAME_SPEC 4-7） */
+  | { type: 'book'; id: string }
 
-export const EVENT_STEP_TYPES = ['message', 'learn', 'conversation', 'column', 'dictionary', 'dayEnd', 'background', 'story', 'reading', 'order', 'listening', 'chapterEnd', 'hangulIntro'] as const
+export const EVENT_STEP_TYPES = ['message', 'learn', 'conversation', 'column', 'dictionary', 'dayEnd', 'background', 'story', 'reading', 'order', 'listening', 'chapterEnd', 'hangulIntro', 'book'] as const
 
 /** 施設のほかに使える、場面の背景のID（画像は docs/ART_GUIDE.md の手順で作る。画像がなければ施設の背景のまま） */
 export const SCENE_BACKGROUNDS = ['entrance', 'airport', 'taxi', 'street', 'home_moving'] as const
@@ -595,7 +598,7 @@ export type Figure =
 // ---------- おはなし（GAME_SPEC 3-2） ----------
 
 /** BGM のID（曲のファイルとループの位置は src/data/game/audio.json） */
-export const BGM_IDS = ['title', 'home', 'map', 'cafe', 'study', 'story', 'convenience_store', 'park'] as const
+export const BGM_IDS = ['title', 'home', 'map', 'cafe', 'study', 'story', 'convenience_store', 'park', 'bookstore', 'station', 'book'] as const
 export type BgmId = (typeof BGM_IDS)[number]
 
 /** おはなしで鳴らす場面の効果音のID */
@@ -701,6 +704,34 @@ export interface Reading extends ContentBase {
   /** style が menu のときの、メニューのID */
   menu?: string
   questions: ReadingQuestion[]
+}
+
+// ---------- 絵本（GAME_SPEC 4-7） ----------
+
+/** 絵本の題（表紙と、読む画面の上に出す） */
+export interface BookTitle {
+  korean: string
+  pronunciation: string
+  japanese: string
+}
+
+/** 絵本の1ページ：上に絵（横長 4:3）、下に本文 */
+export interface BookPage {
+  /** 絵のキー（public/assets/books/<キー>.webp。取り込む前の名前は book_<キー>） */
+  image: string
+  lines: ReadingLine[]
+}
+
+export interface Book extends ContentBase {
+  chapter: number
+  /** アルバム・絵本コーナーに出す日本語の題 */
+  titleJa: string
+  /** 絵本コーナーがある施設（読み返しはこの施設の画面から） */
+  location: string
+  title: BookTitle
+  /** 表紙の絵のキー（どれかのページの絵。ふつうは1ページ目） */
+  cover: string
+  pages: BookPage[]
 }
 
 // ---------- メニューと注文（GAME_SPEC 4-4） ----------
@@ -1003,6 +1034,8 @@ export interface AssetManifest {
   map: ImageAsset | null
   /** おはなしの一枚絵（キー → 画像。元の画像は cg_キー） */
   cg: Record<string, ImageAsset>
+  /** 絵本の絵（ページの image のキー → 横長 4:3 の画像。元の画像は book_キー） */
+  books: Record<string, ImageAsset>
   /** メニューの品物の絵（MENU_IMAGES のキー → 正方形の画像。元の画像は menu_cafe_1・menu_cafe_2 のマス） */
   menu: Record<string, ImageAsset>
   /** 説明の図の絵（図の image のキー → 画像。元の画像は fig_…_sheet のマス） */
@@ -1058,6 +1091,8 @@ export interface Balance {
     readingQuestion: number
     /** 注文に初めて成功したとき（注文ごと） */
     order: number
+    /** 絵本を初めて最後まで読んだとき（絵本ごと） */
+    book: number
   }
   /** フリガナを「おすすめ」設定でいつも表示する最後の章 */
   furiganaAlwaysUntilChapter: number

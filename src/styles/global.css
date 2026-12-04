@@ -4291,3 +4291,167 @@ body:has(.audio-debug) {
 .furniture__korean .gloss {
   min-height: 44px;
 }
+
+/* ---------- 絵本（GAME_SPEC 4-7。Phase 5 の第6章） ---------- */
+
+.book-step {
+  display: grid;
+  gap: 12px;
+}
+
+.book {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-radius: var(--radius);
+  background: #fffdf7;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-panel);
+  scroll-margin-top: 12px;
+}
+
+.book__header {
+  display: grid;
+  gap: 2px;
+}
+
+.book__title .ko-text {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.book__page-count {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+/* 絵は横長 4:3。読み込む前も場所を取っておく */
+.book__picture {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #efe6d6;
+}
+
+.book__picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: book-page-in 240ms ease-out;
+}
+
+.book__picture-placeholder {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+@keyframes book-page-in {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book__picture img {
+    animation: none;
+  }
+}
+
+.book__lines {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.book__line {
+  display: grid;
+  gap: 2px;
+}
+
+.book__line .ko-text {
+  font-size: 1.2rem;
+}
+
+/* 本文の単語を押す場所も44px以上にする（読み物の問題文と同じ） */
+.book__line .gloss {
+  min-height: 44px;
+}
+
+.book__ja {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.book__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.book__tools .button {
+  flex: 1 1 10em;
+}
+
+.book__nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* 施設の画面の絵本コーナー：表紙（1ページ目の絵）と題 */
+.book-corner {
+  display: grid;
+  gap: 8px;
+}
+
+.book-corner__list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.book-corner__item {
+  width: 100%;
+  justify-content: flex-start;
+  gap: 12px;
+  text-align: left;
+}
+
+.book-corner__cover {
+  flex: none;
+  width: 96px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #efe6d6;
+}
+
+.book-corner__cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.book-corner__title {
+  display: grid;
+  gap: 2px;
+}
+
+.book-corner__ko {
+  color: var(--color-muted);
+  font-family: var(--font-ko);
+  font-size: 0.9rem;
+}

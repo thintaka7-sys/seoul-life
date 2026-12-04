@@ -6,7 +6,8 @@ import { Notice } from '../components/Notice'
 import { Stage } from '../components/scene/Stage'
 import { ScreenLayout } from '../components/ScreenLayout'
 import { UpdatedNotice } from '../components/UpdatedNotice'
-import { backgroundImage, content, findConversation, findLocation } from '../data'
+import { assetUrl } from '../components/scene/assetUrl'
+import { backgroundImage, bookImage, content, findConversation, findLocation } from '../data'
 import type { GameEvent } from '../data/types'
 import { completedEventsAt, nextEventAt } from '../game/events/events'
 import { isMovedIn } from '../game/home/home'
@@ -36,6 +37,8 @@ export function LocationPage({ locationId }: { locationId: string }) {
           const event = content.events.find((e) => e.steps.some((s) => s.type === 'order' && s.id === o.id))
           return save.learning.orders[o.id] !== undefined || (event !== undefined && save.progress.completedEvents.includes(event.id))
         })
+  // 絵本コーナー（GAME_SPEC 4-7）：この施設の絵本のうち、一度読んだもの
+  const books = save === null ? [] : content.books.filter((b) => b.location === locationId && save.progress.booksRead[b.id] !== undefined)
 
   return (
     <ScreenLayout
@@ -86,6 +89,32 @@ export function LocationPage({ locationId }: { locationId: string }) {
             {orderWords(o).open}
           </Button>
         ))}
+
+        {books.length > 0 && (
+          <section className="book-corner" aria-label="絵本コーナー">
+            <h2 className="section-title">絵本コーナー（読んだ絵本を、もう一度読めます）</h2>
+            <ul className="book-corner__list">
+              {books.map((b) => {
+                const cover = bookImage(b.cover)
+                return (
+                  <li key={b.id}>
+                    <Button className="book-corner__item" onClick={() => dispatch({ type: 'openBookReplay', bookId: b.id })}>
+                      <span className="book-corner__cover" aria-hidden="true">
+                        {cover !== undefined && <img src={assetUrl(cover.src)} width={cover.width} height={cover.height} alt="" loading="lazy" />}
+                      </span>
+                      <span className="book-corner__title">
+                        <span>{b.titleJa}</span>
+                        <span className="book-corner__ko" lang="ko">
+                          {b.title.korean}
+                        </span>
+                      </span>
+                    </Button>
+                  </li>
+                )
+              })}
+            </ul>
+          </section>
+        )}
 
         {locationId === 'home' && (
           <>

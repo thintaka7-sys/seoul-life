@@ -15,6 +15,7 @@ import {
   finishChapterTest,
   learnItems,
   passHangulLesson,
+  readBook,
   recordListeningCorrect,
   recordOrder,
   recordReadingCorrect,
@@ -75,6 +76,8 @@ export type Scene =
   | { name: 'album'; back: Scene }
   /** アルバムから、見たおはなしをもう一度見る（記録しない） */
   | { name: 'storyReplay'; storyId: string; back: Scene }
+  /** 施設の絵本コーナーから、読んだ絵本をもう一度読む（GAME_SPEC 4-7。経験値は付けない） */
+  | { name: 'bookReplay'; bookId: string; back: Scene }
   /** 施設の画面から、もう一度注文する（GAME_SPEC 4-4。locationId は背景のため） */
   | { name: 'order'; orderId: string; locationId: string; back: Scene }
   | { name: 'saveError'; reason: CorruptReason; detail: string; backupKey: string | null }
@@ -137,6 +140,10 @@ export type GameAction =
   | { type: 'answerHangulIntro'; learnHangul: boolean; now: string }
   /** おはなしを最後まで見た（飛ばした場合も） */
   | { type: 'storyDone'; now: string }
+  /** book の段階で、絵本を最後まで読んだ */
+  | { type: 'bookDone'; now: string }
+  /** 施設の絵本コーナーから、読んだ絵本をもう一度読む */
+  | { type: 'openBookReplay'; bookId: string }
   /** タップした単語の「覚える」を押した（見かけた単語に入れ、復習に加える） */
   | { type: 'rememberWord'; vocabId: string; chapter: number; now: string }
   /** 一度だけのお知らせを閉じる */
@@ -204,6 +211,8 @@ export interface GameDeps {
   firstHangulLessonId?: string | null
   /** おはなしのID（アルバムから開けるかの確認。省略したら確かめない） */
   storyIds?: ReadonlySet<string>
+  /** 絵本ID → 絵本コーナーがある施設（絵本コーナーから開けるかの確認。省略したら開けない） */
+  bookLocations?: ReadonlyMap<string, string>
   /** 会話（選択の往復への答えを記録しないために使う。省略したら確かめない） */
   conversations?: readonly Conversation[]
   /** 単語の、形が変わる言葉の問題のキー（覚えたら復習に入れる。省略したら入れない） */
@@ -306,6 +315,7 @@ export function backTarget(state: GameState): GameAction['type'] | null {
     case 'earSet':
     case 'album':
     case 'storyReplay':
+    case 'bookReplay':
     case 'order':
       return 'closeStudyScene'
     case 'location':
@@ -340,6 +350,7 @@ type StudyScene = Extract<
       | 'earSet'
       | 'album'
       | 'storyReplay'
+      | 'bookReplay'
       | 'order'
   }
 >
@@ -363,6 +374,7 @@ const STUDY_SCENES: readonly Scene['name'][] = [
   'earSet',
   'album',
   'storyReplay',
+  'bookReplay',
   'order',
 ]
 
@@ -499,6 +511,21 @@ export function createGameReducer(deps: GameDeps) {
         const step = currentStep(state)
         if (step?.type !== 'story' || state.save === null) return state
         return finishStep({ ...state, save: seeStory(state.save, step.id, action.now) }, { xp: 0, newWords: 0 }, action.now)
+      }
+
+      case 'bookDone': {
+        const step = currentStep(state)
+        if (step?.type !== 'book' || state.save === null) return state
+        // 遊び直しでも、初めて読み終えたのなら記録する（経験値は初めての1回だけ）
+        const read = readBook(state.save, step.id, balance, action.now)
+        return finishStep({ ...state, save: read.save }, read.reward, action.now)
+      }
+
+      case 'openBookReplay': {
+        const save = state.save
+        const location = deps.bookLocations?.get(action.bookId)
+        if (save === null || state.scene.name !== 'location' || location !== state.scene.locationId || save.progress.booksRead[action.bookId] === undefined) return state
+        return { ...state, scene: { name: 'bookReplay', bookId: action.bookId, back: state.scene } }
       }
 
       case 'rememberWord': {
@@ -742,7 +769,7 @@ export function createGameReducer(deps: GameDeps) {
 
       case 'stepDone': {
         const step = currentStep(state)
-        if (step === undefined || step.type === 'learn' || step.type === 'conversation' || step.type === 'story' || step.type === 'hangulIntro') return state
+        if (step === undefined || step.type === 'learn' || step.type === 'conversation' || step.type === 'story' || step.type === 'hangulIntro' || step.type === 'book') return state
         // message・column・dictionary・dayEnd・chapterEnd などは見終えたら次へ（経験値なし）
         return finishStep(state, { xp: 0, newWords: 0 }, action.now)
       }

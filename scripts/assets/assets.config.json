@@ -115,6 +115,14 @@
       "file": "bg_park"
     },
     {
+      "id": "bookstore",
+      "file": "bg_bookstore"
+    },
+    {
+      "id": "station",
+      "file": "bg_station"
+    },
+    {
       "id": "entrance",
       "file": "bg_entrance.png"
     },
@@ -134,7 +142,19 @@
   "cg": [
     { "id": "croffle", "file": "cg_croffle" },
     { "id": "hana_snacks", "file": "cg_hana_snacks" },
-    { "id": "kong", "file": "cg_kong" }
+    { "id": "kong", "file": "cg_kong" },
+    { "id": "picture_book_corner", "file": "cg_picture_book_corner" }
+  ],
+  "bookWidth": 1200,
+  "books": [
+    { "id": "momotaro_1", "file": "book_momotaro_1" },
+    { "id": "momotaro_2", "file": "book_momotaro_2" },
+    { "id": "momotaro_3", "file": "book_momotaro_3" },
+    { "id": "momotaro_4", "file": "book_momotaro_4" },
+    { "id": "momotaro_5", "file": "book_momotaro_5" },
+    { "id": "momotaro_6", "file": "book_momotaro_6" },
+    { "id": "momotaro_7", "file": "book_momotaro_7" },
+    { "id": "momotaro_8", "file": "book_momotaro_8" }
   ],
   "cellSheets": [
     {

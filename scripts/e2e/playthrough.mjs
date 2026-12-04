@@ -52,6 +52,8 @@ const locations = byId(readDir('locations'))
 const listeningSentences = readDir('listening')
 const furniture = readDir('furniture')
 const stories = byId(readDir('stories'))
+const books = byId(readDir('books'))
+const bookXp = readJson('game/balance.json').xp.book
 const cgManifest = readJson('assets/manifest.json').cg ?? {}
 /** そのイベントのおはなしで出す一枚絵のキー（画像があるものだけ。GAME_SPEC 3-2） */
 const cgOfEvent = (ev) =>
@@ -243,6 +245,70 @@ async function playReading(id, P) {
   await click('読み終える')
 }
 
+/**
+ * 絵本（book の段階。GAME_SPEC 4-7）：1ページずつ、絵・本文の数・訳を確かめてめくる。
+ * 訳はページごとに「日本語訳を見る」で出し、めくると隠す。最後まで読むと記録し、初めてなら経験値
+ */
+async function playBook(id, P) {
+  const book = books.get(id)
+  const problems = []
+  for (const [i, page] of book.pages.entries()) {
+    const shown = await waitFor(`(() => { const b = document.querySelector('.book'); const img = b?.querySelector('.book__picture img'); return Number(b?.dataset.page) === ${i + 1} && !!img && img.complete && img.naturalWidth > 0 })()`)
+    const st = await evaluate(`(() => { const b = document.querySelector('.book'); return { image: b?.querySelector('.book__picture')?.dataset.bookImage, lines: b?.querySelectorAll('.book__line').length, ja: b?.querySelectorAll('.book__ja').length, glosses: b?.querySelectorAll('.book__line .gloss').length } })()`)
+    if (!shown || st.image !== page.image || st.lines !== page.lines.length || st.ja !== 0) problems.push(`${i + 1}ページ：${JSON.stringify({ shown, ...st })}`)
+    const glosses = page.lines.reduce((n, l) => n + (l.glosses?.length ?? 0), 0)
+    if (glosses > 0 && st.glosses === 0) problems.push(`${i + 1}ページ：押せる単語がない`)
+    await click('日本語訳を見る')
+    const ja = await evaluate(`[...document.querySelectorAll('.book .book__ja')].map((p) => p.textContent)`)
+    if (JSON.stringify(ja) !== JSON.stringify(page.lines.map((l) => l.japanese))) problems.push(`${i + 1}ページの訳：${JSON.stringify(ja)}`)
+    if (i < book.pages.length - 1) await click('次のページ →')
+  }
+  check(`${P}：絵本 ${id}：${book.pages.length}ページを1ページずつ読める（絵・本文・押せる単語。訳はページごとに「日本語訳を見る」で出し、めくると隠す）`, problems.length === 0, problems.join(' / '))
+  check(`${P}：絵本 ${id}：読んでいる間は絵本の曲（bgm_book）を流す`, await waitFor(`performance.getEntriesByType('resource').some((e) => e.name.includes('audio/bgm_book.mp3'))`, 5000))
+  const before = await saved()
+  await click('読み終える')
+  await sleep(200)
+  const after = await saved()
+  const first = before.progress.booksRead[id] === undefined
+  check(
+    `${P}：絵本 ${id}：読み終えたら記録する（初めてなら経験値 +${bookXp}）`,
+    after.progress.booksRead[id] !== undefined && after.stats.xp - before.stats.xp === (first ? bookXp : 0),
+    `${before.stats.xp} → ${after.stats.xp}`,
+  )
+}
+
+/** 施設の絵本コーナー：読んだ絵本が表紙つきで並び、押すと読み返せる。閉じると施設の画面に戻る */
+async function checkBookCorner(ev, P) {
+  const read = [...books.values()].filter((bk) => bk.location === ev.location && ev.steps.some((st) => st.type === 'book' && st.id === bk.id))
+  if (read.length === 0 || (await evaluate(running))) return
+  const corner = await evaluate(`[...document.querySelectorAll('.book-corner__item')].map((b) => ({ text: b.textContent, cover: !!b.querySelector('img') }))`)
+  check(`${P}：施設の画面の「絵本コーナー」に、読んだ絵本（${read.map((bk) => bk.titleJa).join('・')}）が表紙つきで並ぶ`, read.every((bk) => corner.some((c) => c.text.includes(bk.titleJa) && c.cover)), JSON.stringify(corner))
+  await evaluate(`document.querySelector('.book-corner__item')?.click()`)
+  const opened = await waitFor(`!!document.querySelector('.book-step') && (document.querySelector('.screen__eyebrow')?.textContent ?? '').includes('絵本コーナー')`)
+  const xp = (await saved()).stats.xp
+  await click('閉じる')
+  check(`${P}：絵本コーナーから読み返せて、閉じると施設の画面に戻る（記録・経験値は変えない）`, opened && (await waitFor(atLocationScreen)) && (await saved()).stats.xp === xp)
+}
+
+/** 物語とつながる家具（afterEvent。GAME_SPEC 6-3）：そのイベントを終えたら、カタログに並ぶ。まだのイベントの家具は並ばない */
+async function checkStoryFurniture(ev, P) {
+  const items = furniture.filter((f) => f.afterEvent === ev.id)
+  if (items.length === 0 || (await evaluate(running))) return
+  await goTo('home', P)
+  await click('部屋を飾る（家具）')
+  await click('カタログ')
+  await sleep(200)
+  const ids = await evaluate(`[...document.querySelectorAll('.catalog-item')].map((li) => li.dataset.id)`)
+  const done = (await saved()).progress.completedEvents
+  const later = furniture.filter((f) => f.afterEvent !== undefined && !done.includes(f.afterEvent)).map((f) => f.id)
+  check(
+    `${P}：物語とつながる家具（${items.map((f) => f.nameJa).join('・')}）が、イベントを終えるとカタログに並ぶ（まだのイベントの家具 ${later.join('・') || 'なし'} は並ばない）`,
+    items.every((f) => ids.includes(f.id)) && later.every((id) => !ids.includes(id)),
+    JSON.stringify(ids),
+  )
+  await click('戻る')
+}
+
 /** 注文：メニューの最初の品物を、1つ分の数え方と「〜주세요」で書いて注文する */
 async function playOrder(id, P) {
   const order = orders.get(id)
@@ -324,6 +390,7 @@ async function playEvent(ev, W) {
       chapterEnd: '.chapter-end',
       learn: '.learn-card',
       story: '.story',
+      book: '.book-step',
     }[step.type]
     if (!laidOut.has(step.type) && step.type !== 'background' && (ready === undefined || (await has(ready)))) {
       laidOut.add(step.type)
@@ -345,6 +412,7 @@ async function playEvent(ev, W) {
     else if (step.type === 'order' && (await has('.order-step'))) await playOrder(step.id, P)
     else if (step.type === 'listening' && (await has('.quiz .choice__button, .notice--warn'))) await playListening(ev.id, P)
     else if (step.type === 'chapterEnd' && (await has('.chapter-end'))) await playChapterEnd(ev, P, W)
+    else if (step.type === 'book' && (await has('.book-step'))) await playBook(step.id, P)
     else if (await advanceOnce()) idle = 0
     else if (++idle > 40) await stuck(`${P}：段階 ${a.step}（${step.type}）を進められません`)
     else continue
@@ -373,6 +441,8 @@ async function playEvent(ev, W) {
       check(`${P}：自宅の背景の部屋に、もらった家具（${item.id}）が出る`, await waitFor(`!!document.querySelector('.backdrop [data-furniture="${item.id}"]')`), '')
     }
   }
+  await checkBookCorner(ev, P)
+  await checkStoryFurniture(ev, P)
 }
 
 // ---------- 遊ぶ ----------

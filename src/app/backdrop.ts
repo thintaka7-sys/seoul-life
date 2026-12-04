@@ -58,6 +58,7 @@ export function backdropFor(scene: Scene, run: EventRun | null = null, movedIn =
     case 'listening':
     case 'album':
     case 'storyReplay':
+    case 'bookReplay':
       return backdropFor(scene.back, run, movedIn)
     case 'saveError':
       return undefined

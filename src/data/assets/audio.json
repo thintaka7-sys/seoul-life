@@ -31,6 +31,18 @@
     "park": {
       "src": "audio/bgm_park.mp3?v=fe29ed811d",
       "duration": 172
+    },
+    "bookstore": {
+      "src": "audio/bgm_bookstore.mp3?v=14ec524bfc",
+      "duration": 175
+    },
+    "station": {
+      "src": "audio/bgm_station.mp3?v=9bec2ddbfc",
+      "duration": 154
+    },
+    "book": {
+      "src": "audio/bgm_book.mp3?v=919eeeaab8",
+      "duration": 141
     }
   },
   "sfx": {

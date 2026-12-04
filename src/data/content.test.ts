@@ -2,7 +2,7 @@
 // CI で失敗すると公開されないため、壊れた教材が公開URLに出ることはない。
 
 import { describe, expect, it } from 'vitest'
-import { audioAssets, cgImage, content } from './index'
+import { assets, audioAssets, backgroundImage, bookImage, cgImage, content } from './index'
 import { contrastRatio, readableTextOn } from '../game/theme/color'
 import { formatIssue } from './validate'
 import { chapterTestKeys, chapterTurnIds, testSettings } from '../game/tests/chapterTest'
@@ -94,9 +94,9 @@ describe('data/ の実データ', () => {
 })
 
 describe('家具と部屋（Phase 4 区切り3）', () => {
-  it('家具は24点（カタログ19点・節目専用4点・物語でもらう1点。第4章でお菓子のかご furniture_022、第5章でギター furniture_023・写真の額 furniture_024 を足した）。どの場所にも、カタログで買える家具がある', () => {
-    expect(content.furniture).toHaveLength(24)
-    expect(content.furniture.filter((f) => f.milestone === null && f.giftEvent === undefined)).toHaveLength(19)
+  it('家具は26点（カタログ21点・節目専用4点・物語でもらう1点。第4章でお菓子のかご furniture_022、第5章でギター furniture_023・写真の額 furniture_024、第6章で勉強机 furniture_025・地球儀 furniture_026 を足した）。どの場所にも、カタログで買える家具がある', () => {
+    expect(content.furniture).toHaveLength(26)
+    expect(content.furniture.filter((f) => f.milestone === null && f.giftEvent === undefined)).toHaveLength(21)
     expect(content.furniture.filter((f) => f.giftEvent !== undefined).map((f) => f.id)).toEqual(['furniture_024'])
     for (const slot of content.balance.room.slots) {
       // 物語とつながる家具（afterEvent）・物語でもらう家具（giftEvent）でなく、最初から並ぶ家具
@@ -111,6 +111,12 @@ describe('家具と部屋（Phase 4 区切り3）', () => {
     expect(find('furniture_024')).toMatchObject({ giftEvent: 'event_020', price: null, level: null, milestone: null })
   })
 
+  it('物語とつながる家具（第6章）：地球儀は event_022（絵本を読んだあと）、勉強机は event_024（先生とふり返り）のあとでカタログに並ぶ', () => {
+    const find = (id: string) => content.furniture.find((f) => f.id === id)
+    expect(find('furniture_025')).toMatchObject({ afterEvent: 'event_024', slot: 'floor_left', image: 'desk', vocab: 'vocab_162' })
+    expect(find('furniture_026')).toMatchObject({ afterEvent: 'event_022', slot: 'window', image: 'globe', vocab: 'vocab_163' })
+  })
+
   it('どの家具にも、韓国語の名前（確認済みの名詞）がある。観葉植物と鉢植え・本棚2つ・ラグ3つは同じ単語', () => {
     for (const f of content.furniture) {
       const v = content.vocabulary.find((x) => x.id === f.vocab)
@@ -121,7 +127,7 @@ describe('家具と部屋（Phase 4 区切り3）', () => {
     expect(shared('vocab_070')).toEqual(['furniture_007', 'furniture_014'])
     expect(shared('vocab_072')).toEqual(['furniture_009', 'furniture_012'])
     expect(shared('vocab_077')).toEqual(['furniture_016', 'furniture_017', 'furniture_020'])
-    expect(new Set(content.furniture.map((f) => f.vocab)).size).toBe(20)
+    expect(new Set(content.furniture.map((f) => f.vocab)).size).toBe(22)
   })
 
   it('節目専用の家具は 7・30・50・100 日（docs/PHASE4_HOME_PLAN.md）', () => {
@@ -174,5 +180,50 @@ describe('おはなしの一枚絵と場所の BGM（GAME_SPEC v2.13）', () => 
     expect(content.locations.find((l) => l.id === 'convenience_store')?.bgm).toBe('convenience_store')
     expect(content.locations.find((l) => l.id === 'park')?.bgm).toBe('park')
     for (const l of content.locations) if (l.bgm !== undefined) expect(audioAssets.bgm[l.bgm], l.id).toBeDefined()
+  })
+})
+
+describe('第6章：本屋・駅・絵本（Phase 5 区切り3）', () => {
+  it('一枚絵：story_017 で2階の絵本コーナー（cg_picture_book_corner）を出し、おはなしの中で消している', () => {
+    const images = (content.stories.find((s) => s.id === 'story_017')?.beats ?? []).flatMap((b) => (b.type === 'scene' && b.image !== undefined ? [b.image] : []))
+    expect(images[0]).toBe('picture_book_corner')
+    expect(images.at(-1)).toBeNull()
+    expect(cgImage('picture_book_corner')).toBeDefined()
+  })
+
+  it('本屋と駅には背景と曲がある。絵本を読むときの曲もある', () => {
+    for (const id of ['bookstore', 'station']) {
+      expect(backgroundImage(id), id).toBeDefined()
+      expect(content.locations.find((l) => l.id === id)?.bgm, id).toBe(id)
+    }
+    expect(audioAssets.bgm.book).toBeDefined()
+  })
+
+  it('絵本は確認済み（reviewed: true）で、どのページにも絵がある。表紙は1ページ目の絵', () => {
+    expect(content.books.map((b) => b.id)).toEqual(['book_001'])
+    for (const book of content.books) {
+      expect(book.reviewed, book.id).toBe(true)
+      expect(book.cover, book.id).toBe(book.pages[0]?.image)
+      for (const page of book.pages) {
+        const image = bookImage(page.image)
+        expect(image, page.image).toBeDefined()
+        // 横長 4:3
+        if (image !== undefined) expect(Math.abs(image.width / image.height - 4 / 3), page.image).toBeLessThan(0.02)
+      }
+    }
+    expect(Object.keys(assets.books).sort()).toEqual(content.books.flatMap((b) => b.pages.map((p) => p.image)).sort())
+  })
+
+  it('絵本 book_001 は、本屋のイベント event_022 で、おはなし story_017 のあとに読む', () => {
+    const steps = content.events.find((e) => e.id === 'event_022')?.steps ?? []
+    const story = steps.findIndex((st) => st.type === 'story' && st.id === 'story_017')
+    expect(story).toBeGreaterThanOrEqual(0)
+    expect(steps[story + 1]).toEqual({ type: 'book', id: 'book_001' })
+  })
+
+  it('名札だけの人物：本屋の店員・通行人（立ち絵なし）。会話 bookstore_001・bookstore_002 の相手', () => {
+    for (const id of ['bookstore_clerk', 'passerby']) expect(content.characters.find((c) => c.id === id)?.name, id).toBeUndefined()
+    expect(content.conversations.find((c) => c.id === 'bookstore_001')?.character).toBe('bookstore_clerk')
+    expect(content.conversations.find((c) => c.id === 'bookstore_002')?.character).toBe('passerby')
   })
 })

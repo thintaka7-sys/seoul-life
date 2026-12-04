@@ -2,11 +2,12 @@ import { useCallback } from 'react'
 import { eventBackdrop } from '../../app/backdrop'
 import { useGame, nowIso } from '../../app/GameContext'
 import { Button } from '../../components/Button'
-import { content, findColumn, findConversation, findGameEvent, findLocation, findStory } from '../../data'
+import { content, findBook, findColumn, findConversation, findGameEvent, findLocation, findStory } from '../../data'
 import { backgroundAt, stepProgress } from '../../game/events/events'
 import { DictionaryList } from '../DictionaryPage'
 import { ColumnStep } from './ColumnStep'
 import { ConversationStep } from './ConversationStep'
+import { BookStep } from './BookStep'
 import { ChapterEndStep } from './ChapterEndStep'
 import { DayEndStep } from './DayEndStep'
 import { HangulIntroStep } from './HangulIntroStep'
@@ -117,6 +118,11 @@ export function EventPage() {
     case 'listening':
       body = <ListeningStep key={stepKey} eventId={event.id} chapter={event.chapter} onDone={stepDone} />
       break
+    case 'book': {
+      const book = findBook(step.id)
+      body = book === undefined ? <p>絵本が見つかりませんでした。</p> : <BookStep key={stepKey} book={book} />
+      break
+    }
   }
 
   return (
@@ -141,7 +147,7 @@ export function EventPage() {
       <progress className="event-progress" max={progress.total} value={progress.done} aria-label="イベントの進み具合" />
       <div className="screen__body">
         <div key={stepKey} className="step-enter">
-          {step.type === 'conversation' || step.type === 'story' || step.type === 'reading' || step.type === 'order' || step.type === 'listening' ? body : <div className="panel">{body}</div>}
+          {step.type === 'conversation' || step.type === 'story' || step.type === 'reading' || step.type === 'order' || step.type === 'listening' || step.type === 'book' ? body : <div className="panel">{body}</div>}
         </div>
       </div>
     </main>

@@ -19,6 +19,7 @@ const reducer = createGameReducer({
   balance: content.balance,
   locationIds: new Set(content.locations.map((l) => l.id)),
   storyIds: new Set(content.stories.map((s) => s.id)),
+  bookLocations: new Map(content.books.map((b) => [b.id, b.location])),
   formKeysOf: (vocabId) => formKeysOf(content.vocabulary.find((v) => v.id === vocabId)),
   growth: { achievements: content.achievements, chapters: content.chapters, furniture: content.furniture },
 })
@@ -72,6 +73,8 @@ function completeCurrentStep(state: GameState, method: 'choice' | 'write' = 'cho
     }
     case 'story':
       return reducer(state, { type: 'storyDone', now: T1 })
+    case 'book':
+      return reducer(state, { type: 'bookDone', now: T1 })
     case 'hangulIntro':
       return reducer(state, { type: 'answerHangulIntro', learnHangul: false, now: T1 })
     default:
@@ -100,7 +103,7 @@ describe('第1章〜第3章を通して遊ぶ', () => {
     expect(s.scene).toEqual({ name: 'event', locationId: 'home' })
     expect(s.run).toEqual({ eventId: ALL_EVENTS[0], step: 0, replay: false })
 
-    for (let i = 0; i < 40; i++) {
+    for (let i = 0; i < 100; i++) {
       if (s.run !== null) {
         s = finishRun(s)
         continue
@@ -119,13 +122,16 @@ describe('第1章〜第3章を通して遊ぶ', () => {
     // 見たおはなしがアルバムに入る
     const stories = content.events.flatMap((e) => e.steps.flatMap((st) => (st.type === 'story' ? [st.id] : [])))
     expect(Object.keys(s.save?.progress.storiesSeen ?? {}).sort()).toEqual([...stories].sort())
+    // 読んだ絵本が絵本コーナーに入る
+    const books = content.events.flatMap((e) => e.steps.flatMap((st) => (st.type === 'book' ? [st.id] : [])))
+    expect(Object.keys(s.save?.progress.booksRead ?? {}).sort()).toEqual([...books].sort())
     // 単語カードで覚える単語と、すべての文法が図鑑に入っている
     expect(Object.keys(s.save?.learning.words ?? {}).sort()).toEqual([...LEARN_VOCAB].sort())
     expect(Object.keys(s.save?.learning.grammar ?? {}).sort()).toEqual(content.grammar.map((g) => g.id).sort())
-    // 経験値：単語 × learnWord ＋ 会話の往復（選ぶ）× conversationChoice ＋ イベント × eventComplete
+    // 経験値：単語 × learnWord ＋ 会話の往復（選ぶ）× conversationChoice ＋ イベント × eventComplete ＋ 絵本 × book
     const { xp } = content.balance
     const answeredTurns = content.conversations.reduce((n, c) => n + c.turns.filter((t) => t.choices !== undefined && t.kind !== 'decision').length, 0)
-    expect(s.save?.stats.xp).toBe(LEARN_VOCAB.length * xp.learnWord + answeredTurns * xp.conversationChoice + ALL_EVENTS.length * xp.eventComplete)
+    expect(s.save?.stats.xp).toBe(LEARN_VOCAB.length * xp.learnWord + answeredTurns * xp.conversationChoice + ALL_EVENTS.length * xp.eventComplete + books.length * xp.book)
   })
 
   it('カフェは、開くイベント（unlocks）を終えるまで行けない。開いたら知らせる', () => {
@@ -184,6 +190,41 @@ describe('おはなし・アルバム・見かけた単語（Phase 3）', () => 
     expect(run(replay, { type: 'back', now: T1 }).scene.name).toBe('album')
     const unseen = content.stories.find((st) => !seen.includes(st.id))
     if (unseen !== undefined) expect(run(album, { type: 'openStoryReplay', storyId: unseen.id })).toBe(album)
+  })
+
+  it('絵本（book の段階）：最後まで読んだら記録し、初めてのときだけ経験値。施設の絵本コーナーから読み返せる（GAME_SPEC 4-7）', () => {
+    const event = eventById('event_022')
+    const bookIndex = event.steps.findIndex((st) => st.type === 'book')
+    expect(bookIndex).toBeGreaterThan(0)
+    let s = reducer(stateBefore('event_022'), { type: 'startEvent', eventId: 'event_022', now: T1 })
+    while (s.run !== null && s.run.step < bookIndex) s = completeCurrentStep(s)
+    expect(s.run?.step).toBe(bookIndex)
+    // 読み終える前に「次へ」は効かない
+    expect(reducer(s, { type: 'stepDone', now: T1 })).toBe(s)
+    const xpBefore = s.save?.stats.xp ?? 0
+    const read = reducer(s, { type: 'bookDone', now: T1 })
+    expect(read.save?.progress.booksRead).toEqual({ book_001: { readAt: T1 } })
+    expect(read.save?.stats.xp).toBe(xpBefore + content.balance.xp.book)
+    expect(read.reward?.xp).toBe(content.balance.xp.book)
+    expect(read.run?.step).toBe(bookIndex + 1)
+    const done = finishRun(read)
+    expect(done.scene).toEqual({ name: 'location', locationId: 'bookstore' })
+
+    // 絵本コーナー：読んだ絵本だけ、その施設から開ける
+    const corner = run(done, { type: 'openBookReplay', bookId: 'book_001' })
+    expect(corner.scene).toEqual({ name: 'bookReplay', bookId: 'book_001', back: { name: 'location', locationId: 'bookstore' } })
+    expect(run(corner, { type: 'back', now: T1 }).scene).toEqual({ name: 'location', locationId: 'bookstore' })
+    expect(run(s, { type: 'leaveEvent' }, { type: 'openBookReplay', bookId: 'book_001' }).scene.name).not.toBe('bookReplay')
+    const atHomeAfter = run(done, { type: 'backToMap', now: T1 }, { type: 'goToLocation', locationId: 'home', now: T1 })
+    expect(run(atHomeAfter, { type: 'openBookReplay', bookId: 'book_001' })).toBe(atHomeAfter)
+
+    // 遊び直しで読み終えても、経験値は付けない
+    let again = run(done, { type: 'startEvent', eventId: 'event_022', now: T1 })
+    expect(again.run?.replay).toBe(true)
+    while (again.run !== null && again.run.step < bookIndex) again = completeCurrentStep(again)
+    const reread = reducer(again, { type: 'bookDone', now: T1 })
+    expect(reread.save?.stats.xp).toBe(done.save?.stats.xp)
+    expect(reread.save?.progress.booksRead).toEqual(done.save?.progress.booksRead)
   })
 
   it('「覚える」で見かけた単語に入れ、翌日から復習に出す。覚えた単語・2回目は変えない', () => {

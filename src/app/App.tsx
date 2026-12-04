@@ -28,6 +28,7 @@ import { ReviewPage } from '../pages/study/ReviewPage'
 import { StudyPage } from '../pages/study/StudyPage'
 import { AlbumPage } from '../pages/AlbumPage'
 import { OrderPage } from '../pages/OrderPage'
+import { BookReplayPage } from '../pages/BookReplayPage'
 import { StoryReplayPage } from '../pages/StoryReplayPage'
 import { setBgm } from '../audio/bgm'
 import { cgImage, content } from '../data'
@@ -91,6 +92,8 @@ function SceneView({ scene }: { scene: Scene }) {
       return <AlbumPage />
     case 'storyReplay':
       return <StoryReplayPage storyId={scene.storyId} />
+    case 'bookReplay':
+      return <BookReplayPage bookId={scene.bookId} />
     case 'order':
       return <OrderPage orderId={scene.orderId} />
     case 'saveError':
@@ -107,6 +110,7 @@ function sceneKey(scene: Scene): string {
   if (scene.name === 'conversationReplay') return `${scene.name}:${scene.conversationId}`
   if (scene.name === 'earSet') return `${scene.name}:${scene.setId ?? 'mix'}`
   if (scene.name === 'storyReplay') return `${scene.name}:${scene.storyId}`
+  if (scene.name === 'bookReplay') return `${scene.name}:${scene.bookId}`
   if (scene.name === 'order') return `${scene.name}:${scene.orderId}`
   return scene.name
 }

@@ -35,6 +35,7 @@ export function updatePoint(scene: Scene): UpdatePoint {
     case 'earSet':
     case 'conversationReplay':
     case 'storyReplay':
+    case 'bookReplay':
     case 'order':
       return 'busy'
   }

@@ -32,6 +32,10 @@ export interface AssetConfig {
   map: { file: string } | null
   /** おはなしの一枚絵（id は一枚絵のキー。元の画像は cg_キー） */
   cg: { id: string; file: string }[]
+  /** 絵本の絵（id は絵本のページの image のキー。元の画像は book_キー。横長 4:3） */
+  books: { id: string; file: string }[]
+  /** 絵本の絵の幅（px） */
+  bookWidth: number
   /** 枠線で囲んだマスを並べた画像（メニューの品物・説明の図）。左上から行ごとの順に keys のキーで切り出す */
   cellSheets: CellSheetConfig[]
   /** メニューの品物の絵の大きさ（正方形の1辺、px） */
@@ -215,6 +219,7 @@ export function parseAssetConfig(raw: unknown): AssetConfig {
     }
   }
   const cg = raw['cg'] === undefined ? [] : list(raw, 'cg').map((b, i) => ({ id: str(b, 'id', `cg[${i}]`), file: str(b, 'file', `cg[${i}]`) }))
+  const books = raw['books'] === undefined ? [] : list(raw, 'books').map((b, i) => ({ id: str(b, 'id', `books[${i}]`), file: str(b, 'file', `books[${i}]`) }))
   const cellSheets = (raw['cellSheets'] === undefined ? [] : list(raw, 'cellSheets')).map((s, i): CellSheetConfig => {
     const where = `cellSheets[${i}]`
     const kind = s['kind']
@@ -242,6 +247,8 @@ export function parseAssetConfig(raw: unknown): AssetConfig {
     backgrounds,
     map,
     cg,
+    books,
+    bookWidth: books.length === 0 && raw['bookWidth'] === undefined ? 1200 : posInt(raw, 'bookWidth'),
     cellSheets,
     menuSize: posInt(raw, 'menuSize'),
     figureWidth: posInt(raw, 'figureWidth'),

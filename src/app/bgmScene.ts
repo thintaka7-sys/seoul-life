@@ -47,6 +47,9 @@ export function bgmFor(scene: Scene, override: BgmId | 'none' | null = null): Bg
     case 'conversationReplay':
     case 'order':
       return { track: locationTrack(scene.locationId), level: 1 }
+    case 'bookReplay':
+      // 絵本を読む画面（イベントの book の段階では、StoryStep と同じく override で book にする）
+      return { track: 'book', level: 1 }
     case 'storyReplay':
       if (override === 'none') return { track: null, level: 1 }
       if (override !== null) return { track: override, level: 1 }

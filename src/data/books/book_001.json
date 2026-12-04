@@ -1,0 +1,748 @@
+[
+  {
+    "id": "book_001",
+    "chapter": 6,
+    "titleJa": "桃太郎",
+    "location": "bookstore",
+    "title": {
+      "korean": "모모타로",
+      "pronunciation": "モモタロ",
+      "japanese": "桃太郎"
+    },
+    "cover": "momotaro_1",
+    "pages": [
+      {
+        "image": "momotaro_1",
+        "lines": [
+          {
+            "korean": "옛날 옛날, 어느 마을에 할아버지와 할머니가 살았어요.",
+            "pronunciation": "イェンナル イェンナル オヌ マウレ ハラボジワ ハルモニガ サラッソヨ",
+            "japanese": "むかしむかし、ある村に、おじいさんとおばあさんが住んでいました。",
+            "glosses": [
+              {
+                "text": "옛날",
+                "pronunciation": "イェンナル",
+                "japanese": "昔",
+                "noteJa": "[옌날]。パッチム ㅅ が、ㄴ の前で ㄴ の音になる"
+              },
+              {
+                "text": "어느 마을에",
+                "pronunciation": "オヌ マウレ",
+                "japanese": "ある村に",
+                "noteJa": "어느（ある）＋마을（村）＋에（〜に）"
+              },
+              {
+                "text": "할아버지와",
+                "pronunciation": "ハラボジワ",
+                "japanese": "おじいさんと",
+                "noteJa": "할아버지（おじいさん）＋와（〜と）"
+              },
+              {
+                "text": "할머니가",
+                "pronunciation": "ハルモニガ",
+                "japanese": "おばあさんが"
+              },
+              {
+                "text": "살았어요",
+                "pronunciation": "サラッソヨ",
+                "japanese": "住んでいました",
+                "noteJa": "살다（住む）の過去の形（過去の形は第10章）"
+              }
+            ]
+          },
+          {
+            "korean": "어느 날, 할머니가 강에서 빨래를 했어요.",
+            "pronunciation": "オヌ ナル ハルモニガ ガンエソ ッパルレルル ヘッソヨ",
+            "japanese": "ある日、おばあさんが川で洗濯をしていました。",
+            "glosses": [
+              {
+                "text": "어느 날",
+                "pronunciation": "オヌ ナル",
+                "japanese": "ある日"
+              },
+              {
+                "text": "할머니가",
+                "pronunciation": "ハルモニガ",
+                "japanese": "おばあさんが"
+              },
+              {
+                "text": "강에서",
+                "pronunciation": "カンエソ",
+                "japanese": "川で",
+                "noteJa": "강（川）＋에서（〜で）"
+              },
+              {
+                "text": "빨래를 했어요",
+                "pronunciation": "ッパルレルル ヘッソヨ",
+                "japanese": "洗濯をしました",
+                "noteJa": "빨래（洗濯）＋를＋했어요（しました。하다 の過去の形）"
+              }
+            ]
+          },
+          {
+            "korean": "그때, 커다란 복숭아가 둥둥 떠내려왔어요.",
+            "pronunciation": "クッテ コダラン ボクスンアガ ドゥンドゥン ットネリョワッソヨ",
+            "japanese": "そのとき、大きな大きな桃が、どんぶらこと流れてきました。",
+            "glosses": [
+              {
+                "text": "그때",
+                "pronunciation": "クッテ",
+                "japanese": "そのとき"
+              },
+              {
+                "text": "커다란",
+                "pronunciation": "コダラン",
+                "japanese": "とても大きな"
+              },
+              {
+                "text": "복숭아가",
+                "pronunciation": "ポクスンアガ",
+                "japanese": "桃が",
+                "noteJa": "복숭아（桃）＋가。[복쑹아]"
+              },
+              {
+                "text": "둥둥",
+                "pronunciation": "トゥンドゥン",
+                "japanese": "ぷかぷか",
+                "noteJa": "水に浮かんで流れるようす。日本の「どんぶらこ」にあたる"
+              },
+              {
+                "text": "떠내려왔어요",
+                "pronunciation": "ットネリョワッソヨ",
+                "japanese": "流れてきました"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "image": "momotaro_2",
+        "lines": [
+          {
+            "korean": "할머니는 복숭아를 집에 가져왔어요.",
+            "pronunciation": "ハルモニヌン ボクスンアルル ジベ ガジョワッソヨ",
+            "japanese": "おばあさんは、桃を家に持って帰りました。",
+            "glosses": [
+              {
+                "text": "할머니는",
+                "pronunciation": "ハルモニヌン",
+                "japanese": "おばあさんは"
+              },
+              {
+                "text": "복숭아를",
+                "pronunciation": "ポクスンアルル",
+                "japanese": "桃を",
+                "noteJa": "복숭아（桃）＋를。[복쑹아]"
+              },
+              {
+                "text": "집에",
+                "vocab": "vocab_009",
+                "noteJa": "집（家）＋에（〜に）"
+              },
+              {
+                "text": "가져왔어요",
+                "pronunciation": "カジョワッソヨ",
+                "japanese": "持ってきました",
+                "noteJa": "가져오다（持ってくる）の過去の形"
+              }
+            ]
+          },
+          {
+            "korean": "복숭아를 자르자, 안에서 아기가 나왔어요!",
+            "pronunciation": "ポクスンアルル ジャルジャ アネソ アギガ ナワッソヨ",
+            "japanese": "桃を切ると、中から赤ちゃんが出てきました！",
+            "glosses": [
+              {
+                "text": "복숭아를",
+                "pronunciation": "ポクスンアルル",
+                "japanese": "桃を",
+                "noteJa": "복숭아（桃）＋를。[복쑹아]"
+              },
+              {
+                "text": "자르자",
+                "pronunciation": "チャルジャ",
+                "japanese": "切ると",
+                "noteJa": "자르다（切る）＋자（〜すると）"
+              },
+              {
+                "text": "안에서",
+                "vocab": "vocab_158",
+                "noteJa": "안（中）＋에서（〜から）"
+              },
+              {
+                "text": "아기가",
+                "pronunciation": "アギガ",
+                "japanese": "赤ちゃんが",
+                "noteJa": "아기（赤ちゃん）＋가"
+              },
+              {
+                "text": "나왔어요",
+                "pronunciation": "ナワッソヨ",
+                "japanese": "出てきました",
+                "noteJa": "나오다（出てくる）の過去の形"
+              }
+            ]
+          },
+          {
+            "korean": "두 사람은 아기를 모모타로라고 불렀어요.",
+            "pronunciation": "トゥ サラムン アギルル モモタロラゴ ブルロッソヨ",
+            "japanese": "ふたりは、赤ちゃんを「桃太郎」と呼びました。",
+            "glosses": [
+              {
+                "text": "두 사람은",
+                "pronunciation": "トゥ サラムン",
+                "japanese": "ふたりは",
+                "noteJa": "두（2つの）＋사람（人）＋은"
+              },
+              {
+                "text": "아기를",
+                "pronunciation": "アギルル",
+                "japanese": "赤ちゃんを"
+              },
+              {
+                "text": "모모타로라고",
+                "pronunciation": "モモタロラゴ",
+                "japanese": "桃太郎と",
+                "noteJa": "모모（日本語の「桃」）＋타로（太郎）＋라고（〜と）"
+              },
+              {
+                "text": "불렀어요",
+                "pronunciation": "プルロッソヨ",
+                "japanese": "呼びました",
+                "noteJa": "부르다（呼ぶ）の過去の形"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "image": "momotaro_3",
+        "lines": [
+          {
+            "korean": "모모타로는 튼튼하게 자랐어요.",
+            "pronunciation": "モモタロヌン トゥントゥナゲ ジャラッソヨ",
+            "japanese": "桃太郎は、じょうぶに大きくなりました。",
+            "glosses": [
+              {
+                "text": "튼튼하게",
+                "pronunciation": "トゥントゥナゲ",
+                "japanese": "じょうぶに",
+                "noteJa": "ㄴ のあとの ㅎ が弱くなって「トゥントゥナゲ」"
+              },
+              {
+                "text": "자랐어요",
+                "pronunciation": "チャラッソヨ",
+                "japanese": "大きくなりました",
+                "noteJa": "자라다（育つ）の過去の形"
+              }
+            ]
+          },
+          {
+            "korean": "그 무렵, 오니들이 마을의 보물을 가져갔어요.",
+            "pronunciation": "ク ムリョプ オニドゥリ マウレ ボムルル ガジョガッソヨ",
+            "japanese": "そのころ、鬼たちが、村の宝物を持っていってしまいました。",
+            "glosses": [
+              {
+                "text": "그 무렵",
+                "pronunciation": "ク ムリョプ",
+                "japanese": "そのころ"
+              },
+              {
+                "text": "오니들이",
+                "pronunciation": "オニドゥリ",
+                "japanese": "鬼たちが",
+                "noteJa": "오니（日本の昔話の鬼）＋들（〜たち）＋이。韓国の 도깨비 とは別のもの"
+              },
+              {
+                "text": "마을의 보물을",
+                "pronunciation": "マウレ ボムルル",
+                "japanese": "村の宝物を",
+                "noteJa": "마을（村）＋의（〜の）＋보물（宝物）＋을。だれのものかをはっきり言うときは 의 を使う（位置の言葉の前では、ふつう使わない）。助詞の 의 は「エ」と発音"
+              },
+              {
+                "text": "가져갔어요",
+                "pronunciation": "カジョガッソヨ",
+                "japanese": "持っていきました",
+                "noteJa": "가져가다（持っていく）の過去の形"
+              }
+            ]
+          },
+          {
+            "korean": "모모타로는 할머니가 만든 수수경단을 들고 오니 섬으로 떠났어요.",
+            "pronunciation": "モモタロヌン ハルモニガ マンドゥン ススギョンダヌル ドゥルゴ オニ ソムロ ットナッソヨ",
+            "japanese": "桃太郎は、おばあさんが作ったきびだんごを持って、鬼が島へ出かけました。",
+            "glosses": [
+              {
+                "text": "할머니가 만든",
+                "pronunciation": "ハルモニガ マンドゥン",
+                "japanese": "おばあさんが作った",
+                "noteJa": "만든 は 만들다（作る）の形"
+              },
+              {
+                "text": "수수경단을",
+                "pronunciation": "ススギョンダヌル",
+                "japanese": "きびだんごを",
+                "noteJa": "수수경단（きびだんご。수수 は、正確には「もろこし」）＋을"
+              },
+              {
+                "text": "들고",
+                "pronunciation": "トゥルゴ",
+                "japanese": "持って"
+              },
+              {
+                "text": "오니 섬으로",
+                "pronunciation": "オニ ソムロ",
+                "japanese": "鬼が島へ",
+                "noteJa": "오니（鬼）＋섬（島）＋으로（〜へ）"
+              },
+              {
+                "text": "떠났어요",
+                "pronunciation": "ットナッソヨ",
+                "japanese": "出かけました",
+                "noteJa": "떠나다（出発する）の過去の形"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "image": "momotaro_4",
+        "lines": [
+          {
+            "korean": "길에서 개를 만났어요.",
+            "pronunciation": "キレソ ゲルル マンナッソヨ",
+            "japanese": "道で、犬に会いました。",
+            "glosses": [
+              {
+                "text": "길에서",
+                "vocab": "vocab_142",
+                "noteJa": "길（道）＋에서（〜で）"
+              },
+              {
+                "text": "개를 만났어요",
+                "pronunciation": "ケルル マンナッソヨ",
+                "japanese": "犬に会いました",
+                "noteJa": "개（犬）＋를＋만나다（会う）。「〜に会う」でも 를 を使う（つまずきリスト G03）。数え方の 개（〜個）とは別の言葉"
+              }
+            ]
+          },
+          {
+            "korean": "“모모타로 님, 어디 가요? 수수경단 하나 주세요!”",
+            "pronunciation": "モモタロ ニム オディ ガヨ ススギョンダン ハナ ジュセヨ",
+            "japanese": "「桃太郎さん、どこへ行くの？きびだんごを1つください！」",
+            "glosses": [
+              {
+                "text": "님",
+                "pronunciation": "ニム",
+                "japanese": "〜さま",
+                "noteJa": "名前に付けて、ていねいに呼ぶ"
+              },
+              {
+                "text": "가요",
+                "pronunciation": "カヨ",
+                "japanese": "行くの",
+                "noteJa": "가다（行く）の 해요 の形"
+              },
+              {
+                "text": "수수경단",
+                "pronunciation": "ススギョンダン",
+                "japanese": "きびだんご",
+                "noteJa": "수수（もろこし）＋경단（だんご）。韓国語の桃太郎の翻訳で使われることがある訳（きびは、正確には 기장）"
+              },
+              {
+                "text": "주세요",
+                "pronunciation": "チュセヨ",
+                "japanese": "ください"
+              }
+            ]
+          },
+          {
+            "korean": "개는 수수경단을 먹고 친구가 되었어요.",
+            "pronunciation": "ケヌン ススギョンダヌル モクコ チングガ ドェオッソヨ",
+            "japanese": "犬は、きびだんごを食べて、仲間になりました。",
+            "glosses": [
+              {
+                "text": "개는",
+                "pronunciation": "ケヌン",
+                "japanese": "犬は"
+              },
+              {
+                "text": "수수경단을",
+                "pronunciation": "ススギョンダヌル",
+                "japanese": "きびだんごを",
+                "noteJa": "수수경단（きびだんご。수수 は、正確には「もろこし」）＋을"
+              },
+              {
+                "text": "먹고",
+                "pronunciation": "モクコ",
+                "japanese": "食べて",
+                "noteJa": "먹다（食べる）＋고（〜して）。[먹꼬]"
+              },
+              {
+                "text": "친구가 되었어요",
+                "pronunciation": "チングガ ドェオッソヨ",
+                "japanese": "仲間になりました",
+                "noteJa": "친구（友だち）＋가 되다（〜になる）"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "image": "momotaro_5",
+        "lines": [
+          {
+            "korean": "숲에서는 원숭이와 꿩도 만났어요.",
+            "pronunciation": "スペソヌン ウォンスンイワ ックォンド マンナッソヨ",
+            "japanese": "森では、さるときじにも会いました。",
+            "glosses": [
+              {
+                "text": "숲에서는",
+                "pronunciation": "スペソヌン",
+                "japanese": "森では",
+                "noteJa": "숲（森）＋에서（〜で）＋는（〜は）"
+              },
+              {
+                "text": "원숭이와",
+                "pronunciation": "ウォンスンイワ",
+                "japanese": "さると"
+              },
+              {
+                "text": "꿩도",
+                "pronunciation": "ックォンド",
+                "japanese": "きじも",
+                "noteJa": "꿩（きじ）＋도（〜も）"
+              },
+              {
+                "text": "만났어요",
+                "pronunciation": "マンナッソヨ",
+                "japanese": "会いました"
+              }
+            ]
+          },
+          {
+            "korean": "“우리도 수수경단 하나 주세요!”",
+            "pronunciation": "ウリド ススギョンダン ハナ ジュセヨ",
+            "japanese": "「わたしたちにも、きびだんごを1つください！」",
+            "glosses": [
+              {
+                "text": "우리도",
+                "vocab": "vocab_125",
+                "noteJa": "우리（私たち）＋도（〜も）"
+              },
+              {
+                "text": "수수경단",
+                "pronunciation": "ススギョンダン",
+                "japanese": "きびだんご",
+                "noteJa": "수수（もろこし）＋경단（だんご）。韓国語の桃太郎の翻訳で使われることがある訳（きびは、正確には 기장）"
+              },
+              {
+                "text": "주세요",
+                "pronunciation": "チュセヨ",
+                "japanese": "ください"
+              }
+            ]
+          },
+          {
+            "korean": "이렇게 모두 함께 오니 섬으로 갔어요.",
+            "pronunciation": "イロケ モドゥ ハムッケ オニ ソムロ ガッソヨ",
+            "japanese": "こうして、みんなで一緒に、鬼が島へ向かいました。",
+            "glosses": [
+              {
+                "text": "이렇게",
+                "pronunciation": "イロケ",
+                "japanese": "こうして"
+              },
+              {
+                "text": "모두",
+                "pronunciation": "モドゥ",
+                "japanese": "みんな・全部"
+              },
+              {
+                "text": "함께",
+                "pronunciation": "ハムッケ",
+                "japanese": "一緒に",
+                "noteJa": "같이（一緒に）と同じ意味。모두 함께 で「みんな一緒に」"
+              },
+              {
+                "text": "오니 섬으로",
+                "pronunciation": "オニ ソムロ",
+                "japanese": "鬼が島へ",
+                "noteJa": "오니（鬼）＋섬（島）＋으로（〜へ）"
+              },
+              {
+                "text": "갔어요",
+                "pronunciation": "カッソヨ",
+                "japanese": "行きました",
+                "noteJa": "가다（行く）の過去の形"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "image": "momotaro_6",
+        "lines": [
+          {
+            "korean": "모두 배를 타고 바다를 건넜어요.",
+            "pronunciation": "モドゥ ベルル タゴ バダルル ゴンノッソヨ",
+            "japanese": "みんなで舟に乗って、海をわたりました。",
+            "glosses": [
+              {
+                "text": "모두",
+                "pronunciation": "モドゥ",
+                "japanese": "みんな・全部"
+              },
+              {
+                "text": "배를 타고",
+                "pronunciation": "ペルル タゴ",
+                "japanese": "舟に乗って",
+                "noteJa": "배（舟）＋를＋타다（乗る）。「〜に乗る」でも 를 を使う（つまずきリスト G03）"
+              },
+              {
+                "text": "바다를",
+                "pronunciation": "パダルル",
+                "japanese": "海を"
+              },
+              {
+                "text": "건넜어요",
+                "pronunciation": "コンノッソヨ",
+                "japanese": "わたりました",
+                "noteJa": "건너다（渡る）の過去の形。건너편（向かい側）の 건너"
+              }
+            ]
+          },
+          {
+            "korean": "꿩은 하늘에서 길을 알려 주었어요.",
+            "pronunciation": "ックォンウン ハヌレソ ギルル アルリョ ジュオッソヨ",
+            "japanese": "きじは、空から道を教えてくれました。",
+            "glosses": [
+              {
+                "text": "꿩은",
+                "pronunciation": "ックォンウン",
+                "japanese": "きじは"
+              },
+              {
+                "text": "하늘에서",
+                "pronunciation": "ハヌレソ",
+                "japanese": "空から",
+                "noteJa": "하늘（空）＋에서（〜から）"
+              },
+              {
+                "text": "길을",
+                "vocab": "vocab_142",
+                "noteJa": "길（道）＋을"
+              },
+              {
+                "text": "알려 주었어요",
+                "pronunciation": "アルリョ ジュオッソヨ",
+                "japanese": "教えてくれました"
+              }
+            ]
+          },
+          {
+            "korean": "드디어 오니 섬이 보였어요!",
+            "pronunciation": "トゥディオ オニ ソミ ボヨッソヨ",
+            "japanese": "とうとう、鬼が島が見えてきました！",
+            "glosses": [
+              {
+                "text": "드디어",
+                "pronunciation": "トゥディオ",
+                "japanese": "とうとう"
+              },
+              {
+                "text": "섬이",
+                "pronunciation": "ソミ",
+                "japanese": "島が"
+              },
+              {
+                "text": "보였어요",
+                "pronunciation": "ポヨッソヨ",
+                "japanese": "見えました"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "image": "momotaro_7",
+        "lines": [
+          {
+            "korean": "오니들은 모모타로와 친구들을 보고 깜짝 놀랐어요.",
+            "pronunciation": "オニドゥルン モモタロワ チングドゥルル ボゴ ッカムッチャク ノルラッソヨ",
+            "japanese": "鬼たちは、桃太郎と仲間たちを見て、びっくりしました。",
+            "glosses": [
+              {
+                "text": "오니들은",
+                "pronunciation": "オニドゥルン",
+                "japanese": "鬼たちは"
+              },
+              {
+                "text": "친구들을",
+                "vocab": "vocab_049",
+                "noteJa": "친구（友だち・仲間）＋들（〜たち）＋을"
+              },
+              {
+                "text": "보고",
+                "pronunciation": "ポゴ",
+                "japanese": "見て"
+              },
+              {
+                "text": "깜짝 놀랐어요",
+                "pronunciation": "ッカムッチャク ノルラッソヨ",
+                "japanese": "びっくりしました"
+              }
+            ]
+          },
+          {
+            "korean": "“죄송합니다! 이제 나쁜 일은 안 할게요!”",
+            "pronunciation": "チェソンハムニダ イジェ ナップン イルン アン ハルッケヨ",
+            "japanese": "「ごめんなさい！もう悪いことはしません！」",
+            "glosses": [
+              {
+                "text": "이제",
+                "pronunciation": "イジェ",
+                "japanese": "もう・これからは"
+              },
+              {
+                "text": "나쁜 일은",
+                "pronunciation": "ナップン イルン",
+                "japanese": "悪いことは",
+                "noteJa": "나쁜（悪い〜）＋일（こと）＋은"
+              },
+              {
+                "text": "안 할게요",
+                "pronunciation": "アン ハルッケヨ",
+                "japanese": "しません",
+                "noteJa": "안（〜ない）＋하다（する）＋ㄹ게요（〜します）"
+              }
+            ]
+          },
+          {
+            "korean": "모모타로는 오니들을 용서해 주었어요.",
+            "pronunciation": "モモタロヌン オニドゥルル ヨンソヘ ジュオッソヨ",
+            "japanese": "桃太郎は、鬼たちを許してあげました。",
+            "glosses": [
+              {
+                "text": "오니들을",
+                "pronunciation": "オニドゥルル",
+                "japanese": "鬼たちを"
+              },
+              {
+                "text": "용서해 주었어요",
+                "pronunciation": "ヨンソヘ ジュオッソヨ",
+                "japanese": "許してあげました",
+                "noteJa": "용서하다（許す）＋주다（〜してあげる）"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "image": "momotaro_8",
+        "lines": [
+          {
+            "korean": "오니들은 마을의 보물을 모두 돌려주었어요.",
+            "pronunciation": "オニドゥルン マウレ ボムルル モドゥ ドルリョジュオッソヨ",
+            "japanese": "鬼たちは、村の宝物を全部返しました。",
+            "glosses": [
+              {
+                "text": "오니들은",
+                "pronunciation": "オニドゥルン",
+                "japanese": "鬼たちは"
+              },
+              {
+                "text": "마을의 보물을",
+                "pronunciation": "マウレ ボムルル",
+                "japanese": "村の宝物を",
+                "noteJa": "마을（村）＋의（〜の）＋보물（宝物）＋을。だれのものかをはっきり言うときは 의 を使う（位置の言葉の前では、ふつう使わない）。助詞の 의 は「エ」と発音"
+              },
+              {
+                "text": "모두",
+                "pronunciation": "モドゥ",
+                "japanese": "みんな・全部"
+              },
+              {
+                "text": "돌려주었어요",
+                "pronunciation": "トルリョジュオッソヨ",
+                "japanese": "返しました",
+                "noteJa": "돌려주다（返す）の過去の形"
+              }
+            ]
+          },
+          {
+            "korean": "모모타로와 친구들은 보물을 싣고 마을로 돌아왔어요.",
+            "pronunciation": "モモタロワ チングドゥルン ボムルル シッコ マウルロ ドラワッソヨ",
+            "japanese": "桃太郎と仲間たちは、宝物を積んで、村へ帰ってきました。",
+            "glosses": [
+              {
+                "text": "친구들은",
+                "vocab": "vocab_049",
+                "noteJa": "친구（友だち・仲間）＋들（〜たち）＋은"
+              },
+              {
+                "text": "보물을",
+                "pronunciation": "ポムルル",
+                "japanese": "宝物を"
+              },
+              {
+                "text": "싣고",
+                "pronunciation": "シッコ",
+                "japanese": "積んで",
+                "noteJa": "싣다（積む）＋고。[싣꼬]"
+              },
+              {
+                "text": "마을로",
+                "pronunciation": "マウルロ",
+                "japanese": "村へ",
+                "noteJa": "마을（村）＋로（〜へ）。パッチム ㄹ なので 로"
+              },
+              {
+                "text": "돌아왔어요",
+                "pronunciation": "トラワッソヨ",
+                "japanese": "帰ってきました",
+                "noteJa": "돌아오다（帰ってくる）の過去の形"
+              }
+            ]
+          },
+          {
+            "korean": "할아버지와 할머니는 정말 기뻐했어요.",
+            "pronunciation": "ハラボジワ ハルモニヌン ジョンマル ギッポヘッソヨ",
+            "japanese": "おじいさんとおばあさんは、とても喜びました。",
+            "glosses": [
+              {
+                "text": "할아버지와",
+                "pronunciation": "ハラボジワ",
+                "japanese": "おじいさんと",
+                "noteJa": "할아버지（おじいさん）＋와（〜と）"
+              },
+              {
+                "text": "할머니는",
+                "pronunciation": "ハルモニヌン",
+                "japanese": "おばあさんは"
+              },
+              {
+                "text": "정말",
+                "pronunciation": "チョンマル",
+                "japanese": "本当に・とても"
+              },
+              {
+                "text": "기뻐했어요",
+                "pronunciation": "キッポヘッソヨ",
+                "japanese": "喜びました",
+                "noteJa": "기뻐하다（喜ぶ）の過去の形"
+              }
+            ]
+          },
+          {
+            "korean": "끝",
+            "pronunciation": "ックッ",
+            "japanese": "おしまい"
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-05）。第6章の絵本（GAME_SPEC 4-7）。韓国語は Claude が新しく書いた（既存の本や翻訳の文は使っていない）。昔話らしく過去の形（-았어요・-었어요）で書いた。絵は book_momotaro_1〜8（ART_GUIDE 4-10。1ページ目の絵が表紙を兼ねる）。鬼は、韓国の桃太郎では 도깨비 と訳されることもあるが、오니 と書いた：韓国の 도깨비 は、いたずら好きで人と遊ぶこともある精霊のような存在で、角と虎柄の腰巻きの姿は、日本の植民地時代に教科書に載った日本の鬼の絵から広まったと言われる（民俗学者 김종대 の説。国立民俗博物館も本来の 도깨비 の姿を伝える展示をしている）。このゲームの絵の鬼は日本の鬼なので、日本語の名前のまま 오니 にした。きびだんごは、韓国語の桃太郎の翻訳で使われることがある 수수경단 にした（수수 は厳密には「もろこし」で、きびは 기장。注釈でそう説明している）。戦う場面は書かず、鬼があやまって、村の宝物を返す話にした（計画 5-1）。会う（만나다）・乗る（타다）に 를 を使う例が出てくる（つまずきリスト G03。第8・9章で文法カードにする）／ChatGPT の確認で、남자 아기 → 아기、마을 보물 → 마을의 보물（持ち主をはっきり言うときは 의 を使う例として）、모두 같이 → 모두 함께、튼튼하게 の訳を「じょうぶに」、수수경단 の説明を「使われることがある訳」にした。꿩도 を濃音（ックォンット）にする案は、パッチム ㅇ のあとの助詞 도 は濃音にならない（[꿩도]）ので採らなかった。오니 の説明を韓国語の本文に入れる案は、注釈で説明しているので採らなかった／確認：ChatGPT（2026-12-05）"
+  }
+]

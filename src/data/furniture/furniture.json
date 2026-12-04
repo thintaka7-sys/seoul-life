@@ -289,5 +289,31 @@
     "vocab": "vocab_134",
     "reviewed": true,
     "notes": "教材側で作成（2026-12-02）。第5章で足す家具（Phase 5 の計画 5-3 の「写真立て」。場所2は壁なので、壁にかける額にした）。中の写真は、ハナがくれたコンの写真（park_003・story_015。主人公は描かないので、計画の「ハナとの写真」から変えた）。韓国語の名前は vocab_134（액자）。絵は fur_photo_frame・room_photo_frame（ART_GUIDE 4-8）／買わずにもらう家具：event_020（先生のふり返り「額に入れて、飾ろうかな」）を終えたときにもらう。もらう前も後もカタログには出ない（giftEvent。GAME_SPEC 6-3・CONTENT_FORMAT 29-2）／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "furniture_025",
+    "nameJa": "小さな勉強机",
+    "slot": "floor_left",
+    "price": 230,
+    "level": 6,
+    "milestone": null,
+    "afterEvent": "event_024",
+    "image": "desk",
+    "vocab": "vocab_162",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-05）。第6章で足す家具（Phase 5 の計画 5-3）。韓国語の名前は vocab_162（책상）。絵は fur_desk・room_desk（ART_GUIDE 4-8）。出るタイミング：event_024（先生のふり返り「ちゃんとした机があるといいな」）を終えてからカタログに並ぶ（afterEvent。GAME_SPEC 6-3・CONTENT_FORMAT 29-2）。値段・レベルは場所4のほかの家具（200〜400、Lv.2〜7）に合わせた／確認：ChatGPT（2026-12-05）"
+  },
+  {
+    "id": "furniture_026",
+    "nameJa": "地球儀",
+    "slot": "window",
+    "price": 280,
+    "level": 6,
+    "milestone": null,
+    "afterEvent": "event_022",
+    "image": "globe",
+    "vocab": "vocab_163",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-05）。第6章で足す家具（Phase 5 の計画 5-3）。韓国語の名前は vocab_163（지구본）。絵は fur_globe・room_globe（ART_GUIDE 4-8。東アジアが正面）。出るタイミング：event_022（日本の昔話を韓国語で読んだあと）を終えてからカタログに並ぶ（afterEvent）。値段・レベルは場所3のほかの家具（150〜300、Lv.1〜6）に合わせた／確認：ChatGPT（2026-12-05）"
   }
 ]

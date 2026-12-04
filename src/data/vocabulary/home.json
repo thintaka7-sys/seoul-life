@@ -278,5 +278,33 @@
     "exampleJapanese": "額に写真が入っています。",
     "reviewed": true,
     "notes": "教材側で作成（2026-12-02）。Phase 5 の家具の名前（furniture_024 写真の額）。액 のパッチム ㄱ のあとで、자 が濃音になる（[액짜]。ク のあとなので、表記ルールどおり ッ は付けない）／確認：ChatGPT（2026-12-04）"
+  },
+  {
+    "id": "vocab_162",
+    "korean": "책상",
+    "pronunciation": "チェクサン",
+    "japanese": "机",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "책상 위에 책이 있어요.",
+    "examplePronunciation": "チェクサン ウィエ チェギ イッソヨ",
+    "exampleJapanese": "机の上に本があります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-05）。Phase 5 の家具の名前（furniture_025 小さな勉強机）。책（本）＋상（台）。상 は ㄱ のあとで濃音になる（[책쌍]。ク のあとなので ッ は付けない）／確認：ChatGPT（2026-12-05）"
+  },
+  {
+    "id": "vocab_163",
+    "korean": "지구본",
+    "pronunciation": "チグボン",
+    "japanese": "地球儀",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "지구본에서 한국을 찾아요.",
+    "examplePronunciation": "チグボネソ ハンググル チャジャヨ",
+    "exampleJapanese": "地球儀で韓国を探します。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-05）。Phase 5 の家具の名前（furniture_026 地球儀）。漢字語で「地球本」と書く（본 は「模型・手本」の意味）。지구（地球）／確認：ChatGPT（2026-12-05）"
   }
 ]

@@ -1,0 +1,1016 @@
+[
+  {
+    "id": "home_009",
+    "chapter": 6,
+    "location": "home",
+    "character": "neighbor",
+    "turns": [
+      {
+        "task": "本屋がどこにあるか聞こう",
+        "lines": [
+          {
+            "speaker": "neighbor",
+            "korean": "어, 안녕하세요! 산책해요?",
+            "pronunciation": "オ アンニョンハセヨ サンチェケヨ",
+            "japanese": "あら、こんにちは！お散歩ですか？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "산책해요",
+                "vocab": "vocab_110",
+                "noteJa": "산책하다（散歩する）の 해요 の形。ここでは「〜しているんですか」とたずねる言い方"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "서점이 어디에 있어요?",
+            "pronunciation": "ソジョミ オディエ イッソヨ",
+            "japanese": "本屋はどこにありますか？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "서점이요? 역 앞에 있어요.",
+                "pronunciation": "ソジョミヨ ヨク アペ イッソヨ",
+                "japanese": "本屋ですか？駅の前にありますよ。",
+                "glosses": [
+                  {
+                    "text": "서점이요",
+                    "vocab": "vocab_136",
+                    "noteJa": "서점（本屋）＋이요。聞き返すときの言い方"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "서점이 뭐예요?",
+            "pronunciation": "ソジョミ ムォエヨ",
+            "japanese": "本屋は何ですか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "하하, 서점은 책 가게예요!",
+                "pronunciation": "ハハ ソジョムン チェク カゲエヨ",
+                "japanese": "あはは、本屋は本のお店ですよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "가게예요",
+                    "pronunciation": "カゲエヨ",
+                    "japanese": "お店です",
+                    "noteJa": "가게（店）＋예요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "서점이 누구예요?",
+            "pronunciation": "ソジョミ ヌグエヨ",
+            "japanese": "本屋は誰ですか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "하하, 서점은 사람이 아니에요!",
+                "pronunciation": "ハハ ソジョムン サラミ アニエヨ",
+                "japanese": "あはは、本屋は人じゃありませんよ！",
+                "expression": "smile"
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "本屋はどこにありますか？",
+          "answers": [
+            "서점이 어디에 있어요?",
+            "서점은 어디에 있어요?",
+            "서점이 어디 있어요?",
+            "서점은 어디 있어요?",
+            "서점 어디에 있어요?",
+            "서점 어디 있어요?",
+            "서점이 어디예요?",
+            "서점은 어디예요?",
+            "서점 어디예요?",
+            "이 근처에 서점이 있어요?",
+            "근처에 서점 있어요?"
+          ]
+        }
+      },
+      {
+        "task": "「駅の前ですか？」と確かめよう",
+        "lines": [
+          {
+            "speaker": "neighbor",
+            "korean": "여기서 조금 멀어요.",
+            "pronunciation": "ヨギソ ジョグム モロヨ",
+            "japanese": "ここからだと、少し遠いですよ。",
+            "glosses": [
+              {
+                "text": "여기서",
+                "pronunciation": "ヨギソ",
+                "japanese": "ここから",
+                "noteJa": "여기（ここ）＋서（〜から）。여기에서 の縮んだ形"
+              },
+              {
+                "text": "조금",
+                "pronunciation": "チョグム",
+                "japanese": "少し"
+              },
+              {
+                "text": "멀어요",
+                "pronunciation": "モロヨ",
+                "japanese": "遠いです"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "역 앞이요?",
+            "pronunciation": "ヨク アピヨ",
+            "japanese": "駅の前ですか？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "네, 역 바로 앞이에요.",
+                "pronunciation": "ネ ヨク パロ アピエヨ",
+                "japanese": "ええ、駅のすぐ前です。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "바로",
+                    "pronunciation": "パロ",
+                    "japanese": "すぐ"
+                  },
+                  {
+                    "text": "앞이에요",
+                    "vocab": "vocab_139",
+                    "noteJa": "앞（前）＋이에요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "역 뒤요?",
+            "pronunciation": "ヨク トゥィヨ",
+            "japanese": "駅の後ろですか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "아니요, 뒤가 아니에요.",
+                "pronunciation": "アニヨ トゥィガ アニエヨ",
+                "japanese": "いいえ、後ろじゃありませんよ。",
+                "glosses": [
+                  {
+                    "text": "뒤가",
+                    "vocab": "vocab_140",
+                    "noteJa": "뒤（後ろ）＋가。〇〇이／가 아니에요 で「〇〇ではありません」"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "역 옆이요?",
+            "pronunciation": "ヨク ヨピヨ",
+            "japanese": "駅の横ですか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "아니요, 옆이 아니에요.",
+                "pronunciation": "アニヨ ヨピ アニエヨ",
+                "japanese": "いいえ、横じゃありませんよ。",
+                "glosses": [
+                  {
+                    "text": "옆이",
+                    "vocab": "vocab_141",
+                    "noteJa": "옆（横）＋이"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "駅の前ですか？",
+          "answers": [
+            "역 앞이요?",
+            "역 앞이에요?",
+            "역 앞에 있어요?",
+            "역 앞에요?",
+            "서점은 역 앞에 있어요?",
+            "역 앞에 서점이 있어요?",
+            "역 앞?"
+          ]
+        }
+      },
+      {
+        "task": "お礼を言おう",
+        "lines": [
+          {
+            "speaker": "neighbor",
+            "korean": "제가 메모해 드릴게요!",
+            "pronunciation": "チェガ メモヘ ドゥリルッケヨ",
+            "japanese": "道順を、メモに書いてさしあげますね！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "제가",
+                "pronunciation": "チェガ",
+                "japanese": "私が",
+                "noteJa": "저（私）＋가 は 제가 になる"
+              },
+              {
+                "text": "메모해 드릴게요",
+                "pronunciation": "メモヘ ドゥリルッケヨ",
+                "japanese": "メモしてさしあげますね",
+                "noteJa": "메모하다（メモする）＋드리다（〜してさしあげる。주다 のていねいな言い方）＋ㄹ게요"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "감사합니다!",
+            "pronunciation": "カムサハムニダ",
+            "japanese": "ありがとうございます！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "아니에요. 조심히 다녀오세요!",
+                "pronunciation": "アニエヨ チョシミ ダニョオセヨ",
+                "japanese": "いえいえ。気をつけて、いってらっしゃい！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "아니에요",
+                    "pronunciation": "アニエヨ",
+                    "japanese": "いえいえ",
+                    "noteJa": "お礼を言われたときの「どういたしまして」。천만에요 より、ふだんよく使う"
+                  },
+                  {
+                    "text": "조심히",
+                    "pronunciation": "チョシミ",
+                    "japanese": "気をつけて"
+                  },
+                  {
+                    "text": "다녀오세요",
+                    "pronunciation": "タニョオセヨ",
+                    "japanese": "いってらっしゃい",
+                    "noteJa": "다녀오다（行ってくる）＋세요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "죄송합니다!",
+            "pronunciation": "チェソンハムニダ",
+            "japanese": "申し訳ありません！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "네? 왜요? 하하.",
+                "pronunciation": "ネ ウェヨ ハハ",
+                "japanese": "えっ？どうしてあやまるんですか？あはは。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "왜요",
+                    "pronunciation": "ウェヨ",
+                    "japanese": "どうしてですか"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "어서 오세요!",
+            "pronunciation": "オソ オセヨ",
+            "japanese": "いらっしゃいませ！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "하하, 여기는 가게가 아니에요!",
+                "pronunciation": "ハハ ヨギヌン ガゲガ アニエヨ",
+                "japanese": "あはは、ここはお店じゃありませんよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "가게가",
+                    "pronunciation": "カゲガ",
+                    "japanese": "お店が",
+                    "noteJa": "가게（店）＋가。〇〇이／가 아니에요 で「〇〇ではありません」"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "ありがとうございます！",
+          "answers": [
+            "감사합니다!",
+            "고맙습니다!",
+            "정말 감사합니다!",
+            "감사해요!",
+            "고마워요!",
+            "네, 감사합니다!"
+          ]
+        }
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-05）。第6章。お隣のスジンに本屋の場所を聞く（GAME_SPEC 2-3：スジンは道案内の担当）。〜에 있어요 と、앞・뒤・옆 の聞き分け。不正解へのスジンの反応は、正解を言わずにやさしく笑う（ハナと同じ扱い）／ChatGPT の確認で、줄게요 → 드릴게요（スジンは主人公に尊敬語もまぜる）、천만에요 → 아니에요（ふだんの言い方）に直した。往復3の 안녕히 계세요 は、スジンが残って主人公が立ち去る場面では正しいあいさつにもなるので、어서 오세요 に差しかえた。역 바로 の読みは、ク のあとの濃音に ッ を付けない決まりで ヨク パロ のまま／確認：ChatGPT（2026-12-05）"
+  },
+  {
+    "id": "bookstore_001",
+    "chapter": 6,
+    "location": "bookstore",
+    "character": "bookstore_clerk",
+    "turns": [
+      {
+        "task": "店員さんに声をかけよう",
+        "lines": [
+          {
+            "speaker": "bookstore_clerk",
+            "korean": "어서 오세요.",
+            "pronunciation": "オソ オセヨ",
+            "japanese": "いらっしゃいませ。"
+          }
+        ],
+        "choices": [
+          {
+            "korean": "저기요!",
+            "pronunciation": "チョギヨ",
+            "japanese": "すみません！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "bookstore_clerk",
+                "korean": "네, 뭐 찾으세요?",
+                "pronunciation": "ネ ムォ チャジュセヨ",
+                "japanese": "はい、何をお探しですか？",
+                "glosses": [
+                  {
+                    "text": "찾으세요",
+                    "vocab": "vocab_149",
+                    "noteJa": "찾다（探す）＋으세요。お店の人の「お探しですか」"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "안녕히 계세요!",
+            "pronunciation": "アンニョンヒ ゲセヨ",
+            "japanese": "さようなら。（その場に残る人に）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "bookstore_clerk",
+                "korean": "네? 벌써 가세요?",
+                "pronunciation": "ネ ポルッソ ガセヨ",
+                "japanese": "えっ？もうお帰りですか？",
+                "glosses": [
+                  {
+                    "text": "벌써",
+                    "pronunciation": "ポルッソ",
+                    "japanese": "もう"
+                  },
+                  {
+                    "text": "가세요",
+                    "vocab": "vocab_147",
+                    "noteJa": "가다（行く）＋세요。ここでは「お帰りになるんですか」とたずねる言い方"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "여기 있어요!",
+            "pronunciation": "ヨギ イッソヨ",
+            "japanese": "はい、どうぞ！（物を渡すとき）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "bookstore_clerk",
+                "korean": "네? 뭐가요?",
+                "pronunciation": "ネ ムォガヨ",
+                "japanese": "えっ？何がですか？",
+                "glosses": [
+                  {
+                    "text": "뭐가요",
+                    "pronunciation": "ムォガヨ",
+                    "japanese": "何がですか",
+                    "noteJa": "뭐（何）＋가＋요"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "すみません！（店員さんへの呼びかけ）",
+          "answers": [
+            "저기요!",
+            "실례합니다!",
+            "저기요, 실례합니다!",
+            "여기요!"
+          ]
+        }
+      },
+      {
+        "task": "韓国語の本がどこにあるか聞こう",
+        "choices": [
+          {
+            "korean": "한국어 책은 어디에 있어요?",
+            "pronunciation": "ハングゴ チェグン オディエ イッソヨ",
+            "japanese": "韓国語の本は、どこにありますか？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "bookstore_clerk",
+                "korean": "한국어 공부하세요? 그럼 그림책이 좋아요!",
+                "pronunciation": "ハングゴ ゴンブハセヨ クロム グリムチェギ ジョアヨ",
+                "japanese": "韓国語を勉強されているんですか？それなら、絵本がいいですよ！",
+                "glosses": [
+                  {
+                    "text": "공부하세요",
+                    "pronunciation": "コンブハセヨ",
+                    "japanese": "勉強されているんですか",
+                    "noteJa": "공부하다（勉強する）＋세요"
+                  },
+                  {
+                    "text": "그럼",
+                    "pronunciation": "クロム",
+                    "japanese": "それなら・じゃあ"
+                  },
+                  {
+                    "text": "그림책이",
+                    "vocab": "vocab_150",
+                    "noteJa": "그림책（絵本）＋이"
+                  }
+                ]
+              },
+              {
+                "speaker": "bookstore_clerk",
+                "korean": "그림책은 2층에 있어요.",
+                "pronunciation": "クリムチェグン イチュンエ イッソヨ",
+                "japanese": "絵本は2階にあります。",
+                "glosses": [
+                  {
+                    "text": "2층에",
+                    "vocab": "vocab_151",
+                    "noteJa": "2층（2階。이 층 と読む）＋에"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "한국어 책은 누구예요?",
+            "pronunciation": "ハングゴ チェグン ヌグエヨ",
+            "japanese": "韓国語の本は、誰ですか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "bookstore_clerk",
+                "korean": "네? 책은 사람이 아니에요.",
+                "pronunciation": "ネ チェグン サラミ アニエヨ",
+                "japanese": "えっ？本は人ではありませんよ。"
+              }
+            ]
+          },
+          {
+            "korean": "한국어 책은 얼마예요?",
+            "pronunciation": "ハングゴ チェグン オルマエヨ",
+            "japanese": "韓国語の本は、いくらですか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "bookstore_clerk",
+                "korean": "음, 책마다 달라요.",
+                "pronunciation": "ウム チェンマダ ダルラヨ",
+                "japanese": "うーん、本によって違いますね。",
+                "glosses": [
+                  {
+                    "text": "책마다",
+                    "vocab": "vocab_137",
+                    "noteJa": "책（本）＋마다（〜ごとに）。ㄱ が ㅁ の前で ㅇ の音に変わって「チェンマダ」"
+                  },
+                  {
+                    "text": "달라요",
+                    "pronunciation": "タルラヨ",
+                    "japanese": "違います"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "韓国語の本は、どこにありますか？",
+          "answers": [
+            "한국어 책은 어디에 있어요?",
+            "한국어 책 어디에 있어요?",
+            "한국어 책은 어디 있어요?",
+            "한국어 책 어디 있어요?",
+            "한국어 책이 어디에 있어요?",
+            "한국어 책은 어디예요?",
+            "한국어 책이 어디예요?",
+            "한국어 책 어디예요?"
+          ]
+        }
+      },
+      {
+        "task": "「2階ですか？」と確かめよう",
+        "choices": [
+          {
+            "korean": "2층이요?",
+            "pronunciation": "イチュンイヨ",
+            "japanese": "2階ですか？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "bookstore_clerk",
+                "korean": "네. 계단은 저기 왼쪽에 있어요.",
+                "pronunciation": "ネ ケダヌン ジョギ ウェンッチョゲ イッソヨ",
+                "japanese": "はい。階段は、あそこの左側にあります。"
+              }
+            ]
+          },
+          {
+            "korean": "2개요?",
+            "pronunciation": "トゥゲヨ",
+            "japanese": "2個ですか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "bookstore_clerk",
+                "korean": "아, 개수가 아니에요. 위층이요!",
+                "pronunciation": "ア ケッスガ アニエヨ ウィチュンイヨ",
+                "japanese": "あ、数のことじゃありませんよ。上の階です！",
+                "glosses": [
+                  {
+                    "text": "개수가",
+                    "pronunciation": "ケッスガ",
+                    "japanese": "数が",
+                    "noteJa": "개수（個数）＋가"
+                  },
+                  {
+                    "text": "위층이요",
+                    "vocab": "vocab_153",
+                    "noteJa": "위（上）＋층（階）＋이요。위층 で「上の階」"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "2잔이요?",
+            "pronunciation": "トゥジャニヨ",
+            "japanese": "2杯ですか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "bookstore_clerk",
+                "korean": "네? 여기는 카페가 아니에요!",
+                "pronunciation": "ネ ヨギヌン カペガ アニエヨ",
+                "japanese": "えっ？ここはカフェじゃありませんよ！"
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "2階ですか？",
+          "answers": [
+            "2층이요?",
+            "이 층이요?",
+            "2층이에요?",
+            "2층에 있어요?",
+            "그림책은 2층에 있어요?",
+            "2층요?"
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "speaker": "bookstore_clerk",
+            "korean": "천천히 보세요!",
+            "pronunciation": "チョンチョニ ボセヨ",
+            "japanese": "ごゆっくりどうぞ！",
+            "glosses": [
+              {
+                "text": "천천히",
+                "pronunciation": "チョンチョニ",
+                "japanese": "ゆっくり"
+              },
+              {
+                "text": "보세요",
+                "pronunciation": "ポセヨ",
+                "japanese": "ご覧ください",
+                "noteJa": "보다（見る）＋세요"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-05）。第6章。本屋の店員（名札だけの人物。ID bookstore_clerk は Claude Code に足してもらう）。저기요 で呼びかけ、場所を聞き、층 を数え方（개・잔）と区別する（つまずきリスト G09：층 は漢数詞）／ChatGPT の確認で、往復2の書く問題の正解から「どこにあるか」を聞いていない文（한국어 책을 찾아요.・한국어 책 있어요?）を外し、한국어 책이 어디예요? を足した／確認：ChatGPT（2026-12-05）"
+  },
+  {
+    "id": "bookstore_002",
+    "chapter": 6,
+    "location": "bookstore",
+    "character": "passerby",
+    "turns": [
+      {
+        "task": "通りかかった人に声をかけよう",
+        "lines": [
+          {
+            "speaker": "passerby",
+            "korean": "네, 지금 가요!",
+            "pronunciation": "ネ チグム ガヨ",
+            "japanese": "はい、今行きます！（電話で話しながら歩いてきた）",
+            "glosses": [
+              {
+                "text": "가요",
+                "pronunciation": "カヨ",
+                "japanese": "行きます",
+                "noteJa": "가다（行く）の 해요 の形"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "실례합니다.",
+            "pronunciation": "シルレハムニダ",
+            "japanese": "すみません。（失礼します）",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "passerby",
+                "korean": "네, 말씀하세요.",
+                "pronunciation": "ネ マルッスマセヨ",
+                "japanese": "はい、どうぞ。",
+                "glosses": [
+                  {
+                    "text": "말씀하세요",
+                    "pronunciation": "マルッスマセヨ",
+                    "japanese": "おっしゃってください",
+                    "noteJa": "말씀（お話）＋하세요。「どうぞ、話してください」というていねいな言い方"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "반가워요!",
+            "pronunciation": "パンガウォヨ",
+            "japanese": "お会いできてうれしいです！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "passerby",
+                "korean": "네? 아... 네, 반가워요...?",
+                "pronunciation": "ネ ア ネ パンガウォヨ",
+                "japanese": "えっ？あ…はい、はじめまして…？"
+              }
+            ]
+          },
+          {
+            "korean": "안녕히 가세요!",
+            "pronunciation": "アンニョンヒ ガセヨ",
+            "japanese": "さようなら。（去っていく人に）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "passerby",
+                "korean": "어... 네, 안녕히 가세요...?",
+                "pronunciation": "オ ネ アンニョンヒ ガセヨ",
+                "japanese": "え…はい、さようなら…？"
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "すみません。（知らない人への呼びかけ）",
+          "answers": [
+            "실례합니다.",
+            "저기요.",
+            "저기요, 실례합니다."
+          ]
+        }
+      },
+      {
+        "task": "駅がどこにあるか聞こう",
+        "choices": [
+          {
+            "korean": "역이 어디에 있어요?",
+            "pronunciation": "ヨギ オディエ イッソヨ",
+            "japanese": "駅はどこにありますか？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "passerby",
+                "korean": "역이요? 이 길로 쭉 가세요.",
+                "pronunciation": "ヨギヨ イ ギルロ ッチュク カセヨ",
+                "japanese": "駅ですか？この道を、まっすぐ行ってください。",
+                "glosses": [
+                  {
+                    "text": "역이요",
+                    "vocab": "vocab_138",
+                    "noteJa": "역（駅）＋이요。聞き返すときの言い方"
+                  }
+                ]
+              },
+              {
+                "speaker": "passerby",
+                "korean": "은행 건너편에 있어요.",
+                "pronunciation": "ウネン ゴンノピョネ イッソヨ",
+                "japanese": "銀行の向かい側にありますよ。"
+              }
+            ]
+          },
+          {
+            "korean": "역이 얼마예요?",
+            "pronunciation": "ヨギ オルマエヨ",
+            "japanese": "駅はいくらですか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "passerby",
+                "korean": "네? 역은 안 팔아요...",
+                "pronunciation": "ネ ヨグン アン パラヨ",
+                "japanese": "えっ？駅は売っていませんよ…",
+                "glosses": [
+                  {
+                    "text": "안 팔아요",
+                    "pronunciation": "アン パラヨ",
+                    "japanese": "売っていません",
+                    "noteJa": "안（〜ない）＋팔다（売る）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "역이 뭐예요?",
+            "pronunciation": "ヨギ ムォエヨ",
+            "japanese": "駅は何ですか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "passerby",
+                "korean": "역이요? 지하철 타는 곳이에요.",
+                "pronunciation": "ヨギヨ チハチョル タヌン ゴシエヨ",
+                "japanese": "駅ですか？地下鉄に乗る所ですよ。",
+                "glosses": [
+                  {
+                    "text": "역이요",
+                    "vocab": "vocab_138",
+                    "noteJa": "역（駅）＋이요"
+                  },
+                  {
+                    "text": "지하철",
+                    "pronunciation": "チハチョル",
+                    "japanese": "地下鉄"
+                  },
+                  {
+                    "text": "타는 곳이에요",
+                    "pronunciation": "タヌン ゴシエヨ",
+                    "japanese": "乗る所です",
+                    "noteJa": "타다（乗る）＋는（〜する）＋곳（所）＋이에요"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "駅はどこにありますか？",
+          "answers": [
+            "역이 어디에 있어요?",
+            "역은 어디에 있어요?",
+            "역이 어디 있어요?",
+            "역은 어디 있어요?",
+            "역 어디에 있어요?",
+            "역 어디 있어요?",
+            "역이 어디예요?",
+            "역은 어디예요?",
+            "역 어디예요?",
+            "지하철역이 어디에 있어요?",
+            "지하철역은 어디예요?"
+          ]
+        }
+      },
+      {
+        "task": "「銀行の向かい側ですか？」と確かめよう",
+        "choices": [
+          {
+            "korean": "은행 건너편이요?",
+            "pronunciation": "ウネン ゴンノピョニヨ",
+            "japanese": "銀行の向かい側ですか？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "passerby",
+                "korean": "네, 맞아요. 3번 출구가 보일 거예요.",
+                "pronunciation": "ネ マジャヨ サムボン チュルグガ ボイル ッコエヨ",
+                "japanese": "はい、そうです。3番出口が見えるはずですよ。",
+                "glosses": [
+                  {
+                    "text": "맞아요",
+                    "pronunciation": "マジャヨ",
+                    "japanese": "そうです・合っています"
+                  },
+                  {
+                    "text": "3번",
+                    "vocab": "vocab_161",
+                    "noteJa": "3번（3番。삼 번 と読む）"
+                  },
+                  {
+                    "text": "출구가",
+                    "vocab": "vocab_160",
+                    "noteJa": "출구（出口）＋가"
+                  },
+                  {
+                    "text": "보일 거예요",
+                    "pronunciation": "ポイル ッコエヨ",
+                    "japanese": "見えるはずです"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "은행 옆이요?",
+            "pronunciation": "ウネン ヨピヨ",
+            "japanese": "銀行の横ですか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "passerby",
+                "korean": "아니요, 옆이 아니에요.",
+                "pronunciation": "アニヨ ヨピ アニエヨ",
+                "japanese": "いいえ、横じゃありません。",
+                "glosses": [
+                  {
+                    "text": "옆이",
+                    "vocab": "vocab_141",
+                    "noteJa": "옆（横）＋이"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "은행 안이요?",
+            "pronunciation": "ウネン アニヨ",
+            "japanese": "銀行の中ですか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "passerby",
+                "korean": "하하, 아니요. 안이 아니에요.",
+                "pronunciation": "ハハ アニヨ アニ アニエヨ",
+                "japanese": "あはは、いいえ。中じゃありません。",
+                "glosses": [
+                  {
+                    "text": "안이",
+                    "vocab": "vocab_158",
+                    "noteJa": "안（中）＋이"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "銀行の向かい側ですか？",
+          "answers": [
+            "은행 건너편이요?",
+            "은행 건너편이에요?",
+            "은행 건너편에 있어요?",
+            "역은 은행 건너편에 있어요?",
+            "건너편이요?",
+            "은행 건너편?"
+          ]
+        }
+      },
+      {
+        "task": "お礼を言おう",
+        "choices": [
+          {
+            "korean": "감사합니다!",
+            "pronunciation": "カムサハムニダ",
+            "japanese": "ありがとうございます！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "passerby",
+                "korean": "네, 조심히 가세요!",
+                "pronunciation": "ネ チョシミ ガセヨ",
+                "japanese": "いえいえ、気をつけて！",
+                "glosses": [
+                  {
+                    "text": "조심히",
+                    "pronunciation": "チョシミ",
+                    "japanese": "気をつけて"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "실례합니다!",
+            "pronunciation": "シルレハムニダ",
+            "japanese": "すみません！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "passerby",
+                "korean": "네? 또 질문 있어요?",
+                "pronunciation": "ネ ット ジルムン イッソヨ",
+                "japanese": "えっ？まだ何か質問がありますか？",
+                "glosses": [
+                  {
+                    "text": "또",
+                    "pronunciation": "ット",
+                    "japanese": "また"
+                  },
+                  {
+                    "text": "질문",
+                    "pronunciation": "チルムン",
+                    "japanese": "質問"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "안녕히 계세요!",
+            "pronunciation": "アンニョンヒ ゲセヨ",
+            "japanese": "さようなら。（その場に残る人に）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "passerby",
+                "korean": "하하, 저도 이제 가야 해요!",
+                "pronunciation": "ハハ チョド イジェ ガヤ ヘヨ",
+                "japanese": "あはは、私もそろそろ行かないと！",
+                "glosses": [
+                  {
+                    "text": "저도",
+                    "pronunciation": "チョド",
+                    "japanese": "私も"
+                  },
+                  {
+                    "text": "이제",
+                    "pronunciation": "イジェ",
+                    "japanese": "もう・そろそろ"
+                  },
+                  {
+                    "text": "가야 해요",
+                    "pronunciation": "カヤ ヘヨ",
+                    "japanese": "行かなければなりません",
+                    "noteJa": "가다（行く）＋야 해요（〜しなければなりません）。立ち去る人には 안녕히 가세요"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "ありがとうございます！",
+          "answers": [
+            "감사합니다!",
+            "고맙습니다!",
+            "정말 감사합니다!",
+            "감사해요!",
+            "고마워요!",
+            "네, 감사합니다!"
+          ]
+        }
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-05）。第6章。本屋の帰りに、通りかかった人に駅の場所を聞く（名札だけの人物。ID passerby は Claude Code に足してもらう）。道案内（쭉 가세요・건너편）を聞き取り、確かめる。3번 출구 は第8・9章の待ち合わせにつながる。イベント（本屋を出たところ）と同じ施設にするため、会話の場所は本屋（イベントの中では道の背景 street にする）／ChatGPT の確認で、往復1の書く問題の正解から 실례지만요.（ふつうは後ろに質問が続く）を外し、往復4の 안녕히 계세요 への反応を 저도 이제 가야 해요 に直した／確認：ChatGPT（2026-12-05）"
+  }
+]

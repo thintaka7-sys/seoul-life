@@ -48,6 +48,9 @@ import {
   type OrderCount,
   type OrderEnding,
   type OrderModifier,
+  type Book,
+  type BookPage,
+  type BookTitle,
   type Reading,
   type ReadingChoice,
   type FindPlace,
@@ -130,6 +133,8 @@ export interface ReferenceContext {
   /** 注文ID → 施設ID */
   orderLocations: ReadonlyMap<string, string>
   menus: ReadonlyMap<string, Menu>
+  /** 絵本ID → 施設ID */
+  bookLocations: ReadonlyMap<string, string>
 }
 
 export function emptyReferenceContext(): ReferenceContext {
@@ -146,6 +151,7 @@ export function emptyReferenceContext(): ReferenceContext {
     readingIds: new Set(),
     orderLocations: new Map(),
     menus: new Map(),
+    bookLocations: new Map(),
   }
 }
 
@@ -166,6 +172,7 @@ export type ContentKind =
   | 'readings'
   | 'menus'
   | 'orders'
+  | 'books'
 
 const MAX_CHAPTER = 10
 
@@ -1059,10 +1066,11 @@ const STEP_KEYS: Record<EventStep['type'], readonly string[]> = {
   listening: ['type'],
   chapterEnd: ['type', 'textJa'],
   hangulIntro: ['type'],
+  book: ['type', 'id'],
 }
 
-/** イベントの段階で使う教材のうち、1つのイベントでしか使えないもの（会話・おはなし・読み物・注文） */
-const SINGLE_USE_STEPS = ['conversation', 'story', 'reading', 'order'] as const
+/** イベントの段階で使う教材のうち、1つのイベントでしか使えないもの（会話・おはなし・読み物・注文・絵本） */
+const SINGLE_USE_STEPS = ['conversation', 'story', 'reading', 'order', 'book'] as const
 type SingleUseStep = Extract<EventStep, { type: (typeof SINGLE_USE_STEPS)[number] }>
 
 function isSingleUseStep(step: EventStep): step is SingleUseStep {
@@ -1142,6 +1150,20 @@ function parseStep(value: Obj, path: string, eventLocation: string | undefined, 
       }
       return { type, id }
     }
+    case 'book': {
+      const id = text(value, 'id', path, errs)
+      if (id === undefined) return undefined
+      const bookLocation = ctx.bookLocations.get(id)
+      if (bookLocation === undefined) {
+        errs.push({ path: joinPath(path, 'id'), message: `存在しない絵本のIDです：${id}` })
+        return undefined
+      }
+      if (eventLocation !== undefined && bookLocation !== eventLocation) {
+        errs.push({ path: joinPath(path, 'id'), message: `絵本 ${id} の施設（${bookLocation}）が、イベントの施設（${eventLocation}）と違います` })
+        return undefined
+      }
+      return { type, id }
+    }
     case 'listening':
     case 'hangulIntro':
       return { type }
@@ -1172,7 +1194,7 @@ function parseEvent(o: Obj, ctx: ReferenceContext, errs: FieldError[]): GameEven
   }
   const singleUse = steps.filter(isSingleUseStep).map((s) => s.id)
   if (new Set(singleUse).size !== singleUse.length) {
-    errs.push({ path: 'steps', message: '同じ会話・おはなし・読み物・注文を、1つのイベントの中で2回使っています' })
+    errs.push({ path: 'steps', message: '同じ会話・おはなし・読み物・注文・絵本を、1つのイベントの中で2回使っています' })
   }
   for (const type of ['listening', 'hangulIntro', 'chapterEnd'] as const) {
     if (steps.filter((s) => s.type === type).length > 1) errs.push({ path: 'steps', message: `${type} の段階は、1つのイベントに1つまでです` })
@@ -2071,6 +2093,57 @@ function parseReading(o: Obj, ctx: ReferenceContext, errs: FieldError[]): Readin
   return result
 }
 
+// ---------- 絵本（GAME_SPEC 4-7。CONTENT_FORMAT 30章） ----------
+
+const BOOK_KEYS = ['id', 'chapter', 'titleJa', 'location', 'title', 'cover', 'pages', 'reviewed', 'notes'] as const
+const BOOK_TITLE_KEYS = ['korean', 'pronunciation', 'japanese'] as const
+const BOOK_PAGE_KEYS = ['image', 'lines'] as const
+
+function parseBookTitle(o: Obj, errs: FieldError[]): BookTitle | undefined {
+  const value = o['title']
+  if (!isObj(value)) {
+    errs.push({ path: 'title', message: 'オブジェクト（{ "korean": …, "pronunciation": …, "japanese": … }）にしてください' })
+    return undefined
+  }
+  checkKnownKeys(value, BOOK_TITLE_KEYS, 'title', errs)
+  const korean = text(value, 'korean', 'title', errs)
+  const pronunciation = reading(value, 'pronunciation', 'title', errs, korean)
+  const japanese = text(value, 'japanese', 'title', errs)
+  if (korean === undefined || pronunciation === undefined || japanese === undefined) return undefined
+  return { korean, pronunciation, japanese }
+}
+
+/** 絵本。本文の1文は読み物と同じ形（読みの区切り・注釈の語句も同じように確かめる） */
+function parseBook(o: Obj, ctx: ReferenceContext, errs: FieldError[]): Book | undefined {
+  checkKnownKeys(o, BOOK_KEYS, '', errs)
+  const id = idField(o, ID_PATTERNS.book, 'book_001', errs)
+  const chapter = integer(o, 'chapter', '', errs, 1, MAX_CHAPTER)
+  const titleJa = japaneseText(o, 'titleJa', '', errs)
+  const location = reference(o, 'location', '', errs, ctx.locationIds, '施設ID')
+  const title = parseBookTitle(o, errs)
+  const cover = keyField(o, 'cover', '', errs)
+  const reviewed = bool(o, 'reviewed', '', errs)
+  const notes = optionalText(o, 'notes', '', errs)
+  const pages: BookPage[] = []
+  for (const { value, path } of objArray(o, 'pages', '', errs, 1) ?? []) {
+    checkKnownKeys(value, BOOK_PAGE_KEYS, path, errs)
+    const image = keyField(value, 'image', path, errs)
+    const lines: ReadingLine[] = []
+    for (const line of objArray(value, 'lines', path, errs, 1) ?? []) {
+      const parsed = parseReadingLine(line.value, line.path, ctx, errs)
+      if (parsed !== undefined) lines.push(parsed)
+    }
+    if (image !== undefined) pages.push({ image, lines })
+  }
+  const images = pages.map((p) => p.image)
+  if (new Set(images).size !== images.length) errs.push({ path: 'pages', message: '同じ絵を2つのページで使っています（ページごとに別の絵にしてください）' })
+  if (cover !== undefined && pages.length > 0 && !images.includes(cover)) errs.push({ path: 'cover', message: `表紙の絵（${cover}）を、どれかのページの絵（image）にしてください（ふつうは1ページ目）` })
+  if (errs.length > 0 || id === undefined || chapter === undefined || titleJa === undefined || location === undefined || title === undefined || cover === undefined || reviewed === undefined) return undefined
+  const book: Book = { id, chapter, titleJa, location, title, cover, pages, reviewed }
+  if (notes !== undefined) book.notes = notes
+  return book
+}
+
 // ---------- 章（GAME_SPEC 5章） ----------
 
 const CHAPTER_KEYS = ['chapter', 'titleJa', 'goalJa'] as const
@@ -2288,6 +2361,7 @@ const PARSERS = {
   readings: parseReading,
   menus: parseMenu,
   orders: parseOrder,
+  books: parseBook,
 } as const
 
 interface KindItem {
@@ -2307,6 +2381,7 @@ interface KindItem {
   readings: Reading
   menus: Menu
   orders: Order
+  books: Book
 }
 
 /** 1ファイル分を検証する。ファイル内の構造と参照だけを確かめ、ファイルをまたぐIDの重複は loadContent で確かめる */
@@ -2338,6 +2413,7 @@ export interface ContentInput {
   readings: FileMap
   menus: FileMap
   orders: FileMap
+  books: FileMap
   /** 章の一覧（ゲームデータ） */
   chapters: FileMap
   /** 実績（ゲームデータ） */
@@ -2370,6 +2446,8 @@ export interface LoadedContent {
   readings: Reading[]
   menus: Menu[]
   orders: Order[]
+  /** 絵本（ファイルの名前順・ファイル内の順） */
+  books: Book[]
   /** 章の順 */
   chapters: Chapter[]
   /** ファイルの名前順・ファイル内の順 */
@@ -2382,7 +2460,7 @@ export interface LoadedContent {
 
 /** balance.json が読めなかったときに使う値（ゲームを止めないため） */
 export const DEFAULT_BALANCE: Balance = {
-  xp: { learnWord: 2, conversationChoice: 10, conversationWrite: 15, eventComplete: 20, hangulLesson: 20, listening: 3, review: 3, drillItem: 2, chapterTest: 30, readingQuestion: 5, order: 15 },
+  xp: { learnWord: 2, conversationChoice: 10, conversationWrite: 15, eventComplete: 20, hangulLesson: 20, listening: 3, review: 3, drillItem: 2, chapterTest: 30, readingQuestion: 5, order: 15, book: 20 },
   furiganaAlwaysUntilChapter: 3,
   initialLocations: ['home', 'cafe'],
   startLocation: 'home',
@@ -2447,7 +2525,7 @@ const ROOM_SLOT_ID = /^[a-z][a-z0-9_]*$/
 const LEVEL_KEYS = ['thresholds', 'stepAfter'] as const
 const COIN_KEYS = ['eventComplete', 'chapterClear', 'chapterTest'] as const
 const MILESTONE_KEYS = ['days', 'coins'] as const
-const XP_KEYS = ['learnWord', 'conversationChoice', 'conversationWrite', 'eventComplete', 'hangulLesson', 'listening', 'review', 'drillItem', 'chapterTest', 'readingQuestion', 'order'] as const
+const XP_KEYS = ['learnWord', 'conversationChoice', 'conversationWrite', 'eventComplete', 'hangulLesson', 'listening', 'review', 'drillItem', 'chapterTest', 'readingQuestion', 'order', 'book'] as const
 const REVIEW_KEYS = ['intervalsDays', 'masteredDays', 'dailyLimit'] as const
 
 /** 復習の間隔など（balance.json の review） */
@@ -2617,7 +2695,7 @@ function parseBalance(raw: unknown, ctx: ReferenceContext, errs: FieldError[]): 
   if (startLocation !== undefined && initialLocations !== undefined && !initialLocations.includes(startLocation)) {
     errs.push({ path: 'startLocation', message: 'startLocation は initialLocations に含めてください' })
   }
-  const { learnWord, conversationChoice, conversationWrite, eventComplete, hangulLesson, listening, drillItem, chapterTest, readingQuestion, order } = xp
+  const { learnWord, conversationChoice, conversationWrite, eventComplete, hangulLesson, listening, drillItem, chapterTest, readingQuestion, order, book } = xp
   const reviewXp = xp.review
   if (
     errs.length > 0 ||
@@ -2632,6 +2710,7 @@ function parseBalance(raw: unknown, ctx: ReferenceContext, errs: FieldError[]): 
     chapterTest === undefined ||
     readingQuestion === undefined ||
     order === undefined ||
+    book === undefined ||
     furiganaAlwaysUntilChapter === undefined ||
     initialLocations === undefined ||
     startLocation === undefined ||
@@ -2654,7 +2733,7 @@ function parseBalance(raw: unknown, ctx: ReferenceContext, errs: FieldError[]): 
     return undefined
   }
   return {
-    xp: { learnWord, conversationChoice, conversationWrite, eventComplete, hangulLesson, listening, review: reviewXp, drillItem, chapterTest, readingQuestion, order },
+    xp: { learnWord, conversationChoice, conversationWrite, eventComplete, hangulLesson, listening, review: reviewXp, drillItem, chapterTest, readingQuestion, order, book },
     furiganaAlwaysUntilChapter,
     initialLocations,
     startLocation,
@@ -2933,6 +3012,7 @@ export function loadContent(input: ContentInput): LoadedContent {
   const stories = validateKind('stories', input.stories, menuCtx, contentIds, issues)
   const readings = validateKind('readings', input.readings, menuCtx, contentIds, issues)
   const orders = validateKind('orders', input.orders, menuCtx, contentIds, issues)
+  const books = validateKind('books', input.books, menuCtx, contentIds, issues)
 
   const ctx: ReferenceContext = {
     ...menuCtx,
@@ -2941,6 +3021,7 @@ export function loadContent(input: ContentInput): LoadedContent {
     storyIds: new Set(stories.map((s) => s.id)),
     readingIds: new Set(readings.map((r) => r.id)),
     orderLocations: new Map(orders.map((o) => [o.id, o.location])),
+    bookLocations: new Map(books.map((b) => [b.id, b.location])),
   }
   const eventFiles = new Map<string, string>()
   const parsedEvents = validateKind('events', input.events, ctx, eventFiles, issues)
@@ -2983,6 +3064,7 @@ export function loadContent(input: ContentInput): LoadedContent {
     readings,
     menus,
     orders,
+    books,
     chapters,
     achievements,
     furniture,

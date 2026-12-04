@@ -112,6 +112,16 @@
       "width": 1080,
       "height": 1935
     },
+    "bookstore": {
+      "src": "assets/bg/bookstore.webp?v=981da886b4",
+      "width": 1080,
+      "height": 1935
+    },
+    "station": {
+      "src": "assets/bg/station.webp?v=d45a3c80b2",
+      "width": 1080,
+      "height": 1935
+    },
     "entrance": {
       "src": "assets/bg/entrance.webp?v=810b7db841",
       "width": 1080,
@@ -153,6 +163,53 @@
       "src": "assets/cg/kong.webp?v=ed12a58069",
       "width": 1080,
       "height": 1935
+    },
+    "picture_book_corner": {
+      "src": "assets/cg/picture_book_corner.webp?v=e6b0d22324",
+      "width": 1080,
+      "height": 1935
+    }
+  },
+  "books": {
+    "momotaro_1": {
+      "src": "assets/books/momotaro_1.webp?v=9180743988",
+      "width": 1200,
+      "height": 896
+    },
+    "momotaro_2": {
+      "src": "assets/books/momotaro_2.webp?v=f45fe9249d",
+      "width": 1200,
+      "height": 896
+    },
+    "momotaro_3": {
+      "src": "assets/books/momotaro_3.webp?v=fd43bfedd4",
+      "width": 1200,
+      "height": 896
+    },
+    "momotaro_4": {
+      "src": "assets/books/momotaro_4.webp?v=d1df51013b",
+      "width": 1200,
+      "height": 896
+    },
+    "momotaro_5": {
+      "src": "assets/books/momotaro_5.webp?v=d7b4a5eaca",
+      "width": 1200,
+      "height": 896
+    },
+    "momotaro_6": {
+      "src": "assets/books/momotaro_6.webp?v=6661425212",
+      "width": 1200,
+      "height": 896
+    },
+    "momotaro_7": {
+      "src": "assets/books/momotaro_7.webp?v=3ba45cf4b6",
+      "width": 1200,
+      "height": 896
+    },
+    "momotaro_8": {
+      "src": "assets/books/momotaro_8.webp?v=7ac6234dc7",
+      "width": 1200,
+      "height": 896
     }
   },
   "menu": {
@@ -428,6 +485,16 @@
     "photo_frame": {
       "src": "assets/fur/photo_frame.webp?v=fc97feb09f",
       "width": 198,
+      "height": 256
+    },
+    "desk": {
+      "src": "assets/fur/desk.webp?v=f4ec0b3175",
+      "width": 226,
+      "height": 256
+    },
+    "globe": {
+      "src": "assets/fur/globe.webp?v=92f65d49b8",
+      "width": 165,
       "height": 256
     }
   },
@@ -1091,6 +1158,35 @@
         "height": 225
       },
       "glow": null
+    },
+    "globe": {
+      "box": {
+        "x": 66.6667,
+        "y": 44.186,
+        "w": 20.8333,
+        "h": 27.907
+      },
+      "itemBox": {
+        "x": 70.1823,
+        "y": 44.8038,
+        "w": 15.4948,
+        "h": 17.1148
+      },
+      "item": {
+        "src": "assets/room/globe.webp?v=1416f48311",
+        "width": 225,
+        "height": 540
+      },
+      "shadow": {
+        "src": "assets/room/globe_shadow.webp?v=3668e8f895",
+        "width": 225,
+        "height": 540
+      },
+      "glow": {
+        "src": "assets/room/globe_glow.webp?v=5531992ff4",
+        "width": 225,
+        "height": 540
+      }
     }
   }
 }

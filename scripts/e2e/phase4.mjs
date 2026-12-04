@@ -167,7 +167,7 @@ for (const [W, H] of [
   await b.continueToHome()
   await sleep(300)
   const s7 = await b.saved()
-  check(`${P} v6 → v7：これまでの分のコイン（イベント・章・実績・節目）を付ける`, s7?.version === 7 && s7.stats.coins > 0 && s7.stats.levelShown === 3 && s7.achievements.achievement_005 !== undefined && s7.daily.rewards['3'] !== undefined, JSON.stringify(s7?.stats))
+  check(`${P} v6 → v7：これまでの分のコイン（イベント・章・実績・節目）を付ける`, s7?.version === SAVE_VERSION && s7.stats.coins > 0 && s7.stats.levelShown === 3 && s7.achievements.achievement_005 !== undefined && s7.daily.rewards['3'] !== undefined, JSON.stringify(s7?.stats))
   const intro = await evaluate(`[...document.querySelectorAll('.notice')].map((n) => n.textContent).find((t) => t.includes('レベル・コイン・実績が加わりました')) ?? ''`)
   check(`${P} v6 → v7：自宅に「レベル・コイン・実績が加わりました」と、達成した実績の数・コインを出す`, intro.includes(`実績を${Object.keys(s7?.achievements ?? {}).length}個`) && intro.includes(`コインを${s7?.stats.coins}枚`), intro)
   check(`${P} v6 → v7：さかのぼった分は、レベルアップ・実績の知らせ（トースト）を出さない`, !(await evaluate(`!!document.querySelector('.toast')`)))

@@ -36,6 +36,21 @@
       "id": "park",
       "file": "bgm_park.mp3",
       "end": 172
+    },
+    {
+      "id": "bookstore",
+      "file": "bgm_bookstore.mp3",
+      "end": 175
+    },
+    {
+      "id": "station",
+      "file": "bgm_station.mp3",
+      "end": 154
+    },
+    {
+      "id": "book",
+      "file": "bgm_book.mp3",
+      "end": 141
     }
   ],
   "sfx": [

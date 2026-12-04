@@ -1,0 +1,224 @@
+[
+  {
+    "id": "reading_004",
+    "chapter": 6,
+    "titleJa": "スジンさんの道順のメモ",
+    "style": "memo",
+    "lines": [
+      {
+        "korean": "서점 가는 길",
+        "pronunciation": "ソジョム ガヌン ギル",
+        "japanese": "本屋への行き方",
+        "glosses": [
+          {
+            "text": "가는 길",
+            "pronunciation": "カヌン ギル",
+            "japanese": "行く道・行き方",
+            "noteJa": "가다（行く）＋는（〜する）＋길（道）。서점 가는 길 で「本屋への行き方」"
+          }
+        ]
+      },
+      {
+        "korean": "집 앞 길로 쭉 가세요.",
+        "pronunciation": "チプ アプ キルロ ッチュク カセヨ",
+        "japanese": "家の前の道を、まっすぐ行ってください。",
+        "glosses": [
+          {
+            "text": "길로",
+            "vocab": "vocab_142",
+            "noteJa": "길（道）＋로（〜を・〜へ）。집 앞 길 で「家の前の道」（「の」の 의 は、ふつう入れない）"
+          }
+        ]
+      },
+      {
+        "korean": "편의점 앞에서 왼쪽으로 가세요.",
+        "pronunciation": "ピョニジョム アペソ ウェンッチョグロ ガセヨ",
+        "japanese": "コンビニの前で、左へ行ってください。",
+        "glosses": [
+          {
+            "text": "앞에서",
+            "vocab": "vocab_139",
+            "noteJa": "앞（前）＋에서（〜で）"
+          },
+          {
+            "text": "왼쪽으로",
+            "vocab": "vocab_145",
+            "noteJa": "왼쪽（左）＋으로（〜へ）"
+          }
+        ]
+      },
+      {
+        "korean": "거기서 쭉 가면 역이 있어요.",
+        "pronunciation": "コギソ ッチュク カミョン ヨギ イッソヨ",
+        "japanese": "そこから、まっすぐ行くと駅があります。",
+        "glosses": [
+          {
+            "text": "거기서",
+            "vocab": "vocab_146",
+            "noteJa": "거기（そこ）＋서（〜から）。거기에서 の縮んだ形"
+          },
+          {
+            "text": "가면",
+            "pronunciation": "カミョン",
+            "japanese": "行くと",
+            "noteJa": "가다（行く）＋면（〜すると）"
+          }
+        ]
+      },
+      {
+        "korean": "서점은 역 앞에 있어요.",
+        "pronunciation": "ソジョムン ヨク アペ イッソヨ",
+        "japanese": "本屋は、駅の前にあります。"
+      },
+      {
+        "korean": "서점 옆에는 은행이 있어요.",
+        "pronunciation": "ソジョム ヨペヌン ウネンイ イッソヨ",
+        "japanese": "本屋の横には、銀行があります。",
+        "glosses": [
+          {
+            "text": "옆에는",
+            "vocab": "vocab_141",
+            "noteJa": "옆（横）＋에（〜に）＋는（〜は）"
+          },
+          {
+            "text": "은행이",
+            "vocab": "vocab_157",
+            "noteJa": "은행（銀行）＋이"
+          }
+        ]
+      },
+      {
+        "korean": "수진",
+        "pronunciation": "スジン",
+        "japanese": "スジン"
+      }
+    ],
+    "questions": [
+      {
+        "type": "find",
+        "questionJa": "質問の答えを、本文から探して押そう",
+        "questionKorean": {
+          "korean": "서점은 어디에 있어요?",
+          "pronunciation": "ソジョムン オディエ イッソヨ",
+          "japanese": "本屋はどこにありますか？"
+        },
+        "answer": "역",
+        "explanationJa": "서점은 역 앞에 있어요（本屋は駅の前にあります）。역 は「駅」です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "質問の答えはどれ？",
+        "questionKorean": {
+          "korean": "편의점 앞에서 어느 쪽으로 가요?",
+          "pronunciation": "ピョニジョム アペソ オヌ ッチョグロ ガヨ",
+          "japanese": "コンビニの前で、どちらへ行きますか？",
+          "glosses": [
+            {
+              "text": "어느 쪽으로",
+              "pronunciation": "オヌ ッチョグロ",
+              "japanese": "どちらへ",
+              "noteJa": "어느（どの）＋쪽（方）＋으로（〜へ）"
+            },
+            {
+              "text": "가요",
+              "pronunciation": "カヨ",
+              "japanese": "行きますか",
+              "noteJa": "가다（行く）の 해요 の形"
+            }
+          ]
+        },
+        "choices": [
+          {
+            "korean": "왼쪽으로 가요.",
+            "pronunciation": "ウェンッチョグロ ガヨ",
+            "japanese": "左へ行きます。",
+            "correct": true
+          },
+          {
+            "korean": "오른쪽으로 가요.",
+            "pronunciation": "オルンッチョグロ ガヨ",
+            "japanese": "右へ行きます。",
+            "correct": false
+          },
+          {
+            "korean": "뒤로 가요.",
+            "pronunciation": "トゥィロ ガヨ",
+            "japanese": "後ろへ行きます。",
+            "correct": false
+          }
+        ],
+        "explanationJa": "편의점 앞에서 왼쪽으로 가세요（コンビニの前で、左へ行ってください）と書いてあります。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "質問の答えはどれ？",
+        "questionKorean": {
+          "korean": "서점 옆에 뭐가 있어요?",
+          "pronunciation": "ソジョム ヨペ ムォガ イッソヨ",
+          "japanese": "本屋の横に、何がありますか？",
+          "glosses": [
+            {
+              "text": "뭐가",
+              "pronunciation": "ムォガ",
+              "japanese": "何が",
+              "noteJa": "뭐（何）＋가（〜が）"
+            }
+          ]
+        },
+        "choices": [
+          {
+            "korean": "은행이 있어요.",
+            "pronunciation": "ウネンイ イッソヨ",
+            "japanese": "銀行があります。",
+            "correct": true
+          },
+          {
+            "korean": "편의점이 있어요.",
+            "pronunciation": "ピョニジョミ イッソヨ",
+            "japanese": "コンビニがあります。",
+            "correct": false
+          },
+          {
+            "korean": "공원이 있어요.",
+            "pronunciation": "コンウォニ イッソヨ",
+            "japanese": "公園があります。",
+            "correct": false
+          }
+        ],
+        "explanationJa": "서점 옆에는 은행이 있어요（本屋の横には、銀行があります）。은행 は「銀行」です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "質問の答えはどれ？",
+        "questionKorean": {
+          "korean": "역은 서점 뒤에 있어요?",
+          "pronunciation": "ヨグン ソジョム ドゥィエ イッソヨ",
+          "japanese": "駅は、本屋の後ろにありますか？"
+        },
+        "choices": [
+          {
+            "korean": "네, 서점 뒤에 있어요.",
+            "pronunciation": "ネ ソジョム ドゥィエ イッソヨ",
+            "japanese": "はい、本屋の後ろにあります。",
+            "correct": true
+          },
+          {
+            "korean": "아니요, 서점 옆에 있어요.",
+            "pronunciation": "アニヨ ソジョム ヨペ イッソヨ",
+            "japanese": "いいえ、本屋の横にあります。",
+            "correct": false
+          },
+          {
+            "korean": "아니요, 집 앞에 있어요.",
+            "pronunciation": "アニヨ チプ アペ イッソヨ",
+            "japanese": "いいえ、家の前にあります。",
+            "correct": false
+          }
+        ],
+        "explanationJa": "서점은 역 앞에 있어요（本屋は駅の前にあります）。本屋から見ると、駅は後ろ（뒤）ですね。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-05）。第6章。スジンの道順のメモ（style: memo）。〜에 있어요 と (으)로 가세요 を読む。地図のとおり、本屋は駅のすぐ前（マップでも本屋の下に駅がある）。4問目は 앞・뒤 を逆の向きから考える問題／確認：ChatGPT（2026-12-05）"
+  }
+]
