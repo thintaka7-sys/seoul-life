@@ -3,12 +3,12 @@
 // 先生のビデオ通話の枠と「ハングルは読めますか？」、お隣さんの会話（背景の切り替え・反応と表情・書いて答える）、
 // 章の終わりの画面、カフェが開く知らせ、カフェの会話（分かち書きの注意・再読み込みしての再開）、図鑑、
 // 読み物（選ぶ・探す・書く・数字。訳は答え終わるまで隠す）、形が変わる言葉の単語カード、注文（書いて注文・店員の反応・施設から注文し直す）、
-// イベントの聞き取り、経験値の合計、BGM の読み込み。
+// イベントの聞き取り、経験値の合計、BGM の読み込み、アルバムで見返すおはなしの曲。
 // 教材を変えたら、下の「教材に合わせた部分」を直す。
 // 使い方: node scripts/e2e/chapters.mjs <URL>
 
 import { readFileSync, readdirSync } from 'node:fs'
-import { openBrowser, sleep } from './browser.mjs'
+import { openBrowser, saveAtHome, sleep } from './browser.mjs'
 
 const b = await openBrowser('chapters')
 const { send, evaluate, click, clickChoice, chooseMode, typeKeys, heading, mainText, saved, stepHeading, viewport, shot, freshStart, check, layoutCheck, nextCards, reload, advanceEvent } = b
@@ -617,5 +617,50 @@ const settings = await evaluate(`JSON.parse(localStorage.getItem('seoul-life:set
 check('BGM：設定でオフにでき、設定（v7）に保存する', settings.version === 7 && settings.bgm === false, JSON.stringify(settings))
 await layoutCheck('設定（BGM・音量）')
 await shot('375-06-settings')
+
+// アルバムで見返すおはなしも、初めて見たときと同じ曲（GAME_SPEC 3-2・10-4。2026-12-04）。
+// 曲の指定がないおはなしは、入っているイベントの場所の曲。自宅のアルバムから開いても、自宅の曲にしない
+{
+  const storyFiles = readDir('stories')
+  const eventList = readDir('events')
+  const locationBgm = new Map(readJson('locations/locations.json').map((l) => [l.id, l.bgm ?? 'map']))
+  const T = '2026-12-01T10:00:00.000Z'
+  const replays = [
+    ['story_016', 'park'],
+    ['story_014', 'park'],
+    ['story_011', 'convenience_store'],
+    ['story_008', 'cafe'],
+    ['story_010', 'home'],
+  ]
+  // 教材から求めた曲と、上の表が合っているか（教材を変えたら表を直す）
+  for (const [id, track] of replays) {
+    const story = storyFiles.find((s) => s.id === id)
+    const event = eventList.find((e) => e.steps.some((st) => st.type === 'story' && st.id === id))
+    check(`アルバムの曲：${id} は ${track}（教材から求めた曲と同じ）`, (story?.bgm ?? locationBgm.get(event?.location) ?? 'map') === track, `${story?.bgm} / ${event?.location}`)
+  }
+  await freshStart({
+    save: saveAtHome({ progress: { completedEvents: eventList.map((e) => e.id), currentLocationId: 'home', storiesSeen: Object.fromEntries(replays.map(([id]) => [id, { seenAt: T }])) } }),
+  })
+  await clickByMouse('つづきから')
+  if (await evaluate(`!!document.querySelector('.event-header')`)) await clickByMouse('やめる')
+  const onlyPlaying = (track) => evaluate(`(() => { const p = [...window.__audios].filter((a) => !a.paused).map((a) => a.src.split('/').pop().split('?')[0]); return p.length === 1 && p[0] === 'bgm_${track}.mp3' })()`)
+  const waitPlaying = async (track) => {
+    for (let i = 0; i < 40; i++) {
+      if (await onlyPlaying(track)) return true
+      await sleep(250)
+    }
+    return false
+  }
+  check('アルバムの曲：自宅では自宅の曲', await waitPlaying('home'), JSON.stringify(await audioState()))
+  // 音の出口はもう動いているので、ここからは画面の外のボタンも押せる、ふつうの押し方にする
+  await click('おはなしのアルバム')
+  for (const [id, track] of replays) {
+    const title = storyFiles.find((s) => s.id === id).titleJa
+    await click(title)
+    check(`アルバムの曲：「${title}」（${id}）を見返すと ${track} の曲`, await waitPlaying(track), JSON.stringify(await audioState()))
+    await click('閉じる')
+    check(`アルバムの曲：「${title}」を閉じると、自宅の曲に戻る`, await waitPlaying('home'), JSON.stringify(await audioState()))
+  }
+}
 
 b.finish()

@@ -117,6 +117,11 @@ export function findStory(id: string) {
   return content.stories.find((s) => s.id === id)
 }
 
+/** そのおはなしが入っているイベントの場所（steps に story がある最初のイベント）。どのイベントにも入っていなければ undefined */
+export function storyLocation(storyId: string): string | undefined {
+  return content.events.find((e) => e.steps.some((step) => step.type === 'story' && step.id === storyId))?.location
+}
+
 /** 背景（施設ID か場面の背景のID）。なければ undefined（仮の絵を出す） */
 export function backgroundImage(backgroundId: string) {
   return assets.backgrounds[backgroundId]
