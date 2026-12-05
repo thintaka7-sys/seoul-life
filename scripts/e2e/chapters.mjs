@@ -120,18 +120,27 @@ async function playConversation(id, plan = {}) {
     const shown = await shownChoices()
     const written = turn.choices.map((c) => squash(c.korean))
     if (turn.kind === 'decision') {
-      if (JSON.stringify(shown) !== JSON.stringify(written)) choiceOrder.decisionOk = false, choiceOrder.notes.push(`${id}#${t} ${shown}`)
+      if (JSON.stringify(shown) !== JSON.stringify(written)) {
+        choiceOrder.decisionOk = false
+        choiceOrder.notes.push(`${id}#${t} ${shown}`)
+      }
     } else if (!p.write) {
       choiceOrder.question++
       if (shown[0] === squash(turn.choices.find((c) => c.correct).korean)) choiceOrder.correctFirst++
-      if (JSON.stringify([...shown].sort()) !== JSON.stringify([...written].sort())) choiceOrder.stableOk = false, choiceOrder.notes.push(`${id}#${t} 欠け ${shown}`)
+      if (JSON.stringify([...shown].sort()) !== JSON.stringify([...written].sort())) {
+        choiceOrder.stableOk = false
+        choiceOrder.notes.push(`${id}#${t} 欠け ${shown}`)
+      }
     }
     if (p.wrong) {
       await clickChoice(p.wrong)
       wrongs.push({ wrong: p.wrong, correct: (turn.choices.find((c) => c.correct) ?? turn.choices[0]).korean })
       await sleep(250)
       const after = await shownChoices()
-      if (JSON.stringify(after) !== JSON.stringify(shown)) choiceOrder.stableOk = false, choiceOrder.notes.push(`${id}#${t} 選び直し ${shown} → ${after}`)
+      if (JSON.stringify(after) !== JSON.stringify(shown)) {
+        choiceOrder.stableOk = false
+        choiceOrder.notes.push(`${id}#${t} 選び直し ${shown} → ${after}`)
+      }
       if (p.onWrong) await p.onWrong()
     }
     if (p.write) {
