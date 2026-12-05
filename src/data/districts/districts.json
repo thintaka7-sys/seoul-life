@@ -1,0 +1,9 @@
+[
+  { "id": "town", "nameJa": "家の近く", "map": "town", "exits": [] },
+  {
+    "id": "downtown",
+    "nameJa": "繁華街",
+    "map": "downtown",
+    "exits": [{ "nameJa": "地下鉄の駅（家の近くへ）", "to": "town", "mapArea": { "x": 30, "y": 76, "w": 46, "h": 16 } }]
+  }
+]

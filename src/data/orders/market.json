@@ -1,0 +1,243 @@
+[
+  {
+    "id": "order_003",
+    "chapter": 7,
+    "location": "market",
+    "character": "market_vendor",
+    "menu": "menu_003",
+    "task": "屋台のメニューから、好きなものを1つ注文しよう",
+    "lines": [
+      {
+        "speaker": "market_vendor",
+        "korean": "뭐 드릴까요?",
+        "pronunciation": "ムォ ドゥリルッカヨ",
+        "japanese": "何にします？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "드릴까요",
+            "pronunciation": "トゥリルッカヨ",
+            "japanese": "さしあげましょうか",
+            "noteJa": "드리다（さしあげる。주다 のていねいな言い方）＋ㄹ까요（〜しましょうか）。店の人がよく使う"
+          }
+        ]
+      }
+    ],
+    "counts": [
+      {
+        "korean": "일 인분",
+        "pronunciation": "イ リンブン",
+        "number": 1,
+        "counter": "인분",
+        "confirm": [
+          {
+            "speaker": "market_vendor",
+            "korean": "네, 일 인분이요!",
+            "pronunciation": "ネ イ リンブニヨ",
+            "japanese": "はい、1人前ね！"
+          }
+        ]
+      },
+      {
+        "korean": "이 인분",
+        "pronunciation": "イ インブン",
+        "number": 2,
+        "counter": "인분",
+        "confirm": [
+          {
+            "speaker": "market_vendor",
+            "korean": "네, 이 인분이요!",
+            "pronunciation": "ネ イ インブニヨ",
+            "japanese": "はい、2人前ね！"
+          }
+        ]
+      },
+      {
+        "korean": "한 줄",
+        "pronunciation": "ハン ジュル",
+        "number": 1,
+        "counter": "줄",
+        "confirm": [
+          {
+            "speaker": "market_vendor",
+            "korean": "네, 한 줄이요!",
+            "pronunciation": "ネ ハン ジュリヨ",
+            "japanese": "はい、1本ね！"
+          }
+        ]
+      },
+      {
+        "korean": "두 줄",
+        "pronunciation": "ドゥ ジュル",
+        "number": 2,
+        "counter": "줄",
+        "confirm": [
+          {
+            "speaker": "market_vendor",
+            "korean": "네, 두 줄이요!",
+            "pronunciation": "ネ トゥ ジュリヨ",
+            "japanese": "はい、2本ね！"
+          }
+        ]
+      },
+      {
+        "korean": "한 개",
+        "pronunciation": "ハン ゲ",
+        "number": 1,
+        "counter": "개",
+        "confirm": [
+          {
+            "speaker": "market_vendor",
+            "korean": "네, 한 개요!",
+            "pronunciation": "ネ ハン ゲヨ",
+            "japanese": "はい、1つね！"
+          }
+        ]
+      },
+      {
+        "korean": "두 개",
+        "pronunciation": "ドゥ ゲ",
+        "number": 2,
+        "counter": "개",
+        "confirm": [
+          {
+            "speaker": "market_vendor",
+            "korean": "네, 두 개요!",
+            "pronunciation": "ネ トゥ ゲヨ",
+            "japanese": "はい、2つね！"
+          }
+        ]
+      },
+      {
+        "korean": "한 병",
+        "pronunciation": "ハン ビョン",
+        "number": 1,
+        "counter": "병",
+        "confirm": [
+          {
+            "speaker": "market_vendor",
+            "korean": "네, 한 병이요!",
+            "pronunciation": "ネ ハン ビョンイヨ",
+            "japanese": "はい、1本ね！"
+          }
+        ]
+      },
+      {
+        "korean": "두 병",
+        "pronunciation": "ドゥ ビョン",
+        "number": 2,
+        "counter": "병",
+        "confirm": [
+          {
+            "speaker": "market_vendor",
+            "korean": "네, 두 병이요!",
+            "pronunciation": "ネ トゥ ビョンイヨ",
+            "japanese": "はい、2本ね！"
+          }
+        ]
+      },
+      {
+        "korean": "하나",
+        "pronunciation": "ハナ",
+        "number": 1,
+        "confirm": [
+          {
+            "speaker": "market_vendor",
+            "korean": "네, 하나 맞죠?",
+            "pronunciation": "ネ ハナ マッチョ",
+            "japanese": "はい、1つですね？"
+          }
+        ]
+      },
+      {
+        "korean": "둘",
+        "pronunciation": "ドゥル",
+        "number": 2,
+        "confirm": [
+          {
+            "speaker": "market_vendor",
+            "korean": "네, 둘 맞죠?",
+            "pronunciation": "ネ トゥル マッチョ",
+            "japanese": "はい、2つですね？"
+          }
+        ]
+      }
+    ],
+    "endings": [
+      {
+        "korean": "주세요",
+        "pronunciation": "ジュセヨ"
+      },
+      {
+        "korean": "요",
+        "attached": true
+      },
+      {
+        "korean": "이요",
+        "attached": true
+      }
+    ],
+    "closing": [
+      {
+        "speaker": "market_vendor",
+        "korean": "네, 잠깐만 기다려요!",
+        "pronunciation": "ネ チャムッカンマン ギダリョヨ",
+        "japanese": "はい、ちょっと待っててね！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "잠깐만",
+            "pronunciation": "チャムッカンマン",
+            "japanese": "ちょっとだけ"
+          },
+          {
+            "text": "기다려요",
+            "pronunciation": "キダリョヨ",
+            "japanese": "待ってね",
+            "noteJa": "기다리다（待つ）の 해요 の形"
+          }
+        ]
+      }
+    ],
+    "notOnMenu": [
+      {
+        "speaker": "market_vendor",
+        "korean": "아이고, 그건 없어요.",
+        "pronunciation": "アイゴ クゴン オプソヨ",
+        "japanese": "あらまあ、それはないのよ。",
+        "expression": "troubled",
+        "glosses": [
+          {
+            "text": "아이고",
+            "pronunciation": "アイゴ",
+            "japanese": "あらまあ"
+          }
+        ]
+      }
+    ],
+    "unclear": [
+      {
+        "speaker": "market_vendor",
+        "korean": "네? 다시 말해 줄래요?",
+        "pronunciation": "ネ タシ マレ ジュルレヨ",
+        "japanese": "え？もう一回言ってくれる？",
+        "expression": "troubled",
+        "glosses": [
+          {
+            "text": "다시",
+            "pronunciation": "タシ",
+            "japanese": "もう一度"
+          },
+          {
+            "text": "말해 줄래요",
+            "pronunciation": "マレ ジュルレヨ",
+            "japanese": "言ってくれますか"
+          }
+        ]
+      }
+    ],
+    "counterNoteJa": "개 でも通じます。떡볶이・순대 は 인분（〜人前）、김밥 は 줄（〜本）、飲み物は 병（〜本）で数えると、もっと自然ですよ。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。屋台で注文する場面（kind は省略＝注文。品物を自分で取らず、おかみに言って出してもらうので）。数え方は 인분（漢数詞：일・이）・줄・개・병（固有数詞：한・두）と、単位なしの 하나・둘。일 인분 の読みは、数と単位の決まりで空白をまたいでつなげる（イ リンブン）／ChatGPT の確認で、最初の台詞を 뭐 줄까요? → 뭐 드릴까요?、聞き返しを 응? → 네?（お客に 해요体）、하나・둘 の確かめを 네, 하나 맞죠?・네, 둘 맞죠?（둘이요 は「2人です」とも取れる。これまでの注文の 하나 맞으시죠? を 해요体にした形）にした。어묵 の 꼬치 は vocab_173 のメモのとおり採らなかった。終わりの言い方（주세요・요・이요）は、プログラムが受け付ける語尾の一覧なので変えない／確認：ChatGPT（2026-12-06）"
+  }
+]

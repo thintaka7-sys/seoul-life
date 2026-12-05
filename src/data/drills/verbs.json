@@ -1,0 +1,108 @@
+[
+  {
+    "id": "drill_010",
+    "titleJa": "よく使う動詞",
+    "introJa": "動詞の「〜ます」（해요 の形）を覚えましょう。語幹の母音が ㅏ・ㅗ なら 아요、それ以外は 어요。母音がぶつかると縮みます（가＋아요 → 가요、보＋아요 → 봐요、마시＋어요 → 마셔요）。하다 は 해요 になります。",
+    "questionCount": 10,
+    "items": [
+      {
+        "id": "dq_163",
+        "korean": "먹다",
+        "pronunciation": "モクタ",
+        "japanese": "食べる"
+      },
+      {
+        "id": "dq_164",
+        "korean": "먹어요",
+        "pronunciation": "モゴヨ",
+        "japanese": "食べます"
+      },
+      {
+        "id": "dq_165",
+        "korean": "마시다",
+        "pronunciation": "マシダ",
+        "japanese": "飲む"
+      },
+      {
+        "id": "dq_166",
+        "korean": "마셔요",
+        "pronunciation": "マショヨ",
+        "japanese": "飲みます"
+      },
+      {
+        "id": "dq_167",
+        "korean": "가다",
+        "pronunciation": "カダ",
+        "japanese": "行く"
+      },
+      {
+        "id": "dq_168",
+        "korean": "가요",
+        "pronunciation": "カヨ",
+        "japanese": "行きます"
+      },
+      {
+        "id": "dq_169",
+        "korean": "오다",
+        "pronunciation": "オダ",
+        "japanese": "来る"
+      },
+      {
+        "id": "dq_170",
+        "korean": "와요",
+        "pronunciation": "ワヨ",
+        "japanese": "来ます"
+      },
+      {
+        "id": "dq_171",
+        "korean": "보다",
+        "pronunciation": "ポダ",
+        "japanese": "見る"
+      },
+      {
+        "id": "dq_172",
+        "korean": "봐요",
+        "pronunciation": "プァヨ",
+        "japanese": "見ます"
+      },
+      {
+        "id": "dq_173",
+        "korean": "하다",
+        "pronunciation": "ハダ",
+        "japanese": "する"
+      },
+      {
+        "id": "dq_174",
+        "korean": "해요",
+        "pronunciation": "ヘヨ",
+        "japanese": "します"
+      },
+      {
+        "id": "dq_175",
+        "korean": "사다",
+        "pronunciation": "サダ",
+        "japanese": "買う"
+      },
+      {
+        "id": "dq_176",
+        "korean": "사요",
+        "pronunciation": "サヨ",
+        "japanese": "買います"
+      },
+      {
+        "id": "dq_177",
+        "korean": "만나다",
+        "pronunciation": "マンナダ",
+        "japanese": "会う"
+      },
+      {
+        "id": "dq_178",
+        "korean": "만나요",
+        "pronunciation": "マンナヨ",
+        "japanese": "会います"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章で足すテーマ（計画 5-2）。元の形と 해요 の形を対にした（つまずきリスト V01）。와요（오＋아요）・봐요（보＋아요）は、ㅗ＋아 が 와 に縮む形／ChatGPT の確認で問題なし／確認：ChatGPT（2026-12-06）"
+  }
+]

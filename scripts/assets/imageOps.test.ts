@@ -246,13 +246,14 @@ describe('設定（assets.config.json）', () => {
     cellSheets: [{ kind: 'menu', file: 'menu.png', rows: 1, cols: 2, inset: 4, keys: ['americano', 'cookie'] }],
     characters: [{ id: 'neighbor', sheet: 's.png', expressions: ['normal', 'smile'], keepGreen: [{ x: 1, y: 2, w: 3, h: 4 }] }],
     backgrounds: [{ id: 'home', file: 'bg.png' }],
-    map: { file: 'map.png' },
+    maps: [{ id: 'town', file: 'map.png' }],
   }
 
   it('正しい設定を読み、keepGreen を箱にする', () => {
     const config = parseAssetConfig(valid)
     expect(config.characters[0]?.keepGreen).toEqual([{ x0: 1, y0: 2, x1: 4, y1: 6 }])
-    expect(parseAssetConfig({ ...valid, map: null }).map).toBeNull()
+    expect(parseAssetConfig({ ...valid, maps: [{ id: 'town', file: 'map_town' }] }).maps).toEqual([{ id: 'town', file: 'map_town' }])
+    expect(() => parseAssetConfig({ ...valid, maps: [{ id: 'town', file: 'a' }, { id: 'town', file: 'b' }] })).toThrow()
   })
 
   it('背景の代わりの絵（fallbackId）は、fallbackId のない背景を指す', () => {

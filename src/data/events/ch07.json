@@ -1,0 +1,203 @@
+[
+  {
+    "id": "event_025",
+    "chapter": 7,
+    "location": "station",
+    "requires": [
+      "event_024"
+    ],
+    "unlocks": [
+      "market"
+    ],
+    "objectiveJa": "ハナと駅で待ち合わせしよう",
+    "actionJa": "改札の前に行く",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "ハナから「土曜日のお昼、駅で会おう！」とメッセージが来ました。"
+      },
+      {
+        "type": "message",
+        "textJa": "待ち合わせの前に、「食べる」「飲む」の言い方を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_164",
+          "vocab_165",
+          "vocab_166"
+        ],
+        "grammar": [
+          "grammar_013"
+        ]
+      },
+      {
+        "type": "message",
+        "textJa": "ハナは、何が食べたいか聞いてきそうです。「〜したい」の言い方も覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_167",
+          "vocab_168",
+          "vocab_169"
+        ],
+        "grammar": [
+          "grammar_014"
+        ]
+      },
+      {
+        "type": "conversation",
+        "id": "station_001"
+      },
+      {
+        "type": "message",
+        "textJa": "ハナと地下鉄に乗って、繁華街へ向かいます。繁華街のマップと、市場に行けるようになりました！"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-06）。第7章のはじめ。駅（第6章で開いた）でハナと待ち合わせ。繁華街の地区と市場を開く（地区の開き方は Claude Code が決める）"
+  },
+  {
+    "id": "event_026",
+    "chapter": 7,
+    "location": "market",
+    "requires": [
+      "event_025"
+    ],
+    "objectiveJa": "市場の屋台で食べよう",
+    "actionJa": "屋台に行く",
+    "steps": [
+      {
+        "type": "story",
+        "id": "story_019"
+      },
+      {
+        "type": "message",
+        "textJa": "屋台の食べ物と、数え方を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_170",
+          "vocab_171",
+          "vocab_172",
+          "vocab_173",
+          "vocab_174",
+          "vocab_175",
+          "vocab_176",
+          "vocab_177"
+        ]
+      },
+      {
+        "type": "message",
+        "textJa": "屋台のメニューには、辛さも書いてあります。辛さの言い方も覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_178",
+          "vocab_179",
+          "vocab_180"
+        ]
+      },
+      {
+        "type": "reading",
+        "id": "reading_005"
+      },
+      {
+        "type": "message",
+        "textJa": "ハナがトッポッキを頼んでくれました。あなたも、好きなものを1つ頼んでみましょう。"
+      },
+      {
+        "type": "order",
+        "id": "order_003"
+      },
+      {
+        "type": "story",
+        "id": "story_020"
+      },
+      {
+        "type": "message",
+        "textJa": "おかみさんが、味を聞きに来ました。"
+      },
+      {
+        "type": "conversation",
+        "id": "market_001"
+      },
+      {
+        "type": "listening"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-06）。第7章。おかみとの出会い → 品物と数え方・辛さ → メニューを読む → 注文 → できたて（一枚絵）→ 辛さと値段の会話 → 聞き取り"
+  },
+  {
+    "id": "event_027",
+    "chapter": 7,
+    "location": "market",
+    "requires": [
+      "event_026"
+    ],
+    "objectiveJa": "ハナと好きな食べ物の話をしよう",
+    "actionJa": "屋台のいすに座る",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "食べながら、ハナと好きなもの・きらいなものの話をしましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_181",
+          "vocab_182",
+          "vocab_183",
+          "vocab_184",
+          "vocab_185",
+          "vocab_186"
+        ],
+        "grammar": [
+          "grammar_015"
+        ]
+      },
+      {
+        "type": "conversation",
+        "id": "market_002"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_187"
+        ]
+      },
+      {
+        "type": "story",
+        "id": "story_021"
+      },
+      {
+        "type": "column",
+        "id": "column_007"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-06）。第7章。好き・きらいの会話 → 서비스のおはなし → コラム"
+  },
+  {
+    "id": "event_028",
+    "chapter": 7,
+    "location": "home",
+    "requires": [
+      "event_027"
+    ],
+    "objectiveJa": "先生と第7章をふり返ろう",
+    "actionJa": "ノートパソコンを開く",
+    "steps": [
+      {
+        "type": "story",
+        "id": "story_022"
+      },
+      {
+        "type": "chapterEnd",
+        "textJa": "第7章「友達と食事」、クリアです！食べたいもの・好きなものを言えるようになりました。繁華街の市場にも、いつでも行けます。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-06）。第7章の終わり"
+  }
+]

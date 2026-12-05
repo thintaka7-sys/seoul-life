@@ -1,6 +1,13 @@
 import type { CSSProperties } from 'react'
-import type { ImageAsset, Location } from '../../data/types'
+import type { ImageAsset, Location, MapArea } from '../../data/types'
 import { assetUrl } from './assetUrl'
+
+/** 地区のマップの出口（押すと、ほかの地区のマップに切り替える） */
+export interface MapExit {
+  nameJa: string
+  mapArea: MapArea
+  onSelect: () => void
+}
 
 interface TownMapProps {
   image: ImageAsset
@@ -10,24 +17,26 @@ interface TownMapProps {
   /** 目標の施設（印を付ける） */
   targetId: string | undefined
   onSelect: (locationId: string) => void
+  /** ほかの地区のマップへの出口（地下鉄の駅の出口など） */
+  exits?: readonly MapExit[]
 }
 
-/** 街のマップの絵と、施設を押せる印 */
-export function TownMap({ image, locations, isOpen, targetId, onSelect }: TownMapProps) {
+const areaStyle = (area: MapArea): CSSProperties => ({ left: `${area.x}%`, top: `${area.y}%`, width: `${area.w}%`, height: `${area.h}%` })
+
+/** 地区のマップの絵と、施設を押せる印 */
+export function TownMap({ image, locations, isOpen, targetId, onSelect, exits = [] }: TownMapProps) {
   return (
     <div className="town-map" style={{ aspectRatio: `${image.width} / ${image.height}` }}>
       <img className="town-map__img" src={assetUrl(image.src)} width={image.width} height={image.height} alt="" decoding="async" />
       {locations.map((loc) => {
         const open = isOpen(loc.id)
         const target = loc.id === targetId
-        const area = loc.mapArea
-        const style = { left: `${area.x}%`, top: `${area.y}%`, width: `${area.w}%`, height: `${area.h}%` } as CSSProperties
         return (
           <button
             key={loc.id}
             type="button"
             className={`town-map__spot${open ? '' : ' town-map__spot--locked'}${target ? ' town-map__spot--target' : ''}`}
-            style={style}
+            style={areaStyle(loc.mapArea)}
             disabled={!open}
             onClick={() => onSelect(loc.id)}
           >
@@ -40,6 +49,14 @@ export function TownMap({ image, locations, isOpen, targetId, onSelect }: TownMa
           </button>
         )
       })}
+      {exits.map((exit) => (
+        <button key={exit.nameJa} type="button" className="town-map__spot town-map__spot--exit" style={areaStyle(exit.mapArea)} onClick={exit.onSelect}>
+          <span className="town-map__label">
+            <span aria-hidden="true">🚇 </span>
+            {exit.nameJa}
+          </span>
+        </button>
+      ))}
     </div>
   )
 }

@@ -87,6 +87,8 @@ import {
   type HangulWord,
   type ListeningOption,
   type ListeningSentence,
+  type District,
+  type DistrictExit,
   type Location,
   type MapArea,
   type ValidationIssue,
@@ -989,33 +991,111 @@ function percent(o: Obj, key: string, base: string, errs: FieldError[]): number 
   return v
 }
 
+/** マップの絵の上の範囲（mapArea） */
+function parseMapArea(rawArea: unknown, base: string, errs: FieldError[]): MapArea | undefined {
+  if (!isObj(rawArea)) {
+    errs.push({ path: base, message: 'オブジェクト（{ }）にしてください' })
+    return undefined
+  }
+  checkKnownKeys(rawArea, MAP_AREA_KEYS, base, errs)
+  const x = percent(rawArea, 'x', base, errs)
+  const y = percent(rawArea, 'y', base, errs)
+  const w = percent(rawArea, 'w', base, errs)
+  const h = percent(rawArea, 'h', base, errs)
+  if (x === undefined || y === undefined || w === undefined || h === undefined) return undefined
+  if (w === 0 || h === 0 || x + w > 100 || y + h > 100) {
+    errs.push({ path: base, message: '範囲が絵の外にはみ出しているか、幅・高さが0です' })
+    return undefined
+  }
+  return { x, y, w, h }
+}
+
+/** 施設。district（地区ID）があるかは、地区を読み込んだ後に loadDistricts で確かめる */
 function parseLocation(o: Obj, _ctx: ReferenceContext, errs: FieldError[]): Location | undefined {
-  checkKnownKeys(o, ['id', 'nameJa', 'mapArea', 'bgm'], '', errs)
+  checkKnownKeys(o, ['id', 'nameJa', 'district', 'mapArea', 'bgm'], '', errs)
   const bgm = o['bgm'] === undefined ? undefined : oneOf(o, 'bgm', '', errs, BGM_IDS)
   const id = idField(o, ID_PATTERNS.key, 'cafe', errs)
   const nameJa = japaneseText(o, 'nameJa', '', errs)
-  let mapArea: MapArea | undefined
-  const rawArea = o['mapArea']
-  if (rawArea !== undefined) {
-    if (!isObj(rawArea)) {
-      errs.push({ path: 'mapArea', message: 'オブジェクト（{ }）にしてください' })
-    } else {
-      checkKnownKeys(rawArea, MAP_AREA_KEYS, 'mapArea', errs)
-      const x = percent(rawArea, 'x', 'mapArea', errs)
-      const y = percent(rawArea, 'y', 'mapArea', errs)
-      const w = percent(rawArea, 'w', 'mapArea', errs)
-      const h = percent(rawArea, 'h', 'mapArea', errs)
-      if (x !== undefined && y !== undefined && w !== undefined && h !== undefined) {
-        if (w === 0 || h === 0 || x + w > 100 || y + h > 100) errs.push({ path: 'mapArea', message: '範囲が絵の外にはみ出しているか、幅・高さが0です' })
-        else mapArea = { x, y, w, h }
-      }
-    }
-  }
-  if (errs.length > 0 || id === undefined || nameJa === undefined) return undefined
-  const location: Location = { id, nameJa }
+  const district = keyField(o, 'district', '', errs)
+  const mapArea = o['mapArea'] === undefined ? undefined : parseMapArea(o['mapArea'], 'mapArea', errs)
+  if (errs.length > 0 || id === undefined || nameJa === undefined || district === undefined) return undefined
+  const location: Location = { id, nameJa, district }
   if (mapArea !== undefined) location.mapArea = mapArea
   if (bgm !== undefined) location.bgm = bgm
   return location
+}
+
+// ---------- 地区（GAME_SPEC 6-1。第7章） ----------
+
+const DISTRICT_KEYS = ['id', 'nameJa', 'map', 'exits'] as const
+const DISTRICT_EXIT_KEYS = ['nameJa', 'to', 'mapArea'] as const
+
+/**
+ * 地区（src/data/districts/）。ID を重ねない。施設の district と、出口の to が、ある地区を指していること。
+ * どの地区にも施設が1つ以上あること（施設が開くと地区が出るため）。問題のある施設は除いて返す
+ */
+function loadDistricts(files: FileMap, locations: Location[], issues: ValidationIssue[]): { districts: District[]; locations: Location[] } {
+  const districts: District[] = []
+  const pending: { file: string; index: number; district: District }[] = []
+  for (const file of Object.keys(files).sort()) {
+    const raw = files[file]
+    if (!Array.isArray(raw)) {
+      issues.push({ file, index: null, id: null, path: '', message: 'ファイル全体を配列（[ ]）にしてください' })
+      continue
+    }
+    raw.forEach((entry: unknown, index) => {
+      if (!isObj(entry)) {
+        issues.push({ file, index, id: null, path: '', message: 'オブジェクト（{ }）にしてください' })
+        return
+      }
+      const errs: FieldError[] = []
+      checkKnownKeys(entry, DISTRICT_KEYS, '', errs)
+      const id = keyField(entry, 'id', '', errs)
+      const nameJa = japaneseText(entry, 'nameJa', '', errs)
+      const map = keyField(entry, 'map', '', errs)
+      const exits: DistrictExit[] = []
+      const rawExits = entry['exits'] ?? []
+      if (!Array.isArray(rawExits)) errs.push({ path: 'exits', message: '配列（[ ]）にしてください' })
+      else
+        rawExits.forEach((e: unknown, i) => {
+          const base = `exits[${i}]`
+          if (!isObj(e)) {
+            errs.push({ path: base, message: 'オブジェクト（{ }）にしてください' })
+            return
+          }
+          checkKnownKeys(e, DISTRICT_EXIT_KEYS, base, errs)
+          const exitName = japaneseText(e, 'nameJa', base, errs)
+          const to = keyField(e, 'to', base, errs)
+          const mapArea = parseMapArea(e['mapArea'], `${base}.mapArea`, errs)
+          if (exitName !== undefined && to !== undefined && mapArea !== undefined) exits.push({ nameJa: exitName, to, mapArea })
+        })
+      if (id !== undefined && districts.some((d) => d.id === id)) errs.push({ path: 'id', message: `地区 ${id} が2回あります。後から出てきた方を除外しました` })
+      for (const e of errs) issues.push({ file, index, id: id ?? null, path: e.path, message: e.message })
+      if (errs.length === 0 && id !== undefined && nameJa !== undefined && map !== undefined) {
+        const district = { id, nameJa, map, exits }
+        districts.push(district)
+        pending.push({ file, index, district })
+      }
+    })
+  }
+  const ids = new Set(districts.map((d) => d.id))
+  for (const { file, index, district } of pending) {
+    district.exits.forEach((e, i) => {
+      if (!ids.has(e.to) || e.to === district.id) issues.push({ file, index, id: district.id, path: `exits[${i}].to`, message: `切り替える先の地区 ${e.to} がありません（自分の地区は指せません）` })
+    })
+  }
+  const kept = locations.filter((l) => {
+    if (ids.has(l.district)) return true
+    issues.push({ file: 'locations', index: null, id: l.id, path: 'district', message: `地区 ${l.district} がありません（src/data/districts にある地区IDを書いてください）。この施設を除外しました` })
+    return false
+  })
+  const valid = districts.filter((d) => {
+    if (kept.some((l) => l.district === d.id)) return true
+    issues.push({ file: 'districts', index: null, id: d.id, path: '', message: '施設が1つもない地区です（施設の district でこの地区を指してください）。この地区を除外しました' })
+    return false
+  })
+  for (const d of valid) d.exits = d.exits.filter((e) => valid.some((v) => v.id === e.to))
+  return { districts: valid, locations: kept }
 }
 
 const CHARACTER_KEYS = ['id', 'roleJa', 'name', 'profileJa', 'themeColor'] as const
@@ -2416,6 +2496,8 @@ export interface ContentInput {
   books: FileMap
   /** 章の一覧（ゲームデータ） */
   chapters: FileMap
+  /** 地区（ゲームデータ。GAME_SPEC 6-1） */
+  districts: FileMap
   /** 実績（ゲームデータ） */
   achievements: FileMap
   /** 家具・小物（ゲームデータ） */
@@ -2450,6 +2532,8 @@ export interface LoadedContent {
   books: Book[]
   /** 章の順 */
   chapters: Chapter[]
+  /** 地区（ファイルの名前順・ファイル内の順。マップの切り替えもこの順） */
+  districts: District[]
   /** ファイルの名前順・ファイル内の順 */
   achievements: Achievement[]
   /** ファイルの名前順・ファイル内の順 */
@@ -2985,7 +3069,7 @@ export function loadContent(input: ContentInput): LoadedContent {
   const issues: ValidationIssue[] = []
   const emptyCtx = emptyReferenceContext()
 
-  const locations = validateKind('locations', input.locations, emptyCtx, new Map(), issues)
+  const { districts, locations } = loadDistricts(input.districts, validateKind('locations', input.locations, emptyCtx, new Map(), issues), issues)
   const characters = validateKind('characters', input.characters, emptyCtx, new Map(), issues)
   const chapters = loadChapters(input.chapters, issues)
   const baseCtx: ReferenceContext = {
@@ -3066,6 +3150,7 @@ export function loadContent(input: ContentInput): LoadedContent {
     orders,
     books,
     chapters,
+    districts,
     achievements,
     furniture,
     balance,

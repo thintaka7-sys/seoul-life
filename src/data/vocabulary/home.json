@@ -306,5 +306,33 @@
     "exampleJapanese": "地球儀で韓国を探します。",
     "reviewed": true,
     "notes": "教材側で作成（2026-12-05）。Phase 5 の家具の名前（furniture_026 地球儀）。漢字語で「地球本」と書く（본 は「模型・手本」の意味）。지구（地球）／確認：ChatGPT（2026-12-05）"
+  },
+  {
+    "id": "vocab_188",
+    "korean": "청사초롱",
+    "pronunciation": "チョンサチョロン",
+    "japanese": "韓国の伝統の灯ろう",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "청사초롱이 예뻐요.",
+    "examplePronunciation": "チョンサチョロンイ イェッポヨ",
+    "exampleJapanese": "灯ろうがきれいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。Phase 5 の家具の名前（furniture_027 韓国の伝統の灯ろう）。上が青（청）、下が赤の絹を張った灯ろう。漢字語で「青紗灯籠」／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "vocab_189",
+    "korean": "항아리",
+    "pronunciation": "ハンアリ",
+    "japanese": "つぼ・かめ",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "항아리에 김치가 있어요.",
+    "examplePronunciation": "ハンアリエ ギムチガ イッソヨ",
+    "exampleJapanese": "つぼにキムチが入っています。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。Phase 5 の家具の名前（furniture_028 つぼ）。キムチやみそを入れておく、昔ながらの焼き物のつぼ／確認：ChatGPT（2026-12-06）"
   }
 ]

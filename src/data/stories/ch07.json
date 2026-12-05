@@ -1,0 +1,720 @@
+[
+  {
+    "id": "story_019",
+    "chapter": 7,
+    "titleJa": "屋台のおかみ",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "market",
+        "character": null
+      },
+      {
+        "type": "narration",
+        "textJa": "地下鉄に乗って、繁華街へ。駅を出ると、すぐ近くに市場の入口があった。"
+      },
+      {
+        "type": "narration",
+        "textJa": "屋台の通りは、湯気と、甘辛いにおいでいっぱい。"
+      },
+      {
+        "type": "sfx",
+        "id": "sizzle"
+      },
+      {
+        "type": "scene",
+        "character": "market_vendor"
+      },
+      {
+        "type": "line",
+        "speaker": "market_vendor",
+        "korean": "어서 와요! 떡볶이 맛있어요!",
+        "pronunciation": "オソ ワヨ ットクポッキ マシッソヨ",
+        "japanese": "いらっしゃい！トッポッキ、おいしいわよ！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "어서 와요",
+            "pronunciation": "オソ ワヨ",
+            "japanese": "いらっしゃい",
+            "noteJa": "어서 오세요 の、少しくだけた言い方"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "이모, 안녕하세요!",
+        "pronunciation": "イモ アンニョンハセヨ",
+        "japanese": "おばさん、こんにちは！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "이모",
+            "vocab": "vocab_170",
+            "noteJa": "もとは「母の姉妹（おば）」。お店のおばさんを、親しみをこめて 이모 と呼ぶ"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "ハナは、屋台のおかみさんを「イモ」と呼んだ。（イモ……？ ハナのおばさんなのかな？）"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "하하, 진짜 이모 아니야!",
+        "pronunciation": "ハハ チンッチャ イモ アニヤ",
+        "japanese": "あはは、ほんとのおばさんじゃないよ！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "진짜",
+            "pronunciation": "チンッチャ",
+            "japanese": "ほんとの"
+          },
+          {
+            "text": "이모",
+            "vocab": "vocab_170",
+            "noteJa": "もとは「母の姉妹（おば）」。お店のおばさんを、親しみをこめて 이모 と呼ぶ"
+          },
+          {
+            "text": "아니야",
+            "pronunciation": "アニヤ",
+            "japanese": "〜じゃないよ",
+            "noteJa": "아니에요 のタメ口"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "お店のおばさんを、親しみをこめて「イモ（おばさん）」と呼ぶらしい。"
+      },
+      {
+        "type": "line",
+        "speaker": "market_vendor",
+        "korean": "아이고, 친구도 왔네요! 어서 와요!",
+        "pronunciation": "アイゴ チングド ワンネヨ オソ ワヨ",
+        "japanese": "あらまあ、お友だちも来たのね！いらっしゃい！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "아이고",
+            "pronunciation": "アイゴ",
+            "japanese": "あらまあ"
+          },
+          {
+            "text": "친구도",
+            "vocab": "vocab_049",
+            "noteJa": "친구（友だち）＋도（〜も）"
+          },
+          {
+            "text": "왔네요",
+            "pronunciation": "ワンネヨ",
+            "japanese": "来たんですね",
+            "noteJa": "오다（来る）の過去の形＋네요（〜ですね）。[완네요]"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "안녕하세요, 이모!",
+            "pronunciation": "アンニョンハセヨ イモ",
+            "japanese": "こんにちは、イモ！",
+            "reply": [
+              {
+                "speaker": "market_vendor",
+                "korean": "어머, 한국어 잘하네요!",
+                "pronunciation": "オモ ハングゴ ジャラネヨ",
+                "japanese": "あら、韓国語上手ね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "어머",
+                    "pronunciation": "オモ",
+                    "japanese": "あら"
+                  },
+                  {
+                    "text": "잘하네요",
+                    "pronunciation": "チャラネヨ",
+                    "japanese": "上手ですね",
+                    "noteJa": "잘하다（上手だ）＋네요（〜ですね）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "반갑습니다!",
+            "pronunciation": "パンガプスムニダ",
+            "japanese": "お会いできてうれしいです！",
+            "reply": [
+              {
+                "speaker": "market_vendor",
+                "korean": "아이고, 예의 바르네요! 하하.",
+                "pronunciation": "アイゴ イェイ バルネヨ ハハ",
+                "japanese": "あらまあ、礼儀正しいのね！あはは。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "예의 바르네요",
+                    "pronunciation": "イェイ バルネヨ",
+                    "japanese": "礼儀正しいですね",
+                    "noteJa": "예의（礼儀）＋바르다（正しい）＋네요（〜ですね）"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "おかみさんの声は、市場じゅうに響くくらい大きい。でも、その笑顔はとても温かい。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。市場の屋台のおかみ 강미옥 の初登場（キャラクターIDの案 market_vendor）。이모 と呼ぶことを知る（計画）。効果音 sizzle（鉄板で焼く音）は新しく Claude Code に足してもらう／ChatGPT の確認で、おかみの 왔네・잘하네・바르네 を 해요体（왔네요・잘하네요・바르네요）にそろえた／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "story_020",
+    "chapter": 7,
+    "titleJa": "できたてのトッポッキ",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "market",
+        "character": "market_vendor"
+      },
+      {
+        "type": "sfx",
+        "id": "sizzle"
+      },
+      {
+        "type": "line",
+        "speaker": "market_vendor",
+        "korean": "자, 떡볶이 나왔어요!",
+        "pronunciation": "チャ ットクポッキ ナワッソヨ",
+        "japanese": "はい、トッポッキできたわよ！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "자",
+            "pronunciation": "チャ",
+            "japanese": "はい・さあ"
+          },
+          {
+            "text": "나왔어요",
+            "pronunciation": "ナワッソヨ",
+            "japanese": "できました",
+            "noteJa": "나오다（出てくる）の過去の形"
+          }
+        ]
+      },
+      {
+        "type": "scene",
+        "image": "tteokbokki"
+      },
+      {
+        "type": "narration",
+        "textJa": "赤くつやつやのトッポッキが、湯気を立てている。"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "와, 맛있겠다!",
+        "pronunciation": "ワ マシッケッタ",
+        "japanese": "わあ、おいしそう！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "맛있겠다",
+            "pronunciation": "マシッケッタ",
+            "japanese": "おいしそう",
+            "noteJa": "맛있다（おいしい）＋겠다（〜そうだ）"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "이모, 김밥 한 줄도 주세요!",
+        "pronunciation": "イモ キムバプ ハン ジュルド ジュセヨ",
+        "japanese": "おばさん、キンパも1本ください！",
+        "glosses": [
+          {
+            "text": "이모",
+            "vocab": "vocab_170",
+            "noteJa": "もとは「母の姉妹（おば）」。お店のおばさんを、親しみをこめて 이모 と呼ぶ"
+          },
+          {
+            "text": "줄도",
+            "vocab": "vocab_177",
+            "noteJa": "줄（〜本）＋도（〜も）"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "market_vendor",
+        "korean": "네, 금방 줄게요!",
+        "pronunciation": "ネ クムバン ジュルッケヨ",
+        "japanese": "はーい、すぐ出すわね！",
+        "glosses": [
+          {
+            "text": "금방",
+            "pronunciation": "クムバン",
+            "japanese": "すぐ"
+          },
+          {
+            "text": "줄게요",
+            "pronunciation": "チュルッケヨ",
+            "japanese": "あげますね・出しますね"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "ひと口食べてみる。……もちもちで、甘くて、あとからピリッと辛い！"
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう言う？",
+        "choices": [
+          {
+            "korean": "맛있어요!",
+            "pronunciation": "マシッソヨ",
+            "japanese": "おいしいです！",
+            "reply": [
+              {
+                "speaker": "market_vendor",
+                "korean": "그렇죠? 많이 먹어요!",
+                "pronunciation": "クロチョ マニ モゴヨ",
+                "japanese": "でしょう？たくさん食べてね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그렇죠",
+                    "pronunciation": "クロチョ",
+                    "japanese": "でしょう"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "와, 진짜 맛있어!",
+            "pronunciation": "ワ チンッチャ マシッソ",
+            "japanese": "わあ、ほんとにおいしい！（ハナに）",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "그치? 여기 최고야!",
+                "pronunciation": "クチ ヨギ チェゴヤ",
+                "japanese": "でしょ？ここ、最高なんだ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그치",
+                    "pronunciation": "クチ",
+                    "japanese": "でしょ",
+                    "noteJa": "그렇지 の縮んだ形（タメ口）"
+                  },
+                  {
+                    "text": "최고야",
+                    "pronunciation": "チェゴヤ",
+                    "japanese": "最高だよ"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "scene",
+        "image": null
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。一枚絵 cg_tteokbokki（ART_GUIDE 4-9。皿に寄った構図）。第7章の一枚絵はこの1枚。ハナがキンパを 한 줄 で頼む（数え方の 줄 の見本）。2つ目の選択は、おかみではなくハナに言うタメ口／김밥 한 줄도 の読みは vocab_171 のメモのとおり（空白で区切る）／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "story_021",
+    "chapter": 7,
+    "titleJa": "おかみのサービス",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "market",
+        "character": "market_vendor"
+      },
+      {
+        "type": "narration",
+        "textJa": "ふたりで、あっという間に全部食べてしまった。"
+      },
+      {
+        "type": "line",
+        "speaker": "market_vendor",
+        "korean": "잘 먹었어요? 자, 이거 서비스예요!",
+        "pronunciation": "チャル モゴッソヨ チャ イゴ ソビスエヨ",
+        "japanese": "おいしかった？はい、これはサービスよ！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "잘 먹었어요",
+            "pronunciation": "チャル モゴッソヨ",
+            "japanese": "おいしく食べましたか",
+            "noteJa": "잘（よく）＋먹었어요（食べました。過去の形は第10章）"
+          },
+          {
+            "text": "자",
+            "pronunciation": "チャ",
+            "japanese": "はい・さあ"
+          },
+          {
+            "text": "서비스예요",
+            "vocab": "vocab_187",
+            "noteJa": "서비스（サービス・おまけ）＋예요"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "おかみさんが、焼きたてのホットクを2つ、皿にのせてくれた。さっき値段を聞いた、あのホットクだ。"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "와! 이모, 감사합니다!",
+        "pronunciation": "ワ イモ カムサハムニダ",
+        "japanese": "わあ！おばさん、ありがとうございます！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "이모",
+            "vocab": "vocab_170",
+            "noteJa": "もとは「母の姉妹（おば）」。お店のおばさんを、親しみをこめて 이모 と呼ぶ"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう言う？",
+        "choices": [
+          {
+            "korean": "정말 감사합니다!",
+            "pronunciation": "チョンマル ガムサハムニダ",
+            "japanese": "本当にありがとうございます！",
+            "reply": [
+              {
+                "speaker": "market_vendor",
+                "korean": "아이고, 또 와요!",
+                "pronunciation": "アイゴ ット ワヨ",
+                "japanese": "あらまあ、また来てね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "또 와요",
+                    "pronunciation": "ット ワヨ",
+                    "japanese": "また来てね",
+                    "noteJa": "또（また）＋와요（来てね。오다 の 해요 の形）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "이모, 최고예요!",
+            "pronunciation": "イモ チェゴエヨ",
+            "japanese": "イモ、最高です！",
+            "reply": [
+              {
+                "speaker": "market_vendor",
+                "korean": "하하, 고마워요! 또 와요!",
+                "pronunciation": "ハハ コマウォヨ ット ワヨ",
+                "japanese": "あはは、ありがとう！また来てね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "고마워요",
+                    "pronunciation": "コマウォヨ",
+                    "japanese": "ありがとう",
+                    "noteJa": "고맙다（ありがたい）の 해요 の形"
+                  },
+                  {
+                    "text": "또 와요",
+                    "pronunciation": "ット ワヨ",
+                    "japanese": "また来てね"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "韓国のお店では、こうして「ソビス（おまけ）」をくれることがあるらしい。"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "호떡도 달고 맛있어!",
+        "pronunciation": "ホットクト ダルゴ マシッソ",
+        "japanese": "ホットクも、甘くておいしい！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "호떡도",
+            "vocab": "vocab_175",
+            "noteJa": "호떡（ホットク）＋도（〜も）。[호떡또]"
+          },
+          {
+            "text": "달고",
+            "vocab": "vocab_183",
+            "noteJa": "달다（甘い）＋고（〜くて）"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "甘いホットクで、おなかも心もいっぱいになった。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。おかみが「서비스예요!」とおまけをくれる（計画）。ホットクは、会話 market_001 で値段を聞いた品物／ChatGPT の確認で、잘 먹었어요? の訳を「おいしかった？」にした／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "story_022",
+    "chapter": 7,
+    "titleJa": "先生とふり返り：友達と食事",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "家に帰ると、ちょうど授業の時間だった。"
+      },
+      {
+        "type": "sfx",
+        "id": "call"
+      },
+      {
+        "type": "scene",
+        "call": "teacher"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "오늘은 뭐 먹었어요?",
+        "pronunciation": "オヌルン ムォ モゴッソヨ",
+        "japanese": "今日は、何を食べましたか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "먹었어요",
+            "pronunciation": "モゴッソヨ",
+            "japanese": "食べましたか",
+            "noteJa": "먹다（食べる）の過去の形（第10章）"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "떡볶이를 먹었어요!",
+            "pronunciation": "ットクポッキルル モゴッソヨ",
+            "japanese": "トッポッキを食べました！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "오, 좋아요! 많이 매웠어요?",
+                "pronunciation": "オ チョアヨ マニ メウォッソヨ",
+                "japanese": "おお、いいですね！辛かったですか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "매웠어요",
+                    "pronunciation": "メウォッソヨ",
+                    "japanese": "辛かったですか",
+                    "noteJa": "맵다（辛い）の過去の形"
+                  }
+                ]
+              },
+              {
+                "speaker": "player",
+                "korean": "조금 매웠어요!",
+                "pronunciation": "チョグム メウォッソヨ",
+                "japanese": "少し辛かったです！",
+                "glosses": [
+                  {
+                    "text": "매웠어요",
+                    "pronunciation": "メウォッソヨ",
+                    "japanese": "辛かったです"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "호떡도 먹었어요!",
+            "pronunciation": "ホットクト モゴッソヨ",
+            "japanese": "ホットクも食べました！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "오, 호떡! 달고 맛있죠!",
+                "pronunciation": "オ ホットク タルゴ マシッチョ",
+                "japanese": "おお、ホットク！甘くておいしいですよね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "달고",
+                    "vocab": "vocab_183",
+                    "noteJa": "달다（甘い）＋고（〜くて）"
+                  },
+                  {
+                    "text": "맛있죠",
+                    "pronunciation": "マシッチョ",
+                    "japanese": "おいしいでしょう",
+                    "noteJa": "맛있다＋죠（〜でしょう）"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「今日は、食べたいものを自分で言えましたね。ハナさんとタメ口で話せたのも、すばらしい！」"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "먹다는 먹어요, 마시다는 마셔요. 기억나요?",
+        "pronunciation": "モクタヌン モゴヨ マシダヌン マショヨ キオンナヨ",
+        "japanese": "먹다 は 먹어요、마시다 は 마셔요。覚えていますか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "먹다는",
+            "vocab": "vocab_165",
+            "noteJa": "먹다（食べる。元の形）＋는（〜は）"
+          },
+          {
+            "text": "마시다는",
+            "vocab": "vocab_166",
+            "noteJa": "마시다（飲む。元の形）＋는（〜は）"
+          },
+          {
+            "text": "기억나요",
+            "pronunciation": "キオンナヨ",
+            "japanese": "覚えていますか"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「それから、『好きです（チョアヘヨ）』の前は、ウル／ルル。好きなものには、ルールを守って『ルル』！……なんてね」"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "그럼, 뭐 좋아해요?",
+        "pronunciation": "クロム ムォ ジョアヘヨ",
+        "japanese": "では、何が好きですか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "그럼",
+            "pronunciation": "クロム",
+            "japanese": "では"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "떡볶이를 좋아해요!",
+            "pronunciation": "ットクポッキルル ジョアヘヨ",
+            "japanese": "トッポッキが好きです！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "네, 완벽해요!",
+                "pronunciation": "ネ ワンビョケヨ",
+                "japanese": "はい、完璧です！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "완벽해요",
+                    "pronunciation": "ワンビョケヨ",
+                    "japanese": "完璧です"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "떡볶이가 좋아해요!",
+            "pronunciation": "ットクポッキガ ジョアヘヨ",
+            "japanese": "トッポッキが好きです！（「が」を付けて）",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 좋아해요 앞에는 을이나 를 써요!",
+                "pronunciation": "ハハ チョアヘヨ アペヌン ウリナ ルル ッソヨ",
+                "japanese": "あはは、좋아해요 の前には 을 か 를 を使いますよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "앞에는",
+                    "vocab": "vocab_139",
+                    "noteJa": "앞（前）＋에는（〜には）"
+                  },
+                  {
+                    "text": "을이나 를",
+                    "pronunciation": "ウリナ ルル",
+                    "japanese": "을 か 를",
+                    "noteJa": "이나（〜か）"
+                  },
+                  {
+                    "text": "써요",
+                    "pronunciation": "ッソヨ",
+                    "japanese": "使います",
+                    "noteJa": "쓰다（使う）の 해요 の形"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「次は、ハナさんと休日の約束をしてみましょう。時間や場所の言い方も覚えますよ」"
+      },
+      {
+        "type": "scene",
+        "call": null
+      },
+      {
+        "type": "narration",
+        "textJa": "通話を切った。……部屋にも、市場で見たような、やさしい明かりの灯ろうがあったらすてきだな。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章の終わり。先生の親父ギャグ：好きなものには、ルールを守って「ルル（를）」。좋아해요 の前の 을／를（つまずきリスト G04）。最後の地の文は、家具の「韓国の伝統の灯ろう」（청사초롱。afterEvent: event_028）につなげる。次の第8章（休日の約束）につなげる／ChatGPT の確認で、좋아해요 앞에는 를이에요!（를 だけだと 을 との使い分けが伝わらない）を 좋아해요 앞에는 을이나 를 써요! にした。먹다는 먹어요, 마시다는 마셔요 を「먹다의 해요체는 …」にする案は、ChatGPT も意味は伝わるとしており、ふり返りの話し言葉として今の方が短く自然なので採らなかった／確認：ChatGPT（2026-12-06）"
+  }
+]

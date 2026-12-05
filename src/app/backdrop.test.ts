@@ -12,9 +12,10 @@ describe('画面の後ろに敷く絵', () => {
     expect(backdropFor({ name: 'dictionary', back: { name: 'main' } })).toBeUndefined()
   })
 
-  it('タイトル画面は街のマップを敷く', () => {
-    expect(backdropFor({ name: 'title' })).toBe(assets.map ?? undefined)
-    expect(backdropFor({ name: 'settings', back: { name: 'title' } })).toBe(assets.map ?? undefined)
+  it('タイトル画面は家の近くの地区のマップを敷く', () => {
+    expect(assets.maps['town']).toBeDefined()
+    expect(backdropFor({ name: 'title' })).toBe(assets.maps['town'])
+    expect(backdropFor({ name: 'settings', back: { name: 'title' } })).toBe(assets.maps['town'])
   })
 
   it('施設・イベントと、そこから開いた設定・図鑑は、その施設の背景を敷く', () => {

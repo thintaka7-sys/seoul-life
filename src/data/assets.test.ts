@@ -13,26 +13,26 @@ describe('画像の一覧', () => {
   })
 
   it('正しい項目を読み込む', () => {
-    const raw = { characters: { cafe_staff: { normal: image, smile: image } }, backgrounds: { cafe: { ...image, src: 'assets/bg/cafe.webp' }, entrance: { ...image, src: 'assets/bg/entrance.webp' } }, map: { ...image, src: 'assets/map/town.webp' } }
+    const raw = { characters: { cafe_staff: { normal: image, smile: image } }, backgrounds: { cafe: { ...image, src: 'assets/bg/cafe.webp' }, entrance: { ...image, src: 'assets/bg/entrance.webp' } }, maps: { town: { ...image, src: 'assets/map/town.webp' } } }
     const { manifest, issues } = parseAssetManifest(raw, ids)
     expect(issues).toEqual([])
     expect(manifest.characters['cafe_staff']?.smile).toEqual(image)
     expect(manifest.backgrounds['cafe']?.src).toBe('assets/bg/cafe.webp')
     expect(manifest.backgrounds['entrance']?.src).toBe('assets/bg/entrance.webp')
-    expect(manifest.map?.src).toBe('assets/map/town.webp')
+    expect(manifest.maps['town']?.src).toBe('assets/map/town.webp')
   })
 
   it('知らないキャラクター・施設・表情、壊れた画像の情報は除いて知らせる', () => {
     const raw = {
       characters: { friend: { normal: image }, cafe_staff: { angry: image, normal: { ...image, width: 0 } } },
       backgrounds: { park: image, cafe: { ...image, src: '../secret.png' } },
-      map: 3,
+      maps: { town: 3 },
     }
     const { manifest, issues } = parseAssetManifest(raw, ids)
     expect(manifest.characters).toEqual({ cafe_staff: {} })
     expect(manifest.backgrounds).toEqual({})
-    expect(manifest.map).toBeNull()
-    expect(issues.map((i) => i.path)).toEqual(['characters.friend', 'characters.cafe_staff.angry', 'characters.cafe_staff.normal', 'backgrounds.park', 'backgrounds.cafe', 'map'])
+    expect(manifest.maps).toEqual({})
+    expect(issues.map((i) => i.path)).toEqual(['characters.friend', 'characters.cafe_staff.angry', 'characters.cafe_staff.normal', 'backgrounds.park', 'backgrounds.cafe', 'maps.town'])
   })
 
   it('部屋に描き込んだ家具：家具・影・光と範囲を読む。範囲が絵の外・画像の情報が壊れているものは除いて知らせる', () => {
@@ -113,7 +113,7 @@ describe('一覧の画像ファイル', () => {
     const all = [
       ...Object.values(assets.characters).flatMap((c) => Object.values(c)),
       ...Object.values(assets.backgrounds),
-      ...(assets.map === null ? [] : [assets.map]),
+      ...Object.values(assets.maps),
       ...Object.values(assets.roomFurniture).flatMap((c) => [c.item, c.shadow, c.glow].flatMap((l) => (l === null ? [] : [l]))),
     ]
     for (const image of all) {

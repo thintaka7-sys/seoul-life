@@ -53,6 +53,10 @@ const listeningSentences = readDir('listening')
 const furniture = readDir('furniture')
 const stories = byId(readDir('stories'))
 const books = byId(readDir('books'))
+const districts = readDir('districts')
+const initialLocations = readJson('game/balance.json').initialLocations
+/** 終えたイベントから、開いている施設 */
+const unlockedBy = (completed) => new Set([...initialLocations, ...events.filter((e) => completed.has(e.id)).flatMap((e) => e.unlocks ?? [])])
 const bookXp = readJson('game/balance.json').xp.book
 const cgManifest = readJson('assets/manifest.json').cg ?? {}
 /** そのイベントのおはなしで出す一枚絵のキー（画像があるものだけ。GAME_SPEC 3-2） */
@@ -161,11 +165,56 @@ async function checkLocationBgm(locationId, W, P) {
   check(`${P}：「${locations.get(locationId)?.nameJa ?? locationId}」の曲（bgm_${track}）を流す`, await waitFor(`performance.getEntriesByType('resource').some((e) => e.name.includes('audio/bgm_${track}.mp3'))`, 5000))
 }
 
-/** マップから施設へ行く（いまその施設の画面にいれば何もしない） */
-async function goTo(locationId, P) {
+/** マップの上の地区の切り替え（名前・押されているか・目標の印） */
+const districtTabs = () =>
+  evaluate(`[...document.querySelectorAll('.district-tab')].map((t) => ({ name: t.childNodes[0]?.textContent.trim(), pressed: t.getAttribute('aria-pressed') === 'true', marked: !!t.querySelector('.district-tab__badge') }))`)
+const checkedExit = new Set()
+
+/**
+ * 地区（GAME_SPEC 6-1）：切り替えは、施設が開いた地区が2つ以上のときだけ出る。マップを開いたときは、次のイベントの場所（target）がある地区を出す。
+ * 繁華街に初めて来たときは、出口（地下鉄の駅）で家の近くに切り替わり、繁華街の切り替えに「● 目標」が付くこと、手で戻せることも確かめる
+ */
+async function checkDistricts(targetId, P, W) {
+  const completed = new Set((await saved()).progress.completedEvents)
+  const unlocked = unlockedBy(completed)
+  const open = districts.filter((d) => [...locations.values()].some((l) => l.district === d.id && unlocked.has(l.id)))
+  const tabs = await districtTabs()
+  if (open.length < 2) {
+    check(`${P}：地区がひとつのうちは、マップの切り替えを出さない`, tabs.length === 0, JSON.stringify(tabs))
+    return
+  }
+  const target = districts.find((d) => d.id === locations.get(targetId)?.district)
+  check(
+    `${P}：マップの切り替え（${open.map((d) => d.nameJa).join('／')}）を出し、目標「${locations.get(targetId)?.nameJa}」のある${target?.nameJa}のマップを先に出す`,
+    JSON.stringify(tabs.map((t) => t.name)) === JSON.stringify(open.map((d) => d.nameJa)) && tabs.find((t) => t.pressed)?.name === target?.nameJa && tabs.every((t) => !t.marked),
+    JSON.stringify(tabs),
+  )
+  const exit = target?.exits[0]
+  if (exit === undefined || checkedExit.has(W)) return
+  checkedExit.add(W)
+  const to = districts.find((d) => d.id === exit.to)
+  await click(exit.nameJa, { exact: false, within: '.town-map' })
+  await sleep(150)
+  const after = await districtTabs()
+  check(
+    `${P}：${target?.nameJa}の「${exit.nameJa}」を押すと${to?.nameJa}のマップになり、${target?.nameJa}の切り替えに「● 目標」が付く`,
+    after.find((t) => t.pressed)?.name === to?.nameJa && after.find((t) => t.name === target?.nameJa)?.marked === true && after.filter((t) => t.marked).length === 1,
+    JSON.stringify(after),
+  )
+  await layoutCheck(`${P} マップ（${to?.nameJa}・切り替えつき）`)
+  await click(target?.nameJa ?? '', { exact: false, within: '.district-tabs' })
+  await sleep(150)
+  check(`${P}：切り替えを押すと${target?.nameJa}のマップに戻る`, (await districtTabs()).find((t) => t.pressed)?.name === target?.nameJa)
+  await layoutCheck(`${P} マップ（${target?.nameJa}）`)
+  if (SHOTS) await shot(`map-${W}-${target?.id}`)
+}
+
+/** マップから施設へ行く（いまその施設の画面にいれば何もしない）。W を渡すと、マップを開いたときの地区も確かめる（checkDistricts） */
+async function goTo(locationId, P, W) {
   const name = locations.get(locationId)?.nameJa ?? locationId
   if ((await evaluate(atLocationScreen)) && (await evaluate(`document.querySelector('h1')?.textContent.trim() === ${JSON.stringify(name)}`))) return
   if (!(await has('.town-map'))) await click('外に出る（マップへ）')
+  if (W !== undefined) await checkDistricts(locationId, P, W)
   const ok = await evaluate(`(() => {
     const b = [...document.querySelectorAll('.town-map button')].find((b) => b.querySelector('.town-map__label')?.textContent.replace('目標', '').trim() === ${JSON.stringify(name)})
     if (!b || b.disabled) return false; b.click(); return true })()`)
@@ -430,7 +479,9 @@ async function playEvent(ev, W) {
   }
   for (const id of ev.unlocks ?? []) {
     const name = locations.get(id)?.nameJa ?? id
-    check(`${P}：「${name}に行けるようになりました」と知らせる`, (await toast()).includes(`${name}に行けるようになりました`), await toast())
+    // 知らせは、ほかの知らせ（経験値・実績など）の後に出ることがあるので、少し待つ
+    const shown = await waitFor(`[...document.querySelectorAll('.toast')].some((t) => t.textContent.includes(${JSON.stringify(`${name}に行けるようになりました`)}))`, 4000)
+    check(`${P}：「${name}に行けるようになりました」と知らせる`, shown, await toast())
   }
   // 物語の中でもらう家具（giftEvent。GAME_SPEC 6-3）：知らせが出て、持ち物に入り、空いていれば部屋に置く（自宅なら、背景の部屋にも出る）
   for (const item of furniture.filter((f) => f.giftEvent === ev.id)) {
@@ -475,7 +526,7 @@ for (const [W, H, mobile] of WIDTHS) {
         break
       }
       const P = `${W} ${ev.id}（第${ev.chapter}章）`
-      await goTo(ev.location, P)
+      await goTo(ev.location, P, W)
       await checkLocationBgm(ev.location, W, P)
       if (!(await evaluate(running))) {
         const startOk = await evaluate(`(() => { const b = [...document.querySelectorAll('.actions button')].find((b) => b.textContent.startsWith(${JSON.stringify(ev.actionJa)})); if (!b || b.disabled) return false; b.click(); return true })()`)

@@ -1,0 +1,499 @@
+[
+  {
+    "id": "vocab_164",
+    "korean": "배고파요",
+    "pronunciation": "ペゴパヨ",
+    "japanese": "おなかがすいています",
+    "partOfSpeech": "adjective",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "저 배고파요.",
+    "examplePronunciation": "チョ ベゴパヨ",
+    "exampleJapanese": "私、おなかがすいています。",
+    "base": {
+      "korean": "배고프다",
+      "pronunciation": "ペゴプダ",
+      "japanese": "おなかがすいている"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "배고파요",
+        "pronunciation": "ペゴパヨ",
+        "parts": [
+          "배고프",
+          "아요"
+        ],
+        "wrong": [
+          "배고프어요"
+        ],
+        "noteJa": "語幹 배고프 の最後の ㅡ が消え、その前の 고 の母音 ㅗ に合わせて 아요 が付く（ㅡ が消える活用。つまずきリスト V03）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。배（おなか）＋고프다（すいている）。タメ口は 배고파（요 を取る）／ChatGPT の確認で、意味を「おなかがすいています」（今の状態）にし、形の説明を「ㅡ が消える活用」と書いた／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "vocab_165",
+    "korean": "먹어요",
+    "pronunciation": "モゴヨ",
+    "japanese": "食べます",
+    "partOfSpeech": "verb",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "떡볶이를 먹어요.",
+    "examplePronunciation": "ットクポッキルル モゴヨ",
+    "exampleJapanese": "トッポッキを食べます。",
+    "base": {
+      "korean": "먹다",
+      "pronunciation": "モクタ",
+      "japanese": "食べる"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "먹어요",
+        "pronunciation": "モゴヨ",
+        "parts": [
+          "먹",
+          "어요"
+        ],
+        "wrong": [
+          "먹아요"
+        ],
+        "noteJa": "語幹の母音が ㅓ（ㅏ・ㅗ 以外）なので 어요。ㄱ が次につながって「モゴヨ」"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。タメ口は 먹어／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "vocab_166",
+    "korean": "마셔요",
+    "pronunciation": "マショヨ",
+    "japanese": "飲みます",
+    "partOfSpeech": "verb",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "물을 마셔요.",
+    "examplePronunciation": "ムルル マショヨ",
+    "exampleJapanese": "水を飲みます。",
+    "base": {
+      "korean": "마시다",
+      "pronunciation": "マシダ",
+      "japanese": "飲む"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "마셔요",
+        "pronunciation": "マショヨ",
+        "parts": [
+          "마시",
+          "어요"
+        ],
+        "wrong": [
+          "마시어요"
+        ],
+        "noteJa": "ㅣ＋어요 は 여요 に縮む（つまずきリスト V01）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。タメ口は 마셔／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "vocab_167",
+    "korean": "음식",
+    "pronunciation": "ウムシク",
+    "japanese": "食べ物・料理",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "한국 음식이 맛있어요.",
+    "examplePronunciation": "ハングク ウムシギ マシッソヨ",
+    "exampleJapanese": "韓国の料理はおいしいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。漢字語で「飲食」（つまずきリスト W02）。「韓国料理」は 한국 음식（「の」は入れない）／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "vocab_168",
+    "korean": "떡볶이",
+    "pronunciation": "ットクポッキ",
+    "japanese": "トッポッキ",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "떡볶이 먹고 싶어요.",
+    "examplePronunciation": "ットクポッキ モクコ シポヨ",
+    "exampleJapanese": "トッポッキが食べたいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。떡（もち）＋볶이（볶다＝炒める から）。名前は「炒めもの」だが、今はふつう、棒の形のもちを甘辛いたれで煮て作る。屋台の定番。[떡뽀끼]／ChatGPT の確認で、名前の由来（볶다＝炒める）と今の作り方（たれで煮る）を分けて書いた／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "vocab_169",
+    "korean": "시장",
+    "pronunciation": "シジャン",
+    "japanese": "市場",
+    "partOfSpeech": "noun",
+    "genre": "place",
+    "level": 1,
+    "example": "시장에 가요.",
+    "examplePronunciation": "シジャンエ ガヨ",
+    "exampleJapanese": "市場に行きます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。漢字語で「市場」（W02）／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "vocab_170",
+    "korean": "이모",
+    "pronunciation": "イモ",
+    "japanese": "おばさん（店のおばさんへの呼びかけ）",
+    "partOfSpeech": "noun",
+    "genre": "people",
+    "level": 1,
+    "example": "이모, 떡볶이 일 인분 주세요!",
+    "examplePronunciation": "イモ ットクポッキ イ リンブン ジュセヨ",
+    "exampleJapanese": "おばさん、トッポッキ1人前ください！",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。もとは「母の姉妹（おば）」。親しみのある食堂や屋台で、中年くらいの女性の店員を 이모 と呼ぶことがある。だれにでも使える呼び方ではない（コラム）／ChatGPT の確認で、だれにでも使える呼び方ではないことを足した／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "vocab_171",
+    "korean": "김밥",
+    "pronunciation": "キムバプ",
+    "japanese": "キンパ（のり巻き）",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "김밥 한 줄 주세요.",
+    "examplePronunciation": "キムバプ ハン ジュル ジュセヨ",
+    "exampleJapanese": "キンパ1本ください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。김（のり）＋밥（ごはん）。第4章の 삼각김밥（三角おにぎり）の 김밥／ChatGPT から 김밥 한 줄 を〔キムバパン ジュル〕（空白をまたいで ㅂ＋ㅎ が激音になる）にする案があったが、このゲームの読みは韓国語の空白で区切り、空白をまたぐ音の変化は数と単位（오천 원・일 인분）だけに書く決まりなので採らなかった（これまでの 삼각김밥 하나 주세요＝サムガクキムバプ ハナ ジュセヨ、도시락 하나＝トシラク ハナ と同じ）／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "vocab_172",
+    "korean": "순대",
+    "pronunciation": "スンデ",
+    "japanese": "スンデ（腸詰め）",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "순대 일 인분 주세요.",
+    "examplePronunciation": "スンデ イ リンブン ジュセヨ",
+    "exampleJapanese": "スンデ1人前ください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。春雨やもち米などを豚の腸に詰めて蒸したもの。塩や、つけだれをつけて食べることが多い（地域や店で違う）／ChatGPT の確認で、材料と食べ方を「地域や店で違う」形に広げた／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "vocab_173",
+    "korean": "어묵",
+    "pronunciation": "オムク",
+    "japanese": "おでん（魚の練り物）",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "어묵 두 개 주세요.",
+    "examplePronunciation": "オムク トゥ ゲ ジュセヨ",
+    "exampleJapanese": "おでん2本ください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。串に刺してスープで煮る。日本語から来た 오뎅 とも言う／ChatGPT から、串のものは 한 꼬치・두 꼬치 とも数えるという指摘があった。꼬치 は第7章で教えず、注文の数え方はメニューの品物の単位と合わせて確かめる作りなので、어묵 は 개 のまま（ChatGPT も 개 で問題ないとした）／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "vocab_174",
+    "korean": "튀김",
+    "pronunciation": "トゥィギム",
+    "japanese": "天ぷら・揚げ物",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "튀김 하나 주세요.",
+    "examplePronunciation": "トゥィギム ハナ ジュセヨ",
+    "exampleJapanese": "天ぷらを1つください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。튀기다（揚げる）から。トッポッキのたれにつけて食べることも多い／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "vocab_175",
+    "korean": "호떡",
+    "pronunciation": "ホットク",
+    "japanese": "ホットク（甘い焼き菓子）",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "호떡 두 개 주세요.",
+    "examplePronunciation": "ホットク トゥ ゲ ジュセヨ",
+    "exampleJapanese": "ホットク2つください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。黒砂糖やシナモンなどの甘い具を生地で包んで、平たく焼いたお菓子（ナッツ入りもある）。冬の屋台の定番／ChatGPT の確認で、中の具を「黒砂糖やシナモンなど（ナッツ入りもある）」に広げた／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "vocab_176",
+    "korean": "인분",
+    "pronunciation": "インブン",
+    "japanese": "〜人前",
+    "partOfSpeech": "noun",
+    "genre": "number_money",
+    "level": 1,
+    "example": "떡볶이 이 인분 주세요.",
+    "examplePronunciation": "ットクポッキ イ インブン ジュセヨ",
+    "exampleJapanese": "トッポッキ2人前ください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。漢字語で「人分」。数は漢数詞で言う（일 인분・이 인분。つまずきリスト G09）。数字で 1인분 と書くことが多い。일 인분 は、つなげて「イリンブン」と読む／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "vocab_177",
+    "korean": "줄",
+    "pronunciation": "チュル",
+    "japanese": "〜本（のり巻きを数える単位）",
+    "partOfSpeech": "noun",
+    "genre": "number_money",
+    "level": 1,
+    "example": "김밥 두 줄 주세요.",
+    "examplePronunciation": "キムバプ トゥ ジュル ジュセヨ",
+    "exampleJapanese": "キンパ2本ください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。数は固有数詞で言う（한 줄・두 줄）。もとは「列・ひも」の意味／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "vocab_178",
+    "korean": "매워요",
+    "pronunciation": "メウォヨ",
+    "japanese": "辛いです",
+    "partOfSpeech": "adjective",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "이거 매워요?",
+    "examplePronunciation": "イゴ メウォヨ",
+    "exampleJapanese": "これ、辛いですか？",
+    "base": {
+      "korean": "맵다",
+      "pronunciation": "メプタ",
+      "japanese": "辛い"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "매워요",
+        "pronunciation": "メウォヨ",
+        "parts": [
+          "맵",
+          "어요"
+        ],
+        "wrong": [
+          "맵어요",
+          "맵아요"
+        ],
+        "noteJa": "語幹の最後の ㅂ が 우 に変わり、우＋어요 が縮んで 워요（ㅂ 不規則活用。つまずきリスト V03）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。「辛くないです」は 안 매워요／ChatGPT の確認で、形の説明に「ㅂ 不規則活用」と書いた／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "vocab_179",
+    "korean": "많이",
+    "pronunciation": "マニ",
+    "japanese": "たくさん・とても",
+    "partOfSpeech": "adverb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "많이 매워요?",
+    "examplePronunciation": "マニ メウォヨ",
+    "exampleJapanese": "とても辛いですか？",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。ㅎ が発音されず、ㄴ が次の母音につながって「マニ」。많이 드세요（たくさん召し上がって）／ChatGPT の確認で、読みの説明を「ㅎ が発音されず、ㄴ が次の母音につながる」にした／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "vocab_180",
+    "korean": "조금",
+    "pronunciation": "チョグム",
+    "japanese": "少し",
+    "partOfSpeech": "adverb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "조금 매워요.",
+    "examplePronunciation": "チョグム メウォヨ",
+    "exampleJapanese": "少し辛いです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。話し言葉では 좀 とも言う／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "vocab_181",
+    "korean": "좋아해요",
+    "pronunciation": "チョアヘヨ",
+    "japanese": "好きです",
+    "partOfSpeech": "verb",
+    "genre": "feelings",
+    "level": 1,
+    "example": "저는 떡볶이를 좋아해요.",
+    "examplePronunciation": "チョヌン ットクポッキルル ジョアヘヨ",
+    "exampleJapanese": "私はトッポッキが好きです。",
+    "base": {
+      "korean": "좋아하다",
+      "pronunciation": "チョアハダ",
+      "japanese": "好む・好きだ"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "좋아해요",
+        "pronunciation": "チョアヘヨ",
+        "parts": [
+          "좋아하",
+          "여요"
+        ],
+        "wrong": [
+          "좋아하요"
+        ],
+        "noteJa": "하다 で終わる言葉は、하다 が 해요 になる（つまずきリスト V01）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。〇〇을／를 좋아해요（〇〇が好きです）。第5章の 좋아요 は 〇〇이／가 좋아요（つまずきリスト G04）／ChatGPT の確認で、形の説明を「하다 で終わる言葉は、하다 が 해요 になる」にした／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "vocab_182",
+    "korean": "싫어해요",
+    "pronunciation": "シロヘヨ",
+    "japanese": "きらいです",
+    "partOfSpeech": "verb",
+    "genre": "feelings",
+    "level": 1,
+    "example": "저는 순대를 싫어해요.",
+    "examplePronunciation": "チョヌン スンデルル シロヘヨ",
+    "exampleJapanese": "私はスンデがきらいです。",
+    "base": {
+      "korean": "싫어하다",
+      "pronunciation": "シロハダ",
+      "japanese": "いやがる・きらう"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "싫어해요",
+        "pronunciation": "シロヘヨ",
+        "parts": [
+          "싫어하",
+          "여요"
+        ],
+        "wrong": [
+          "싫어하요"
+        ],
+        "noteJa": "하다 で終わる言葉は、하다 が 해요 になる"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。〇〇을／를 싫어해요。싫 のパッチム ㅀ の ㅎ が発音されず、ㄹ が次の母音につながって「シロヘヨ」。強く聞こえるので、별로 안 좋아해요（あまり好きじゃないです）と言うことも多い／ChatGPT の確認で、形の説明と読みの説明（ㅀ の ㅎ が発音されない）を具体的にした／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "vocab_183",
+    "korean": "달아요",
+    "pronunciation": "タラヨ",
+    "japanese": "甘いです",
+    "partOfSpeech": "adjective",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "호떡이 달아요.",
+    "examplePronunciation": "ホットギ ダラヨ",
+    "exampleJapanese": "ホットクが甘いです。",
+    "base": {
+      "korean": "달다",
+      "pronunciation": "タルダ",
+      "japanese": "甘い"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "달아요",
+        "pronunciation": "タラヨ",
+        "parts": [
+          "달",
+          "아요"
+        ],
+        "wrong": [
+          "달어요"
+        ],
+        "noteJa": "語幹の母音が ㅏ なので 아요"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "vocab_184",
+    "korean": "짜요",
+    "pronunciation": "ッチャヨ",
+    "japanese": "しょっぱいです",
+    "partOfSpeech": "adjective",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "조금 짜요.",
+    "examplePronunciation": "チョグム ッチャヨ",
+    "exampleJapanese": "少ししょっぱいです。",
+    "base": {
+      "korean": "짜다",
+      "pronunciation": "ッチャダ",
+      "japanese": "しょっぱい"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "짜요",
+        "pronunciation": "ッチャヨ",
+        "parts": [
+          "짜",
+          "아요"
+        ],
+        "wrong": [
+          "짜아요"
+        ],
+        "noteJa": "ㅏ＋아요 は 아 が1つになる（つまずきリスト V01）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "vocab_185",
+    "korean": "막걸리",
+    "pronunciation": "マクコルリ",
+    "japanese": "マッコリ",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "막걸리 한 병 주세요.",
+    "examplePronunciation": "マクコルリ ハン ビョン ジュセヨ",
+    "exampleJapanese": "マッコリ1本ください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。米から作る、白くにごったお酒。[막껄리]。チヂミ（전）と一緒に飲むことが多い／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "vocab_186",
+    "korean": "사이다",
+    "pronunciation": "サイダ",
+    "japanese": "サイダー",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "사이다 두 병 주세요.",
+    "examplePronunciation": "サイダ ドゥ ビョン ジュセヨ",
+    "exampleJapanese": "サイダー2本ください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。透明で甘い炭酸の飲み物。日本のサイダーに近い／ChatGPT の確認で「日本のサイダーと同じ」を「近い」にした／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "vocab_187",
+    "korean": "서비스",
+    "pronunciation": "ソビス",
+    "japanese": "サービス（おまけ）",
+    "partOfSpeech": "noun",
+    "genre": "shopping",
+    "level": 1,
+    "example": "이거 서비스예요!",
+    "examplePronunciation": "イゴ ソビスエヨ",
+    "exampleJapanese": "これ、サービス（おまけ）です！",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。英語の service から。店がくれる無料のおまけの意味でよく使う（コラム）／確認：ChatGPT（2026-12-06）"
+  }
+]

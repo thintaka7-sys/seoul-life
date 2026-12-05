@@ -73,7 +73,7 @@ function inputPath(file: string): string | null {
   return null
 }
 
-const manifest: AssetManifest = { characters: {}, backgrounds: {}, map: null, cg: {}, books: {}, menu: {}, figures: {}, furniture: {}, roomFurniture: {} }
+const manifest: AssetManifest = { characters: {}, backgrounds: {}, maps: {}, cg: {}, books: {}, menu: {}, figures: {}, furniture: {}, roomFurniture: {} }
 /** 最後にまとめて知らせること */
 const notes: string[] = []
 
@@ -350,10 +350,10 @@ for (const s of config.cellSheets) {
   }
 }
 
-if (config.map !== null) {
-  console.log(`マップ（${config.map.file}）`)
-  const file = inputPath(config.map.file)
-  if (file !== null) manifest.map = await writeWebp(sharp(file).resize({ width: config.mapWidth }), 'map/town.webp')
+for (const { id, file: name } of config.maps) {
+  console.log(`マップ（${id}：${name}）`)
+  const file = inputPath(name)
+  if (file !== null) manifest.maps[id] = await writeWebp(sharp(file).resize({ width: config.mapWidth }), `map/${id}.webp`)
 }
 
 if (notes.length > 0) {

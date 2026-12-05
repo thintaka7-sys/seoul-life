@@ -1,0 +1,236 @@
+[
+  {
+    "id": "menu_003",
+    "location": "market",
+    "titleJa": "屋台のメニュー",
+    "currency": {
+      "korean": "원",
+      "pronunciation": "ウォン"
+    },
+    "items": [
+      {
+        "key": "makgeolli",
+        "display": "board",
+        "vocab": "vocab_185",
+        "price": 5000,
+        "pricePronunciation": "オチョヌォン",
+        "counter": "병",
+        "reply": [
+          {
+            "speaker": "market_vendor",
+            "korean": "시원한 막걸리 최고예요!",
+            "pronunciation": "シウォナン マクコルリ チェゴエヨ",
+            "japanese": "冷えたマッコリは最高よ！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "시원한",
+                "pronunciation": "シウォナン",
+                "japanese": "冷たい〜・すっきりした〜"
+              },
+              {
+                "text": "최고예요",
+                "pronunciation": "チェゴエヨ",
+                "japanese": "最高です"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "cider",
+        "display": "board",
+        "vocab": "vocab_186",
+        "price": 2000,
+        "pricePronunciation": "イチョヌォン",
+        "counter": "병",
+        "reply": [
+          {
+            "speaker": "market_vendor",
+            "korean": "네, 시원한 사이다요!",
+            "pronunciation": "ネ シウォナン サイダヨ",
+            "japanese": "はい、冷たいサイダーね！",
+            "glosses": [
+              {
+                "text": "시원한",
+                "pronunciation": "シウォナン",
+                "japanese": "冷たい〜"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "tteokbokki",
+        "display": "showcase",
+        "vocab": "vocab_168",
+        "price": 5000,
+        "pricePronunciation": "オチョヌォン",
+        "image": "tteokbokki",
+        "counter": "인분",
+        "reply": [
+          {
+            "speaker": "market_vendor",
+            "korean": "우리 떡볶이 최고예요!",
+            "pronunciation": "ウリ ットクポッキ チェゴエヨ",
+            "japanese": "うちのトッポッキは最高よ！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "최고예요",
+                "pronunciation": "チェゴエヨ",
+                "japanese": "最高です"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "sundae",
+        "display": "showcase",
+        "vocab": "vocab_172",
+        "price": 4000,
+        "pricePronunciation": "サチョヌォン",
+        "image": "sundae",
+        "counter": "인분",
+        "reply": [
+          {
+            "speaker": "market_vendor",
+            "korean": "소금 찍어서 먹어요!",
+            "pronunciation": "ソグム ッチゴソ モゴヨ",
+            "japanese": "お塩をつけて食べてね！",
+            "glosses": [
+              {
+                "text": "소금",
+                "pronunciation": "ソグム",
+                "japanese": "塩"
+              },
+              {
+                "text": "찍어서",
+                "pronunciation": "ッチゴソ",
+                "japanese": "つけて",
+                "noteJa": "찍다（つける）＋어서（〜して）"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "eomuk",
+        "display": "showcase",
+        "vocab": "vocab_173",
+        "price": 1000,
+        "pricePronunciation": "チョヌォン",
+        "image": "eomuk",
+        "counter": "개",
+        "reply": [
+          {
+            "speaker": "market_vendor",
+            "korean": "국물도 마셔요!",
+            "pronunciation": "クンムルド マショヨ",
+            "japanese": "スープも飲んでね！",
+            "glosses": [
+              {
+                "text": "국물도",
+                "pronunciation": "クンムルド",
+                "japanese": "スープも",
+                "noteJa": "국물（スープ・汁）＋도（〜も）。[궁물]"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "gimbap",
+        "display": "showcase",
+        "vocab": "vocab_171",
+        "price": 3000,
+        "pricePronunciation": "サムチョヌォン",
+        "image": "gimbap",
+        "counter": "줄",
+        "reply": [
+          {
+            "speaker": "market_vendor",
+            "korean": "네, 금방 줄게요!",
+            "pronunciation": "ネ クムバン ジュルッケヨ",
+            "japanese": "はい、すぐ出すわね！",
+            "glosses": [
+              {
+                "text": "금방",
+                "pronunciation": "クムバン",
+                "japanese": "すぐ"
+              },
+              {
+                "text": "줄게요",
+                "pronunciation": "チュルッケヨ",
+                "japanese": "あげますね・出しますね"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "twigim",
+        "display": "showcase",
+        "vocab": "vocab_174",
+        "price": 1000,
+        "pricePronunciation": "チョヌォン",
+        "image": "twigim",
+        "counter": "개",
+        "reply": [
+          {
+            "speaker": "market_vendor",
+            "korean": "떡볶이 국물에 찍어 먹어요!",
+            "pronunciation": "ットクポッキ グンムレ ッチゴ モゴヨ",
+            "japanese": "トッポッキのたれにつけて食べてね！",
+            "glosses": [
+              {
+                "text": "국물에",
+                "pronunciation": "クンムレ",
+                "japanese": "たれに・汁に",
+                "noteJa": "국물（汁）＋에（〜に）"
+              },
+              {
+                "text": "찍어",
+                "pronunciation": "ッチゴ",
+                "japanese": "つけて"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "hotteok",
+        "display": "showcase",
+        "vocab": "vocab_175",
+        "price": 2000,
+        "pricePronunciation": "イチョヌォン",
+        "image": "hotteok",
+        "counter": "개",
+        "reply": [
+          {
+            "speaker": "market_vendor",
+            "korean": "뜨거워요! 조심해요!",
+            "pronunciation": "ットゥゴウォヨ チョシメヨ",
+            "japanese": "あついわよ！気をつけて！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "뜨거워요",
+                "pronunciation": "ットゥゴウォヨ",
+                "japanese": "熱いです"
+              },
+              {
+                "text": "조심해요",
+                "pronunciation": "チョシメヨ",
+                "japanese": "気をつけて"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。市場の屋台（粉食）のメニュー。飲み物は文字のメニュー（board）、食べ物は絵のショーケース（menu_market_1 のマス：上の段 tteokbokki・sundae・eomuk、下の段 gimbap・twigim・hotteok。絵のキーは Claude Code に足してもらう）。値段は 2026年のソウルの市場の屋台の目安（떡볶이 1인분 5,000원 など）。地元の市場にある、小さな屋台という設定（観光地の市場より少し安め）／ChatGPT の確認で、値段はおおむね妥当（순대・김밥 は安め）とされたので、地元の小さな屋台という設定をメモに書いた。値段の読みに空白（オチョ ヌォン）を入れる案は、値段の読みは「5,000원」の表示ひとまとまりの読みで、これまでのメニュー（カフェ・コンビニ）も空白なしなので採らなかった／確認：ChatGPT（2026-12-06）"
+  }
+]

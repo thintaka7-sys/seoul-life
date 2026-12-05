@@ -51,6 +51,11 @@
       "id": "book",
       "file": "bgm_book.mp3",
       "end": 141
+    },
+    {
+      "id": "market",
+      "file": "bgm_market.mp3",
+      "end": 176
     }
   ],
   "sfx": [
@@ -77,6 +82,10 @@
     {
       "id": "call",
       "file": "sfx/chirptone.wav"
+    },
+    {
+      "id": "sizzle",
+      "file": "sfx/sizzle.wav"
     }
   ]
 }

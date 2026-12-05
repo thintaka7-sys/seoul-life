@@ -1,0 +1,186 @@
+[
+  {
+    "id": "reading_005",
+    "chapter": 7,
+    "titleJa": "屋台のメニュー",
+    "style": "menu",
+    "menu": "menu_003",
+    "lines": [
+      {
+        "korean": "이모네 분식",
+        "pronunciation": "イモネ ブンシク",
+        "japanese": "イモの粉食（屋台の店の名前）",
+        "glosses": [
+          {
+            "text": "이모네",
+            "vocab": "vocab_170",
+            "noteJa": "이모（おばさん）＋네（〜のところ・〜の店）"
+          },
+          {
+            "text": "분식",
+            "pronunciation": "プンシク",
+            "japanese": "粉食（トッポッキ・キンパなどの軽食）"
+          }
+        ]
+      },
+      {
+        "korean": "떡볶이는 조금 매워요.",
+        "pronunciation": "ットクポッキヌン ジョグム メウォヨ",
+        "japanese": "トッポッキは少し辛いです。"
+      },
+      {
+        "korean": "김밥은 한 줄에 삼천 원!",
+        "pronunciation": "キムバブン ハン ジュレ サムチョ ヌォン",
+        "japanese": "キンパは1本3,000ウォン！",
+        "glosses": [
+          {
+            "text": "김밥은",
+            "vocab": "vocab_171",
+            "noteJa": "김밥（キンパ）＋은（〜は）"
+          },
+          {
+            "text": "줄에",
+            "vocab": "vocab_177",
+            "noteJa": "줄（〜本）＋에（〜につき）"
+          },
+          {
+            "text": "삼천 원",
+            "pronunciation": "サムチョ ヌォン",
+            "japanese": "3,000ウォン"
+          }
+        ]
+      },
+      {
+        "korean": "현금, 카드 다 돼요.",
+        "pronunciation": "ヒョングム カドゥ ダ ドェヨ",
+        "japanese": "現金もカードも使えます。",
+        "glosses": [
+          {
+            "text": "현금",
+            "pronunciation": "ヒョングム",
+            "japanese": "現金"
+          },
+          {
+            "text": "카드",
+            "pronunciation": "カドゥ",
+            "japanese": "カード"
+          },
+          {
+            "text": "다 돼요",
+            "pronunciation": "タ ドェヨ",
+            "japanese": "どちらも使えます",
+            "noteJa": "다（全部）＋돼요（できます）"
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "type": "find",
+        "findIn": "menu",
+        "questionJa": "「호떡」はどれ？メニューから探して押そう",
+        "answer": "호떡",
+        "explanationJa": "호떡（ホットク）は、黒砂糖などの甘い具が入った、平たい焼き菓子です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "おかみさんに、こう聞きました。おかみさんの答えはどれ？",
+        "questionKorean": {
+          "korean": "떡볶이는 얼마예요?",
+          "pronunciation": "ットクポッキヌン オルマエヨ",
+          "japanese": "トッポッキはいくらですか？",
+          "glosses": [
+            {
+              "text": "떡볶이는",
+              "vocab": "vocab_168",
+              "noteJa": "떡볶이（トッポッキ）＋는（〜は）"
+            },
+            {
+              "text": "얼마예요",
+              "pronunciation": "オルマエヨ",
+              "japanese": "いくらですか"
+            }
+          ]
+        },
+        "choices": [
+          {
+            "korean": "오천 원이에요.",
+            "pronunciation": "オチョ ヌォニエヨ",
+            "japanese": "5,000ウォンです。",
+            "correct": true
+          },
+          {
+            "korean": "삼천 원이에요.",
+            "pronunciation": "サムチョ ヌォニエヨ",
+            "japanese": "3,000ウォンです。",
+            "correct": false
+          },
+          {
+            "korean": "이천 원이에요.",
+            "pronunciation": "イチョ ヌォニエヨ",
+            "japanese": "2,000ウォンです。",
+            "correct": false
+          }
+        ],
+        "explanationJa": "떡볶이 は 5,000원（오천 원）です。삼천 원（3,000）は 김밥、이천 원（2,000）は 호떡 と 사이다 です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "メニューの中で、値段が「사천 원」のものはどれ？",
+        "choices": [
+          {
+            "korean": "순대",
+            "pronunciation": "スンデ",
+            "japanese": "スンデ",
+            "correct": true
+          },
+          {
+            "korean": "김밥",
+            "pronunciation": "キムバプ",
+            "japanese": "キンパ",
+            "correct": false
+          },
+          {
+            "korean": "떡볶이",
+            "pronunciation": "ットクポッキ",
+            "japanese": "トッポッキ",
+            "correct": false
+          }
+        ],
+        "explanationJa": "사천 원 は 4,000원 です。김밥 は 3,000원（삼천 원）、떡볶이 は 5,000원（오천 원）です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "質問の答えはどれ？",
+        "questionKorean": {
+          "korean": "떡볶이는 많이 매워요?",
+          "pronunciation": "ットクポッキヌン マニ メウォヨ",
+          "japanese": "トッポッキは、とても辛いですか？"
+        },
+        "choices": [
+          {
+            "korean": "아니요, 조금 매워요.",
+            "pronunciation": "アニヨ チョグム メウォヨ",
+            "japanese": "いいえ、少し辛いです。",
+            "correct": true
+          },
+          {
+            "korean": "네, 많이 매워요.",
+            "pronunciation": "ネ マニ メウォヨ",
+            "japanese": "はい、とても辛いです。",
+            "correct": false
+          },
+          {
+            "korean": "아니요, 안 매워요.",
+            "pronunciation": "アニヨ アン メウォヨ",
+            "japanese": "いいえ、辛くないです。",
+            "correct": false
+          }
+        ],
+        "explanationJa": "떡볶이는 조금 매워요（トッポッキは少し辛いです）と書いてあります。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。屋台のメニュー（style: menu。menu_003）。屋台の名前「이모네 분식」は、店の名前によくある形（〜네＝〜のところ）。현금, 카드 다 돼요 は、市場の屋台で実際によく見る貼り紙の言い方／ChatGPT の確認で、호떡 の説明を「黒砂糖などの甘い具が入った」にした／確認：ChatGPT（2026-12-06）"
+  }
+]

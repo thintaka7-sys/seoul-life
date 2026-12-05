@@ -409,10 +409,10 @@ describe('キャラクター・施設の検証', () => {
   })
 
   it('施設のマップ上の位置は 0〜100 の割合で、絵からはみ出さない', () => {
-    expect(issuesOf('locations', { id: 'cafe', nameJa: 'カフェ', mapArea: { x: 10, y: 20, w: 30, h: 15 } })).toEqual([])
-    expect(issuesOf('locations', { id: 'cafe', nameJa: 'カフェ', mapArea: { x: 80, y: 20, w: 30, h: 15 } })[0]?.path).toBe('mapArea')
-    expect(issuesOf('locations', { id: 'cafe', nameJa: 'カフェ', mapArea: { x: -1, y: 20, w: 30, h: 15 } })[0]?.path).toBe('mapArea.x')
-    expect(issuesOf('locations', { id: 'cafe', nameJa: 'カフェ', mapArea: { x: 1, y: 2, w: 3 } })[0]?.path).toBe('mapArea.h')
+    expect(issuesOf('locations', { id: 'cafe', nameJa: 'カフェ', district: 'town', mapArea: { x: 10, y: 20, w: 30, h: 15 } })).toEqual([])
+    expect(issuesOf('locations', { id: 'cafe', nameJa: 'カフェ', district: 'town', mapArea: { x: 80, y: 20, w: 30, h: 15 } })[0]?.path).toBe('mapArea')
+    expect(issuesOf('locations', { id: 'cafe', nameJa: 'カフェ', district: 'town', mapArea: { x: -1, y: 20, w: 30, h: 15 } })[0]?.path).toBe('mapArea.x')
+    expect(issuesOf('locations', { id: 'cafe', nameJa: 'カフェ', district: 'town', mapArea: { x: 1, y: 2, w: 3 } })[0]?.path).toBe('mapArea.h')
   })
 })
 
@@ -432,7 +432,8 @@ describe('ファイル単位の検証', () => {
 })
 
 const base: ContentInput = {
-  locations: { 'l.json': [{ id: 'cafe', nameJa: 'カフェ' }, { id: 'home', nameJa: '自宅' }] },
+  districts: { 'd.json': [{ id: 'town', nameJa: '家の近く', map: 'town' }] },
+  locations: { 'l.json': [{ id: 'cafe', nameJa: 'カフェ', district: 'town' }, { id: 'home', nameJa: '自宅', district: 'town' }] },
   characters: { 'c.json': [{ id: 'cafe_staff', roleJa: 'カフェの店員' }] },
   vocabulary: { 'v.json': [validVocab] },
   grammar: { 'g.json': [validGrammar] },
@@ -484,7 +485,7 @@ describe('loadContent', () => {
   })
 
   it('施設データが壊れていれば、その施設を参照する会話・イベントも除外される', () => {
-    const result = loadContent({ ...base, locations: { 'l.json': [{ id: 'cafe' }, { id: 'home', nameJa: '自宅' }] } })
+    const result = loadContent({ ...base, locations: { 'l.json': [{ id: 'cafe' }, { id: 'home', nameJa: '自宅', district: 'town' }] } })
     expect(result.locations.map((l) => l.id)).toEqual(['home'])
     expect(result.conversations).toEqual([])
     expect(result.events).toEqual([])
@@ -1269,5 +1270,44 @@ describe('家具・小物（src/data/furniture/。Phase 4）', () => {
     const result = loadContent({ ...base, furniture: { 'f.json': [f(), f({ nameJa: '二つ目', image: 'other' }), f({ id: 'furniture_002' })] } })
     expect(result.furniture.map((x) => x.id)).toEqual(['furniture_001'])
     expect(result.issues.map((i) => i.message).join('\n')).toMatch(/2回あります[\s\S]*重なっています/)
+  })
+})
+
+describe('地区（GAME_SPEC 6-1。src/data/districts）', () => {
+  const downtown = { id: 'downtown', nameJa: '繁華街', map: 'downtown', exits: [{ nameJa: '地下鉄の駅（家の近くへ）', to: 'town', mapArea: { x: 30, y: 76, w: 40, h: 16 } }] }
+  const withDistricts = (districts: unknown[], extraLocations: unknown[] = []) =>
+    loadContent({
+      ...base,
+      districts: { 'd.json': [{ id: 'town', nameJa: '家の近く', map: 'town' }, ...districts] },
+      locations: { 'l.json': [{ id: 'cafe', nameJa: 'カフェ', district: 'town' }, { id: 'home', nameJa: '自宅', district: 'town' }, ...extraLocations] },
+    })
+
+  it('正しい地区と出口を読み込む。出口（exits）は省略できる', () => {
+    const result = withDistricts([downtown], [{ id: 'market', nameJa: '市場', district: 'downtown' }])
+    expect(result.issues).toEqual([])
+    expect(result.districts.map((d) => d.id)).toEqual(['town', 'downtown'])
+    expect(result.districts[0]?.exits).toEqual([])
+    expect(result.districts[1]?.exits[0]?.to).toBe('town')
+  })
+
+  it('施設の district がない地区を指していれば、その施設を除いて知らせる。district は必須', () => {
+    const result = withDistricts([], [{ id: 'market', nameJa: '市場', district: 'downtown' }])
+    expect(result.locations.map((l) => l.id)).toEqual(['cafe', 'home'])
+    expect(result.issues.map((i) => [i.id, i.path])).toEqual([['market', 'district']])
+    const missing = loadContent({ ...base, locations: { 'l.json': [{ id: 'cafe', nameJa: 'カフェ' }, { id: 'home', nameJa: '自宅', district: 'town' }] } })
+    expect(missing.locations.map((l) => l.id)).toEqual(['home'])
+    expect(missing.issues.some((i) => i.path === 'district')).toBe(true)
+  })
+
+  it('施設のない地区・出口の行き先がない地区・同じIDの地区は知らせる', () => {
+    expect(withDistricts([downtown]).issues.map((i) => [i.id, i.message.slice(0, 12)])).toEqual([['downtown', '施設が1つもない地区です']])
+    const badExit = withDistricts([{ ...downtown, exits: [{ ...downtown.exits[0], to: 'nowhere' }] }], [{ id: 'market', nameJa: '市場', district: 'downtown' }])
+    expect(badExit.issues.map((i) => i.path)).toEqual(['exits[0].to'])
+    expect(badExit.districts.find((d) => d.id === 'downtown')?.exits).toEqual([])
+    const dup = withDistricts([{ id: 'town', nameJa: '家の近く', map: 'town' }])
+    expect(dup.issues.map((i) => i.path)).toEqual(['id'])
+    const area = withDistricts([{ ...downtown, exits: [{ ...downtown.exits[0], mapArea: { x: 80, y: 0, w: 30, h: 10 } }] }], [{ id: 'market', nameJa: '市場', district: 'downtown' }])
+    // 壊れた地区は除くので、そこを指す施設も除いて知らせる
+    expect(area.issues.map((i) => i.path)).toEqual(['exits[0].mapArea', 'district'])
   })
 })

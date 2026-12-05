@@ -1244,6 +1244,60 @@ h2.step-heading {
   font-size: 0.75rem;
 }
 
+/* 地区のマップの出口（ほかの地区のマップに切り替える札） */
+.town-map__spot--exit .town-map__label {
+  background: rgb(36 72 120 / 0.85);
+  color: #fff;
+}
+
+/* 地区の切り替え（家の近く／繁華街。GAME_SPEC 6-1） */
+.district-tabs {
+  display: grid;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.district-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  min-height: var(--tap-min);
+  padding: 4px 8px;
+  border: none;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.district-tab + .district-tab {
+  border-left: 1px solid var(--color-border);
+}
+
+.district-tab[aria-pressed='true'] {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.district-tab:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: -3px;
+}
+
+.district-tab__badge {
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 0.75rem;
+}
+
 @keyframes spot-pulse {
   0%,
   100% {
@@ -3497,6 +3551,11 @@ h2.step-heading {
 
 .reading__line .ko-text {
   font-size: 1.15rem;
+}
+
+/* 本文の単語を押す場所も44px以上にする（第7章 reading_005 で、本文に押せる単語が入った。絵本の本文と同じ） */
+.reading__line .gloss {
+  min-height: 44px;
 }
 
 .reading__find {

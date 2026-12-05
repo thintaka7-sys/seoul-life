@@ -29,7 +29,8 @@ export interface AssetConfig {
   characters: CharacterSheetConfig[]
   /** id は施設ID か場面の背景のID。fallbackId：元の画像がまだないときに、代わりに使う背景（仮の絵） */
   backgrounds: { id: string; file: string; fallbackId?: string }[]
-  map: { file: string } | null
+  /** 地区ごとのマップ（id は地区のマップの絵のキー。src/data/locations/districts.json の map） */
+  maps: { id: string; file: string }[]
   /** おはなしの一枚絵（id は一枚絵のキー。元の画像は cg_キー） */
   cg: { id: string; file: string }[]
   /** 絵本の絵（id は絵本のページの image のキー。元の画像は book_キー。横長 4:3） */
@@ -233,8 +234,16 @@ export function parseAssetConfig(raw: unknown): AssetConfig {
   })
   const allKeys = cellSheets.flatMap((s) => s.keys.map((k) => `${s.kind}:${k}`))
   if (new Set(allKeys).size !== allKeys.length) throw new Error('cellSheets の keys に同じキーが重複しています')
-  const rawMap = raw['map']
-  const map = rawMap === null || rawMap === undefined ? null : isObj(rawMap) ? { file: str(rawMap, 'file', 'map') } : null
+  const rawMaps = raw['maps'] ?? []
+  if (!Array.isArray(rawMaps)) throw new Error('maps は配列にしてください')
+  const maps = rawMaps.map((m, i) => {
+    const where = `maps[${i}]`
+    if (!isObj(m)) throw new Error(`${where} はオブジェクトにしてください`)
+    const id = str(m, 'id', where)
+    if (!/^[a-z][a-z0-9_]*$/.test(id)) throw new Error(`${where}.id は英小文字のキーにしてください`)
+    return { id, file: str(m, 'file', where) }
+  })
+  if (new Set(maps.map((m) => m.id)).size !== maps.length) throw new Error('maps の id が重複しています')
   return {
     inputDir: str(raw, 'inputDir', ''),
     outputDir: str(raw, 'outputDir', ''),
@@ -245,7 +254,7 @@ export function parseAssetConfig(raw: unknown): AssetConfig {
     mapWidth: posInt(raw, 'mapWidth'),
     characters,
     backgrounds,
-    map,
+    maps,
     cg,
     books,
     bookWidth: books.length === 0 && raw['bookWidth'] === undefined ? 1200 : posInt(raw, 'bookWidth'),

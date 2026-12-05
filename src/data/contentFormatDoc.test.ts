@@ -108,6 +108,7 @@ describe('docs/CONTENT_FORMAT.md の見本', () => {
       locations: { 'locations.json': content.locations },
       characters: { 'characters.json': content.characters },
       chapters: { 'chapters.json': content.chapters },
+      districts: { 'districts.json': content.districts },
       achievements: { 'sample-achievements': samples.get('achievements') },
       furniture: { 'sample-furniture': samples.get('furniture') },
       balance: { 'balance.json': content.balance },

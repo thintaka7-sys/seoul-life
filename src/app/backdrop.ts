@@ -1,4 +1,4 @@
-import { assets, backgroundImage, findGameEvent } from '../data'
+import { assets, backgroundImage, content, findGameEvent } from '../data'
 import type { ImageAsset } from '../data/types'
 import { backgroundAt } from '../game/events/events'
 import type { EventRun, Scene } from './gameState'
@@ -28,6 +28,12 @@ export function eventBackdrop(locationId: string, run: EventRun | null, movedIn 
   return sceneBackground(id, movedIn) ?? sceneBackground(locationId, movedIn)
 }
 
+/** タイトル画面に敷くマップ（最初の地区＝家の近くのマップ） */
+export function titleMap(): ImageAsset | undefined {
+  const first = content.districts[0]
+  return first === undefined ? undefined : assets.maps[first.map]
+}
+
 /**
  * 画面の後ろに敷く絵。
  * - タイトル：街のマップ
@@ -40,7 +46,7 @@ export function eventBackdrop(locationId: string, run: EventRun | null, movedIn 
 export function backdropFor(scene: Scene, run: EventRun | null = null, movedIn = true): ImageAsset | undefined {
   switch (scene.name) {
     case 'title':
-      return assets.map ?? undefined
+      return titleMap()
     case 'main':
       return undefined
     case 'location':

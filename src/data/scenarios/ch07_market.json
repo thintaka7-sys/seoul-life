@@ -1,0 +1,796 @@
+[
+  {
+    "id": "station_001",
+    "chapter": 7,
+    "location": "station",
+    "character": "friend",
+    "turns": [
+      {
+        "task": "おなかがすいたと答えよう（タメ口で）",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "안녕! 배고파?",
+            "pronunciation": "アンニョン ペゴパ",
+            "japanese": "やっほー！おなかすいてる？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "배고파",
+                "vocab": "vocab_164",
+                "noteJa": "배고파요 の 요 を取ったタメ口"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "응, 배고파!",
+            "pronunciation": "ウン ペゴパ",
+            "japanese": "うん、おなかすいた！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "나도! 하하.",
+                "pronunciation": "ナド ハハ",
+                "japanese": "わたしも！あはは。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "나도",
+                    "pronunciation": "ナド",
+                    "japanese": "わたしも",
+                    "noteJa": "나（わたし。タメ口）＋도（〜も）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응, 배고파요!",
+            "pronunciation": "ウン ペゴパヨ",
+            "japanese": "うん、おなかすきました！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 요는 빼도 돼!",
+                "pronunciation": "ハハ ヨヌン ッペド ドェ",
+                "japanese": "あはは、요 は付けなくていいよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "빼도 돼",
+                    "pronunciation": "ッペド ドェ",
+                    "japanese": "取ってもいいよ",
+                    "noteJa": "빼다（取る）＋도 돼（〜してもいい）。タメ口の形"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응, 맛있어!",
+            "pronunciation": "ウン マシッソ",
+            "japanese": "うん、おいしい！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 아직 안 먹었어!",
+                "pronunciation": "ハハ アジク アン モゴッソ",
+                "japanese": "あはは、まだ食べてないよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "아직",
+                    "pronunciation": "アジク",
+                    "japanese": "まだ"
+                  },
+                  {
+                    "text": "안 먹었어",
+                    "pronunciation": "アン モゴッソ",
+                    "japanese": "食べてない",
+                    "noteJa": "안（〜ない）＋먹었어（食べた。過去の形は第10章）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "うん、おなかすいた！（タメ口で）",
+          "answers": [
+            "응, 배고파!",
+            "응, 배고파.",
+            "배고파!",
+            "어, 배고파!",
+            "응, 진짜 배고파!",
+            "진짜 배고파!"
+          ]
+        }
+      },
+      {
+        "task": "トッポッキが食べたいと言おう（タメ口で）",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "뭐 먹고 싶어?",
+            "pronunciation": "ムォ モクコ シポ",
+            "japanese": "何食べたい？",
+            "glosses": [
+              {
+                "text": "먹고 싶어",
+                "pronunciation": "モクコ シポ",
+                "japanese": "食べたい",
+                "noteJa": "먹다（食べる）＋고 싶어（〜したい。タメ口）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "떡볶이 먹고 싶어!",
+            "pronunciation": "ットクポッキ モクコ シポ",
+            "japanese": "トッポッキ食べたい！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "좋아! 그럼 시장에 가자!",
+                "pronunciation": "チョア クロム シジャンエ ガジャ",
+                "japanese": "いいね！じゃあ、市場に行こう！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋아",
+                    "pronunciation": "チョア",
+                    "japanese": "いいね",
+                    "noteJa": "좋아요 の 요 を取ったタメ口"
+                  },
+                  {
+                    "text": "그럼",
+                    "pronunciation": "クロム",
+                    "japanese": "じゃあ"
+                  },
+                  {
+                    "text": "가자",
+                    "pronunciation": "カジャ",
+                    "japanese": "行こう",
+                    "noteJa": "가다（行く）＋자（〜しよう。タメ口のさそい）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "떡볶이 마시고 싶어!",
+            "pronunciation": "ットクポッキ マシゴ シポ",
+            "japanese": "トッポッキ飲みたい！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 떡볶이는 마시는 거 아니야!",
+                "pronunciation": "ハハ ットクポッキヌン マシヌン ゴ アニヤ",
+                "japanese": "あはは、トッポッキは飲むものじゃないよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "마시는 거",
+                    "pronunciation": "マシヌン ゴ",
+                    "japanese": "飲むもの",
+                    "noteJa": "마시다（飲む）＋는 거（〜するもの）"
+                  },
+                  {
+                    "text": "아니야",
+                    "pronunciation": "アニヤ",
+                    "japanese": "〜じゃないよ",
+                    "noteJa": "아니에요 のタメ口"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "떡볶이 먹어!",
+            "pronunciation": "ットクポッキ モゴ",
+            "japanese": "トッポッキ食べて！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "응? 누가? 하하.",
+                "pronunciation": "ウン ヌガ ハハ",
+                "japanese": "え？だれが？あはは。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "누가",
+                    "pronunciation": "ヌガ",
+                    "japanese": "だれが",
+                    "noteJa": "누구（だれ）＋가 は 누가 になる"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "トッポッキ食べたい！（タメ口で）",
+          "answers": [
+            "떡볶이 먹고 싶어!",
+            "떡볶이 먹고 싶어.",
+            "떡볶이가 먹고 싶어!",
+            "떡볶이를 먹고 싶어!",
+            "나는 떡볶이 먹고 싶어!",
+            "난 떡볶이 먹고 싶어!",
+            "나 떡볶이 먹고 싶어!"
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "지하철 타고 가자!",
+            "pronunciation": "チハチョル タゴ ガジャ",
+            "japanese": "地下鉄に乗って行こう！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "지하철",
+                "pronunciation": "チハチョル",
+                "japanese": "地下鉄"
+              },
+              {
+                "text": "타고",
+                "pronunciation": "タゴ",
+                "japanese": "乗って",
+                "noteJa": "타다（乗る）＋고（〜して）"
+              },
+              {
+                "text": "가자",
+                "pronunciation": "カジャ",
+                "japanese": "行こう"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章のはじめ。駅でハナ（タメ口）と待ち合わせ。主人公が初めてタメ口で答える会話（計画：떡볶이 먹고 싶어!）。不正解の 배고파요 は、ていねいな言い方そのものは正しいが、タメ口にしようと決めたハナには 요 を付けない、という場面の正しさで不正解にした（ハナは笑って「요 は付けなくていい」と言う）／ChatGPT の確認で、往復1の書く問題の正解から 응, 나도 배고파!（ハナがおなかがすいていると、まだ分からない）を外した／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "market_001",
+    "chapter": 7,
+    "location": "market",
+    "character": "market_vendor",
+    "turns": [
+      {
+        "task": "「少し辛いです」と答えよう",
+        "lines": [
+          {
+            "speaker": "market_vendor",
+            "korean": "어때요? 많이 매워요?",
+            "pronunciation": "オッテヨ マニ メウォヨ",
+            "japanese": "どう？とても辛い？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "어때요",
+                "pronunciation": "オッテヨ",
+                "japanese": "どうですか"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "조금 매워요.",
+            "pronunciation": "チョグム メウォヨ",
+            "japanese": "少し辛いです。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "market_vendor",
+                "korean": "하하, 그럼 물 줄게요!",
+                "pronunciation": "ハハ クロム ムル ジュルッケヨ",
+                "japanese": "あはは、じゃあお水あげるわね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그럼",
+                    "pronunciation": "クロム",
+                    "japanese": "じゃあ"
+                  },
+                  {
+                    "text": "줄게요",
+                    "pronunciation": "チュルッケヨ",
+                    "japanese": "あげますね",
+                    "noteJa": "주다（あげる）＋ㄹ게요（〜しますね）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "조금 배고파요.",
+            "pronunciation": "チョグム ベゴパヨ",
+            "japanese": "少しおなかがすいています。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "market_vendor",
+                "korean": "아이고, 그럼 많이 먹어요!",
+                "pronunciation": "アイゴ クロム マニ モゴヨ",
+                "japanese": "あらまあ、じゃあたくさん食べて！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "아이고",
+                    "pronunciation": "アイゴ",
+                    "japanese": "あらまあ"
+                  },
+                  {
+                    "text": "그럼",
+                    "pronunciation": "クロム",
+                    "japanese": "じゃあ"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "조금 마셔요.",
+            "pronunciation": "チョグム マショヨ",
+            "japanese": "少し飲みます。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "market_vendor",
+                "korean": "네? 떡볶이를요? 하하.",
+                "pronunciation": "ネ ットクポッキルリョ ハハ",
+                "japanese": "えっ？トッポッキを？あはは。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "떡볶이를요",
+                    "vocab": "vocab_168",
+                    "noteJa": "떡볶이（トッポッキ）＋를＋요。聞き返す言い方。[떡뽀끼를료]"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "少し辛いです。",
+          "answers": [
+            "조금 매워요.",
+            "좀 매워요.",
+            "네, 조금 매워요.",
+            "아니요, 조금 매워요.",
+            "조금 매워요!",
+            "이모, 조금 매워요."
+          ]
+        }
+      },
+      {
+        "task": "ホットクの値段を聞こう",
+        "choices": [
+          {
+            "korean": "호떡은 얼마예요?",
+            "pronunciation": "ホットグン オルマエヨ",
+            "japanese": "ホットクはいくらですか？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "market_vendor",
+                "korean": "호떡은 하나에 이천 원이에요.",
+                "pronunciation": "ホットグン ハナエ イチョ ヌォニエヨ",
+                "japanese": "ホットクは1つ2,000ウォンよ。",
+                "glosses": [
+                  {
+                    "text": "호떡은",
+                    "vocab": "vocab_175",
+                    "noteJa": "호떡（ホットク）＋은（〜は）"
+                  },
+                  {
+                    "text": "하나에",
+                    "pronunciation": "ハナエ",
+                    "japanese": "1つで",
+                    "noteJa": "하나（1つ）＋에（〜につき）"
+                  },
+                  {
+                    "text": "이천 원이에요",
+                    "pronunciation": "イチョ ヌォニエヨ",
+                    "japanese": "2,000ウォンです"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "호떡은 뭐예요?",
+            "pronunciation": "ホットグン ムォエヨ",
+            "japanese": "ホットクは何ですか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "market_vendor",
+                "korean": "달콤한 빵이에요! 맛있어요.",
+                "pronunciation": "タルコマン ッパンイエヨ マシッソヨ",
+                "japanese": "甘いパンよ！おいしいわよ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "달콤한",
+                    "pronunciation": "タルコマン",
+                    "japanese": "甘い〜"
+                  },
+                  {
+                    "text": "빵이에요",
+                    "pronunciation": "ッパンイエヨ",
+                    "japanese": "パンです",
+                    "noteJa": "빵（パン）＋이에요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "호떡은 매워요?",
+            "pronunciation": "ホットグン メウォヨ",
+            "japanese": "ホットクは辛いですか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "market_vendor",
+                "korean": "아니요, 안 매워요!",
+                "pronunciation": "アニヨ アン メウォヨ",
+                "japanese": "いいえ、辛くないわよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "안 매워요",
+                    "vocab": "vocab_178",
+                    "noteJa": "안（〜ない）＋매워요（辛いです）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "ホットクはいくらですか？",
+          "answers": [
+            "호떡은 얼마예요?",
+            "호떡 얼마예요?",
+            "이모, 호떡 얼마예요?",
+            "이모, 호떡은 얼마예요?",
+            "호떡은 하나에 얼마예요?",
+            "호떡 하나에 얼마예요?",
+            "호떡 하나 얼마예요?"
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "speaker": "market_vendor",
+            "korean": "천천히 먹어요!",
+            "pronunciation": "チョンチョニ モゴヨ",
+            "japanese": "ゆっくり食べてね！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "천천히",
+                "pronunciation": "チョンチョニ",
+                "japanese": "ゆっくり"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。屋台のおかみ 강미옥（キャラクターIDの案 market_vendor）。お客には 해요体（くだけた 어서 와요・줄게요 など）。辛さを答える（計画：많이 매워요? → 조금 매워요／안 매워요）と、値段を聞く。ホットクの値段を聞いておくと、あとのおはなし（story_021）でホットクを서비스でもらう／ChatGPT の確認で、往復2の 달콤한 빵이에요 の訳を「甘いパンよ」にした／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "market_002",
+    "chapter": 7,
+    "location": "market",
+    "character": "friend",
+    "turns": [
+      {
+        "task": "トッポッキが好きだと言おう（タメ口で）",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "음, 맛있다! 떡볶이 좋아해?",
+            "pronunciation": "ウム マシッタ ットクポッキ ジョアヘ",
+            "japanese": "うーん、おいしい！トッポッキ好き？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "맛있다",
+                "pronunciation": "マシッタ",
+                "japanese": "おいしい！",
+                "noteJa": "思わず言う、ひとりごとの形"
+              },
+              {
+                "text": "좋아해",
+                "vocab": "vocab_181",
+                "noteJa": "좋아해요 の 요 を取ったタメ口"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "응, 떡볶이를 좋아해!",
+            "pronunciation": "ウン ットクポッキルル ジョアヘ",
+            "japanese": "うん、トッポッキが好き！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "나도! 매운 거 진짜 좋아해.",
+                "pronunciation": "ナド メウン ゴ ジンッチャ ジョアヘ",
+                "japanese": "わたしも！辛いもの、ほんとに好き。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "나도",
+                    "pronunciation": "ナド",
+                    "japanese": "わたしも"
+                  },
+                  {
+                    "text": "매운 거",
+                    "pronunciation": "メウン ゴ",
+                    "japanese": "辛いもの",
+                    "noteJa": "맵다（辛い）＋ㄴ 거（〜なもの）"
+                  },
+                  {
+                    "text": "진짜",
+                    "pronunciation": "チンッチャ",
+                    "japanese": "ほんとに"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응, 떡볶이가 좋아해!",
+            "pronunciation": "ウン ットクポッキガ ジョアヘ",
+            "japanese": "うん、トッポッキが好き！（「が」を付けて）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 조사가 좀 이상해!",
+                "pronunciation": "ハハ チョサガ ジョム イサンヘ",
+                "japanese": "あはは、助詞がちょっと変だよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "조사가",
+                    "pronunciation": "チョサガ",
+                    "japanese": "助詞が"
+                  },
+                  {
+                    "text": "좀",
+                    "pronunciation": "チョム",
+                    "japanese": "ちょっと"
+                  },
+                  {
+                    "text": "이상해",
+                    "pronunciation": "イサンヘ",
+                    "japanese": "変だ"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "아니, 떡볶이는 싫어해!",
+            "pronunciation": "アニ ットクポッキヌン シロヘ",
+            "japanese": "ううん、トッポッキはきらい！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "응? 근데 많이 먹네! 하하.",
+                "pronunciation": "ウン クンデ マニ モンネ ハハ",
+                "japanese": "え？でも、いっぱい食べてるじゃん！あはは。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "근데",
+                    "pronunciation": "クンデ",
+                    "japanese": "でも"
+                  },
+                  {
+                    "text": "먹네",
+                    "pronunciation": "モンネ",
+                    "japanese": "食べてるね",
+                    "noteJa": "먹다（食べる）＋네（〜ね）。[멍네]"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "うん、トッポッキが好き！（タメ口で）",
+          "answers": [
+            "응, 떡볶이를 좋아해!",
+            "응, 떡볶이 좋아해!",
+            "응, 좋아해!",
+            "떡볶이를 좋아해!",
+            "떡볶이 좋아해!",
+            "응, 떡볶이도 좋아해!",
+            "어, 좋아해!",
+            "응, 진짜 좋아해!"
+          ]
+        }
+      },
+      {
+        "kind": "decision",
+        "task": "スンデが好きか答えよう（タメ口で）",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "순대는? 순대도 좋아해?",
+            "pronunciation": "スンデヌン スンデド ジョアヘ",
+            "japanese": "スンデは？スンデも好き？",
+            "glosses": [
+              {
+                "text": "순대도",
+                "vocab": "vocab_172",
+                "noteJa": "순대（スンデ）＋도（〜も）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "응, 순대도 좋아해!",
+            "pronunciation": "ウン スンデド ジョアヘ",
+            "japanese": "うん、スンデも好き！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "오, 그럼 순대도 시키자!",
+                "pronunciation": "オ クロム スンデド シキジャ",
+                "japanese": "おお、じゃあスンデも頼もう！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "시키자",
+                    "pronunciation": "シキジャ",
+                    "japanese": "頼もう",
+                    "noteJa": "시키다（注文する）＋자（〜しよう）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "아니, 순대는 싫어해.",
+            "pronunciation": "アニ スンデヌン シロヘ",
+            "japanese": "ううん、スンデはきらい。",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 나도 순대는 별로야.",
+                "pronunciation": "ハハ ナド スンデヌン ビョルロヤ",
+                "japanese": "あはは、わたしもスンデはいまいち。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "별로야",
+                    "pronunciation": "ピョルロヤ",
+                    "japanese": "いまいちだ",
+                    "noteJa": "별로（あまり）＋야（〜だ。タメ口）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "조금 좋아해.",
+            "pronunciation": "チョグム ジョアヘ",
+            "japanese": "ちょっと好き。",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 조금? 솔직하네!",
+                "pronunciation": "ハハ チョグム ソルッチカネ",
+                "japanese": "あはは、ちょっと？正直だね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "솔직하네",
+                    "pronunciation": "ソルッチカネ",
+                    "japanese": "正直だね",
+                    "noteJa": "솔직하다（正直だ）＋네（〜ね）"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "decision",
+        "task": "飲みたいものを答えよう（タメ口で）",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "뭐 마실래? 막걸리? 사이다?",
+            "pronunciation": "ムォ マシルレ マクコルリ サイダ",
+            "japanese": "何飲む？マッコリ？サイダー？",
+            "glosses": [
+              {
+                "text": "마실래",
+                "pronunciation": "マシルレ",
+                "japanese": "飲む？",
+                "noteJa": "마시다（飲む）＋ㄹ래（〜する？。相手の気持ちを聞くタメ口）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "막걸리 마시고 싶어!",
+            "pronunciation": "マクコルリ マシゴ シポ",
+            "japanese": "マッコリ飲みたい！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "좋아! 이모, 막걸리 한 병 주세요!",
+                "pronunciation": "チョア イモ マクコルリ ハン ビョン ジュセヨ",
+                "japanese": "いいね！おばさん、マッコリ1本ください！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋아",
+                    "pronunciation": "チョア",
+                    "japanese": "いいね"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "사이다 마시고 싶어!",
+            "pronunciation": "サイダ マシゴ シポ",
+            "japanese": "サイダー飲みたい！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "좋아! 이모, 사이다 두 병 주세요!",
+                "pronunciation": "チョア イモ サイダ ドゥ ビョン ジュセヨ",
+                "japanese": "いいね！おばさん、サイダー2本ください！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋아",
+                    "pronunciation": "チョア",
+                    "japanese": "いいね"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。屋台で食べながら、ハナ（タメ口）と好き・きらいの話（계획：좋아해? 싫어해?）。2つ目・3つ目は選択の往復（正解なし）。ハナは店のおかみには丁寧語（이모, 〜 주세요!）で話すので、相手で話し方を変える見本にもなる／ChatGPT の確認で、往復1の不正解 응, 떡볶이를 싫어해!（응 と 싫어해 が合わない）を 아니, 떡볶이는 싫어해! にし、書く問題の 응, 나도 떡볶이 좋아해! を 응, 떡볶이도 좋아해! にした／確認：ChatGPT（2026-12-06）"
+  }
+]

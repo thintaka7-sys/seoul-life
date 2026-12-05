@@ -315,5 +315,31 @@
     "vocab": "vocab_163",
     "reviewed": true,
     "notes": "教材側で作成（2026-12-05）。第6章で足す家具（Phase 5 の計画 5-3）。韓国語の名前は vocab_163（지구본）。絵は fur_globe・room_globe（ART_GUIDE 4-8。東アジアが正面）。出るタイミング：event_022（日本の昔話を韓国語で読んだあと）を終えてからカタログに並ぶ（afterEvent）。値段・レベルは場所3のほかの家具（150〜300、Lv.1〜6）に合わせた／確認：ChatGPT（2026-12-05）"
+  },
+  {
+    "id": "furniture_027",
+    "nameJa": "韓国の伝統の灯ろう",
+    "slot": "window",
+    "price": 300,
+    "level": 7,
+    "milestone": null,
+    "afterEvent": "event_028",
+    "image": "lantern",
+    "vocab": "vocab_188",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章で足す家具（Phase 5 の計画 5-3）。韓国語の名前は vocab_188（청사초롱）。絵は fur_lantern・room_lantern（ART_GUIDE 4-8）。出るタイミング：event_028（先生のふり返りの最後「灯ろうがあったらすてきだな」）を終えてからカタログに並ぶ（afterEvent）。値段・レベルは場所3のほかの家具（150〜300、Lv.1〜6）に合わせて、少し上にした／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "furniture_028",
+    "nameJa": "つぼ",
+    "slot": "floor_right",
+    "price": 180,
+    "level": 7,
+    "milestone": null,
+    "afterEvent": "event_027",
+    "image": "jar",
+    "vocab": "vocab_189",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章で足す家具（Phase 5 の計画 5-3）。韓国語の名前は vocab_189（항아리）。絵は fur_jar・room_jar（ART_GUIDE 4-8）。出るタイミング：event_027（市場で食べたあと）を終えてからカタログに並ぶ（afterEvent）。値段・レベルは場所5のほかの家具（80〜150、Lv.1〜4）に合わせて、少し上にした／確認：ChatGPT（2026-12-06）"
   }
 ]

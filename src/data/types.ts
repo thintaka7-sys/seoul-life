@@ -598,11 +598,11 @@ export type Figure =
 // ---------- おはなし（GAME_SPEC 3-2） ----------
 
 /** BGM のID（曲のファイルとループの位置は src/data/game/audio.json） */
-export const BGM_IDS = ['title', 'home', 'map', 'cafe', 'study', 'story', 'convenience_store', 'park', 'bookstore', 'station', 'book'] as const
+export const BGM_IDS = ['title', 'home', 'map', 'cafe', 'study', 'story', 'convenience_store', 'park', 'bookstore', 'station', 'book', 'market'] as const
 export type BgmId = (typeof BGM_IDS)[number]
 
 /** おはなしで鳴らす場面の効果音のID */
-export const SCENE_SOUNDS = ['door_bell', 'cup', 'buzzer', 'page', 'car_door', 'call', 'door_chime', 'scanner', 'microwave', 'birds', 'phone_message', 'dog'] as const
+export const SCENE_SOUNDS = ['door_bell', 'cup', 'buzzer', 'page', 'car_door', 'call', 'door_chime', 'scanner', 'microwave', 'birds', 'phone_message', 'dog', 'sizzle'] as const
 export type SceneSound = (typeof SCENE_SOUNDS)[number]
 
 /** おはなしの台詞（話者と表情は会話の台詞と同じ） */
@@ -736,7 +736,7 @@ export interface Book extends ContentBase {
 
 // ---------- メニューと注文（GAME_SPEC 4-4） ----------
 
-/** メニューの絵のキー（menu_cafe_1・menu_cafe_2 のマス。並びは docs/ART_GUIDE.md 4-2。コンビニの menu_store_1・menu_store_2 は 4-7） */
+/** メニューの絵のキー（menu_cafe_1・menu_cafe_2 のマス。並びは docs/ART_GUIDE.md 4-2。コンビニの menu_store_1・menu_store_2 は 4-7。市場の屋台の menu_market_1 は第7章） */
 export const MENU_IMAGES = [
   'americano',
   'cafe_latte',
@@ -762,6 +762,12 @@ export const MENU_IMAGES = [
   'cola',
   'orange_juice',
   'ice_cream',
+  'tteokbokki',
+  'sundae',
+  'eomuk',
+  'gimbap',
+  'twigim',
+  'hotteok',
 ] as const
 
 /**
@@ -989,10 +995,36 @@ export interface MapArea {
 export interface Location {
   id: string
   nameJa: string
+  /** 施設がある地区（src/data/districts の地区ID。GAME_SPEC 6-1） */
+  district: string
   /** マップの絵の上で、施設を押せる範囲。省略したらマップの絵の上には出さない */
   mapArea?: MapArea
   /** この施設で流す BGM（省略したら、街のマップの曲） */
   bgm?: BgmId
+}
+
+/** 地区のマップの出口（押すと、ほかの地区のマップに切り替える札。例：繁華街の地下鉄の駅の出口 → 家の近く） */
+export interface DistrictExit {
+  /** 札の名前 */
+  nameJa: string
+  /** 切り替える先の地区ID */
+  to: string
+  /** マップの絵の上で、押せる範囲 */
+  mapArea: MapArea
+}
+
+/**
+ * 地区（ゲームデータ。GAME_SPEC 6-1）。地区ごとに1枚のマップの絵を持つ。
+ * 地区は、そこにある施設が1つでも開いたらマップの切り替えに出る（最初から行ける施設がある地区は、はじめから）
+ */
+export interface District {
+  id: string
+  /** 切り替えのボタンの名前（例：家の近く・繁華街） */
+  nameJa: string
+  /** マップの絵のキー（元の画像は map_キー） */
+  map: string
+  /** マップの上の出口（なければ空） */
+  exits: DistrictExit[]
 }
 
 /** キャラクターの名前（韓国語なので、読みと確認済みの印を持つ） */
@@ -1030,8 +1062,8 @@ export interface AssetManifest {
   characters: Record<string, Partial<Record<Expression, ImageAsset>>>
   /** 施設ID → 背景 */
   backgrounds: Record<string, ImageAsset>
-  /** 街のマップ */
-  map: ImageAsset | null
+  /** 地区のマップ（地区の map のキー → 画像。元の画像は map_キー。GAME_SPEC 6-1） */
+  maps: Record<string, ImageAsset>
   /** おはなしの一枚絵（キー → 画像。元の画像は cg_キー） */
   cg: Record<string, ImageAsset>
   /** 絵本の絵（ページの image のキー → 横長 4:3 の画像。元の画像は book_キー） */

@@ -126,7 +126,8 @@ const balance = {
 }
 
 const base: ContentInput = {
-  locations: { 'l.json': [{ id: 'cafe', nameJa: 'カフェ', bgm: 'cafe' }, { id: 'home', nameJa: '自宅' }] },
+  districts: { 'd.json': [{ id: 'town', nameJa: '家の近く', map: 'town' }] },
+  locations: { 'l.json': [{ id: 'cafe', nameJa: 'カフェ', district: 'town', bgm: 'cafe' }, { id: 'home', nameJa: '自宅', district: 'town' }] },
   characters: { 'c.json': [{ id: 'cafe_staff', roleJa: '店員' }, { id: 'teacher', roleJa: '先生' }] },
   chapters: { 'ch.json': [1, 2, 3].map((chapter) => ({ chapter, titleJa: `第${chapter}章`, goalJa: 'できること' })) },
   achievements: {},
@@ -169,7 +170,7 @@ describe('章の一覧（19-1）', () => {
 describe('施設の BGM', () => {
   it('BGM のID以外は書けない', () => {
     expect(with_({}).locations.find((l) => l.id === 'cafe')?.bgm).toBe('cafe')
-    expect(with_({ locations: { 'l.json': [{ id: 'home', nameJa: '自宅', bgm: 'jazz' }] } }).locations).toEqual([])
+    expect(with_({ locations: { 'l.json': [{ id: 'home', nameJa: '自宅', district: 'town', bgm: 'jazz' }] } }).locations).toEqual([])
   })
 })
 

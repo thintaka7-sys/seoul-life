@@ -94,9 +94,9 @@ describe('data/ の実データ', () => {
 })
 
 describe('家具と部屋（Phase 4 区切り3）', () => {
-  it('家具は26点（カタログ21点・節目専用4点・物語でもらう1点。第4章でお菓子のかご furniture_022、第5章でギター furniture_023・写真の額 furniture_024、第6章で勉強机 furniture_025・地球儀 furniture_026 を足した）。どの場所にも、カタログで買える家具がある', () => {
-    expect(content.furniture).toHaveLength(26)
-    expect(content.furniture.filter((f) => f.milestone === null && f.giftEvent === undefined)).toHaveLength(21)
+  it('家具は28点（カタログ23点・節目専用4点・物語でもらう1点。第4章でお菓子のかご furniture_022、第5章でギター furniture_023・写真の額 furniture_024、第6章で勉強机 furniture_025・地球儀 furniture_026、第7章で灯ろう furniture_027・つぼ furniture_028 を足した）。どの場所にも、カタログで買える家具がある', () => {
+    expect(content.furniture).toHaveLength(28)
+    expect(content.furniture.filter((f) => f.milestone === null && f.giftEvent === undefined)).toHaveLength(23)
     expect(content.furniture.filter((f) => f.giftEvent !== undefined).map((f) => f.id)).toEqual(['furniture_024'])
     for (const slot of content.balance.room.slots) {
       // 物語とつながる家具（afterEvent）・物語でもらう家具（giftEvent）でなく、最初から並ぶ家具
@@ -117,6 +117,12 @@ describe('家具と部屋（Phase 4 区切り3）', () => {
     expect(find('furniture_026')).toMatchObject({ afterEvent: 'event_022', slot: 'window', image: 'globe', vocab: 'vocab_163' })
   })
 
+  it('物語とつながる家具（第7章）：つぼは event_027（市場で食べたあと）、灯ろうは event_028（先生とふり返り）のあとでカタログに並ぶ', () => {
+    const find = (id: string) => content.furniture.find((f) => f.id === id)
+    expect(find('furniture_027')).toMatchObject({ afterEvent: 'event_028', slot: 'window', image: 'lantern', vocab: 'vocab_188' })
+    expect(find('furniture_028')).toMatchObject({ afterEvent: 'event_027', slot: 'floor_right', image: 'jar', vocab: 'vocab_189' })
+  })
+
   it('どの家具にも、韓国語の名前（確認済みの名詞）がある。観葉植物と鉢植え・本棚2つ・ラグ3つは同じ単語', () => {
     for (const f of content.furniture) {
       const v = content.vocabulary.find((x) => x.id === f.vocab)
@@ -127,7 +133,7 @@ describe('家具と部屋（Phase 4 区切り3）', () => {
     expect(shared('vocab_070')).toEqual(['furniture_007', 'furniture_014'])
     expect(shared('vocab_072')).toEqual(['furniture_009', 'furniture_012'])
     expect(shared('vocab_077')).toEqual(['furniture_016', 'furniture_017', 'furniture_020'])
-    expect(new Set(content.furniture.map((f) => f.vocab)).size).toBe(22)
+    expect(new Set(content.furniture.map((f) => f.vocab)).size).toBe(24)
   })
 
   it('節目専用の家具は 7・30・50・100 日（docs/PHASE4_HOME_PLAN.md）', () => {
@@ -221,9 +227,52 @@ describe('第6章：本屋・駅・絵本（Phase 5 区切り3）', () => {
     expect(steps[story + 1]).toEqual({ type: 'book', id: 'book_001' })
   })
 
-  it('名札だけの人物：本屋の店員・通行人（立ち絵なし）。会話 bookstore_001・bookstore_002 の相手', () => {
-    for (const id of ['bookstore_clerk', 'passerby']) expect(content.characters.find((c) => c.id === id)?.name, id).toBeUndefined()
+  it('名札だけの人物：通行人（立ち絵なし）。本屋の店員は第7章で名前と立ち絵を足した。会話 bookstore_001・bookstore_002 の相手', () => {
+    expect(content.characters.find((c) => c.id === 'passerby')?.name).toBeUndefined()
+    expect(content.characters.find((c) => c.id === 'bookstore_clerk')?.name).toEqual({ korean: '서현우', pronunciation: 'ソヒョヌ', reviewed: true })
     expect(content.conversations.find((c) => c.id === 'bookstore_001')?.character).toBe('bookstore_clerk')
     expect(content.conversations.find((c) => c.id === 'bookstore_002')?.character).toBe('passerby')
+  })
+})
+
+describe('第7章：繁華街の地区・市場・おかみ（Phase 5 区切り4）', () => {
+  it('地区は「家の近く」と「繁華街」。どちらにもマップの絵がある。繁華街には、家の近くへ戻る地下鉄の駅の出口がある', () => {
+    expect(content.districts.map((d) => [d.id, d.nameJa])).toEqual([
+      ['town', '家の近く'],
+      ['downtown', '繁華街'],
+    ])
+    for (const d of content.districts) expect(assets.maps[d.map], d.id).toBeDefined()
+    expect(content.districts.find((d) => d.id === 'downtown')?.exits.map((e) => e.to)).toEqual(['town'])
+  })
+
+  it('第6章までの施設は家の近く。市場は繁華街で、event_025（駅でハナと待ち合わせ）で開く', () => {
+    expect(content.locations.filter((l) => l.district === 'downtown').map((l) => l.id)).toEqual(['market'])
+    expect(content.events.find((e) => e.id === 'event_025')).toMatchObject({ location: 'station', unlocks: ['market'] })
+  })
+
+  it('市場には背景と曲がある。マップの札は、繁華街のマップのまん中の左', () => {
+    const market = content.locations.find((l) => l.id === 'market')
+    expect(market?.bgm).toBe('market')
+    expect(backgroundImage('market')).toBeDefined()
+    expect(market?.mapArea?.x).toBeLessThan(50)
+    expect(market?.mapArea?.y).toBeGreaterThan(25)
+    expect(market?.mapArea?.y).toBeLessThan(55)
+  })
+
+  it('おかみ（market_vendor）と本屋の店員には、名前・プロフィール・テーマカラーと、3つの表情の立ち絵がある', () => {
+    for (const id of ['market_vendor', 'bookstore_clerk']) {
+      const c = content.characters.find((x) => x.id === id)
+      expect(c?.name?.reviewed, id).toBe(true)
+      expect(c?.profileJa, id).toBeDefined()
+      expect(c?.themeColor, id).toMatch(/^#[0-9A-F]{6}$/i)
+      for (const e of ['normal', 'smile', 'troubled'] as const) expect(assets.characters[id]?.[e], `${id} ${e}`).toBeDefined()
+    }
+    expect(content.characters.find((c) => c.id === 'market_vendor')?.name).toEqual({ korean: '강미옥', pronunciation: 'カンミオク', reviewed: true })
+  })
+
+  it('一枚絵 tteokbokki（story_020）と、屋台のメニューの絵6つがある。効果音 sizzle の音がある', () => {
+    expect(cgImage('tteokbokki')).toBeDefined()
+    for (const key of ['tteokbokki', 'sundae', 'eomuk', 'gimbap', 'twigim', 'hotteok']) expect(assets.menu[key], key).toBeDefined()
+    expect(audioAssets.sfx.sizzle).toBeDefined()
   })
 })

@@ -1,8 +1,9 @@
 [
-  { "id": "home", "nameJa": "自宅", "mapArea": { "x": 10, "y": 7, "w": 52, "h": 30 }, "bgm": "home" },
-  { "id": "cafe", "nameJa": "カフェ", "mapArea": { "x": 60, "y": 25, "w": 38, "h": 21 }, "bgm": "cafe" },
-  { "id": "convenience_store", "nameJa": "コンビニ", "mapArea": { "x": 3, "y": 40, "w": 42, "h": 20 }, "bgm": "convenience_store" },
-  { "id": "bookstore", "nameJa": "本屋", "mapArea": { "x": 54, "y": 49, "w": 44, "h": 24 }, "bgm": "bookstore" },
-  { "id": "park", "nameJa": "公園", "mapArea": { "x": 2, "y": 64, "w": 53, "h": 26 }, "bgm": "park" },
-  { "id": "station", "nameJa": "駅", "mapArea": { "x": 60, "y": 76, "w": 37, "h": 19 }, "bgm": "station" }
+  { "id": "home", "nameJa": "自宅", "district": "town", "mapArea": { "x": 10, "y": 7, "w": 52, "h": 30 }, "bgm": "home" },
+  { "id": "cafe", "nameJa": "カフェ", "district": "town", "mapArea": { "x": 60, "y": 25, "w": 38, "h": 21 }, "bgm": "cafe" },
+  { "id": "convenience_store", "nameJa": "コンビニ", "district": "town", "mapArea": { "x": 3, "y": 40, "w": 42, "h": 20 }, "bgm": "convenience_store" },
+  { "id": "bookstore", "nameJa": "本屋", "district": "town", "mapArea": { "x": 54, "y": 49, "w": 44, "h": 24 }, "bgm": "bookstore" },
+  { "id": "park", "nameJa": "公園", "district": "town", "mapArea": { "x": 2, "y": 64, "w": 53, "h": 26 }, "bgm": "park" },
+  { "id": "station", "nameJa": "駅", "district": "town", "mapArea": { "x": 60, "y": 76, "w": 37, "h": 19 }, "bgm": "station" },
+  { "id": "market", "nameJa": "市場", "district": "downtown", "mapArea": { "x": 10, "y": 32, "w": 43, "h": 22 }, "bgm": "market" }
 ]

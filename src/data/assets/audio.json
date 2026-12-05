@@ -43,6 +43,10 @@
     "book": {
       "src": "audio/bgm_book.mp3?v=919eeeaab8",
       "duration": 141
+    },
+    "market": {
+      "src": "audio/bgm_market.mp3?v=cf4651fdba",
+      "duration": 175
     }
   },
   "sfx": {
@@ -63,6 +67,9 @@
     },
     "call": {
       "src": "audio/sfx/call.mp3?v=f0a042241a"
+    },
+    "sizzle": {
+      "src": "audio/sfx/sizzle.mp3?v=c014d4dcd8"
     }
   }
 }

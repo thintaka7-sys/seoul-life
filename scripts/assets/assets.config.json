@@ -90,6 +90,24 @@
         "smile",
         "troubled"
       ]
+    },
+    {
+      "id": "bookstore_clerk",
+      "sheet": "char_bookstore_clerk_sheet",
+      "expressions": [
+        "normal",
+        "smile",
+        "troubled"
+      ]
+    },
+    {
+      "id": "market_vendor",
+      "sheet": "char_market_vendor_sheet",
+      "expressions": [
+        "normal",
+        "smile",
+        "troubled"
+      ]
     }
   ],
   "backgrounds": [
@@ -123,6 +141,10 @@
       "file": "bg_station"
     },
     {
+      "id": "market",
+      "file": "bg_market"
+    },
+    {
       "id": "entrance",
       "file": "bg_entrance.png"
     },
@@ -143,7 +165,8 @@
     { "id": "croffle", "file": "cg_croffle" },
     { "id": "hana_snacks", "file": "cg_hana_snacks" },
     { "id": "kong", "file": "cg_kong" },
-    { "id": "picture_book_corner", "file": "cg_picture_book_corner" }
+    { "id": "picture_book_corner", "file": "cg_picture_book_corner" },
+    { "id": "tteokbokki", "file": "cg_tteokbokki" }
   ],
   "bookWidth": 1200,
   "books": [
@@ -218,6 +241,21 @@
       ]
     },
     {
+      "kind": "menu",
+      "file": "menu_market_1",
+      "rows": 2,
+      "cols": 3,
+      "inset": 14,
+      "keys": [
+        "tteokbokki",
+        "sundae",
+        "eomuk",
+        "gimbap",
+        "twigim",
+        "hotteok"
+      ]
+    },
+    {
       "kind": "figure",
       "file": "fig_mouth_sheet",
       "rows": 2,
@@ -242,7 +280,8 @@
       ]
     }
   ],
-  "map": {
-    "file": "map_town.png"
-  }
+  "maps": [
+    { "id": "town", "file": "map_town.png" },
+    { "id": "downtown", "file": "map_downtown" }
+  ]
 }

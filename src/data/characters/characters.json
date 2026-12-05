@@ -68,7 +68,25 @@
   },
   {
     "id": "bookstore_clerk",
-    "roleJa": "本屋の店員"
+    "roleJa": "本屋の店員",
+    "name": {
+      "korean": "서현우",
+      "pronunciation": "ソヒョヌ",
+      "reviewed": true
+    },
+    "profileJa": "30代前半。本屋の店員。物静かでていねい。絵本が大好きで、絵本の話になると少しだけ口数が増える。",
+    "themeColor": "#522F60"
+  },
+  {
+    "id": "market_vendor",
+    "roleJa": "市場の屋台のおかみ",
+    "name": {
+      "korean": "강미옥",
+      "pronunciation": "カンミオク",
+      "reviewed": true
+    },
+    "profileJa": "50代後半。市場で粉食の屋台をしている。声が大きく世話好きで、よく笑う。気前がよく、お客によくおまけ（サービス）をくれる。",
+    "themeColor": "#B94047"
   },
   {
     "id": "passerby",

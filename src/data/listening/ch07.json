@@ -1,0 +1,107 @@
+[
+  {
+    "id": "listen_029",
+    "afterEvent": "event_026",
+    "korean": "떡볶이는 오천 원이에요.",
+    "pronunciation": "ットクポッキヌン オチョ ヌォニエヨ",
+    "japanese": "トッポッキは5,000ウォンです。",
+    "distractors": [
+      {
+        "korean": "떡볶이는 사천 원이에요.",
+        "pronunciation": "ットクポッキヌン サチョ ヌォニエヨ",
+        "japanese": "トッポッキは4,000ウォンです。"
+      },
+      {
+        "korean": "떡볶이는 삼천 원이에요.",
+        "pronunciation": "ットクポッキヌン サムチョ ヌォニエヨ",
+        "japanese": "トッポッキは3,000ウォンです。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。値段（오천・사천・삼천）の聞き分け／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "listen_030",
+    "afterEvent": "event_026",
+    "korean": "김밥 두 줄 주세요.",
+    "pronunciation": "キムバプ トゥ ジュル ジュセヨ",
+    "japanese": "キンパ2本ください。",
+    "distractors": [
+      {
+        "korean": "김밥 한 줄 주세요.",
+        "pronunciation": "キムバプ ハン ジュル ジュセヨ",
+        "japanese": "キンパ1本ください。"
+      },
+      {
+        "korean": "김밥 세 줄 주세요.",
+        "pronunciation": "キムバプ セ ジュル ジュセヨ",
+        "japanese": "キンパ3本ください。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。固有数詞（한・두・세）と 줄 の聞き取り／김밥 두 줄 の読みは vocab_171 のメモのとおり（空白で区切る）／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "listen_031",
+    "afterEvent": "event_026",
+    "korean": "조금 매워요.",
+    "pronunciation": "チョグム メウォヨ",
+    "japanese": "少し辛いです。",
+    "distractors": [
+      {
+        "korean": "많이 매워요.",
+        "pronunciation": "マニ メウォヨ",
+        "japanese": "とても辛いです。"
+      },
+      {
+        "korean": "안 매워요.",
+        "pronunciation": "アン メウォヨ",
+        "japanese": "辛くないです。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。辛さ（조금・많이・안）の聞き分け／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "listen_032",
+    "afterEvent": "event_026",
+    "korean": "떡볶이 이 인분 주세요.",
+    "pronunciation": "ットクポッキ イ インブン ジュセヨ",
+    "japanese": "トッポッキ2人前ください。",
+    "distractors": [
+      {
+        "korean": "떡볶이 일 인분 주세요.",
+        "pronunciation": "ットクポッキ イ リンブン ジュセヨ",
+        "japanese": "トッポッキ1人前ください。"
+      },
+      {
+        "korean": "떡볶이 삼 인분 주세요.",
+        "pronunciation": "ットクポッキ サ ミンブン ジュセヨ",
+        "japanese": "トッポッキ3人前ください。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。漢数詞（일・이・삼）と 인분 の聞き取り（つまずきリスト G09）。일 인분・삼 인분 は、つなげて「イリンブン」「サミンブン」／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "listen_033",
+    "afterEvent": "event_026",
+    "korean": "전부 만 원이에요.",
+    "pronunciation": "チョンブ マ ヌォニエヨ",
+    "japanese": "全部で10,000ウォンです。",
+    "distractors": [
+      {
+        "korean": "전부 팔천 원이에요.",
+        "pronunciation": "チョンブ パルチョ ヌォニエヨ",
+        "japanese": "全部で8,000ウォンです。"
+      },
+      {
+        "korean": "전부 만 오천 원이에요.",
+        "pronunciation": "チョンブ マ ノチョ ヌォニエヨ",
+        "japanese": "全部で15,000ウォンです。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第7章。合計の値段（만・팔천・만 오천）の聞き取り。전부 は「全部」／確認：ChatGPT（2026-12-06）"
+  }
+]
