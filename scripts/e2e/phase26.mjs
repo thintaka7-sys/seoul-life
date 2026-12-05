@@ -487,7 +487,8 @@ await freshStart()
 await device({ strength: 0.3 })
 await startGame()
 text = await speechCheck()
-check('BUG-010 読み上げの確認（弱くしか効かない端末）：0.5（1.3倍）→ 0.35（1.6倍）と試し、「速さ 0.35 で読みます」', /速さ 0\.5：.*（1\.3倍）/.test(text) && /速さ 0\.35：.*（1\.6倍）/.test(text) && text.includes('「ゆっくり」を速さ 0.35 で読みます') && text.includes('測り方：'), text)
+// 偽の読み上げでは 0.35 の倍率がちょうど 1.557倍で、四捨五入の境目に近い。PC が忙しいと 1.5倍と出るので、どちらも認める
+check('BUG-010 読み上げの確認（弱くしか効かない端末）：0.5（1.3倍）→ 0.35（1.6倍）と試し、「速さ 0.35 で読みます」', /速さ 0\.5：.*（1\.3倍）/.test(text) && /速さ 0\.35：.*（1\.[56]倍）/.test(text) && text.includes('「ゆっくり」を速さ 0.35 で読みます') && text.includes('測り方：'), text)
 await layoutCheck('BUG-010 読み上げの確認（結果）')
 await shot('bug010-check-weak-375')
 // 再読み込みしても、保存した速さを使う（試しに聞くの短い単語は、0.35 で読んだうえでもう1回）

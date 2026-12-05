@@ -30,6 +30,7 @@ import {
   conversationReview,
   createSessionReducer,
   initialSession,
+  orderedChoices,
   lastWrittenMistake,
   sessionPhase,
   shownLines,
@@ -234,8 +235,9 @@ function AnswerArea({
         <>
           <p className="step-heading">{turn.kind === 'decision' ? 'どうしますか？ 選んでください' : '返事を選んでください'}</p>
           <ul className="choices">
-            {turn.choices.map((choice, i) => (
-              <ChoiceItem key={choice.korean} choice={choice} wrong={s.wrongChoices.includes(i)} display={display} onChoose={() => send({ type: 'choose', index: i })} />
+            {/* 並べ替えた順に出す。選んだときに送るのは教材の choices の番号（GAME_SPEC 4-4） */}
+            {orderedChoices(conversation, s).map(({ index, choice }) => (
+              <ChoiceItem key={choice.korean} choice={choice} wrong={s.wrongChoices.includes(index)} display={display} onChoose={() => send({ type: 'choose', index })} />
             ))}
           </ul>
           {lastWrongChoice !== undefined && (

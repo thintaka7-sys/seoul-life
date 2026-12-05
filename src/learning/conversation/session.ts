@@ -4,7 +4,8 @@
 // Phase 7 の「AI会話」も、ここに方法を足して同じ入口から使う。
 // プレイヤーが選んだ答え方（preferred）は往復をまたいで覚えておき、使える往復ではその方法で始める（計画 Q9）。
 
-import { DEFAULT_EXPRESSION, PLAYER_SPEAKER_ID, type Conversation, type ConversationLine, type ConversationTurn, type Expression, type Gloss } from '../../data/types'
+import { DEFAULT_EXPRESSION, PLAYER_SPEAKER_ID, type Conversation, type ConversationChoice, type ConversationLine, type ConversationTurn, type Expression, type Gloss } from '../../data/types'
+import { shuffle, type Random } from '../hangul/quiz'
 import { judgeAnswer, normalizeAnswer, type JudgeResult } from '../judge/judgeAnswer'
 import { judgeSpoken } from '../judge/judgeSpoken'
 
@@ -46,7 +47,12 @@ export interface ConversationSession {
   mode: AnswerMode
   /** プレイヤーが選んだ答え方。いまの往復で使えなければ mode は別の方法になる */
   preferred: AnswerMode
-  /** いまの往復で間違えた選択肢の番号 */
+  /**
+   * 往復ごとの、選択肢を画面に出す順番（教材の choices の番号の並び。GAME_SPEC 4-4）。
+   * 会話を始めるときに往復ごとに1回だけ決めるので、選び直すあいだは同じ順のまま。選択の往復（decision）は書いた順
+   */
+  choiceOrders: number[][]
+  /** いまの往復で間違えた選択肢の番号（教材の choices の番号。並べ替えた後の位置ではない） */
   wrongChoices: number[]
   /** いまの往復で書いて（話して）間違えた回数 */
   writeMisses: number
@@ -73,6 +79,7 @@ export interface ConversationSession {
 export type SessionAction =
   | { type: 'next'; speakAvailable?: boolean }
   | { type: 'setMode'; mode: AnswerMode; speakAvailable?: boolean }
+  /** index は教材の choices の番号（画面の位置ではない） */
   | { type: 'choose'; index: number }
   | { type: 'submitWrite'; text: string }
   /** 話した答え。alternatives は音声認識の候補（確からしい順） */
@@ -109,13 +116,23 @@ export function modeFor(preferred: AnswerMode, modes: readonly AnswerMode[]): An
   return 'choice'
 }
 
-function enterTurn(conversation: Conversation, index: number, preferred: AnswerMode, history: TurnAnswer[], mistakes: TurnMistake[], speakAvailable: boolean): ConversationSession {
+/**
+ * 選択肢を画面に出す順番（教材の choices の番号の並び）。
+ * 正解・不正解のある往復は並べ替える（正解の位置で答えが分からないように。GAME_SPEC 4-4）。選択の往復（decision）は書いた順のまま
+ */
+export function choiceOrderFor(turn: ConversationTurn | undefined, random: Random): number[] {
+  const order = (turn?.choices ?? []).map((_, i) => i)
+  return turn?.kind === 'decision' ? order : shuffle(order, random)
+}
+
+function enterTurn(conversation: Conversation, index: number, preferred: AnswerMode, history: TurnAnswer[], mistakes: TurnMistake[], speakAvailable: boolean, choiceOrders: number[][]): ConversationSession {
   const turn = turnAt(conversation, index)
   return {
     turn: index,
     shownLines: Math.min(1, turn?.lines.length ?? 0),
     mode: modeFor(preferred, availableModes(turn, speakAvailable)),
     preferred,
+    choiceOrders,
     wrongChoices: [],
     writeMisses: 0,
     lastJudge: null,
@@ -128,9 +145,23 @@ function enterTurn(conversation: Conversation, index: number, preferred: AnswerM
   }
 }
 
-/** 会話を始める。preferred は前の会話で選んでいた答え方（ゲームを開いている間だけ覚えておく） */
-export function initialSession(conversation: Conversation, preferred: AnswerMode = 'choice', speakAvailable = false): ConversationSession {
-  return enterTurn(conversation, 0, preferred, [], [], speakAvailable)
+/**
+ * 会話を始める。preferred は前の会話で選んでいた答え方（ゲームを開いている間だけ覚えておく）。
+ * random は選択肢の並べ替えに使う（テストでは決まった値を渡す）。会話を見返すときも始めからなので、また並べ替わる
+ */
+export function initialSession(conversation: Conversation, preferred: AnswerMode = 'choice', speakAvailable = false, random: Random = Math.random): ConversationSession {
+  const choiceOrders = conversation.turns.map((turn) => choiceOrderFor(turn, random))
+  return enterTurn(conversation, 0, preferred, [], [], speakAvailable, choiceOrders)
+}
+
+/** いまの往復の選択肢を、画面に出す順に並べる（教材の choices の番号と選択肢の組） */
+export function orderedChoices(conversation: Conversation, s: ConversationSession): { index: number; choice: ConversationChoice }[] {
+  const choices = turnAt(conversation, s.turn)?.choices ?? []
+  const order = s.choiceOrders[s.turn] ?? choices.map((_, i) => i)
+  return order.flatMap((index) => {
+    const choice = choices[index]
+    return choice === undefined ? [] : [{ index, choice }]
+  })
 }
 
 export function sessionPhase(conversation: Conversation, s: ConversationSession): SessionPhase {
@@ -188,7 +219,7 @@ export function createSessionReducer(conversation: Conversation, attemptsBeforeR
         if (phase === 'lines') return { ...s, shownLines: s.shownLines + 1 }
         if (phase === 'reply' && s.answer !== null) {
           if (s.shownReply < s.answer.reply.length) return { ...s, shownReply: s.shownReply + 1 }
-          return enterTurn(conversation, s.turn + 1, s.preferred, [...s.history, s.answer], s.mistakes, action.speakAvailable ?? false)
+          return enterTurn(conversation, s.turn + 1, s.preferred, [...s.history, s.answer], s.mistakes, action.speakAvailable ?? false, s.choiceOrders)
         }
         return s
 

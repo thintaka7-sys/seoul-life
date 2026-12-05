@@ -96,6 +96,12 @@ async function advanceUntil(cond, label) {
 }
 
 let P = ''
+/** 画面に出ている会話の選択肢（読みを除いた韓国語。上から順） */
+const shownChoices = () =>
+  evaluate(`[...document.querySelectorAll('.answer .choice__button')].map((b) => { const c = (b.querySelector('.ko-text') ?? b).cloneNode(true); c.querySelectorAll('rt').forEach((r) => r.remove()); return c.textContent.replace(/\\s+/g, ' ').trim() })`)
+const squash = (t) => t.replace(/\s+/g, ' ').trim()
+/** 選択肢の並べ替えの記録（GAME_SPEC 4-4）：問題の往復の数・正解が一番上だった数、選択の往復が書いた順だったか、選び直しで順が変わらなかったか */
+let choiceOrder = { question: 0, correctFirst: 0, decisionOk: true, stableOk: true, notes: [] }
 /** 会話を最後まで進める（first-day.mjs と同じ。plan[往復の番号] で答え方を決める） */
 async function playConversation(id, plan = {}) {
   const conv = convs.get(id)
@@ -111,10 +117,21 @@ async function playConversation(id, plan = {}) {
     }
     if (p.before) await p.before()
     if (!p.write) await chooseMode('選んで答える')
+    const shown = await shownChoices()
+    const written = turn.choices.map((c) => squash(c.korean))
+    if (turn.kind === 'decision') {
+      if (JSON.stringify(shown) !== JSON.stringify(written)) choiceOrder.decisionOk = false, choiceOrder.notes.push(`${id}#${t} ${shown}`)
+    } else if (!p.write) {
+      choiceOrder.question++
+      if (shown[0] === squash(turn.choices.find((c) => c.correct).korean)) choiceOrder.correctFirst++
+      if (JSON.stringify([...shown].sort()) !== JSON.stringify([...written].sort())) choiceOrder.stableOk = false, choiceOrder.notes.push(`${id}#${t} 欠け ${shown}`)
+    }
     if (p.wrong) {
       await clickChoice(p.wrong)
       wrongs.push({ wrong: p.wrong, correct: (turn.choices.find((c) => c.correct) ?? turn.choices[0]).korean })
       await sleep(250)
+      const after = await shownChoices()
+      if (JSON.stringify(after) !== JSON.stringify(shown)) choiceOrder.stableOk = false, choiceOrder.notes.push(`${id}#${t} 選び直し ${shown} → ${after}`)
       if (p.onWrong) await p.onWrong()
     }
     if (p.write) {
@@ -536,6 +553,16 @@ for (const [W, H, mobile] of [
   const expectXp = vocabCount * 2 + (turnsCorrect - written) * 10 + written * 15 + events.length * 20 + readingCorrect * 5 + 15 + listened * 3
   check(`${P} 経験値の合計 ${expectXp}`, final.stats.xp === expectXp, String(final.stats.xp))
   check(`${P} すべてのイベント完了（${events.length}）`, final.progress.completedEvents.length === events.length, JSON.stringify(final.progress.completedEvents))
+
+  // 会話の選ぶ問題の選択肢は並べ替える（正解がいつも一番上ではない）。選択の往復は書いた順。選び直すあいだは同じ順（GAME_SPEC 4-4）
+  check(
+    `${P} 会話の選択肢の並べ替え：問題の往復 ${choiceOrder.question} 個のうち、正解が一番上は ${choiceOrder.correctFirst} 個（すべてではない）。選択肢は欠けない`,
+    choiceOrder.question >= 5 && choiceOrder.correctFirst < choiceOrder.question && choiceOrder.stableOk,
+    JSON.stringify(choiceOrder),
+  )
+  check(`${P} 会話の選択肢：選択の往復（decision）は書いた順のまま`, choiceOrder.decisionOk, choiceOrder.notes.join(' / '))
+  check(`${P} 会話の選択肢：不正解を選んで選び直すあいだ、順番は変わらない`, choiceOrder.stableOk, choiceOrder.notes.join(' / '))
+  choiceOrder = { question: 0, correctFirst: 0, decisionOk: true, stableOk: true, notes: [] }
 
   // --- おはなしのアルバム ---
   await click('外に出る（マップへ）')

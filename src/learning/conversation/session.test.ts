@@ -9,6 +9,7 @@ import {
   initialSession,
   isAnswering,
   lastWrittenMistake,
+  orderedChoices,
   sessionPhase,
   shownLines,
   turnModel,
@@ -405,5 +406,71 @@ describe('答えた後の見せ方（GAME_SPEC 4-0）', () => {
     const review = conversationReview(multi, s)
     expect(review.map((r) => [r.turn, r.mistakes.map((m) => m.given), r.model.line.korean])).toEqual([[0, ['아니요.'], '아메리카노 주세요.']])
     expect(conversationReview(multi, play({ type: 'choose', index: 0 }))).toEqual([])
+  })
+})
+
+describe('選択肢の並べ替え（GAME_SPEC 4-4）', () => {
+  /** いつも同じ値を返す乱数（0 に近いと、後ろの選択肢が前に来る） */
+  const fixed = (v: number) => () => v
+  const decisionTurn: ConversationTurn = {
+    kind: 'decision',
+    lines: [staff('케이크도 드릴까요?')],
+    choices: [
+      { korean: '네, 주세요.', pronunciation: 'ネ ジュセヨ', japanese: 'はい', correct: false },
+      { korean: '아니요, 괜찮아요.', pronunciation: 'アニヨ ケンチャナヨ', japanese: 'いいえ', correct: false },
+      { korean: '음…', pronunciation: 'ウム', japanese: 'うーん', correct: false },
+    ],
+  }
+  const withDecision: Conversation = { ...multi, id: 'cafe_012', turns: [...multi.turns.slice(0, 2), decisionTurn, ...multi.turns.slice(2)] }
+  const texts = (c: Conversation, s: ConversationSession) => orderedChoices(c, s).map((x) => x.choice.korean)
+
+  it('問題の往復は並べ替える（正解が一番上とは限らない）。選択肢は1つも欠けない', () => {
+    const s = initialSession(multi, 'choice', false, fixed(0))
+    expect(texts(multi, s)).toEqual(['녹차 주세요.', '안녕히 계세요.', '아니요.', '아메리카노 주세요.'])
+    expect(orderedChoices(multi, s).map((x) => x.index)).toEqual([1, 2, 3, 0])
+    // 乱数によって、正解が一番上にならない並びがある
+    const firsts = new Set([0, 0.3, 0.6, 0.99].map((v) => texts(multi, initialSession(multi, 'choice', false, fixed(v)))[0]))
+    expect(firsts.size).toBeGreaterThan(1)
+  })
+
+  it('選択の往復（decision）と、選択肢のない往復は、書いた順のまま', () => {
+    const s = initialSession(withDecision, 'choice', false, fixed(0))
+    expect(s.choiceOrders[2]).toEqual([0, 1, 2])
+    expect(s.choiceOrders[3]).toEqual([])
+  })
+
+  it('不正解を選んで選び直すあいだも、答え方を変えて戻っても、同じ順のまま', () => {
+    const reducer = createSessionReducer(multi, 2)
+    let s = initialSession(multi, 'choice', false, fixed(0.3))
+    const before = texts(multi, s)
+    s = reducer(s, { type: 'choose', index: 2 })
+    s = reducer(s, { type: 'setMode', mode: 'write' })
+    s = reducer(s, { type: 'setMode', mode: 'choice' })
+    s = reducer(s, { type: 'choose', index: 3 })
+    expect(texts(multi, s)).toEqual(before)
+    expect(s.wrongChoices).toEqual([2, 3])
+  })
+
+  it('選ぶ操作・間違えた選択肢の記録は、並べ替えた後の位置ではなく、教材の選択肢を指す', () => {
+    const reducer = createSessionReducer(multi, 2)
+    let s = initialSession(multi, 'choice', false, fixed(0))
+    // 画面の一番上（教材の 1 番：녹차 주세요.）、2番目（教材の 2 番：안녕히 계세요.）
+    const [top, second] = orderedChoices(multi, s)
+    expect(top?.index).toBe(1)
+    s = reducer(s, { type: 'choose', index: second?.index ?? -1 })
+    expect(s.wrongChoices).toEqual([2])
+    expect(s.mistakes).toEqual([{ turn: 0, method: 'choice', given: '안녕히 계세요.' }])
+    expect(s.wrongReply).toEqual([staff('네?')])
+    s = reducer(s, { type: 'choose', index: top?.index ?? -1 })
+    expect(s.answer).toMatchObject({ method: 'choice', line: { korean: '녹차 주세요.' } })
+  })
+
+  it('次の往復に進んでも、往復ごとの順は会話を始めたときのまま（会話を見返すと、また並べ替わる）', () => {
+    const reducer = createSessionReducer(multi, 2)
+    const s0 = initialSession(multi, 'choice', false, fixed(0))
+    const s1 = [{ type: 'choose', index: 0 } as const, next, next].reduce(reducer, s0)
+    expect(s1.turn).toBe(1)
+    expect(s1.choiceOrders).toBe(s0.choiceOrders)
+    expect(initialSession(multi, 'choice', false, fixed(0.99)).choiceOrders[0]).not.toEqual(s0.choiceOrders[0])
   })
 })
