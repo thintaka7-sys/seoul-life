@@ -783,12 +783,12 @@
         "h": 31.5044
       },
       "item": {
-        "src": "assets/room/floor_lamp.webp?v=cf1b8f7c03",
+        "src": "assets/room/floor_lamp.webp?v=e7f087115a",
         "width": 225,
         "height": 675
       },
       "shadow": {
-        "src": "assets/room/floor_lamp_shadow.webp?v=c3f2cca3c9",
+        "src": "assets/room/floor_lamp_shadow.webp?v=ac41e5b23a",
         "width": 225,
         "height": 675
       },
@@ -895,7 +895,7 @@
         "h": 22.5291
       },
       "item": {
-        "src": "assets/room/low_bookcase.webp?v=817e2dd7f7",
+        "src": "assets/room/low_bookcase.webp?v=097c811975",
         "width": 540,
         "height": 630
       },
@@ -1156,7 +1156,7 @@
         "h": 19.1134
       },
       "item": {
-        "src": "assets/room/bandaji.webp?v=1d277fb200",
+        "src": "assets/room/bandaji.webp?v=c9cb65c0f1",
         "width": 495,
         "height": 540
       },
@@ -1264,7 +1264,7 @@
         "h": 30.9593
       },
       "item": {
-        "src": "assets/room/desk.webp?v=8e6c7cd760",
+        "src": "assets/room/desk.webp?v=b4cdb94d0c",
         "width": 495,
         "height": 810
       },
@@ -1318,21 +1318,21 @@
       "itemBox": {
         "x": 73.6328,
         "y": 34.6294,
-        "w": 11.0026,
+        "w": 11.3932,
         "h": 26.5262
       },
       "item": {
-        "src": "assets/room/lantern.webp?v=ddc64e015c",
+        "src": "assets/room/lantern.webp?v=b6b4b68b3b",
         "width": 180,
         "height": 585
       },
       "shadow": {
-        "src": "assets/room/lantern_shadow.webp?v=b3e3b7d999",
+        "src": "assets/room/lantern_shadow.webp?v=ce2adcd432",
         "width": 180,
         "height": 585
       },
       "glow": {
-        "src": "assets/room/lantern_glow.webp?v=8d06b06cfa",
+        "src": "assets/room/lantern_glow.webp?v=22e2dbee81",
         "width": 180,
         "height": 585
       }

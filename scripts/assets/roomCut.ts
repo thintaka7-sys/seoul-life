@@ -408,9 +408,10 @@ function saturatePlanes(planes: RGBPlanes['planes'], k: number): void {
 
 /**
  * base（元の部屋の絵）と drawn（家具を描き込んだ絵）の差から、search の範囲で家具・影・光を切り出す。
- * 2枚は同じ大きさで、ずれていないこと（呼ぶ前に確かめる）。変わった所がなければ null
+ * 2枚は同じ大きさで、ずれていないこと（呼ぶ前に確かめる）。変わった所がなければ null。
+ * fill（元の絵の画素の範囲）：家具の色が元の部屋とほぼ同じで、穴や途切れになる所を埋める範囲（家具ごとの設定。下の 3c）
  */
-export function cutRoomItem(base: RGBPlanes, drawn: RGBPlanes, search: PxRect, params: RoomCutParams = DEFAULT_ROOM_CUT): RoomCutResult | null {
+export function cutRoomItem(base: RGBPlanes, drawn: RGBPlanes, search: PxRect, params: RoomCutParams = DEFAULT_ROOM_CUT, fill: readonly PxRect[] = []): RoomCutResult | null {
   const P = params
   const M = 32
   const work: PxRect = { x0: Math.max(0, search.x0 - M), y0: Math.max(0, search.y0 - M), x1: Math.min(base.width, search.x1 + M), y1: Math.min(base.height, search.y1 + M) }
@@ -533,6 +534,23 @@ export function cutRoomItem(base: RGBPlanes, drawn: RGBPlanes, search: PxRect, p
   const hull = closeMask(obj, W, H, 6)
   for (let i = 0; i < N; i++) if (hull[i] && (dplain[i] ?? 0) > P.noise) obj[i] = 1
   obj = fillHoles(obj, W, H, P.smallHole)
+  // 3c) 埋める範囲（家具ごとの設定 fill）：家具の色が元の部屋とほぼ同じ所は「変わっていない」とされ、穴や途切れになる
+  // （机のいすの座面が床と同じ色、灯ろうの支柱が巾木と同じ色）。範囲の中では、元の部屋と違う所を家具にし、
+  // 範囲にすっかり収まる、家具に囲まれた穴を埋める。範囲の外は変えない（脚の間など、本当に向こうが見える所を残すため）
+  for (const f of fill) {
+    const fx0 = clamp(f.x0 - work.x0, 0, W)
+    const fy0 = clamp(f.y0 - work.y0, 0, H)
+    const fx1 = clamp(f.x1 - work.x0, 0, W)
+    const fy1 = clamp(f.y1 - work.y0, 0, H)
+    for (let y = fy0; y < fy1; y++) for (let x = fx0; x < fx1; x++) if ((dplain[y * W + x] ?? 0) > P.noise) obj[y * W + x] = 1
+    const holes = and(fillHoles(obj, W, H), not(obj))
+    const lab = components(holes, W, H, 4)
+    for (let id = 1; id < lab.stats.length; id++) {
+      const s = lab.stats[id]
+      if (s === undefined || s.x0 < fx0 || s.y0 < fy0 || s.x1 > fx1 || s.y1 > fy1) continue
+      for (let y = s.y0; y < s.y1; y++) for (let x = s.x0; x < s.x1; x++) if (lab.labels[y * W + x] === id) obj[y * W + x] = 1
+    }
+  }
   // 家具でないかたまりを外す：大部分が光の中にある物（光で少し描き直されたカーテンのタッセルなど）・元の絵の線ばかりの物（冷蔵庫の縁など）。
   // いちばん大きなかたまりの半分以上の物は、家具の本体なので外さない（白くてなめらかな、ふかふかのラグなど）
   const lightNear = dilate(lightArea, W, H, 6)

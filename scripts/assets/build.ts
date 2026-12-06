@@ -210,12 +210,13 @@ if (roomBaseFile === null) {
       notes.push(`room_${key}：置く場所 ${slotId} の範囲が assets.config.json の roomCut.slots にありません。取り込みません`)
       continue
     }
-    const params = { ...config.roomCut.params, ...config.roomCut.items[key] }
+    const { fill = [], ...itemParams } = config.roomCut.items[key] ?? {}
+    const params = { ...config.roomCut.params, ...itemParams }
     const hash = createHash('sha256')
       .update(cutCode)
       .update(baseBytes)
       .update(readFileSync(file))
-      .update(JSON.stringify({ slot, params, width: config.backgroundWidth, quality: config.webpQuality }))
+      .update(JSON.stringify({ slot, params, fill, width: config.backgroundWidth, quality: config.webpQuality }))
       .digest('hex')
     const cacheFile = join(cutCacheDir, `${key}.json`)
     const cached = existsSync(cacheFile) ? (JSON.parse(readFileSync(cacheFile, 'utf8')) as CutCache) : null
@@ -244,7 +245,13 @@ if (roomBaseFile === null) {
     base ??= await readPlanes(roomBaseFile)
     const drawn = await readPlanes(file)
     const search = pxOf(slot.search, W, H)
-    const result = cutRoomItem(base, drawn, search, params)
+    const result = cutRoomItem(
+      base,
+      drawn,
+      search,
+      params,
+      fill.map((r) => pxOf(r, W, H)),
+    )
     if (result === null || result.itemBox === null) {
       notes.push(`room_${key}：家具が見つかりません（元の部屋の絵と同じに見えます）。取り込みません`)
       continue

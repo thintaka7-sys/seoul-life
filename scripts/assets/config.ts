@@ -74,8 +74,18 @@ export interface RoomCutConfig {
   slots: Record<string, RoomCutSlotConfig>
   /** 切り出しの値 */
   params: RoomCutParams
-  /** 家具（絵のキー）ごとに変える値 */
-  items: Record<string, Partial<RoomCutParams>>
+  /** 家具（絵のキー）ごとに変える値と、埋める範囲 */
+  items: Record<string, RoomCutItemConfig>
+}
+
+/** 家具ごとの設定：切り出しの値（params と同じ名前）と、埋める範囲 */
+export interface RoomCutItemConfig extends Partial<RoomCutParams> {
+  /**
+   * 埋める範囲（部屋の絵の % で [左, 上, 右, 下]。いくつでも）。家具の色が元の部屋とほぼ同じで、穴や途切れになった所に使う
+   * （例：机のいすの座面が床と同じ色。灯ろうの支柱が巾木と同じ色）。範囲の中では、元の部屋と違う所を家具にし、
+   * 範囲にすっかり収まる、家具に囲まれた穴を埋める
+   */
+  fill?: PctRect[]
 }
 
 export interface CellSheetConfig {
@@ -166,10 +176,18 @@ function parseRoomCut(raw: unknown): RoomCutConfig {
   const params = { ...DEFAULT_ROOM_CUT, ...parseCutParams(raw['params'] ?? DEFAULT_ROOM_CUT, `${where}.params`, DEFAULT_ROOM_CUT) }
   const rawItems = raw['items'] ?? {}
   if (!isObj(rawItems)) throw new Error(`${where}.items は絵のキーごとのオブジェクトにしてください`)
-  const items: Record<string, Partial<RoomCutParams>> = {}
+  const items: Record<string, RoomCutItemConfig> = {}
   for (const [key, v] of Object.entries(rawItems)) {
     if (!/^[a-z][a-z0-9_]*$/.test(key)) throw new Error(`${where}.items の「${key}」は絵のキー（英小文字・数字・_）にしてください`)
-    items[key] = parseCutParams(v, `${where}.items.${key}`, null)
+    const at = `${where}.items.${key}`
+    if (!isObj(v)) throw new Error(`${at} はオブジェクトにしてください`)
+    const { fill, ...rest } = v
+    const item: RoomCutItemConfig = parseCutParams(rest, at, null)
+    if (fill !== undefined) {
+      if (!Array.isArray(fill) || fill.length === 0) throw new Error(`${at}.fill は範囲 [左, 上, 右, 下] の配列にしてください`)
+      item.fill = fill.map((r, i) => pctRect(r, `${at}.fill[${i}]`))
+    }
+    items[key] = item
   }
   return { base: str(raw, 'base', where), slots, params, items }
 }

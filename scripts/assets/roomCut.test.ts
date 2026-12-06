@@ -147,6 +147,24 @@ describe('部屋に描き込んだ家具を切り出す', () => {
     expect(Math.max(...gray) - Math.min(...gray)).toBeLessThanOrEqual(2)
   })
 
+  it('埋める範囲（fill）：家具の色が元の部屋と同じで穴になった所を、範囲の中だけ埋める', () => {
+    // 箱の中の下の帯（y 106〜127）を、元の部屋と同じ色にする（机のいすの座面が床と同じ色だったように）
+    const img = drawn()
+    const floor = room().planes
+    for (let y = 106; y < 128; y++) for (let x = 84; x < 136; x++) for (let k = 0; k < 3; k++) (img.planes[k] as Float32Array)[y * S + x] = Math.min(255, (floor[k]?.[y * S + x] ?? 0) * 1.01 + 2)
+    const alphaAt = (r: ReturnType<typeof cutRoomItem>, x: number, y: number) => {
+      if (r === null) throw new Error('切り出せていない')
+      return r.item[((y - r.box.y0) * (r.box.x1 - r.box.x0) + (x - r.box.x0)) * 4 + 3]
+    }
+    const plain = cutRoomItem(room(), img, ALL, SMALL)
+    expect(alphaAt(plain, 110, 117)).toBe(0)
+    const filled = cutRoomItem(room(), img, ALL, SMALL, [{ x0: 82, y0: 100, x1: 138, y1: 130 }])
+    expect(alphaAt(filled, 110, 117)).toBe(255)
+    expect(alphaAt(filled, 150, 150)).toBe(0)
+    // 穴がすっかり収まらない範囲では埋めない
+    expect(alphaAt(cutRoomItem(room(), img, ALL, SMALL, [{ x0: 82, y0: 100, x1: 110, y1: 130 }]), 100, 117)).toBe(0)
+  })
+
   it('何も描き込まれていなければ null', () => {
     expect(cutRoomItem(room(), room(), ALL, SMALL)).toBeNull()
   })
@@ -251,5 +269,8 @@ describe('切り出しの設定（assets.config.json の roomCut）', () => {
     expect(() => parseAssetConfig({ ...raw, roomCut: { ...roomCut, slots: { a: { guide: [0, 0, 50, 50], limit: [0, 0, 40, 40], search: [0, 0, 60, 60] } } } })).toThrow(/目安/)
     expect(() => parseAssetConfig({ ...raw, roomCut: { ...roomCut, slots: { a: { guide: [0, 0, 10, 10], limit: [0, 0, 40, 40], search: [0, 0, 30, 30] } } } })).toThrow(/探す範囲/)
     expect(() => parseAssetConfig({ ...raw, roomCut: { ...roomCut, items: { moon_lamp: { glowy: 1 } } } })).toThrow(/切り出しの値ではありません/)
+    expect(parseAssetConfig({ ...raw, roomCut: { ...roomCut, items: { desk: { smallHole: 10, fill: [[1, 2, 3, 4]] } } } }).roomCut.items['desk']).toEqual({ smallHole: 10, fill: [[1, 2, 3, 4]] })
+    expect(() => parseAssetConfig({ ...raw, roomCut: { ...roomCut, items: { desk: { fill: [[5, 2, 3, 4]] } } } })).toThrow(/左 < 右/)
+    expect(() => parseAssetConfig({ ...raw, roomCut: { ...roomCut, items: { desk: { fill: [] } } } })).toThrow(/fill/)
   })
 })
