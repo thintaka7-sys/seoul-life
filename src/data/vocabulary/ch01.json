@@ -8,10 +8,10 @@
     "genre": "greeting",
     "level": 1,
     "example": "안녕하세요. 만나서 반갑습니다.",
-    "examplePronunciation": "アンニョンハセヨ マンナソ パンガプスムニダ",
+    "examplePronunciation": "アンニョンハセヨ マンナソ バンガプスムニダ",
     "exampleJapanese": "こんにちは。お会いできてうれしいです。",
     "reviewed": true,
-    "notes": "確認：ChatGPT（2026-11-18）"
+    "notes": "確認：ChatGPT（2026-11-18）／読みのカタカナの濁る・濁らないを、ほかの章の決まりにそろえた（教材担当、2026-12-06）"
   },
   {
     "id": "vocab_002",
@@ -36,10 +36,10 @@
     "genre": "greeting",
     "level": 1,
     "example": "정말 고맙습니다.",
-    "examplePronunciation": "チョンマル コマプスムニダ",
+    "examplePronunciation": "チョンマル ゴマプスムニダ",
     "exampleJapanese": "本当にありがとうございます。",
     "reviewed": true,
-    "notes": "감사합니다 と 고맙습니다 はどちらも丁寧なお礼の言い方。감사합니다 のほうがやや改まった響きで、고맙습니다 はやや温かみのある響き。別の単語なので alternatives ではなく別の項目にした／確認：ChatGPT（2026-11-18）"
+    "notes": "감사합니다 と 고맙습니다 はどちらも丁寧なお礼の言い方。감사합니다 のほうがやや改まった響きで、고맙습니다 はやや温かみのある響き。別の単語なので alternatives ではなく別の項目にした／確認：ChatGPT（2026-11-18）／読みのカタカナの濁る・濁らないを、ほかの章の決まりにそろえた（教材担当、2026-12-06）"
   },
   {
     "id": "vocab_004",
@@ -50,10 +50,10 @@
     "genre": "greeting",
     "level": 1,
     "example": "늦어서 죄송합니다.",
-    "examplePronunciation": "ヌジョソ チェソンハムニダ",
+    "examplePronunciation": "ヌジョソ ジェソンハムニダ",
     "exampleJapanese": "遅れて申し訳ありません。",
     "reviewed": true,
-    "notes": "確認：ChatGPT（2026-11-18）"
+    "notes": "確認：ChatGPT（2026-11-18）／読みのカタカナの濁る・濁らないを、ほかの章の決まりにそろえた（教材担当、2026-12-06）"
   },
   {
     "id": "vocab_005",

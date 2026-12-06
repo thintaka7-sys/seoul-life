@@ -8,7 +8,7 @@
     "genre": "people",
     "level": 1,
     "example": "저도 반가워요.",
-    "examplePronunciation": "チョド パンガウォヨ",
+    "examplePronunciation": "チョド バンガウォヨ",
     "exampleJapanese": "私も、会えてうれしいです。",
     "forms": [
       {
@@ -26,7 +26,7 @@
       }
     ],
     "reviewed": true,
-    "notes": "第2章。目上の人や初対面の人に使う「私」。話し言葉では 저는 が縮んで 전 になる（つまずきリスト V04・V05）"
+    "notes": "第2章。目上の人や初対面の人に使う「私」。話し言葉では 저는 が縮んで 전 になる（つまずきリスト V04・V05）／読みのカタカナの濁る・濁らないを、ほかの章の決まりにそろえた（教材担当、2026-12-06）"
   },
   {
     "id": "vocab_032",
@@ -192,7 +192,7 @@
   {
     "id": "vocab_042",
     "korean": "만나서 반갑습니다",
-    "pronunciation": "マンナソ パンガプスムニダ",
+    "pronunciation": "マンナソ バンガプスムニダ",
     "japanese": "お会いできてうれしいです",
     "partOfSpeech": "greeting",
     "genre": "greeting",
@@ -201,7 +201,7 @@
     "examplePronunciation": "ネ マンナソ バンガプスムニダ",
     "exampleJapanese": "はい、お会いできてうれしいです。",
     "reviewed": true,
-    "notes": "第2章。初対面のていねいなあいさつ"
+    "notes": "第2章。初対面のていねいなあいさつ／読みのカタカナの濁る・濁らないを、ほかの章の決まりにそろえた（教材担当、2026-12-06）"
   },
   {
     "id": "vocab_043",
@@ -212,7 +212,7 @@
     "genre": "greeting",
     "level": 1,
     "example": "저도 반가워요.",
-    "examplePronunciation": "チョド パンガウォヨ",
+    "examplePronunciation": "チョド バンガウォヨ",
     "exampleJapanese": "私も、会えてうれしいです。",
     "base": {
       "korean": "반갑다",
@@ -236,7 +236,7 @@
       }
     ],
     "reviewed": true,
-    "notes": "第2章。반갑습니다 より少しやわらかい言い方。반갑다 の ㅂ が 우 に変わる形（ㅂ変則）"
+    "notes": "第2章。반갑습니다 より少しやわらかい言い方。반갑다 の ㅂ が 우 に変わる形（ㅂ変則）／読みのカタカナの濁る・濁らないを、ほかの章の決まりにそろえた（教材担当、2026-12-06）"
   },
   {
     "id": "vocab_044",
@@ -317,9 +317,9 @@
     "genre": "people",
     "level": 1,
     "example": "하나 씨는 제 친구예요.",
-    "examplePronunciation": "ハナ ッシヌン チェ チングエヨ",
+    "examplePronunciation": "ハナ ッシヌン ジェ チングエヨ",
     "exampleJapanese": "ハナさんは私の友だちです。",
     "reviewed": true,
-    "notes": "第2章"
+    "notes": "第2章／読みのカタカナの濁る・濁らないを、ほかの章の決まりにそろえた（教材担当、2026-12-06）"
   }
 ]
