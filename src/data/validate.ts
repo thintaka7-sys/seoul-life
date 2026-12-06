@@ -1012,16 +1012,18 @@ function parseMapArea(rawArea: unknown, base: string, errs: FieldError[]): MapAr
 
 /** 施設。district（地区ID）があるかは、地区を読み込んだ後に loadDistricts で確かめる */
 function parseLocation(o: Obj, _ctx: ReferenceContext, errs: FieldError[]): Location | undefined {
-  checkKnownKeys(o, ['id', 'nameJa', 'district', 'mapArea', 'bgm'], '', errs)
+  checkKnownKeys(o, ['id', 'nameJa', 'district', 'mapArea', 'bgm', 'staff'], '', errs)
   const bgm = o['bgm'] === undefined ? undefined : oneOf(o, 'bgm', '', errs, BGM_IDS)
   const id = idField(o, ID_PATTERNS.key, 'cafe', errs)
   const nameJa = japaneseText(o, 'nameJa', '', errs)
   const district = keyField(o, 'district', '', errs)
   const mapArea = o['mapArea'] === undefined ? undefined : parseMapArea(o['mapArea'], 'mapArea', errs)
+  const staff = o['staff'] === undefined ? undefined : keyField(o, 'staff', '', errs)
   if (errs.length > 0 || id === undefined || nameJa === undefined || district === undefined) return undefined
   const location: Location = { id, nameJa, district }
   if (mapArea !== undefined) location.mapArea = mapArea
   if (bgm !== undefined) location.bgm = bgm
+  if (staff !== undefined) location.staff = staff
   return location
 }
 
@@ -1098,7 +1100,7 @@ function loadDistricts(files: FileMap, locations: Location[], issues: Validation
   return { districts: valid, locations: kept }
 }
 
-const CHARACTER_KEYS = ['id', 'roleJa', 'name', 'profileJa', 'themeColor'] as const
+const CHARACTER_KEYS = ['id', 'roleJa', 'name', 'profileJa', 'themeColor', 'voiceOnly'] as const
 const CHARACTER_NAME_KEYS = ['korean', 'pronunciation', 'reviewed'] as const
 const HEX_COLOR = /^#[0-9A-Fa-f]{6}$/
 
@@ -1123,12 +1125,35 @@ function parseCharacter(o: Obj, _ctx: ReferenceContext, errs: FieldError[]): Cha
   const profileJa = o['profileJa'] === undefined ? undefined : japaneseText(o, 'profileJa', '', errs)
   const themeColor = optionalText(o, 'themeColor', '', errs)
   if (themeColor !== undefined && !HEX_COLOR.test(themeColor)) errs.push({ path: 'themeColor', message: '#RRGGBB の形（例：#B9783F）にしてください' })
+  const voiceOnly = o['voiceOnly'] === undefined ? undefined : bool(o, 'voiceOnly', '', errs)
+  if (voiceOnly === true && name !== undefined) errs.push({ path: 'voiceOnly', message: '声だけで出るもの（館内放送など）には、名前（name）を付けません' })
   if (errs.length > 0 || id === undefined || roleJa === undefined) return undefined
   const character: Character = { id, roleJa }
   if (name !== undefined) character.name = name
   if (profileJa !== undefined) character.profileJa = profileJa
   if (themeColor !== undefined) character.themeColor = themeColor
+  if (voiceOnly !== undefined) character.voiceOnly = voiceOnly
   return character
+}
+
+/**
+ * 施設の staff（そこで働いている人）が、立ち絵のある人物（名前のある人物）を指していること。
+ * 違うときは知らせて、staff だけを外す（施設は残す。イベントが施設を参照しているため）
+ */
+function checkLocationStaff(locations: Location[], characters: Character[], issues: ValidationIssue[]): void {
+  for (const l of locations) {
+    if (l.staff === undefined) continue
+    const c = characters.find((x) => x.id === l.staff)
+    const problem =
+      c === undefined
+        ? `キャラクター ${l.staff} がありません`
+        : c.name === undefined
+          ? `${l.staff} は名札だけの人物です（施設の画面には、名前と立ち絵のある人物だけが立ちます）`
+          : undefined
+    if (problem === undefined) continue
+    issues.push({ file: 'locations', index: null, id: l.id, path: 'staff', message: `${problem}。staff を外して読み込みました` })
+    delete l.staff
+  }
 }
 
 const EVENT_KEYS = ['id', 'chapter', 'location', 'requires', 'objectiveJa', 'actionJa', 'start', 'unlocks', 'steps', 'notes'] as const
@@ -3071,6 +3096,7 @@ export function loadContent(input: ContentInput): LoadedContent {
 
   const { districts, locations } = loadDistricts(input.districts, validateKind('locations', input.locations, emptyCtx, new Map(), issues), issues)
   const characters = validateKind('characters', input.characters, emptyCtx, new Map(), issues)
+  checkLocationStaff(locations, characters, issues)
   const chapters = loadChapters(input.chapters, issues)
   const baseCtx: ReferenceContext = {
     ...emptyCtx,

@@ -54,6 +54,28 @@ const furniture = readDir('furniture')
 const stories = byId(readDir('stories'))
 const books = byId(readDir('books'))
 const districts = readDir('districts')
+const characters = byId(readDir('characters'))
+/** 名前と立ち絵のある人物か（名札だけの人物・声だけのものでない） */
+const hasPortrait = (id) => characters.get(id)?.name !== undefined && characters.get(id)?.voiceOnly !== true
+/**
+ * 施設の画面に立つ人（ゲームの src/game/characters/figure.ts と同じ決め方）：次のイベントの最初の会話を施設の中で話すなら、その相手。
+ * 名札だけの人物・施設の外で話す・会話がない・次のイベントがほかの施設なら、そこで働いている人（staff）。どちらもいなければ null
+ */
+function personAt(locationId, next) {
+  if (next !== undefined && next.location === locationId) {
+    let background = locationId
+    for (const s of next.steps) {
+      if (s.type === 'background') background = s.id
+      if (s.type !== 'conversation') continue
+      const partner = background === locationId ? convs.get(s.id)?.character : undefined
+      if (partner !== undefined && hasPortrait(partner)) return partner
+      break
+    }
+  }
+  const staff = locations.get(locationId)?.staff
+  return staff !== undefined && hasPortrait(staff) ? staff : null
+}
+const stagePerson = `document.querySelector('.stage .stage__portrait')?.dataset.character ?? null`
 const initialLocations = readJson('game/balance.json').initialLocations
 /** 終えたイベントから、開いている施設 */
 const unlockedBy = (completed) => new Set([...initialLocations, ...events.filter((e) => completed.has(e.id)).flatMap((e) => e.unlocks ?? [])])
@@ -215,6 +237,12 @@ async function goTo(locationId, P, W) {
   if ((await evaluate(atLocationScreen)) && (await evaluate(`document.querySelector('h1')?.textContent.trim() === ${JSON.stringify(name)}`))) return
   if (!(await has('.town-map'))) await click('外に出る（マップへ）')
   if (W !== undefined) await checkDistricts(locationId, P, W)
+  // 行き先の地区がマップに出ていなければ、地区の切り替えで出す（遊び終えたあとに施設を回るとき。目標がないので、最後にいた地区が出る）
+  const districtName = districts.find((d) => d.id === locations.get(locationId)?.district)?.nameJa
+  if (districtName !== undefined) {
+    await evaluate(`(() => { const t = [...document.querySelectorAll('.district-tab')].find((t) => t.childNodes[0]?.textContent.trim() === ${JSON.stringify(districtName)}); if (t && t.getAttribute('aria-pressed') !== 'true') t.click() })()`)
+    await sleep(150)
+  }
   const ok = await evaluate(`(() => {
     const b = [...document.querySelectorAll('.town-map button')].find((b) => b.querySelector('.town-map__label')?.textContent.replace('目標', '').trim() === ${JSON.stringify(name)})
     if (!b || b.disabled) return false; b.click(); return true })()`)
@@ -231,6 +259,13 @@ async function playConversation(id, P, stepIndex, eventId) {
   let answered = 0
   let review = false
   let idle = 0
+  // 名札だけの人物（通行人など）：紹介カードを出さず、顔文字のない灰色の人影で立つ
+  if (conv !== undefined && !hasPortrait(conv.character)) {
+    await sleep(300)
+    const look = await evaluate(`(() => { const p = document.querySelector('.stage .stage__portrait'); return { card: document.querySelector('.profile-card') !== null, figure: p?.dataset.figure ?? null, face: p?.querySelector('.portrait__face') !== null && p !== null } })()`)
+    check(`${P}：名札だけの人物（${conv.character}）は、紹介カードなし・顔文字のない人影`, !look.card && look.figure === 'silhouette' && !look.face, JSON.stringify(look))
+    await shot(`figure-${id}`)
+  }
   for (let guard = 0; guard < 400; guard++) {
     const a = (await saved()).progress.activeEvent
     if (a?.id !== eventId || a.step !== stepIndex) break
@@ -529,6 +564,9 @@ for (const [W, H, mobile] of WIDTHS) {
       await goTo(ev.location, P, W)
       await checkLocationBgm(ev.location, W, P)
       if (!(await evaluate(running))) {
+        const person = personAt(ev.location, ev)
+        const shown = await evaluate(stagePerson)
+        check(`${P}：施設の画面に立つ人は ${person ?? 'なし'}`, shown === person, `出ていたのは ${shown ?? 'なし'}`)
         const startOk = await evaluate(`(() => { const b = [...document.querySelectorAll('.actions button')].find((b) => b.textContent.startsWith(${JSON.stringify(ev.actionJa)})); if (!b || b.disabled) return false; b.click(); return true })()`)
         check(`${P}：施設の画面に「${ev.actionJa}」があり、押すと始まる`, startOk)
         if (!startOk) break
@@ -546,6 +584,16 @@ for (const [W, H, mobile] of WIDTHS) {
 
   const final = await saved()
   const done = new Set(final.progress.completedEvents)
+  // 遊び終えたあと（次のイベントがその施設にないとき）は、開いている施設に、そこで働いている人が立つ
+  const nextAfter = events.find((e) => !done.has(e.id) && e.requires.every((r) => done.has(r)))
+  for (const id of unlockedBy(done)) {
+    if (nextAfter?.location === id) continue
+    await goTo(id, `${W} 終えたあと`, undefined)
+    const person = personAt(id, undefined)
+    const shown = await evaluate(stagePerson)
+    check(`${W} 終えたあと：${locations.get(id)?.nameJa ?? id} の画面に立つ人は ${person ?? 'なし'}`, shown === person, `出ていたのは ${shown ?? 'なし'}`)
+    if (person !== null) await shot(`${W}-staff-${id}`)
+  }
   check(`${W}：第${chaptersInRange.join('・')}章のイベント ${targets.length}個をすべて終えた`, targets.every((e) => done.has(e.id)), targets.filter((e) => !done.has(e.id)).map((e) => e.id).join(','))
   const withEnd = chaptersInRange.filter((c) => targets.some((e) => e.chapter === c && e.steps.some((st) => st.type === 'chapterEnd')))
   check(`${W}：章の終わりの画面が、章の数（${withEnd.length}）だけ出た`, withEnd.every((c) => clearedChapters.has(c)), [...clearedChapters].join(','))

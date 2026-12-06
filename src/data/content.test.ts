@@ -2,7 +2,8 @@
 // CI で失敗すると公開されないため、壊れた教材が公開URLに出ることはない。
 
 import { describe, expect, it } from 'vitest'
-import { assets, audioAssets, backgroundImage, bookImage, cgImage, content } from './index'
+import { assets, audioAssets, backgroundImage, bookImage, cgImage, content, findCharacter, findConversation, findLocation } from './index'
+import { figureOf, personAtLocation } from '../game/characters/figure'
 import { contrastRatio, readableTextOn } from '../game/theme/color'
 import { formatIssue } from './validate'
 import { chapterTestKeys, chapterTurnIds, testSettings } from '../game/tests/chapterTest'
@@ -274,5 +275,53 @@ describe('第7章：繁華街の地区・市場・おかみ（Phase 5 区切り4
     expect(cgImage('tteokbokki')).toBeDefined()
     for (const key of ['tteokbokki', 'sundae', 'eomuk', 'gimbap', 'twigim', 'hotteok']) expect(assets.menu[key], key).toBeDefined()
     expect(audioAssets.sfx.sizzle).toBeDefined()
+  })
+})
+
+describe('施設の画面に立つ人（区切り4 のあとの直し）', () => {
+  const at = (locationId: string, eventId: string | undefined) =>
+    personAtLocation(
+      findLocation(locationId),
+      eventId === undefined ? undefined : content.events.find((e) => e.id === eventId),
+      findConversation,
+      findCharacter,
+    )
+
+  it('次のイベントがその施設にあるとき（計画の一覧の表）', () => {
+    const expected: Record<string, string | null> = {
+      // 自宅：玄関・通りで話すイベントは、部屋に立たない
+      event_001: null,
+      event_007: null,
+      event_021: null,
+      event_002: 'cafe_staff',
+      event_010: 'cafe_staff',
+      event_013: 'store_clerk',
+      event_014: 'store_clerk',
+      event_015: 'store_clerk',
+      event_018: 'friend',
+      event_019: 'friend',
+      event_022: 'bookstore_clerk',
+      // 絵本を読み終えたあと：通りで話す通行人ではなく、本屋の店員
+      event_023: 'bookstore_clerk',
+      event_025: 'friend',
+      event_026: 'market_vendor',
+      event_027: 'friend',
+    }
+    for (const e of content.events) expect(at(e.location, e.id), e.id).toBe(expected[e.id] ?? null)
+  })
+
+  it('次のイベントがその施設にないとき（ほかの施設が次・全部終えた）は、働いている人', () => {
+    const staff = Object.fromEntries(content.locations.map((l) => [l.id, at(l.id, undefined)]))
+    expect(staff).toEqual({ home: null, cafe: 'cafe_staff', convenience_store: 'store_clerk', bookstore: 'bookstore_clerk', park: null, station: null, market: 'market_vendor' })
+  })
+
+  it('名札だけの人物は、名前のない人物。館内放送は声だけ', () => {
+    const nameOnly = content.characters.filter((c) => figureOf(c) !== 'portrait').map((c) => [c.id, figureOf(c)])
+    expect(nameOnly).toEqual([
+      ['taxi_driver', 'silhouette'],
+      ['airport_staff', 'silhouette'],
+      ['announcement', 'none'],
+      ['passerby', 'silhouette'],
+    ])
   })
 })

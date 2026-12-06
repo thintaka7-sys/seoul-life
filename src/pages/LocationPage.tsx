@@ -7,19 +7,11 @@ import { Stage } from '../components/scene/Stage'
 import { ScreenLayout } from '../components/ScreenLayout'
 import { UpdatedNotice } from '../components/UpdatedNotice'
 import { assetUrl } from '../components/scene/assetUrl'
-import { backgroundImage, bookImage, content, findConversation, findLocation } from '../data'
-import type { GameEvent } from '../data/types'
+import { backgroundImage, bookImage, content, findCharacter, findConversation, findLocation } from '../data'
+import { personAtLocation } from '../game/characters/figure'
 import { completedEventsAt, nextEventAt } from '../game/events/events'
 import { isMovedIn } from '../game/home/home'
 import { orderWords } from './event/orderWords'
-
-/** 次のイベントで会話する相手（施設にいる人として立ち絵を出す）。会話がなければ null */
-function characterIn(event: GameEvent | undefined): string | null {
-  for (const step of event?.steps ?? []) {
-    if (step.type === 'conversation') return findConversation(step.id)?.character ?? null
-  }
-  return null
-}
 
 export function LocationPage({ locationId }: { locationId: string }) {
   const { state, dispatch } = useGame()
@@ -72,7 +64,7 @@ export function LocationPage({ locationId }: { locationId: string }) {
           <Button onClick={() => dispatch({ type: 'dismissNotice', notice: 'progressionIntroduced', now: nowIso() })}>わかりました</Button>
         </Notice>
       )}
-      <Stage locationId={locationId} characterId={characterIn(next)} hasBackground={backgroundImage(locationId) !== undefined} />
+      <Stage locationId={locationId} characterId={personAtLocation(location, next, findConversation, findCharacter)} hasBackground={backgroundImage(locationId) !== undefined} />
 
       <div className="panel actions">
         {next !== undefined ? (

@@ -20,6 +20,7 @@ import { SpeakButton } from '../../components/SpeakButton'
 import { SpeechNotice } from '../../components/SpeechNotice'
 import { content, findCharacter, firstConversationWith } from '../../data'
 import type { Conversation, ConversationChoice } from '../../data/types'
+import { hasPortrait } from '../../game/characters/figure'
 import type { ClearMethod } from '../../game/progression/progression'
 import { isAlternative } from '../../learning/feedback/missed'
 import { judgeSpoken } from '../../learning/judge/judgeSpoken'
@@ -311,7 +312,8 @@ export function ConversationStep({ conversation, replay, hasBackground, onTurnAn
   const [s, send] = useReducer(reducer, conversation, (c) => initialSession(c, state.answerPreference, canSpeak))
   const [logOpen, setLogOpen] = useState(false)
   const character = findCharacter(conversation.character)
-  const [profileOpen, setProfileOpen] = useState(() => !replay && character !== undefined && firstConversationWith(conversation.character) === conversation.id)
+  // 紹介カードは、名前と立ち絵のある人物だけ（名札だけの人物は一度だけ出るので出さない）
+  const [profileOpen, setProfileOpen] = useState(() => !replay && hasPortrait(character) && firstConversationWith(conversation.character) === conversation.id)
   const [reviewOpen, setReviewOpen] = useState(false)
   const gloss = useGlossPopup(conversation.chapter)
 

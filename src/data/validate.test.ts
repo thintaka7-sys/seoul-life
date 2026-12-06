@@ -1311,3 +1311,41 @@ describe('地区（GAME_SPEC 6-1。src/data/districts）', () => {
     expect(area.issues.map((i) => i.path)).toEqual(['exits[0].mapArea', 'district'])
   })
 })
+
+describe('施設の staff・キャラクターの voiceOnly（施設の画面に立つ人。名札だけの人物の見た目）', () => {
+  const withStaff = (staff: string, characters: unknown[]) =>
+    loadContent({
+      ...base,
+      locations: { 'l.json': [{ id: 'cafe', nameJa: 'カフェ', district: 'town', staff }, { id: 'home', nameJa: '自宅', district: 'town' }] },
+      characters: { 'c.json': characters },
+    })
+  const named = { id: 'cafe_staff', roleJa: 'カフェの店員', name: { korean: '한지훈', pronunciation: 'ハンジフン', reviewed: true } }
+
+  it('名前のある人物を指す staff を読み込む', () => {
+    const result = withStaff('cafe_staff', [named])
+    expect(result.issues).toEqual([])
+    expect(result.locations.find((l) => l.id === 'cafe')?.staff).toBe('cafe_staff')
+  })
+
+  it('ない人物・名札だけの人物を指す staff は、知らせて staff だけを外す（施設は残す）', () => {
+    for (const [staff, characters] of [
+      ['nobody', [named]],
+      ['cafe_staff', [{ id: 'cafe_staff', roleJa: 'カフェの店員' }]],
+    ] as const) {
+      const result = withStaff(staff, [...characters])
+      expect(result.issues.map((i) => [i.id, i.path])).toEqual([['cafe', 'staff']])
+      expect(result.locations.find((l) => l.id === 'cafe')).toEqual({ id: 'cafe', nameJa: 'カフェ', district: 'town' })
+    }
+  })
+
+  it('voiceOnly は true か false。名前のある人物には付けられない', () => {
+    const ok = loadContent({ ...base, characters: { 'c.json': [{ id: 'cafe_staff', roleJa: 'カフェの店員' }, { id: 'announcement', roleJa: '館内放送', voiceOnly: true }] } })
+    expect(ok.issues).toEqual([])
+    expect(ok.characters.find((c) => c.id === 'announcement')?.voiceOnly).toBe(true)
+    const bad = loadContent({ ...base, characters: { 'c.json': [{ id: 'cafe_staff', roleJa: 'カフェの店員' }, { id: 'announcement', roleJa: '館内放送', voiceOnly: 'yes' }, { ...named, id: 'x', voiceOnly: true }] } })
+    expect(bad.issues.map((i) => [i.id, i.path])).toEqual([
+      ['announcement', 'voiceOnly'],
+      ['x', 'voiceOnly'],
+    ])
+  })
+})

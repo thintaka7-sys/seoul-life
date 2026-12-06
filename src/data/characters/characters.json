@@ -64,7 +64,8 @@
   },
   {
     "id": "announcement",
-    "roleJa": "館内放送"
+    "roleJa": "館内放送",
+    "voiceOnly": true
   },
   {
     "id": "bookstore_clerk",

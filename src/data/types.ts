@@ -1001,6 +1001,8 @@ export interface Location {
   mapArea?: MapArea
   /** この施設で流す BGM（省略したら、街のマップの曲） */
   bgm?: BgmId
+  /** そこで働いている人（キャラクターID）。施設の画面に、次のイベントの相手がいないときに立つ。名札だけの人物は指せない */
+  staff?: string
 }
 
 /** 地区のマップの出口（押すと、ほかの地区のマップに切り替える札。例：繁華街の地下鉄の駅の出口 → 家の近く） */
@@ -1046,6 +1048,8 @@ export interface Character {
   profileJa?: string
   /** テーマカラー（#RRGGBB）。名前の札などに使う */
   themeColor?: string
+  /** 声だけで出る（館内放送など、人ではないもの）。人影も出さず、名札だけにする */
+  voiceOnly?: boolean
 }
 
 /** 加工済みの画像1枚（npm run assets が src/data/assets/manifest.json に書き出す） */

@@ -1132,6 +1132,14 @@ h2.step-heading {
   color: var(--char-color);
 }
 
+/* 名札だけの人物（通行人など）：顔文字のない、落ち着いた灰色の人影。その場にいる人だと分かればよい */
+.portrait--figure {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2 / 3;
+  color: #6f6a64;
+}
+
 .portrait__silhouette {
   position: absolute;
   inset: 8% 10% 0;
