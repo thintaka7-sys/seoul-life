@@ -1264,12 +1264,12 @@
         "h": 30.9593
       },
       "item": {
-        "src": "assets/room/desk.webp?v=b4cdb94d0c",
+        "src": "assets/room/desk.webp?v=26e5ed251d",
         "width": 495,
         "height": 810
       },
       "shadow": {
-        "src": "assets/room/desk_shadow.webp?v=ff5c32d65c",
+        "src": "assets/room/desk_shadow.webp?v=a61de69d26",
         "width": 495,
         "height": 810
       },

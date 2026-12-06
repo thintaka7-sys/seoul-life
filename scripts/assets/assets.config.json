@@ -23,7 +23,7 @@
     "params": { "shift": 2, "noise": 12, "seed": 35, "minArea": 600, "line": 28, "feather": 1.2, "enclosed": 0.6, "smallHole": 300, "lightSmooth": 0.05, "foreign": 0.6, "shadowSaturate": 0.5, "glowSaturate": 0.5 },
     "items": {
       "wood_chest": { "smallHole": 40000 },
-      "desk": { "fill": [[15, 77, 27, 79]] },
+      "desk": { "fill": [[15, 77, 27, 79], [39.3, 70.86, 43.29, 79.22], [5.66, 73.76, 7.94, 80.31], [26.37, 75.76, 28.78, 77.76], [11.07, 73.58, 27.02, 75.58]] },
       "lantern": { "fill": [[81, 55.5, 85, 57.5]] },
       "floor_lamp": { "fill": [[83, 30, 88, 36]] },
       "low_bookcase": { "fill": [[10, 70.8, 17.2, 72.3], [41.2, 69.4, 43.3, 70.6]] },
