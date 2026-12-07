@@ -587,6 +587,16 @@
       "src": "assets/fur/jar.webp?v=8cc8aa23d9",
       "width": 221,
       "height": 256
+    },
+    "calendar": {
+      "src": "assets/fur/calendar.webp?v=810ad6c2c9",
+      "width": 136,
+      "height": 256
+    },
+    "picnic_mat": {
+      "src": "assets/fur/picnic_mat.webp?v=099c99fd84",
+      "width": 256,
+      "height": 127
     }
   },
   "roomFurniture": {
@@ -1364,6 +1374,60 @@
         "src": "assets/room/jar_glow.webp?v=5a1eecddc1",
         "width": 270,
         "height": 360
+      }
+    },
+    "calendar": {
+      "box": {
+        "x": 0,
+        "y": 16.2791,
+        "w": 8.3333,
+        "h": 30.2326
+      },
+      "itemBox": {
+        "x": 0,
+        "y": 17.8779,
+        "w": 6.5104,
+        "h": 27.798
+      },
+      "item": {
+        "src": "assets/room/calendar.webp?v=27573f11a2",
+        "width": 90,
+        "height": 585
+      },
+      "shadow": {
+        "src": "assets/room/calendar_shadow.webp?v=3517b00ea3",
+        "width": 90,
+        "height": 585
+      },
+      "glow": null
+    },
+    "picnic_mat": {
+      "box": {
+        "x": 8.3333,
+        "y": 58.1395,
+        "w": 91.6667,
+        "h": 30.2326
+      },
+      "itemBox": {
+        "x": 10.4818,
+        "y": 59.0843,
+        "w": 89.5182,
+        "h": 26.7442
+      },
+      "item": {
+        "src": "assets/room/picnic_mat.webp?v=908ae6cbf2",
+        "width": 990,
+        "height": 585
+      },
+      "shadow": {
+        "src": "assets/room/picnic_mat_shadow.webp?v=abb9475bfe",
+        "width": 990,
+        "height": 585
+      },
+      "glow": {
+        "src": "assets/room/picnic_mat_glow.webp?v=c41bd27721",
+        "width": 990,
+        "height": 585
       }
     }
   }
