@@ -5,6 +5,7 @@
 import type { SpeechRate } from '../storage/settings'
 import { holdAudioForSpeech } from './audioSession'
 import { INITIAL_SLOW_STATE, createSpeechPlayer, type SlowState, type SpeakOptions, type SpeechCheckResult, type SpeechPlayer } from './speechPlayer'
+import { speechText } from './speechText'
 
 export type SpeechStatus =
   | { state: 'checking' }
@@ -109,7 +110,8 @@ export function speakKorean(text: string, rate: SpeechRate, options: SpeakOption
   if (status.state !== 'available' || player === null) return
   // 読み上げはプレイヤーがボタンを押して始めるので、マナーモードでも鳴る扱いにする（終わったら戻す）
   const release = holdAudioForSpeech()
-  void player.speak(text, rate, options).finally(release)
+  // 字母だけの語（ㅋㅋㅋ など）は省いて読む（画面の文字はそのまま）
+  void player.speak(speechText(text), rate, options).finally(release)
 }
 
 /** 読み上げを止める（画面が見えなくなったとき。pageVisibility.ts）。読み上げが使えない環境では何もしない */

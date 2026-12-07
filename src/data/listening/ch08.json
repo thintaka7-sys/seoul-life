@@ -1,0 +1,107 @@
+[
+  {
+    "id": "listen_034",
+    "afterEvent": "event_031",
+    "korean": "두 시 반에 만나요.",
+    "pronunciation": "トゥ シ バネ マンナヨ",
+    "japanese": "2時半に会いましょう。",
+    "distractors": [
+      {
+        "korean": "두 시에 만나요.",
+        "pronunciation": "トゥ シエ マンナヨ",
+        "japanese": "2時に会いましょう。"
+      },
+      {
+        "korean": "세 시 반에 만나요.",
+        "pronunciation": "セ シ バネ マンナヨ",
+        "japanese": "3時半に会いましょう。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章。時刻（반 のある・なし、두・세）の聞き分け／確認：ChatGPT（2026-12-07）"
+  },
+  {
+    "id": "listen_035",
+    "afterEvent": "event_031",
+    "korean": "오후 네 시예요.",
+    "pronunciation": "オフ ネ シエヨ",
+    "japanese": "午後4時です。",
+    "distractors": [
+      {
+        "korean": "오전 네 시예요.",
+        "pronunciation": "オジョン ネ シエヨ",
+        "japanese": "午前4時です。"
+      },
+      {
+        "korean": "오후 세 시예요.",
+        "pronunciation": "オフ セ シエヨ",
+        "japanese": "午後3時です。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章。오전・오후 と 네・세 の聞き分け／確認：ChatGPT（2026-12-07）"
+  },
+  {
+    "id": "listen_036",
+    "afterEvent": "event_031",
+    "korean": "한 시 십 분이에요.",
+    "pronunciation": "ハン シ シプ プニエヨ",
+    "japanese": "1時10分です。",
+    "distractors": [
+      {
+        "korean": "한 시 반이에요.",
+        "pronunciation": "ハン シ バニエヨ",
+        "japanese": "1時半です。"
+      },
+      {
+        "korean": "두 시 십 분이에요.",
+        "pronunciation": "トゥ シ シプ プニエヨ",
+        "japanese": "2時10分です。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章。時は固有数詞・分は漢数詞（つまずきリスト G09）／確認：ChatGPT（2026-12-07）"
+  },
+  {
+    "id": "listen_037",
+    "afterEvent": "event_031",
+    "korean": "3번 출구에서 만나요.",
+    "pronunciation": "サムボン チュルグエソ マンナヨ",
+    "japanese": "3番出口で会いましょう。",
+    "distractors": [
+      {
+        "korean": "4번 출구에서 만나요.",
+        "pronunciation": "サボン チュルグエソ マンナヨ",
+        "japanese": "4番出口で会いましょう。"
+      },
+      {
+        "korean": "3번 출구 앞이에요.",
+        "pronunciation": "サムボン チュルグ アピエヨ",
+        "japanese": "3番出口の前です。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章。出口の番号（3번・4번）と、에서 만나요／ChatGPT から 출구 を〔チュルック〕、3번 を〔サムッポン〕にする案があったが、採らなかった。한자어の ㄹ パッチムのあとで濃い音になるのは ㄷ・ㅅ・ㅈ だけで（標準発音法 第26項。갈등［갈뜽］・발전［발쩐］）、출구 は［출구］。삼 번 も［삼번］。第6章の 3번 출구＝サムボン チュルグ（確認済み）とも同じ／確認：ChatGPT（2026-12-07）"
+  },
+  {
+    "id": "listen_038",
+    "afterEvent": "event_031",
+    "korean": "토요일에 영화관에서 만나요.",
+    "pronunciation": "トヨイレ ヨンファグァネソ マンナヨ",
+    "japanese": "土曜日に映画館で会いましょう。",
+    "distractors": [
+      {
+        "korean": "일요일에 영화관에서 만나요.",
+        "pronunciation": "イリョイレ ヨンファグァネソ マンナヨ",
+        "japanese": "日曜日に映画館で会いましょう。"
+      },
+      {
+        "korean": "토요일에 카페에서 만나요.",
+        "pronunciation": "トヨイレ カペエソ マンナヨ",
+        "japanese": "土曜日にカフェで会いましょう。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章。曜日（토요일・일요일）と場所の聞き分け／確認：ChatGPT（2026-12-07）"
+  }
+]

@@ -1,0 +1,155 @@
+[
+  {
+    "id": "event_029",
+    "chapter": 8,
+    "location": "cafe",
+    "requires": [
+      "event_028"
+    ],
+    "objectiveJa": "カフェでハナと週末の話をしよう",
+    "actionJa": "窓ぎわの席に座る",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "ハナから「週末の話をしよう！ジフンさんのカフェで待ってるね」とメッセージが来ました。"
+      },
+      {
+        "type": "story",
+        "id": "story_023"
+      },
+      {
+        "type": "message",
+        "textJa": "週末の予定を話す言葉と、「〜しようか」とさそう言い方を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_190",
+          "vocab_191",
+          "vocab_192",
+          "vocab_193",
+          "vocab_194",
+          "vocab_195",
+          "vocab_196",
+          "vocab_197"
+        ],
+        "grammar": [
+          "grammar_017"
+        ]
+      },
+      {
+        "type": "conversation",
+        "id": "cafe_011"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-06）。第8章のはじめ。ジフンのカフェ（第3章で開いた）で、ハナと週末の話"
+  },
+  {
+    "id": "event_030",
+    "chapter": 8,
+    "location": "cafe",
+    "requires": [
+      "event_029"
+    ],
+    "objectiveJa": "ハナと日にちと時間を決めよう",
+    "actionJa": "カレンダーを見る",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "時間の言い方を覚えましょう。「時」と「分」で、使う数字がちがいます。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_198",
+          "vocab_199",
+          "vocab_200",
+          "vocab_201",
+          "vocab_202",
+          "vocab_203"
+        ],
+        "grammar": [
+          "grammar_016"
+        ]
+      },
+      {
+        "type": "conversation",
+        "id": "cafe_012"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-06）。第8章。時刻を覚えて、日と時間を決める"
+  },
+  {
+    "id": "event_031",
+    "chapter": 8,
+    "location": "cafe",
+    "requires": [
+      "event_030"
+    ],
+    "objectiveJa": "待ち合わせの場所を決めよう",
+    "actionJa": "ジフンさんに聞いてみる",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "行き先と待ち合わせの場所を決めましょう。「〜で会う」の言い方も覚えます。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_204",
+          "vocab_205",
+          "vocab_206",
+          "vocab_207"
+        ],
+        "grammar": [
+          "grammar_018"
+        ]
+      },
+      {
+        "type": "story",
+        "id": "story_024"
+      },
+      {
+        "type": "conversation",
+        "id": "cafe_013"
+      },
+      {
+        "type": "listening"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-06）。第8章。ジフンのおすすめ → 場所を決める会話 → 聞き取り"
+  },
+  {
+    "id": "event_032",
+    "chapter": 8,
+    "location": "home",
+    "requires": [
+      "event_031"
+    ],
+    "objectiveJa": "ハナからのメッセージを確かめよう",
+    "actionJa": "スマホを見る",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "家に帰ると、ハナからメッセージが届きました。"
+      },
+      {
+        "type": "reading",
+        "id": "reading_006"
+      },
+      {
+        "type": "column",
+        "id": "column_008"
+      },
+      {
+        "type": "story",
+        "id": "story_025"
+      },
+      {
+        "type": "chapterEnd",
+        "textJa": "第8章「休日の約束」、クリアです！曜日と時間と場所を決めて、約束ができるようになりました。次は、いよいよ約束の日です。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-06）。第8章の終わり。メッセージを読む → コラム → 先生とふり返り"
+  }
+]

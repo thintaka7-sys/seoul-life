@@ -1,0 +1,626 @@
+[
+  {
+    "id": "story_023",
+    "chapter": 8,
+    "titleJa": "ジフンのカフェで",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "cafe",
+        "character": null
+      },
+      {
+        "type": "narration",
+        "textJa": "週末の予定を相談するために、ハナと、ジフンさんのカフェに来た。"
+      },
+      {
+        "type": "scene",
+        "character": "cafe_staff"
+      },
+      {
+        "type": "line",
+        "speaker": "cafe_staff",
+        "korean": "어서 오세요! 오랜만이에요!",
+        "pronunciation": "オソ オセヨ オレンマニエヨ",
+        "japanese": "いらっしゃいませ！お久しぶりです！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "오랜만이에요",
+            "pronunciation": "オレンマニエヨ",
+            "japanese": "お久しぶりです"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "지훈 씨, 안녕하세요! 여기 커피 진짜 맛있어요!",
+        "pronunciation": "チフン ッシ アンニョンハセヨ ヨギ コピ ジンッチャ マシッソヨ",
+        "japanese": "ジフンさん、こんにちは！ここのコーヒー、本当においしいんです！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "여기",
+            "pronunciation": "ヨギ",
+            "japanese": "ここ"
+          },
+          {
+            "text": "진짜",
+            "pronunciation": "チンッチャ",
+            "japanese": "本当に"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "cafe_staff",
+        "korean": "하하, 감사합니다. 두 분, 친구예요?",
+        "pronunciation": "ハハ カムサハムニダ トゥ ブン チングエヨ",
+        "japanese": "ははは、ありがとうございます。おふたりは、お友だちですか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "두 분",
+            "pronunciation": "トゥ ブン",
+            "japanese": "おふたり",
+            "noteJa": "분 は 사람（人）のていねいな言い方。두 분＝おふたり"
+          },
+          {
+            "text": "친구예요",
+            "vocab": "vocab_049",
+            "noteJa": "친구（友だち）＋예요"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "네, 친구예요!",
+            "pronunciation": "ネ チングエヨ",
+            "japanese": "はい、友だちです！",
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "와, 좋네요! 편하게 쉬다 가세요.",
+                "pronunciation": "ワ チョンネヨ ピョナゲ シュィダ ガセヨ",
+                "japanese": "わあ、いいですね！ゆっくりくつろいでいってください。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋네요",
+                    "pronunciation": "チョンネヨ",
+                    "japanese": "いいですね"
+                  },
+                  {
+                    "text": "편하게",
+                    "pronunciation": "ピョナゲ",
+                    "japanese": "楽に・気楽に"
+                  },
+                  {
+                    "text": "쉬다 가세요",
+                    "pronunciation": "シュィダ ガセヨ",
+                    "japanese": "休んでいってください",
+                    "noteJa": "쉬다（休む）＋다（〜していて）＋가세요（行ってください）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네, 하나 씨는 제 친구예요!",
+            "pronunciation": "ネ ハナ ッシヌン ジェ チングエヨ",
+            "japanese": "はい、ハナさんはわたしの友だちです！",
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "하하, 그렇군요! 편하게 쉬다 가세요.",
+                "pronunciation": "ハハ クロクンニョ ピョナゲ シュィダ ガセヨ",
+                "japanese": "ははは、そうなんですね！ゆっくりくつろいでいってください。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그렇군요",
+                    "pronunciation": "クロクンニョ",
+                    "japanese": "そうなんですね"
+                  },
+                  {
+                    "text": "편하게",
+                    "pronunciation": "ピョナゲ",
+                    "japanese": "楽に・気楽に"
+                  },
+                  {
+                    "text": "쉬다 가세요",
+                    "pronunciation": "シュィダ ガセヨ",
+                    "japanese": "休んでいってください",
+                    "noteJa": "쉬다（休む）＋다（〜していて）＋가세요（行ってください）"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "지훈 씨, 아이스 아메리카노 두 잔 주세요!",
+        "pronunciation": "チフン ッシ アイス アメリカノ ドゥ ジャン ジュセヨ",
+        "japanese": "ジフンさん、アイスアメリカーノ2つください！"
+      },
+      {
+        "type": "line",
+        "speaker": "cafe_staff",
+        "korean": "네, 잠시만 기다려 주세요!",
+        "pronunciation": "ネ チャムシマン ギダリョ ジュセヨ",
+        "japanese": "はい、少々お待ちください！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "잠시만",
+            "pronunciation": "チャムシマン",
+            "japanese": "少しの間"
+          }
+        ]
+      },
+      {
+        "type": "scene",
+        "character": null
+      },
+      {
+        "type": "narration",
+        "textJa": "ジフンさんがカウンターに戻ると、ハナはスマホのカレンダーを開いた。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章のはじめ。第3章のカフェの店員 ジフン と、ひさしぶりに会う。ジフンの 두 분（おふたり）は、あとの会話 cafe_012 の不正解「두 분 반에」の伏線／ChatGPT の確認で、ジフンの 천천히 쉬세요 を、カフェの店員らしい 편하게 쉬다 가세요 にした／確認：ChatGPT（2026-12-07）"
+  },
+  {
+    "id": "story_024",
+    "chapter": 8,
+    "titleJa": "ジフンのおすすめ",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "cafe",
+        "character": "cafe_staff"
+      },
+      {
+        "type": "line",
+        "speaker": "cafe_staff",
+        "korean": "아이스 아메리카노 두 잔 나왔어요!",
+        "pronunciation": "アイス アメリカノ ドゥ ジャン ナワッソヨ",
+        "japanese": "アイスアメリカーノ2つ、お待たせしました！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "나왔어요",
+            "pronunciation": "ナワッソヨ",
+            "japanese": "できました",
+            "noteJa": "나오다（出てくる）の過去の形"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "지훈 씨, 토요일에 번화가에 가요. 어디가 좋아요?",
+        "pronunciation": "チフン ッシ トヨイレ ボヌァガエ ガヨ オディガ ジョアヨ",
+        "japanese": "ジフンさん、土曜日に繁華街に行くんです。どこがいいですか？",
+        "glosses": [
+          {
+            "text": "토요일에",
+            "pronunciation": "トヨイレ",
+            "japanese": "土曜日に"
+          },
+          {
+            "text": "번화가에",
+            "pronunciation": "ポヌァガエ",
+            "japanese": "繁華街に",
+            "noteJa": "번화가（繁華街）＋에"
+          },
+          {
+            "text": "어디가 좋아요",
+            "pronunciation": "オディガ ジョアヨ",
+            "japanese": "どこがいいですか"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "ジフンさんの目が、ぱっと輝いた。"
+      },
+      {
+        "type": "line",
+        "speaker": "cafe_staff",
+        "korean": "영화관 옆에 빙수 가게가 있어요. 정말 맛있어요!",
+        "pronunciation": "ヨンファグァン ヨペ ビンス ガゲガ イッソヨ チョンマル マシッソヨ",
+        "japanese": "映画館の隣に、ピンスの店があります。本当においしいんです！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "영화관",
+            "vocab": "vocab_205"
+          },
+          {
+            "text": "옆에",
+            "vocab": "vocab_141",
+            "noteJa": "옆（横・隣）＋에"
+          },
+          {
+            "text": "빙수",
+            "vocab": "vocab_206"
+          },
+          {
+            "text": "가게가",
+            "pronunciation": "カゲガ",
+            "japanese": "店が"
+          },
+          {
+            "text": "정말",
+            "pronunciation": "チョンマル",
+            "japanese": "本当に"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "cafe_staff",
+        "korean": "시장역 3번 출구 바로 앞에 있어요. 저도 매주 가요!",
+        "pronunciation": "シジャンニョク サムボン チュルグ バロ アペ イッソヨ チョド メジュ ガヨ",
+        "japanese": "シジャン駅の3番出口のすぐ前にあります。ぼくも毎週行きます！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "시장역",
+            "pronunciation": "シジャンニョク",
+            "japanese": "シジャン駅",
+            "noteJa": "시장（市場）＋역（駅）。市場のそばの地下鉄の駅。つなげて「シジャンニョク」と読む"
+          },
+          {
+            "text": "바로 앞에 있어요",
+            "pronunciation": "パロ アペ イッソヨ",
+            "japanese": "すぐ前にあります"
+          },
+          {
+            "text": "매주",
+            "pronunciation": "メジュ",
+            "japanese": "毎週"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "甘いものの話になると、ジフンさんは少し早口になる。"
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう言う？",
+        "choices": [
+          {
+            "korean": "빙수 먹고 싶어요!",
+            "pronunciation": "ピンス モクコ シポヨ",
+            "japanese": "ピンスが食べたいです！",
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "꼭 가 보세요! 팥빙수가 최고예요.",
+                "pronunciation": "ッコク カ ボセヨ パッピンスガ チェゴエヨ",
+                "japanese": "ぜひ行ってみてください！あずきのピンスが最高です。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "꼭",
+                    "pronunciation": "ッコク",
+                    "japanese": "ぜひ"
+                  },
+                  {
+                    "text": "가 보세요",
+                    "pronunciation": "カ ボセヨ",
+                    "japanese": "行ってみてください"
+                  },
+                  {
+                    "text": "팥빙수가",
+                    "pronunciation": "パッピンスガ",
+                    "japanese": "あずきのピンスが"
+                  },
+                  {
+                    "text": "최고예요",
+                    "pronunciation": "チェゴエヨ",
+                    "japanese": "最高です"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "지훈 씨도 같이 가요!",
+            "pronunciation": "チフン ッシド ガチ ガヨ",
+            "japanese": "ジフンさんも一緒に行きましょう！",
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "하하, 저는 토요일에 일해요...",
+                "pronunciation": "ハハ チョヌン トヨイレ イレヨ",
+                "japanese": "ははは、ぼくは土曜日は仕事なんです……。",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "토요일에",
+                    "pronunciation": "トヨイレ",
+                    "japanese": "土曜日に"
+                  },
+                  {
+                    "text": "일해요",
+                    "pronunciation": "イレヨ",
+                    "japanese": "働きます"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "cafe_staff",
+        "korean": "아, 날씨가 좋으면 한강에서 피크닉도 좋아요!",
+        "pronunciation": "ア ナルッシガ ジョウミョン ハンガンエソ ピクニクト ジョアヨ",
+        "japanese": "あ、天気がよければ、漢江でピクニックもいいですよ！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "날씨가 좋으면",
+            "pronunciation": "ナルッシガ ジョウミョン",
+            "japanese": "天気がよければ"
+          },
+          {
+            "text": "한강에서",
+            "pronunciation": "ハンガンエソ",
+            "japanese": "漢江で",
+            "noteJa": "한강（ソウルの真ん中を流れる大きな川）＋에서"
+          },
+          {
+            "text": "피크닉도",
+            "pronunciation": "ピクニクト",
+            "japanese": "ピクニックも"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "오, 피크닉! 다음에 가자!",
+        "pronunciation": "オ ピクニク タウメ ガジャ",
+        "japanese": "おお、ピクニック！今度行こう！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "다음에",
+            "pronunciation": "タウメ",
+            "japanese": "今度"
+          },
+          {
+            "text": "가자",
+            "pronunciation": "カジャ",
+            "japanese": "行こう"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "漢江の川べりで、ござを敷いてピクニック……。いつか行ってみたいな。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章。ジフンが行き先をすすめる（計画）。プロフィールの「甘いものに目がない」を生かして、ピンスの店をすすめる。待ち合わせの 시장역 3번 출구 も、ここで出す。最後の地の文は、家具の「ござ」（돗자리。afterEvent: event_031）につなげる／ChatGPT の確認で、시장역 3번 출구 바로 앞이에요 を 바로 앞에 있어요 にした。날씨가 좋으면 한강에서 피크닉도 좋아요 を 피크닉하는 것도 좋아요 にする案は、ChatGPT も「初心者向けに今のままでよい」としたので採らなかった。ChatGPT から 출구 を〔チュルック〕、3번 を〔サムッポン〕にする案があったが、採らなかった。한자어の ㄹ パッチムのあとで濃い音になるのは ㄷ・ㅅ・ㅈ だけで（標準発音法 第26項。갈등［갈뜽］・발전［발쩐］）、출구 は［출구］。삼 번 も［삼번］。第6章の 3번 출구＝サムボン チュルグ（確認済み）とも同じ／確認：ChatGPT（2026-12-07）"
+  },
+  {
+    "id": "story_025",
+    "chapter": 8,
+    "titleJa": "先生とふり返り：休日の約束",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "家に帰ると、ちょうど授業の時間だった。"
+      },
+      {
+        "type": "sfx",
+        "id": "call"
+      },
+      {
+        "type": "scene",
+        "call": "teacher"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "주말에 뭐 해요?",
+        "pronunciation": "チュマレ ムォ ヘヨ",
+        "japanese": "週末は何をしますか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "주말에",
+            "vocab": "vocab_190",
+            "noteJa": "주말（週末）＋에（〜に）"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "토요일에 하나 씨를 만나요!",
+            "pronunciation": "トヨイレ ハナ ッシルル マンナヨ",
+            "japanese": "土曜日にハナさんに会います！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "오, 좋아요! 어디에서 만나요?",
+                "pronunciation": "オ チョアヨ オディエソ マンナヨ",
+                "japanese": "おお、いいですね！どこで会いますか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "어디에서",
+                    "vocab": "vocab_123",
+                    "noteJa": "어디（どこ）＋에서（〜で）"
+                  }
+                ]
+              },
+              {
+                "speaker": "player",
+                "korean": "시장역 3번 출구에서 만나요!",
+                "pronunciation": "シジャンニョク サムボン チュルグエソ マンナヨ",
+                "japanese": "シジャン駅の3番出口で会います！"
+              }
+            ]
+          },
+          {
+            "korean": "친구하고 영화 봐요!",
+            "pronunciation": "チングハゴ ヨンファ ブァヨ",
+            "japanese": "友だちと映画を見ます！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "와, 좋네요! 무슨 영화예요?",
+                "pronunciation": "ワ チョンネヨ ムスン ヨンファエヨ",
+                "japanese": "わあ、いいですね！何の映画ですか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋네요",
+                    "pronunciation": "チョンネヨ",
+                    "japanese": "いいですね"
+                  },
+                  {
+                    "text": "무슨",
+                    "pronunciation": "ムスン",
+                    "japanese": "何の"
+                  }
+                ]
+              },
+              {
+                "speaker": "player",
+                "korean": "아직 몰라요!",
+                "pronunciation": "アジク モルラヨ",
+                "japanese": "まだ分かりません！",
+                "glosses": [
+                  {
+                    "text": "아직",
+                    "pronunciation": "アジク",
+                    "japanese": "まだ"
+                  },
+                  {
+                    "text": "몰라요",
+                    "pronunciation": "モルラヨ",
+                    "japanese": "分かりません"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「「〜に会う」はウル／ルル、「〜で会う」はエソ。日本語と助詞がちがうので、気をつけましょうね」"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "몇 시에 만나요?",
+        "pronunciation": "ミョッ シエ マンナヨ",
+        "japanese": "何時に会いますか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "몇 시에",
+            "pronunciation": "ミョッ シエ",
+            "japanese": "何時に"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "두 시 반에 만나요!",
+            "pronunciation": "トゥ シ バネ マンナヨ",
+            "japanese": "2時半に会います！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "네, 완벽해요!",
+                "pronunciation": "ネ ワンビョケヨ",
+                "japanese": "はい、完璧です！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "완벽해요",
+                    "pronunciation": "ワンビョケヨ",
+                    "japanese": "完璧です"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "이 시 반에 만나요!",
+            "pronunciation": "イ シ バネ マンナヨ",
+            "japanese": "2時半に会います！（「2」を 이 と言う）",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 시 앞에는 한, 두, 세를 써요!",
+                "pronunciation": "ハハ シ アペヌン ハン トゥ セルル ッソヨ",
+                "japanese": "ははは、시 の前には ハン・トゥ・セを使いますよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "시 앞에는",
+                    "pronunciation": "シ アペヌン",
+                    "japanese": "시 の前には"
+                  },
+                  {
+                    "text": "세를 써요",
+                    "pronunciation": "セルル ッソヨ",
+                    "japanese": "セを使います",
+                    "noteJa": "한・두・세 は、하나・둘・셋 が 시 の前で形を変えたもの"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「時（シ）の前は、ハン・トゥ・セ。ハナ・トゥル・セッの形が変わったものです。分（プン）の前は、イル・イ・サム。分をまちがえると、ハナさんが“ぷんぷん”ですよ！……なんてね」"
+      },
+      {
+        "type": "narration",
+        "textJa": "「次は、いよいよ約束の日です。地下鉄で繁華街に行きます。困ったときに、助けを頼む言い方も覚えましょう」"
+      },
+      {
+        "type": "scene",
+        "call": null
+      },
+      {
+        "type": "narration",
+        "textJa": "通話を切った。……部屋にカレンダーがあったら、土曜日に赤い丸をつけておきたいな。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章の終わり。先生の親父ギャグ：分（プン）をまちがえると「ぷんぷん」。時刻の固有数詞・漢数詞（つまずきリスト G09）と、에서 만나요・를 만나요（G03・G05）をふり返る。最後の地の文は、家具の「カレンダー」（달력。afterEvent: event_032）につなげる。次の第9章（困った出来事）につなげる／ChatGPT の確認で、先生の 시 앞에는 하나, 둘, 셋이에요!（시 の前では形が変わるので、誤った形を覚えるおそれ）を 시 앞에는 한, 두, 세를 써요! にし、地の文のギャグも「ハン・トゥ・セ。ハナ・トゥル・セッの形が変わったもの」にそろえた。ChatGPT から 출구 を〔チュルック〕、3번 を〔サムッポン〕にする案があったが、採らなかった。한자어の ㄹ パッチムのあとで濃い音になるのは ㄷ・ㅅ・ㅈ だけで（標準発音法 第26項。갈등［갈뜽］・발전［발쩐］）、출구 は［출구］。삼 번 も［삼번］。第6章の 3번 출구＝サムボン チュルグ（確認済み）とも同じ／確認：ChatGPT（2026-12-07）"
+  }
+]

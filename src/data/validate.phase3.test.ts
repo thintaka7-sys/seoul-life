@@ -248,6 +248,19 @@ describe('figures（23章）', () => {
     expect(grammar([{ type: 'syllable', korean: '한', caption: 'x' }]).grammar).toEqual([])
   })
 
+  it('時計の図（clock。区切り5）：時は 1〜12、分は 0〜59 の整数。韓国語と読みは必須', () => {
+    const clock = (extra: Record<string, unknown>) => ({ type: 'clock', hour: 2, minute: 30, korean: '두 시 반', pronunciation: 'トゥ シ バン', ...extra })
+    const ok = grammar([clock({ noteJa: '2時半（두 시 삼십 분 とも言う）' }), clock({ hour: 12, minute: 0, korean: '열두 시', pronunciation: 'ヨルトゥ シ' })])
+    expect(ok.issues).toEqual([])
+    expect(ok.grammar[0]?.figures).toEqual([
+      { type: 'clock', hour: 2, minute: 30, korean: '두 시 반', pronunciation: 'トゥ シ バン', noteJa: '2時半（두 시 삼십 분 とも言う）' },
+      { type: 'clock', hour: 12, minute: 0, korean: '열두 시', pronunciation: 'ヨルトゥ シ' },
+    ])
+    for (const bad of [{ hour: 0 }, { hour: 13 }, { hour: 2.5 }, { hour: '2' }, { minute: 60 }, { minute: -1 }, { minute: 1.5 }, { korean: undefined }, { pronunciation: undefined }, { pronunciation: 'tu si ban' }, { seconds: 0 }]) {
+      expect(grammar([clock(bad)]).grammar, JSON.stringify(bad)).toEqual([])
+    }
+  })
+
   it('ハングルのレッスン・文字・ドリル・聞き分けの組にも付けられる', () => {
     const fig = [{ type: 'syllable', korean: '아' }]
     const r = with_({

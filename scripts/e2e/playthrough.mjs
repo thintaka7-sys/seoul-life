@@ -52,6 +52,8 @@ const locations = byId(readDir('locations'))
 const listeningSentences = readDir('listening')
 const furniture = readDir('furniture')
 const stories = byId(readDir('stories'))
+const grammars = byId(readDir('grammar'))
+const columns = byId(readDir('columns'))
 const books = byId(readDir('books'))
 const districts = readDir('districts')
 const characters = byId(readDir('characters'))
@@ -88,6 +90,9 @@ const cgOfEvent = (ev) =>
 const DRAFT_EVENTS = new Set(events.filter((e) => e.steps.some((s) => s.type === 'story' && stories.get(s.id)?.reviewed === false)).map((e) => e.id))
 /** 場所の曲を確かめた場所（幅ごと） */
 const bgmChecked = new Set()
+/** 時計の図・コラムを確かめた段階（幅ごと） */
+const clocksChecked = new Set()
+const columnChecked = new Set()
 const chapterTitles = new Map(readDir('chapters').map((c) => [c.chapter, c.titleJa]))
 
 const targets = events.filter((e) => e.chapter >= FROM && e.chapter <= TO)
@@ -302,11 +307,37 @@ async function playConversation(id, P, stepIndex, eventId) {
   check(`${P}：会話 ${id}（${questionTurns}往復）に、間違えずに最後まで答えられる（ふり返りが出ない）`, answered === questionTurns && !review, `答えた ${answered}・ふり返り ${review}`)
 }
 
+/**
+ * 時計の図（figures の clock。区切り5）：文法カードの時計が教材の時刻のとおりか。文字盤の数字 1〜12、
+ * 短い針（分の分だけ進む）・長い針の向き、下の韓国語。続いた時計は横に並ぶ
+ */
+async function checkClocks(step, P) {
+  const expected = (step.grammar ?? []).flatMap((id) => (grammars.get(id)?.figures ?? []).filter((f) => f.type === 'clock'))
+  const shown = await evaluate(`(() => [...document.querySelectorAll('.figure--clock')].map((f) => {
+    const angle = (sel) => { const l = f.querySelector(sel); const x = l.x2.baseVal.value - l.x1.baseVal.value; const y = l.y2.baseVal.value - l.y1.baseVal.value; return Math.round(((Math.atan2(x, -y) * 180) / Math.PI + 360) % 360) }
+    const r = f.getBoundingClientRect()
+    return { hour: Number(f.dataset.hour), minute: Number(f.dataset.minute), numbers: [...f.querySelectorAll('.clock__number')].map((t) => t.textContent).join(','), hourAngle: angle('.clock__hand--hour'), minuteAngle: angle('.clock__hand--minute'), korean: f.querySelector('[lang="ko"]')?.textContent ?? '', label: f.querySelector('svg')?.getAttribute('aria-label') ?? '', top: Math.round(r.top), width: Math.round(r.width) }
+  }))()`)
+  const want = expected.map((c) => ({ hour: c.hour, minute: c.minute, korean: c.korean }))
+  check(`${P}：時計の図が ${expected.length} つ、教材の時刻と韓国語のとおり`, JSON.stringify(shown.map((c) => ({ hour: c.hour, minute: c.minute, korean: c.korean }))) === JSON.stringify(want), JSON.stringify(shown))
+  for (const c of shown) {
+    check(`${P}：時計（${c.hour}時${c.minute}分）：文字盤に 1〜12 の数字・針の向き（短い針 ${((c.hour % 12) + c.minute / 60) * 30}度・長い針 ${c.minute * 6}度）・説明`, c.numbers === '1,2,3,4,5,6,7,8,9,10,11,12' && c.hourAngle === Math.round(((c.hour % 12) + c.minute / 60) * 30) % 360 && c.minuteAngle === (c.minute * 6) % 360 && c.label.startsWith(`${c.hour}時`), JSON.stringify(c))
+  }
+  if (shown.length >= 2) check(`${P}：続いた時計の図は横に並ぶ`, shown.every((c) => c.top === shown[0].top) && shown[0].width >= 110, JSON.stringify(shown.map((c) => [c.top, c.width])))
+  await shot(`clock-${P.split(' ')[0]}`)
+}
+
 /** 読み物の問題に、教材の答えで上から順に答える */
 async function playReading(id, P) {
   const reading = readings.get(id)
   let correct = 0
   check(`${P}：読み物 ${id}：答える前は日本語訳を出さない`, !(await has('.reading__ja, .menu-row__ja, .showcase-item__ja')))
+  if (reading.style === 'message') {
+    // メッセージ（区切り5 の Q1 の A）：本文の1文ずつが、左寄せの白い吹き出し
+    const bubbles = await evaluate(`(() => [...document.querySelectorAll('.reading--message .reading__line')].map((li) => { const cs = getComputedStyle(li); const r = li.getBoundingClientRect(); const box = li.closest('.reading').getBoundingClientRect(); return { bg: cs.backgroundColor, left: Math.round(r.left - box.left), right: Math.round(box.right - r.right), radius: cs.borderTopRightRadius } }))()`)
+    check(`${P}：読み物 ${id}（メッセージ）：本文の ${reading.lines.length} 文が、それぞれ左寄せの白い吹き出し`, bubbles.length === reading.lines.length && bubbles.every((b) => b.bg === 'rgb(255, 255, 255)' && b.left < b.right && b.radius !== '0px'), JSON.stringify(bubbles))
+    await shot(`message-${P.split(' ')[0]}-${id}`)
+  }
   for (const [i, q] of reading.questions.entries()) {
     await sleep(150)
     if (q.type === 'find') {
@@ -490,6 +521,18 @@ async function playEvent(ev, W) {
         cgSeen.add(key)
         if (cg.portrait) cgWithPortrait = true
       }
+    }
+    if (step.type === 'learn' && !clocksChecked.has(`${W}:${ev.id}:${a.step}`) && (await has('.figure--clock'))) {
+      clocksChecked.add(`${W}:${ev.id}:${a.step}`)
+      await checkClocks(step, `${W} ${ev.id}`)
+    }
+    if (step.type === 'column' && !columnChecked.has(`${W}:${step.id}`) && (await has('.column-card'))) {
+      columnChecked.add(`${W}:${step.id}`)
+      // コラムの韓国語は、字母だけの語（ㅋㅋㅋ など）も画面にはそのまま出す（読み上げのときだけ省く）
+      const koreans = (columns.get(step.id)?.blocks ?? []).filter((b) => b.type === 'korean').map((b) => b.korean)
+      const text = await evaluate(`[...document.querySelectorAll('.column-card__korean')].map((el) => { const c = el.cloneNode(true); c.querySelectorAll('rt, rp').forEach((r) => r.remove()); return c.textContent }).join(' ')`)
+      const plain = (t) => t.replace(/\s/g, '')
+      check(`${P}：コラム ${step.id} の韓国語 ${koreans.length} 文を、そのまま出す（ㅋㅋㅋ などの字母も）`, koreans.every((k) => plain(text).includes(plain(k))), text.slice(0, 200))
     }
     if (step.type === 'conversation' && (await has('.conversation'))) await playConversation(step.id, P, a.step, ev.id)
     else if (step.type === 'reading' && (await has('.reading-step'))) await playReading(step.id, P)

@@ -334,5 +334,33 @@
     "exampleJapanese": "つぼにキムチが入っています。",
     "reviewed": true,
     "notes": "教材側で作成（2026-12-06）。Phase 5 の家具の名前（furniture_028 つぼ）。キムチやみそを入れておく、昔ながらの焼き物のつぼ／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "vocab_208",
+    "korean": "달력",
+    "pronunciation": "タルリョク",
+    "japanese": "カレンダー",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "달력에 약속을 써요.",
+    "examplePronunciation": "タルリョゲ ヤクソグル ッソヨ",
+    "exampleJapanese": "カレンダーに約束を書きます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。Phase 5 の家具の名前（furniture_029 カレンダー）。[달력]／確認：ChatGPT（2026-12-07）"
+  },
+  {
+    "id": "vocab_209",
+    "korean": "돗자리",
+    "pronunciation": "トッチャリ",
+    "japanese": "ござ",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "한강에서 돗자리를 펴요.",
+    "examplePronunciation": "ハンガンエソ ドッチャリルル ピョヨ",
+    "exampleJapanese": "漢江でござを広げます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。Phase 5 の家具の名前（furniture_030 ござ）。韓国では、漢江の川べりなどでピクニックをするときに敷く。[돋짜리]／確認：ChatGPT（2026-12-07）"
   }
 ]

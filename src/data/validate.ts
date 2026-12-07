@@ -471,6 +471,7 @@ const FIGURE_KEYS: Record<FigureType, readonly string[]> = {
   formation: ['type', 'parts', 'result', 'resultPronunciation', 'noteJa'],
   syllable: ['type', 'korean', 'noteJa'],
   compare: ['type', 'items', 'captionJa'],
+  clock: ['type', 'hour', 'minute', 'korean', 'pronunciation', 'noteJa'],
 }
 const FIGURE_LABEL_KEYS = ['x', 'y', 'textJa', 'arrow'] as const
 const COMPARE_ITEM_KEYS = ['korean', 'pronunciation', 'image', 'noteJa'] as const
@@ -550,6 +551,18 @@ function parseFigure(value: Obj, path: string, errs: FieldError[]): Figure | und
       const captionJa = optionalText(value, 'captionJa', path, errs)
       const fig: Figure = { type, items }
       if (captionJa !== undefined) fig.captionJa = captionJa
+      return fig
+    }
+    case 'clock': {
+      // 時は文字盤の 1〜12（午前・午後は korean で言う）、分は 0〜59
+      const hour = integer(value, 'hour', path, errs, 1, 12)
+      const minute = integer(value, 'minute', path, errs, 0, 59)
+      const korean = text(value, 'korean', path, errs)
+      const pronunciation = reading(value, 'pronunciation', path, errs, korean)
+      const noteJa = optionalText(value, 'noteJa', path, errs)
+      if (hour === undefined || minute === undefined || korean === undefined || pronunciation === undefined) return undefined
+      const fig: Figure = { type, hour, minute, korean, pronunciation }
+      if (noteJa !== undefined) fig.noteJa = noteJa
       return fig
     }
   }

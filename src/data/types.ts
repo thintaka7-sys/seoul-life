@@ -555,7 +555,7 @@ export interface GameEvent {
 // ---------- 図と絵（GAME_SPEC 4-11） ----------
 
 /** 図の種類。文字・矢印・ハングルは画像に描かず、画面の作りで描く */
-export const FIGURE_TYPES = ['image', 'formation', 'syllable', 'compare'] as const
+export const FIGURE_TYPES = ['image', 'formation', 'syllable', 'compare', 'clock'] as const
 export type FigureType = (typeof FIGURE_TYPES)[number]
 
 /** 絵の上に重ねる札（位置は絵の幅・高さに対する割合。0〜100） */
@@ -594,6 +594,8 @@ export type Figure =
   | { type: 'syllable'; korean: string; noteJa?: string }
   /** 2〜3個を並べて比べる（例：ㅓ と ㅗ の口の形） */
   | { type: 'compare'; items: CompareItem[]; captionJa?: string }
+  /** アナログ時計（文字盤・針は画面の作りで描く）。下に時刻の韓国語と読み（例：두 시 반） */
+  | { type: 'clock'; hour: number; minute: number; korean: string; pronunciation: string; noteJa?: string }
 
 // ---------- おはなし（GAME_SPEC 3-2） ----------
 

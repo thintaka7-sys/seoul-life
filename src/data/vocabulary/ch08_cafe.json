@@ -1,0 +1,314 @@
+[
+  {
+    "id": "vocab_190",
+    "korean": "주말",
+    "pronunciation": "チュマル",
+    "japanese": "週末",
+    "partOfSpeech": "noun",
+    "genre": "time",
+    "level": 1,
+    "example": "주말에 뭐 해요?",
+    "examplePronunciation": "チュマレ ムォ ヘヨ",
+    "exampleJapanese": "週末は何をしますか？",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章。漢字語で「週末」。〜에（〜に）を付けて 주말에。基礎ドリル「曜日と今日・明日」にもある／確認：ChatGPT（2026-12-07）"
+  },
+  {
+    "id": "vocab_191",
+    "korean": "약속",
+    "pronunciation": "ヤクソク",
+    "japanese": "約束",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "토요일에 약속이 있어요.",
+    "examplePronunciation": "トヨイレ ヤクソギ イッソヨ",
+    "exampleJapanese": "土曜日に約束があります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章。漢字語で「約束」。友だちと会う予定のことも 약속 と言う（약속이 있어요＝予定があります）。[약쏙]／ChatGPT の確認で問題なし（약속［약쏙］は、ク のあとの濃い音に ッ を付けない決まりで ヤクソク）／確認：ChatGPT（2026-12-07）"
+  },
+  {
+    "id": "vocab_192",
+    "korean": "시간",
+    "pronunciation": "シガン",
+    "japanese": "時間",
+    "partOfSpeech": "noun",
+    "genre": "time",
+    "level": 1,
+    "example": "시간 있어요?",
+    "examplePronunciation": "シガン イッソヨ",
+    "exampleJapanese": "時間ありますか？",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章。漢字語で「時間」。시간 있어요?（時間ある？）は、さそうときによく使う聞き方（ただ時間があるかを聞くときにも使う）／ChatGPT の確認で、시간 있어요? は、ただ時間があるかを聞くときにも使う、と足した／確認：ChatGPT（2026-12-07）"
+  },
+  {
+    "id": "vocab_193",
+    "korean": "언제",
+    "pronunciation": "オンジェ",
+    "japanese": "いつ",
+    "partOfSpeech": "pronoun",
+    "genre": "time",
+    "level": 1,
+    "example": "언제 만나요?",
+    "examplePronunciation": "オンジェ マンナヨ",
+    "exampleJapanese": "いつ会いますか？",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章。第5章の 뭐・어디・누구 の仲間／確認：ChatGPT（2026-12-07）"
+  },
+  {
+    "id": "vocab_194",
+    "korean": "내일",
+    "pronunciation": "ネイル",
+    "japanese": "明日",
+    "partOfSpeech": "noun",
+    "genre": "time",
+    "level": 1,
+    "example": "내일 영화 봐요.",
+    "examplePronunciation": "ネイル ヨンファ ブァヨ",
+    "exampleJapanese": "明日、映画を見ます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章。韓国語も日本語と同じで、近い未来は今の形で言える（내일 봐요＝明日見ます）。基礎ドリル「曜日と今日・明日」にもある／確認：ChatGPT（2026-12-07）"
+  },
+  {
+    "id": "vocab_195",
+    "korean": "만나요",
+    "pronunciation": "マンナヨ",
+    "japanese": "会います",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "친구를 만나요.",
+    "examplePronunciation": "チングルル マンナヨ",
+    "exampleJapanese": "友だちに会います。",
+    "base": {
+      "korean": "만나다",
+      "pronunciation": "マンナダ",
+      "japanese": "会う"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "만나요",
+        "pronunciation": "マンナヨ",
+        "parts": [
+          "만나",
+          "아요"
+        ],
+        "wrong": [
+          "만나아요"
+        ],
+        "noteJa": "ㅏ＋아요 は 아 が1つになる（つまずきリスト V01）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章。「〜に会う」は 을／를 を使う（친구를 만나요。つまずきリスト G03）。タメ口は 만나／確認：ChatGPT（2026-12-07）"
+  },
+  {
+    "id": "vocab_196",
+    "korean": "봐요",
+    "pronunciation": "プァヨ",
+    "japanese": "見ます",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "같이 영화 봐요.",
+    "examplePronunciation": "カチ ヨンファ ブァヨ",
+    "exampleJapanese": "一緒に映画を見ます。",
+    "base": {
+      "korean": "보다",
+      "pronunciation": "ポダ",
+      "japanese": "見る"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "봐요",
+        "pronunciation": "プァヨ",
+        "parts": [
+          "보",
+          "아요"
+        ],
+        "wrong": [
+          "보어요"
+        ],
+        "noteJa": "ㅗ なので 아요。ㅗ＋아 は 와 に縮む（つまずきリスト V01）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章。「映画を見る」は 영화를 봐요（会話では 를 を省くことも多い）。タメ口は 봐／確認：ChatGPT（2026-12-07）"
+  },
+  {
+    "id": "vocab_197",
+    "korean": "그럼",
+    "pronunciation": "クロム",
+    "japanese": "じゃあ・それなら",
+    "partOfSpeech": "adverb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "그럼 토요일에 만나요.",
+    "examplePronunciation": "クロム トヨイレ マンナヨ",
+    "exampleJapanese": "じゃあ、土曜日に会いましょう。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章。話を先に進めるときに使う。これまでも会話に出てきた言葉／確認：ChatGPT（2026-12-07）"
+  },
+  {
+    "id": "vocab_198",
+    "korean": "시",
+    "pronunciation": "シ",
+    "japanese": "〜時",
+    "partOfSpeech": "noun",
+    "genre": "time",
+    "level": 1,
+    "example": "두 시예요.",
+    "examplePronunciation": "トゥ シエヨ",
+    "exampleJapanese": "2時です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章。時刻の「時」。前の数は固有数詞（한 시・두 시・세 시）。つまずきリスト G09／確認：ChatGPT（2026-12-07）"
+  },
+  {
+    "id": "vocab_199",
+    "korean": "분",
+    "pronunciation": "プン",
+    "japanese": "〜分",
+    "partOfSpeech": "noun",
+    "genre": "time",
+    "level": 1,
+    "example": "삼십 분이에요.",
+    "examplePronunciation": "サムシプ プニエヨ",
+    "exampleJapanese": "30分です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章。時刻の「分」。前の数は漢数詞（십 분・삼십 분）。同じ字の 분 には「〜方（かた）」の意味もある（두 분＝おふたり）／確認：ChatGPT（2026-12-07）"
+  },
+  {
+    "id": "vocab_200",
+    "korean": "반",
+    "pronunciation": "パン",
+    "japanese": "半（30分）",
+    "partOfSpeech": "noun",
+    "genre": "time",
+    "level": 1,
+    "example": "두 시 반이에요.",
+    "examplePronunciation": "トゥ シ バニエヨ",
+    "exampleJapanese": "2時半です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章。漢字語で「半」。〜시 반（〜時半）／確認：ChatGPT（2026-12-07）"
+  },
+  {
+    "id": "vocab_201",
+    "korean": "오전",
+    "pronunciation": "オジョン",
+    "japanese": "午前",
+    "partOfSpeech": "noun",
+    "genre": "time",
+    "level": 1,
+    "example": "오전 아홉 시예요.",
+    "examplePronunciation": "オジョン アホプ シエヨ",
+    "exampleJapanese": "午前9時です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章。漢字語で「午前」。時刻の前に付ける／確認：ChatGPT（2026-12-07）"
+  },
+  {
+    "id": "vocab_202",
+    "korean": "오후",
+    "pronunciation": "オフ",
+    "japanese": "午後",
+    "partOfSpeech": "noun",
+    "genre": "time",
+    "level": 1,
+    "example": "오후 두 시에 만나요.",
+    "examplePronunciation": "オフ ドゥ シエ マンナヨ",
+    "exampleJapanese": "午後2時に会いましょう。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章。漢字語で「午後」。時刻の前に付ける／確認：ChatGPT（2026-12-07）"
+  },
+  {
+    "id": "vocab_203",
+    "korean": "몇",
+    "pronunciation": "ミョッ",
+    "japanese": "いくつ・何（数）",
+    "partOfSpeech": "determiner",
+    "genre": "number_money",
+    "level": 1,
+    "example": "몇 시예요?",
+    "examplePronunciation": "ミョッ シエヨ",
+    "exampleJapanese": "何時ですか？",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章。数をたずねる。몇 시（何時）・몇 개（いくつ）・몇 번（何番）。[멷씨에요]／ChatGPT から 몇 시예요? を〔ミョッシエヨ〕と、空白をつなげて書く案があったが、採らなかった。空白は韓国語と同じ位置に入れ、ク・ッ・プ のあとの濃い音には ッ を付けない決まり（학생＝ハクセン）なので、〔ミョッ シエヨ〕のままで［멷씨에요］を表せている／確認：ChatGPT（2026-12-07）"
+  },
+  {
+    "id": "vocab_204",
+    "korean": "어때요",
+    "pronunciation": "オッテヨ",
+    "japanese": "どうですか",
+    "partOfSpeech": "adjective",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "토요일 어때요?",
+    "examplePronunciation": "トヨイル オッテヨ",
+    "exampleJapanese": "土曜日はどうですか？",
+    "base": {
+      "korean": "어떻다",
+      "pronunciation": "オットタ",
+      "japanese": "どうだ"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "어때요",
+        "pronunciation": "オッテヨ",
+        "parts": [
+          "어떻",
+          "어요"
+        ],
+        "wrong": [
+          "어떻어요"
+        ],
+        "noteJa": "ㅎ 不規則活用：ㅎ が消え、ㅓ が ㅐ に変わって 어때요 になる（그렇다 → 그래요 と同じ仲間。つまずきリスト V03）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章。さそうとき・意見を聞くときに使う。タメ口は 어때／ChatGPT の確認で、形の説明を「ㅎ 不規則活用：ㅎ が消え、ㅓ が ㅐ に変わる（그렇다 → 그래요 の仲間）」にした／確認：ChatGPT（2026-12-07）"
+  },
+  {
+    "id": "vocab_205",
+    "korean": "영화관",
+    "pronunciation": "ヨンファグァン",
+    "japanese": "映画館",
+    "partOfSpeech": "noun",
+    "genre": "place",
+    "level": 1,
+    "example": "영화관에서 만나요.",
+    "examplePronunciation": "ヨンファグァネソ マンナヨ",
+    "exampleJapanese": "映画館で会いましょう。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章。영화（映画。第5章）＋관（館）。繁華街のマップにも映画館がある／確認：ChatGPT（2026-12-07）"
+  },
+  {
+    "id": "vocab_206",
+    "korean": "빙수",
+    "pronunciation": "ピンス",
+    "japanese": "ピンス（韓国のかき氷）",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "빙수 먹고 싶어요.",
+    "examplePronunciation": "ピンス モクコ シポヨ",
+    "exampleJapanese": "ピンスが食べたいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章。細かく削った氷に、あずき・果物・練乳などをのせた韓国のかき氷。あずきのものは 팥빙수。夏に特に人気だが、冬に出す店もある／ChatGPT の確認で「冬も人気」を「夏に特に人気だが、冬に出す店もある」にした／確認：ChatGPT（2026-12-07）"
+  },
+  {
+    "id": "vocab_207",
+    "korean": "쇼핑",
+    "pronunciation": "ショピン",
+    "japanese": "ショッピング・買い物",
+    "partOfSpeech": "noun",
+    "genre": "shopping",
+    "level": 1,
+    "example": "주말에 쇼핑해요.",
+    "examplePronunciation": "チュマレ ショピンヘヨ",
+    "exampleJapanese": "週末に買い物をします。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章。英語の shopping から。쇼핑하다（買い物をする）／確認：ChatGPT（2026-12-07）"
+  }
+]

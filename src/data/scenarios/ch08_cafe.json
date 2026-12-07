@@ -1,0 +1,858 @@
+[
+  {
+    "id": "cafe_011",
+    "chapter": 8,
+    "location": "cafe",
+    "character": "friend",
+    "turns": [
+      {
+        "task": "約束がないと答えよう（タメ口で）",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "주말에 뭐 해?",
+            "pronunciation": "チュマレ ムォ ヘ",
+            "japanese": "週末、何するの？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "주말에",
+                "vocab": "vocab_190",
+                "noteJa": "주말（週末）＋에（〜に）"
+              },
+              {
+                "text": "뭐 해",
+                "pronunciation": "ムォ ヘ",
+                "japanese": "何する",
+                "noteJa": "뭐（何）＋해（する。하다 のタメ口）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "약속 없어!",
+            "pronunciation": "ヤクソク オプソ",
+            "japanese": "約束ないよ！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "진짜? 그럼 나랑 놀자!",
+                "pronunciation": "チンッチャ クロム ナラン ノルジャ",
+                "japanese": "ほんと？じゃあ、わたしと遊ぼう！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "진짜",
+                    "pronunciation": "チンッチャ",
+                    "japanese": "ほんと"
+                  },
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "나랑",
+                    "pronunciation": "ナラン",
+                    "japanese": "わたしと",
+                    "noteJa": "나（わたし。タメ口）＋랑（〜と）"
+                  },
+                  {
+                    "text": "놀자",
+                    "pronunciation": "ノルジャ",
+                    "japanese": "遊ぼう",
+                    "noteJa": "놀다（遊ぶ）＋자（〜しよう。タメ口）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "약속 많아!",
+            "pronunciation": "ヤクソク マナ",
+            "japanese": "約束がいっぱいあるよ！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "와, 인기 많네! 하하.",
+                "pronunciation": "ワ インッキ マンネ ハハ",
+                "japanese": "わあ、人気者だね！あはは。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "인기 많네",
+                    "pronunciation": "インッキ マンネ",
+                    "japanese": "人気者だね",
+                    "noteJa": "인기（人気）＋많네（多いね）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "주말 없어!",
+            "pronunciation": "チュマル オプソ",
+            "japanese": "週末ないよ！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 주말은 있어!",
+                "pronunciation": "ハハ チュマルン イッソ",
+                "japanese": "あはは、週末はあるよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "주말은",
+                    "vocab": "vocab_190",
+                    "noteJa": "주말（週末）＋은（〜は）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "約束ないよ！（タメ口で）",
+          "answers": [
+            "약속 없어!",
+            "약속 없어.",
+            "아직 약속 없어!",
+            "아직 약속 없어.",
+            "약속이 없어!",
+            "응, 약속 없어!",
+            "아무 약속도 없어!",
+            "시간 있어!",
+            "응, 시간 있어!"
+          ]
+        }
+      },
+      {
+        "task": "一緒に映画を見ようとさそおう（タメ口で）",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "뭐 할까?",
+            "pronunciation": "ムォ ハルッカ",
+            "japanese": "何する？",
+            "glosses": [
+              {
+                "text": "할까",
+                "pronunciation": "ハルッカ",
+                "japanese": "しようか",
+                "noteJa": "하다（する）＋ㄹ까（〜しようか。タメ口）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "같이 영화 볼까?",
+            "pronunciation": "カチ ヨンファ ボルッカ",
+            "japanese": "一緒に映画見ようか？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "좋아! 그럼 언제 볼까?",
+                "pronunciation": "チョア クロム オンジェ ボルッカ",
+                "japanese": "いいね！じゃあ、いつ見る？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋아",
+                    "pronunciation": "チョア",
+                    "japanese": "いいね"
+                  },
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "언제",
+                    "vocab": "vocab_193"
+                  },
+                  {
+                    "text": "볼까",
+                    "pronunciation": "ポルッカ",
+                    "japanese": "見ようか",
+                    "noteJa": "보다（見る）＋ㄹ까（タメ口）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "같이 커피 볼까?",
+            "pronunciation": "カチ コピ ボルッカ",
+            "japanese": "一緒にコーヒーを見ようか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "커피를 봐? 하하, 커피는 마시는 거야!",
+                "pronunciation": "コピルル ブァ ハハ コピヌン マシヌン ゴヤ",
+                "japanese": "コーヒーを見るの？あはは、コーヒーは飲むものだよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "봐",
+                    "vocab": "vocab_196",
+                    "noteJa": "봐요 のタメ口"
+                  },
+                  {
+                    "text": "마시는 거야",
+                    "pronunciation": "マシヌン ゴヤ",
+                    "japanese": "飲むものだよ",
+                    "noteJa": "마시다（飲む）＋는 거（〜するもの）＋야"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "같이 영화 만날까?",
+            "pronunciation": "カチ ヨンファ マンナルッカ",
+            "japanese": "一緒に映画に会おうか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "영화를 만나? 하하, 영화는 사람이 아니야!",
+                "pronunciation": "ヨンファルル マンナ ハハ ヨンファヌン サラミ アニヤ",
+                "japanese": "映画に会うの？あはは、映画は人じゃないよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "만나",
+                    "vocab": "vocab_195",
+                    "noteJa": "만나요 のタメ口"
+                  },
+                  {
+                    "text": "사람이",
+                    "pronunciation": "サラミ",
+                    "japanese": "人"
+                  },
+                  {
+                    "text": "아니야",
+                    "pronunciation": "アニヤ",
+                    "japanese": "〜じゃないよ"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "一緒に映画見ようか？（タメ口で）",
+          "answers": [
+            "같이 영화 볼까?",
+            "영화 볼까?",
+            "같이 영화 볼래?",
+            "영화 같이 볼까?",
+            "우리 같이 영화 볼까?",
+            "같이 영화 보자!",
+            "영화 보러 갈까?"
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "음, 잠깐만. 달력 볼게!",
+            "pronunciation": "ウム チャムッカンマン タルリョク ポルッケ",
+            "japanese": "うーん、ちょっと待って。カレンダー見るね！",
+            "glosses": [
+              {
+                "text": "잠깐만",
+                "pronunciation": "チャムッカンマン",
+                "japanese": "ちょっと待って"
+              },
+              {
+                "text": "달력",
+                "pronunciation": "タルリョク",
+                "japanese": "カレンダー"
+              },
+              {
+                "text": "볼게",
+                "pronunciation": "ポルッケ",
+                "japanese": "見るね",
+                "noteJa": "보다（見る）＋ㄹ게（〜するね）"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章のはじめ。ジフンのカフェで、ハナ（タメ口）と週末の話（計画：주말에 뭐 해?）。2つ目で主人公がタメ口で 같이 영화 볼까? とさそう（grammar_017 の (으)ㄹ까）。不正解の 영화 만날까?（映画に会う）は、第8章の 만나다 と 보다 の取り違え／ChatGPT の確認で、往復1の不正解 시간 없어!（忙しいという答えとして成り立ってしまう）を 약속 많아!（約束がいっぱいある）にし、書く問題の 아무 약속 없어! を 아무 약속도 없어! にした／確認：ChatGPT（2026-12-07）"
+  },
+  {
+    "id": "cafe_012",
+    "chapter": 8,
+    "location": "cafe",
+    "character": "friend",
+    "turns": [
+      {
+        "task": "土曜日でいいと答えよう（タメ口で）",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "토요일 어때?",
+            "pronunciation": "トヨイル オッテ",
+            "japanese": "土曜日はどう？",
+            "glosses": [
+              {
+                "text": "토요일",
+                "pronunciation": "トヨイル",
+                "japanese": "土曜日"
+              },
+              {
+                "text": "어때",
+                "vocab": "vocab_204",
+                "noteJa": "어때요 のタメ口"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "응, 토요일 좋아!",
+            "pronunciation": "ウン トヨイル ジョア",
+            "japanese": "うん、土曜日いいね！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "좋아! 그럼 토요일에 만나자!",
+                "pronunciation": "チョア クロム トヨイレ マンナジャ",
+                "japanese": "よかった！じゃあ、土曜日に会おう！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "토요일에",
+                    "pronunciation": "トヨイレ",
+                    "japanese": "土曜日に"
+                  },
+                  {
+                    "text": "만나자",
+                    "pronunciation": "マンナジャ",
+                    "japanese": "会おう",
+                    "noteJa": "만나다＋자（〜しよう）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응, 토요일이야!",
+            "pronunciation": "ウン トヨイリヤ",
+            "japanese": "うん、土曜日だよ！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "응? 오늘은 수요일이야! 하하.",
+                "pronunciation": "ウン オヌルン スヨイリヤ ハハ",
+                "japanese": "え？今日は水曜日だよ！あはは。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "오늘은",
+                    "vocab": "vocab_045",
+                    "noteJa": "오늘（今日）＋은（〜は）"
+                  },
+                  {
+                    "text": "수요일이야",
+                    "pronunciation": "スヨイリヤ",
+                    "japanese": "水曜日だよ"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응, 토요일 어때?",
+            "pronunciation": "ウン トヨイル オッテ",
+            "japanese": "うん、土曜日はどう？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 그건 내 질문이야!",
+                "pronunciation": "ハハ クゴン ネ ジルムニヤ",
+                "japanese": "あはは、それはわたしの質問だよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그건",
+                    "pronunciation": "クゴン",
+                    "japanese": "それは"
+                  },
+                  {
+                    "text": "내",
+                    "pronunciation": "ネ",
+                    "japanese": "わたしの"
+                  },
+                  {
+                    "text": "질문이야",
+                    "pronunciation": "チルムニヤ",
+                    "japanese": "質問だよ"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "うん、土曜日いいね！（タメ口で）",
+          "answers": [
+            "응, 토요일 좋아!",
+            "토요일 좋아!",
+            "좋아!",
+            "응, 좋아!",
+            "응, 토요일 괜찮아!",
+            "토요일 괜찮아!",
+            "좋아, 토요일!",
+            "응, 토요일 좋아."
+          ]
+        }
+      },
+      {
+        "task": "「2時半に」と答えよう（タメ口で）",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "몇 시에 만날까?",
+            "pronunciation": "ミョッ シエ マンナルッカ",
+            "japanese": "何時に会う？",
+            "glosses": [
+              {
+                "text": "몇 시에",
+                "pronunciation": "ミョッ シエ",
+                "japanese": "何時に",
+                "noteJa": "몇（何）＋시（時）＋에（〜に）"
+              },
+              {
+                "text": "만날까",
+                "pronunciation": "マンナルッカ",
+                "japanese": "会おうか",
+                "noteJa": "만나다＋ㄹ까（タメ口）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "두 시 반에!",
+            "pronunciation": "トゥ シ バネ",
+            "japanese": "2時半に！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "좋아! 오후 두 시 반!",
+                "pronunciation": "チョア オフ ドゥ シ バン",
+                "japanese": "いいね！午後2時半！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "오후",
+                    "vocab": "vocab_202"
+                  },
+                  {
+                    "text": "반",
+                    "vocab": "vocab_200"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "이 시 반에!",
+            "pronunciation": "イ シ バネ",
+            "japanese": "2時半に！（「2」を 이 と言う）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "이 시? 하하, 이, 삼은 분에 쓰는 거야!",
+                "pronunciation": "イ シ ハハ イ サムン ブネ ッスヌン ゴヤ",
+                "japanese": "이 시？あはは、イ・サムは「分」に使うんだよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "삼은",
+                    "pronunciation": "サムン",
+                    "japanese": "サムは",
+                    "noteJa": "일・이・삼（漢数詞）"
+                  },
+                  {
+                    "text": "분에",
+                    "vocab": "vocab_199",
+                    "noteJa": "분（分）＋에"
+                  },
+                  {
+                    "text": "쓰는 거야",
+                    "pronunciation": "ッスヌン ゴヤ",
+                    "japanese": "使うんだよ"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "두 분 반에!",
+            "pronunciation": "トゥ ブン バネ",
+            "japanese": "2分半に！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "두 분? 하하, 두 분이 누구야?",
+                "pronunciation": "トゥ ブン ハハ トゥ ブニ ヌグヤ",
+                "japanese": "トゥ ブン？あはは、「おふたり」ってだれ？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "두 분이",
+                    "pronunciation": "トゥ ブニ",
+                    "japanese": "おふたりが",
+                    "noteJa": "분 は「〜分」のほかに、사람（人）のていねいな言い方「〜方（かた）」でもある"
+                  },
+                  {
+                    "text": "누구야",
+                    "pronunciation": "ヌグヤ",
+                    "japanese": "だれ？"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "2時半に！（タメ口で）",
+          "answers": [
+            "두 시 반에!",
+            "두 시 반에.",
+            "두 시 반!",
+            "두 시 반",
+            "오후 두 시 반에!",
+            "두 시 반에 만나!",
+            "두 시 반에 만나자!",
+            "두 시 삼십 분에!",
+            "두 시 반 어때?",
+            "두 시 반 좋아!"
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "토요일 오후 두 시 반! 기억해!",
+            "pronunciation": "トヨイル オフ ドゥ シ バン キオケ",
+            "japanese": "土曜日の午後2時半！覚えておいてね！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "기억해",
+                "pronunciation": "キオケ",
+                "japanese": "覚えておいて"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章。日と時間を決める（計画：토요일 어때? → 좋아! 몇 시에 만날까? → 두 시 반에）。不正解の 이 시（時に漢数詞。つまずきリスト G09）と 두 분（분 の取り違え。「おふたり」の意味になる、ハナの冗談）。まちがえたときのハナの返事では、正解そのものは言わず、이・삼（漢数詞）は「分」に使うことだけを伝える／ChatGPT の確認で、時刻の説明を 하나・둘・셋 ではなく 한・두・세 にそろえたので、ハナの不正解への返事も「이・삼 は分に使う」にした／確認：ChatGPT（2026-12-07）"
+  },
+  {
+    "id": "cafe_013",
+    "chapter": 8,
+    "location": "cafe",
+    "character": "friend",
+    "turns": [
+      {
+        "task": "「シジャン駅の3番出口で会おう」と言おう（タメ口で）",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "어디에서 만날까?",
+            "pronunciation": "オディエソ マンナルッカ",
+            "japanese": "どこで会う？",
+            "glosses": [
+              {
+                "text": "어디에서",
+                "vocab": "vocab_123",
+                "noteJa": "어디（どこ）＋에서（〜で）"
+              },
+              {
+                "text": "만날까",
+                "pronunciation": "マンナルッカ",
+                "japanese": "会おうか"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "시장역 3번 출구에서 만나!",
+            "pronunciation": "シジャンニョク サムボン チュルグエソ マンナ",
+            "japanese": "シジャン駅の3番出口で会おう！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "좋아! 거기 빙수 가게랑 가까워!",
+                "pronunciation": "チョア コギ ビンス ガゲラン ガッカウォ",
+                "japanese": "いいね！そこ、ピンスの店に近いし！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "거기",
+                    "pronunciation": "コギ",
+                    "japanese": "そこ"
+                  },
+                  {
+                    "text": "빙수",
+                    "vocab": "vocab_206"
+                  },
+                  {
+                    "text": "가게랑",
+                    "pronunciation": "カゲラン",
+                    "japanese": "店と",
+                    "noteJa": "가게（店）＋랑（〜と。話し言葉）"
+                  },
+                  {
+                    "text": "가까워",
+                    "pronunciation": "カッカウォ",
+                    "japanese": "近い",
+                    "noteJa": "가깝다（近い）のタメ口"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "시장역 3번 출구를 만나!",
+            "pronunciation": "シジャンニョク サムボン チュルグルル マンナ",
+            "japanese": "シジャン駅の3番出口に会おう！（를 を付けて）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "출구를 만나? 하하, 출구는 사람이 아니야!",
+                "pronunciation": "チュルグルル マンナ ハハ チュルグヌン サラミ アニヤ",
+                "japanese": "出口に会うの？あはは、出口は人じゃないよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "출구를",
+                    "vocab": "vocab_160",
+                    "noteJa": "출구（出口）＋를"
+                  },
+                  {
+                    "text": "사람이",
+                    "pronunciation": "サラミ",
+                    "japanese": "人"
+                  },
+                  {
+                    "text": "아니야",
+                    "pronunciation": "アニヤ",
+                    "japanese": "〜じゃないよ"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "시장역 3번 출구에 만나!",
+            "pronunciation": "シジャンニョク サムボン チュルグエ マンナ",
+            "japanese": "シジャン駅の3番出口に会おう！（에 を付けて）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "음, 조사가 좀 이상해. 만나는 곳은...?",
+                "pronunciation": "ウム チョサガ ジョム イサンヘ マンナヌン ゴスン",
+                "japanese": "うーん、助詞がちょっと変。会う場所は……？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "조사가",
+                    "pronunciation": "チョサガ",
+                    "japanese": "助詞が"
+                  },
+                  {
+                    "text": "이상해",
+                    "pronunciation": "イサンヘ",
+                    "japanese": "変だ"
+                  },
+                  {
+                    "text": "만나는 곳은",
+                    "pronunciation": "マンナヌン ゴスン",
+                    "japanese": "会う場所は"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "シジャン駅の3番出口で会おう！（タメ口で）",
+          "answers": [
+            "시장역 3번 출구에서 만나!",
+            "시장역 3번 출구에서 만나.",
+            "시장역 3번 출구에서!",
+            "3번 출구에서 만나!",
+            "시장역 3번 출구에서 만나자!",
+            "시장역 삼 번 출구에서 만나!",
+            "시장역 3번 출구 앞에서 만나!",
+            "시장역 3번 출구에서 보자!",
+            "시장역 3번 출구 앞에서 만나자!"
+          ]
+        }
+      },
+      {
+        "kind": "decision",
+        "task": "したいことを答えよう（タメ口で）",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "영화 보고 빙수 먹을까?",
+            "pronunciation": "ヨンファ ボゴ ビンス モグルッカ",
+            "japanese": "映画を見て、ピンスを食べる？",
+            "glosses": [
+              {
+                "text": "보고",
+                "pronunciation": "ポゴ",
+                "japanese": "見て",
+                "noteJa": "보다（見る）＋고（〜して）"
+              },
+              {
+                "text": "빙수",
+                "vocab": "vocab_206"
+              },
+              {
+                "text": "먹을까",
+                "pronunciation": "モグルッカ",
+                "japanese": "食べようか",
+                "noteJa": "먹다＋을까（タメ口）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "좋아! 빙수 먹고 싶어!",
+            "pronunciation": "チョア ピンス モクコ シポ",
+            "japanese": "いいね！ピンス食べたい！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "나도! 팥빙수 먹자!",
+                "pronunciation": "ナド パッピンス モクチャ",
+                "japanese": "わたしも！あずきのピンス食べよう！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "나도",
+                    "pronunciation": "ナド",
+                    "japanese": "わたしも"
+                  },
+                  {
+                    "text": "팥빙수",
+                    "pronunciation": "パッピンス",
+                    "japanese": "あずきのピンス"
+                  },
+                  {
+                    "text": "먹자",
+                    "pronunciation": "モクチャ",
+                    "japanese": "食べよう"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "좋아! 쇼핑도 할까?",
+            "pronunciation": "チョア ショピンド ハルッカ",
+            "japanese": "いいね！買い物もしようか？",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "좋아! 그럼 쇼핑도 하자!",
+                "pronunciation": "チョア クロム ショピンド ハジャ",
+                "japanese": "いいね！じゃあ、買い物もしよう！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "쇼핑도",
+                    "vocab": "vocab_207",
+                    "noteJa": "쇼핑（買い物）＋도（〜も）"
+                  },
+                  {
+                    "text": "하자",
+                    "pronunciation": "ハジャ",
+                    "japanese": "しよう"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "좋아! 무슨 영화 볼까?",
+            "pronunciation": "チョア ムスン ヨンファ ボルッカ",
+            "japanese": "いいね！何の映画を見ようか？",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "음... 재미있는 거!",
+                "pronunciation": "ウム チェミインヌン ゴ",
+                "japanese": "うーん……おもしろいの！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "재미있는 거",
+                    "pronunciation": "チェミインヌン ゴ",
+                    "japanese": "おもしろいの"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "그럼 토요일 두 시 반에, 시장역 3번 출구에서 만나!",
+            "pronunciation": "クロム トヨイル ドゥ シ バネ シジャンニョク サムボン チュルグエソ マンナ",
+            "japanese": "じゃあ、土曜日の2時半に、シジャン駅の3番出口で会おう！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "시장역",
+                "pronunciation": "シジャンニョク",
+                "japanese": "シジャン駅",
+                "noteJa": "시장（市場）＋역（駅）。つなげて「シジャンニョク」と読む"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章。場所を決める（計画：어디에서 만날까? → 〇〇역 3번 출구에서）。待ち合わせの駅は、繁華街の地下鉄の駅「시장역」（市場駅。市場のそばなので。教材で作った名前）。第9章で、この出口をまちがえて道に迷う。不正解は 출구를 만나（つまずきリスト G03 の逆）と 출구에 만나（G05）。2つ目は選択の往復（正解なし）／ChatGPT の確認で、빙수 가게하고 가까워 を 빙수 가게랑 가까워（話し言葉らしく）にし、書く問題に 시장역 3번 출구에서 보자!・시장역 3번 출구 앞에서 만나자! を足した。2つ目は選択の往復（正解なし）のまま。시장역 という名前は、ChatGPT の確認で問題なし。ChatGPT から 출구 を〔チュルック〕、3번 を〔サムッポン〕にする案があったが、採らなかった。한자어の ㄹ パッチムのあとで濃い音になるのは ㄷ・ㅅ・ㅈ だけで（標準発音法 第26項。갈등［갈뜽］・발전［발쩐］）、출구 は［출구］。삼 번 も［삼번］。第6章の 3번 출구＝サムボン チュルグ（確認済み）とも同じ／確認：ChatGPT（2026-12-07）"
+  }
+]

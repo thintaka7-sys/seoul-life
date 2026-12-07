@@ -1,0 +1,218 @@
+[
+  {
+    "id": "reading_006",
+    "chapter": 8,
+    "titleJa": "ハナからのメッセージ",
+    "style": "message",
+    "lines": [
+      {
+        "korean": "오늘 고마워!",
+        "pronunciation": "オヌル ゴマウォ",
+        "japanese": "今日はありがとう！",
+        "glosses": [
+          {
+            "text": "오늘",
+            "vocab": "vocab_045"
+          },
+          {
+            "text": "고마워",
+            "pronunciation": "コマウォ",
+            "japanese": "ありがとう",
+            "noteJa": "고마워요 のタメ口"
+          }
+        ]
+      },
+      {
+        "korean": "약속 다시 정리할게!",
+        "pronunciation": "ヤクソク タシ ジョンニハルッケ",
+        "japanese": "約束を、もう一度まとめるね！",
+        "glosses": [
+          {
+            "text": "약속",
+            "vocab": "vocab_191"
+          },
+          {
+            "text": "다시",
+            "pronunciation": "タシ",
+            "japanese": "もう一度"
+          },
+          {
+            "text": "정리할게",
+            "pronunciation": "チョンニハルッケ",
+            "japanese": "まとめるね"
+          }
+        ]
+      },
+      {
+        "korean": "토요일 오후 두 시 반",
+        "pronunciation": "トヨイル オフ ドゥ シ バン",
+        "japanese": "土曜日の午後2時半",
+        "glosses": [
+          {
+            "text": "토요일",
+            "pronunciation": "トヨイル",
+            "japanese": "土曜日"
+          },
+          {
+            "text": "오후",
+            "vocab": "vocab_202"
+          },
+          {
+            "text": "두 시 반",
+            "pronunciation": "トゥ シ バン",
+            "japanese": "2時半"
+          }
+        ]
+      },
+      {
+        "korean": "시장역 3번 출구에서 만나!",
+        "pronunciation": "シジャンニョク サムボン チュルグエソ マンナ",
+        "japanese": "シジャン駅の3番出口で会おう！",
+        "glosses": [
+          {
+            "text": "시장역",
+            "pronunciation": "シジャンニョク",
+            "japanese": "シジャン駅"
+          },
+          {
+            "text": "출구에서",
+            "vocab": "vocab_160",
+            "noteJa": "출구（出口）＋에서（〜で）"
+          },
+          {
+            "text": "만나",
+            "vocab": "vocab_195",
+            "noteJa": "만나요 のタメ口"
+          }
+        ]
+      },
+      {
+        "korean": "영화 보고, 빙수 먹자!",
+        "pronunciation": "ヨンファ ボゴ ピンス モクチャ",
+        "japanese": "映画を見て、ピンスを食べよう！",
+        "glosses": [
+          {
+            "text": "보고",
+            "pronunciation": "ポゴ",
+            "japanese": "見て",
+            "noteJa": "보다（見る）＋고（〜して）"
+          },
+          {
+            "text": "빙수",
+            "vocab": "vocab_206"
+          },
+          {
+            "text": "먹자",
+            "pronunciation": "モクチャ",
+            "japanese": "食べよう"
+          }
+        ]
+      },
+      {
+        "korean": "늦지 마!",
+        "pronunciation": "ヌッチ マ",
+        "japanese": "遅れないでね！",
+        "glosses": [
+          {
+            "text": "늦지 마",
+            "pronunciation": "ヌッチ マ",
+            "japanese": "遅れないで",
+            "noteJa": "늦다（遅れる）＋지 마（〜しないで。タメ口）"
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "type": "choice",
+        "questionJa": "ハナと会うのは、何曜日？",
+        "choices": [
+          {
+            "textJa": "土曜日",
+            "correct": true
+          },
+          {
+            "textJa": "日曜日",
+            "correct": false
+          },
+          {
+            "textJa": "金曜日",
+            "correct": false
+          }
+        ],
+        "explanationJa": "토요일（トヨイル）は土曜日です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "何時に会う？",
+        "choices": [
+          {
+            "textJa": "午後2時半",
+            "correct": true
+          },
+          {
+            "textJa": "午前2時半",
+            "correct": false
+          },
+          {
+            "textJa": "午後2時",
+            "correct": false
+          }
+        ],
+        "explanationJa": "오후（午後）두 시（2時）반（半）です。"
+      },
+      {
+        "type": "find",
+        "findIn": "lines",
+        "questionJa": "待ち合わせの駅の名前はどれ？本文から探して押そう",
+        "answer": "시장역",
+        "explanationJa": "시장역（シジャン駅）です。시장（市場）のそばの駅です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "ふたりは、先に何をする？",
+        "choices": [
+          {
+            "textJa": "映画を見る",
+            "correct": true
+          },
+          {
+            "textJa": "ピンスを食べる",
+            "correct": false
+          },
+          {
+            "textJa": "買い物をする",
+            "correct": false
+          }
+        ],
+        "explanationJa": "영화 보고（映画を見て）、빙수 먹자（ピンスを食べよう）。〜고 は「〜して（それから）」なので、先に映画です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "ハナが最後に書いたことの意味は？",
+        "questionKorean": {
+          "korean": "늦지 마!",
+          "pronunciation": "ヌッチ マ",
+          "japanese": "遅れないでね！"
+        },
+        "choices": [
+          {
+            "textJa": "遅れないでね",
+            "correct": true
+          },
+          {
+            "textJa": "早く寝てね",
+            "correct": false
+          },
+          {
+            "textJa": "また明日ね",
+            "correct": false
+          }
+        ],
+        "explanationJa": "늦다 は「遅れる」、〜지 마 は「〜しないで」です。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章。ハナからのメッセージ（style: message）で、何曜日・何時・どこで、を確かめる（計画）。늦지 마! は、第9章で遅れてしまう話の伏線／ChatGPT の確認で問題なし。ChatGPT から 출구 を〔チュルック〕、3번 を〔サムッポン〕にする案があったが、採らなかった。한자어の ㄹ パッチムのあとで濃い音になるのは ㄷ・ㅅ・ㅈ だけで（標準発音法 第26項。갈등［갈뜽］・발전［발쩐］）、출구 は［출구］。삼 번 も［삼번］。第6章の 3번 출구＝サムボン チュルグ（確認済み）とも同じ／確認：ChatGPT（2026-12-07）"
+  }
+]

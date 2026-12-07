@@ -95,9 +95,9 @@ describe('data/ の実データ', () => {
 })
 
 describe('家具と部屋（Phase 4 区切り3）', () => {
-  it('家具は28点（カタログ23点・節目専用4点・物語でもらう1点。第4章でお菓子のかご furniture_022、第5章でギター furniture_023・写真の額 furniture_024、第6章で勉強机 furniture_025・地球儀 furniture_026、第7章で灯ろう furniture_027・つぼ furniture_028 を足した）。どの場所にも、カタログで買える家具がある', () => {
-    expect(content.furniture).toHaveLength(28)
-    expect(content.furniture.filter((f) => f.milestone === null && f.giftEvent === undefined)).toHaveLength(23)
+  it('家具は30点（カタログ25点・節目専用4点・物語でもらう1点。第4章でお菓子のかご furniture_022、第5章でギター furniture_023・写真の額 furniture_024、第6章で勉強机 furniture_025・地球儀 furniture_026、第7章で灯ろう furniture_027・つぼ furniture_028、第8章でカレンダー furniture_029・ござ furniture_030 を足した）。どの場所にも、カタログで買える家具がある', () => {
+    expect(content.furniture).toHaveLength(30)
+    expect(content.furniture.filter((f) => f.milestone === null && f.giftEvent === undefined)).toHaveLength(25)
     expect(content.furniture.filter((f) => f.giftEvent !== undefined).map((f) => f.id)).toEqual(['furniture_024'])
     for (const slot of content.balance.room.slots) {
       // 物語とつながる家具（afterEvent）・物語でもらう家具（giftEvent）でなく、最初から並ぶ家具
@@ -124,6 +124,12 @@ describe('家具と部屋（Phase 4 区切り3）', () => {
     expect(find('furniture_028')).toMatchObject({ afterEvent: 'event_027', slot: 'floor_right', image: 'jar', vocab: 'vocab_189' })
   })
 
+  it('物語とつながる家具（第8章）：ござは event_031（ジフンが漢江のピクニックをすすめたあと）、カレンダーは event_032（先生とふり返り）のあとでカタログに並ぶ', () => {
+    const find = (id: string) => content.furniture.find((f) => f.id === id)
+    expect(find('furniture_029')).toMatchObject({ afterEvent: 'event_032', slot: 'wall_left', image: 'calendar', vocab: 'vocab_208' })
+    expect(find('furniture_030')).toMatchObject({ afterEvent: 'event_031', slot: 'rug', image: 'picnic_mat', vocab: 'vocab_209' })
+  })
+
   it('どの家具にも、韓国語の名前（確認済みの名詞）がある。観葉植物と鉢植え・本棚2つ・ラグ3つは同じ単語', () => {
     for (const f of content.furniture) {
       const v = content.vocabulary.find((x) => x.id === f.vocab)
@@ -134,7 +140,7 @@ describe('家具と部屋（Phase 4 区切り3）', () => {
     expect(shared('vocab_070')).toEqual(['furniture_007', 'furniture_014'])
     expect(shared('vocab_072')).toEqual(['furniture_009', 'furniture_012'])
     expect(shared('vocab_077')).toEqual(['furniture_016', 'furniture_017', 'furniture_020'])
-    expect(new Set(content.furniture.map((f) => f.vocab)).size).toBe(24)
+    expect(new Set(content.furniture.map((f) => f.vocab)).size).toBe(26)
   })
 
   it('節目専用の家具は 7・30・50・100 日（docs/PHASE4_HOME_PLAN.md）', () => {
@@ -306,6 +312,10 @@ describe('施設の画面に立つ人（区切り4 のあとの直し）', () =>
       event_025: 'friend',
       event_026: 'market_vendor',
       event_027: 'friend',
+      // 第8章：カフェでハナと約束を決める（ジフンはおはなしに出る）
+      event_029: 'friend',
+      event_030: 'friend',
+      event_031: 'friend',
     }
     for (const e of content.events) expect(at(e.location, e.id), e.id).toBe(expected[e.id] ?? null)
   })

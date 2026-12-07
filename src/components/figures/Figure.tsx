@@ -4,6 +4,7 @@ import type { CompareItem, Figure as FigureData, FigureLabel } from '../../data/
 import { splitSyllable } from '../../learning/hangul/jamo'
 import { assetUrl } from '../scene/assetUrl'
 import { SpeakButton } from '../SpeakButton'
+import { CLOCK_RADIUS, CLOCK_SIZE, clockLabel, clockNumbers, clockTicks, hourHandAngle, minuteHandAngle, pointAt } from './clock'
 import { FINAL_COLORS as C, FINAL_VIEWBOX as V, finalDiagram, isBuiltInFigure, type BuiltInFigure } from './finalDiagram'
 
 /** パッチムで止める位置の図（画面の作りで描く。絵柄は「息の出方」の絵に合わせる） */
@@ -159,6 +160,37 @@ function CompareFigure({ items, captionJa }: { items: readonly CompareItem[]; ca
   )
 }
 
+/** アナログ時計（文字盤の数字・目盛り・針は画面の作りで描く）と、下に時刻の韓国語・読み */
+function ClockFigure({ hour, minute, korean, pronunciation, noteJa }: { hour: number; minute: number; korean: string; pronunciation: string; noteJa?: string }) {
+  const center = CLOCK_SIZE / 2
+  const hourEnd = pointAt(hourHandAngle(hour, minute), CLOCK_RADIUS.hourHand)
+  const minuteEnd = pointAt(minuteHandAngle(minute), CLOCK_RADIUS.minuteHand)
+  return (
+    <div className="figure figure--clock" data-hour={hour} data-minute={minute}>
+      <svg className="clock" viewBox={`0 0 ${CLOCK_SIZE} ${CLOCK_SIZE}`} role="img" aria-label={clockLabel(hour, minute)}>
+        <circle className="clock__face" cx={center} cy={center} r={CLOCK_RADIUS.face} />
+        {clockTicks().map((t, i) => (
+          <line key={i} className={t.hour ? 'clock__tick clock__tick--hour' : 'clock__tick'} x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} />
+        ))}
+        {clockNumbers().map((n) => (
+          <text key={n.n} className="clock__number" x={n.x} y={n.y} textAnchor="middle" dominantBaseline="central">
+            {n.n}
+          </text>
+        ))}
+        <line className="clock__hand clock__hand--hour" x1={center} y1={center} x2={hourEnd.x} y2={hourEnd.y} />
+        <line className="clock__hand clock__hand--minute" x1={center} y1={center} x2={minuteEnd.x} y2={minuteEnd.y} />
+        <circle className="clock__pin" cx={center} cy={center} r={5} />
+      </svg>
+      <p className="compare__word">
+        <span lang="ko">{korean}</span>
+        <SpeakButton text={korean} />
+      </p>
+      <p className="muted small">{pronunciation}</p>
+      {noteJa !== undefined && <p className="compare__note">{noteJa}</p>}
+    </div>
+  )
+}
+
 /** 図や絵（GAME_SPEC 4-11）。文字・矢印・ハングルは画面の作りで描く */
 export function Figure({ figure }: { figure: FigureData }) {
   switch (figure.type) {
@@ -182,7 +214,28 @@ export function Figure({ figure }: { figure: FigureData }) {
       return <SyllableFigure korean={figure.korean} {...(figure.noteJa === undefined ? {} : { noteJa: figure.noteJa })} />
     case 'compare':
       return <CompareFigure items={figure.items} {...(figure.captionJa === undefined ? {} : { captionJa: figure.captionJa })} />
+    case 'clock':
+      return (
+        <ClockFigure
+          hour={figure.hour}
+          minute={figure.minute}
+          korean={figure.korean}
+          pronunciation={figure.pronunciation}
+          {...(figure.noteJa === undefined ? {} : { noteJa: figure.noteJa })}
+        />
+      )
   }
+}
+
+/** 図を、出す順のまとまりに分ける。続いた時計の図は1つの行にまとめて横に並べる（縦に長くなりすぎないように） */
+function groupFigures(figures: readonly FigureData[]): FigureData[][] {
+  const groups: FigureData[][] = []
+  for (const f of figures) {
+    const last = groups[groups.length - 1]
+    if (f.type === 'clock' && last !== undefined && last[0]?.type === 'clock') last.push(f)
+    else groups.push([f])
+  }
+  return groups
 }
 
 /** 図を書いた順に並べる（なければ何も出さない） */
@@ -190,9 +243,17 @@ export function Figures({ figures }: { figures: readonly FigureData[] | undefine
   if (figures === undefined || figures.length === 0) return null
   return (
     <div className="figures">
-      {figures.map((f, i) => (
-        <Figure key={i} figure={f} />
-      ))}
+      {groupFigures(figures).map((group, i) =>
+        group.length === 1 && group[0] !== undefined ? (
+          <Figure key={i} figure={group[0]} />
+        ) : (
+          <div key={i} className="figures__row">
+            {group.map((f, j) => (
+              <Figure key={j} figure={f} />
+            ))}
+          </div>
+        ),
+      )}
     </div>
   )
 }

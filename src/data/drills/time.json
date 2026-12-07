@@ -1,0 +1,126 @@
+[
+  {
+    "id": "drill_011",
+    "titleJa": "時刻",
+    "introJa": "「〜時」は固有数詞（한・두・세…）、「〜分」は漢数詞（십・이십・삼십…）で言います。30分は 반（半）とも言います。午前は 오전、午後は 오후 です。",
+    "questionCount": 10,
+    "items": [
+      {
+        "id": "dq_179",
+        "korean": "한 시",
+        "pronunciation": "ハン シ",
+        "japanese": "1時"
+      },
+      {
+        "id": "dq_180",
+        "korean": "두 시",
+        "pronunciation": "トゥ シ",
+        "japanese": "2時"
+      },
+      {
+        "id": "dq_181",
+        "korean": "세 시",
+        "pronunciation": "セ シ",
+        "japanese": "3時"
+      },
+      {
+        "id": "dq_182",
+        "korean": "네 시",
+        "pronunciation": "ネ シ",
+        "japanese": "4時"
+      },
+      {
+        "id": "dq_183",
+        "korean": "다섯 시",
+        "pronunciation": "タソッ シ",
+        "japanese": "5時"
+      },
+      {
+        "id": "dq_184",
+        "korean": "여섯 시",
+        "pronunciation": "ヨソッ シ",
+        "japanese": "6時"
+      },
+      {
+        "id": "dq_185",
+        "korean": "일곱 시",
+        "pronunciation": "イルゴプ シ",
+        "japanese": "7時"
+      },
+      {
+        "id": "dq_186",
+        "korean": "여덟 시",
+        "pronunciation": "ヨドル ッシ",
+        "japanese": "8時"
+      },
+      {
+        "id": "dq_187",
+        "korean": "아홉 시",
+        "pronunciation": "アホプ シ",
+        "japanese": "9時"
+      },
+      {
+        "id": "dq_188",
+        "korean": "열 시",
+        "pronunciation": "ヨル ッシ",
+        "japanese": "10時"
+      },
+      {
+        "id": "dq_189",
+        "korean": "열한 시",
+        "pronunciation": "ヨラン シ",
+        "japanese": "11時"
+      },
+      {
+        "id": "dq_190",
+        "korean": "열두 시",
+        "pronunciation": "ヨルットゥ シ",
+        "japanese": "12時"
+      },
+      {
+        "id": "dq_191",
+        "korean": "십 분",
+        "pronunciation": "シプ プン",
+        "japanese": "10分"
+      },
+      {
+        "id": "dq_192",
+        "korean": "이십 분",
+        "pronunciation": "イシプ プン",
+        "japanese": "20分"
+      },
+      {
+        "id": "dq_193",
+        "korean": "삼십 분",
+        "pronunciation": "サムシプ プン",
+        "japanese": "30分"
+      },
+      {
+        "id": "dq_194",
+        "korean": "반",
+        "pronunciation": "パン",
+        "japanese": "半（30分）"
+      },
+      {
+        "id": "dq_195",
+        "korean": "오전",
+        "pronunciation": "オジョン",
+        "japanese": "午前"
+      },
+      {
+        "id": "dq_196",
+        "korean": "오후",
+        "pronunciation": "オフ",
+        "japanese": "午後"
+      },
+      {
+        "id": "dq_197",
+        "korean": "몇 시예요?",
+        "pronunciation": "ミョッ シエヨ",
+        "japanese": "何時ですか？"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章で足すテーマ（計画 5-2）。つまずきリスト G09。여덟 시・열 시 は [여덜씨]・[열씨]、열두 は [열뚜] と濃い音で読むので、ッ を入れた／ChatGPT の確認で、여덟 시〔ヨドル ッシ〕・열 시〔ヨル ッシ〕・열두 시〔ヨルットゥ シ〕は正しいとされた／確認：ChatGPT（2026-12-07）"
+  }
+]

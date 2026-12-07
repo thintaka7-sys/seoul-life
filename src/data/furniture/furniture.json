@@ -341,5 +341,31 @@
     "vocab": "vocab_189",
     "reviewed": true,
     "notes": "教材側で作成（2026-12-06）。第7章で足す家具（Phase 5 の計画 5-3）。韓国語の名前は vocab_189（항아리）。絵は fur_jar・room_jar（ART_GUIDE 4-8）。出るタイミング：event_027（市場で食べたあと）を終えてからカタログに並ぶ（afterEvent）。値段・レベルは場所5のほかの家具（80〜150、Lv.1〜4）に合わせて、少し上にした／確認：ChatGPT（2026-12-06）"
+  },
+  {
+    "id": "furniture_029",
+    "nameJa": "カレンダー",
+    "slot": "wall_left",
+    "price": 130,
+    "level": 7,
+    "milestone": null,
+    "afterEvent": "event_032",
+    "image": "calendar",
+    "vocab": "vocab_208",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章で足す家具（Phase 5 の計画 5-3）。韓国語の名前は vocab_208（달력）。絵は fur_calendar・room_calendar（ART_GUIDE 4-8「第8章の家具」。日付のマスは空白で、1つだけ赤い丸。日曜の列は赤、土曜の列は青）。出るタイミング：event_032（先生のふり返りの最後「カレンダーに丸をつけたいな」）を終えてから。値段・レベルは場所1のほかの家具（80〜150、Lv.1〜4）に合わせて、少し上にした／確認：ChatGPT（2026-12-07）"
+  },
+  {
+    "id": "furniture_030",
+    "nameJa": "ござ（ピクニックのマット）",
+    "slot": "rug",
+    "price": 200,
+    "level": 7,
+    "milestone": null,
+    "afterEvent": "event_031",
+    "image": "picnic_mat",
+    "vocab": "vocab_209",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-06）。第8章で足す家具（Phase 5 の計画 5-3）。韓国語の名前は vocab_209（돗자리）。絵は fur_picnic_mat・room_picnic_mat（ART_GUIDE 4-8「第8章の家具」。1回目は日本の畳のように見えたので、韓国の花ござ〔화문석〕らしく、ふちの布をなくし、真ん中と四すみに花の模様を織り込んだ形に作り直した。2026-12-07）。出るタイミング：event_031（ジフンが漢江のピクニックをすすめたあと）を終えてから。値段・レベルは場所6のほかのラグ（120〜180、Lv.2〜4）に合わせて、少し上にした／確認：ChatGPT（2026-12-07）"
   }
 ]

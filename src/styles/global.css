@@ -3301,6 +3301,82 @@ h2.step-heading {
   font-size: 0.85rem;
 }
 
+/* 時計の図（figures の clock。区切り5）。文字盤・数字・針は画面の作りで描く。続いた時計は横に並べる */
+.figures__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(116px, 100%), 1fr));
+  gap: 10px;
+}
+
+.figure--clock {
+  justify-items: center;
+  text-align: center;
+  align-content: start;
+}
+
+.figure--clock p {
+  margin: 0;
+}
+
+/* 時刻の韓国語は途中で折り返さない（狭いときは、読み上げのボタンを次の行に送る） */
+.figure--clock .compare__word {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.figure--clock .compare__word > span {
+  white-space: nowrap;
+}
+
+.clock {
+  display: block;
+  width: 100%;
+  max-width: 170px;
+  height: auto;
+}
+
+.clock__face {
+  fill: #fffdf7;
+  stroke: #5b4636;
+  stroke-width: 4;
+}
+
+.clock__tick {
+  stroke: #9a8a7c;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.clock__tick--hour {
+  stroke: #5b4636;
+  stroke-width: 3;
+}
+
+.clock__number {
+  fill: var(--color-text);
+  font-size: 19px;
+  font-weight: 700;
+  font-family: system-ui, sans-serif;
+}
+
+.clock__hand {
+  stroke-linecap: round;
+}
+
+.clock__hand--hour {
+  stroke: #2e2a25;
+  stroke-width: 8;
+}
+
+.clock__hand--minute {
+  stroke: var(--color-primary);
+  stroke-width: 4.5;
+}
+
+.clock__pin {
+  fill: #2e2a25;
+}
+
 /* ---------- Phase 3：メニュー・読み物・注文（GAME_SPEC 4-4・4-7） ---------- */
 
 /* メニュー：文字だけのメニュー（메뉴판）と、絵つきのショーケース（쇼케이스）。GAME_SPEC 4-4（v2.9） */
@@ -3521,8 +3597,35 @@ h2.step-heading {
   border-color: #eadf8f;
 }
 
+/* メッセージ（区切り5 の計画 Q1 の A）：スマホのメッセージアプリのように、各行を受け取った1通の吹き出しにする */
 .reading--message {
-  background: #eef4fb;
+  background: #dfe7ef;
+  border-color: #c8d4e0;
+}
+
+.reading--message .reading__lines {
+  gap: 8px;
+}
+
+.reading--message .reading__line {
+  position: relative;
+  justify-self: start;
+  max-width: 88%;
+  margin-left: 8px;
+  padding: 6px 12px;
+  border-radius: 4px 16px 16px 16px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+}
+
+/* 吹き出しのしっぽ（左上） */
+.reading--message .reading__line::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -8px;
+  border-top: 10px solid #ffffff;
+  border-left: 9px solid transparent;
 }
 
 .reading--notice {
