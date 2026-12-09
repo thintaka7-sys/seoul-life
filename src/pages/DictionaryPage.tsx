@@ -129,7 +129,7 @@ export function DictionaryList() {
 export function DictionaryPage() {
   const { dispatch } = useGame()
   return (
-    <ScreenLayout title="単語図鑑" footer={<Button onClick={() => dispatch({ type: 'closeDictionary' })}>閉じる</Button>}>
+    <ScreenLayout title="単語図鑑" back={{ label: '閉じる', onClick: () => dispatch({ type: 'closeDictionary' }) }} footer={<Button onClick={() => dispatch({ type: 'closeDictionary' })}>閉じる</Button>}>
       <DictionaryList />
     </ScreenLayout>
   )

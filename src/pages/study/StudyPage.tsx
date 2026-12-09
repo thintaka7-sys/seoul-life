@@ -17,7 +17,7 @@ export function StudyPage() {
   const reviewToday = state.save === null ? 0 : todaysReview(state.save.learning.review, localDate(nowIso()), content.balance.review, reviewable(speech.state === 'available')).length
 
   return (
-    <ScreenLayout eyebrow="学習" title="勉強する" footer={<Button onClick={() => dispatch({ type: 'closeStudyScene' })}>戻る</Button>}>
+    <ScreenLayout eyebrow="学習" title="勉強する" back={{ onClick: () => dispatch({ type: 'closeStudyScene' }) }} footer={<Button onClick={() => dispatch({ type: 'closeStudyScene' })}>戻る</Button>}>
       <Hud />
       <div className="panel actions">
         <Button variant="primary" onClick={() => dispatch({ type: 'openReview' })}>

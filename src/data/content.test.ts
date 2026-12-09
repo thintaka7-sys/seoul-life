@@ -112,13 +112,22 @@ describe('教材の件数（第9章まで）', () => {
   })
 
   it('第9章で足したもの：薬局（繁華街）・薬剤師・場面の背景 subway と downtown・効果音 subway・図の絵 body の絵と音がある', () => {
-    expect(findLocation('pharmacy')).toMatchObject({ nameJa: '薬局', district: 'downtown', bgm: 'bookstore' })
-    expect(findLocation('pharmacy')?.staff).toBeUndefined()
-    expect(findCharacter('pharmacist')).toEqual({ id: 'pharmacist', roleJa: '薬剤師' })
+    expect(findLocation('pharmacy')).toMatchObject({ nameJa: '薬局', district: 'downtown', bgm: 'bookstore', staff: 'pharmacist' })
     for (const key of ['pharmacy', 'subway', 'downtown']) expect(assets.backgrounds[key], key).toBeDefined()
     expect(assets.figures['body']).toBeDefined()
     expect(audioAssets.sfx.subway).toBeDefined()
     expect(content.events.find((e) => e.id === 'event_034')?.unlocks).toEqual(['pharmacy'])
+  })
+
+  it('第9章の直し（GAME_SPEC v2.19）：薬剤師 오윤재 に名前と立ち絵（3つの表情）、体のドリルの図1は顔のアップの絵 face', () => {
+    const pharmacist = findCharacter('pharmacist')
+    expect(pharmacist?.name).toEqual({ korean: '오윤재', pronunciation: 'オユンジェ', reviewed: true })
+    expect(pharmacist?.themeColor).toBe('#4A4E55')
+    expect(figureOf(pharmacist)).toBe('portrait')
+    expect(Object.keys(assets.characters['pharmacist'] ?? {}).sort()).toEqual(['normal', 'smile', 'troubled'])
+    expect(assets.figures['face']).toBeDefined()
+    const drill = content.drills.find((d) => d.id === 'drill_012')
+    expect(drill?.figures?.map((f) => (f.type === 'image' ? f.image : f.type))).toEqual(['face', 'body'])
   })
 })
 
@@ -354,15 +363,17 @@ describe('施設の画面に立つ人（区切り4 のあとの直し）', () =>
       event_029: 'friend',
       event_030: 'friend',
       event_031: 'friend',
-      // 第9章：市場の前の駅の出口（downtown）から市場（market）に戻ってハナと話す。駅で話す通行人・薬局の薬剤師は名札だけなので立たない
+      // 第9章：市場の前の駅の出口（downtown）から市場（market）に戻ってハナと話す。駅で話す通行人は名札だけなので立たない
       event_034: 'friend',
+      // 薬局の薬剤師（2026-12-09 に名前と立ち絵を付けた）
+      event_035: 'pharmacist',
     }
     for (const e of content.events) expect(at(e.location, e.id), e.id).toBe(expected[e.id] ?? null)
   })
 
   it('次のイベントがその施設にないとき（ほかの施設が次・全部終えた）は、働いている人', () => {
     const staff = Object.fromEntries(content.locations.map((l) => [l.id, at(l.id, undefined)]))
-    expect(staff).toEqual({ home: null, cafe: 'cafe_staff', convenience_store: 'store_clerk', bookstore: 'bookstore_clerk', park: null, station: null, market: 'market_vendor', pharmacy: null })
+    expect(staff).toEqual({ home: null, cafe: 'cafe_staff', convenience_store: 'store_clerk', bookstore: 'bookstore_clerk', park: null, station: null, market: 'market_vendor', pharmacy: 'pharmacist' })
   })
 
   it('名札だけの人物は、名前のない人物。放送は声だけ', () => {
@@ -372,7 +383,6 @@ describe('施設の画面に立つ人（区切り4 のあとの直し）', () =>
       ['airport_staff', 'silhouette'],
       ['announcement', 'none'],
       ['passerby', 'silhouette'],
-      ['pharmacist', 'silhouette'],
     ])
     expect(content.characters.find((c) => c.id === 'announcement')?.roleJa).toBe('放送')
   })

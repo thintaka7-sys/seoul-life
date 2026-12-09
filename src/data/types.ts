@@ -574,7 +574,7 @@ export const FIGURE_ARROWS = ['up', 'down', 'left', 'right'] as const
  * 図の絵のキー（docs/CONTENT_FORMAT.md 10-15）。口の形・息の出方は Gemini の絵（fig_mouth_sheet・fig_breath_sheet のマス）、
  * パッチムで止める位置（final_…）は画面の作りで描く図（components/figures/finalDiagram.ts）
  */
-export const FIGURE_IMAGES = ['mouth_eo', 'mouth_o', 'mouth_eu', 'mouth_u', 'breath_weak', 'breath_strong', 'final_back', 'final_tip', 'final_lips', 'body'] as const
+export const FIGURE_IMAGES = ['mouth_eo', 'mouth_o', 'mouth_eu', 'mouth_u', 'breath_weak', 'breath_strong', 'final_back', 'final_tip', 'final_lips', 'body', 'face'] as const
 
 /** 比べる図の1つ */
 export interface CompareItem {

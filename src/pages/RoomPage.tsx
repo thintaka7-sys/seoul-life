@@ -306,7 +306,7 @@ export function RoomPage() {
   }
 
   return (
-    <ScreenLayout eyebrow="自宅" title="部屋を飾る" footer={<Button onClick={() => dispatch({ type: 'closeStudyScene' })}>戻る</Button>}>
+    <ScreenLayout eyebrow="自宅" title="部屋を飾る" back={{ onClick: () => dispatch({ type: 'closeStudyScene' }) }} footer={<Button onClick={() => dispatch({ type: 'closeStudyScene' })}>戻る</Button>}>
       <p className="panel room-status">
         <span>Lv.{level}</span>
         <span>

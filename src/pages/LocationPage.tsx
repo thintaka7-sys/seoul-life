@@ -36,6 +36,7 @@ export function LocationPage({ locationId }: { locationId: string }) {
     <ScreenLayout
       eyebrow="施設"
       title={location?.nameJa ?? locationId}
+      back={{ label: 'マップへ', onClick: () => dispatch({ type: 'backToMap', now: nowIso() }) }}
       footer={
         <>
           <Button onClick={() => dispatch({ type: 'backToMap', now: nowIso() })}>外に出る（マップへ）</Button>

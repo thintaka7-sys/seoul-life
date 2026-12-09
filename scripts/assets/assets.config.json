@@ -114,6 +114,15 @@
         "smile",
         "troubled"
       ]
+    },
+    {
+      "id": "pharmacist",
+      "sheet": "char_pharmacist_sheet",
+      "expressions": [
+        "normal",
+        "smile",
+        "troubled"
+      ]
     }
   ],
   "backgrounds": [
@@ -290,7 +299,8 @@
     }
   ],
   "figures": [
-    { "id": "body", "file": "fig_body" }
+    { "id": "body", "file": "fig_body" },
+    { "id": "face", "file": "fig_face" }
   ],
   "maps": [
     { "id": "town", "file": "map_town.png" },

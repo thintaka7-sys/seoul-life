@@ -8,7 +8,7 @@ import { content } from '../../data'
 export function HangulListPage() {
   const { state, dispatch } = useGame()
   return (
-    <ScreenLayout eyebrow="勉強する" title="ハングル" footer={<Button onClick={() => dispatch({ type: 'closeStudyScene' })}>戻る</Button>}>
+    <ScreenLayout eyebrow="勉強する" title="ハングル" back={{ onClick: () => dispatch({ type: 'closeStudyScene' }) }} footer={<Button onClick={() => dispatch({ type: 'closeStudyScene' })}>戻る</Button>}>
       <p className="panel-text">おすすめは上から順番です。読める文字があれば、どのレッスンから始めてもかまいません。</p>
       <ol className="lesson-list">
         {content.hangulLessons.map((lesson) => {

@@ -95,6 +95,13 @@
   },
   {
     "id": "pharmacist",
-    "roleJa": "薬剤師"
+    "roleJa": "薬剤師",
+    "name": {
+      "korean": "오윤재",
+      "pronunciation": "オユンジェ",
+      "reviewed": true
+    },
+    "profileJa": "30代後半。繁華街の小さな薬局の薬剤師。おだやかで、説明がていねい。少し心配性で、お客の体調をよく気にかける。",
+    "themeColor": "#4A4E55"
   }
 ]

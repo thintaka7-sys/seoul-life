@@ -13,7 +13,7 @@ export function DrillsPage() {
   const noHangul = save !== null && Object.keys(save.learning.hangul).length === 0 && content.hangulLessons.length > 0
 
   return (
-    <ScreenLayout eyebrow="勉強する" title="ドリル・テスト" footer={<Button onClick={() => dispatch({ type: 'closeStudyScene' })}>戻る</Button>}>
+    <ScreenLayout eyebrow="勉強する" title="ドリル・テスト" back={{ onClick: () => dispatch({ type: 'closeStudyScene' }) }} footer={<Button onClick={() => dispatch({ type: 'closeStudyScene' })}>戻る</Button>}>
       {noHangul && <Notice>ハングルがまだ読めないときは、先に「ハングル」のレッスンから始めるのがおすすめです。</Notice>}
       <section className="panel" aria-labelledby="drills-heading">
         <h2 id="drills-heading" className="step-heading">基礎ドリル</h2>

@@ -2,6 +2,7 @@
 // - タイトル：マップの絵を背景に敷く／マップ画面とそこから開いた設定：敷かない（GAME_SPEC 6-1）
 // - 施設とそこから開いた設定：施設の背景
 // - 図鑑の「学んだ単語：n / n 語」が板に載っている（QA_REPORT BUG-001）
+// - 画面の上の「戻る」：自宅の画面（← マップへ）と、自宅から開く一覧の画面にあり、押すと戻る。答えている途中の画面にはない
 // - 検索サイトに載せない指定（robots の noindex）がある
 // 使い方: node scripts/e2e/screens.mjs <URL>
 
@@ -73,6 +74,69 @@ for (const [w, h, m] of [
   check(`${w} 図鑑画面：「学んだ単語」を板に載せる（BUG-001）`, dc.bg !== 'rgba(0, 0, 0, 0)' && dc.pad === '14px' && dc.text.includes(`${vocabIds.length} / ${vocabIds.length}`), JSON.stringify(dc))
   await layoutCheck(`${w} 図鑑`)
   await view(`${w}-dictionary`)
+
+  // --- 画面の上の「戻る」（2026-12-09。自宅の画面と、自宅から開く一覧の画面。答えている途中の画面には出さない） ---
+  const topBack = () =>
+    evaluate(`(() => {
+      const b = document.querySelector('.screen__header .screen__back'); const t = document.querySelector('.screen__title')
+      if (!b) return null
+      const r = b.getBoundingClientRect()
+      return { text: b.textContent.trim(), h: Math.round(r.height), w: Math.round(r.width), above: r.bottom <= t.getBoundingClientRect().top + 1 }
+    })()`)
+  const pressTopBack = async () => {
+    await evaluate(`document.querySelector('.screen__header .screen__back').click()`)
+    await sleep(300)
+  }
+  const topBackOk = (tb, label) => tb !== null && tb.text === `← ${label}` && tb.h >= 44 && tb.w >= 44 && tb.above
+  let tb = await topBack()
+  check(`${w} 図鑑：上に「← 閉じる」（44px 以上・題の上）`, topBackOk(tb, '閉じる'), JSON.stringify(tb))
+  await pressTopBack()
+  check(`${w} 図鑑の上の「閉じる」で自宅に戻る`, (await heading()) === '自宅')
+  tb = await topBack()
+  check(`${w} 自宅：上に「← マップへ」（44px 以上・題の上）`, topBackOk(tb, 'マップへ'), JSON.stringify(tb))
+  await view(`${w}-back-home`)
+  for (const [button, title] of [
+    ['勉強する（復習・練習・ハングル）', '勉強する'],
+    ['部屋を飾る（家具）', '部屋を飾る'],
+    ['スタンプカード', 'スタンプカード'],
+    ['実績', '実績'],
+    ['おはなしのアルバム', 'おはなしのアルバム'],
+  ]) {
+    await click(button)
+    await sleep(300)
+    tb = await topBack()
+    check(`${w} ${title}：上に「← 戻る」（44px 以上・題の上）`, (await heading()) === title && topBackOk(tb, '戻る'), JSON.stringify(tb))
+    if (title === '部屋を飾る') await view(`${w}-back-room`)
+    await pressTopBack()
+    check(`${w} ${title}の上の「戻る」で自宅に戻る`, (await heading()) === '自宅')
+  }
+  await click('勉強する（復習・練習・ハングル）')
+  await sleep(300)
+  for (const [button, title] of [
+    ['会話をもう一度', '会話をもう一度'],
+    ['ドリル・テスト', 'ドリル・テスト'],
+    ['聞き分け', '聞き分け'],
+    ['ハングル（', 'ハングル'],
+  ]) {
+    await click(button, { exact: button !== 'ハングル（' })
+    await sleep(300)
+    tb = await topBack()
+    check(`${w} ${title}の一覧：上に「← 戻る」`, (await heading()) === title && topBackOk(tb, '戻る'), JSON.stringify(tb))
+    await pressTopBack()
+    check(`${w} ${title}の一覧の上の「戻る」で「勉強する」に戻る`, (await heading()) === '勉強する')
+  }
+  // 答えている途中の画面（ドリル）には出さない
+  await click('ドリル・テスト')
+  await sleep(300)
+  await evaluate(`document.querySelector('.lesson-item').click()`)
+  await sleep(300)
+  check(`${w} ドリルの画面（答えている途中）：上の「戻る」は出さない`, (await topBack()) === null, await heading())
+  // 自宅の上の「マップへ」でマップへ
+  await freshStart({ save: dictSave })
+  await click('つづきから')
+  await sleep(300)
+  await pressTopBack()
+  check(`${w} 自宅の上の「マップへ」でマップに出る`, (await heading()) === '街のマップ')
 }
 
 const robots = await evaluate(`document.querySelector('meta[name="robots"]')?.getAttribute('content') ?? ''`)

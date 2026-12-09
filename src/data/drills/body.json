@@ -105,36 +105,36 @@
     "figures": [
       {
         "type": "image",
-        "image": "body",
+        "image": "face",
         "captionJa": "顔：머리（頭）・눈（目）・코（鼻）・입（口）・귀（耳）",
         "labels": [
           {
-            "x": 35,
-            "y": 16,
+            "x": 22.5,
+            "y": 30,
             "textJa": "머리",
             "arrow": "right"
           },
           {
-            "x": 53,
-            "y": 17,
+            "x": 59,
+            "y": 49,
             "textJa": "눈",
             "arrow": "down"
           },
           {
-            "x": 42,
-            "y": 27.5,
+            "x": 42.5,
+            "y": 69,
             "textJa": "코",
             "arrow": "right"
           },
           {
             "x": 50,
-            "y": 38,
+            "y": 85,
             "textJa": "입",
             "arrow": "up"
           },
           {
-            "x": 64.3,
-            "y": 26,
+            "x": 78.5,
+            "y": 63,
             "textJa": "귀",
             "arrow": "left"
           }

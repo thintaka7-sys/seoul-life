@@ -118,6 +118,23 @@
         "width": 716,
         "height": 1200
       }
+    },
+    "pharmacist": {
+      "normal": {
+        "src": "assets/char/pharmacist/normal.webp?v=ad1c8702a1",
+        "width": 619,
+        "height": 1200
+      },
+      "smile": {
+        "src": "assets/char/pharmacist/smile.webp?v=e9b688fc99",
+        "width": 619,
+        "height": 1200
+      },
+      "troubled": {
+        "src": "assets/char/pharmacist/troubled.webp?v=b9e7803ebd",
+        "width": 619,
+        "height": 1200
+      }
     }
   },
   "backgrounds": {
@@ -465,6 +482,11 @@
       "src": "assets/fig/body.webp?v=c4939946d0",
       "width": 720,
       "height": 538
+    },
+    "face": {
+      "src": "assets/fig/face.webp?v=1ee1fbf00e",
+      "width": 720,
+      "height": 540
     }
   },
   "furniture": {

@@ -22,7 +22,7 @@ export function EarListPage() {
   }
 
   return (
-    <ScreenLayout eyebrow="勉強する" title="聞き分け" footer={<Button onClick={() => dispatch({ type: 'closeStudyScene' })}>戻る</Button>}>
+    <ScreenLayout eyebrow="勉強する" title="聞き分け" back={{ onClick: () => dispatch({ type: 'closeStudyScene' }) }} footer={<Button onClick={() => dispatch({ type: 'closeStudyScene' })}>戻る</Button>}>
       <section className="panel actions">
         <p className="panel-text">
           日本語にない、似た音を聞き分ける練習です。組の中の1つを読み上げるので、どれだったかを選びます。組を選ぶと、先に音を試しに聞けます。間違えた組は、明日の復習にもう一度出ます。

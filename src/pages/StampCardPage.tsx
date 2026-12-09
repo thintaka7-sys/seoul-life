@@ -35,7 +35,7 @@ export function StampCardPage() {
   const nextMilestone = content.balance.stampMilestones.find((m) => rewards[String(m.days)] === undefined && stamps.size < m.days)
 
   return (
-    <ScreenLayout eyebrow="自宅" title="スタンプカード" footer={<Button onClick={close}>戻る</Button>}>
+    <ScreenLayout eyebrow="自宅" title="スタンプカード" back={{ onClick: close }} footer={<Button onClick={close}>戻る</Button>}>
       <section className="panel">
         <p className={stamps.has(today) ? 'correct' : undefined}>{stamps.has(today) ? '今日のスタンプを押しました！' : '今日のスタンプはまだです。'}</p>
         <ul className="info-list">

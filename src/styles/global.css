@@ -111,6 +111,14 @@ code {
   padding-top: 8px;
 }
 
+/* 画面の上の「戻る」（下までスクロールしなくても戻れるように。下のボタンも残す） */
+.screen__back {
+  display: block;
+  margin-bottom: 6px;
+  padding: 6px 14px;
+  font-size: 0.9rem;
+}
+
 .screen__eyebrow {
   margin: 0;
   font-size: 0.85rem;

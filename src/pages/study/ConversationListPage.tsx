@@ -13,7 +13,7 @@ export function ConversationListPage() {
   const chapters = [...new Set(entries.map((e) => e.event.chapter))].sort((a, b) => a - b)
 
   return (
-    <ScreenLayout eyebrow="勉強する" title="会話をもう一度" footer={<Button onClick={() => dispatch({ type: 'closeStudyScene' })}>戻る</Button>}>
+    <ScreenLayout eyebrow="勉強する" title="会話をもう一度" back={{ onClick: () => dispatch({ type: 'closeStudyScene' }) }} footer={<Button onClick={() => dispatch({ type: 'closeStudyScene' })}>戻る</Button>}>
       <p className="panel-text">
         物語で終えた会話を、もう一度遊べます。答えた問題は記録して、復習と章末テストの条件に数えます。経験値は、初めて正解した問題だけに付きます。
       </p>

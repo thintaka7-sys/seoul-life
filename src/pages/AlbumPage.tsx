@@ -11,7 +11,7 @@ export function AlbumPage() {
   const chapters = [...new Set(stories.map((s) => s.chapter))].sort((a, b) => a - b)
 
   return (
-    <ScreenLayout title="おはなしのアルバム" footer={<Button onClick={() => dispatch({ type: 'closeStudyScene' })}>戻る</Button>}>
+    <ScreenLayout title="おはなしのアルバム" back={{ onClick: () => dispatch({ type: 'closeStudyScene' }) }} footer={<Button onClick={() => dispatch({ type: 'closeStudyScene' })}>戻る</Button>}>
       {stories.length === 0 ? (
         <p className="panel-text">まだ見たおはなしはありません。物語を進めると、ここに増えていきます。</p>
       ) : (

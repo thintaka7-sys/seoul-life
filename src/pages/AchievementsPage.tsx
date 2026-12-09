@@ -22,7 +22,7 @@ export function AchievementsPage() {
   const done = content.achievements.filter((a) => save.achievements[a.id] !== undefined).length
 
   return (
-    <ScreenLayout eyebrow="自宅" title="実績" footer={<Button onClick={() => dispatch({ type: 'closeStudyScene' })}>戻る</Button>}>
+    <ScreenLayout eyebrow="自宅" title="実績" back={{ onClick: () => dispatch({ type: 'closeStudyScene' }) }} footer={<Button onClick={() => dispatch({ type: 'closeStudyScene' })}>戻る</Button>}>
       <section className="panel">
         <p>
           達成した実績：<strong>{done}</strong> / {content.achievements.length}
