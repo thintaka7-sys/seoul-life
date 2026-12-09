@@ -44,8 +44,12 @@ export interface ChoiceOption {
 export type QuestionBody =
   /** 選ぶ。answers のどれかを選べば正解 */
   | { type: 'choose'; options: ChoiceOption[]; answers: string[] }
-  /** 札を並べ替える。joiner で札をつなげたものが answer になれば正解 */
-  | { type: 'arrange'; tiles: string[]; joiner: '' | ' '; answer: string }
+  /**
+   * 札を並べ替える。joiner で札をつなげたものが accepted のどれかになれば正解。
+   * answer は例文の並び（間違えたときに見せる。accepted の先頭）。
+   * accepted には、例文の別表記のうち、同じ札を並べ替えただけのものも入る（語順を変えても正しい文）
+   */
+  | { type: 'arrange'; tiles: string[]; joiner: '' | ' '; answer: string; accepted: string[] }
   /** 韓国語を書く。rejectDigits なら、数字で書いた答えを正解にしない（数字の読み方を書く問題） */
   | { type: 'write'; answers: string[]; rejectDigits: boolean }
   /** 数字（算用数字）を書く */
@@ -135,14 +139,35 @@ function jaOption(text: string): ChoiceOption {
   return { text, reading: null, lang: 'ja' }
 }
 
-/** 並べ替えた札が、元の順のままにならないようにする（並べ替えても同じなら null） */
-function shuffledTiles(tiles: readonly string[], random: Random): string[] | null {
-  const original = tiles.join('\u0000')
+/**
+ * 並べ替えた札が、正解の並び（accepted。札の配列。省略すると元の順だけ）のどれにもならないようにする
+ * （はじめから解けた状態で出さないため。並べ替えても正解の並びにしかならなければ null）
+ */
+function shuffledTiles(tiles: readonly string[], random: Random, accepted: readonly (readonly string[])[] = [tiles]): string[] | null {
+  const solved = new Set(accepted.map((a) => a.join('\u0000')))
   for (let i = 0; i < 6; i++) {
     const t = shuffle(tiles, random)
-    if (t.join('\u0000') !== original) return t
+    if (!solved.has(t.join('\u0000'))) return t
   }
   return null
+}
+
+/**
+ * 語の並べ替えで正解にする並び：例文の札の並びと、例文の別表記のうち、同じ札（同じ語を同じ数だけ）を並べ替えただけのもの。
+ * 韓国語は語順がわりと自由なため（토요일에 시장역에서 만나요 と 시장역에서 토요일에 만나요）。
+ * 中身が違う別表記（持っていない札がいるもの）は入れない（書く問題の正解にだけなる）
+ */
+export function acceptedWordOrders(tiles: readonly string[], alternatives: readonly string[]): string[][] {
+  const bag = (words: readonly string[]) => [...words].sort().join('\u0000')
+  const same = bag(tiles)
+  const orders: string[][] = [[...tiles]]
+  for (const alt of alternatives) {
+    const words = normalizeAnswer(alt).split(' ')
+    if (bag(words) !== same) continue
+    if (orders.some((o) => o.join('\u0000') === words.join('\u0000'))) continue
+    orders.push(words)
+  }
+  return orders
 }
 
 function pick<T>(items: readonly T[], random: Random): T | undefined {
@@ -209,7 +234,7 @@ export function wordQuestions(v: Vocab, pool: readonly Vocab[], options: Questio
   const tiles = syllableTiles(v.korean)
   const shuffled = tiles === null ? null : shuffledTiles(tiles, random)
   if (tiles !== null && shuffled !== null) {
-    questions.push({ ...base, form: 'arrange', heading: '文字を並べて、言葉を作ってください', prompt: { kind: 'japanese', text: v.japanese, hint: null }, body: { type: 'arrange', tiles: shuffled, joiner: '', answer: tiles.join('') } })
+    questions.push({ ...base, form: 'arrange', heading: '文字を並べて、言葉を作ってください', prompt: { kind: 'japanese', text: v.japanese, hint: null }, body: { type: 'arrange', tiles: shuffled, joiner: '', answer: tiles.join(''), accepted: [tiles.join('')] } })
   }
   const split = v.example === undefined ? null : splitOnce(v.example, v.korean)
   if (split !== null && wrongWords.length > 0) {
@@ -250,9 +275,11 @@ export function grammarQuestions(g: Grammar, options: QuestionOptions): Practice
       result.push({ ...base, form: 'grammarBlank', heading: '（　）に入るものを選んでください', prompt: { kind: 'blank', ...split, japanese: ex.japanese }, body: { type: 'choose', options: opts, answers: [ex.blank] } })
     }
     const tiles = wordTiles(ex.korean)
-    const shuffled = tiles === null ? null : shuffledTiles(tiles, random)
+    const orders = tiles === null ? [] : acceptedWordOrders(tiles, ex.alternatives ?? [])
+    const shuffled = tiles === null ? null : shuffledTiles(tiles, random, orders)
     if (tiles !== null && shuffled !== null) {
-      result.push({ ...base, form: 'grammarArrange', heading: '語を並べて、文を作ってください', prompt: { kind: 'japanese', text: ex.japanese, hint }, body: { type: 'arrange', tiles: shuffled, joiner: ' ', answer: tiles.join(' ') } })
+      const accepted = orders.map((o) => o.join(' '))
+      result.push({ ...base, form: 'grammarArrange', heading: '語を並べて、文を作ってください', prompt: { kind: 'japanese', text: ex.japanese, hint }, body: { type: 'arrange', tiles: shuffled, joiner: ' ', answer: tiles.join(' '), accepted } })
     }
     result.push({ ...base, form: 'grammarWrite', heading: '韓国語で書いてみましょう', prompt: { kind: 'japanese', text: ex.japanese, hint }, body: { type: 'write', answers: [ex.korean, ...(ex.alternatives ?? [])], rejectDigits: false } })
     return result

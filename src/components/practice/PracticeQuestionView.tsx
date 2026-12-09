@@ -286,8 +286,8 @@ function PracticeFeedback({
   const body = q.body
   const written = body.type === 'write' || body.type === 'arrange' || body.type === 'number'
   const answers = body.type === 'write' ? body.answers : body.type === 'arrange' ? [body.answer] : body.type === 'number' ? [body.digits] : []
-  // 書いて正解したが、模範解答と違う形（別解）なら「模範解答」として添える
-  const alternative = result.correct && body.type === 'write' && isAlternative(result.matched, q.model.korean)
+  // 書いて（並べて）正解したが、模範解答と違う形（別解・別の語順）なら「模範解答」として添える
+  const alternative = result.correct && (body.type === 'write' || body.type === 'arrange') && isAlternative(result.matched, q.model.korean)
   const chosenKorean = body.type === 'choose' && body.options.find((o) => o.text === selected)?.lang === 'ko' ? selected : null
   return (
     <div className="practice-feedback" aria-live="polite">

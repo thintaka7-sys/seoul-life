@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Conversation, DrillItem, Grammar, Vocab } from '../../data/types'
 import { judgePractice, normalizeDigits } from './judge'
-import { buildQuestions, createPracticeIndex, drillQuestions, grammarQuestions, turnQuestions, wordQuestions, type PracticeQuestion } from './questions'
+import { acceptedWordOrders, buildQuestions, createPracticeIndex, drillQuestions, grammarQuestions, turnQuestions, wordQuestions, type PracticeQuestion } from './questions'
 import { answerRound, correctCount, isFinished, isRetry, missedQuestions, nextQuestion, startRound } from './round'
 
 function seeded(seed: number) {
@@ -139,6 +139,63 @@ describe('文法の問題', () => {
     expect(judgePractice(arrange, '물 좀 주세요').correct).toBe(true)
     const noBlank = { ...grammar, examples: grammar.examples.map(({ blank: _b, blankWrong: _w, ...ex }) => ex) }
     expect(forms(grammarQuestions(noBlank, { audio: false, random: seeded(1) }))).toEqual(['grammarArrange', 'grammarWrite'])
+  })
+
+  describe('語の並べ替えの正解（例文の別表記）', () => {
+    const meet: Grammar = {
+      ...grammar,
+      id: 'grammar_017',
+      examples: [
+        {
+          korean: '토요일에 시장역에서 만나요.',
+          pronunciation: 'トヨイレ シジャンニョゲソ マンナヨ',
+          japanese: '土曜日に、シジャン駅で会いましょう。',
+          // 1つ目：語順だけ違う（同じ札）。2つ目：まだ持っていない札（2시에）がいる。3つ目：句読点だけ違う同じ並び
+          alternatives: ['시장역에서 토요일에 만나요.', '토요일 2시에 시장역에서 만나요.', '토요일에 시장역에서 만나요!'],
+        },
+      ],
+    }
+    const arrangeOf = (seed: number): PracticeQuestion => {
+      const q = grammarQuestions(meet, { audio: false, random: seeded(seed) }).find((x) => x.form === 'grammarArrange')
+      if (q === undefined || q.body.type !== 'arrange') throw new Error('並べ替えがない')
+      return q
+    }
+
+    it('語順だけ違う別表記は正解に入る。答えた並びを matched で返す', () => {
+      const q = arrangeOf(1)
+      if (q.body.type !== 'arrange') throw new Error('並べ替えがない')
+      expect(q.body.answer).toBe('토요일에 시장역에서 만나요')
+      expect(q.body.accepted).toEqual(['토요일에 시장역에서 만나요', '시장역에서 토요일에 만나요'])
+      expect(judgePractice(q, '토요일에 시장역에서 만나요')).toEqual({ correct: true, spacing: false, matched: '토요일에 시장역에서 만나요' })
+      expect(judgePractice(q, '시장역에서 토요일에 만나요')).toEqual({ correct: true, spacing: false, matched: '시장역에서 토요일에 만나요' })
+      expect(judgePractice(q, '만나요 토요일에 시장역에서').correct).toBe(false)
+    })
+
+    it('まだ持っていない札がいる別表記は、並べ替えの正解に入らない（書く問題の正解にはなる）', () => {
+      const q = arrangeOf(1)
+      if (q.body.type !== 'arrange') throw new Error('並べ替えがない')
+      expect([...q.body.tiles].sort()).toEqual(['만나요', '시장역에서', '토요일에'])
+      expect(q.body.accepted).not.toContain('토요일 2시에 시장역에서 만나요')
+      expect(judgePractice(q, '토요일 2시에 시장역에서 만나요').correct).toBe(false)
+      const write = grammarQuestions(meet, { audio: false, random: seeded(1) }).find((x) => x.form === 'grammarWrite')
+      expect(write !== undefined && judgePractice(write, '토요일 2시에 시장역에서 만나요.').correct).toBe(true)
+    })
+
+    it('はじめに出す札の並びは、正解のどの並びとも違う', () => {
+      for (let seed = 1; seed <= 40; seed++) {
+        const q = arrangeOf(seed)
+        if (q.body.type !== 'arrange') throw new Error('並べ替えがない')
+        expect(q.body.accepted).not.toContain(q.body.tiles.join(' '))
+      }
+    })
+
+    it('acceptedWordOrders：同じ札の並びだけを、重ねずに足す', () => {
+      expect(acceptedWordOrders(['a', 'b', 'c'], ['b a c', 'b a c.', 'a b c', 'a b', 'a b c d', 'c a a'])).toEqual([
+        ['a', 'b', 'c'],
+        ['b', 'a', 'c'],
+      ])
+      expect(acceptedWordOrders(['a', 'b'], [])).toEqual([['a', 'b']])
+    })
   })
 })
 

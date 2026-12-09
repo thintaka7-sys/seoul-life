@@ -40,8 +40,11 @@ export function judgePractice(q: PracticeQuestion, given: string): PracticeResul
   switch (body.type) {
     case 'choose':
       return body.answers.includes(given) ? { correct: true, spacing: false, matched: given } : { correct: false, digits: false }
-    case 'arrange':
-      return normalizeAnswer(given) === normalizeAnswer(body.answer) ? { correct: true, spacing: false, matched: body.answer } : { correct: false, digits: false }
+    case 'arrange': {
+      // 例文の並びのほか、語順だけを変えた別表記の並びも正解にする
+      const matched = body.accepted.find((a) => normalizeAnswer(a) === normalizeAnswer(given))
+      return matched === undefined ? { correct: false, digits: false } : { correct: true, spacing: false, matched }
+    }
     case 'write': {
       // 数字の読み方を書く問題では、数字（3500 など）で書いた答えを正解にしない
       if (body.rejectDigits && hasDigits(given)) return { correct: false, digits: true }

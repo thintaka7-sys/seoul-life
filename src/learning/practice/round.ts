@@ -62,8 +62,15 @@ function reshuffle(q: PracticeQuestion, random: Random): PracticeQuestion {
   switch (q.body.type) {
     case 'choose':
       return { ...q, body: { ...q.body, options: shuffle(q.body.options, random) } }
-    case 'arrange':
-      return { ...q, body: { ...q.body, tiles: shuffle(q.body.tiles, random) } }
+    case 'arrange': {
+      // 正解の並び（語順を変えた別表記も）のままで出さない。何度混ぜても正解の並びなら、前の並びのまま
+      const { tiles, joiner, accepted } = q.body
+      for (let i = 0; i < 6; i++) {
+        const t = shuffle(tiles, random)
+        if (!accepted.includes(t.join(joiner))) return { ...q, body: { ...q.body, tiles: t } }
+      }
+      return q
+    }
     case 'write':
     case 'number':
       return q
