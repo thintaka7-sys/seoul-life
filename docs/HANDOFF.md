@@ -3,8 +3,9 @@
 新しいチャットの Claude Code が、これを読めば続きから作業できるようにするためのメモです。
 仕様書（GAME_SPEC.md）・CLAUDE.md・docs/CONTENT_FORMAT.md に書いてあることは繰り返しません。それらに書いていない約束事、判断の理由、手順、注意点をまとめます。
 
-- 最終更新：2026-12-03（Phase 5 の途中。iPhone での音の確認を追記。Phase 5 の内容は Phase 5 の完了時に書く）
+- 最終更新：2026-12-09（**Phase 5 の途中の引き継ぎ**。区切り6 まで。チャットを移るための例外として、人間の指示で Phase の途中に更新した）
 - 更新のきまり：Phase が完了したら（人間の承認後）、このファイルを更新してコミットする（CLAUDE.md）
+- **新しいチャットで最初に読むところ**：1章（今の状態）→ 5章（Phase 5 の進み具合と、区切り7 で最初にやること）→ 2章の「Phase 5 で決めたこと」→ 3章の「区切りの進め方（Phase 5）」
 
 ---
 
@@ -13,20 +14,21 @@
 | 項目 | 内容 |
 |---|---|
 | 完了した Phase | Phase 0、1、1.5、2（2026-11-20 承認）、2.5（2026-11-21）、2.6（2026-11-22）、3（2026-11-25 承認）、4（2026-11-30 承認。Antigravity の検証（2026-11-26）は合格・不具合なし。そのあと人間が iPhone で家具の見え方などを確かめ、直した） |
-| 次の Phase | Phase 5「第4章〜第10章と街の拡張」。**計画を出し、承認されてから実装する**（5章） |
+| 今の Phase | **Phase 5「第4章〜第10章と街の拡張」の途中**。計画は 2026-12-01 に承認済み。区切り1〜6（第4〜9章）を入れて公開した。残りは **区切り7（第10章「韓国での日常」）** と **区切り8（Antigravity の検証）**。詳しくは5章 |
 | 公開URL | https://thintaka7-sys.github.io/seoul-life/ （main に push すると GitHub Actions が検査・ビルド・公開する）。検索サイトには載せない（2章） |
-| 最新のコミット | このメモを更新したコミット（`git log -1` で確認） |
-| 画面に出しているバージョン | 「開発版（Phase 4）」（`src/app/gameInfo.ts` の `BUILD_LABEL`。**Phase ごとに変える。忘れると不具合として報告される**（BUG-006）） |
-| 単体テスト | 55ファイル・855件（すべて成功） |
-| ブラウザでの確認 | `scripts/e2e/` の10本（3章）。chapters 269件・phase3 112件・silent-mode 45件・phase2 91件・phase25 254件・phase26 108件・phase4 182件・screens 23件・old-saves 22件、すべて成功。pwa-update は2つの build を渡す（85c28e8 以降の版からなら 18件）（2026-11-30。phase25・phase26 は出る問題の形が毎回変わるので件数が少し動く）（各スクリプトの件数は `scripts/e2e/README.md`） |
-| QA_REPORT.md | BUG-001〜010 すべて再検証OK。Phase 4 は Antigravity の検証（2026-11-26）で合格・不具合なし。それより後の直し（家具の作り方の変更・カタログの並び・新しい版の切り替え）は、人間が iPhone で確かめた |
-| セーブデータ | **v7**（`seoul-life:save`。v6 に、コイン・知らせ済みのレベル `stats.coins`・`stats.levelShown`、実績 `achievements`、自宅 `home.owned`・`home.placement`、スタンプの節目 `daily.rewards` を追加。`src/storage/saveData.ts` の `SaveDataV7`）。設定は **v7**（`seoul-life:settings`。v7 で最後に書き出した日時 `lastExportAt`） |
+| 最新のコミット | このメモを更新したコミット（`git log -1` で確認）。その前の作業のコミットは 03ca64e（区切り6：第9章）と e583957（並べ替えの複数の正解） |
+| 画面に出しているバージョン | 「開発版（Phase 5）」（`src/app/gameInfo.ts` の `BUILD_LABEL`。**Phase ごとに変える。忘れると不具合として報告される**（BUG-006）） |
+| 仕様書 | GAME_SPEC.md **v2.19**（2026-12-09。薬剤師に名前と立ち絵、体のドリルの顔の図。まだゲームには入れていない。5章） |
+| 単体テスト | 64ファイル・970件（すべて成功。2026-12-09） |
+| ブラウザでの確認 | `scripts/e2e/` の11本（3章）。2026-12-09 の結果：chapters 297・phase2 91・phase3 114・phase25 251・phase26 100・phase4 196・screens 23・silent-mode 48・old-saves 23・playthrough（--from 1、2つの幅）980、すべて成功。公開URLでも playthrough --from 8 で 290・chapters 297。pwa-update は2つの build を渡す（16件。85c28e8 以降の版からなら 18件）。phase25・phase26 は出る問題の形が毎回変わるので件数が少し動く。各スクリプトの件数は `scripts/e2e/README.md` |
+| QA_REPORT.md | BUG-001〜010 すべて再検証OK。Phase 4 は Antigravity の検証（2026-11-26）で合格・不具合なし。Phase 5 の検証はまだ（区切り8） |
+| セーブデータ | **v8**（`seoul-life:save`。v7 に、読んだ絵本の記録 `progress.booksRead` を追加（Phase 5 の第6章）。`src/storage/saveData.ts` の `SaveDataV8`）。設定は **v7**（`seoul-life:settings`。v7 で最後に書き出した日時 `lastExportAt`）。Phase 5 で形式を変えたのは v8 の1回だけ |
 
 **中身（第1〜3章）**
 - 章：`src/data/chapters/chapters.json`（第1章「韓国に到着」・第2章「自己紹介」・第3章「初めてのカフェ」）
 - イベント（`src/data/events/ch01〜03.json`。並びは 2章「章立てと教材の置き方」）
 - 教材（すべて reviewed: true）：単語63語、文法6、会話7、おはなし9、コラム3、読み物1（reading_001）、メニュー1（menu_001）、注文1（order_001）、聞き取りの文13（day1 の10問＋ch03 の3問）、章末テスト3（test_001〜003）、基礎ドリル6テーマ（basics.json の4つ＋calendar.json の「月と日にち」「先週・今月・来年」）、ハングルのレッスン12本、聞き分けの組15組
-- 人物：7人（主人公の家の近所の住人・店員・友人 윤하나・先生 정민호・運転手・空港の係員・館内放送。立ち絵のない人は名札だけ）
+- 人物：7人（主人公の家の近所の住人・店員・友人 윤하나・先生 정민호・運転手・空港の係員・放送（2026-12-09 に名札を「館内放送」から変えた）。立ち絵のない人は名札だけ）
 - 施設：自宅・カフェ（カフェは event_009 で開く）。マップにはほかの施設もあるが、まだ開かない
 - 画像：立ち絵（住人・店員・友人・先生）、背景（自宅・カフェ・玄関・空港・タクシーの中・家の前の道）、街のマップ、メニューの品物の絵、説明の図の絵（`public/assets/`）
 - 音：BGM 6曲（title・home・map・cafe・story・study）、場面の効果音6つ（`public/audio/`。素材の一覧は docs/SOUND_GUIDE.md）
@@ -35,6 +37,22 @@
 - 家具21点（`src/data/furniture/furniture.json`。部屋の6か所に3〜4点ずつ。うち4点はスタンプの節目（7・30・50・100個）でもらう物）。家具の韓国語の名前は単語の教材（`src/data/vocabulary/home.json`）
 - 実績22個（`src/data/achievements/achievements.json`）。レベル・経験値・コイン・スタンプの節目の数値は `src/data/game/balance.json`
 - 画像：新しい部屋（`bg_home_room`）と、引っ越したばかりの部屋（`home_moving`。event_001 を終えるまで）、家具を描き込んだ部屋の絵から切り出した家具（`assets/room/`）、家具だけの小さな絵（`assets/fur/`）、アプリのアイコン（`npm run icons`）
+
+**中身（Phase 5 の区切り1〜6 で足したもの。第4〜9章）**
+
+| 区切り | 章 | 施設（地区） | 人物 | 主な仕組み・絵・音 | コミット |
+|---|---|---|---|---|---|
+| 0 | — | — | — | 表示「開発版（Phase 5）」、`npm run content:status`、e2e `playthrough.mjs` | ca7c316 |
+| 1 | 第4章「コンビニで買い物」 event_012〜016 | コンビニ convenience_store（家の近く） | コンビニの店員 store_clerk 장서연（はじめ 장시우。2026-12-03 に女性に変えた） | 注文の `kind: "shop"`（「買う」）、効果音 door_chime・scanner・microwave（ゲームの中で作る）、品物の絵 menu_store_1・2、家具の afterEvent・giftEvent | 120df07・c11b5c3・6a639e1・4a6d33e・01baf91・8c19ce9 |
+| 2 | 第5章「友達ができた」 event_017〜020 | 公園 park（家の近く） | （ハナがタメ口に。犬のコン） | おはなしの一枚絵（`CgLayer`）、部屋の置き場所の印、効果音 birds・phone_message・dog、BGM convenience_store・park、アルバムの曲の決め方 | 3c1eb66・5ff8385・7dfd915 |
+| 3 | 第6章「街を散歩」 event_021〜024 | 本屋 bookstore・駅 station（家の近く） | 本屋の店員 bookstore_clerk（区切り4 で 서현우 と立ち絵）、通行人 passerby（名札だけ） | 絵本（books/。桃太郎 book_001）と絵本コーナー、セーブ v8、BGM bookstore・station・book、会話の選択肢の並べ替え | 157cb96・25a14dd |
+| 4 | 第7章「友達と食事」 event_025〜028 | 市場 market（**繁華街**） | 市場のおかみ market_vendor 강미옥 | 地区ごとのマップ（districts.json）、施設の staff、名札だけの人物の灰色の人影、家具の fill、効果音 sizzle（作った音）、BGM market | fde4703・629e2d6・743f034・1b6d793・4c2ba4d |
+| 5 | 第8章「休日の約束」 event_029〜032 | （カフェで相談） | — | 時計の図 `clock`、読み物の `style: "message"`、字母だけの語を読み上げない | 9c54516・a692f58 |
+| 6 | 第9章「困った出来事」 event_033〜036 | 薬局 pharmacy（繁華街。event_034 で開く） | 薬剤師 pharmacist（今は名札だけ）、放送 announcement（名札「放送」） | 場面の背景 subway・downtown、図の絵 body（1枚の絵の取り込み `figures`）、効果音 subway（作った音）、並べ替えの複数の正解 | e583957・03ca64e |
+
+- 教材の件数（2026-12-09。`src/data/content.test.ts` の「教材の件数（第9章まで）」で確かめている）：単語237・文法20・会話26・イベント35・おはなし29・読み物7・リスニング43・コラム9・基礎ドリル12テーマ・章末テスト9・家具32点（カタログ26・節目4・物語の中でもらう2（furniture_024 写真の額・furniture_031 クマのぬいぐるみ））・絵本1。すべて reviewed: true
+- 施設8（自宅・カフェ・コンビニ・本屋・公園・駅は「家の近く」、市場・薬局は「繁華街」）、地区2、人物12（名前と立ち絵があるのは 윤하나・이수진・정민호・한지훈・장서연・서현우・강미옥 の7人。名札だけは taxi_driver・airport_staff・passerby・pharmacist、声だけは announcement）
+- 確認状況の一覧は `npm run content:status`（`--strict` で reviewed: false があれば終了コード 1）
 
 ---
 
@@ -50,7 +68,7 @@
 - コミットは、このリポジトリだけの設定で user.name `thintaka7-sys`、メールは GitHub の noreply アドレス（`git config user.email` で確認）。本名・個人のメールアドレスをコミットや外部への送信に入れない。
 - コミットメッセージは日本語で、最後に `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` を付ける。
 - `gh` コマンドは入っていない。公開の完了は GitHub API（`https://api.github.com/repos/thintaka7-sys/seoul-life/actions/runs?per_page=1`）で確かめる。
-- GAME_SPEC.md・CONTENT_STYLE.md・つまずきリスト・ART_GUIDE・SOUND_GUIDE・PHASE3_MATERIALS_PLAN は、人間か教材担当が更新して届くことが多い。届いたらそのままコミットに含める（中身は書き換えない）。
+- GAME_SPEC.md・CONTENT_STYLE.md・つまずきリスト・ART_GUIDE・SOUND_GUIDE・PHASE3_MATERIALS_PLAN・PHASE5_MATERIALS_PLAN は、人間か教材担当が更新して届くことが多い。届いたらそのままコミットに含める（中身は書き換えない）。作業ツリーで変わっているのに指示がないときは、報告で「コミットしていない」と書き、人間に聞く（区切り6 の PHASE5_MATERIALS_PLAN は、そのあと人間の指示でコミットした）。
 
 ### 教材まわり
 - **日本語の文（案内文・目標・コラムの文・プロフィールなど）にはハングルを入れない。** 韓国語が必要なら教材として依頼する。検証（`japaneseText`）でもエラーにしている。
@@ -205,13 +223,63 @@
 - 確かめ方：`scripts/e2e/pwa-update.mjs`（前の版と新しい版の2つの build を、途中で入れ替える。使い方は `scripts/e2e/README.md`）と、`phase4.mjs` の PWA の部分（初めて開いたときに保存を始める時点・オフライン）。
 - 2026-11-30 より前の版（「更新する」の版）を開いたままの端末は、新しい版の Service Worker が受け持っても、ページは自分では読み直さない。一度、開き直してもらう。
 
+### Phase 5 で決めたこと（区切り1〜6）
+データの形は docs/CONTENT_FORMAT.md（冒頭に「Phase 5 の第N章での変更点」がある）、仕様は GAME_SPEC.md 18章の変更点（v2.11〜v2.19）にもある。ここには、判断の理由と、つまずきやすい点を書く。
+
+**地区とマップ（区切り4。GAME_SPEC 6-1・CONTENT_FORMAT 31章）**
+- 地区は `src/data/districts/districts.json`（家の近く town・繁華街 downtown）。施設は `locations.json` の `district` で地区に入る。地区のマップの絵は `manifest.json` の `maps`（地区ごと）。
+- 施設が開いた地区が2つ以上になったら、マップに「家の近く／繁華街」の切り替えを出す。マップを開いたときは、次のイベントの場所がある地区を出し、もう一方に目標があれば切り替えに「● 目標」を付ける（Q3 の A）。開いている間に手で切り替えたら、そのまま。
+- 繁華街の「地下鉄の駅（家の近くへ）」の出口（`exits`）で家の近くのマップへ。繁華街のマップの曲は家の近くと同じ map。
+- マップに札を出すのは施設として足した建物だけ（市場・出口・薬局）。屋台のテント（포장마차）は第10章で施設として足すときに、ID・名前・札（`mapArea`）を決める（区切り4 の Q1 の A）。`mapArea` は、マップの絵に目盛りを重ねた画面写真で建物に合わせた。
+
+**施設の画面に立つ人（区切り4 のあとの直し。GAME_SPEC 3-1 C）**
+- 施設の `staff`（そこで働いている人）：カフェ cafe_staff・コンビニ store_clerk・本屋 bookstore_clerk・市場 market_vendor。自宅・公園・駅・薬局はなし。staff になれるのは名前のある人物だけ（検証でエラー）。
+- 立つ人の決め方：次のイベントの最初の会話を施設の中で話す（その会話の前に `background` の段階がない）なら、その相手。ただし相手が名札だけの人物なら staff（Q1 の A）。そうでなければ staff。どちらもいなければ、だれも立たない（`personAtLocation`・`firstPartnerInside`）。
+- テストの表（`content.test.ts`）に、イベントごとの「立つ人」と施設ごとの staff がある。イベント・施設を足したら表にも足す。
+
+**名札だけの人物・声だけの人物（GAME_SPEC 2-3）**
+- 名前のない人物（taxi_driver・airport_staff・passerby・pharmacist）は、会話では顔文字のない灰色の人影で立ち、紹介カードを出さない（Q3 の A）。おはなしでは立ち絵を出さない（Q2 の B）。
+- 声だけの人物は `voiceOnly: true`（今は announcement だけ）。人影も出さず、名札だけ。名前のある人物には付けられない（検証でエラー）。
+- announcement の名札は **「放送」**（2026-12-09。空港の館内放送にも地下鉄の車内放送にも合うように「館内放送」から変えた。第1章の空港の画面でも自然なことを画面写真で確かめた）。
+- 立ち絵を作る予定で絵がまだない人物の仮の絵（顔文字つき）は、今のまま。
+- 薬剤師は v2.19 で名前と立ち絵を付けることになった（5章。まだ入れていない）。
+
+**家具（GAME_SPEC 6-3・CONTENT_FORMAT 29章）**
+- `afterEvent`：そのイベントを終えてから（レベルの条件と両方を満たして）カタログに並ぶ。`giftEvent`：買わずに、そのイベントを終えたときにもらう（もらう前もカタログに出さない。知らせは「🎁 家具「…」をもらいました」）。セーブデータの形は変えていない。
+- **透けの直し（`roomCut.items` の `fill`）**：家具の色が元の部屋と近い所は「変わっていない」とされ、穴・途切れになる（机のいす・灯ろうの支柱・クマの頭の右など）。`scripts/assets/assets.config.json` の `roomCut.items.<キー>.fill` に、部屋の絵に対する % の四角を書くと、その中は元の部屋と違う所を家具にし、すっかり収まる穴を埋める。脚の間など本当に向こうが見える所は残す。範囲は、部屋の絵に目盛りを重ねた拡大写真で決める（後ろの家具の線を入れないように）。
+- **場所の限界と重なり**：床の右手前（floor_right）の限界は y 60〜100%（2026-12-09 に 65 から広げた。クマの頭が y 61% まで来るため。私の判断で、報告済み）。窓のそば（window）の `overlaps: ["floor_right"]` で、2つの場所は重なってよい。重ねる順は balance.json の layer（floor_right 6 が window 3 より手前）。記録は PHASE4_HOME_PLAN 2-6。
+- 家具を足したら、`content.test.ts` の家具の件数・カタログの数・もらう家具の一覧・単語の数を直す。
+
+**図（GAME_SPEC 4-11・CONTENT_FORMAT 23章）**
+- 時計の図 `clock`（区切り5）：文字盤の数字・目盛り・針は画面の作りで描く（絵は使わない）。続いた時計は横に並べる。
+- 図の札 `labels`：`x`・`y` は絵の幅・高さに対する %（札の中心）。矢印の先は札の縁から 7px 先。**幅375と1280の両方で画面写真を撮り、矢印の先が部分を指すか確かめる**（絵の大きさは幅で変わるが札の大きさは同じなので、ずれ方が変わる）。値を直したら、報告に「元の値 → 直した値」を書く（教材側の下書きにも反映してもらうため。区切り6 の体の図で10個直した）。
+- 図の絵の取り込み：枠のあるマスを切り分ける絵は `cellSheets`、**枠のない1枚の絵は `figures`**（`{ "id": "body", "file": "fig_body" }`。`fig/<id>.webp` に、図の幅にそろえて縮める。区切り6 で足した）。図の絵のキーは `types.ts` の `FIGURE_IMAGES` と CONTENT_FORMAT 10-15 にも足す。
+
+**読み上げ・問題**
+- 字母だけの語（ㅋㅋㅋ・ㅎㅎ・ㅠㅠ）は読み上げのときだけ省く（字母の名前で読まれるため）。画面の文字はそのまま（区切り5 の Q2 の A。`src/audio/speechText.ts`）。
+- 読み物の `style: "message"`：本文の1文ずつを、受け取ったメッセージの吹き出し（左寄せの白）にする（区切り5 の Q1 の A）。送った人の名前と顔は、ハナ以外からメッセージが届く章を作るときに相談する。
+- 会話の選ぶ問題の選択肢は、会話を始めるときに往復ごとに1回だけ並べ替える（選び直す間・答え方を変えて戻ったときは同じ順）。選択の往復（decision）とおはなしの選択は書いた順のまま。記録は教材の `choices` の番号で持つ（GAME_SPEC v2.14 の 4-4）。
+- **並べ替え（語を並べて文を作る）の正解**：例文の `alternatives` のうち、同じ札を並べ替えただけのものも正解（`accepted`。`acceptedWordOrders`）。違う札がいる別表記は並べ替えでは正解にしない（書く問題では正解）。はじめの並びは、どの正解とも違う並び。別の語順で正解したら例文を「模範解答」と添える（e583957）。
+
+**おはなし・絵本**
+- おはなしの一枚絵（`CgLayer`）：背景の上に画面いっぱいに重ね、短いフェードで出し入れ。出している間は立ち絵・通話の枠を出さない。
+- アルバムで見返すおはなしの曲：おはなしの指定 → なければ、そのおはなしが入っているイベントの場所の曲（なければ map）→ どのイベントにも入っていなければ、開く前の画面の曲（GAME_SPEC v2.13 の 3-2・10-4。`src/app/bgmScene.ts`）。
+- 場面の背景（`SCENE_BACKGROUNDS`）は、イベントの `background` の段階と、おはなしの `scene` で切り替える。第9章で subway（地下鉄の車内）・downtown（繁華街の駅の出口）を足した。足し方は3章「背景IDの追加のしかた」。
+- 絵本（区切り3。CONTENT_FORMAT 30章）：イベントの段階 `book` で読む（1ページずつ、絵・読み上げ・単語のタップ・ページごとの訳・めくる音・BGM book）。初めて読み終えたときだけ経験値（`balance.json` の `xp.book`）。本屋の「絵本コーナー」で読み返せる。
+
+**音（docs/SOUND_GUIDE.md 4章）**
+- 場面の効果音は、まず CC0 の素材を探す（OpenGameArt。Freesound はログインが要るので使っていない）。合うものがなければ作る。作ったときは、作り方を SOUND_GUIDE と報告に書く。
+  - ゲームの中で作る音（`sceneSoundRecipes`。波形を先に作って鳴らす）：door_chime・scanner・microwave・birds・phone_message・dog
+  - 音のファイルを作る音（`scripts/audio/sizzle.ts`・`subway.ts` を `node` で動かすと `assets-inbox/audio/sfx/*.wav` ができ、`npm run audio` で MP3 にする）：sizzle（鉄板で焼く音。雨や砂嵐に聞こえないように）、subway（減速して止まる →「プシュー」→ 扉が開く、約3秒）。スペクトルの図で順番を確かめた。**聞こえ方は人間が iPhone で確かめる**（Claude Code は試聴できない）
+- 場所の曲：施設の `bgm`。薬局は静かな bookstore の曲を使い回している。曲のループの終わりは `audio.config.json` の `end`。
+
 ### 検証（QA_REPORT.md）の扱い
 - 人間が、Antigravity 向けの検証の依頼を Claude Code に送ったことがある（2026-11-22）。そのときは「Claude Code が実施」と明記して記録し、人間の意向でその記録を残した。Antigravity の記述は変えない。
 - Antigravity は、不具合の状態を移り変わりのまま2行で残す書き方（「修正済み（再検証待ち）」の下に「再検証OK」）をすることがある。そのまま取り込む。
 - Antigravity の Phase ごとの検証結果は、QA_REPORT.md の後ろに「Phase n 検証結果」として届く。届いたらそのままコミットに含める。
 
 ### 技術
-- 追加したパッケージ：es-hangul（ハングルの組み立て、Phase 1）、sharp（画像の加工。開発用のみ、Phase 1.5）、vite-plugin-pwa（PWA。開発用のみ、Phase 4）。ほかは追加していない（音声認識の型は `src/audio/recognition.ts` で自前で定義）。追加するときは必ず確認を取る。BGM の加工の ffmpeg はパッケージではなく、PC に入っているものを使う。
+- 追加したパッケージ：es-hangul（ハングルの組み立て、Phase 1）、sharp（画像の加工。開発用のみ、Phase 1.5）、vite-plugin-pwa（PWA。開発用のみ、Phase 4）。ほかは追加していない（音声認識の型は `src/audio/recognition.ts` で自前で定義。Phase 5 でも足していない）。追加するときは必ず確認を取る。BGM の加工の ffmpeg はパッケージではなく、PC に入っているものを使う。
 - ハングルの音節の分解・組み立ては `src/learning/hangul/jamo.ts`。小テストとリスニングの問題は乱数を引数で受け取り、テストでは種を固定する。
 - lint は oxlint（`--deny-warnings`）。`src/game`・`src/learning`・`src/data`・`src/storage` から画面（components・pages・app）を読み込むと lint でエラーになる。
 - TypeScript 7 は `noUncheckedIndexedAccess` あり。`scripts/` は Node 24 で `.ts` を直接動かす（import には `.ts` の拡張子を付ける）。
@@ -222,6 +290,21 @@
 ---
 
 ## 3. 作業の手順と注意点
+
+### 区切りの進め方（Phase 5）
+1. 教材担当が `content-inbox/phase5-chN/` に、`src/data/` と同じフォルダの形で教材を置く（ChatGPT の確認済み・reviewed: true）。人間が依頼文（ファイルの一覧・件数・新しく要るもの・遊び通して確かめること）を送ってくる。直しは `phase5-chN-fix` のような別のフォルダで届く。
+2. **計画**を出す（作る物・作らない物・変えるファイル・テスト・Q1, Q2…の不明点と推奨案）。承認の返事が来るまで `src/` を変えない。
+3. 計画の前に、**別の worktree で先に検証する**（教材を src に入れて validate・typecheck・test を流し、足りない登録（施設・人物・背景・図・効果音のID など）を洗い出して計画に書くため）。作業ツリーの src は承認まで変えない。手順：
+   - `git worktree add <スクラッチの場所>/wt HEAD`
+   - `node_modules` はつなぐ：`cmd //c mklink /J <wt>\node_modules <本体>\node_modules`
+   - 教材を `<wt>/src/data/` に写して `npx tsc -b`・`npx vitest run` を流す
+   - **片づけるときは、先につなぎを外す**（`cmd //c rmdir <wt>\node_modules`）。そのあと `git worktree remove --force <wt>`。外さずに消すと、本体の node_modules の中身まで消えるおそれがある
+4. 承認後に**実装**：教材をそのまま置き換え・追加する（**中身は変えない**。直したほうがよい点は報告して教材担当に戻す。例外は人間が認めたもの（図の札の x・y など）で、直した値を報告する）。絵・音を取り込み、テストの件数・表を直し、CONTENT_FORMAT など文書を直す。
+5. typecheck・lint・test・build と e2e（chapters・phase2・phase3・phase25・phase26・phase4・screens・silent-mode・old-saves・playthrough）を流し、コミット → push → 公開URLでも playthrough と chapters を流す。
+6. **報告**（日本語。CLAUDE.md の書式）。コミットの番号・変えたファイル・テストの件数（途中の NG と直したことも）・画面写真の場所（`e2e-output/` の下）・人間が iPhone で確かめる手順を入れる。
+- コミットメッセージには、どのフォルダから組み込んだか（例：「content-inbox/phase5-ch9、reviewed: true」）を書く。
+- **コミットしないもの**：`docs/MATERIALS_HANDOFF.md`（PCのフォルダの場所などが載っている）・`content-inbox/`・`content-drafts/`・`assets-inbox/seoul-life - ショートカット.lnk`。この4つは `.git/info/exclude`（この PC だけの除外。リポジトリには入らない）に書いてあるので、`git status` には出ない。content-inbox の中のフォルダは削除しない（開発者が手で消す）。
+- 画面写真は、e2e の `--shots` か、その場で書く小さなスクリプト（`scripts/e2e/browser.mjs` の部品を使う）で撮る。区切り6 では、部屋の家具の組み合わせ（ラグ4種×窓のそば7種など）・図の札・名札の写真を撮った。スクリプトはスクラッチの場所に置いたので、リポジトリには残っていない。
 
 ### 画像の取り込み（`npm run assets`）
 1. 人間が `assets-inbox/` に PNG か JPEG を置く（ファイル名は docs/ART_GUIDE.md の5章）。同じ名前が複数あれば新しいほうを使う。
@@ -249,6 +332,12 @@
 
 ### 音の取り込み（`npm run audio`）
 - 元の音を `assets-inbox/audio/` に置き、`scripts/audio/audio.config.json` に書いて `npm run audio`。`public/audio/` に MP3、`src/data/assets/audio.json` に一覧ができる。素材の名前・入手先・ライセンスは docs/SOUND_GUIDE.md の一覧に足す。
+- 場面の効果音のIDを足すときは、`src/data/types.ts` の `SCENE_SOUNDS` と CONTENT_FORMAT 10-11 の表にも足す（足さないとテストが失敗する）。作った音（sizzle・subway）は、2章「Phase 5 で決めたこと」の「音」。
+
+### 人物・施設・図の絵のIDを足すとき（Phase 5）
+- 施設：`locations.json`（`district`・`mapArea`・`bgm`・あれば `staff`）、背景 `bg_<施設ID>`、CONTENT_FORMAT 10-3 の表、`content.test.ts` の staff の表と地区の一覧。開くイベントの `unlocks`。
+- 人物：`characters.json`（名前のない人物は `roleJa` だけ。声だけなら `voiceOnly: true`）、CONTENT_FORMAT 10-4 の表、`content.test.ts` の名札だけの人物の一覧。立ち絵は `assets.config.json` の `characters`（表情を横に並べた1枚。人物の間に緑のすき間）。
+- 図の絵：`FIGURE_IMAGES`（types.ts）、CONTENT_FORMAT 10-15、`assets.config.json` の `cellSheets` か `figures`（2章「図」）。
 
 ### 背景IDの追加のしかた
 - **施設の背景**（例：コンビニ）：`assets.config.json` の `backgrounds` に `{ "id": "convenience_store", "file": "bg_convenience_store.png" }` を足して `npm run assets`。IDは施設IDと同じにする。
@@ -269,7 +358,14 @@
 
 ### ブラウザでの確認（`scripts/e2e/`）
 - 使い方と各スクリプトの中身・件数は `scripts/e2e/README.md`。`npm run build` → `npm run preview` → `node scripts/e2e/chapters.mjs http://localhost:4173/seoul-life/`。公開URLでも同じように動かせる。
-- 10本：chapters（第1〜3章を通して遊ぶ。旧 first-day）・phase3（読み物・注文・図・形が変わる言葉など）・phase4（書き出し・読み込み・PWA・成長・部屋を飾る）・pwa-update（新しい版への切り替え。2つの build を渡す）・silent-mode（マナーモード・マイク・`?debug=audio`）・phase2・phase25・phase26・screens・old-saves、と共通の部品 browser.mjs・practice-answers.mjs・staticServer.mjs（pwa-update が使う）。
+- 11本：chapters（第1〜3章を通して遊ぶ。旧 first-day）・**playthrough（Phase 5。教材のイベントに沿って章を通して遊ぶ）**・phase3（読み物・注文・図・形が変わる言葉など）・phase4（書き出し・読み込み・PWA・成長・部屋を飾る）・pwa-update（新しい版への切り替え。2つの build を渡す）・silent-mode（マナーモード・マイク・`?debug=audio`）・phase2・phase25・phase26・screens・old-saves、と共通の部品 browser.mjs・practice-answers.mjs・staticServer.mjs（pwa-update が使う）。
+- **playthrough.mjs の使い方**：`node scripts/e2e/playthrough.mjs <URL> --from 9 --width both`。
+  - `--from N`：N が2以上なら、その前の章のイベントを終えたセーブデータから始める。`--from 1` は、はじめから（第9章までで 980件。30分ほどかかる）。`--to N` で終わりの章、`--width 375|1280|both`。
+  - 新しい章を入れたときは `--from <その章>`（第9章で 184件）と、ときどき `--from 1` を流す。公開URLでは `--from <前の章>` で2章分を流している。
+  - `--shots`：段階ごとの最初の画面を `e2e-output/playthrough/` に撮る（章の見た目の確認用）。`--ios`：偽の audioSession と本物のマウス操作で iPhone の音の扱いをまねる。
+  - 教材のデータから期待する値を読むので、章を足すだけで動く。新しい仕組み（場面の背景・名札・効果音・図など）を足したときは、確かめを書き足す。
+  - **効果音のファイルの確かめ**：おはなしの場面の効果音のうち音のファイルがあるもの（subway など）は、読み込んだことを performance の記録で確かめる。(1) 止まった音の出口は、スクリプトの `click()` ではブラウザが動かさないので、そのおはなしの最初の「次へ」を本物のマウス操作（CDP の `Input.dispatchMouseEvent`）で押す。(2) 記録は初期値の 250件であふれ、ページの読み込み直しで消えるので、記録の上限を広げ（`performance.setResourceTimingBufferSize`）、段階を進めるたびに読み込んだ音を集めておく。区切り6 で、この2つが原因で `--from 1` だけ NG になった（ゲームの不具合ではない）。
+- e2e をまとめて流すときは、`npm run build` → `npx vite preview --port 4173 --strictPort` を裏で動かし、スクリプトを順に流して結果をファイルに書く（30〜40分）。終わったら preview を止める。
 - pwa-update の前の版の build は `git worktree add <場所> <前のコミット>` で取り出して作る（README）。Windows の Node 24 の `fs.cpSync` は、日本語を含む場所で落ちる（終了コードだけ残る）ことがあったので、e2e では使わない。
 - ヘッドレスの Edge（なければ Chrome）を使う。追加のパッケージは不要。
 - **ヘッドレスでは音が聞けず、韓国語の音声もない**。読み上げ・音声認識・`navigator.audioSession` は偽物を入れて流れを確かめる（phase2・phase26・silent-mode）。実際の音・認識のよさ・マナーモードの効き方は、報告で「未確認」に入れる。
@@ -303,7 +399,7 @@
 | 課題 | 今の動き | いつ決めるか |
 |---|---|---|
 | 初めて開いたときの表示の速さ | ゲーム本体（約850KB。圧縮前）を一度に読む。画面ごとに分けて必要な分だけ読む変更は、今は入れない（2026-11-30 の人間の判断） | 必要になったら人間が依頼する |
-| 家具・アイテムの種類 | アイテムは家具だけ（部屋の6か所）。衣装・小物は作っていない（GAME_SPEC 7-3・15章） | Phase 5 の計画（「家具・アイテムの追加」） |
+| 家具・アイテムの種類 | アイテムは家具だけ（部屋の6か所）。Phase 5 でも、章ごとに家具を2点ずつ足している（PHASE5_MATERIALS_PLAN の家具の表）。衣装・小物は作っていない（GAME_SPEC 7-3・15章） | 人間が依頼したら |
 | 飛行機の音 | 使える素材がなく、空港のおはなしでは鳴らさない | 素材が見つかったら |
 | ページを開いた最初からマナーモードで鳴る件（2026-11-25） | 再現せず。起動時の処理は変えていない | また起きたら `?debug=audio` の記録をもらって決める |
 | 書く問題の違う文字の印の細かさ | 音節ごと | 困るという声があれば、字母ごとの印を提案する |
@@ -313,20 +409,44 @@
 | 途中まで進めたセーブデータの扱い | 教材が差し替わると、途中のイベントは「同じ番号の段階」から再開する（範囲外なら最後の段階） | 教材の差し替えで困ったら提案する（セーブデータに教材の版を持たせる案。形式の変更なので要確認） |
 | カフェの背景のコーヒーミルの模様 | 文字のように見える模様がある（Antigravity の検証では「文字状の破綻なし」） | 画像を作り直すときに一緒に直す |
 | 主人公の名前をハングルで書くおまけ | 作らない（GAME_SPEC 15章の候補） | 将来 |
+| e2e phase3 で、形の問題の「初めて正解した記録」が1件欠けた（2026-12-09、1度だけ。同時に「answered 19」） | 流し直すと3回とも通った（114/114）。記録の付け方（最新のセーブデータに足していく作り）は読んで確かめたが、原因は分かっていない。e2e の待ち方の問題と見ている | また起きたら、その回の出た問題と記録を残して調べる |
+| e2e で、ボタンの 44px の確かめが1度だけ落ちた（event_001 の会話、幅1280、`--from 1` の長い回） | 出入りの動きの途中で測ったと見ている。流し直すと出ない | また起きたら、測る前の待ち方を見直す |
+| クマのぬいぐるみの頭の右の縁に、冷蔵庫の線がごく細く切り出されて残っている | 部屋の同じ線の上に重なるので、組み合わせの写真では見えない | 気になると言われたら fill か絵の作り直し |
+| クマのぬいぐるみの大きさ | 目安の範囲より大きい（取り込みの知らせ）。床の右手前の限界を y 60% に広げて取り込んだ | iPhone で不自然なら、絵を作り直す |
+| 体の図の札の位置（幅1280） | 幅375で矢印が部分を指すように合わせ、1280 でも外れないように少し動かした。1280 では矢印の先の位置が少し違う | v2.19 で顔の図（fig_face）に変わるので、そのときに両方の幅で見直す |
+| 繁華街の札のない建物 | 屋台のテントなどは絵のまま（札なし） | 第10章で 포장마차 を施設として足すとき |
 
 ほかに覚えておくこと：
 - Phase 2〜2.6 の確認で、人間がスマホ実機で、読み上げ・聞き分け・小テスト・マイク・ホーム画面からの起動（ブックマークとして）・効果音・キーボードなどを確かめた（2026-11-20〜22）。
 - Phase 3 の確認で、人間が iPhone（Safari）で次を確かめた（2026-11-23〜25）：おはなしと先生の通話の枠、BGM と場面の効果音、マナーモード（読み上げの間・開き直したとき・マイクを使った後の設定オン）、マイクを使った後にオレンジの点が消えること、カフェの注文、メニューの見せ方と読み物の問題。
 - Phase 4 の確認で、人間が iPhone（Safari）で次を確かめた（2026-11-29〜30）：部屋の家具の見え方（光・向き・影・重なり・ラグの下）と重さ、自宅とおはなしの背景の家具、場所の枠、カタログ・持ち物の小さな絵と1行の並び（文字を大きくしたときも）、試しに置いてみる、書き出し・読み込みで家具が戻ること、作り直した本棚・木の引き出し、何も押さずに新しい版に切り替わり「新しい版に切り替えました」が出ること。
+- Phase 5 の途中で、開発者が iPhone で次を確かめた：効果音が鳴ること（波形で鳴らす直しの後。2026-12-03）、一枚絵・部屋の置き場所の印など 5ff8385 の改善（アルバムの曲だけ直した）、第6・7章（焼く音 sizzle・市場の曲は OK。施設の画面の人・名札だけの人物の見た目・家具の透けを直した。2026-12-06）、机の脚の透け（直した）、第9章の体の図（顔が小さい → v2.19 で顔の図に変える）。
+- **Phase 5 で、iPhone での確認の結果をまだ受け取っていないもの**：机の脚・いすの背もたれの直し（4c2ba4d）のあと、アルバムで見返すおはなしの曲（7dfd915）、第8章（時計の図・メッセージの吹き出し・カレンダーとござ）、第9章（効果音 subway の聞こえ方・名札「放送」・車内と出口の背景・薬局・クマのぬいぐるみと薬箱・並べ替えの別の語順）。区切り6 の報告に、確かめる手順を書いた。
 - 未確認のまま：「動きを減らす」がオンの端末での演出の初期値、音声認識のないブラウザ（Firefox など）でマイクと「話す」が出ないこと（単体テストだけ）、Android の実機（ホーム画面への追加を含む）、iPhone 実機での `?debug=audio` の欄の見え方、iPhone でホーム画面に追加したアプリとして起動したときの新しい版の切り替え。
 
 ---
 
-## 5. 次の Phase（Phase 5：第4章〜第10章と街の拡張）について
+## 5. 今の Phase（Phase 5：第4章〜第10章と街の拡張）について
 
-- 人間から「Phase 5 の計画を出す」指示が来た（2026-11-30）。**計画を承認されるまで実装しない。**
-- GAME_SPEC 12章の Phase 5：1章ずつ「教材の用意 → 確認 → 実装 → 検証」を繰り返す。第4〜10章、施設（市場・屋台・居酒屋・地下鉄・病院など。6-1）・キャラクター・会話イベント・おはなし・読み物、マップの解放（地区ごとのマップ）、基礎ドリルのテーマ、本屋の絵本コーナー（4-7）、家具・アイテムの追加。完了条件は「10章分のストーリーを通して遊べる」「ゲームに入っている教材がすべて reviewed: true」。
-- 気をつけること：
-  - 章の中身は5章、施設は 6-1・6-2、ハナのタメ口への切り替え（第5章ごろ）は 2-3。
-  - 新しい教材の種類（絵本など）やマップの形を変えるときは、教材データの構造の変更なので確認を取る。
-  - 画面の表示「開発版（Phase 5）」に変える（BUG-006）。
+- 計画は 2026-12-01 に承認済み。教材の計画は docs/PHASE5_MATERIALS_PLAN.md（教材担当が作成・更新。章ごとの施設・人物・文法・ドリル・家具の表と、第10章の流れの案がある）。
+- GAME_SPEC 12章の Phase 5：1章ずつ「教材の用意 → 確認 → 実装 → 検証」を繰り返す。完了条件は「10章分のストーリーを通して遊べる」「ゲームに入っている教材がすべて reviewed: true」。
+- 区切りの番号：0（準備）・1（第4章）・2（第5章）・3（第6章）・4（第7章）・5（第8章）・6（第9章）は終わった（1章の表）。**残りは区切り7（第10章）と区切り8（Antigravity の検証）。**
+- 区切り8：Antigravity 向けの検証の手順は、区切り8 でまとめて作る（人間の指示）。Critical・High の不具合がなくなり、人間が承認したら Phase 5 の完了。そのとき、このメモを Phase 5 の完了の形に書き直す。
+
+### 区切り7 の前に届いているもの（まだ取り込んでいない。人間の指示を待つ）
+2026-12-09 の区切り6 のあとに、教材担当・開発者から次が届いている。取り込みの依頼が来たら（区切り7 と一緒になるかもしれない）、計画に入れる。
+- **GAME_SPEC v2.19・ART_GUIDE 3-11**（このメモと一緒にコミット済み）：薬剤師 pharmacist に名前 오윤재（オユンジェ）と立ち絵を付ける（開発者の希望。第10章にも出す。テーマカラー #4A4E55）。体の部位のドリルの顔の図を、全身の絵から顔のアップの絵（`fig_face`）に変える（開発者の iPhone の確認で顔が小さかったため）。
+- `content-inbox/phase5-ch9-fix/`：`characters/characters.json`（pharmacist に `name`・`profileJa`・`themeColor`）と `drills/body.json`（顔の図の `image` を `face` に、札の x・y を顔の絵に合わせた値に）。
+- `assets-inbox/`：`char_pharmacist_base.jpe`・`char_pharmacist_sheet.jpe`（表情3つ：通常・笑顔・心配そう）、`fig_face.jpe`（1822×1366。枠のない1枚の絵なので `figures` で取り込む）。
+- 入れるときに直すもの：pharmacist は名札だけの人物でなくなるので、`content.test.ts` の名札だけの人物の一覧、CONTENT_FORMAT 10-4、施設の画面に立つ人の表（薬局に staff を付けるかは人間に聞く）、`FIGURE_IMAGES` と CONTENT_FORMAT 10-15 に face。顔の図の札は、幅375・1280の画面写真で矢印の先を確かめる。
+
+### 区切り7（第10章「韓国での日常」）の予定（PHASE5_MATERIALS_PLAN より。教材が届いたら依頼文に従う）
+- 繁華街の 포장마차（屋台のテント）を施設として足す（ID・名前・マップの札は第10章で決める）。ハナとのお祝い（おはなし＋自由会話）のあと開く。
+- 文法は過去の形。家具は 花びん（窓のそば）・屏風（床の左手前）の予定。
+- 薬剤師 오윤재 をもう一度出す案がある（場面は第10章の教材で決める）。
+- 第10章を入れたら、`playthrough --from 1` で第1〜10章を通して遊べることを確かめる（完了条件）。`npm run content:status -- --strict` で reviewed: false が0件であることも確かめる。
+
+### 気をつけること
+- 章の中身は GAME_SPEC 5章、施設は 6-1・6-2、人物は 2-3。
+- 新しい教材の種類・データの形を変えるときは、教材データの構造の変更なので確認を取る（Phase 5 では books/・districts/・`clock`・`style: "message"`・家具の afterEvent・giftEvent・`voiceOnly`・`staff` を、確認を取ってから足した）。
+- セーブデータの形を変えるときも確認を取る（Phase 5 では v8 の1回だけ）。
