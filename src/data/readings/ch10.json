@@ -1,0 +1,209 @@
+[
+  {
+    "id": "reading_008",
+    "chapter": 10,
+    "titleJa": "ハナからのメッセージ（次の日）",
+    "style": "message",
+    "lines": [
+      {
+        "korean": "어제 정말 재미있었어!",
+        "pronunciation": "オジェ ジョンマル ジェミイッソッソ",
+        "japanese": "昨日は本当に楽しかった！",
+        "glosses": [
+          {
+            "text": "어제",
+            "vocab": "vocab_238"
+          },
+          {
+            "text": "정말",
+            "vocab": "vocab_243"
+          },
+          {
+            "text": "재미있었어",
+            "vocab": "vocab_244",
+            "noteJa": "재미있어요 の過去の形のタメ口"
+          }
+        ]
+      },
+      {
+        "korean": "떡볶이도 어묵도 맛있었어.",
+        "pronunciation": "ットクポッキド オムクト マシッソッソ",
+        "japanese": "トッポッキも、おでんも、おいしかった。",
+        "glosses": [
+          {
+            "text": "떡볶이도",
+            "vocab": "vocab_168",
+            "noteJa": "떡볶이＋도（〜も）"
+          },
+          {
+            "text": "어묵도",
+            "vocab": "vocab_173",
+            "noteJa": "어묵（おでん）＋도。［어묵또］"
+          },
+          {
+            "text": "맛있었어",
+            "pronunciation": "マシッソッソ",
+            "japanese": "おいしかった",
+            "noteJa": "맛있어요 の過去の形のタメ口"
+          }
+        ]
+      },
+      {
+        "korean": "약사님도 만났지! 하하.",
+        "pronunciation": "ヤクサニムド マンナッチ ハハ",
+        "japanese": "薬剤師さんにも会ったよね！ははは。",
+        "glosses": [
+          {
+            "text": "약사님도",
+            "pronunciation": "ヤクサニムド",
+            "japanese": "薬剤師さんにも",
+            "noteJa": "약사님（薬剤師さん）＋도（〜も）"
+          },
+          {
+            "text": "만났지",
+            "pronunciation": "マンナッチ",
+            "japanese": "会ったよね",
+            "noteJa": "만났（会った。만나요 の過去の形）＋지（〜よね）。［만낟찌］"
+          }
+        ]
+      },
+      {
+        "korean": "꽃은 꽃병에 꽂았어?",
+        "pronunciation": "ッコチュン ッコッピョンエ ッコジャッソ",
+        "japanese": "花は、花びんに挿した？",
+        "glosses": [
+          {
+            "text": "꽃은",
+            "vocab": "vocab_256",
+            "noteJa": "꽃（花）＋은。［꼬츤］"
+          },
+          {
+            "text": "꽃병에",
+            "vocab": "vocab_258",
+            "noteJa": "꽃병（花びん）＋에（〜に）"
+          },
+          {
+            "text": "꽂았어",
+            "pronunciation": "ッコジャッソ",
+            "japanese": "挿した",
+            "noteJa": "꽂다（挿す）の過去の形のタメ口"
+          }
+        ]
+      },
+      {
+        "korean": "다음 달에도 같이 놀자!",
+        "pronunciation": "タウム ダレド ガチ ノルジャ",
+        "japanese": "来月も一緒に遊ぼうね！",
+        "glosses": [
+          {
+            "text": "다음 달에도",
+            "pronunciation": "タウム ダレド",
+            "japanese": "来月も",
+            "noteJa": "다음（次の）＋달（月）＋에도（〜にも）"
+          },
+          {
+            "text": "같이",
+            "vocab": "vocab_112"
+          },
+          {
+            "text": "놀자",
+            "pronunciation": "ノルジャ",
+            "japanese": "遊ぼう"
+          }
+        ]
+      },
+      {
+        "korean": "한국 생활 한 달, 축하해!",
+        "pronunciation": "ハングク センファル ハン ダル チュカヘ",
+        "japanese": "韓国生活1か月、おめでとう！",
+        "glosses": [
+          {
+            "text": "한국",
+            "vocab": "vocab_029"
+          },
+          {
+            "text": "생활",
+            "vocab": "vocab_241"
+          },
+          {
+            "text": "한 달",
+            "vocab": "vocab_240"
+          },
+          {
+            "text": "축하해",
+            "vocab": "vocab_255",
+            "noteJa": "축하해요 のタメ口"
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "type": "choice",
+        "questionJa": "ハナは、昨日のことをどう思っている？",
+        "choices": [
+          {
+            "textJa": "本当に楽しかった",
+            "correct": true
+          },
+          {
+            "textJa": "ちょっと大変だった",
+            "correct": false
+          },
+          {
+            "textJa": "少しさびしかった",
+            "correct": false
+          }
+        ],
+        "explanationJa": "정말 재미있었어（チョンマル ジェミイッソッソ）は「本当に楽しかった」です。재미있어요 の過去の形のタメ口です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "昨日、食べたものは？",
+        "choices": [
+          {
+            "textJa": "トッポッキとおでん",
+            "correct": true
+          },
+          {
+            "textJa": "トッポッキとキンパ",
+            "correct": false
+          },
+          {
+            "textJa": "おでんとホットク",
+            "correct": false
+          }
+        ],
+        "explanationJa": "떡볶이도 어묵도（トッポッキも、おでんも）です。도 は「〜も」です。"
+      },
+      {
+        "type": "find",
+        "findIn": "lines",
+        "questionJa": "「会ったよね」はどれ？本文から探して押そう",
+        "answer": "만났지",
+        "explanationJa": "만났지（マンナッチ）は「会ったよね」です。만나요（会います）の過去の形 만났 に、지（〜よね）が付いた形です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "ハナが最後に書いたことは？",
+        "choices": [
+          {
+            "textJa": "韓国生活1か月、おめでとう",
+            "correct": true
+          },
+          {
+            "textJa": "来月、日本に帰る",
+            "correct": false
+          },
+          {
+            "textJa": "明日も市場に行こう",
+            "correct": false
+          }
+        ],
+        "explanationJa": "한국 생활 한 달, 축하해!（韓国生活1か月、おめでとう！）です。축하해 は 축하해요 のタメ口です。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-10）。第10章。次の日のハナからのメッセージ（計画：手紙・メッセージ。style: message）。タメ口の過去の形（재미있었어・맛있었어・만났지・꽂았어）を読む。昨日の포장마차（event_042）のふり返りで、花びん（furniture_033）にもふれる／ChatGPT の確認で、만났지 の説明を「만났 ＋ 지」にした／確認：ChatGPT（2026-12-10）"
+  }
+]

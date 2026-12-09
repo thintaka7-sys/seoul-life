@@ -1,0 +1,2553 @@
+[
+  {
+    "id": "cafe_014",
+    "chapter": 10,
+    "location": "cafe",
+    "character": "cafe_staff",
+    "turns": [
+      {
+        "task": "最近、毎日が楽しいと伝えよう",
+        "lines": [
+          {
+            "speaker": "cafe_staff",
+            "korean": "어서 오세요! 오랜만이에요. 요즘 어때요?",
+            "pronunciation": "オソ オセヨ オレンマニエヨ ヨジュム オッテヨ",
+            "japanese": "いらっしゃいませ！お久しぶりです。最近どうですか？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "어서 오세요",
+                "vocab": "vocab_010"
+              },
+              {
+                "text": "오랜만이에요",
+                "vocab": "vocab_247"
+              },
+              {
+                "text": "요즘",
+                "vocab": "vocab_242"
+              },
+              {
+                "text": "어때요",
+                "vocab": "vocab_204"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "요즘 정말 재미있어요.",
+            "pronunciation": "ヨジュム ジョンマル ジェミイッソヨ",
+            "japanese": "最近、本当に楽しいです。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "하하, 좋네요!",
+                "pronunciation": "ハハ チョンネヨ",
+                "japanese": "ははは、いいですね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋네요",
+                    "pronunciation": "チョンネヨ",
+                    "japanese": "いいですね",
+                    "noteJa": "좋아요（いいです）の、感心したときの言い方。［존네요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "요즘 정말 아파요.",
+            "pronunciation": "ヨジュム ジョンマル アパヨ",
+            "japanese": "最近、本当に具合が悪いです。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "네? 괜찮아요? 어디 아파요?",
+                "pronunciation": "ネ ケンチャナヨ オディ アパヨ",
+                "japanese": "えっ？大丈夫ですか？どこが痛いんですか？",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "괜찮아요",
+                    "vocab": "vocab_026"
+                  },
+                  {
+                    "text": "어디",
+                    "vocab": "vocab_123"
+                  },
+                  {
+                    "text": "아파요",
+                    "vocab": "vocab_224"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "요즘 정말 비싸요.",
+            "pronunciation": "ヨジュム ジョンマル ビッサヨ",
+            "japanese": "最近、本当に（値段が）高いです。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "하하, 커피가 비싸요? 오늘은 안 비싸요~",
+                "pronunciation": "ハハ コピガ ビッサヨ オヌルン アン ビッサヨ",
+                "japanese": "ははは、コーヒーが高いですか？今日は高くないですよ～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "커피가",
+                    "vocab": "vocab_012",
+                    "noteJa": "커피（コーヒー）＋가（〜が）"
+                  },
+                  {
+                    "text": "비싸요",
+                    "vocab": "vocab_107"
+                  },
+                  {
+                    "text": "오늘은",
+                    "vocab": "vocab_045",
+                    "noteJa": "오늘（今日）＋은"
+                  },
+                  {
+                    "text": "안 비싸요",
+                    "vocab": "vocab_107",
+                    "noteJa": "안（〜ない。第9章）＋비싸요（高いです）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "最近、本当に楽しいです。",
+          "answers": [
+            "요즘 정말 재미있어요.",
+            "정말 재미있어요.",
+            "요즘 재미있어요.",
+            "요즘 너무 재미있어요.",
+            "요즘 아주 재미있어요.",
+            "네, 요즘 정말 재미있어요.",
+            "요즘 정말 즐거워요.",
+            "한국 생활이 정말 재미있어요.",
+            "요즘 한국 생활이 정말 재미있어요."
+          ]
+        }
+      },
+      {
+        "task": "週末にしたこと（友だちと映画を見た）を言おう",
+        "lines": [
+          {
+            "speaker": "cafe_staff",
+            "korean": "주말에는 뭐 했어요?",
+            "pronunciation": "チュマレヌン ムォ ヘッソヨ",
+            "japanese": "週末は何をしましたか？",
+            "glosses": [
+              {
+                "text": "주말에는",
+                "vocab": "vocab_190",
+                "noteJa": "주말（週末）＋에는（〜には）"
+              },
+              {
+                "text": "뭐",
+                "vocab": "vocab_041"
+              },
+              {
+                "text": "했어요",
+                "pronunciation": "ヘッソヨ",
+                "japanese": "しましたか",
+                "noteJa": "해요（します）の過去の形（grammar_021）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "친구하고 영화를 봤어요.",
+            "pronunciation": "チングハゴ ヨンファルル ボァッソヨ",
+            "japanese": "友だちと映画を見ました。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "우와, 그래요?",
+                "pronunciation": "ウワ クレヨ",
+                "japanese": "わあ、そうなんですか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "우와",
+                    "pronunciation": "ウワ",
+                    "japanese": "わあ"
+                  },
+                  {
+                    "text": "그래요",
+                    "pronunciation": "クレヨ",
+                    "japanese": "そうなんですか"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "친구하고 영화를 봐요.",
+            "pronunciation": "チングハゴ ヨンファルル ボァヨ",
+            "japanese": "友だちと映画を見ます。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "어? 주말은 지났어요~ 하하.",
+                "pronunciation": "オ チュマルン ジナッソヨ ハハ",
+                "japanese": "あれ？週末は、もう過ぎましたよ～ ははは。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "주말은",
+                    "vocab": "vocab_190",
+                    "noteJa": "주말（週末）＋은"
+                  },
+                  {
+                    "text": "지났어요",
+                    "pronunciation": "チナッソヨ",
+                    "japanese": "過ぎました",
+                    "noteJa": "지나다（過ぎる）の過去の形"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "친구하고 영화를 먹었어요.",
+            "pronunciation": "チングハゴ ヨンファルル モゴッソヨ",
+            "japanese": "友だちと映画を食べました。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "영화를... 먹었어요? 하하, 팝콘이요?",
+                "pronunciation": "ヨンファルル モゴッソヨ ハハ パプコニヨ",
+                "japanese": "映画を……食べたんですか？ははは、ポップコーンですか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "영화를",
+                    "vocab": "vocab_115",
+                    "noteJa": "영화（映画）＋를"
+                  },
+                  {
+                    "text": "먹었어요",
+                    "pronunciation": "モゴッソヨ",
+                    "japanese": "食べました",
+                    "noteJa": "먹어요（食べます）の過去の形"
+                  },
+                  {
+                    "text": "팝콘이요",
+                    "pronunciation": "パプコニヨ",
+                    "japanese": "ポップコーンですか"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "週末にしたことを、過去の形で言おう（例：友だちと映画を見ました）",
+          "answers": [
+            "친구하고 영화를 봤어요.",
+            "친구하고 영화 봤어요.",
+            "영화를 봤어요.",
+            "영화 봤어요.",
+            "친구를 만났어요.",
+            "친구하고 시장에 갔어요.",
+            "시장에 갔어요.",
+            "떡볶이를 먹었어요.",
+            "친구하고 떡볶이를 먹었어요.",
+            "공원에서 산책했어요.",
+            "쇼핑을 했어요.",
+            "쇼핑했어요.",
+            "빙수를 먹었어요.",
+            "지하철을 탔어요.",
+            "한국어를 공부했어요.",
+            "집에서 쉬었어요.",
+            "주말에 친구랑 영화를 봤어요.",
+            "친구와 영화를 봤어요.",
+            "주말에 영화를 봤어요.",
+            "친구랑 밥을 먹었어요.",
+            "집에서 영화를 봤어요."
+          ],
+          "reply": [
+            {
+              "speaker": "cafe_staff",
+              "korean": "우와, 그래요?",
+              "pronunciation": "ウワ クレヨ",
+              "japanese": "わあ、そうなんですか？",
+              "expression": "smile",
+              "glosses": [
+                {
+                  "text": "우와",
+                  "pronunciation": "ウワ",
+                  "japanese": "わあ"
+                },
+                {
+                  "text": "그래요",
+                  "pronunciation": "クレヨ",
+                  "japanese": "そうなんですか"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "task": "本当に楽しかったと答えよう",
+        "lines": [
+          {
+            "speaker": "cafe_staff",
+            "korean": "재미있었어요?",
+            "pronunciation": "チェミイッソッソヨ",
+            "japanese": "楽しかったですか？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "재미있었어요",
+                "vocab": "vocab_244",
+                "noteJa": "재미있어요（楽しいです）の過去の形"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "네, 정말 재미있었어요!",
+            "pronunciation": "ネ チョンマル ジェミイッソッソヨ",
+            "japanese": "はい、本当に楽しかったです！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "와, 부러워요!",
+                "pronunciation": "ワ プロウォヨ",
+                "japanese": "わあ、うらやましいです！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "부러워요",
+                    "pronunciation": "プロウォヨ",
+                    "japanese": "うらやましいです"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네, 정말 맛있었어요!",
+            "pronunciation": "ネ チョンマル マシッソッソヨ",
+            "japanese": "はい、本当においしかったです！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "하하, 영화가 맛있었어요?",
+                "pronunciation": "ハハ ヨンファガ マシッソッソヨ",
+                "japanese": "ははは、映画がおいしかったんですか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "영화가",
+                    "vocab": "vocab_115",
+                    "noteJa": "영화（映画）＋가"
+                  },
+                  {
+                    "text": "맛있었어요",
+                    "pronunciation": "マシッソッソヨ",
+                    "japanese": "おいしかったです",
+                    "noteJa": "맛있어요（おいしいです）の過去の形"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "아니요, 정말 재미있었어요!",
+            "pronunciation": "アニヨ チョンマル ジェミイッソッソヨ",
+            "japanese": "いいえ、本当に楽しかったです！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "어? 아니요? 재미없었어요? 하하.",
+                "pronunciation": "オ アニヨ チェミオプソッソヨ ハハ",
+                "japanese": "あれ？いいえ？楽しくなかったんですか？ははは。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "아니요",
+                    "vocab": "vocab_006"
+                  },
+                  {
+                    "text": "재미없었어요",
+                    "pronunciation": "チェミオプソッソヨ",
+                    "japanese": "楽しくなかったですか",
+                    "noteJa": "재미없다（つまらない。재미있다 の反対）の過去の形"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "はい、本当に楽しかったです！",
+          "answers": [
+            "네, 정말 재미있었어요!",
+            "네, 정말 재미있었어요.",
+            "정말 재미있었어요!",
+            "네, 재미있었어요.",
+            "네, 너무 재미있었어요!",
+            "네, 아주 재미있었어요.",
+            "네, 정말 즐거웠어요.",
+            "재미있었어요!",
+            "네, 진짜 재미있었어요!"
+          ]
+        }
+      },
+      {
+        "kind": "decision",
+        "task": "飲み物を注文しよう",
+        "lines": [
+          {
+            "speaker": "cafe_staff",
+            "korean": "오늘은 뭐 드릴까요?",
+            "pronunciation": "オヌルン ムォ ドゥリルッカヨ",
+            "japanese": "今日は何になさいますか？",
+            "glosses": [
+              {
+                "text": "오늘은",
+                "vocab": "vocab_045",
+                "noteJa": "오늘（今日）＋은"
+              },
+              {
+                "text": "뭐",
+                "vocab": "vocab_041"
+              },
+              {
+                "text": "드릴까요",
+                "pronunciation": "トゥリルッカヨ",
+                "japanese": "差し上げましょうか",
+                "noteJa": "第3章の 뭐 드릴까요?（何になさいますか）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "아메리카노 주세요.",
+            "pronunciation": "アメリカノ ジュセヨ",
+            "japanese": "アメリカーノください。",
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "네, 아메리카노요!",
+                "pronunciation": "ネ アメリカノヨ",
+                "japanese": "はい、アメリカーノですね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "아메리카노요",
+                    "vocab": "vocab_013",
+                    "noteJa": "아메리카노＋요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "유자차 주세요.",
+            "pronunciation": "ユジャチャ ジュセヨ",
+            "japanese": "ゆず茶ください。",
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "네, 유자차요!",
+                "pronunciation": "ネ ユジャチャヨ",
+                "japanese": "はい、ゆず茶ですね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "유자차요",
+                    "vocab": "vocab_054",
+                    "noteJa": "유자차＋요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "카페라테 주세요.",
+            "pronunciation": "カペラテ ジュセヨ",
+            "japanese": "カフェラテください。",
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "네, 카페라테요!",
+                "pronunciation": "ネ カペラテヨ",
+                "japanese": "はい、カフェラテですね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "카페라테요",
+                    "vocab": "vocab_014",
+                    "noteJa": "카페라테＋요"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "cafe_staff",
+            "korean": "여기 있습니다. 그리고 이 쿠키는 서비스예요!",
+            "pronunciation": "ヨギ イッスムニダ クリゴ イ クキヌン ソビスエヨ",
+            "japanese": "はい、どうぞ。それと、このクッキーはサービスです！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "여기 있습니다",
+                "vocab": "vocab_011"
+              },
+              {
+                "text": "그리고",
+                "pronunciation": "クリゴ",
+                "japanese": "それと・そして"
+              },
+              {
+                "text": "이",
+                "vocab": "vocab_124"
+              },
+              {
+                "text": "쿠키는",
+                "vocab": "vocab_060",
+                "noteJa": "쿠키（クッキー）＋는"
+              },
+              {
+                "text": "서비스예요",
+                "vocab": "vocab_187",
+                "noteJa": "서비스（サービス・おまけ。第7章）＋예요"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-10）。第10章の訪問（カフェのジフン。好きな順に回る4つの1つ）。久しぶりのあいさつ → 最近どうか → 週末にしたこと（過去の形。自由に答えられるように、書く問題の正解を多めにした。何を答えても合うように、反応は「わあ、いいですね！」）→ 楽しかったか → 注文（選択の往復）→ サービスのクッキー。週末は第8・9章のハナとの約束（映画）。ほかの訪問で覚える単語（신상품・반찬 など）は使わない／ChatGPT の確認で、「最近楽しい」への反応を 다행이에요（心配がなくなったときの言葉）から 좋네요 にし、週末の話への反応を、何を答えても合う 우와, 그래요? にした。커피가요? を 커피가 비싸요? にした。아니요예요, 네예요? は不自然なので、아니요? 재미없었어요? にした。書く問題の正解を足した。ChatGPT から、注釈の 드릴까요・준・줘 を濁らせる案があったが、注釈の読みはそれだけで読む形（文の最初と同じ）で、本文の読みは濁らせてある（ドゥリルッカヨ・ジュン・ジュォ）ので、そのままにした／確認：ChatGPT（2026-12-10）"
+  },
+  {
+    "id": "convenience_store_004",
+    "chapter": 10,
+    "location": "convenience_store",
+    "character": "store_clerk",
+    "turns": [
+      {
+        "task": "昨日もう食べたと伝えよう",
+        "lines": [
+          {
+            "speaker": "store_clerk",
+            "korean": "어서 오세요! 이거, 이번 주 신상품이에요. 바나나우유 맛 젤리예요!",
+            "pronunciation": "オソ オセヨ イゴ イボン ジュ シンサンプミエヨ パナナウユ マッ チェルリエヨ",
+            "japanese": "いらっしゃいませ！これ、今週の新商品です。バナナ牛乳味のグミです！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "어서 오세요",
+                "vocab": "vocab_010"
+              },
+              {
+                "text": "이거",
+                "vocab": "vocab_019"
+              },
+              {
+                "text": "이번 주",
+                "pronunciation": "イボン ジュ",
+                "japanese": "今週"
+              },
+              {
+                "text": "신상품이에요",
+                "vocab": "vocab_248",
+                "noteJa": "신상품（新商品）＋이에요"
+              },
+              {
+                "text": "바나나우유",
+                "vocab": "vocab_083"
+              },
+              {
+                "text": "맛",
+                "pronunciation": "マッ",
+                "japanese": "〜味"
+              },
+              {
+                "text": "젤리예요",
+                "vocab": "vocab_100",
+                "noteJa": "젤리（グミ）＋예요"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "아, 어제 먹었어요!",
+            "pronunciation": "ア オジェ モゴッソヨ",
+            "japanese": "あ、昨日食べました！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "정말요?",
+                "pronunciation": "チョンマルリョ",
+                "japanese": "本当ですか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "정말요",
+                    "vocab": "vocab_243",
+                    "noteJa": "정말（本当）＋요。［정말료］と読む"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "아, 내일 먹었어요!",
+            "pronunciation": "ア ネイル モゴッソヨ",
+            "japanese": "あ、明日食べました！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "내일요? 하하, 내일은 아직이에요~",
+                "pronunciation": "ネイルリョ ハハ ネイルン アジギエヨ",
+                "japanese": "明日ですか？ははは、明日はまだですよ～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "내일요",
+                    "vocab": "vocab_194",
+                    "noteJa": "내일（明日）＋요。［내일료］と読む"
+                  },
+                  {
+                    "text": "내일은",
+                    "vocab": "vocab_194",
+                    "noteJa": "내일＋은"
+                  },
+                  {
+                    "text": "아직이에요",
+                    "pronunciation": "アジギエヨ",
+                    "japanese": "まだです"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "아, 어제 마셨어요!",
+            "pronunciation": "ア オジェ マショッソヨ",
+            "japanese": "あ、昨日飲みました！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "하하, 젤리를 마셨어요?",
+                "pronunciation": "ハハ チェルリルル マショッソヨ",
+                "japanese": "ははは、グミを飲んだんですか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "젤리를",
+                    "vocab": "vocab_100",
+                    "noteJa": "젤리（グミ）＋를"
+                  },
+                  {
+                    "text": "마셨어요",
+                    "pronunciation": "マショッソヨ",
+                    "japanese": "飲みました",
+                    "noteJa": "마셔요（飲みます）の過去の形"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "あ、昨日食べました！",
+          "answers": [
+            "아, 어제 먹었어요!",
+            "어제 먹었어요!",
+            "어제 먹었어요.",
+            "네, 어제 먹었어요.",
+            "저 어제 먹었어요!",
+            "이거 어제 먹었어요!",
+            "아, 그거 어제 먹었어요!",
+            "어제 벌써 먹었어요."
+          ]
+        }
+      },
+      {
+        "task": "本当においしかったと伝えよう",
+        "lines": [
+          {
+            "speaker": "store_clerk",
+            "korean": "어땠어요? 맛있었어요?",
+            "pronunciation": "オッテッソヨ マシッソッソヨ",
+            "japanese": "どうでしたか？おいしかったですか？",
+            "glosses": [
+              {
+                "text": "어땠어요",
+                "pronunciation": "オッテッソヨ",
+                "japanese": "どうでしたか",
+                "noteJa": "어때요（どうですか。第8章）の過去の形"
+              },
+              {
+                "text": "맛있었어요",
+                "pronunciation": "マシッソッソヨ",
+                "japanese": "おいしかったですか",
+                "noteJa": "맛있어요（おいしいです）の過去の形"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "네, 정말 맛있었어요!",
+            "pronunciation": "ネ チョンマル マシッソッソヨ",
+            "japanese": "はい、本当においしかったです！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "그쵸? 저도 좋아해요!",
+                "pronunciation": "クチョ チョド ジョアヘヨ",
+                "japanese": "でしょう？私も好きなんです！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그쵸",
+                    "pronunciation": "クチョ",
+                    "japanese": "でしょう？",
+                    "noteJa": "그렇죠 を縮めた話し言葉"
+                  },
+                  {
+                    "text": "저도",
+                    "vocab": "vocab_031",
+                    "noteJa": "저（私）＋도（〜も）"
+                  },
+                  {
+                    "text": "좋아해요",
+                    "vocab": "vocab_181"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네, 정말 재미있었어요!",
+            "pronunciation": "ネ チョンマル ジェミイッソッソヨ",
+            "japanese": "はい、本当に楽しかったです！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "하하, 젤리가 재미있었어요?",
+                "pronunciation": "ハハ チェルリガ ジェミイッソッソヨ",
+                "japanese": "ははは、グミが楽しかったんですか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "젤리가",
+                    "vocab": "vocab_100",
+                    "noteJa": "젤리（グミ）＋가"
+                  },
+                  {
+                    "text": "재미있었어요",
+                    "vocab": "vocab_244",
+                    "noteJa": "재미있어요（楽しいです）の過去の形"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네, 정말 비쌌어요!",
+            "pronunciation": "ネ チョンマル ビッサッソヨ",
+            "japanese": "はい、本当に高かったです！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "네? 하하, 젤리는 안 비싸요~",
+                "pronunciation": "ネ ハハ チェルリヌン アン ビッサヨ",
+                "japanese": "えっ？ははは、グミは高くないですよ～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "젤리는",
+                    "vocab": "vocab_100",
+                    "noteJa": "젤리（グミ）＋는"
+                  },
+                  {
+                    "text": "안 비싸요",
+                    "vocab": "vocab_107",
+                    "noteJa": "안（〜ない。第9章）＋비싸요（高いです）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "はい、本当においしかったです！",
+          "answers": [
+            "네, 정말 맛있었어요!",
+            "정말 맛있었어요!",
+            "네, 맛있었어요.",
+            "네, 너무 맛있었어요!",
+            "네, 아주 맛있었어요.",
+            "진짜 맛있었어요!",
+            "정말 맛있었어요.",
+            "맛있었어요!"
+          ]
+        }
+      },
+      {
+        "kind": "decision",
+        "task": "買うかどうか決めよう",
+        "lines": [
+          {
+            "speaker": "store_clerk",
+            "korean": "오늘은 원 플러스 원이에요!",
+            "pronunciation": "オヌルン ウォン プルロス ウォニエヨ",
+            "japanese": "今日は、1つ買うともう1つおまけです！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "오늘은",
+                "vocab": "vocab_045",
+                "noteJa": "오늘（今日）＋은"
+              },
+              {
+                "text": "원 플러스 원이에요",
+                "pronunciation": "ウォン プルロス ウォニエヨ",
+                "japanese": "1つ買うと、もう1つおまけです",
+                "noteJa": "1+1（원 플러스 원）。第4章のコンビニにも出てきた"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "그럼 하나 주세요!",
+            "pronunciation": "クロム ハナ ジュセヨ",
+            "japanese": "じゃあ、1つください！",
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "네! 두 개 드릴게요~",
+                "pronunciation": "ネ トゥ ゲ ドゥリルッケヨ",
+                "japanese": "はい！2つお渡ししますね～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "두 개",
+                    "vocab": "vocab_061",
+                    "noteJa": "두（2つの）＋개（〜個）"
+                  },
+                  {
+                    "text": "드릴게요",
+                    "pronunciation": "トゥリルッケヨ",
+                    "japanese": "お渡ししますね",
+                    "noteJa": "第4章の 하나 더 드릴게요（もう1つお渡ししますね）と同じ"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "바나나우유도 주세요!",
+            "pronunciation": "パナナウユド ジュセヨ",
+            "japanese": "バナナ牛乳もください！",
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "네! 젤리하고 바나나우유요!",
+                "pronunciation": "ネ チェルリハゴ バナナウユヨ",
+                "japanese": "はい！グミとバナナ牛乳ですね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "젤리하고",
+                    "vocab": "vocab_100",
+                    "noteJa": "젤리（グミ）＋하고（〜と）"
+                  },
+                  {
+                    "text": "바나나우유요",
+                    "vocab": "vocab_083",
+                    "noteJa": "바나나우유＋요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "오늘은 괜찮아요.",
+            "pronunciation": "オヌルン ゲンチャナヨ",
+            "japanese": "今日は、いいです。",
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "네, 알겠어요!",
+                "pronunciation": "ネ アルゲッソヨ",
+                "japanese": "はい、分かりました！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "알겠어요",
+                    "pronunciation": "アルゲッソヨ",
+                    "japanese": "分かりました"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "store_clerk",
+            "korean": "감사합니다! 다음에 또 오세요~",
+            "pronunciation": "カムサハムニダ タウメ ット オセヨ",
+            "japanese": "ありがとうございます！また来てくださいね～",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "감사합니다",
+                "vocab": "vocab_002"
+              },
+              {
+                "text": "다음에",
+                "vocab": "vocab_246"
+              },
+              {
+                "text": "또",
+                "vocab": "vocab_245"
+              },
+              {
+                "text": "오세요",
+                "pronunciation": "オセヨ",
+                "japanese": "来てください",
+                "noteJa": "오다（来る）＋세요"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-10）。第10章の訪問（コンビニのソヨン。好きな順に回る4つの1つ）。今週の新商品（バナナ牛乳味のグミ）→ 昨日もう食べた（過去の形。×내일 먹었어요 は時と形が合わない、×마셨어요 は動詞の取り違え）→ おいしかった → 1+1（第4章）→ また来てね。젤리 は、文の途中で濁る所では ジェルリ、文の始まり・読点のあと・맛 のあとでは チェルリ／ChatGPT の確認で問題なし。그쵸 を基本の 그렇죠 にする案があったが、話し言葉として自然で、注釈に 그렇죠 を縮めた形と書いてあるので、そのままにした／確認：ChatGPT（2026-12-10）"
+  },
+  {
+    "id": "home_010",
+    "chapter": 10,
+    "location": "home",
+    "character": "neighbor",
+    "turns": [
+      {
+        "task": "ごちそうさまでした、本当においしかったと伝えよう",
+        "lines": [
+          {
+            "speaker": "neighbor",
+            "korean": "어머, 안녕하세요! 지난주에 준 반찬, 어땠어요?",
+            "pronunciation": "オモ アンニョンハセヨ チナンジュエ ジュン バンチャン オッテッソヨ",
+            "japanese": "あら、こんにちは！先週あげたおかず、どうでしたか？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "어머",
+                "pronunciation": "オモ",
+                "japanese": "あら",
+                "noteJa": "驚いたときの言葉"
+              },
+              {
+                "text": "안녕하세요",
+                "vocab": "vocab_001"
+              },
+              {
+                "text": "지난주에",
+                "vocab": "vocab_239",
+                "noteJa": "지난주（先週）＋에（〜に）"
+              },
+              {
+                "text": "준",
+                "pronunciation": "チュン",
+                "japanese": "あげた",
+                "noteJa": "주다（あげる）の形。後ろの 반찬 を説明する"
+              },
+              {
+                "text": "반찬",
+                "vocab": "vocab_249"
+              },
+              {
+                "text": "어땠어요",
+                "pronunciation": "オッテッソヨ",
+                "japanese": "どうでしたか",
+                "noteJa": "어때요（どうですか。第8章）の過去の形"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "잘 먹었어요! 정말 맛있었어요.",
+            "pronunciation": "チャル モゴッソヨ チョンマル マシッソッソヨ",
+            "japanese": "ごちそうさまでした！本当においしかったです。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "정말요? 다행이에요!",
+                "pronunciation": "チョンマルリョ タヘンイエヨ",
+                "japanese": "本当ですか？よかった！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "정말요",
+                    "vocab": "vocab_243",
+                    "noteJa": "정말（本当）＋요。［정말료］と読む"
+                  },
+                  {
+                    "text": "다행이에요",
+                    "pronunciation": "タヘンイエヨ",
+                    "japanese": "よかったです",
+                    "noteJa": "心配がなくなって、ほっとしたときの「よかった」"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "잘 마셨어요! 정말 맛있었어요.",
+            "pronunciation": "チャル マショッソヨ チョンマル マシッソッソヨ",
+            "japanese": "（おかずを）よく飲みました！本当においしかったです。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "하하, 반찬을 마셨어요?",
+                "pronunciation": "ハハ パンチャヌル マショッソヨ",
+                "japanese": "ははは、おかずを飲んだんですか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "반찬을",
+                    "vocab": "vocab_249",
+                    "noteJa": "반찬（おかず）＋을"
+                  },
+                  {
+                    "text": "마셨어요",
+                    "pronunciation": "マショッソヨ",
+                    "japanese": "飲みました",
+                    "noteJa": "마셔요（飲みます）の過去の形"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "잘 먹었어요! 정말 비쌌어요.",
+            "pronunciation": "チャル モゴッソヨ チョンマル ビッサッソヨ",
+            "japanese": "ごちそうさまでした！本当に高かったです。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "네? 하하, 제가 만든 반찬이에요~",
+                "pronunciation": "ネ ハハ チェガ マンドゥン バンチャニエヨ",
+                "japanese": "えっ？ははは、私が作ったおかずですよ～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "제가",
+                    "pronunciation": "チェガ",
+                    "japanese": "私が",
+                    "noteJa": "저（私）＋가 は 제가 になる"
+                  },
+                  {
+                    "text": "만든",
+                    "pronunciation": "マンドゥン",
+                    "japanese": "作った",
+                    "noteJa": "만들다（作る）の形。後ろの 반찬 を説明する"
+                  },
+                  {
+                    "text": "반찬이에요",
+                    "vocab": "vocab_249",
+                    "noteJa": "반찬（おかず）＋이에요"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "ごちそうさまでした！本当においしかったです。",
+          "answers": [
+            "잘 먹었어요! 정말 맛있었어요.",
+            "잘 먹었어요. 정말 맛있었어요.",
+            "잘 먹었어요!",
+            "정말 맛있었어요. 잘 먹었어요.",
+            "정말 맛있었어요!",
+            "너무 맛있었어요. 잘 먹었어요.",
+            "반찬 정말 맛있었어요.",
+            "잘 먹었습니다. 정말 맛있었어요.",
+            "반찬 잘 먹었어요!",
+            "반찬 잘 먹었어요. 정말 맛있었어요."
+          ]
+        }
+      },
+      {
+        "task": "お礼のプレゼント（日本のお菓子）を渡そう",
+        "lines": [
+          {
+            "speaker": "neighbor",
+            "korean": "어? 그건 뭐예요?",
+            "pronunciation": "オ クゴン ムォエヨ",
+            "japanese": "あれ？それは何ですか？",
+            "glosses": [
+              {
+                "text": "그건",
+                "pronunciation": "クゴン",
+                "japanese": "それは",
+                "noteJa": "그거（それ。第4章）＋는 を縮めた形"
+              },
+              {
+                "text": "뭐예요",
+                "vocab": "vocab_041",
+                "noteJa": "뭐（何）＋예요"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "이거 선물이에요. 일본 과자예요!",
+            "pronunciation": "イゴ ソンムリエヨ イルボン グァジャエヨ",
+            "japanese": "これ、プレゼントです。日本のお菓子です！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "어머, 고마워요! 잘 먹을게요~",
+                "pronunciation": "オモ コマウォヨ チャル モグルッケヨ",
+                "japanese": "あら、ありがとう！いただきますね～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "어머",
+                    "pronunciation": "オモ",
+                    "japanese": "あら",
+                    "noteJa": "驚いたときの言葉"
+                  },
+                  {
+                    "text": "고마워요",
+                    "pronunciation": "コマウォヨ",
+                    "japanese": "ありがとう",
+                    "noteJa": "고마워（第5章のタメ口）の 요 の付いた形。고맙습니다 より打ち解けた言い方"
+                  },
+                  {
+                    "text": "잘 먹을게요",
+                    "pronunciation": "チャル モグルッケヨ",
+                    "japanese": "いただきますね",
+                    "noteJa": "もらった食べ物に「おいしくいただきます」と言うときの形。食べたあとは 잘 먹었어요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "이거 반찬이에요. 일본 과자예요!",
+            "pronunciation": "イゴ バンチャニエヨ イルボン グァジャエヨ",
+            "japanese": "これ、おかずです。日本のお菓子です！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "반찬이에요? 과자예요? 하하.",
+                "pronunciation": "パンチャニエヨ クァジャエヨ ハハ",
+                "japanese": "おかずですか？お菓子ですか？ははは。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "반찬이에요",
+                    "vocab": "vocab_249",
+                    "noteJa": "반찬（おかず）＋이에요"
+                  },
+                  {
+                    "text": "과자예요",
+                    "vocab": "vocab_093",
+                    "noteJa": "과자（お菓子）＋예요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "이거 약이에요. 일본 과자예요!",
+            "pronunciation": "イゴ ヤギエヨ イルボン グァジャエヨ",
+            "japanese": "これ、薬です。日本のお菓子です！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "약이요? 하하, 과자 맞죠?",
+                "pronunciation": "ヤギヨ ハハ クァジャ マッチョ",
+                "japanese": "薬ですか？ははは、お菓子ですよね？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "약이요",
+                    "vocab": "vocab_228",
+                    "noteJa": "약（薬）＋이요"
+                  },
+                  {
+                    "text": "과자",
+                    "vocab": "vocab_093"
+                  },
+                  {
+                    "text": "맞죠",
+                    "pronunciation": "マッチョ",
+                    "japanese": "ですよね",
+                    "noteJa": "맞다（合っている）＋죠（〜よね）。［맏쬬］"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "これ、プレゼントです。日本のお菓子です！",
+          "answers": [
+            "이거 선물이에요. 일본 과자예요!",
+            "이거 선물이에요. 일본 과자예요.",
+            "선물이에요. 일본 과자예요.",
+            "이거 선물이에요!",
+            "이거 일본 과자예요. 선물이에요.",
+            "일본 과자예요. 선물이에요!",
+            "선물이에요!",
+            "이거 선물이에요. 일본 과자예요. 드세요!"
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "speaker": "neighbor",
+            "korean": "다음에 또 놀러 오세요!",
+            "pronunciation": "タウメ ット ノルロ オセヨ",
+            "japanese": "今度また、遊びに来てくださいね！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "다음에",
+                "vocab": "vocab_246"
+              },
+              {
+                "text": "또",
+                "vocab": "vocab_245"
+              },
+              {
+                "text": "놀러 오세요",
+                "pronunciation": "ノルロ オセヨ",
+                "japanese": "遊びに来てください",
+                "noteJa": "놀다（遊ぶ）＋러（〜しに）＋오세요（来てください）"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-10）。第10章の訪問（お隣のスジン。好きな順に回る4つの1つ）。先週もらったおかず（近所でおかずを分け合う習慣）のお礼 → 잘 먹었어요（×잘 마셨어요＝먹다・마시다 の取り違え）→ お礼のプレゼント（第1章でもらったお餅のお返しに、日本のお菓子）。第1章でスジンがお餅をくれたことと対にした／ChatGPT の確認で問題なし。ChatGPT から、注釈の 드릴까요・준・줘 を濁らせる案があったが、注釈の読みはそれだけで読む形（文の最初と同じ）で、本文の読みは濁らせてある（ドゥリルッカヨ・ジュン・ジュォ）ので、そのままにした／確認：ChatGPT（2026-12-10）"
+  },
+  {
+    "id": "market_004",
+    "chapter": 10,
+    "location": "market",
+    "character": "market_vendor",
+    "turns": [
+      {
+        "task": "この前のトッポッキが、本当においしかったと伝えよう",
+        "lines": [
+          {
+            "speaker": "market_vendor",
+            "korean": "어머, 또 왔어요? 어서 와요!",
+            "pronunciation": "オモ ット ワッソヨ オソ ワヨ",
+            "japanese": "あら、また来てくれたの？いらっしゃい！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "어머",
+                "pronunciation": "オモ",
+                "japanese": "あら",
+                "noteJa": "驚いたときの言葉"
+              },
+              {
+                "text": "또",
+                "vocab": "vocab_245"
+              },
+              {
+                "text": "왔어요",
+                "pronunciation": "ワッソヨ",
+                "japanese": "来ましたか",
+                "noteJa": "와요（来ます）の過去の形"
+              },
+              {
+                "text": "어서 와요",
+                "pronunciation": "オソ ワヨ",
+                "japanese": "いらっしゃい",
+                "noteJa": "어서 오세요 より親しい言い方。第7章でも、おかみさんはこう言っていた"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "지난번 떡볶이, 정말 맛있었어요!",
+            "pronunciation": "チナンボン ットクポッキ チョンマル マシッソッソヨ",
+            "japanese": "この前のトッポッキ、本当においしかったです！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "market_vendor",
+                "korean": "아이고, 고마워요! 이제 우리 가게 단골이네요!",
+                "pronunciation": "アイゴ コマウォヨ イジェ ウリ ガゲ ダンゴリネヨ",
+                "japanese": "あらまあ、ありがとう！もう、うちの店の常連さんですね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "아이고",
+                    "pronunciation": "アイゴ",
+                    "japanese": "あらまあ"
+                  },
+                  {
+                    "text": "고마워요",
+                    "pronunciation": "コマウォヨ",
+                    "japanese": "ありがとう",
+                    "noteJa": "고마워（第5章のタメ口）の 요 の付いた形。고맙습니다 より打ち解けた言い方"
+                  },
+                  {
+                    "text": "이제",
+                    "pronunciation": "イジェ",
+                    "japanese": "もう・これで"
+                  },
+                  {
+                    "text": "우리",
+                    "vocab": "vocab_125"
+                  },
+                  {
+                    "text": "가게",
+                    "pronunciation": "カゲ",
+                    "japanese": "店"
+                  },
+                  {
+                    "text": "단골이네요",
+                    "vocab": "vocab_252",
+                    "noteJa": "단골（常連）＋이네요（〜ですね）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "지난번 떡볶이, 정말 재미있었어요!",
+            "pronunciation": "チナンボン ットクポッキ チョンマル ジェミイッソッソヨ",
+            "japanese": "この前のトッポッキ、本当に楽しかったです！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "market_vendor",
+                "korean": "하하, 떡볶이가 재미있었어요?",
+                "pronunciation": "ハハ ットクポッキガ ジェミイッソッソヨ",
+                "japanese": "ははは、トッポッキが楽しかったの？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "떡볶이가",
+                    "vocab": "vocab_168",
+                    "noteJa": "떡볶이＋가"
+                  },
+                  {
+                    "text": "재미있었어요",
+                    "vocab": "vocab_244",
+                    "noteJa": "재미있어요（楽しいです）の過去の形"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "지난번 떡볶이, 안 먹었어요!",
+            "pronunciation": "チナンボン ットクポッキ アン モゴッソヨ",
+            "japanese": "この前のトッポッキ、食べませんでした！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "market_vendor",
+                "korean": "응? 다 먹었어요~ 하하.",
+                "pronunciation": "ウン タ モゴッソヨ ハハ",
+                "japanese": "ん？全部食べたじゃない～ ははは。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "다",
+                    "pronunciation": "タ",
+                    "japanese": "全部"
+                  },
+                  {
+                    "text": "먹었어요",
+                    "pronunciation": "モゴッソヨ",
+                    "japanese": "食べました",
+                    "noteJa": "먹어요（食べます）の過去の形"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "この前のトッポッキ、本当においしかったです！",
+          "answers": [
+            "지난번 떡볶이, 정말 맛있었어요!",
+            "지난번 떡볶이 정말 맛있었어요.",
+            "떡볶이 정말 맛있었어요!",
+            "지난번에 떡볶이 정말 맛있었어요.",
+            "떡볶이가 정말 맛있었어요.",
+            "지난번 떡볶이가 정말 맛있었어요!",
+            "떡볶이 너무 맛있었어요!",
+            "지난번 떡볶이 진짜 맛있었어요!"
+          ]
+        }
+      },
+      {
+        "kind": "decision",
+        "task": "今日の注文をしよう",
+        "lines": [
+          {
+            "speaker": "market_vendor",
+            "korean": "오늘은 뭐 먹을래요?",
+            "pronunciation": "オヌルン ムォ モグルレヨ",
+            "japanese": "今日は何を食べる？",
+            "glosses": [
+              {
+                "text": "오늘은",
+                "vocab": "vocab_045",
+                "noteJa": "오늘（今日）＋은"
+              },
+              {
+                "text": "뭐",
+                "vocab": "vocab_041"
+              },
+              {
+                "text": "먹을래요",
+                "pronunciation": "モグルレヨ",
+                "japanese": "食べますか",
+                "noteJa": "相手のしたいことを聞く言い方"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "떡볶이 일 인분 주세요.",
+            "pronunciation": "ットクポッキ イ リンブン ジュセヨ",
+            "japanese": "トッポッキ1人前ください。",
+            "reply": [
+              {
+                "speaker": "market_vendor",
+                "korean": "네! 맛있게 해 드릴게요~",
+                "pronunciation": "ネ マシッケ ヘ ドゥリルッケヨ",
+                "japanese": "はいよ！おいしく作ってあげるわね～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "맛있게",
+                    "pronunciation": "マシッケ",
+                    "japanese": "おいしく"
+                  },
+                  {
+                    "text": "해 드릴게요",
+                    "pronunciation": "ヘ ドゥリルッケヨ",
+                    "japanese": "作ってあげますね",
+                    "noteJa": "해 드리다（してさしあげる）＋ㄹ게요（〜しますね）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "김밥 한 줄 주세요.",
+            "pronunciation": "キムバプ ハン ジュル ジュセヨ",
+            "japanese": "キンパ1本ください。",
+            "reply": [
+              {
+                "speaker": "market_vendor",
+                "korean": "네! 김밥 한 줄!",
+                "pronunciation": "ネ キムバプ ハン ジュル",
+                "japanese": "はいよ！キンパ1本！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "김밥",
+                    "vocab": "vocab_171"
+                  },
+                  {
+                    "text": "한 줄",
+                    "vocab": "vocab_177",
+                    "noteJa": "한（1つの）＋줄（〜本）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "어묵 하나 주세요.",
+            "pronunciation": "オムク ハナ ジュセヨ",
+            "japanese": "おでん1つください。",
+            "reply": [
+              {
+                "speaker": "market_vendor",
+                "korean": "네! 따뜻할 때 드세요~",
+                "pronunciation": "ネ ッタットゥタル ッテ ドゥセヨ",
+                "japanese": "はいよ！温かいうちに召し上がれ～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "따뜻할 때",
+                    "pronunciation": "ッタットゥタル ッテ",
+                    "japanese": "温かいうちに",
+                    "noteJa": "따뜻하다（温かい）＋ㄹ 때（〜とき）"
+                  },
+                  {
+                    "text": "드세요",
+                    "vocab": "vocab_233"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "task": "今夜、友だちと来ますと答えよう",
+        "lines": [
+          {
+            "speaker": "market_vendor",
+            "korean": "참, 오늘 밤에는 여기서 포장마차도 해요. 친구하고 와요!",
+            "pronunciation": "チャム オヌル バメヌン ヨギソ ポジャンマチャド ヘヨ チングハゴ ワヨ",
+            "japanese": "そうそう、今夜はここで、ポジャンマチャ（屋台の居酒屋）もやるのよ。お友だちと来てね！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "참",
+                "pronunciation": "チャム",
+                "japanese": "そうそう（思い出して）"
+              },
+              {
+                "text": "오늘",
+                "vocab": "vocab_045"
+              },
+              {
+                "text": "밤에는",
+                "pronunciation": "パメヌン",
+                "japanese": "夜には",
+                "noteJa": "밤（夜）＋에는"
+              },
+              {
+                "text": "여기서",
+                "vocab": "vocab_044",
+                "noteJa": "여기（ここ）＋서（〜で）"
+              },
+              {
+                "text": "포장마차도",
+                "pronunciation": "ポジャンマチャド",
+                "japanese": "屋台の居酒屋も",
+                "noteJa": "포장마차（ポジャンマチャ）＋도（〜も）"
+              },
+              {
+                "text": "해요",
+                "pronunciation": "ヘヨ",
+                "japanese": "やります"
+              },
+              {
+                "text": "친구하고",
+                "vocab": "vocab_049",
+                "noteJa": "친구（友だち）＋하고（〜と）"
+              },
+              {
+                "text": "와요",
+                "pronunciation": "ワヨ",
+                "japanese": "来てね"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "네! 오늘 밤에 친구하고 와요.",
+            "pronunciation": "ネ オヌル バメ チングハゴ ワヨ",
+            "japanese": "はい！今夜、友だちと来ます。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "market_vendor",
+                "korean": "좋아요! 기다릴게요~",
+                "pronunciation": "チョアヨ キダリルッケヨ",
+                "japanese": "いいわね！待ってるわよ～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  },
+                  {
+                    "text": "기다릴게요",
+                    "pronunciation": "キダリルッケヨ",
+                    "japanese": "待っていますね"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네! 오늘 밤에 친구하고 갔어요.",
+            "pronunciation": "ネ オヌル バメ チングハゴ ガッソヨ",
+            "japanese": "はい！今夜、友だちと行きました。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "market_vendor",
+                "korean": "어? 오늘 밤은 아직 안 왔어요~ 하하.",
+                "pronunciation": "オ オヌル バムン アジク アン ワッソヨ ハハ",
+                "japanese": "あれ？今夜は、まだ来てないわよ～ ははは。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "밤은",
+                    "pronunciation": "パムン",
+                    "japanese": "夜は"
+                  },
+                  {
+                    "text": "아직",
+                    "pronunciation": "アジク",
+                    "japanese": "まだ"
+                  },
+                  {
+                    "text": "안 왔어요",
+                    "pronunciation": "アン ワッソヨ",
+                    "japanese": "来ていません",
+                    "noteJa": "안（〜ない）＋왔어요（来ました）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네! 오늘 밤에 약국하고 와요.",
+            "pronunciation": "ネ オヌル バメ ヤククカゴ ワヨ",
+            "japanese": "はい！今夜、薬局と来ます。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "market_vendor",
+                "korean": "하하, 약국이 어떻게 와요?",
+                "pronunciation": "ハハ ヤククギ オットケ ワヨ",
+                "japanese": "ははは、薬局がどうやって来るの？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "약국이",
+                    "vocab": "vocab_229",
+                    "noteJa": "약국（薬局）＋이"
+                  },
+                  {
+                    "text": "어떻게",
+                    "pronunciation": "オットケ",
+                    "japanese": "どうやって"
+                  },
+                  {
+                    "text": "와요",
+                    "pronunciation": "ワヨ",
+                    "japanese": "来ますか"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "はい！今夜、友だちと来ます。",
+          "answers": [
+            "네! 오늘 밤에 친구하고 와요.",
+            "네, 오늘 밤에 친구하고 와요.",
+            "네! 친구하고 와요.",
+            "네, 친구하고 올게요.",
+            "네! 오늘 밤에 친구하고 올게요.",
+            "오늘 밤에 친구하고 와요!",
+            "네, 오늘 밤에 와요.",
+            "네! 친구랑 와요.",
+            "네, 오늘 밤에 친구하고 같이 와요."
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "speaker": "market_vendor",
+            "korean": "그럼 이따가 봐요~",
+            "pronunciation": "クロム イッタガ ボァヨ",
+            "japanese": "じゃあ、あとでね～",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "그럼",
+                "vocab": "vocab_197"
+              },
+              {
+                "text": "이따가",
+                "pronunciation": "イッタガ",
+                "japanese": "あとで"
+              },
+              {
+                "text": "봐요",
+                "vocab": "vocab_196",
+                "noteJa": "봐요（見ます）。이따가 봐요＝あとで会いましょう"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-10）。第10章の訪問（市場のおかみ。好きな順に回る4つの1つ）。また来たね → この前（第7章）のトッポッキがおいしかった（過去の形）→ 단골 → 注文（選択の往復）→ 今夜は포장마차もやるから、友だちと来て（event_042 へのつなぎ）。포장마차 は event_042 で覚えるので、ここでは注釈だけ。약국하고 は［약꾸카고］で ヤククカゴ（ク のあとの濃い音には ッ を付けない決まり）／ChatGPT の確認で、注文への返事を 맛있게 해 드릴게요・따뜻할 때 드세요 にし、×갔어요 への返事を 오늘 밤은 아직 안 왔어요 にした／確認：ChatGPT（2026-12-10）"
+  },
+  {
+    "id": "market_005",
+    "chapter": 10,
+    "location": "market",
+    "character": "friend",
+    "turns": [
+      {
+        "task": "「乾杯！」と言おう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "자, 한국 생활 한 달! 축하해!",
+            "pronunciation": "チャ ハングク センファル ハン ダル チュカヘ",
+            "japanese": "さあ、韓国生活1か月！おめでとう！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "자",
+                "pronunciation": "チャ",
+                "japanese": "さあ"
+              },
+              {
+                "text": "한국",
+                "vocab": "vocab_029"
+              },
+              {
+                "text": "생활",
+                "vocab": "vocab_241"
+              },
+              {
+                "text": "한 달",
+                "vocab": "vocab_240"
+              },
+              {
+                "text": "축하해",
+                "vocab": "vocab_255",
+                "noteJa": "축하해요 のタメ口"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "건배!",
+            "pronunciation": "コンベ",
+            "japanese": "乾杯！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "짠! 하하.",
+                "pronunciation": "ッチャン ハハ",
+                "japanese": "カンパーイ！ははは。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "짠",
+                    "pronunciation": "ッチャン",
+                    "japanese": "カンパイ（グラスを合わせる音）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "잘 먹었어!",
+            "pronunciation": "チャル モゴッソ",
+            "japanese": "ごちそうさま！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "벌써? 하하, 아직 시작도 안 했어~",
+                "pronunciation": "ポルッソ ハハ アジク シジャクト アン ヘッソ",
+                "japanese": "もう？ははは、まだ始めてもいないよ～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "벌써",
+                    "pronunciation": "ポルッソ",
+                    "japanese": "もう（早くも）"
+                  },
+                  {
+                    "text": "아직",
+                    "pronunciation": "アジク",
+                    "japanese": "まだ"
+                  },
+                  {
+                    "text": "시작도",
+                    "pronunciation": "シジャクト",
+                    "japanese": "始めることも",
+                    "noteJa": "시작（始まり）＋도（〜も）"
+                  },
+                  {
+                    "text": "안 했어",
+                    "pronunciation": "アン ヘッソ",
+                    "japanese": "していない",
+                    "noteJa": "안（〜ない）＋했어（した。해요 の過去の形のタメ口）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "미안해!",
+            "pronunciation": "ミアネ",
+            "japanese": "ごめん！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "응? 왜 미안해? 하하.",
+                "pronunciation": "ウン ウェ ミアネ ハハ",
+                "japanese": "ん？なんで謝るの？ははは。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "왜",
+                    "pronunciation": "ウェ",
+                    "japanese": "どうして"
+                  },
+                  {
+                    "text": "미안해",
+                    "vocab": "vocab_223",
+                    "noteJa": "미안해요（ごめんなさい。第9章）のタメ口"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "乾杯！",
+          "answers": [
+            "건배!",
+            "건배.",
+            "건배~",
+            "짠!",
+            "건배! 짠!",
+            "자, 건배!",
+            "우리 건배!"
+          ]
+        }
+      },
+      {
+        "task": "この1か月で一番楽しかったことを、タメ口で言おう（例：市場でトッポッキを食べた！）",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "이번 달에 뭐가 제일 재미있었어?",
+            "pronunciation": "イボン ダレ ムォガ ジェイル ジェミイッソッソ",
+            "japanese": "今月、何が一番楽しかった？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "이번 달에",
+                "pronunciation": "イボン ダレ",
+                "japanese": "今月",
+                "noteJa": "이번（今度の）＋달（月）＋에"
+              },
+              {
+                "text": "뭐가",
+                "vocab": "vocab_041",
+                "noteJa": "뭐（何）＋가"
+              },
+              {
+                "text": "제일",
+                "pronunciation": "チェイル",
+                "japanese": "一番"
+              },
+              {
+                "text": "재미있었어",
+                "vocab": "vocab_244",
+                "noteJa": "재미있어요（楽しいです）の過去の形のタメ口"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "시장에서 떡볶이 먹었어! 정말 맛있었어.",
+            "pronunciation": "シジャンエソ ットクポッキ モゴッソ チョンマル マシッソッソ",
+            "japanese": "市場でトッポッキを食べた！本当においしかった。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "맞아! 그 떡볶이 정말 맛있었지!",
+                "pronunciation": "マジャ ク ットクポッキ ジョンマル マシッソッチ",
+                "japanese": "そうそう！あのトッポッキ、本当においしかったよね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "맞아",
+                    "pronunciation": "マジャ",
+                    "japanese": "そうそう"
+                  },
+                  {
+                    "text": "그",
+                    "pronunciation": "ク",
+                    "japanese": "あの"
+                  },
+                  {
+                    "text": "떡볶이",
+                    "vocab": "vocab_168"
+                  },
+                  {
+                    "text": "정말",
+                    "vocab": "vocab_243"
+                  },
+                  {
+                    "text": "맛있었지",
+                    "pronunciation": "マシッソッチ",
+                    "japanese": "おいしかったよね",
+                    "noteJa": "맛있었（おいしかった）＋지（〜よね）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "시장에서 떡볶이 먹어요! 정말 맛있어요.",
+            "pronunciation": "シジャンエソ ットクポッキ モゴヨ チョンマル マシッソヨ",
+            "japanese": "市場でトッポッキを食べます！本当においしいです。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "응? 왜 존댓말이야? 하하.",
+                "pronunciation": "ウン ウェ ジョンデンマリヤ ハハ",
+                "japanese": "ん？なんで丁寧語なの？ははは。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "왜",
+                    "pronunciation": "ウェ",
+                    "japanese": "どうして"
+                  },
+                  {
+                    "text": "존댓말이야",
+                    "pronunciation": "チョンデンマリヤ",
+                    "japanese": "丁寧語なの",
+                    "noteJa": "존댓말（ていねいな言葉）。반말（タメ口。第5章）の反対"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "약국에서 떡볶이 먹었어! 정말 맛있었어.",
+            "pronunciation": "ヤククゲソ ットクポッキ モゴッソ チョンマル マシッソッソ",
+            "japanese": "薬局でトッポッキを食べた！本当においしかった。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "약국에서? 하하, 거기는 약국이야~",
+                "pronunciation": "ヤククゲソ ハハ コギヌン ヤククギヤ",
+                "japanese": "薬局で？ははは、そこは薬局だよ～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "약국에서",
+                    "vocab": "vocab_229",
+                    "noteJa": "약국（薬局）＋에서（〜で）"
+                  },
+                  {
+                    "text": "거기는",
+                    "vocab": "vocab_146",
+                    "noteJa": "거기（そこ）＋는"
+                  },
+                  {
+                    "text": "약국이야",
+                    "vocab": "vocab_229",
+                    "noteJa": "약국＋이야（タメ口の「〜だ」）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "この1か月で一番楽しかったことを、タメ口で言おう（例：市場でトッポッキを食べた！）",
+          "answers": [
+            "시장에서 떡볶이 먹었어! 정말 맛있었어.",
+            "시장에서 떡볶이 먹었어!",
+            "떡볶이 먹었어!",
+            "시장에서 떡볶이를 먹었어.",
+            "영화 봤어!",
+            "영화 봤어. 정말 재미있었어.",
+            "같이 영화 봤어!",
+            "공원에서 산책했어!",
+            "공원에서 산책했어. 정말 재미있었어.",
+            "지하철 탔어!",
+            "시장에 갔어!",
+            "빙수 먹었어!",
+            "같이 빙수 먹었어!",
+            "한국어 공부했어!",
+            "카페에서 커피 마셨어!",
+            "친구 만났어!",
+            "친구랑 영화를 봤어!",
+            "친구랑 카페에 갔어!",
+            "시장에 가서 떡볶이 먹었어!",
+            "포장마차에서 어묵 먹었어!",
+            "친구하고 쇼핑했어!",
+            "한강에서 산책했어!",
+            "친구랑 노래방에 갔어!"
+          ],
+          "reply": [
+            {
+              "speaker": "friend",
+              "korean": "와, 정말 좋았네!",
+              "pronunciation": "ワ チョンマル ジョアンネ",
+              "japanese": "わあ、本当によかったね！",
+              "expression": "smile",
+              "glosses": [
+                {
+                  "text": "정말",
+                  "vocab": "vocab_243"
+                },
+                {
+                  "text": "좋았네",
+                  "pronunciation": "チョアンネ",
+                  "japanese": "よかったね",
+                  "noteJa": "좋았어（よかった）の、感心したときの言い方。［조안네］"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "decision",
+        "task": "ハナに返事をしよう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "다음 달에도 같이 놀자!",
+            "pronunciation": "タウム ダレド ガチ ノルジャ",
+            "japanese": "来月も一緒に遊ぼうね！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "다음 달에도",
+                "pronunciation": "タウム ダレド",
+                "japanese": "来月も",
+                "noteJa": "다음（次の）＋달（月）＋에도（〜にも）"
+              },
+              {
+                "text": "같이",
+                "vocab": "vocab_112"
+              },
+              {
+                "text": "놀자",
+                "pronunciation": "ノルジャ",
+                "japanese": "遊ぼう"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "응, 좋아!",
+            "pronunciation": "ウン チョア",
+            "japanese": "うん、いいね！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "약속이야!",
+                "pronunciation": "ヤクソギヤ",
+                "japanese": "約束だよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "약속이야",
+                    "vocab": "vocab_191",
+                    "noteJa": "약속（約束）＋이야（タメ口の「〜だ」）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응! 또 시장에 가자!",
+            "pronunciation": "ウン ット シジャンエ ガジャ",
+            "japanese": "うん！また市場に行こう！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "좋아! 또 떡볶이 먹자!",
+                "pronunciation": "チョア ット ットクポッキ モクチャ",
+                "japanese": "いいね！またトッポッキ食べよう！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "또",
+                    "vocab": "vocab_245"
+                  },
+                  {
+                    "text": "떡볶이",
+                    "vocab": "vocab_168"
+                  },
+                  {
+                    "text": "먹자",
+                    "pronunciation": "モクチャ",
+                    "japanese": "食べよう"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응! 다음에는 영화 보자!",
+            "pronunciation": "ウン タウメヌン ヨンファ ボジャ",
+            "japanese": "うん！今度は映画を見よう！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "좋아! 약속!",
+                "pronunciation": "チョア ヤクソク",
+                "japanese": "いいね！約束！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "약속",
+                    "vocab": "vocab_191"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "어? 저기... 혹시 그 약사님 아니야?",
+            "pronunciation": "オ チョギ ホクシ グ ヤクサニム アニヤ",
+            "japanese": "あれ？あそこ……もしかして、あの薬剤師さんじゃない？",
+            "glosses": [
+              {
+                "text": "저기",
+                "vocab": "vocab_085"
+              },
+              {
+                "text": "혹시",
+                "pronunciation": "ホクシ",
+                "japanese": "もしかして"
+              },
+              {
+                "text": "그",
+                "pronunciation": "ク",
+                "japanese": "あの"
+              },
+              {
+                "text": "약사님",
+                "pronunciation": "ヤクサニム",
+                "japanese": "薬剤師さん",
+                "noteJa": "약사（薬剤師）＋님（〜さん。ていねいな呼び方）"
+              },
+              {
+                "text": "아니야",
+                "pronunciation": "アニヤ",
+                "japanese": "じゃない？",
+                "noteJa": "아니에요 のタメ口"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-10）。第10章の最後のお祝い（夜の포장마차。ハナとタメ口）。乾杯 → この1か月で一番楽しかったこと（自由会話。タメ口の過去の形。書く問題の正解を多めにし、何を答えても合うように反応は「わあ、本当によかったね！」）→ 来月も遊ぼう（選択の往復）→ となりの席に薬剤師（market_006 へ）。ハナの不正解への反応は smile。会話の場所は市場（market）だが、背景は포장마차（pocha）／ChatGPT の確認で、トッポッキの答えへの返事を 그 떡볶이 정말 맛있었지 にした（재미있었지 は食べ物に合わない）。書く問題の正解を足した。自由に答えたときの返事を 좋았겠다（よかっただろうね。その場にいなかった言い方）にする案があったが、ハナと一緒にしたことを答えることも多いので、와, 정말 좋았네! のままにした／確認：ChatGPT（2026-12-10）"
+  },
+  {
+    "id": "market_006",
+    "chapter": 10,
+    "location": "market",
+    "character": "pharmacist",
+    "turns": [
+      {
+        "task": "もう大丈夫です、ありがとうございますと伝えよう",
+        "lines": [
+          {
+            "speaker": "pharmacist",
+            "korean": "어? 안녕하세요! 지난주에 약국에 오셨죠?",
+            "pronunciation": "オ アンニョンハセヨ チナンジュエ ヤククゲ オショッチョ",
+            "japanese": "あれ？こんにちは！先週、薬局にいらっしゃいましたよね？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "안녕하세요",
+                "vocab": "vocab_001"
+              },
+              {
+                "text": "지난주에",
+                "vocab": "vocab_239",
+                "noteJa": "지난주（先週）＋에"
+              },
+              {
+                "text": "약국에",
+                "vocab": "vocab_229",
+                "noteJa": "약국（薬局）＋에"
+              },
+              {
+                "text": "오셨죠",
+                "pronunciation": "オショッチョ",
+                "japanese": "いらっしゃいましたよね",
+                "noteJa": "오시다（오다＝来る の尊敬の形）の過去 오셨 ＋죠（〜よね）。［오셛쬬］"
+              }
+            ]
+          },
+          {
+            "speaker": "pharmacist",
+            "korean": "배는 이제 괜찮으세요?",
+            "pronunciation": "ペヌン イジェ ゲンチャヌセヨ",
+            "japanese": "おなかは、もう大丈夫ですか？",
+            "glosses": [
+              {
+                "text": "배는",
+                "vocab": "vocab_225",
+                "noteJa": "배（おなか）＋는"
+              },
+              {
+                "text": "이제",
+                "pronunciation": "イジェ",
+                "japanese": "もう"
+              },
+              {
+                "text": "괜찮으세요",
+                "pronunciation": "ケンチャヌセヨ",
+                "japanese": "大丈夫ですか",
+                "noteJa": "괜찮아요 を、お客にていねいに聞く形（第9章の 아프세요 と同じ）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "네, 이제 괜찮아요. 감사합니다!",
+            "pronunciation": "ネ イジェ ゲンチャナヨ カムサハムニダ",
+            "japanese": "はい、もう大丈夫です。ありがとうございます！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "pharmacist",
+                "korean": "다행이에요!",
+                "pronunciation": "タヘンイエヨ",
+                "japanese": "よかったです！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "다행이에요",
+                    "pronunciation": "タヘンイエヨ",
+                    "japanese": "よかったです",
+                    "noteJa": "心配がなくなって、ほっとしたときの「よかった」"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네, 이제 아파요. 감사합니다!",
+            "pronunciation": "ネ イジェ アパヨ カムサハムニダ",
+            "japanese": "はい、今は痛いです。ありがとうございます！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "pharmacist",
+                "korean": "네? 아직 아파요? 괜찮아요?",
+                "pronunciation": "ネ アジク アパヨ ケンチャナヨ",
+                "japanese": "えっ？まだ痛いんですか？大丈夫ですか？",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "아직",
+                    "pronunciation": "アジク",
+                    "japanese": "まだ"
+                  },
+                  {
+                    "text": "아파요",
+                    "vocab": "vocab_224"
+                  },
+                  {
+                    "text": "괜찮아요",
+                    "vocab": "vocab_026"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "아니요, 배가 고파요.",
+            "pronunciation": "アニヨ ペガ ゴパヨ",
+            "japanese": "いいえ、おなかがすいています。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "pharmacist",
+                "korean": "하하, 그럼 여기서 많이 드세요!",
+                "pronunciation": "ハハ クロム ヨギソ マニ ドゥセヨ",
+                "japanese": "ははは、じゃあ、ここでたくさん召し上がってください！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "여기서",
+                    "vocab": "vocab_044",
+                    "noteJa": "여기（ここ）＋서（〜で）"
+                  },
+                  {
+                    "text": "많이",
+                    "vocab": "vocab_179"
+                  },
+                  {
+                    "text": "드세요",
+                    "vocab": "vocab_233"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "はい、もう大丈夫です。ありがとうございます！",
+          "answers": [
+            "네, 이제 괜찮아요. 감사합니다!",
+            "네, 괜찮아요. 감사합니다.",
+            "이제 괜찮아요. 감사합니다!",
+            "네, 이제 괜찮아요.",
+            "네, 다 나았어요. 감사합니다.",
+            "네, 이제 안 아파요. 감사합니다!",
+            "이제 괜찮아요. 고맙습니다!",
+            "네, 이제 괜찮아요. 고맙습니다."
+          ]
+        }
+      },
+      {
+        "task": "1日3回、ちゃんと飲んだと伝えよう",
+        "lines": [
+          {
+            "speaker": "pharmacist",
+            "korean": "약은 잘 드셨어요?",
+            "pronunciation": "ヤグン ジャル ドゥショッソヨ",
+            "japanese": "薬は、ちゃんとお飲みになりましたか？",
+            "glosses": [
+              {
+                "text": "약은",
+                "vocab": "vocab_228",
+                "noteJa": "약（薬）＋은"
+              },
+              {
+                "text": "잘",
+                "pronunciation": "チャル",
+                "japanese": "ちゃんと・よく"
+              },
+              {
+                "text": "드셨어요",
+                "pronunciation": "トゥショッソヨ",
+                "japanese": "お飲みになりましたか",
+                "noteJa": "드시다（召し上がる。第9章の 드세요）の過去の形。お客に聞くので尊敬の形。自分のことを答えるときは 먹었어요"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "네, 하루에 세 번 먹었어요.",
+            "pronunciation": "ネ ハルエ セ ボン モゴッソヨ",
+            "japanese": "はい、1日に3回飲みました。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "pharmacist",
+                "korean": "잘하셨어요!",
+                "pronunciation": "チャラショッソヨ",
+                "japanese": "よくできましたね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "잘하셨어요",
+                    "pronunciation": "チャラショッソヨ",
+                    "japanese": "よくなさいました",
+                    "noteJa": "잘하다（上手にする）の尊敬の過去の形。お客をほめる言い方"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네, 하루에 세 번 샀어요.",
+            "pronunciation": "ネ ハルエ セ ボン サッソヨ",
+            "japanese": "はい、1日に3回買いました。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "pharmacist",
+                "korean": "하하, 세 번이나 샀어요?",
+                "pronunciation": "ハハ セ ボニナ サッソヨ",
+                "japanese": "ははは、3回も買ったんですか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "세 번이나",
+                    "pronunciation": "セ ボニナ",
+                    "japanese": "3回も"
+                  },
+                  {
+                    "text": "샀어요",
+                    "pronunciation": "サッソヨ",
+                    "japanese": "買いました",
+                    "noteJa": "사요（買います）の過去の形"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "아니요, 하루에 세 번 먹었어요.",
+            "pronunciation": "アニヨ ハルエ セ ボン モゴッソヨ",
+            "japanese": "いいえ、1日に3回飲みました。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "pharmacist",
+                "korean": "네? 먹었어요, 안 먹었어요? 하하.",
+                "pronunciation": "ネ モゴッソヨ アン モゴッソヨ ハハ",
+                "japanese": "えっ？飲んだんですか、飲んでないんですか？ははは。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "먹었어요",
+                    "pronunciation": "モゴッソヨ",
+                    "japanese": "飲みました"
+                  },
+                  {
+                    "text": "안 먹었어요",
+                    "pronunciation": "アン モゴッソヨ",
+                    "japanese": "飲みませんでした",
+                    "noteJa": "안（〜ない）＋먹었어요"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "はい、1日に3回飲みました。",
+          "answers": [
+            "네, 하루에 세 번 먹었어요.",
+            "하루에 세 번 먹었어요.",
+            "네, 세 번 먹었어요.",
+            "네, 하루 세 번 먹었어요.",
+            "네, 하루에 세 번 잘 먹었어요.",
+            "네, 잘 먹었어요.",
+            "네, 다 먹었어요.",
+            "네, 하루에 세 번씩 먹었어요."
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "speaker": "pharmacist",
+            "korean": "그럼 오늘은 너무 많이 드시지 마세요~ 하하.",
+            "pronunciation": "クロム オヌルン ノム マニ ドゥシジ マセヨ ハハ",
+            "japanese": "じゃあ、今日は召し上がりすぎないでくださいね～ ははは。",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "그럼",
+                "vocab": "vocab_197"
+              },
+              {
+                "text": "오늘은",
+                "vocab": "vocab_045",
+                "noteJa": "오늘（今日）＋은"
+              },
+              {
+                "text": "너무",
+                "pronunciation": "ノム",
+                "japanese": "〜すぎる・とても"
+              },
+              {
+                "text": "많이",
+                "vocab": "vocab_179"
+              },
+              {
+                "text": "드시지 마세요",
+                "pronunciation": "トゥシジ マセヨ",
+                "japanese": "召し上がらないでください",
+                "noteJa": "드시다（召し上がる）＋지 마세요（〜しないでください）"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-10）。第10章。포장마차のとなりの席に、第9章の薬剤師 오윤재（2026-12-09 に立ち絵を付け、第10章にも出すことにした）。おなかはもう大丈夫？（第9章の食べすぎ）→ 大丈夫です → 薬はちゃんと飲んだ？ → 1日3回飲んだ（第9章の 하루에 세 번）→ 今日は食べすぎないで（第9章へのつなぎの冗談）。第9章と同じく、お客には尊敬の形（오셨죠・괜찮으세요・드셨어요・잘하셨어요・드시지 마세요）。主人公は自分のことなので 먹었어요。会話の場所は市場（market）だが、背景は포장마차（pocha）。×이제 아파요 への反応は、相手が心配する場面なので troubled／ChatGPT の確認で、薬剤師の言葉をお客への尊敬の形にした（왔지요 → 오셨죠、괜찮아요 → 괜찮으세요、먹었어요 → 드셨어요、잘했어요 → 잘하셨어요、먹지 마세요 → 드시지 마세요）。書く問題の正解に 세 번씩 を足した。네, 잘 먹었어요 はあいまいという指摘があったが、質問 약은 잘 드셨어요? への答えとして自然なので残した／確認：ChatGPT（2026-12-10）"
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "listen_044",
+    "afterEvent": "event_037",
+    "korean": "어제 영화를 봤어요.",
+    "pronunciation": "オジェ ヨンファルル ボァッソヨ",
+    "japanese": "昨日、映画を見ました。",
+    "distractors": [
+      {
+        "korean": "내일 영화를 봐요.",
+        "pronunciation": "ネイル ヨンファルル ボァヨ",
+        "japanese": "明日、映画を見ます。"
+      },
+      {
+        "korean": "어제 영화관에 갔어요.",
+        "pronunciation": "オジェ ヨンファグァネ ガッソヨ",
+        "japanese": "昨日、映画館に行きました。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-10）。第10章。過去と今の形（봤어요・봐요）と、時の言葉（어제・내일）の聞き分け／ChatGPT の確認で問題なし／確認：ChatGPT（2026-12-10）"
+  },
+  {
+    "id": "listen_045",
+    "afterEvent": "event_037",
+    "korean": "지난주에 시장에 갔어요.",
+    "pronunciation": "チナンジュエ シジャンエ ガッソヨ",
+    "japanese": "先週、市場に行きました。",
+    "distractors": [
+      {
+        "korean": "지난주에 공원에 갔어요.",
+        "pronunciation": "チナンジュエ ゴンウォネ ガッソヨ",
+        "japanese": "先週、公園に行きました。"
+      },
+      {
+        "korean": "이번 주에 시장에 가요.",
+        "pronunciation": "イボン ジュエ シジャンエ ガヨ",
+        "japanese": "今週、市場に行きます。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-10）。第10章。場所（시장・공원）と、過去と今の形（갔어요・가요）の聞き分け／ChatGPT の確認で問題なし／確認：ChatGPT（2026-12-10）"
+  },
+  {
+    "id": "listen_046",
+    "afterEvent": "event_042",
+    "korean": "떡볶이를 먹었어요.",
+    "pronunciation": "ットクポッキルル モゴッソヨ",
+    "japanese": "トッポッキを食べました。",
+    "distractors": [
+      {
+        "korean": "떡볶이를 샀어요.",
+        "pronunciation": "ットクポッキルル サッソヨ",
+        "japanese": "トッポッキを買いました。"
+      },
+      {
+        "korean": "김밥을 먹었어요.",
+        "pronunciation": "キムバブル モゴッソヨ",
+        "japanese": "キンパを食べました。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-10）。第10章。過去の形の動詞（먹었어요・샀어요）と、食べ物の聞き分け／ChatGPT の確認で問題なし／確認：ChatGPT（2026-12-10）"
+  },
+  {
+    "id": "listen_047",
+    "afterEvent": "event_042",
+    "korean": "정말 재미있었어요.",
+    "pronunciation": "チョンマル ジェミイッソッソヨ",
+    "japanese": "本当に楽しかったです。",
+    "distractors": [
+      {
+        "korean": "정말 맛있었어요.",
+        "pronunciation": "チョンマル マシッソッソヨ",
+        "japanese": "本当においしかったです。"
+      },
+      {
+        "korean": "정말 재미있어요.",
+        "pronunciation": "チョンマル ジェミイッソヨ",
+        "japanese": "本当に楽しいです。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-10）。第10章。재미있었어요・맛있었어요・재미있어요 の聞き分け（過去の形の 었 があるか）／ChatGPT の確認で問題なし／確認：ChatGPT（2026-12-10）"
+  }
+]

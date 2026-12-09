@@ -94,8 +94,8 @@ describe('data/ の実データ', () => {
   })
 })
 
-describe('教材の件数（第9章まで）', () => {
-  it('単語237・文法20・会話26・イベント35・おはなし29・読み物7・リスニング43・コラム9・ドリル12・章末テスト9・家具32', () => {
+describe('教材の件数（第10章まで）', () => {
+  it('単語259・文法21・会話32・イベント42・おはなし32・読み物8・リスニング47・コラム10・ドリル12・章末テスト10・家具34', () => {
     expect({
       vocabulary: content.vocabulary.length,
       grammar: content.grammar.length,
@@ -108,7 +108,7 @@ describe('教材の件数（第9章まで）', () => {
       drills: content.drills.length,
       chapterTests: content.chapterTests.length,
       furniture: content.furniture.length,
-    }).toEqual({ vocabulary: 237, grammar: 20, conversations: 26, events: 35, stories: 29, readings: 7, listening: 43, columns: 9, drills: 12, chapterTests: 9, furniture: 32 })
+    }).toEqual({ vocabulary: 259, grammar: 21, conversations: 32, events: 42, stories: 32, readings: 8, listening: 47, columns: 10, drills: 12, chapterTests: 10, furniture: 34 })
   })
 
   it('第9章で足したもの：薬局（繁華街）・薬剤師・場面の背景 subway と downtown・効果音 subway・図の絵 body の絵と音がある', () => {
@@ -129,13 +129,42 @@ describe('教材の件数（第9章まで）', () => {
     const drill = content.drills.find((d) => d.id === 'drill_012')
     expect(drill?.figures?.map((f) => (f.type === 'image' ? f.image : f.type))).toEqual(['face', 'body'])
   })
+
+  it('第10章で足したもの：ポジャンマチャ（繁華街。市場のおかみが立つ。曲は市場の曲を使い回す）の背景と、テントの所のマップの札。event_042 で開く', () => {
+    expect(findLocation('pocha')).toMatchObject({ nameJa: 'ポジャンマチャ', district: 'downtown', bgm: 'market', staff: 'market_vendor' })
+    expect(backgroundImage('pocha')).toBeDefined()
+    // 繁華街のマップの左下の、オレンジのテントが並ぶ所（駅の出口の札とは重ならない）
+    const area = findLocation('pocha')?.mapArea
+    expect(area).toEqual({ x: 2, y: 61, w: 39, h: 14 })
+    const exit = content.districts.find((d) => d.id === 'downtown')?.exits[0]?.mapArea
+    expect((area?.y ?? 0) + (area?.h ?? 0)).toBeLessThanOrEqual(exit?.y ?? 0)
+    expect(content.events.find((e) => e.id === 'event_042')).toMatchObject({ location: 'market', unlocks: ['pocha'] })
+    // ほかのイベントでは開かない
+    expect(content.events.filter((e) => e.unlocks?.includes('pocha')).map((e) => e.id)).toEqual(['event_042'])
+  })
+
+  it('第10章の好きな順の訪問（案A）：event_038〜041 は event_037 だけが前提で、別々の施設。お祝い event_042 は4つすべてが前提で、もう開いている市場で始め、背景をポジャンマチャにする', () => {
+    const find = (id: string) => content.events.find((e) => e.id === id)
+    const visits = ['event_038', 'event_039', 'event_040', 'event_041']
+    for (const id of visits) {
+      expect(find(id)?.requires, id).toEqual(['event_037'])
+      expect(find(id)?.unlocks, id).toBeUndefined()
+    }
+    expect(new Set(visits.map((id) => find(id)?.location)).size).toBe(4)
+    expect(find('event_042')?.requires).toEqual(visits)
+    expect(find('event_042')?.steps[0]).toEqual({ type: 'background', id: 'pocha' })
+    expect(content.stories.find((s) => s.id === 'story_031')?.beats.some((b) => b.type === 'scene' && b.background === 'pocha')).toBe(true)
+    // 会話 market_005（ハナ）・market_006（薬剤師）は、市場の会話で、ポジャンマチャの場面
+    for (const id of ['market_005', 'market_006']) expect(content.conversations.find((c) => c.id === id)?.location, id).toBe('market')
+    expect(find('event_043')?.requires).toEqual(['event_042'])
+  })
 })
 
 describe('家具と部屋（Phase 4 区切り3）', () => {
-  it('家具は32点（カタログ26点・節目専用4点・物語でもらう2点。第4章でお菓子のかご furniture_022、第5章でギター furniture_023・写真の額 furniture_024、第6章で勉強机 furniture_025・地球儀 furniture_026、第7章で灯ろう furniture_027・つぼ furniture_028、第8章でカレンダー furniture_029・ござ furniture_030、第9章でクマのぬいぐるみ furniture_031・薬箱 furniture_032 を足した）。どの場所にも、カタログで買える家具がある', () => {
-    expect(content.furniture).toHaveLength(32)
-    expect(content.furniture.filter((f) => f.milestone === null && f.giftEvent === undefined)).toHaveLength(26)
-    expect(content.furniture.filter((f) => f.giftEvent !== undefined).map((f) => f.id)).toEqual(['furniture_024', 'furniture_031'])
+  it('家具は34点（カタログ27点・節目専用4点・物語でもらう3点。第4章でお菓子のかご furniture_022、第5章でギター furniture_023・写真の額 furniture_024、第6章で勉強机 furniture_025・地球儀 furniture_026、第7章で灯ろう furniture_027・つぼ furniture_028、第8章でカレンダー furniture_029・ござ furniture_030、第9章でクマのぬいぐるみ furniture_031・薬箱 furniture_032、第10章で花びん furniture_033・コートハンガー furniture_034 を足した）。どの場所にも、カタログで買える家具がある', () => {
+    expect(content.furniture).toHaveLength(34)
+    expect(content.furniture.filter((f) => f.milestone === null && f.giftEvent === undefined)).toHaveLength(27)
+    expect(content.furniture.filter((f) => f.giftEvent !== undefined).map((f) => f.id)).toEqual(['furniture_024', 'furniture_031', 'furniture_033'])
     for (const slot of content.balance.room.slots) {
       // 物語とつながる家具（afterEvent）・物語でもらう家具（giftEvent）でなく、最初から並ぶ家具
       expect(content.furniture.some((f) => f.slot === slot.id && f.milestone === null && f.afterEvent === undefined && f.giftEvent === undefined), slot.id).toBe(true)
@@ -177,6 +206,16 @@ describe('家具と部屋（Phase 4 区切り3）', () => {
     }
   })
 
+  it('第10章の家具：花びんは買わずに event_042（ポジャンマチャのお祝い）を終えたときにもらう。コートハンガーは event_043（先生と最後のふり返り）のあとでカタログに並ぶ。どちらも部屋の絵がある', () => {
+    const find = (id: string) => content.furniture.find((f) => f.id === id)
+    expect(find('furniture_033')).toMatchObject({ giftEvent: 'event_042', price: null, level: null, milestone: null, slot: 'window', image: 'flower_vase', vocab: 'vocab_258' })
+    expect(find('furniture_034')).toMatchObject({ afterEvent: 'event_043', price: 220, level: 8, slot: 'floor_left', image: 'coat_rack', vocab: 'vocab_259' })
+    for (const key of ['flower_vase', 'coat_rack']) {
+      expect(assets.furniture[key], key).toBeDefined()
+      expect(assets.roomFurniture[key], key).toBeDefined()
+    }
+  })
+
   it('どの家具にも、韓国語の名前（確認済みの名詞）がある。観葉植物と鉢植え・本棚2つ・ラグ3つは同じ単語', () => {
     for (const f of content.furniture) {
       const v = content.vocabulary.find((x) => x.id === f.vocab)
@@ -187,7 +226,7 @@ describe('家具と部屋（Phase 4 区切り3）', () => {
     expect(shared('vocab_070')).toEqual(['furniture_007', 'furniture_014'])
     expect(shared('vocab_072')).toEqual(['furniture_009', 'furniture_012'])
     expect(shared('vocab_077')).toEqual(['furniture_016', 'furniture_017', 'furniture_020'])
-    expect(new Set(content.furniture.map((f) => f.vocab)).size).toBe(28)
+    expect(new Set(content.furniture.map((f) => f.vocab)).size).toBe(30)
   })
 
   it('節目専用の家具は 7・30・50・100 日（docs/PHASE4_HOME_PLAN.md）', () => {
@@ -299,8 +338,8 @@ describe('第7章：繁華街の地区・市場・おかみ（Phase 5 区切り4
     expect(content.districts.find((d) => d.id === 'downtown')?.exits.map((e) => e.to)).toEqual(['town'])
   })
 
-  it('第6章までの施設は家の近く。市場は繁華街で、event_025（駅でハナと待ち合わせ）で開く（第9章で、繁華街に薬局を足した）', () => {
-    expect(content.locations.filter((l) => l.district === 'downtown').map((l) => l.id)).toEqual(['market', 'pharmacy'])
+  it('第6章までの施設は家の近く。市場は繁華街で、event_025（駅でハナと待ち合わせ）で開く（第9章で薬局、第10章でポジャンマチャを、繁華街に足した）', () => {
+    expect(content.locations.filter((l) => l.district === 'downtown').map((l) => l.id)).toEqual(['market', 'pharmacy', 'pocha'])
     expect(content.events.find((e) => e.id === 'event_025')).toMatchObject({ location: 'station', unlocks: ['market'] })
   })
 
@@ -367,13 +406,20 @@ describe('施設の画面に立つ人（区切り4 のあとの直し）', () =>
       event_034: 'friend',
       // 薬局の薬剤師（2026-12-09 に名前と立ち絵を付けた）
       event_035: 'pharmacist',
+      // 第10章：好きな順の訪問（それぞれの施設の人）。スジンへの訪問は自宅の部屋で話す
+      event_038: 'cafe_staff',
+      event_039: 'store_clerk',
+      event_040: 'neighbor',
+      event_041: 'market_vendor',
+      // お祝いは最初に背景をポジャンマチャに切り替えるので、会話の相手（ハナ）ではなく市場のおかみ
+      event_042: 'market_vendor',
     }
     for (const e of content.events) expect(at(e.location, e.id), e.id).toBe(expected[e.id] ?? null)
   })
 
   it('次のイベントがその施設にないとき（ほかの施設が次・全部終えた）は、働いている人', () => {
     const staff = Object.fromEntries(content.locations.map((l) => [l.id, at(l.id, undefined)]))
-    expect(staff).toEqual({ home: null, cafe: 'cafe_staff', convenience_store: 'store_clerk', bookstore: 'bookstore_clerk', park: null, station: null, market: 'market_vendor', pharmacy: 'pharmacist' })
+    expect(staff).toEqual({ home: null, cafe: 'cafe_staff', convenience_store: 'store_clerk', bookstore: 'bookstore_clerk', park: null, station: null, market: 'market_vendor', pharmacy: 'pharmacist', pocha: 'market_vendor' })
   })
 
   it('名札だけの人物は、名前のない人物。放送は声だけ', () => {

@@ -6,22 +6,24 @@ import { TownMap } from '../components/scene/TownMap'
 import { ScreenLayout } from '../components/ScreenLayout'
 import { assets, content } from '../data'
 import type { Location } from '../data/types'
-import { nextEvent, unlockedLocations } from '../game/events/events'
-import { districtOf, initialDistrict, openDistricts } from '../game/map/districts'
+import { targetLocations, unlockedLocations } from '../game/events/events'
+import { initialDistrict, openDistricts, targetDistricts } from '../game/map/districts'
 
 type MappedLocation = Location & { mapArea: NonNullable<Location['mapArea']> }
 
 export function MainPage() {
   const { state, dispatch } = useGame()
   const progress = state.save?.progress
-  const target = progress === undefined ? undefined : nextEvent(content.events, progress)?.location
+  // 目標の施設：始められるイベントの施設（好きな順のイベントでは複数。GAME_SPEC v2.20）
+  const targets = progress === undefined ? [] : targetLocations(content.events, progress)
+  const targetSet = new Set(targets)
   // 最初から行ける施設と、終えたイベントで開いた施設（GAME_SPEC 6-1・計画 Q13）
   const unlocked = unlockedLocations(content.events, content.balance.initialLocations, progress?.completedEvents ?? [])
   // 地区（GAME_SPEC 6-1）：施設が開いた地区だけ切り替えに出す。開いたときは目標の地区を出し、手で切り替えたらそのまま（区切り4の計画 Q3）
   const districts = openDistricts(content.districts, content.locations, unlocked)
-  const [shownId, setShownId] = useState(() => initialDistrict(districts, content.locations, target, progress?.currentLocationId ?? null))
+  const [shownId, setShownId] = useState(() => initialDistrict(districts, content.locations, targets, progress?.currentLocationId ?? null))
   const shown = districts.find((d) => d.id === shownId) ?? districts[0]
-  const targetDistrict = districtOf(content.locations, target)
+  const marked = targetDistricts(content.locations, targets)
   const go = (locationId: string) => dispatch({ type: 'goToLocation', locationId, now: nowIso() })
 
   const here = content.locations.filter((l) => shown === undefined || l.district === shown.id)
@@ -45,11 +47,11 @@ export function MainPage() {
       {districts.length > 1 && (
         <div className="district-tabs" role="group" aria-label="地区" style={{ gridTemplateColumns: `repeat(${districts.length}, minmax(0, 1fr))` }}>
           {districts.map((d) => {
-            const marked = d.id === targetDistrict && d.id !== shown?.id
+            const badge = marked.has(d.id) && d.id !== shown?.id
             return (
               <button key={d.id} type="button" className="district-tab" aria-pressed={d.id === shown?.id} onClick={() => setShownId(d.id)}>
                 {d.nameJa}
-                {marked && (
+                {badge && (
                   <span className="district-tab__badge">
                     <span aria-hidden="true">● </span>目標
                   </span>
@@ -60,17 +62,17 @@ export function MainPage() {
         </div>
       )}
       <p className="panel-text">行きたい場所を選んでください。</p>
-      {image !== undefined && <TownMap key={shown?.id} image={image} locations={mapped} isOpen={(id) => unlocked.has(id)} targetId={target} onSelect={go} exits={exits} />}
+      {image !== undefined && <TownMap key={shown?.id} image={image} locations={mapped} isOpen={(id) => unlocked.has(id)} targetIds={targetSet} onSelect={go} exits={exits} />}
       {listed.length > 0 && (
         <ul className="tile-grid">
           {listed.map((loc) => {
             const open = unlocked.has(loc.id)
             return (
               <li key={loc.id}>
-                <Button className={`tile${loc.id === target ? ' tile--target' : ''}`} disabled={!open} onClick={() => go(loc.id)}>
+                <Button className={`tile${targetSet.has(loc.id) ? ' tile--target' : ''}`} disabled={!open} onClick={() => go(loc.id)}>
                   <span className="tile__name">{loc.nameJa}</span>
                   {!open && <span className="tile__note">🔒 まだ行けません</span>}
-                  {open && loc.id === target && <span className="tile__note">目標</span>}
+                  {open && targetSet.has(loc.id) && <span className="tile__note">目標</span>}
                 </Button>
               </li>
             )

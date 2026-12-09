@@ -2954,6 +2954,52 @@ function resolveEventRequirements(events: GameEvent[], issues: ValidationIssue[]
   return inCycle.size > 0 ? resolveEventRequirements(remaining, issues, fileOf) : remaining
 }
 
+/**
+ * 好きな順のイベント（GAME_SPEC v2.20。CONTENT_FORMAT 11-2）の決まり。知らせるだけで、イベントは除外しない。
+ * 2つのイベントは、どちらも他方の前提（さかのぼったすべて）に入っていなければ、同時に始められることがある（同時に始められるイベント）。
+ * - 同時に始められるイベントは、別々の施設に置く（施設の画面のボタンは1つだけのため）
+ * - 同時に始められるイベントには unlocks・start: "auto"・1日の終わり（dayEnd）を書かない
+ *   （どれが最後に終わるかが遊び方で変わるため。施設を開くのは、それらすべてを前提にするイベント（お祝いなど）に書く）
+ * - イベントの施設は、そのイベントを始められるときには開いている（最初から行ける施設か、前提のイベントの unlocks で開く施設）
+ */
+function checkEventOrder(events: readonly GameEvent[], initialLocations: readonly string[], issues: ValidationIssue[], fileOf: ReadonlyMap<string, string>): void {
+  const byId = new Map(events.map((e) => [e.id, e]))
+  const ancestors = new Map<string, Set<string>>()
+  for (const e of events) {
+    const seen = new Set<string>()
+    const stack = [...e.requires]
+    while (stack.length > 0) {
+      const id = stack.pop()
+      if (id === undefined || seen.has(id)) continue
+      seen.add(id)
+      stack.push(...(byId.get(id)?.requires ?? []))
+    }
+    ancestors.set(e.id, seen)
+  }
+  const push = (e: GameEvent, path: string, message: string) => issues.push({ file: fileOf.get(e.id) ?? '', index: null, id: e.id, path, message })
+  const concurrentWith = new Map<string, string[]>()
+  events.forEach((a, i) => {
+    for (const b of events.slice(i + 1)) {
+      if (ancestors.get(a.id)?.has(b.id) === true || ancestors.get(b.id)?.has(a.id) === true) continue
+      concurrentWith.set(a.id, [...(concurrentWith.get(a.id) ?? []), b.id])
+      concurrentWith.set(b.id, [...(concurrentWith.get(b.id) ?? []), a.id])
+      if (a.location === b.location) push(b, 'location', `${a.id} と同時に始められるので、別々の施設に置いてください（どちらも ${b.location}）`)
+    }
+  })
+  for (const e of events) {
+    const others = concurrentWith.get(e.id)
+    if (others !== undefined) {
+      const with_ = `${others.join('・')} と同時に始められるイベント（好きな順に遊ぶイベント）`
+      if (e.unlocks !== undefined) push(e, 'unlocks', `${with_}には、unlocks を書けません（どれが最後か決まらないため）。それらすべてを前提にするイベントに書いてください`)
+      if (e.start === 'auto') push(e, 'start', `${with_}は、自動で始めることはできません`)
+      if (e.steps.some((s) => s.type === 'dayEnd')) push(e, 'steps', `${with_}には、1日の終わり（dayEnd）を置けません`)
+    }
+    const open = new Set(initialLocations)
+    for (const id of ancestors.get(e.id) ?? []) for (const l of byId.get(id)?.unlocks ?? []) open.add(l)
+    if (!open.has(e.location)) push(e, 'location', `施設 ${e.location} は、このイベントを始められるときにはまだ開いていません（最初から行ける施設か、前提のイベントの unlocks で開く施設にしてください）`)
+  }
+}
+
 /** 同じ会話・おはなし・読み物・注文が、複数のイベントで使われていないか（後から出てきたイベントを除外する） */
 function checkSingleUseSteps(events: GameEvent[], issues: ValidationIssue[], fileOf: ReadonlyMap<string, string>): GameEvent[] {
   const usedBy = new Map<string, string>()
@@ -3167,6 +3213,7 @@ export function loadContent(input: ContentInput): LoadedContent {
   const earSets = validateKind('earSets', input.earSets, ctx, contentIds, issues)
   const eventIds = new Set(events.map((e) => e.id))
   const balance = loadBalance(input.balance, { ...ctx, eventIds }, issues)
+  checkEventOrder(events, balance.initialLocations, issues, eventFiles)
   const achievements = loadAchievements(input.achievements, chapters, issues)
   const furniture = loadFurniture(input.furniture, balance, ctx.vocabularyIds, eventIds, issues)
 

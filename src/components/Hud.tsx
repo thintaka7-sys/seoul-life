@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useGame } from '../app/GameContext'
 import { content, findLocation } from '../data'
-import { allEventsCompleted, nextEvent } from '../game/events/events'
+import { hudObjective } from '../game/events/objective'
 import { levelProgress } from '../game/progression/level'
 import { useCountUp } from './useCountUp'
 
@@ -18,9 +18,7 @@ export function Hud() {
     lastShownXp = value
   }, [value])
   if (save === null) return null
-  const next = nextEvent(content.events, save.progress)
-  const place = next === undefined ? undefined : findLocation(next.location)
-  const done = allEventsCompleted(content.events, save.progress)
+  const objective = hudObjective(content.events, save.progress, (id) => findLocation(id)?.nameJa)
   const level = levelProgress(value, content.balance.levels)
 
   return (
@@ -38,15 +36,16 @@ export function Hud() {
       <div className="hud__bar" role="progressbar" aria-label="次のレベルまで" aria-valuemin={0} aria-valuemax={level.needed} aria-valuenow={level.current}>
         <span className="hud__bar-fill" style={{ width: `${Math.round((level.current / level.needed) * 100)}%` }} />
       </div>
-      {next !== undefined ? (
+      {objective?.kind === 'event' ? (
         <p className="hud__objective">
           <span className="hud__label">目標</span>
-          {next.objectiveJa}
-          {place !== undefined && <span className="hud__place">（{place.nameJa}）</span>}
+          {objective.event.objectiveJa}
+          {objective.placeJa !== undefined && <span className="hud__place">（{objective.placeJa}）</span>}
         </p>
-      ) : done ? (
+      ) : objective !== null ? (
         <p className="hud__objective">
-          <span className="hud__label">目標</span>最初の1日をクリアしました。好きな場所で遊び直せます
+          <span className="hud__label">目標</span>
+          {objective.text}
         </p>
       ) : null}
     </div>

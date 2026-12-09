@@ -7,8 +7,10 @@
 // - 聞き取りは、読み上げが使えれば全問正解、使えなければ飛ばす案内が出る
 // - 章の終わりの画面に「第N章 クリア」と章の題が出る。unlocks の施設が開いた知らせが出る
 // - イベントを終えると施設の画面に戻り、終えたイベントとして記録される
+// - 好きな順のイベント（前提を満たしたイベントが複数。第10章）：マップの目標の印が始められる施設すべてに付き、HUD が「好きな順に：…（残りn）」。
+//   --order reverse で、ファイルと逆の順に遊ぶ。まだ前提を満たしていないイベントのボタンは出ない。全部を終えたら HUD に「ソウルでの1か月をクリアしました！…」
 // - 段階の種類ごとに、横スクロールなし・ボタン44px以上。仮データの印（reviewed: false）が出ない
-// 使い方: node scripts/e2e/playthrough.mjs <URL> [--from 4] [--to 10] [--width 375|1280|both] [--shots]
+// 使い方: node scripts/e2e/playthrough.mjs <URL> [--from 4] [--to 10] [--width 375|1280|both] [--shots] [--order forward|reverse]
 //   --from 1 にすると、はじめから（第1章）遊ぶ。2以上なら、その前の章のイベントを終えたセーブデータから始める。
 //   教材が --from の章にまだなければ、その旨を出して終わる（終了コード 0）。
 
@@ -27,9 +29,11 @@ const SHOTS = args.includes('--shots')
 //   URL に ?debug=audio を付けると、終わったときに音の記録を e2e-output/playthrough/audio-log-幅.txt に書き出す
 const IOS = args.includes('--ios')
 const TO = Number(option('--to', '99'))
+// --order reverse：前提を満たしたイベントが複数あるとき（好きな順のイベント）、ファイルで後のものから遊ぶ（ふだんは forward：ファイルで先のものから）
+const ORDER = option('--order', 'forward')
 const WIDTHS = { 375: [[375, 760, true]], 1280: [[1280, 800, false]], both: [[375, 760, true], [1280, 800, false]] }[option('--width', 'both')]
-if (!Number.isInteger(FROM) || FROM < 1 || !Number.isInteger(TO) || TO < FROM || WIDTHS === undefined) {
-  console.error('使い方: node scripts/e2e/playthrough.mjs <URL> [--from 4] [--to 10] [--width 375|1280|both] [--shots]')
+if (!Number.isInteger(FROM) || FROM < 1 || !Number.isInteger(TO) || TO < FROM || WIDTHS === undefined || !['forward', 'reverse'].includes(ORDER)) {
+  console.error('使い方: node scripts/e2e/playthrough.mjs <URL> [--from 4] [--to 10] [--width 375|1280|both] [--shots] [--order forward|reverse]')
   process.exit(2)
 }
 
@@ -81,16 +85,29 @@ const stagePerson = `document.querySelector('.stage .stage__portrait')?.dataset.
 const initialLocations = readJson('game/balance.json').initialLocations
 /** 終えたイベントから、開いている施設 */
 const unlockedBy = (completed) => new Set([...initialLocations, ...events.filter((e) => completed.has(e.id)).flatMap((e) => e.unlocks ?? [])])
+/** いま始められるイベント（ゲームの availableEvents と同じ：途中のイベントがあればそれだけ。なければ前提を満たした未完了のものすべて。ファイルの順） */
+function availableIn(progress) {
+  const active = progress.activeEvent === null ? undefined : eventsById.get(progress.activeEvent.id)
+  if (active !== undefined) return [active]
+  const done = new Set(progress.completedEvents)
+  return events.filter((e) => !done.has(e.id) && e.requires.every((r) => done.has(r)))
+}
+/** HUD の目標の言葉（ゲームの src/game/events/objective.ts と同じ） */
+const ALL_DONE_TEXT = 'ソウルでの1か月をクリアしました！続きの章は準備中です。好きな場所で遊び直せます'
+const hudText = () => evaluate(`document.querySelector('.hud__objective')?.textContent.replace(/^目標/, '') ?? null`)
+const anyOrderText = (available) => `好きな順に：${[...new Set(available.map((e) => locations.get(e.location)?.nameJa ?? e.location))].join('・')}（残り${available.length}）`
+/** 好きな順のイベントを確かめた幅（マップの写真は幅ごとに1回） */
+const anyOrderShot = new Set()
 const bookXp = readJson('game/balance.json').xp.book
 const cgManifest = readJson('assets/manifest.json').cg ?? {}
 const bgManifest = readJson('assets/manifest.json').backgrounds ?? {}
 const sfxManifest = readJson('assets/audio.json').sfx ?? {}
-/** 場面の背景のキー（施設の背景・引っ越したばかりの部屋でないもの）。イベントの段階とおはなしの scene に出てくる順 */
+/** 場面の背景のキー（そのイベントの施設の背景・引っ越したばかりの部屋でないもの。ほかの施設の背景は入れる：市場で始めるお祝いのポジャンマチャ pocha など）。イベントの段階とおはなしの scene に出てくる順 */
 const sceneBackgroundsOf = (ev) => {
   const keys = ev.steps.flatMap((s) =>
     s.type === 'background' ? [s.id] : s.type === 'story' ? (stories.get(s.id)?.beats ?? []).filter((b) => b.type === 'scene' && typeof b.background === 'string').map((b) => b.background) : [],
   )
-  return keys.filter((k, i) => !locations.has(k) && k !== 'home_moving' && bgManifest[k] !== undefined && keys[i - 1] !== k)
+  return keys.filter((k, i) => k !== ev.location && k !== 'home_moving' && bgManifest[k] !== undefined && keys[i - 1] !== k)
 }
 /** おはなしの台詞の話者のうち、名札だけで出るもの（主人公・名前のない人物・声だけのもの）と、その名札の言葉 */
 const storyPlatesOf = (ev) => {
@@ -228,25 +245,37 @@ const districtTabs = () =>
 const checkedExit = new Set()
 
 /**
- * 地区（GAME_SPEC 6-1）：切り替えは、施設が開いた地区が2つ以上のときだけ出る。マップを開いたときは、次のイベントの場所（target）がある地区を出す。
- * 繁華街に初めて来たときは、出口（地下鉄の駅）で家の近くに切り替わり、繁華街の切り替えに「● 目標」が付くこと、手で戻せることも確かめる
+ * 地区（GAME_SPEC 6-1）：切り替えは、施設が開いた地区が2つ以上のときだけ出る。
+ * マップを開いたときは、目標の施設（始められるイベントの施設。好きな順のときは複数）から決めた地区を出す：
+ * 最後にいた施設の地区に目標があればそこ、なければファイルで先の目標の地区。ほかに目標のある地区の切り替えには「● 目標」が付く。
+ * 目標が2つ以上なら、マップの目標の印が出ている地区の目標すべてに付き、HUD が「好きな順に：…（残りn）」になることも確かめる。
+ * 繁華街に初めて来たときは、出口（地下鉄の駅）で家の近くに切り替わり、目標のある地区の切り替えに「● 目標」が付くこと、手で戻せることも確かめる
  */
-async function checkDistricts(targetId, P, W) {
-  const completed = new Set((await saved()).progress.completedEvents)
+async function checkDistricts(locationId, P, W) {
+  const s = await saved()
+  const completed = new Set(s.progress.completedEvents)
   const unlocked = unlockedBy(completed)
   const open = districts.filter((d) => [...locations.values()].some((l) => l.district === d.id && unlocked.has(l.id)))
   const tabs = await districtTabs()
+  const available = availableIn(s.progress)
+  const targetLocs = [...new Set(available.map((e) => e.location))]
+  const targetDs = new Set(targetLocs.map((id) => locations.get(id)?.district))
+  if (available.length >= 2) await checkAnyOrder(available, targetLocs, P, W)
   if (open.length < 2) {
     check(`${P}：地区がひとつのうちは、マップの切り替えを出さない`, tabs.length === 0, JSON.stringify(tabs))
     return
   }
-  const target = districts.find((d) => d.id === locations.get(targetId)?.district)
+  const isOpen = (id) => open.some((d) => d.id === id)
+  const current = locations.get(s.progress.currentLocationId)?.district
+  const shownId = isOpen(current) && targetDs.has(current) ? current : ([...targetDs].find(isOpen) ?? (isOpen(current) ? current : open[0]?.id))
+  const shown = districts.find((d) => d.id === shownId)
+  const markedOk = (ts, pressedId) => ts.every((t) => t.marked === (t.name !== districts.find((d) => d.id === pressedId)?.nameJa && [...targetDs].some((id) => districts.find((d) => d.id === id)?.nameJa === t.name)))
   check(
-    `${P}：マップの切り替え（${open.map((d) => d.nameJa).join('／')}）を出し、目標「${locations.get(targetId)?.nameJa}」のある${target?.nameJa}のマップを先に出す`,
-    JSON.stringify(tabs.map((t) => t.name)) === JSON.stringify(open.map((d) => d.nameJa)) && tabs.find((t) => t.pressed)?.name === target?.nameJa && tabs.every((t) => !t.marked),
+    `${P}：マップの切り替え（${open.map((d) => d.nameJa).join('／')}）を出し、目標（${targetLocs.map((id) => locations.get(id)?.nameJa).join('・')}）から決めた${shown?.nameJa}のマップを先に出す。ほかに目標のある地区には「● 目標」`,
+    JSON.stringify(tabs.map((t) => t.name)) === JSON.stringify(open.map((d) => d.nameJa)) && tabs.find((t) => t.pressed)?.name === shown?.nameJa && markedOk(tabs, shownId),
     JSON.stringify(tabs),
   )
-  const exit = target?.exits[0]
+  const exit = shown?.exits[0]
   if (exit === undefined || checkedExit.has(W)) return
   checkedExit.add(W)
   const to = districts.find((d) => d.id === exit.to)
@@ -254,16 +283,37 @@ async function checkDistricts(targetId, P, W) {
   await sleep(150)
   const after = await districtTabs()
   check(
-    `${P}：${target?.nameJa}の「${exit.nameJa}」を押すと${to?.nameJa}のマップになり、${target?.nameJa}の切り替えに「● 目標」が付く`,
-    after.find((t) => t.pressed)?.name === to?.nameJa && after.find((t) => t.name === target?.nameJa)?.marked === true && after.filter((t) => t.marked).length === 1,
+    `${P}：${shown?.nameJa}の「${exit.nameJa}」を押すと${to?.nameJa}のマップになり、目標のある地区の切り替えに「● 目標」が付く`,
+    after.find((t) => t.pressed)?.name === to?.nameJa && markedOk(after, to?.id) && after.some((t) => t.marked),
     JSON.stringify(after),
   )
   await layoutCheck(`${P} マップ（${to?.nameJa}・切り替えつき）`)
-  await click(target?.nameJa ?? '', { exact: false, within: '.district-tabs' })
+  await click(shown?.nameJa ?? '', { exact: false, within: '.district-tabs' })
   await sleep(150)
-  check(`${P}：切り替えを押すと${target?.nameJa}のマップに戻る`, (await districtTabs()).find((t) => t.pressed)?.name === target?.nameJa)
-  await layoutCheck(`${P} マップ（${target?.nameJa}）`)
-  if (SHOTS) await shot(`map-${W}-${target?.id}`)
+  check(`${P}：切り替えを押すと${shown?.nameJa}のマップに戻る`, (await districtTabs()).find((t) => t.pressed)?.name === shown?.nameJa)
+  await layoutCheck(`${P} マップ（${shown?.nameJa}）`)
+  if (SHOTS) await shot(`map-${W}-${shown?.id}`)
+}
+
+/** 好きな順のイベント（GAME_SPEC v2.20）：マップの目標の印と、HUD の「好きな順に：…（残りn）」 */
+async function checkAnyOrder(available, targetLocs, P, W) {
+  const shownDistrict = await evaluate(`[...document.querySelectorAll('.district-tab')].find((t) => t.getAttribute('aria-pressed') === 'true')?.childNodes[0]?.textContent.trim() ?? null`)
+  const here = targetLocs.filter((id) => shownDistrict === null || districts.find((d) => d.id === locations.get(id)?.district)?.nameJa === shownDistrict)
+  const marked = await evaluate(`[...document.querySelectorAll('.town-map__spot--target .town-map__label, .tile--target .tile__name')].map((l) => l.textContent.replace('目標', '').trim())`)
+  const names = here.map((id) => locations.get(id)?.nameJa)
+  check(
+    `${P}：好きな順のイベントが ${available.length}つ。マップ（${shownDistrict ?? '1枚'}）の目標の印が、始められる施設すべて（${names.join('・')}）に付く`,
+    JSON.stringify([...marked].sort()) === JSON.stringify([...names].sort()),
+    marked.join('・'),
+  )
+  const expected = anyOrderText(available)
+  check(`${P}：HUD の目標が「${expected}」`, (await hudText()) === expected, (await hudText()) ?? 'なし')
+  if (!anyOrderShot.has(`${W}:${available.length}`)) {
+    anyOrderShot.add(`${W}:${available.length}`)
+    // ごほうびの知らせ（経験値・コイン）が HUD に重なるので、消えてから撮る
+    await waitFor(`!document.querySelector('.toast')`, 8000)
+    await shot(`anyorder-${W}-${available.length}`)
+  }
 }
 
 /** マップから施設へ行く（いまその施設の画面にいれば何もしない）。W を渡すと、マップを開いたときの地区も確かめる（checkDistricts） */
@@ -643,6 +693,29 @@ async function playEvent(ev, W) {
   await checkStoryFurniture(ev, P)
 }
 
+/**
+ * イベントを終えて施設の画面に戻ったとき（1日の終わりのあるイベントのあとは自宅。いま出ている施設はセーブデータの現在地）：
+ * その施設で始められるイベントがあれば、そのボタンを出す。なければ「いまは、ここですることはありません」。
+ * 前提をまだ満たしていないイベント（好きな順の訪問を残したお祝いなど）のボタンは出さない
+ */
+async function checkLocationActions(ev, W) {
+  const s = await saved()
+  if (s.progress.activeEvent !== null || !(await evaluate(atLocationScreen))) return
+  const loc = s.progress.currentLocationId ?? ev.location
+  const title = await evaluate(`document.querySelector('h1')?.textContent.trim() ?? ''`)
+  const P = `${W} ${ev.id} のあと（${locations.get(loc)?.nameJa}）`
+  check(`${P}：いま出ている施設の画面は、セーブデータの現在地（${locations.get(loc)?.nameJa}）`, title === locations.get(loc)?.nameJa, title)
+  const here = availableIn(s.progress).filter((e) => e.location === loc)
+  const waiting = events.filter((e) => e.location === loc && !s.progress.completedEvents.includes(e.id) && !here.includes(e))
+  const buttons = await evaluate(`[...document.querySelectorAll('.actions button')].map((b) => b.textContent.trim())`)
+  if (here.length === 0) {
+    const idle = await evaluate(`document.querySelector('.actions')?.textContent.includes('いまは、ここですることはありません') ?? false`)
+    check(`${P}：ここで始められるイベントはなく、「いまは、ここですることはありません」${waiting.length > 0 ? `（${waiting.map((e) => e.id).join('・')} は前提を満たすまで出さない）` : ''}`, idle && !waiting.some((e) => buttons.some((t) => t.startsWith(e.actionJa))), buttons.join(' / '))
+  } else {
+    check(`${P}：ここで始められるイベント（${here.map((e) => e.id).join('・')}）のボタンを出す`, here.every((e) => buttons.some((t) => t.startsWith(e.actionJa))), buttons.join(' / '))
+  }
+}
+
 // ---------- 遊ぶ ----------
 for (const [W, H, mobile] of WIDTHS) {
   await viewport(W, H, mobile)
@@ -668,7 +741,9 @@ for (const [W, H, mobile] of WIDTHS) {
     if (await evaluate(running)) {
       ev = eventsById.get(s.progress.activeEvent?.id)
     } else {
-      ev = targets.find((e) => !completed.has(e.id) && e.requires.every((r) => completed.has(r)))
+      // 始められるイベントのうち、--order forward ならファイルで先のもの、reverse なら後のもの（好きな順のイベントを逆の順に遊ぶ）
+      const choices = availableIn(s.progress).filter((e) => targets.includes(e))
+      ev = ORDER === 'reverse' ? choices.at(-1) : choices[0]
       if (ev === undefined) {
         check(`${W}：次に遊べるイベントがある（前提 requires を満たすもの）`, false, targets.filter((e) => !completed.has(e.id)).map((e) => `${e.id}←${e.requires.join('+')}`).join(' '))
         break
@@ -687,12 +762,13 @@ for (const [W, H, mobile] of WIDTHS) {
       }
       const started = eventsById.get((await saved()).progress.activeEvent?.id)
       if (started !== undefined && started.id !== ev.id) {
-        check(`${P}：始まったのは、前提を満たした最初のイベント`, false, `始まったのは ${started.id}`)
+        check(`${P}：始まったのは、押したボタンのイベント`, false, `始まったのは ${started.id}`)
         ev = started
       }
     }
     if (ev === undefined) throw new Error('始まったイベントが教材にありません')
     await playEvent(ev, W)
+    await checkLocationActions(ev, W)
   }
 
   const final = await saved()
@@ -711,6 +787,11 @@ for (const [W, H, mobile] of WIDTHS) {
   const withEnd = chaptersInRange.filter((c) => targets.some((e) => e.chapter === c && e.steps.some((st) => st.type === 'chapterEnd')))
   check(`${W}：章の終わりの画面が、章の数（${withEnd.length}）だけ出た`, withEnd.every((c) => clearedChapters.has(c)), [...clearedChapters].join(','))
   check(`${W}：経験値が増えた`, final.stats.xp > xp0, `${xp0} → ${final.stats.xp}`)
+  if (events.every((e) => done.has(e.id))) {
+    // すべてのイベントを終えたときの HUD の言葉（GAME_SPEC v2.20）
+    check(`${W}：すべて終えたら、HUD の目標が「${ALL_DONE_TEXT}」`, (await hudText()) === ALL_DONE_TEXT, (await hudText()) ?? 'なし')
+    await shot(`${W}-hud-done`)
+  }
   await shot(`${W}-last`)
   // URL に ?debug=audio を付けたときは、音の記録（画面の下の欄）を書き出す（効果音が鳴らない原因を調べるため）
   if (process.argv[2].includes('debug=audio')) {

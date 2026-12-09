@@ -4,7 +4,8 @@ import { DEFAULT_BALANCE } from '../data/validate'
 import { daysBetween } from '../learning/review/dates'
 import { isMastered } from '../learning/review/review'
 import { createNewSave, type SaveData } from '../storage/saveData'
-import { allEventsCompleted, backgroundAt, completedEventsAt, conversationsOf, eventsOfDay, nextEvent, nextEventAt, playableStep, resumeStep, stepProgress, vocabularyOf } from './events/events'
+import { allEventsCompleted, ancestorsOf, availableEvents, backgroundAt, canStartEvent, completedEventsAt, conversationsOf, eventsOfDay, nextEvent, nextEventAt, playableStep, resumeStep, stepProgress, targetLocations, vocabularyOf } from './events/events'
+import { ALL_DONE_TEXT, hudObjective } from './events/objective'
 import { advanceEvent, answerReview, clearConversationTurn, learnItems, passHangulLesson, recordListeningCorrect, startEvent } from './progression/progression'
 
 const T0 = '2026-11-18T10:00:00.000Z'
@@ -28,6 +29,64 @@ function withProgress(progress: Partial<SaveData['progress']>): SaveData {
   const save = createNewSave(T0)
   return { ...save, progress: { ...save.progress, ...progress } }
 }
+
+describe('好きな順に訪ねるイベント（第10章。GAME_SPEC v2.20）', () => {
+  // 授業（自宅）→ 訪問4つ（どれも授業だけが前提）→ お祝い（4つすべてが前提。市場で始める）→ 最後のふり返り
+  const free = [
+    ev('event_037', 'home', []),
+    ev('event_038', 'cafe', ['event_037']),
+    ev('event_039', 'convenience_store', ['event_037']),
+    ev('event_040', 'home', ['event_037']),
+    ev('event_041', 'market', ['event_037']),
+    ev('event_042', 'market', ['event_038', 'event_039', 'event_040', 'event_041']),
+    ev('event_043', 'home', ['event_042']),
+  ]
+  const names: Record<string, string> = { home: '自宅', cafe: 'カフェ', convenience_store: 'コンビニ', market: '市場' }
+  const place = (id: string) => names[id]
+  const done = (...ids: string[]) => withProgress({ completedEvents: ['event_037', ...ids] }).progress
+
+  it('授業を終えると、訪問4つのどれからでも始められる（施設ごとのボタン・目標の施設はファイルの順）', () => {
+    const p = done()
+    expect(availableEvents(free, p).map((e) => e.id)).toEqual(['event_038', 'event_039', 'event_040', 'event_041'])
+    expect(targetLocations(free, p)).toEqual(['cafe', 'convenience_store', 'home', 'market'])
+    expect(nextEventAt(free, p, 'market')?.id).toBe('event_041')
+    expect(nextEventAt(free, p, 'home')?.id).toBe('event_040')
+    for (const id of ['event_038', 'event_039', 'event_040', 'event_041']) expect(canStartEvent(free, p, id), id).toBe(true)
+    expect(canStartEvent(free, p, 'event_042')).toBe(false)
+    // 第1〜9章のように1つずつのときと同じく、nextEvent はファイルで先のもの
+    expect(nextEvent(free, p)?.id).toBe('event_038')
+  })
+
+  it('逆の順に終えても、残りの訪問だけが始められ、市場は4つ目を終えるまでお祝いを出さない', () => {
+    expect(availableEvents(free, done('event_041')).map((e) => e.id)).toEqual(['event_038', 'event_039', 'event_040'])
+    expect(nextEventAt(free, done('event_041'), 'market')).toBeUndefined()
+    expect(availableEvents(free, done('event_041', 'event_040', 'event_039')).map((e) => e.id)).toEqual(['event_038'])
+    const all = done('event_041', 'event_040', 'event_039', 'event_038')
+    expect(availableEvents(free, all).map((e) => e.id)).toEqual(['event_042'])
+    expect(nextEventAt(free, all, 'market')?.id).toBe('event_042')
+  })
+
+  it('途中でやめた訪問があれば、それだけを進められる（ほかの訪問は始められない）', () => {
+    const p = withProgress({ completedEvents: ['event_037'], activeEvent: { id: 'event_040', step: 1 } }).progress
+    expect(availableEvents(free, p).map((e) => e.id)).toEqual(['event_040'])
+    expect(canStartEvent(free, p, 'event_038')).toBe(false)
+    expect(targetLocations(free, p)).toEqual(['home'])
+  })
+
+  it('HUD の目標：2つ以上なら「好きな順に：…（残りn）」、1つならそのイベントの目標、全部終えたら「ソウルでの1か月をクリアしました！…」', () => {
+    expect(hudObjective(free, done(), place)).toEqual({ kind: 'anyOrder', text: '好きな順に：カフェ・コンビニ・自宅・市場（残り4）' })
+    expect(hudObjective(free, done('event_041', 'event_038'), place)).toEqual({ kind: 'anyOrder', text: '好きな順に：コンビニ・自宅（残り2）' })
+    expect(hudObjective(free, done('event_038', 'event_039', 'event_040'), place)).toMatchObject({ kind: 'event', event: { id: 'event_041' }, placeJa: '市場' })
+    const all = withProgress({ completedEvents: free.map((e) => e.id) }).progress
+    expect(hudObjective(free, all, place)).toEqual({ kind: 'done', text: ALL_DONE_TEXT })
+    expect(ALL_DONE_TEXT).toBe('ソウルでの1か月をクリアしました！続きの章は準備中です。好きな場所で遊び直せます')
+  })
+
+  it('前提をさかのぼったすべて（同時に始められるかの判定に使う）', () => {
+    expect([...ancestorsOf(free, 'event_042')].sort()).toEqual(['event_037', 'event_038', 'event_039', 'event_040', 'event_041'])
+    expect(ancestorsOf(free, 'event_040').has('event_038')).toBe(false)
+  })
+})
 
 describe('イベントの進み具合', () => {
   it('最初は前提のないイベントだけを始められる', () => {

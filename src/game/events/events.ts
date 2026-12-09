@@ -1,5 +1,7 @@
 // イベントの進み具合の判定（どの施設で、どのイベントを始められるか）。
 // 一度に進められるイベントは1つだけ。途中のイベント（activeEvent）があるときは、ほかのイベントは始められない。
+// 前提（requires）を満たしたイベントが複数あるときは、どれからでも始められる（好きな順に訪ねる。第10章。GAME_SPEC v2.20）。
+// 同時に始められるイベントは別々の施設に置く（validate.ts の checkConcurrentEvents）。
 
 import type { GameEvent } from '../../data/types'
 import type { SaveData } from '../../storage/saveData'
@@ -14,19 +16,53 @@ export function requirementsMet(event: GameEvent, completed: readonly string[]):
   return event.requires.every((r) => completed.includes(r))
 }
 
-/** 次に進めるイベント（途中のイベントがあればそれ。なければ、前提を満たした未完了のイベントのうちファイルで先のもの） */
-export function nextEvent(events: readonly GameEvent[], progress: Progress): GameEvent | undefined {
+/**
+ * いま始められる（または続きから進められる）イベント。
+ * 途中のイベントがあればそれだけ。なければ、前提を満たした未完了のイベントすべて（ファイルの順）
+ */
+export function availableEvents(events: readonly GameEvent[], progress: Progress): GameEvent[] {
   if (progress.activeEvent !== null) {
     const active = findEvent(events, progress.activeEvent.id)
-    if (active !== undefined) return active
+    if (active !== undefined) return [active]
   }
-  return events.find((e) => !progress.completedEvents.includes(e.id) && requirementsMet(e, progress.completedEvents))
+  return events.filter((e) => !progress.completedEvents.includes(e.id) && requirementsMet(e, progress.completedEvents))
+}
+
+/** 次に進めるイベント（始められるイベントのうち、ファイルで先のもの。途中のイベントがあればそれ） */
+export function nextEvent(events: readonly GameEvent[], progress: Progress): GameEvent | undefined {
+  return availableEvents(events, progress)[0]
 }
 
 /** その施設で始められる（または続きから進められる）イベント */
 export function nextEventAt(events: readonly GameEvent[], progress: Progress, locationId: string): GameEvent | undefined {
-  const next = nextEvent(events, progress)
-  return next?.location === locationId ? next : undefined
+  return availableEvents(events, progress).find((e) => e.location === locationId)
+}
+
+/** いま始められるか（途中のイベントがあれば、それだけ） */
+export function canStartEvent(events: readonly GameEvent[], progress: Progress, eventId: string): boolean {
+  return availableEvents(events, progress).some((e) => e.id === eventId)
+}
+
+/** 目標の施設（始められるイベントの施設。重なりなし、ファイルの順） */
+export function targetLocations(events: readonly GameEvent[], progress: Progress): string[] {
+  return [...new Set(availableEvents(events, progress).map((e) => e.location))]
+}
+
+/**
+ * イベントの前提をさかのぼったすべて（前提の前提も含む）。
+ * 2つのイベントは、どちらも他方の祖先でなければ、同時に始められることがある
+ */
+export function ancestorsOf(events: readonly GameEvent[], eventId: string): Set<string> {
+  const byId = new Map(events.map((e) => [e.id, e]))
+  const seen = new Set<string>()
+  const stack = [...(byId.get(eventId)?.requires ?? [])]
+  while (stack.length > 0) {
+    const id = stack.pop()
+    if (id === undefined || seen.has(id)) continue
+    seen.add(id)
+    stack.push(...(byId.get(id)?.requires ?? []))
+  }
+  return seen
 }
 
 /** その施設で終えたイベント（もう一度遊べるもの） */

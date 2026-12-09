@@ -393,5 +393,31 @@
     "vocab": "vocab_237",
     "reviewed": true,
     "notes": "教材側で作成（2026-12-09）。第9章で足す家具（Phase 5 の計画 5-3）。韓国語の名前は vocab_237（약상자）。絵は fur_medicine_box・room_medicine_box（ART_GUIDE 4-8「第9章の家具」。明るい木の両開き、緑の十字。右の細い壁の高い所）。出るタイミング：event_036（先生のふり返りの最後「部屋に薬箱があったら」）を終えてから。値段・レベルは第8章の家具（130〜200、Lv.7）の少し上／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "furniture_033",
+    "nameJa": "花びん",
+    "slot": "window",
+    "price": null,
+    "level": null,
+    "milestone": null,
+    "giftEvent": "event_042",
+    "image": "flower_vase",
+    "vocab": "vocab_258",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-10）。第10章で足す家具（Phase 5 の計画 5-3）。韓国語の名前は vocab_258（꽃병）。絵は fur_flower_vase・room_flower_vase（ART_GUIDE 4-8「第10章の家具」。こげ茶の低い花台に白磁の花びん、黄色と白のフリージア。窓のそば）。買わずにもらう家具：夜の포장마차で、ハナがお祝いにフリージアの花束と花びんをくれる（story_031）。event_042 を終えたときにもらう（giftEvent。クマのぬいぐるみと同じ）／ChatGPT の確認で問題なし／確認：ChatGPT（2026-12-10）"
+  },
+  {
+    "id": "furniture_034",
+    "nameJa": "コートハンガー",
+    "slot": "floor_left",
+    "price": 220,
+    "level": 8,
+    "milestone": null,
+    "afterEvent": "event_043",
+    "image": "coat_rack",
+    "vocab": "vocab_259",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-10）。第10章で足す家具（Phase 5 の計画 5-3。屏風から替えた：屏風は部屋に合わなかった。2026-12-09）。韓国語の名前は vocab_259（옷걸이）。絵は fur_coat_rack・room_coat_rack（ART_GUIDE 4-8「第10章の家具」。こげ茶の木のスタンドに、紺のロングダウン（롱패딩）・マスタード色のマフラー・生成りのトートバッグ。部屋の手前の左）。出るタイミング：event_043（先生の最後の話「これから寒くなりますね」）を終えてから。値段・レベルは第9章の家具（150、Lv.8）の少し上／ChatGPT の確認で問題なし／確認：ChatGPT（2026-12-10）"
   }
 ]

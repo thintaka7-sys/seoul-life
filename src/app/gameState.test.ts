@@ -168,6 +168,42 @@ describe('第1章〜第3章を通して遊ぶ', () => {
   })
 })
 
+describe('第10章：好きな順に訪ねる（GAME_SPEC v2.20）', () => {
+  const visits = ['event_038', 'event_039', 'event_040', 'event_041']
+  const goTo = (s: GameState, locationId: string) =>
+    s.scene.name === 'location' && s.scene.locationId === locationId ? s : run(s, { type: 'backToMap', now: T1 }, { type: 'goToLocation', locationId, now: T1 })
+
+  it('先生の授業のあと、訪問を逆の順（市場→自宅→コンビニ→カフェ）に遊べる。お祝いは4つを終えるまで始まらず、終えるとポジャンマチャが開き、花びんをもらう', () => {
+    let s = playWholeEvent(stateBefore('event_037'), 'event_037')
+    // まだ訪問していないうちは、お祝いを始めようとしても始まらない
+    expect(reducer(goTo(s, 'market'), { type: 'startEvent', eventId: 'event_042', now: T1 }).run).toBeNull()
+    for (const id of [...visits].reverse()) {
+      s = goTo(s, eventById(id).location)
+      s = playWholeEvent(s, id)
+      const left = visits.filter((v) => !(s.save?.progress.completedEvents ?? []).includes(v))
+      if (left.length > 0) expect(reducer(goTo(s, 'market'), { type: 'startEvent', eventId: 'event_042', now: T1 }).run, `${id} のあと`).toBeNull()
+    }
+    // 4つを終えた：お祝いが始まる（もう開いている市場で）。終えるとポジャンマチャが開く
+    s = run(goTo(s, 'market'), { type: 'dismissReward' })
+    s = playWholeEvent(s, 'event_042')
+    expect(s.reward?.unlocked).toEqual(['pocha'])
+    expect(s.save?.home.owned['furniture_033']).toBeDefined()
+    expect(run(s, { type: 'backToMap', now: T1 }, { type: 'goToLocation', locationId: 'pocha', now: T1 }).scene).toEqual({ name: 'location', locationId: 'pocha' })
+    s = playWholeEvent(goTo(s, 'home'), 'event_043')
+    expect(s.save?.progress.completedEvents).toEqual(expect.arrayContaining([...visits, 'event_042', 'event_043']))
+    expect(content.events.every((e) => s.save?.progress.completedEvents.includes(e.id))).toBe(true)
+  })
+
+  it('訪問を途中でやめたら、それを終えるまでほかの訪問は始まらない', () => {
+    const s = playWholeEvent(stateBefore('event_037'), 'event_037')
+    const started = completeCurrentStep(reducer(goTo(s, 'home'), { type: 'startEvent', eventId: 'event_040', now: T1 }))
+    const left = reducer(started, { type: 'leaveEvent' })
+    expect(left.save?.progress.activeEvent?.id).toBe('event_040')
+    expect(reducer(goTo(left, 'cafe'), { type: 'startEvent', eventId: 'event_038', now: T1 }).run).toBeNull()
+    expect(reducer(goTo(left, 'home'), { type: 'startEvent', eventId: 'event_040', now: T1 }).run?.eventId).toBe('event_040')
+  })
+})
+
 describe('おはなし・アルバム・見かけた単語（Phase 3）', () => {
   it('おはなしの段階は storyDone で進み、見た記録を付ける。ほかの操作では進まない', () => {
     let s = reducer(titleWithoutSave(), { type: 'startNew', now: T0 })

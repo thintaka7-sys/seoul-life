@@ -4,7 +4,7 @@
 import type { Achievement, Balance, Chapter, Conversation, Furniture, GameEvent, StampActivity } from '../data/types'
 import type { AnswerMode } from '../learning/conversation/session'
 import { isReplayable } from '../game/conversations/replayList'
-import { autoStartEvent, findEvent, newlyUnlocked, nextEvent, playableStep, resumeStep, unlockedLocations } from '../game/events/events'
+import { autoStartEvent, canStartEvent, findEvent, newlyUnlocked, playableStep, resumeStep, unlockedLocations } from '../game/events/events'
 import { buyFurniture, isMovedIn, placeFurniture } from '../game/home/home'
 import { settleGrowth } from '../game/progression/growth'
 import {
@@ -763,7 +763,8 @@ export function createGameReducer(deps: GameDeps) {
         if (done && !isActive) {
           return { ...state, run: { eventId: event.id, step: resumeStep(event, 0), replay: true }, scene: { name: 'event', locationId: event.location } }
         }
-        if (nextEvent(events, save.progress)?.id !== event.id) return state
+        // 前提を満たしたイベントなら、どれからでも始められる（好きな順。途中のイベントがあれば、それだけ）
+        if (!canStartEvent(events, save.progress, event.id)) return state
         return beginEvent(state, save, event, action.now)
       }
 

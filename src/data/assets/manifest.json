@@ -203,6 +203,11 @@
       "width": 1080,
       "height": 1935
     },
+    "pocha": {
+      "src": "assets/bg/pocha.webp?v=d6534ea3c2",
+      "width": 1080,
+      "height": 1920
+    },
     "subway": {
       "src": "assets/bg/subway.webp?v=73c3585ed8",
       "width": 1080,
@@ -648,6 +653,16 @@
     "medicine_box": {
       "src": "assets/fur/medicine_box.webp?v=ebd391176c",
       "width": 225,
+      "height": 256
+    },
+    "flower_vase": {
+      "src": "assets/fur/flower_vase.webp?v=76b190f9c0",
+      "width": 162,
+      "height": 256
+    },
+    "coat_rack": {
+      "src": "assets/fur/coat_rack.webp?v=04c933f0d3",
+      "width": 97,
       "height": 256
     }
   },
@@ -1535,6 +1550,64 @@
         "height": 315
       },
       "glow": null
+    },
+    "flower_vase": {
+      "box": {
+        "x": 66.6667,
+        "y": 37.2093,
+        "w": 25,
+        "h": 27.907
+      },
+      "itemBox": {
+        "x": 70.3125,
+        "y": 39.0625,
+        "w": 21.224,
+        "h": 23.7645
+      },
+      "item": {
+        "src": "assets/room/flower_vase.webp?v=9ef0dfd0a8",
+        "width": 270,
+        "height": 540
+      },
+      "shadow": {
+        "src": "assets/room/flower_vase_shadow.webp?v=19c054bf71",
+        "width": 270,
+        "height": 540
+      },
+      "glow": {
+        "src": "assets/room/flower_vase_glow.webp?v=7c639055c0",
+        "width": 270,
+        "height": 540
+      }
+    },
+    "coat_rack": {
+      "box": {
+        "x": 0,
+        "y": 46.5116,
+        "w": 37.5,
+        "h": 51.1628
+      },
+      "itemBox": {
+        "x": 0.7813,
+        "y": 48.4375,
+        "w": 32.8776,
+        "h": 48.6555
+      },
+      "item": {
+        "src": "assets/room/coat_rack.webp?v=11fd4337b7",
+        "width": 405,
+        "height": 990
+      },
+      "shadow": {
+        "src": "assets/room/coat_rack_shadow.webp?v=e93076f4b3",
+        "width": 405,
+        "height": 990
+      },
+      "glow": {
+        "src": "assets/room/coat_rack_glow.webp?v=176c159fe1",
+        "width": 405,
+        "height": 990
+      }
     }
   }
 }

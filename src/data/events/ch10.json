@@ -1,0 +1,291 @@
+[
+  {
+    "id": "event_037",
+    "chapter": 10,
+    "location": "home",
+    "requires": [
+      "event_036"
+    ],
+    "objectiveJa": "先生と、この1か月をふり返ろう",
+    "actionJa": "授業を受ける",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "韓国に来て、もうすぐ1か月。最後の章のはじまりです。"
+      },
+      {
+        "type": "story",
+        "id": "story_030"
+      },
+      {
+        "type": "message",
+        "textJa": "過去のことを話す言い方と、時を表す言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_238",
+          "vocab_239",
+          "vocab_240",
+          "vocab_241"
+        ],
+        "grammar": [
+          "grammar_021"
+        ]
+      },
+      {
+        "type": "message",
+        "textJa": "人と話すときによく使う言葉も覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_242",
+          "vocab_243",
+          "vocab_244",
+          "vocab_245",
+          "vocab_246"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "この1か月でお世話になった人たちに、会いに行きましょう。カフェのジフンさん、コンビニのソヨンさん、お隣のスジンさん、市場のおかみさん。好きな順に回れます。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-10）。第10章のはじめ。先生の授業（おはなし）→ 過去の形（grammar_021）と時の言葉 → よく使う言葉（4つの訪問のどれでも使う言葉は、ここで覚える）→ 聞き取り → 好きな順の訪問へ"
+  },
+  {
+    "id": "event_038",
+    "chapter": 10,
+    "location": "cafe",
+    "requires": [
+      "event_037"
+    ],
+    "objectiveJa": "カフェのジフンさんに会いに行こう",
+    "actionJa": "ジフンさんと話す",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "久しぶりのカフェです。久しぶりに会ったときの、あいさつの言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_247"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "cafe_014"
+      },
+      {
+        "type": "message",
+        "textJa": "ジフンさんに、週末のことを話せました。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-10）。第10章の訪問（好きな順に回る4つの1つ。案A：requires は event_037 だけ）"
+  },
+  {
+    "id": "event_039",
+    "chapter": 10,
+    "location": "convenience_store",
+    "requires": [
+      "event_037"
+    ],
+    "objectiveJa": "コンビニのソヨンさんに会いに行こう",
+    "actionJa": "ソヨンさんと話す",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "コンビニの棚に、新しいお菓子が並んでいます。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_248"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "convenience_store_004"
+      },
+      {
+        "type": "message",
+        "textJa": "ソヨンさんと、新商品の話ができました。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-10）。第10章の訪問（好きな順に回る4つの1つ）"
+  },
+  {
+    "id": "event_040",
+    "chapter": 10,
+    "location": "home",
+    "requires": [
+      "event_037"
+    ],
+    "objectiveJa": "お隣のスジンさんに会いに行こう",
+    "actionJa": "スジンさんの家へ行く",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "先週、お隣のスジンさんが、手作りのおかずを分けてくれました。お礼に、日本のお菓子を持っていきましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_249",
+          "vocab_250",
+          "vocab_251"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "home_010"
+      },
+      {
+        "type": "message",
+        "textJa": "スジンさんに、おかずのお礼とプレゼントを渡せました。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-10）。第10章の訪問（好きな順に回る4つの1つ）。第1章でお餅をくれたスジンへのお返し"
+  },
+  {
+    "id": "event_041",
+    "chapter": 10,
+    "location": "market",
+    "requires": [
+      "event_037"
+    ],
+    "objectiveJa": "市場のおかみさんに会いに行こう",
+    "actionJa": "おかみさんの屋台へ行く",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "シジャン駅の近くの市場です。おかみさんの屋台に寄ってみましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_252"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "market_004"
+      },
+      {
+        "type": "message",
+        "textJa": "おかみさんの屋台は、夜はポジャンマチャ（屋台の居酒屋）になるそうです。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-10）。第10章の訪問（好きな順に回る4つの1つ）。今夜の포장마차（event_042）へのつなぎ"
+  },
+  {
+    "id": "event_042",
+    "chapter": 10,
+    "location": "market",
+    "requires": [
+      "event_038",
+      "event_039",
+      "event_040",
+      "event_041"
+    ],
+    "unlocks": [
+      "pocha"
+    ],
+    "objectiveJa": "夜のポジャンマチャで、ハナとお祝いしよう",
+    "actionJa": "ポジャンマチャへ行く",
+    "steps": [
+      {
+        "type": "background",
+        "id": "pocha"
+      },
+      {
+        "type": "message",
+        "textJa": "夜。ハナと、おかみさんのポジャンマチャ（屋台の居酒屋）に来ました。お祝いの言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_253",
+          "vocab_254",
+          "vocab_255",
+          "vocab_256"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "story",
+        "id": "story_031"
+      },
+      {
+        "type": "conversation",
+        "id": "market_005"
+      },
+      {
+        "type": "message",
+        "textJa": "となりの席にいたのは、第9章の薬局の薬剤師さんでした。"
+      },
+      {
+        "type": "conversation",
+        "id": "market_006"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "ポジャンマチャに行けるようになりました。夜の市場で、またおかみさんに会えます。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-10）。第10章の最後のお祝い。4つの訪問をすべて終えたら始まる（requires に4つを並べる。案A）。どれが最後の訪問か決まらないので、unlocks はこのイベントに書いた。もう開いている市場で始め、background で포장마차（施設 pocha のふだんの背景）にする。お祝いのおはなし（ハナから花びん。家具 furniture_033 をもらう。giftEvent）→ 乾杯と自由会話（market_005）→ 薬剤師 오윤재 と再会（market_006）→ 聞き取り"
+  },
+  {
+    "id": "event_043",
+    "chapter": 10,
+    "location": "home",
+    "requires": [
+      "event_042"
+    ],
+    "objectiveJa": "先生と、最後のふり返りをしよう",
+    "actionJa": "授業を受ける",
+    "steps": [
+      {
+        "type": "reading",
+        "id": "reading_008"
+      },
+      {
+        "type": "message",
+        "textJa": "あいさつのように使う言葉を、もう1つ覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_257"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "column",
+        "id": "column_010"
+      },
+      {
+        "type": "story",
+        "id": "story_032"
+      },
+      {
+        "type": "chapterEnd",
+        "textJa": "第10章「韓国での日常」、クリアです！過去の形で、自分の毎日を話せるようになりました。ソウルでの1か月、おつかれさまでした！"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-10）。第10章の終わり（Phase 5 の最後）。ハナからのメッセージ（読み物）→ 밥 → コラム（밥 먹었어요?）→ 先生と最後のふり返り（冬の話。家具 furniture_034 へのつなぎ）"
+  }
+]

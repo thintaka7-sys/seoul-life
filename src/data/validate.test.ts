@@ -574,6 +574,66 @@ describe('イベントの検証', () => {
   })
 })
 
+describe('好きな順に遊ぶイベントの決まり（GAME_SPEC v2.20。CONTENT_FORMAT 11-2）', () => {
+  const load = (events: unknown[], extraLocations: object[] = []) =>
+    loadContent({
+      ...base,
+      locations: { 'l.json': [{ id: 'cafe', nameJa: 'カフェ', district: 'town' }, { id: 'home', nameJa: '自宅', district: 'town' }, ...extraLocations] },
+      events: { 'e.json': events },
+    })
+  const msg = [{ type: 'message', textJa: 'a' }]
+  const event = (id: string, location: string, requires: string[], extra: object = {}) => ({ ...validEvent, id, location, requires, steps: msg, ...extra })
+  const market = { id: 'market', nameJa: '市場', district: 'town' }
+  const messages = (r: ReturnType<typeof load>) => r.issues.map((i) => `${i.id} ${i.path}: ${i.message}`)
+
+  it('前提が同じイベントを別々の施設に置き、すべてを前提にするイベントで施設を開くのは問題なし（第10章の形）', () => {
+    const result = load(
+      [
+        event('event_001', 'home', []),
+        event('event_002', 'cafe', ['event_001']),
+        event('event_003', 'home', ['event_001']),
+        event('event_004', 'cafe', ['event_002', 'event_003'], { unlocks: ['market'] }),
+        event('event_005', 'market', ['event_004']),
+      ],
+      [market],
+    )
+    expect(messages(result)).toEqual([])
+    expect(result.events).toHaveLength(5)
+  })
+
+  it('同時に始められるイベントを同じ施設に置くとエラー（知らせるだけで、除外はしない）', () => {
+    const result = load([event('event_001', 'home', []), event('event_002', 'cafe', ['event_001']), event('event_003', 'cafe', ['event_001'])])
+    expect(messages(result)).toEqual(['event_003 location: event_002 と同時に始められるので、別々の施設に置いてください（どちらも cafe）'])
+    expect(result.events).toHaveLength(3)
+  })
+
+  it('前提の前提でつながっていれば、同じ施設でもよい（一本の鎖）', () => {
+    const result = load([event('event_001', 'home', []), event('event_002', 'cafe', ['event_001']), event('event_003', 'home', ['event_002']), event('event_004', 'home', ['event_003'])])
+    expect(messages(result)).toEqual([])
+  })
+
+  it('同時に始められるイベントには unlocks・start: "auto"・1日の終わりを書けない', () => {
+    const result = load(
+      [
+        event('event_001', 'home', []),
+        event('event_002', 'cafe', ['event_001'], { unlocks: ['market'] }),
+        event('event_003', 'home', ['event_001'], { start: 'auto', steps: [{ type: 'message', textJa: 'a' }, { type: 'dayEnd', textJa: 'おわり' }] }),
+      ],
+      [market],
+    )
+    const m = messages(result)
+    expect(m).toHaveLength(3)
+    expect(m[0]).toMatch(/^event_002 unlocks: event_003 と同時に始められるイベント（好きな順に遊ぶイベント）には、unlocks を書けません/)
+    expect(m[1]).toMatch(/^event_003 start: event_002 と同時に始められるイベント（好きな順に遊ぶイベント）は、自動で始めることはできません/)
+    expect(m[2]).toMatch(/^event_003 steps: .*1日の終わり（dayEnd）を置けません/)
+  })
+
+  it('始められるときにまだ開いていない施設で始まるイベントはエラー（開くイベントより後なら問題なし）', () => {
+    const closed = load([event('event_001', 'home', []), event('event_002', 'market', ['event_001'], {}), event('event_003', 'cafe', ['event_002'], { unlocks: ['market'] })], [market])
+    expect(messages(closed)).toEqual(['event_002 location: 施設 market は、このイベントを始められるときにはまだ開いていません（最初から行ける施設か、前提のイベントの unlocks で開く施設にしてください）'])
+  })
+})
+
 describe('balance の検証', () => {
   it('読めなければ既定の値を使い、問題として報告する', () => {
     const result = loadContent({ ...base, balance: { 'balance.json': { ...validBalance, xp: { learnWord: -1 } } } })

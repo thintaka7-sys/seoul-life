@@ -14,8 +14,8 @@ interface TownMapProps {
   /** マップの上に置く施設（mapArea のあるもの） */
   locations: readonly (Location & { mapArea: NonNullable<Location['mapArea']> })[]
   isOpen: (locationId: string) => boolean
-  /** 目標の施設（印を付ける） */
-  targetId: string | undefined
+  /** 目標の施設（印を付ける。好きな順のイベントでは複数） */
+  targetIds: ReadonlySet<string>
   onSelect: (locationId: string) => void
   /** ほかの地区のマップへの出口（地下鉄の駅の出口など） */
   exits?: readonly MapExit[]
@@ -24,13 +24,13 @@ interface TownMapProps {
 const areaStyle = (area: MapArea): CSSProperties => ({ left: `${area.x}%`, top: `${area.y}%`, width: `${area.w}%`, height: `${area.h}%` })
 
 /** 地区のマップの絵と、施設を押せる印 */
-export function TownMap({ image, locations, isOpen, targetId, onSelect, exits = [] }: TownMapProps) {
+export function TownMap({ image, locations, isOpen, targetIds, onSelect, exits = [] }: TownMapProps) {
   return (
     <div className="town-map" style={{ aspectRatio: `${image.width} / ${image.height}` }}>
       <img className="town-map__img" src={assetUrl(image.src)} width={image.width} height={image.height} alt="" decoding="async" />
       {locations.map((loc) => {
         const open = isOpen(loc.id)
-        const target = loc.id === targetId
+        const target = targetIds.has(loc.id)
         return (
           <button
             key={loc.id}

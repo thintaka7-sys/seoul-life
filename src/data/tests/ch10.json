@@ -1,0 +1,11 @@
+[
+  {
+    "id": "test_010",
+    "chapter": 10,
+    "titleJa": "第10章のテスト",
+    "questionCount": 10,
+    "passPercent": 80,
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-10）。問題はプログラムが第10章の単語・文法・会話から作る／ChatGPT の確認で問題なし／確認：ChatGPT（2026-12-10）"
+  }
+]

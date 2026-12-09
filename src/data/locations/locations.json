@@ -6,5 +6,6 @@
   { "id": "park", "nameJa": "公園", "district": "town", "mapArea": { "x": 2, "y": 64, "w": 53, "h": 26 }, "bgm": "park" },
   { "id": "station", "nameJa": "駅", "district": "town", "mapArea": { "x": 60, "y": 76, "w": 37, "h": 19 }, "bgm": "station" },
   { "id": "market", "nameJa": "市場", "district": "downtown", "mapArea": { "x": 10, "y": 32, "w": 43, "h": 22 }, "bgm": "market", "staff": "market_vendor" },
-  { "id": "pharmacy", "nameJa": "薬局", "district": "downtown", "mapArea": { "x": 71, "y": 63, "w": 25, "h": 14 }, "bgm": "bookstore", "staff": "pharmacist" }
+  { "id": "pharmacy", "nameJa": "薬局", "district": "downtown", "mapArea": { "x": 71, "y": 63, "w": 25, "h": 14 }, "bgm": "bookstore", "staff": "pharmacist" },
+  { "id": "pocha", "nameJa": "ポジャンマチャ", "district": "downtown", "mapArea": { "x": 2, "y": 61, "w": 39, "h": 14 }, "bgm": "market", "staff": "market_vendor" }
 ]

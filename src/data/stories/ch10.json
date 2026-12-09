@@ -1,0 +1,623 @@
+[
+  {
+    "id": "story_030",
+    "chapter": 10,
+    "titleJa": "もうすぐ1か月",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "韓国に来て、もうすぐ1か月。今日は、先生との授業の日だ。"
+      },
+      {
+        "type": "sfx",
+        "id": "call"
+      },
+      {
+        "type": "scene",
+        "call": "teacher"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "벌써 한 달이에요! 한국 생활은 어때요?",
+        "pronunciation": "ポルッソ ハン ダリエヨ ハングク センファルン オッテヨ",
+        "japanese": "もう1か月ですね！韓国の生活はどうですか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "벌써",
+            "pronunciation": "ポルッソ",
+            "japanese": "もう（早くも）"
+          },
+          {
+            "text": "한 달이에요",
+            "pronunciation": "ハン ダリエヨ",
+            "japanese": "1か月です",
+            "noteJa": "한（1つの）＋달（月）＋이에요"
+          },
+          {
+            "text": "한국",
+            "vocab": "vocab_029"
+          },
+          {
+            "text": "생활은",
+            "pronunciation": "センファルン",
+            "japanese": "生活は"
+          },
+          {
+            "text": "어때요",
+            "vocab": "vocab_204"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "정말 재미있어요!",
+            "pronunciation": "チョンマル ジェミイッソヨ",
+            "japanese": "本当に楽しいです！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 다행이에요!",
+                "pronunciation": "ハハ タヘンイエヨ",
+                "japanese": "ははは、よかった！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "다행이에요",
+                    "pronunciation": "タヘンイエヨ",
+                    "japanese": "よかったです",
+                    "noteJa": "心配がなくなって、ほっとしたときの「よかった」"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "조금 힘들어요...",
+            "pronunciation": "チョグム ヒムドゥロヨ",
+            "japanese": "ちょっと大変です……",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "그래요? 괜찮아요. 천천히 해요!",
+                "pronunciation": "クレヨ ケンチャナヨ チョンチョニ ヘヨ",
+                "japanese": "そうですか？大丈夫ですよ。ゆっくりやりましょう！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그래요",
+                    "pronunciation": "クレヨ",
+                    "japanese": "そうですか"
+                  },
+                  {
+                    "text": "괜찮아요",
+                    "vocab": "vocab_026"
+                  },
+                  {
+                    "text": "천천히",
+                    "vocab": "vocab_219"
+                  },
+                  {
+                    "text": "해요",
+                    "pronunciation": "ヘヨ",
+                    "japanese": "やりましょう"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「今日は、この1か月をふり返るための言い方を勉強しましょう。昨日のこと、先週のこと……過去のことを話す形です」"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "어제 뭐 했어요?",
+        "pronunciation": "オジェ ムォ ヘッソヨ",
+        "japanese": "昨日、何をしましたか？",
+        "glosses": [
+          {
+            "text": "어제",
+            "pronunciation": "オジェ",
+            "japanese": "昨日"
+          },
+          {
+            "text": "뭐",
+            "vocab": "vocab_041"
+          },
+          {
+            "text": "했어요",
+            "pronunciation": "ヘッソヨ",
+            "japanese": "しましたか",
+            "noteJa": "해요（します）の過去の形"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「ヘッソヨ。……『へっ、そうよ』。昨日なにしたの？って聞かれたら、『へっ、そうよ、勉強したのよ』……なんてね」"
+      },
+      {
+        "type": "narration",
+        "textJa": "先生は小さく咳ばらいをした。「ヘヨの形が分かっていれば、過去の形もすぐ作れますよ。くわしくは、このあと見てみましょう」"
+      },
+      {
+        "type": "narration",
+        "textJa": "「覚えたら、この1か月でお世話になった人たちに、会いに行ってみてください。話したいことが、きっとたくさんありますよ」"
+      },
+      {
+        "type": "scene",
+        "call": null
+      },
+      {
+        "type": "narration",
+        "textJa": "通話を切った。……お世話になった人たち。カフェのジフンさん、コンビニのソヨンさん、お隣のスジンさん、市場のおかみさん。会いに行ってみよう。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-10）。第10章のはじめ。もうすぐ韓国に来て1か月 → 先生が過去の形を紹介 → お世話になった4人に会いに行こう（好きな順の訪問へのつなぎ）。先生の親父ギャグ：했어요（ヘッソヨ）を「へっ、そうよ」。한 달・생활・어제 は、このおはなしのあとで覚えるので注釈だけ／ChatGPT の確認で問題なし（親父ギャグも先生らしいとされた）／確認：ChatGPT（2026-12-10）"
+  },
+  {
+    "id": "story_031",
+    "chapter": 10,
+    "titleJa": "夜のポジャンマチャ",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "pocha"
+      },
+      {
+        "type": "narration",
+        "textJa": "夜。市場の通りに、オレンジ色のテントの明かりがともっている。おかみさんのポジャンマチャ（屋台の居酒屋）だ。"
+      },
+      {
+        "type": "scene",
+        "character": "market_vendor"
+      },
+      {
+        "type": "line",
+        "speaker": "market_vendor",
+        "korean": "어서 와요! 여기 앉아요!",
+        "pronunciation": "オソ ワヨ ヨギ アンジャヨ",
+        "japanese": "いらっしゃい！ここに座って！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "어서 와요",
+            "pronunciation": "オソ ワヨ",
+            "japanese": "いらっしゃい",
+            "noteJa": "어서 오세요 より親しい言い方"
+          },
+          {
+            "text": "여기",
+            "vocab": "vocab_044"
+          },
+          {
+            "text": "앉아요",
+            "pronunciation": "アンジャヨ",
+            "japanese": "座って（座ります）"
+          }
+        ]
+      },
+      {
+        "type": "scene",
+        "character": "friend"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "짜잔! 이거 선물이야!",
+        "pronunciation": "ッチャジャン イゴ ソンムリヤ",
+        "japanese": "じゃーん！これ、プレゼント！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "짜잔",
+            "pronunciation": "ッチャジャン",
+            "japanese": "じゃーん"
+          },
+          {
+            "text": "이거",
+            "vocab": "vocab_019"
+          },
+          {
+            "text": "선물이야",
+            "vocab": "vocab_250",
+            "noteJa": "선물（プレゼント）＋이야（タメ口の「〜だ」）"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "ハナが差し出したのは、黄色と白の、フリージアの花束だった。"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "꽃이야! 한국에서는 축하할 때 프리지아를 선물하기도 해.",
+        "pronunciation": "ッコチヤ ハングゲソヌン チュカハル ッテ プリジアルル ソンムラギド ヘ",
+        "japanese": "花だよ！韓国では、お祝いのときにフリージアを贈ることもあるの。",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "꽃이야",
+            "vocab": "vocab_256",
+            "noteJa": "꽃（花）＋이야"
+          },
+          {
+            "text": "한국에서는",
+            "vocab": "vocab_029",
+            "noteJa": "한국（韓国）＋에서는（〜では）"
+          },
+          {
+            "text": "축하할 때",
+            "pronunciation": "チュカハル ッテ",
+            "japanese": "お祝いするとき",
+            "noteJa": "축하하다（祝う）＋ㄹ 때（〜するとき）"
+          },
+          {
+            "text": "프리지아를",
+            "pronunciation": "プリジアルル",
+            "japanese": "フリージアを"
+          },
+          {
+            "text": "선물하기도 해",
+            "pronunciation": "ソンムラギド ヘ",
+            "japanese": "贈ることもある",
+            "noteJa": "선물（プレゼント）＋하다＋기도 하다（〜することもある）"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "와, 고마워!",
+            "pronunciation": "ワ コマウォ",
+            "japanese": "わあ、ありがとう！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "헤헤. 꽃병도 샀어! 집에서 꽂아 줘.",
+                "pronunciation": "ヘヘ ッコッピョンド サッソ チベソ ッコジャ ジュォ",
+                "japanese": "えへへ。花びんも買ったよ！家で挿してね。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "꽃병도",
+                    "vocab": "vocab_258",
+                    "noteJa": "꽃병（花びん）＋도（〜も）"
+                  },
+                  {
+                    "text": "샀어",
+                    "pronunciation": "サッソ",
+                    "japanese": "買った",
+                    "noteJa": "사요（買います）の過去の形のタメ口"
+                  },
+                  {
+                    "text": "집에서",
+                    "vocab": "vocab_009",
+                    "noteJa": "집（家）＋에서（〜で）"
+                  },
+                  {
+                    "text": "꽂아 줘",
+                    "pronunciation": "ッコジャ ジュォ",
+                    "japanese": "挿してね",
+                    "noteJa": "꽂다（挿す）＋아 줘（〜してね）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "꽃 정말 좋아!",
+            "pronunciation": "ッコッ チョンマル ジョア",
+            "japanese": "花、本当に好き！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "다행이다! 꽃병도 샀어! 집에서 꽂아 줘.",
+                "pronunciation": "タヘンイダ ッコッピョンド サッソ チベソ ッコジャ ジュォ",
+                "japanese": "よかった！花びんも買ったよ！家で挿してね。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "다행이다",
+                    "pronunciation": "タヘンイダ",
+                    "japanese": "よかった",
+                    "noteJa": "다행이에요 のタメ口"
+                  },
+                  {
+                    "text": "꽃병도",
+                    "vocab": "vocab_258",
+                    "noteJa": "꽃병（花びん）＋도（〜も）"
+                  },
+                  {
+                    "text": "샀어",
+                    "pronunciation": "サッソ",
+                    "japanese": "買った",
+                    "noteJa": "사요（買います）の過去の形のタメ口"
+                  },
+                  {
+                    "text": "집에서",
+                    "vocab": "vocab_009",
+                    "noteJa": "집（家）＋에서（〜で）"
+                  },
+                  {
+                    "text": "꽂아 줘",
+                    "pronunciation": "ッコジャ ジュォ",
+                    "japanese": "挿してね",
+                    "noteJa": "꽂다（挿す）＋아 줘（〜してね）"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "scene",
+        "character": "market_vendor"
+      },
+      {
+        "type": "line",
+        "speaker": "market_vendor",
+        "korean": "자, 어묵하고 떡볶이 나왔어요!",
+        "pronunciation": "チャ オムカゴ ットクポッキ ナワッソヨ",
+        "japanese": "さあ、おでんとトッポッキ、できたわよ！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "자",
+            "pronunciation": "チャ",
+            "japanese": "さあ"
+          },
+          {
+            "text": "어묵하고",
+            "vocab": "vocab_173",
+            "noteJa": "어묵（おでん）＋하고（〜と）。［어무카고］"
+          },
+          {
+            "text": "떡볶이",
+            "vocab": "vocab_168"
+          },
+          {
+            "text": "나왔어요",
+            "pronunciation": "ナワッソヨ",
+            "japanese": "できました",
+            "noteJa": "나오다（出てくる）の過去の形"
+          }
+        ]
+      },
+      {
+        "type": "scene",
+        "character": "friend"
+      },
+      {
+        "type": "narration",
+        "textJa": "湯気の向こうで、ハナがグラスを持ち上げた。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-10）。第10章の最後のお祝い（夜の포장마차）。おかみさんの屋台が夜は포장마차に（market_004 の伏線）→ ハナがフリージアの花束と花びんをくれる（家具 furniture_033 をもらう。giftEvent。韓国では卒業式などのお祝いの花束に、フリージアがよく使われる）→ 料理 → 乾杯の会話（market_005）へ。背景は施設 pocha のふだんの背景（bg_pocha）／ChatGPT の確認で、「韓国ではお祝いにフリージアをよくあげる」と言い切らず、선물하기도 해（贈ることもある）にした。花びんのあとの 방에 놓아 줘（部屋に置いて）を 집에서 꽂아 줘（家で挿して）にした。ChatGPT から、注釈の 드릴까요・준・줘 を濁らせる案があったが、注釈の読みはそれだけで読む形（文の最初と同じ）で、本文の読みは濁らせてある（ドゥリルッカヨ・ジュン・ジュォ）ので、そのままにした／確認：ChatGPT（2026-12-10）"
+  },
+  {
+    "id": "story_032",
+    "chapter": 10,
+    "titleJa": "1か月のふり返り",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "次の日。少し眠いけれど、楽しい夜だった。"
+      },
+      {
+        "type": "sfx",
+        "id": "call"
+      },
+      {
+        "type": "scene",
+        "call": "teacher"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "어제 어땠어요?",
+        "pronunciation": "オジェ オッテッソヨ",
+        "japanese": "昨日はどうでしたか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "어제",
+            "vocab": "vocab_238"
+          },
+          {
+            "text": "어땠어요",
+            "pronunciation": "オッテッソヨ",
+            "japanese": "どうでしたか",
+            "noteJa": "어때요（どうですか。第8章）の過去の形"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "정말 재미있었어요!",
+            "pronunciation": "チョンマル ジェミイッソッソヨ",
+            "japanese": "本当に楽しかったです！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 좋았겠네요!",
+                "pronunciation": "ハハ チョアッケンネヨ",
+                "japanese": "ははは、よかったですね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋았겠네요",
+                    "pronunciation": "チョアッケンネヨ",
+                    "japanese": "よかったでしょうね",
+                    "noteJa": "좋았어요（よかったです）＋겠네요（〜でしょうね）。［조앋껜네요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "포장마차에서 건배했어요!",
+            "pronunciation": "ポジャンマチャエソ ゴンベヘッソヨ",
+            "japanese": "ポジャンマチャで乾杯しました！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "우와, 한국 사람 같아요!",
+                "pronunciation": "ウワ ハングク サラム ガタヨ",
+                "japanese": "わあ、韓国の人みたいですね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "우와",
+                    "pronunciation": "ウワ",
+                    "japanese": "わあ"
+                  },
+                  {
+                    "text": "한국 사람",
+                    "vocab": "vocab_036"
+                  },
+                  {
+                    "text": "같아요",
+                    "pronunciation": "カタヨ",
+                    "japanese": "〜みたいです"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「この1か月で、たくさんの言葉を覚えましたね。あいさつ、注文、道の聞き方、それに過去の形。もう、自分の毎日を自分の言葉で話せますよ」"
+      },
+      {
+        "type": "narration",
+        "textJa": "「そういえば、韓国では『ご飯食べた？』が、あいさつのようなものなんです。私も聞いてみますね」"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "밥 먹었어요?",
+        "pronunciation": "パプ モゴッソヨ",
+        "japanese": "ご飯、食べましたか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "밥",
+            "vocab": "vocab_257"
+          },
+          {
+            "text": "먹었어요",
+            "pronunciation": "モゴッソヨ",
+            "japanese": "食べましたか",
+            "noteJa": "먹어요（食べます）の過去の形"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "네, 먹었어요!",
+            "pronunciation": "ネ モゴッソヨ",
+            "japanese": "はい、食べました！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "잘했어요! 하하.",
+                "pronunciation": "チャレッソヨ ハハ",
+                "japanese": "えらい！ははは。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "잘했어요",
+                    "pronunciation": "チャレッソヨ",
+                    "japanese": "よくできました・えらいです"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "아니요, 아직이요.",
+            "pronunciation": "アニヨ アジギヨ",
+            "japanese": "いいえ、まだです。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "그럼 꼭 먹어요! 하하.",
+                "pronunciation": "クロム ッコク モゴヨ ハハ",
+                "japanese": "じゃあ、ちゃんと食べてくださいね！ははは。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "꼭",
+                    "pronunciation": "ッコク",
+                    "japanese": "必ず・ちゃんと"
+                  },
+                  {
+                    "text": "먹어요",
+                    "vocab": "vocab_165"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「それから、これから寒くなりますね。ソウルの冬は、東京や大阪よりずっと寒いですよ。こちらでは、ひざまである長いダウン、ロンペディンを着る人が多いんです」"
+      },
+      {
+        "type": "narration",
+        "textJa": "「ロンペディンは、ロング（長い）とペディン（ダウン）。……長い話は寒くなるので、このへんで。なんてね」"
+      },
+      {
+        "type": "narration",
+        "textJa": "「1か月、本当によくがんばりました。これからも、韓国の毎日を楽しんでくださいね」"
+      },
+      {
+        "type": "scene",
+        "call": null
+      },
+      {
+        "type": "narration",
+        "textJa": "通話を切った。窓の外は、少しずつ冬の色になっていく。……冬のコートを掛けるハンガーがあったら、部屋がもっと暮らしやすくなりそうだ。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-10）。第10章の終わり（Phase 5 の最後）。昨日の포장마차のふり返り → 밥 먹었어요?（column_010）→ 冬の話（롱패딩。家具のコートハンガー furniture_034 へのつなぎ）→ 先生のねぎらい。先生の親父ギャグ：롱패딩（ロング＋ペディン）の「ロング」から「長い話は寒くなるので」。ソウルの冬が東京・大阪より寒いのは、1月の平均気温（ソウル 約−2℃、東京 約5℃、大阪 約6℃）から／ChatGPT の確認で問題なし（ソウルの1月の平均気温 約−1.9℃、東京 5.4℃、大阪 6.2℃。1991〜2020年の平年値）／確認：ChatGPT（2026-12-10）"
+  }
+]

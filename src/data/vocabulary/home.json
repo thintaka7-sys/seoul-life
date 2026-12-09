@@ -390,5 +390,33 @@
     "exampleJapanese": "薬箱に薬があります。",
     "reviewed": true,
     "notes": "教材側で作成（2026-12-09）。Phase 5 の家具の名前（furniture_032 薬箱）。약（薬）＋상자（箱）。［약쌍자］／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "vocab_258",
+    "korean": "꽃병",
+    "pronunciation": "ッコッピョン",
+    "japanese": "花びん",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "꽃병에 꽃이 있어요.",
+    "examplePronunciation": "ッコッピョンエ ッコチ イッソヨ",
+    "exampleJapanese": "花びんに花があります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-10）。Phase 5 の家具の名前（furniture_033 花びん）。꽃（花）＋병（瓶。第4章の 〜병＝〜本 と同じ字）。［꼳뼝］／ChatGPT の確認で問題なし／確認：ChatGPT（2026-12-10）"
+  },
+  {
+    "id": "vocab_259",
+    "korean": "옷걸이",
+    "pronunciation": "オッコリ",
+    "japanese": "ハンガー・コート掛け",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "옷걸이에 코트가 있어요.",
+    "examplePronunciation": "オッコリエ コトゥガ イッソヨ",
+    "exampleJapanese": "コート掛けにコートがあります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-10）。Phase 5 の家具の名前（furniture_034 コートハンガー）。옷（服）＋걸이（掛けるもの）。［옫꺼리］。針金のハンガーも、立てて使うコート掛けも 옷걸이 と言う／ChatGPT の確認で問題なし／確認：ChatGPT（2026-12-10）"
   }
 ]
