@@ -1,0 +1,719 @@
+[
+  {
+    "id": "story_026",
+    "chapter": 9,
+    "titleJa": "約束の日",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "subway",
+        "character": null
+      },
+      {
+        "type": "narration",
+        "textJa": "土曜日。今日は、ハナとの約束の日だ。待ち合わせは、2時半にシジャン駅の3番出口。"
+      },
+      {
+        "type": "sfx",
+        "id": "subway"
+      },
+      {
+        "type": "narration",
+        "textJa": "家の近くの駅から、地下鉄に乗った。途中で一度、乗り換えるはずだ。"
+      },
+      {
+        "type": "sign",
+        "korean": "3호선 갈아타는 곳",
+        "pronunciation": "サムホソン ガラタヌン ゴッ",
+        "japanese": "3号線 乗り換え口",
+        "glosses": [
+          {
+            "text": "3호선",
+            "pronunciation": "サムホソン",
+            "japanese": "3号線",
+            "noteJa": "삼（3）＋호선（号線）"
+          },
+          {
+            "text": "갈아타는",
+            "pronunciation": "カラタヌン",
+            "japanese": "乗り換える〜",
+            "noteJa": "갈아타다（乗り換える）＋는。次の言葉（곳）を説明する形"
+          },
+          {
+            "text": "곳",
+            "pronunciation": "コッ",
+            "japanese": "ところ"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "案内を見ながら、3号線に乗り換えた。"
+      },
+      {
+        "type": "line",
+        "speaker": "announcement",
+        "korean": "이번 역은 시장역, 시장역입니다.",
+        "pronunciation": "イボン ニョグン シジャンニョク シジャンニョギムニダ",
+        "japanese": "今度の駅は、シジャン駅、シジャン駅です。",
+        "glosses": [
+          {
+            "text": "이번",
+            "pronunciation": "イボン",
+            "japanese": "今度の"
+          },
+          {
+            "text": "역은",
+            "pronunciation": "ニョグン",
+            "japanese": "駅は",
+            "noteJa": "역（駅）＋은。이번 역은 は、続けて「イボンニョグン」と読む"
+          },
+          {
+            "text": "시장역",
+            "pronunciation": "シジャンニョク",
+            "japanese": "シジャン駅"
+          },
+          {
+            "text": "시장역입니다",
+            "pronunciation": "シジャンニョギムニダ",
+            "japanese": "シジャン駅です",
+            "noteJa": "시장역（シジャン駅）＋입니다（〜です。かしこまった言い方）"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "announcement",
+        "korean": "내리실 문은 오른쪽입니다.",
+        "pronunciation": "ネリシル ムヌン オルンッチョギムニダ",
+        "japanese": "お出口は、右側です。",
+        "glosses": [
+          {
+            "text": "내리실",
+            "pronunciation": "ネリシル",
+            "japanese": "お降りになる",
+            "noteJa": "내리다（降りる）の尊敬の形"
+          },
+          {
+            "text": "문은",
+            "pronunciation": "ムヌン",
+            "japanese": "ドアは"
+          },
+          {
+            "text": "오른쪽입니다",
+            "vocab": "vocab_144",
+            "noteJa": "오른쪽（右）＋입니다"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "着いた！時計を見ると、2時20分。少し急がなきゃ。"
+      },
+      {
+        "type": "narration",
+        "textJa": "人の流れについて行って、いちばん近い出口から外に出た。"
+      },
+      {
+        "type": "scene",
+        "background": "downtown"
+      },
+      {
+        "type": "narration",
+        "textJa": "……あれ？出口の黄色い案内板の番号は「8」。3番出口じゃない！"
+      },
+      {
+        "type": "line",
+        "speaker": "player",
+        "korean": "여기는... 8번 출구?",
+        "pronunciation": "ヨギヌン パルボン チュルグ",
+        "japanese": "ここは……8番出口？",
+        "glosses": [
+          {
+            "text": "여기는",
+            "vocab": "vocab_044",
+            "noteJa": "여기（ここ）＋는"
+          },
+          {
+            "text": "8번",
+            "pronunciation": "パルボン",
+            "japanese": "8番"
+          },
+          {
+            "text": "출구",
+            "vocab": "vocab_160"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "まわりを見ても、3番出口が見当たらない。約束まで、あと10分。だれかに聞かなきゃ……。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章のはじめ。約束の日、地下鉄で繁華街へ（計画：乗り換え、車内放送）。車内放送は声だけの人物 announcement。乗り換えの案内は画面の文字（sign）。背景は地下鉄の車内（bg_subway）から駅の出口（bg_downtown）へ。どちらも新しい場面の背景として Claude Code に足してもらう。効果音 subway（地下鉄の到着とドアの音）も新しく足してもらう。이번 역은 は［이번녀근］と ㄴ が入るので、シジャンニョク（시장역）と同じく ニョグン と書いた／ChatGPT の確認で、車内放送を 이번 역은 시장역, 시장역입니다 にした（駅名をくり返す形）。乗り換えの表示 3호선 갈아타는 곳 は、환승（乗り換え）より学びやすいので今のままにした。ChatGPT から 3번 출구 を〔サムッポン チュルック〕、한 번・8번 を〔ハンッポン〕〔パルッポン〕と濃い音で書く案があったが、採らなかった。한자어の ㄹ のあとで濃い音になるのは ㄷ・ㅅ・ㅈ だけで（標準発音法 第26項）、출구 は［출구］。삼 번・한 번・팔 번 も［삼번］［한번］［팔번］（第6・8章と同じ）／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "story_027",
+    "chapter": 9,
+    "titleJa": "ハナと繁華街で",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "downtown",
+        "character": null
+      },
+      {
+        "type": "narration",
+        "textJa": "3番出口に着いたのは、2時40分。ハナが手をふっている。"
+      },
+      {
+        "type": "scene",
+        "character": "friend"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "왔어? 괜찮아?",
+        "pronunciation": "ワッソ ケンチャナ",
+        "japanese": "来た？大丈夫？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "왔어",
+            "pronunciation": "ワッソ",
+            "japanese": "来た",
+            "noteJa": "오다（来る）の過去の形（タメ口）"
+          },
+          {
+            "text": "괜찮아",
+            "vocab": "vocab_026",
+            "noteJa": "괜찮아요 のタメ口"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "늦어서 미안해!",
+            "pronunciation": "ヌジョソ ミアネ",
+            "japanese": "遅れてごめん！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "괜찮아! 나도 방금 왔어.",
+                "pronunciation": "ケンチャナ ナド バングム ワッソ",
+                "japanese": "大丈夫！わたしも、今来たところ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "괜찮아",
+                    "vocab": "vocab_026",
+                    "noteJa": "괜찮아요 のタメ口"
+                  },
+                  {
+                    "text": "나도",
+                    "vocab": "vocab_129",
+                    "noteJa": "나（わたし。タメ口）＋도（〜も）"
+                  },
+                  {
+                    "text": "방금",
+                    "pronunciation": "パングム",
+                    "japanese": "さっき・たった今"
+                  },
+                  {
+                    "text": "왔어",
+                    "pronunciation": "ワッソ",
+                    "japanese": "来た"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "미안해! 길을 몰라서...",
+            "pronunciation": "ミアネ キルル モルラソ",
+            "japanese": "ごめん！道が分からなくて……",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 괜찮아! 이 역은 출구가 많아.",
+                "pronunciation": "ハハ ケンチャナ イ ヨグン チュルグガ マナ",
+                "japanese": "あはは、大丈夫！この駅、出口が多いもんね。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "이",
+                    "vocab": "vocab_124"
+                  },
+                  {
+                    "text": "역은",
+                    "vocab": "vocab_138",
+                    "noteJa": "역（駅）＋은"
+                  },
+                  {
+                    "text": "출구가",
+                    "vocab": "vocab_160",
+                    "noteJa": "출구（出口）＋가"
+                  },
+                  {
+                    "text": "많아",
+                    "pronunciation": "マナ",
+                    "japanese": "多い",
+                    "noteJa": "많다（多い）のタメ口"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "자, 영화 보러 가자!",
+        "pronunciation": "チャ ヨンファ ボロ ガジャ",
+        "japanese": "さあ、映画を見に行こう！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "자",
+            "pronunciation": "チャ",
+            "japanese": "さあ"
+          },
+          {
+            "text": "영화",
+            "vocab": "vocab_115"
+          },
+          {
+            "text": "보러",
+            "pronunciation": "ポロ",
+            "japanese": "見に",
+            "noteJa": "보다＋러（〜しに）"
+          },
+          {
+            "text": "가자",
+            "pronunciation": "カジャ",
+            "japanese": "行こう"
+          }
+        ]
+      },
+      {
+        "type": "scene",
+        "character": null
+      },
+      {
+        "type": "narration",
+        "textJa": "映画を見たあと、ジフンさんがすすめてくれた、映画館の隣のピンスの店へ。"
+      },
+      {
+        "type": "narration",
+        "textJa": "あずきのピンスと、マンゴーのピンス。あまりにおいしくて、2人で夢中で食べた。"
+      },
+      {
+        "type": "narration",
+        "textJa": "店を出て、市場の屋台でトッポッキも食べた。おかみさんは、今日も元気だ。"
+      },
+      {
+        "type": "narration",
+        "textJa": "おなかいっぱい。……ちょっと、食べすぎたかもしれない。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。遅れてハナに会い（計画：늦어서 미안해）、映画とピンス（第8章の約束どおり）。そのあと市場へ（会話 market_003 の場面につなぐ）。最初の選択はどちらもタメ口のあやまり方／ChatGPT の確認で、왔어? の訳を「来た！」から「来た？」にした／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "story_028",
+    "chapter": 9,
+    "titleJa": "クマのぬいぐるみ",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "downtown",
+        "character": null
+      },
+      {
+        "type": "narration",
+        "textJa": "薬を飲んで、ベンチで少し休んだ。おなかは、だいぶよくなってきた。"
+      },
+      {
+        "type": "scene",
+        "character": "friend"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "좀 괜찮아?",
+        "pronunciation": "チョム ゲンチャナ",
+        "japanese": "少しはよくなった？",
+        "expression": "troubled",
+        "glosses": [
+          {
+            "text": "좀",
+            "pronunciation": "チョム",
+            "japanese": "少し"
+          },
+          {
+            "text": "괜찮아",
+            "vocab": "vocab_026",
+            "noteJa": "괜찮아요 のタメ口"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "응, 이제 괜찮아! 고마워!",
+            "pronunciation": "ウン イジェ ゲンチャナ コマウォ",
+            "japanese": "うん、もう大丈夫！ありがとう！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "다행이다!",
+                "pronunciation": "タヘンイダ",
+                "japanese": "よかった！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "다행이다",
+                    "pronunciation": "タヘンイダ",
+                    "japanese": "よかった（ほっとした）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응, 조금 괜찮아.",
+            "pronunciation": "ウン チョグム ゲンチャナ",
+            "japanese": "うん、少しよくなった。",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "다행이다! 그래도 오늘은 천천히 가자.",
+                "pronunciation": "タヘンイダ クレド オヌルン チョンチョニ ガジャ",
+                "japanese": "よかった！でも、今日はゆっくり行こう。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "다행이다",
+                    "pronunciation": "タヘンイダ",
+                    "japanese": "よかった"
+                  },
+                  {
+                    "text": "그래도",
+                    "pronunciation": "クレド",
+                    "japanese": "それでも・でも"
+                  },
+                  {
+                    "text": "오늘은",
+                    "vocab": "vocab_045",
+                    "noteJa": "오늘（今日）＋은"
+                  },
+                  {
+                    "text": "천천히",
+                    "vocab": "vocab_219"
+                  },
+                  {
+                    "text": "가자",
+                    "pronunciation": "カジャ",
+                    "japanese": "行こう"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "scene",
+        "character": null
+      },
+      {
+        "type": "narration",
+        "textJa": "帰り道、ぬいぐるみをつかんで取るゲーム機の前で、ハナが足を止めた。"
+      },
+      {
+        "type": "scene",
+        "character": "friend"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "잠깐만! 인형 뽑기 한 번만!",
+        "pronunciation": "チャムッカンマン イニョン ッポプキ ハン ボンマン",
+        "japanese": "ちょっと待って！クレーンゲーム、1回だけ！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "잠깐만",
+            "pronunciation": "チャムッカンマン",
+            "japanese": "ちょっと待って"
+          },
+          {
+            "text": "인형 뽑기",
+            "pronunciation": "イニョン ッポプキ",
+            "japanese": "クレーンゲーム",
+            "noteJa": "인형（人形・ぬいぐるみ）＋뽑기（引いて取ること）。ぬいぐるみをつかんで取るゲーム"
+          },
+          {
+            "text": "한 번만",
+            "pronunciation": "ハン ボンマン",
+            "japanese": "1回だけ",
+            "noteJa": "한 번（1回）＋만（〜だけ）"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "ハナは1回で、灰色のクマのぬいぐるみを取った。"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "자, 선물! 빨리 나아!",
+        "pronunciation": "チャ ソンムル ッパルリ ナア",
+        "japanese": "はい、プレゼント！早くよくなってね！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "자",
+            "pronunciation": "チャ",
+            "japanese": "はい（どうぞ）"
+          },
+          {
+            "text": "선물",
+            "pronunciation": "ソンムル",
+            "japanese": "プレゼント"
+          },
+          {
+            "text": "빨리",
+            "pronunciation": "ッパルリ",
+            "japanese": "早く"
+          },
+          {
+            "text": "나아",
+            "pronunciation": "ナア",
+            "japanese": "治って",
+            "noteJa": "낫다（治る）のタメ口の形。ㅅ が消える"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "와, 고마워! 귀여워!",
+            "pronunciation": "ワ コマウォ クィヨウォ",
+            "japanese": "わあ、ありがとう！かわいい！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "곰 인형하고 같이 푹 쉬어!",
+                "pronunciation": "コム イニョンハゴ ガチ プク シュィオ",
+                "japanese": "クマのぬいぐるみと一緒に、ゆっくり休んでね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "곰 인형하고",
+                    "vocab": "vocab_236",
+                    "noteJa": "곰 인형（クマのぬいぐるみ）＋하고（〜と）"
+                  },
+                  {
+                    "text": "같이",
+                    "vocab": "vocab_112"
+                  },
+                  {
+                    "text": "푹",
+                    "pronunciation": "プク",
+                    "japanese": "ぐっすり・ゆっくり"
+                  },
+                  {
+                    "text": "쉬어",
+                    "pronunciation": "シュィオ",
+                    "japanese": "休んで"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "이름은 뭐야?",
+            "pronunciation": "イルムン ムォヤ",
+            "japanese": "名前は何？",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "음... 곰돌이! 하하.",
+                "pronunciation": "ウム コムドリ ハハ",
+                "japanese": "うーん……クマちゃん！あはは。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "곰돌이",
+                    "pronunciation": "コムドリ",
+                    "japanese": "クマちゃん",
+                    "noteJa": "곰（クマ）を、かわいく呼ぶ言い方"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "scene",
+        "character": null
+      },
+      {
+        "type": "narration",
+        "textJa": "クマのぬいぐるみをかかえて、家に帰った。部屋のどこに置こうかな。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。薬局のあと、ハナがクレーンゲーム（인형뽑기）でクマのぬいぐるみを取って、お見舞いにくれる。家具 furniture_031（クマのぬいぐるみ）は、買わずにもらう（giftEvent: event_035。写真の額と同じ）／ChatGPT の確認で、인형뽑기 を 인형 뽑기 と離して書き、訳を「クマのぬいぐるみと一緒に」にした。뽑기 を〔ッポプッキ〕にする案は、プ のあとの濃い音に ッ を付けない決まりなので採らなかった。ChatGPT から 3번 출구 を〔サムッポン チュルック〕、한 번・8번 を〔ハンッポン〕〔パルッポン〕と濃い音で書く案があったが、採らなかった。한자어の ㄹ のあとで濃い音になるのは ㄷ・ㅅ・ㅈ だけで（標準発音法 第26項）、출구 は［출구］。삼 번・한 번・팔 번 も［삼번］［한번］［팔번］（第6・8章と同じ）／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "story_029",
+    "chapter": 9,
+    "titleJa": "先生とふり返り",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "家に帰ると、ちょうど授業の時間だった。"
+      },
+      {
+        "type": "sfx",
+        "id": "call"
+      },
+      {
+        "type": "scene",
+        "call": "teacher"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "오늘 어땠어요?",
+        "pronunciation": "オヌル オッテッソヨ",
+        "japanese": "今日はどうでしたか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "오늘",
+            "vocab": "vocab_045"
+          },
+          {
+            "text": "어땠어요",
+            "pronunciation": "オッテッソヨ",
+            "japanese": "どうでしたか",
+            "noteJa": "어때요（どうですか。第8章）の過去の形"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "지하철역 출구가 너무 많아요...",
+            "pronunciation": "チハチョルリョク チュルグガ ノム マナヨ",
+            "japanese": "地下鉄の駅の出口が、多すぎます……",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 맞아요! 모르면 물어보세요!",
+                "pronunciation": "ハハ マジャヨ モルミョン ムロボセヨ",
+                "japanese": "ははは、そうですよね！分からなかったら、聞いてみてくださいね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "맞아요",
+                    "pronunciation": "マジャヨ",
+                    "japanese": "そうです"
+                  },
+                  {
+                    "text": "모르면",
+                    "pronunciation": "モルミョン",
+                    "japanese": "分からなかったら",
+                    "noteJa": "모르다（分からない）＋면（〜なら）"
+                  },
+                  {
+                    "text": "물어보세요",
+                    "pronunciation": "ムロボセヨ",
+                    "japanese": "聞いてみてください"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "재미있어요! 하지만 조금 힘들어요.",
+            "pronunciation": "チェミイッソヨ ハジマン ジョグム ヒムドゥロヨ",
+            "japanese": "楽しいです！でも、ちょっと大変です。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 그래요? 이야기해 주세요!",
+                "pronunciation": "ハハ クレヨ イヤギヘ ジュセヨ",
+                "japanese": "ははは、そうですか？話してください！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그래요",
+                    "pronunciation": "クレヨ",
+                    "japanese": "そうですか"
+                  },
+                  {
+                    "text": "이야기해 주세요",
+                    "pronunciation": "イヤギヘ ジュセヨ",
+                    "japanese": "話してください",
+                    "noteJa": "이야기하다（話す）。이야기해요 から 요 を取って 주세요（grammar_020）"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "出口をまちがえたことや、薬局に行ったことを話すと、先生は大きくうなずいた。"
+      },
+      {
+        "type": "narration",
+        "textJa": "「分からないときは、聞き返していいんですよ。タシ ハンボン マレ ジュセヨ（もう一度言ってください）、チョンチョニ マレ ジュセヨ（ゆっくり話してください）。聞き返すのは、ちゃんと聞こうとしている証拠です」"
+      },
+      {
+        "type": "narration",
+        "textJa": "「それから、アン は『しない』、モッ は『できない』。おなかいっぱいで食べられないときは、モン モゴヨ。薬を飲むときは、ふつう モクタ（食べる）を使うんでしたね」"
+      },
+      {
+        "type": "narration",
+        "textJa": "「ところで、約束はヤクソク。ヤク（薬）と、ソク（おなかの中）……。約束の日に、おなかの中が痛くなって、薬を飲んだんですね。……なんてね」"
+      },
+      {
+        "type": "narration",
+        "textJa": "「次は第10章、最後の章です。これまで覚えた言葉で、韓国の毎日を楽しみましょう」"
+      },
+      {
+        "type": "scene",
+        "call": null
+      },
+      {
+        "type": "narration",
+        "textJa": "通話を切った。……部屋に薬箱があったら、今日の薬をしまっておけるのにな。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章の終わり。聞き返していいこと（다시 한번・천천히）、안・못、약을 먹다（W04）をふり返る。先生の親父ギャグ：약속（約束）の 약 を「薬」、속 を「おなかの中」（속이 안 좋아요＝おなかの調子が悪い の 속）に見立てた語呂合わせ。最後の地の文は、家具の「薬箱」（약상자。afterEvent: event_036）につなげる。次の第10章（韓国での日常）につなぐ／ChatGPT の確認で、主人公の 지하철 출구가 어려워요（出口そのものが難しい、に聞こえる）を 지하철역 출구가 너무 많아요 にし、薬の言い方のふり返りを「ふつう 먹다 を使う」にした。親父ギャグは、語源ではなく音の語呂合わせとして成り立つとされた（속＝おなかの中、속이 안 좋아요）／確認：ChatGPT（2026-12-09）"
+  }
+]

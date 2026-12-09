@@ -1,0 +1,512 @@
+[
+  {
+    "id": "vocab_210",
+    "korean": "지하철",
+    "pronunciation": "チハチョル",
+    "japanese": "地下鉄",
+    "partOfSpeech": "noun",
+    "genre": "transport",
+    "level": 1,
+    "example": "지하철을 타요.",
+    "examplePronunciation": "チハチョルル タヨ",
+    "exampleJapanese": "地下鉄に乗ります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。漢字語で「地下鉄」。第6章で通行人が 지하철 타는 곳（地下鉄に乗る所）と言っていた／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "vocab_211",
+    "korean": "호선",
+    "pronunciation": "ホソン",
+    "japanese": "〜号線",
+    "partOfSpeech": "noun",
+    "genre": "transport",
+    "level": 1,
+    "example": "2호선을 타요.",
+    "examplePronunciation": "イホソヌル タヨ",
+    "exampleJapanese": "2号線に乗ります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。漢字語で「号線」。前の数は漢数詞（2호선＝イホソン、3호선＝サムホソン）。ソウルの地下鉄は、番号と色で路線を分ける／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "vocab_212",
+    "korean": "타요",
+    "pronunciation": "タヨ",
+    "japanese": "乗ります",
+    "partOfSpeech": "verb",
+    "genre": "transport",
+    "level": 1,
+    "example": "택시를 타요.",
+    "examplePronunciation": "テクシルル タヨ",
+    "exampleJapanese": "タクシーに乗ります。",
+    "base": {
+      "korean": "타다",
+      "pronunciation": "タダ",
+      "japanese": "乗る"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "타요",
+        "pronunciation": "タヨ",
+        "parts": [
+          "타",
+          "아요"
+        ],
+        "wrong": [
+          "타아요"
+        ],
+        "noteJa": "ㅏ＋아요 は 아 が1つになる（つまずきリスト V01）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。「〜に乗る」は 을／를 を使う（지하철을 타요・택시를 타요。つまずきリスト G03）。日本語の「に」につられて 에 にしない。タメ口は 타／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "vocab_213",
+    "korean": "내려요",
+    "pronunciation": "ネリョヨ",
+    "japanese": "降ります",
+    "partOfSpeech": "verb",
+    "genre": "transport",
+    "level": 1,
+    "example": "시장역에서 내려요.",
+    "examplePronunciation": "シジャンニョゲソ ネリョヨ",
+    "exampleJapanese": "シジャン駅で降ります。",
+    "base": {
+      "korean": "내리다",
+      "pronunciation": "ネリダ",
+      "japanese": "降りる"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "내려요",
+        "pronunciation": "ネリョヨ",
+        "parts": [
+          "내리",
+          "어요"
+        ],
+        "wrong": [
+          "내리어요"
+        ],
+        "noteJa": "ㅣ＋어요 は 여요 に縮む（마시다 → 마셔요 と同じ）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。「〜で降りる」は 에서（시장역에서 내려요）。タメ口は 내려／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "vocab_214",
+    "korean": "갈아타요",
+    "pronunciation": "カラタヨ",
+    "japanese": "乗り換えます",
+    "partOfSpeech": "verb",
+    "genre": "transport",
+    "level": 1,
+    "example": "3호선으로 갈아타요.",
+    "examplePronunciation": "サムホソヌロ ガラタヨ",
+    "exampleJapanese": "3号線に乗り換えます。",
+    "base": {
+      "korean": "갈아타다",
+      "pronunciation": "カラタダ",
+      "japanese": "乗り換える"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "갈아타요",
+        "pronunciation": "カラタヨ",
+        "parts": [
+          "갈아타",
+          "아요"
+        ],
+        "wrong": [
+          "갈아타아요"
+        ],
+        "noteJa": "ㅏ＋아요 は 아 が1つになる（타요 と同じ）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。갈다（替える）＋타다（乗る）。「〜に乗り換える」は (으)로（3호선으로。第6章の (으)로 가세요 の 로）／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "vocab_215",
+    "korean": "몰라요",
+    "pronunciation": "モルラヨ",
+    "japanese": "知りません・分かりません",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "길을 몰라요.",
+    "examplePronunciation": "キルル モルラヨ",
+    "exampleJapanese": "道が分かりません。",
+    "base": {
+      "korean": "모르다",
+      "pronunciation": "モルダ",
+      "japanese": "知らない・分からない"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "몰라요",
+        "pronunciation": "モルラヨ",
+        "parts": [
+          "모르",
+          "아요"
+        ],
+        "wrong": [
+          "모르아요",
+          "모라요"
+        ],
+        "noteJa": "르 で終わる言葉は、ㅡ が消えて ㄹ が1つ増え、몰라요 になる（르 不規則活用。つまずきリスト V03）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。第8章の先生との会話（아직 몰라요!）にも出てきた。「〜を知らない・〜が分からない」は 을／를（길을 몰라요）。タメ口は 몰라／ChatGPT の確認で問題なし（르 不規則活用）／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "vocab_216",
+    "korean": "모르겠어요",
+    "pronunciation": "モルゲッソヨ",
+    "japanese": "（よく）分かりません",
+    "partOfSpeech": "expression",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "잘 모르겠어요.",
+    "examplePronunciation": "チャル モルゲッソヨ",
+    "exampleJapanese": "よく分かりません。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。모르다（分からない）＋겠어요（推量や意志などを表す形）。「（よく）分かりません」の決まった言い方で、몰라요 より控えめに聞こえる。言われたことが分からなかったときや、聞かれて答えに困ったときに使う／ChatGPT の確認で、겠 の説明を「やわらげる」から「推量や意志などを表す形」に直した／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "vocab_217",
+    "korean": "다시",
+    "pronunciation": "タシ",
+    "japanese": "もう一度・また",
+    "partOfSpeech": "adverb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "다시 말해 주세요.",
+    "examplePronunciation": "タシ マレ ジュセヨ",
+    "exampleJapanese": "もう一度言ってください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "vocab_218",
+    "korean": "한번",
+    "pronunciation": "ハンボン",
+    "japanese": "一度・（試しに）ちょっと",
+    "partOfSpeech": "adverb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "다시 한번 말해 주세요.",
+    "examplePronunciation": "タシ ハンボン マレ ジュセヨ",
+    "exampleJapanese": "もう一度言ってください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。다시 한번＝もう一度。回数の「1回」は、한 번 と離して書く（하루에 한 번＝1日に1回）／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "vocab_219",
+    "korean": "천천히",
+    "pronunciation": "チョンチョニ",
+    "japanese": "ゆっくり",
+    "partOfSpeech": "adverb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "천천히 말해 주세요.",
+    "examplePronunciation": "チョンチョニ マレ ジュセヨ",
+    "exampleJapanese": "ゆっくり話してください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。これまでも、お店の人の 천천히 보세요（ゆっくりご覧ください）などに出てきた。反対は 빨리（早く）／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "vocab_220",
+    "korean": "말해요",
+    "pronunciation": "マレヨ",
+    "japanese": "言います・話します",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "한국어로 말해요.",
+    "examplePronunciation": "ハングゴロ マレヨ",
+    "exampleJapanese": "韓国語で話します。",
+    "base": {
+      "korean": "말하다",
+      "pronunciation": "マラダ",
+      "japanese": "言う・話す"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "말해요",
+        "pronunciation": "マレヨ",
+        "parts": [
+          "말하",
+          "여요"
+        ],
+        "wrong": [
+          "말하요"
+        ],
+        "noteJa": "하다 で終わる言葉は、하다 が 해요 になる（つまずきリスト V01）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。말（言葉）＋하다（する）。주세요 を付けると 말해 주세요（言ってください。grammar_020）。目上の人には 말씀해 주세요 とも言う／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "vocab_221",
+    "korean": "도와주세요",
+    "pronunciation": "トワジュセヨ",
+    "japanese": "助けてください・手伝ってください",
+    "partOfSpeech": "expression",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "저기요, 도와주세요!",
+    "examplePronunciation": "チョギヨ トワジュセヨ",
+    "exampleJapanese": "すみません、助けてください！",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。도와주다（助ける・手伝う。돕다 の ㅂ が 우 に変わった 도와 ＋ 주다）に 세요 を付けた形。困ったときの決まった言い方。ふつうは続けて 도와주세요 と書く（도와 주세요 と離して書くこともある）／ChatGPT の確認で、도와주다（돕다 の ㅂ 不規則＋주다）の形として説明し直した。離して書く 도와 주세요 もあると足した／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "vocab_222",
+    "korean": "늦어요",
+    "pronunciation": "ヌジョヨ",
+    "japanese": "遅れます・遅いです",
+    "partOfSpeech": "verb",
+    "genre": "time",
+    "level": 1,
+    "example": "조금 늦어요.",
+    "examplePronunciation": "チョグム ヌジョヨ",
+    "exampleJapanese": "少し遅れます。",
+    "base": {
+      "korean": "늦다",
+      "pronunciation": "ヌッタ",
+      "japanese": "遅れる・遅い"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "늦어요",
+        "pronunciation": "ヌジョヨ",
+        "parts": [
+          "늦",
+          "어요"
+        ],
+        "wrong": [
+          "늦아요"
+        ],
+        "noteJa": "ㅡ は ㅏ・ㅗ ではないので 어요。ㅈ が次につながって「ヌジョヨ」"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。第8章のハナのメッセージ 늦지 마!（遅れないで）の 늦다。늦어서 미안해요＝遅れてごめんなさい（〜어서 は「〜して・〜なので」。くわしくはあとで）／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "vocab_223",
+    "korean": "미안해요",
+    "pronunciation": "ミアネヨ",
+    "japanese": "ごめんなさい",
+    "partOfSpeech": "expression",
+    "genre": "greeting",
+    "level": 1,
+    "example": "늦어서 미안해요.",
+    "examplePronunciation": "ヌジョソ ミアネヨ",
+    "exampleJapanese": "遅れてごめんなさい。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。友だちにはタメ口で 미안해。죄송합니다（第1章）は、もっとていねいなあやまり方／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "vocab_224",
+    "korean": "아파요",
+    "pronunciation": "アパヨ",
+    "japanese": "痛いです・具合が悪いです",
+    "partOfSpeech": "adjective",
+    "genre": "body_health",
+    "level": 1,
+    "example": "배가 아파요.",
+    "examplePronunciation": "ペガ アパヨ",
+    "exampleJapanese": "おなかが痛いです。",
+    "base": {
+      "korean": "아프다",
+      "pronunciation": "アプダ",
+      "japanese": "痛い・具合が悪い"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "아파요",
+        "pronunciation": "アパヨ",
+        "parts": [
+          "아프",
+          "아요"
+        ],
+        "wrong": [
+          "아프어요"
+        ],
+        "noteJa": "語幹 아프 の最後の ㅡ が消え、その前の 아 の母音 ㅏ に合わせて 아요 が付く（배고파요 と同じ。つまずきリスト V03）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。「〜が痛い」は 〜이／가 아파요（머리가 아파요＝頭が痛いです）。タメ口は 아파／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "vocab_225",
+    "korean": "배",
+    "pronunciation": "ペ",
+    "japanese": "おなか",
+    "partOfSpeech": "noun",
+    "genre": "body_health",
+    "level": 1,
+    "example": "배가 아파요.",
+    "examplePronunciation": "ペガ アパヨ",
+    "exampleJapanese": "おなかが痛いです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。第7章の 배고파요（おなかがすいています）の 배。同じ形で「梨」「船」の意味もある／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "vocab_226",
+    "korean": "머리",
+    "pronunciation": "モリ",
+    "japanese": "頭",
+    "partOfSpeech": "noun",
+    "genre": "body_health",
+    "level": 1,
+    "example": "머리가 아파요.",
+    "examplePronunciation": "モリガ アパヨ",
+    "exampleJapanese": "頭が痛いです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。「髪」の意味もある／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "vocab_227",
+    "korean": "목",
+    "pronunciation": "モク",
+    "japanese": "首・のど",
+    "partOfSpeech": "noun",
+    "genre": "body_health",
+    "level": 1,
+    "example": "목이 아파요.",
+    "examplePronunciation": "モギ アパヨ",
+    "exampleJapanese": "のどが痛いです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。목이 아파요 は「のどが痛い」にも「首が痛い」にもなる／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "vocab_228",
+    "korean": "약",
+    "pronunciation": "ヤク",
+    "japanese": "薬",
+    "partOfSpeech": "noun",
+    "genre": "body_health",
+    "level": 1,
+    "example": "약을 먹어요.",
+    "examplePronunciation": "ヤグル モゴヨ",
+    "exampleJapanese": "薬を飲みます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。薬を飲むときは、ふつう 먹다（食べる）を使う：약을 먹어요（つまずきリスト W04）。シロップなどの飲み薬には 마시다 を使うこともある／ChatGPT の確認で、「×약을 마셔요」と言い切らず、飲み薬には 마시다 を使うこともある、と足した（つまずきリスト W04 の「不正解に 약을 마시다」は、この章では使わなかった）／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "vocab_229",
+    "korean": "약국",
+    "pronunciation": "ヤククク",
+    "japanese": "薬局",
+    "partOfSpeech": "noun",
+    "genre": "place",
+    "level": 1,
+    "example": "약국이 어디에 있어요?",
+    "examplePronunciation": "ヤククギ オディエ イッソヨ",
+    "exampleJapanese": "薬局はどこにありますか？",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。漢字語で「薬局」。［약꾹］。ク のあとの濃い音には ッ を付けない決まり（약속＝ヤクソク）で ヤククク／ChatGPT の確認で、약국〔ヤククク〕は読みの決まりどおりで問題なし／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "vocab_230",
+    "korean": "감기",
+    "pronunciation": "カムギ",
+    "japanese": "風邪",
+    "partOfSpeech": "noun",
+    "genre": "body_health",
+    "level": 1,
+    "example": "감기예요.",
+    "examplePronunciation": "カムギエヨ",
+    "exampleJapanese": "風邪です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。漢字語（感気）。「風邪をひいた」は 감기에 걸렸어요（過去の形を習ってから）／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "vocab_231",
+    "korean": "열",
+    "pronunciation": "ヨル",
+    "japanese": "熱",
+    "partOfSpeech": "noun",
+    "genre": "body_health",
+    "level": 1,
+    "example": "열이 있어요.",
+    "examplePronunciation": "ヨリ イッソヨ",
+    "exampleJapanese": "熱があります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。漢字語で「熱」。数の 열（10。固有数詞）と同じ形なので、会話ではその取り違えを不正解にした。열이 있어요／없어요／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "vocab_232",
+    "korean": "하루",
+    "pronunciation": "ハル",
+    "japanese": "1日",
+    "partOfSpeech": "noun",
+    "genre": "time",
+    "level": 1,
+    "example": "하루에 세 번 먹어요.",
+    "examplePronunciation": "ハルエ セ ボン モゴヨ",
+    "exampleJapanese": "（薬を）1日に3回飲みます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。하루에 〜 번＝1日に〜回。번 は「〜番」（第6章の 3번 출구）のほかに「〜回」の意味もある。前の数は固有数詞（한 번・두 번・세 번）／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "vocab_233",
+    "korean": "드세요",
+    "pronunciation": "トゥセヨ",
+    "japanese": "召し上がってください・（薬を）お飲みください",
+    "partOfSpeech": "verb",
+    "genre": "body_health",
+    "level": 1,
+    "example": "이 약 드세요.",
+    "examplePronunciation": "イ ヤク トゥセヨ",
+    "exampleJapanese": "この薬をお飲みください。",
+    "base": {
+      "korean": "드시다",
+      "pronunciation": "トゥシダ",
+      "japanese": "召し上がる"
+    },
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。드시다（召し上がる。먹다〔食べる〕や 마시다〔飲む〕の尊敬の形）に 세요 を付けた形。薬剤師やお店の人が、お客に言う。自分のことには使わない（つまずきリスト G12・V06）／ChatGPT の確認で、드시다 は 먹다 だけでなく 마시다 の尊敬の形でもある、と直した／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "vocab_234",
+    "korean": "식후",
+    "pronunciation": "シク",
+    "japanese": "食後",
+    "partOfSpeech": "noun",
+    "genre": "time",
+    "level": 1,
+    "example": "식후 삼십 분에 드세요.",
+    "examplePronunciation": "シク サムシプ プネ ドゥセヨ",
+    "exampleJapanese": "食後30分にお飲みください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。漢字語で「食後」。［시쿠］。パッチム ㄱ のあとに ㅎ が来ると、合わさって ㅋ の音になる（축하해요＝チュカヘヨ と同じ）。反対は 식전（食前）／ChatGPT の確認で、激音化の説明を「パッチム ㄱ のあとに ㅎ」と直した。〔シク〕は問題なし／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "vocab_235",
+    "korean": "뜻",
+    "pronunciation": "ットゥッ",
+    "japanese": "意味",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "무슨 뜻이에요?",
+    "examplePronunciation": "ムスン ットゥシエヨ",
+    "exampleJapanese": "どういう意味ですか？",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。무슨（何の）＋뜻（意味）。分からない言葉があったら 〇〇이／가 무슨 뜻이에요? と聞ける／確認：ChatGPT（2026-12-09）"
+  }
+]

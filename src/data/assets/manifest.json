@@ -180,6 +180,21 @@
       "src": "assets/bg/street.webp?v=f417fda4ef",
       "width": 1080,
       "height": 1935
+    },
+    "pharmacy": {
+      "src": "assets/bg/pharmacy.webp?v=aa94a4da16",
+      "width": 1080,
+      "height": 1935
+    },
+    "subway": {
+      "src": "assets/bg/subway.webp?v=73c3585ed8",
+      "width": 1080,
+      "height": 1935
+    },
+    "downtown": {
+      "src": "assets/bg/downtown.webp?v=438d5850ee",
+      "width": 1080,
+      "height": 1935
     }
   },
   "maps": {
@@ -445,6 +460,11 @@
       "src": "assets/fig/breath_strong.webp?v=94493751ef",
       "width": 720,
       "height": 793
+    },
+    "body": {
+      "src": "assets/fig/body.webp?v=c4939946d0",
+      "width": 720,
+      "height": 538
     }
   },
   "furniture": {
@@ -597,6 +617,16 @@
       "src": "assets/fur/picnic_mat.webp?v=099c99fd84",
       "width": 256,
       "height": 127
+    },
+    "teddy_bear": {
+      "src": "assets/fur/teddy_bear.webp?v=61803756f4",
+      "width": 198,
+      "height": 256
+    },
+    "medicine_box": {
+      "src": "assets/fur/medicine_box.webp?v=ebd391176c",
+      "width": 225,
+      "height": 256
     }
   },
   "roomFurniture": {
@@ -1429,6 +1459,60 @@
         "width": 990,
         "height": 585
       }
+    },
+    "teddy_bear": {
+      "box": {
+        "x": 62.5,
+        "y": 60.4651,
+        "w": 37.5,
+        "h": 27.907
+      },
+      "itemBox": {
+        "x": 64.5833,
+        "y": 60.8285,
+        "w": 27.6693,
+        "h": 19.6584
+      },
+      "item": {
+        "src": "assets/room/teddy_bear.webp?v=3f3bee3fa2",
+        "width": 405,
+        "height": 540
+      },
+      "shadow": {
+        "src": "assets/room/teddy_bear_shadow.webp?v=8de14e4eb9",
+        "width": 405,
+        "height": 540
+      },
+      "glow": {
+        "src": "assets/room/teddy_bear_glow.webp?v=f7687ff5bf",
+        "width": 405,
+        "height": 540
+      }
+    },
+    "medicine_box": {
+      "box": {
+        "x": 79.1667,
+        "y": 20.9302,
+        "w": 16.6667,
+        "h": 16.2791
+      },
+      "itemBox": {
+        "x": 79.7526,
+        "y": 21.5116,
+        "w": 15.7552,
+        "h": 13.1541
+      },
+      "item": {
+        "src": "assets/room/medicine_box.webp?v=db12e70a3a",
+        "width": 180,
+        "height": 315
+      },
+      "shadow": {
+        "src": "assets/room/medicine_box_shadow.webp?v=aaad318e03",
+        "width": 180,
+        "height": 315
+      },
+      "glow": null
     }
   }
 }

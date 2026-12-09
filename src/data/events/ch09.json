@@ -1,0 +1,221 @@
+[
+  {
+    "id": "event_033",
+    "chapter": 9,
+    "location": "station",
+    "requires": [
+      "event_032"
+    ],
+    "objectiveJa": "地下鉄で、待ち合わせの駅へ行こう",
+    "actionJa": "地下鉄に乗る",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "土曜日、約束の日です。ハナとの待ち合わせは、2時半にシジャン駅の3番出口。地下鉄で向かいます。"
+      },
+      {
+        "type": "message",
+        "textJa": "地下鉄に乗るときの言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_210",
+          "vocab_211",
+          "vocab_212",
+          "vocab_213",
+          "vocab_214"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "story",
+        "id": "story_026"
+      },
+      {
+        "type": "background",
+        "id": "downtown"
+      },
+      {
+        "type": "message",
+        "textJa": "道に迷ってしまいました。助けを頼む言い方と、聞き返す言い方を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_215",
+          "vocab_216",
+          "vocab_217",
+          "vocab_218",
+          "vocab_219",
+          "vocab_220",
+          "vocab_221"
+        ],
+        "grammar": [
+          "grammar_020"
+        ]
+      },
+      {
+        "type": "conversation",
+        "id": "station_002"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "3番出口が見えました！ハナが待っています。マップから、シジャン駅の近くの市場へ行きましょう。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-09）。第9章のはじめ。家の近くの駅から地下鉄で繁華街へ（おはなし）→ 出口をまちがえて道を聞く（会話）→ 聞き取り。会話の場所は駅（station）だが、背景は繁華街の駅の出口（downtown）にする"
+  },
+  {
+    "id": "event_034",
+    "chapter": 9,
+    "location": "market",
+    "requires": [
+      "event_033"
+    ],
+    "unlocks": [
+      "pharmacy"
+    ],
+    "objectiveJa": "シジャン駅の3番出口で、ハナと会おう",
+    "actionJa": "3番出口へ行く",
+    "steps": [
+      {
+        "type": "background",
+        "id": "downtown"
+      },
+      {
+        "type": "message",
+        "textJa": "約束の時間に、少し遅れてしまいました。あやまる言い方を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_222",
+          "vocab_223"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "story",
+        "id": "story_027"
+      },
+      {
+        "type": "background",
+        "id": "market"
+      },
+      {
+        "type": "message",
+        "textJa": "食べすぎてしまったようです……。体の調子を伝える言葉と、「〜しない」「〜できない」の言い方を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_224",
+          "vocab_225",
+          "vocab_226",
+          "vocab_227",
+          "vocab_228",
+          "vocab_229"
+        ],
+        "grammar": [
+          "grammar_019"
+        ]
+      },
+      {
+        "type": "conversation",
+        "id": "market_003"
+      },
+      {
+        "type": "message",
+        "textJa": "薬局に行けるようになりました。マップから行ってみましょう。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-09）。第9章。待ち合わせの3番出口は、シジャン駅（市場のそばの駅。第8章）の出口なので、イベントは繁華街の市場（market）に置き、最初の背景を駅の出口（downtown）にした。ハナと会う（おはなし）→ 映画・ピンス・市場のトッポッキ → 食べすぎ（会話）。薬局（pharmacy）が開く"
+  },
+  {
+    "id": "event_035",
+    "chapter": 9,
+    "location": "pharmacy",
+    "requires": [
+      "event_034"
+    ],
+    "objectiveJa": "薬局で薬を買おう",
+    "actionJa": "薬局に入る",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "ハナと一緒に、薬局に入りました。症状を伝える言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_230",
+          "vocab_231"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "pharmacy_001"
+      },
+      {
+        "type": "message",
+        "textJa": "薬剤師さんが、薬を持ってきてくれました。薬の飲み方を聞く言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_232",
+          "vocab_233",
+          "vocab_234",
+          "vocab_235"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "pharmacy_002"
+      },
+      {
+        "type": "reading",
+        "id": "reading_007"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "story",
+        "id": "story_028"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-09）。第9章。薬剤師に症状を伝える → 飲み方を聞く → 薬の袋を読む → 聞き取り → ハナからクマのぬいぐるみ（家具 furniture_031 をもらう。giftEvent）"
+  },
+  {
+    "id": "event_036",
+    "chapter": 9,
+    "location": "home",
+    "requires": [
+      "event_035"
+    ],
+    "objectiveJa": "先生と第9章をふり返ろう",
+    "actionJa": "授業を受ける",
+    "steps": [
+      {
+        "type": "column",
+        "id": "column_009"
+      },
+      {
+        "type": "story",
+        "id": "story_029"
+      },
+      {
+        "type": "chapterEnd",
+        "textJa": "第9章「困った出来事」、クリアです！分からないときに聞き返し、助けを頼めるようになりました。次は、いよいよ最後の章です。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-09）。第9章の終わり。コラム → 先生とふり返り"
+  }
+]

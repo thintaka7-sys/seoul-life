@@ -70,6 +70,9 @@
     },
     "sizzle": {
       "src": "audio/sfx/sizzle.mp3?v=c014d4dcd8"
+    },
+    "subway": {
+      "src": "audio/sfx/subway.mp3?v=6a9c11f6a8"
     }
   }
 }

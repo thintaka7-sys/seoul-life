@@ -1,0 +1,107 @@
+[
+  {
+    "id": "listen_039",
+    "afterEvent": "event_033",
+    "korean": "3번 출구로 나가세요.",
+    "pronunciation": "サムボン チュルグロ ナガセヨ",
+    "japanese": "3番出口から出てください。",
+    "distractors": [
+      {
+        "korean": "8번 출구로 나가세요.",
+        "pronunciation": "パルボン チュルグロ ナガセヨ",
+        "japanese": "8番出口から出てください。"
+      },
+      {
+        "korean": "4번 출구로 나가세요.",
+        "pronunciation": "サボン チュルグロ ナガセヨ",
+        "japanese": "4番出口から出てください。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。出口の番号（3번・8번・4번）の聞き分け／ChatGPT の確認で問題なし。ChatGPT から 3번 출구 を〔サムッポン チュルック〕、한 번・8번 を〔ハンッポン〕〔パルッポン〕と濃い音で書く案があったが、採らなかった。한자어の ㄹ のあとで濃い音になるのは ㄷ・ㅅ・ㅈ だけで（標準発音法 第26項）、출구 は［출구］。삼 번・한 번・팔 번 も［삼번］［한번］［팔번］（第6・8章と同じ）／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "listen_040",
+    "afterEvent": "event_033",
+    "korean": "3호선으로 갈아타세요.",
+    "pronunciation": "サムホソヌロ ガラタセヨ",
+    "japanese": "3号線に乗り換えてください。",
+    "distractors": [
+      {
+        "korean": "2호선으로 갈아타세요.",
+        "pronunciation": "イホソヌロ ガラタセヨ",
+        "japanese": "2号線に乗り換えてください。"
+      },
+      {
+        "korean": "3호선을 타세요.",
+        "pronunciation": "サムホソヌル タセヨ",
+        "japanese": "3号線に乗ってください。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。乗り換え（호선 の番号、갈아타다 と 타다）／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "listen_041",
+    "afterEvent": "event_033",
+    "korean": "은행 앞에서 오른쪽으로 가세요.",
+    "pronunciation": "ウネン アペソ オルンッチョグロ ガセヨ",
+    "japanese": "銀行の前で右に行ってください。",
+    "distractors": [
+      {
+        "korean": "은행 앞에서 왼쪽으로 가세요.",
+        "pronunciation": "ウネン アペソ ウェンッチョグロ ガセヨ",
+        "japanese": "銀行の前で左に行ってください。"
+      },
+      {
+        "korean": "은행 뒤에서 오른쪽으로 가세요.",
+        "pronunciation": "ウネン ドゥィエソ オルンッチョグロ ガセヨ",
+        "japanese": "銀行の後ろで右に行ってください。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。道案内（第6章の 앞・뒤・오른쪽・왼쪽 の使い直し）／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "listen_042",
+    "afterEvent": "event_035",
+    "korean": "하루에 세 번 드세요.",
+    "pronunciation": "ハルエ セ ボン ドゥセヨ",
+    "japanese": "1日に3回お飲みください。",
+    "distractors": [
+      {
+        "korean": "하루에 두 번 드세요.",
+        "pronunciation": "ハルエ ドゥ ボン ドゥセヨ",
+        "japanese": "1日に2回お飲みください。"
+      },
+      {
+        "korean": "하루에 한 번 드세요.",
+        "pronunciation": "ハルエ ハン ボン ドゥセヨ",
+        "japanese": "1日に1回お飲みください。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。薬の飲み方（回数。세・두・한）／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "listen_043",
+    "afterEvent": "event_035",
+    "korean": "식후 삼십 분에 드세요.",
+    "pronunciation": "シク サムシプ プネ ドゥセヨ",
+    "japanese": "食後30分にお飲みください。",
+    "distractors": [
+      {
+        "korean": "식전 삼십 분에 드세요.",
+        "pronunciation": "シクチョン サムシプ プネ ドゥセヨ",
+        "japanese": "食前30分にお飲みください。"
+      },
+      {
+        "korean": "식후 십 분에 드세요.",
+        "pronunciation": "シク シプ プネ ドゥセヨ",
+        "japanese": "食後10分にお飲みください。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。薬の飲み方（식후・식전、分）／ChatGPT から 식전 を〔シクッチョン〕にする案があったが、ク のあとの濃い音には ッ を付けない決まり（학생＝ハクセン、약속＝ヤクソク）なので〔シクチョン〕のままにした／確認：ChatGPT（2026-12-09）"
+  }
+]

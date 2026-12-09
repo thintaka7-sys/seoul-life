@@ -4,7 +4,7 @@ import type { Character, Conversation, GameEvent, Location } from '../../data/ty
  * キャラクターの出し方（GAME_SPEC 2-3）
  * - portrait：名前のある人物。立ち絵を出す（絵がまだ届いていなければ、テーマカラーの仮の絵）
  * - silhouette：名札だけの人物（名前のない人物。通行人・タクシーの運転手など）。落ち着いた色の人影を出す
- * - none：声だけで出るもの（館内放送など）。人影も出さず、名札だけ
+ * - none：声だけで出るもの（放送など）。人影も出さず、名札だけ
  */
 export type Figure = 'portrait' | 'silhouette' | 'none'
 

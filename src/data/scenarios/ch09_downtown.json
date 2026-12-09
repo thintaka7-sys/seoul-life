@@ -1,0 +1,1924 @@
+[
+  {
+    "id": "station_002",
+    "chapter": 9,
+    "location": "station",
+    "character": "passerby",
+    "turns": [
+      {
+        "task": "道が分からないことを伝えて、助けを頼もう",
+        "lines": [
+          {
+            "speaker": "passerby",
+            "korean": "저기요, 괜찮으세요? 길 찾으세요?",
+            "pronunciation": "チョギヨ ケンチャヌセヨ キル チャジュセヨ",
+            "japanese": "あの、大丈夫ですか？道を探していらっしゃるんですか？",
+            "glosses": [
+              {
+                "text": "저기요",
+                "vocab": "vocab_148"
+              },
+              {
+                "text": "괜찮으세요",
+                "pronunciation": "ケンチャヌセヨ",
+                "japanese": "大丈夫ですか",
+                "noteJa": "괜찮아요 を、相手を立ててていねいに聞く形"
+              },
+              {
+                "text": "길",
+                "vocab": "vocab_142"
+              },
+              {
+                "text": "찾으세요",
+                "vocab": "vocab_149",
+                "noteJa": "찾다（探す）のていねいな聞き方。お店の人の 뭐 찾으세요?（何をお探しですか？）と同じ"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "네... 길을 몰라요. 도와주세요!",
+            "pronunciation": "ネ キルル モルラヨ トワジュセヨ",
+            "japanese": "はい……道が分からないんです。助けてください！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "passerby",
+                "korean": "네, 어디 가세요?",
+                "pronunciation": "ネ オディ ガセヨ",
+                "japanese": "いいですよ。どこへ行かれるんですか？",
+                "glosses": [
+                  {
+                    "text": "어디",
+                    "vocab": "vocab_123"
+                  },
+                  {
+                    "text": "가세요",
+                    "vocab": "vocab_147",
+                    "noteJa": "ここでは「行かれますか」。가다 のていねいな聞き方"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네, 괜찮아요!",
+            "pronunciation": "ネ ケンチャナヨ",
+            "japanese": "はい、大丈夫です！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "passerby",
+                "korean": "그래요? 얼굴이 안 좋아 보이는데요...",
+                "pronunciation": "クレヨ オルグリ アン ジョア ボイヌンデヨ",
+                "japanese": "そうですか？顔色がよくなさそうですけど……",
+                "glosses": [
+                  {
+                    "text": "그래요",
+                    "pronunciation": "クレヨ",
+                    "japanese": "そうですか"
+                  },
+                  {
+                    "text": "얼굴이",
+                    "pronunciation": "オルグリ",
+                    "japanese": "顔が"
+                  },
+                  {
+                    "text": "안 좋아 보이는데요",
+                    "pronunciation": "アン ジョア ボイヌンデヨ",
+                    "japanese": "よくなさそうですけど",
+                    "noteJa": "안（〜ない）＋좋아（いい）＋보이는데요（〜に見えますけど）。안 は、このあと習う"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네, 배고파요!",
+            "pronunciation": "ネ ペゴパヨ",
+            "japanese": "はい、おなかがすいています！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "passerby",
+                "korean": "네? 하하, 식당 찾아요?",
+                "pronunciation": "ネ ハハ シクタン チャジャヨ",
+                "japanese": "えっ？あはは、食堂を探しているんですか？",
+                "glosses": [
+                  {
+                    "text": "식당",
+                    "pronunciation": "シクタン",
+                    "japanese": "食堂"
+                  },
+                  {
+                    "text": "찾아요",
+                    "vocab": "vocab_149"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "道が分かりません。助けてください！",
+          "answers": [
+            "길을 몰라요. 도와주세요!",
+            "네, 길을 몰라요. 도와주세요!",
+            "네... 길을 몰라요. 도와주세요!",
+            "길을 잘 몰라요. 도와주세요!",
+            "길을 모르겠어요. 도와주세요!",
+            "네, 길을 모르겠어요. 도와주세요!",
+            "도와주세요! 길을 몰라요.",
+            "길을 몰라요. 좀 도와주세요!",
+            "길을 못 찾겠어요. 좀 도와주세요.",
+            "길을 잘 모르겠어요. 도와주시겠어요?"
+          ]
+        }
+      },
+      {
+        "task": "3番出口がどこにあるか聞こう",
+        "choices": [
+          {
+            "korean": "3번 출구가 어디에 있어요?",
+            "pronunciation": "サムボン チュルグガ オディエ イッソヨ",
+            "japanese": "3番出口はどこにありますか？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "passerby",
+                "korean": "3번 출구요? 저기 은행 앞에서 오른쪽으로 쭉 가서, 횡단보도 건너면 바로 보여요!",
+                "pronunciation": "サムボン チュルグヨ チョギ ウネン アペソ オルンッチョグロ ッチュク カソ フェンダンボド ゴンノミョン バロ ボヨヨ",
+                "japanese": "（早口で）3番出口ですか？あそこの銀行の前で右にまっすぐ行って、横断歩道を渡ったら、すぐ見えますよ！",
+                "glosses": [
+                  {
+                    "text": "출구요",
+                    "vocab": "vocab_160",
+                    "noteJa": "출구（出口）＋요"
+                  },
+                  {
+                    "text": "저기",
+                    "vocab": "vocab_085"
+                  },
+                  {
+                    "text": "은행",
+                    "vocab": "vocab_157"
+                  },
+                  {
+                    "text": "앞에서",
+                    "vocab": "vocab_139",
+                    "noteJa": "앞（前）＋에서（〜で）"
+                  },
+                  {
+                    "text": "오른쪽으로",
+                    "vocab": "vocab_144",
+                    "noteJa": "오른쪽（右）＋으로（〜へ）"
+                  },
+                  {
+                    "text": "쭉",
+                    "vocab": "vocab_143"
+                  },
+                  {
+                    "text": "가서",
+                    "pronunciation": "カソ",
+                    "japanese": "行って",
+                    "noteJa": "가다（行く）＋아서（〜して）"
+                  },
+                  {
+                    "text": "횡단보도",
+                    "pronunciation": "フェンダンボド",
+                    "japanese": "横断歩道"
+                  },
+                  {
+                    "text": "건너면",
+                    "pronunciation": "コンノミョン",
+                    "japanese": "渡ったら"
+                  },
+                  {
+                    "text": "바로",
+                    "pronunciation": "パロ",
+                    "japanese": "すぐ"
+                  },
+                  {
+                    "text": "보여요",
+                    "pronunciation": "ポヨヨ",
+                    "japanese": "見えます"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "3번 출구가 언제예요?",
+            "pronunciation": "サムボン チュルグガ オンジェエヨ",
+            "japanese": "3番出口はいつですか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "passerby",
+                "korean": "네? 언제요? 출구는 지금도 있어요...",
+                "pronunciation": "ネ オンジェヨ チュルグヌン ジグムド イッソヨ",
+                "japanese": "えっ？いつ？出口なら、今もありますよ……",
+                "glosses": [
+                  {
+                    "text": "언제요",
+                    "vocab": "vocab_193",
+                    "noteJa": "언제（いつ）＋요"
+                  },
+                  {
+                    "text": "출구는",
+                    "vocab": "vocab_160",
+                    "noteJa": "출구（出口）＋는"
+                  },
+                  {
+                    "text": "지금도",
+                    "vocab": "vocab_086",
+                    "noteJa": "지금（今）＋도（〜も）"
+                  },
+                  {
+                    "text": "있어요",
+                    "vocab": "vocab_087"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "3번 출구가 얼마예요?",
+            "pronunciation": "サムボン チュルグガ オルマエヨ",
+            "japanese": "3番出口はいくらですか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "passerby",
+                "korean": "네? 출구는 안 팔아요...",
+                "pronunciation": "ネ チュルグヌン アン パラヨ",
+                "japanese": "えっ？出口は売っていませんよ……",
+                "glosses": [
+                  {
+                    "text": "출구는",
+                    "vocab": "vocab_160",
+                    "noteJa": "출구（出口）＋는"
+                  },
+                  {
+                    "text": "안 팔아요",
+                    "pronunciation": "アン パラヨ",
+                    "japanese": "売っていません",
+                    "noteJa": "안（〜ない）＋팔아요（売ります）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "3番出口はどこにありますか？",
+          "answers": [
+            "3번 출구가 어디에 있어요?",
+            "3번 출구는 어디에 있어요?",
+            "3번 출구가 어디 있어요?",
+            "3번 출구는 어디 있어요?",
+            "3번 출구 어디에 있어요?",
+            "3번 출구 어디 있어요?",
+            "3번 출구가 어디예요?",
+            "3번 출구는 어디예요?",
+            "3번 출구 어디예요?",
+            "삼 번 출구가 어디에 있어요?",
+            "시장역 3번 출구가 어디에 있어요?",
+            "3번 출구는 어디죠?"
+          ]
+        }
+      },
+      {
+        "task": "早口で分からなかった。「もう一度言ってください」と頼もう",
+        "choices": [
+          {
+            "korean": "죄송해요. 다시 한번 말해 주세요.",
+            "pronunciation": "チェソンヘヨ タシ ハンボン マレ ジュセヨ",
+            "japanese": "すみません。もう一度言ってください。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "passerby",
+                "korean": "네! 은행 앞에서 오른쪽으로 쭉 가서, 횡단보도 건너면 바로 보여요!",
+                "pronunciation": "ネ ウネン アペソ オルンッチョグロ ッチュク カソ フェンダンボド ゴンノミョン バロ ボヨヨ",
+                "japanese": "はい！（また早口で）銀行の前で右にまっすぐ行って、横断歩道を渡ったら、すぐ見えますよ！",
+                "glosses": [
+                  {
+                    "text": "은행",
+                    "vocab": "vocab_157"
+                  },
+                  {
+                    "text": "앞에서",
+                    "vocab": "vocab_139",
+                    "noteJa": "앞（前）＋에서（〜で）"
+                  },
+                  {
+                    "text": "오른쪽으로",
+                    "vocab": "vocab_144",
+                    "noteJa": "오른쪽（右）＋으로（〜へ）"
+                  },
+                  {
+                    "text": "쭉",
+                    "vocab": "vocab_143"
+                  },
+                  {
+                    "text": "가서",
+                    "pronunciation": "カソ",
+                    "japanese": "行って",
+                    "noteJa": "가다（行く）＋아서（〜して）"
+                  },
+                  {
+                    "text": "횡단보도",
+                    "pronunciation": "フェンダンボド",
+                    "japanese": "横断歩道"
+                  },
+                  {
+                    "text": "건너면",
+                    "pronunciation": "コンノミョン",
+                    "japanese": "渡ったら"
+                  },
+                  {
+                    "text": "바로",
+                    "pronunciation": "パロ",
+                    "japanese": "すぐ"
+                  },
+                  {
+                    "text": "보여요",
+                    "pronunciation": "ポヨヨ",
+                    "japanese": "見えます"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네, 알겠어요!",
+            "pronunciation": "ネ アルゲッソヨ",
+            "japanese": "はい、分かりました！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "passerby",
+                "korean": "그래요? 그럼 어느 쪽으로 가요?",
+                "pronunciation": "クレヨ クロム オヌ ッチョグロ ガヨ",
+                "japanese": "そうですか？じゃあ、どっちに行きますか？",
+                "glosses": [
+                  {
+                    "text": "그래요",
+                    "pronunciation": "クレヨ",
+                    "japanese": "そうですか"
+                  },
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "어느 쪽으로",
+                    "pronunciation": "オヌ ッチョグロ",
+                    "japanese": "どっちへ"
+                  },
+                  {
+                    "text": "가요",
+                    "pronunciation": "カヨ",
+                    "japanese": "行きますか"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "죄송해요. 다시 한번 먹어 주세요.",
+            "pronunciation": "チェソンヘヨ タシ ハンボン モゴ ジュセヨ",
+            "japanese": "すみません。もう一度食べてください。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "passerby",
+                "korean": "네? 하하, 뭘 먹어요?",
+                "pronunciation": "ネ ハハ ムォル モゴヨ",
+                "japanese": "えっ？あはは、何を食べるんですか？",
+                "glosses": [
+                  {
+                    "text": "뭘",
+                    "pronunciation": "ムォル",
+                    "japanese": "何を",
+                    "noteJa": "뭐를 の短い形"
+                  },
+                  {
+                    "text": "먹어요",
+                    "vocab": "vocab_165"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "すみません。もう一度言ってください。",
+          "answers": [
+            "죄송해요. 다시 한번 말해 주세요.",
+            "죄송합니다. 다시 한번 말해 주세요.",
+            "다시 한번 말해 주세요.",
+            "다시 말해 주세요.",
+            "죄송해요, 다시 한번 말해 주세요.",
+            "죄송해요. 다시 말해 주세요.",
+            "다시 한번 말씀해 주세요.",
+            "죄송합니다. 다시 한번 말씀해 주세요.",
+            "한 번 더 말해 주세요.",
+            "죄송해요. 한 번 더 말해 주세요.",
+            "한 번만 더 말해 주세요.",
+            "죄송한데 다시 말씀해 주세요.",
+            "다시 한번 말씀해 주시겠어요?"
+          ]
+        }
+      },
+      {
+        "task": "韓国語があまりできないことを伝えて、ゆっくり話してと頼もう",
+        "choices": [
+          {
+            "korean": "한국어를 잘 못해요. 천천히 말해 주세요.",
+            "pronunciation": "ハングゴルル ジャル モテヨ チョンチョニ マレ ジュセヨ",
+            "japanese": "韓国語があまりできません。ゆっくり話してください。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "passerby",
+                "korean": "아, 죄송해요! 천천히 말할게요.",
+                "pronunciation": "ア チェソンヘヨ チョンチョニ マラルッケヨ",
+                "japanese": "あ、ごめんなさい！ゆっくり話しますね。",
+                "glosses": [
+                  {
+                    "text": "죄송해요",
+                    "pronunciation": "チェソンヘヨ",
+                    "japanese": "すみません"
+                  },
+                  {
+                    "text": "천천히",
+                    "vocab": "vocab_219"
+                  },
+                  {
+                    "text": "말할게요",
+                    "pronunciation": "マラルッケヨ",
+                    "japanese": "話しますね",
+                    "noteJa": "말하다＋ㄹ게요（〜しますね）"
+                  }
+                ]
+              },
+              {
+                "speaker": "passerby",
+                "korean": "은행 앞에서, 오른쪽으로, 쭉 가세요.",
+                "pronunciation": "ウネン アペソ オルンッチョグロ ッチュク カセヨ",
+                "japanese": "（ゆっくり）銀行の前で、右に、まっすぐ行ってください。",
+                "glosses": [
+                  {
+                    "text": "은행",
+                    "vocab": "vocab_157"
+                  },
+                  {
+                    "text": "앞에서",
+                    "vocab": "vocab_139",
+                    "noteJa": "앞（前）＋에서（〜で）"
+                  },
+                  {
+                    "text": "오른쪽으로",
+                    "vocab": "vocab_144",
+                    "noteJa": "오른쪽（右）＋으로（〜へ）"
+                  },
+                  {
+                    "text": "쭉",
+                    "vocab": "vocab_143"
+                  },
+                  {
+                    "text": "가세요",
+                    "vocab": "vocab_147"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "한국어를 잘 못해요. 빨리 말해 주세요.",
+            "pronunciation": "ハングゴルル ジャル モテヨ ッパルリ マレ ジュセヨ",
+            "japanese": "韓国語があまりできません。速く話してください。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "passerby",
+                "korean": "네? 더 빨리요? 하하, 그건 힘들어요...",
+                "pronunciation": "ネ ト ッパルリヨ ハハ クゴン ヒムドゥロヨ",
+                "japanese": "えっ？もっと速く？あはは、それは無理ですよ……",
+                "glosses": [
+                  {
+                    "text": "더",
+                    "pronunciation": "ト",
+                    "japanese": "もっと"
+                  },
+                  {
+                    "text": "빨리요",
+                    "pronunciation": "ッパルリヨ",
+                    "japanese": "速く（ですか）"
+                  },
+                  {
+                    "text": "그건",
+                    "pronunciation": "クゴン",
+                    "japanese": "それは"
+                  },
+                  {
+                    "text": "힘들어요",
+                    "pronunciation": "ヒムドゥロヨ",
+                    "japanese": "大変です"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "한국어를 잘 못해요. 천천히 가 주세요.",
+            "pronunciation": "ハングゴルル ジャル モテヨ チョンチョニ ガ ジュセヨ",
+            "japanese": "韓国語があまりできません。ゆっくり行ってください。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "passerby",
+                "korean": "네? 저는 지금 안 가요... 하하.",
+                "pronunciation": "ネ チョヌン ジグム アン ガヨ ハハ",
+                "japanese": "えっ？わたしは今、どこにも行きませんよ……あはは。",
+                "glosses": [
+                  {
+                    "text": "저는",
+                    "vocab": "vocab_031",
+                    "noteJa": "저（わたし）＋는"
+                  },
+                  {
+                    "text": "지금",
+                    "vocab": "vocab_086"
+                  },
+                  {
+                    "text": "안 가요",
+                    "pronunciation": "アン ガヨ",
+                    "japanese": "行きません"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "韓国語があまりできません。ゆっくり話してください。",
+          "answers": [
+            "한국어를 잘 못해요. 천천히 말해 주세요.",
+            "한국어 잘 못해요. 천천히 말해 주세요.",
+            "저는 한국어를 잘 못해요. 천천히 말해 주세요.",
+            "한국어를 잘 못해요. 천천히 말씀해 주세요.",
+            "죄송해요, 한국어를 잘 못해요. 천천히 말해 주세요.",
+            "한국어를 잘 못해요. 좀 천천히 말해 주세요.",
+            "제가 한국어를 잘 못해요. 천천히 말해 주세요.",
+            "한국어를 잘 못해서요. 천천히 말해 주세요.",
+            "한국말을 잘 못해요. 천천히 말씀해 주세요.",
+            "한국어가 서툴러요. 천천히 말씀해 주세요."
+          ]
+        }
+      },
+      {
+        "task": "「銀行の前で右ですか？」と確かめよう",
+        "choices": [
+          {
+            "korean": "은행 앞에서 오른쪽이요?",
+            "pronunciation": "ウネン アペソ オルンッチョギヨ",
+            "japanese": "銀行の前で右ですか？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "passerby",
+                "korean": "네, 맞아요! 그럼 3번 출구가 보여요.",
+                "pronunciation": "ネ マジャヨ クロム サムボン チュルグガ ボヨヨ",
+                "japanese": "はい、そうです！そうしたら、3番出口が見えますよ。",
+                "glosses": [
+                  {
+                    "text": "맞아요",
+                    "pronunciation": "マジャヨ",
+                    "japanese": "そうです・合っています"
+                  },
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "출구가",
+                    "vocab": "vocab_160",
+                    "noteJa": "출구（出口）＋가"
+                  },
+                  {
+                    "text": "보여요",
+                    "pronunciation": "ポヨヨ",
+                    "japanese": "見えます"
+                  }
+                ]
+              },
+              {
+                "speaker": "passerby",
+                "korean": "조심히 가세요!",
+                "pronunciation": "チョシミ ガセヨ",
+                "japanese": "気をつけて！",
+                "glosses": [
+                  {
+                    "text": "조심히",
+                    "pronunciation": "チョシミ",
+                    "japanese": "気をつけて"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "은행 앞에서 왼쪽이요?",
+            "pronunciation": "ウネン アペソ ウェンッチョギヨ",
+            "japanese": "銀行の前で左ですか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "passerby",
+                "korean": "아니요, 왼쪽이 아니에요.",
+                "pronunciation": "アニヨ ウェンッチョギ アニエヨ",
+                "japanese": "いいえ、左じゃありません。",
+                "glosses": [
+                  {
+                    "text": "왼쪽이",
+                    "vocab": "vocab_145",
+                    "noteJa": "왼쪽（左）＋이"
+                  },
+                  {
+                    "text": "아니에요",
+                    "pronunciation": "アニエヨ",
+                    "japanese": "〜ではありません"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "은행 뒤에서 오른쪽이요?",
+            "pronunciation": "ウネン ドゥィエソ オルンッチョギヨ",
+            "japanese": "銀行の後ろで右ですか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "passerby",
+                "korean": "아니요, 뒤가 아니에요.",
+                "pronunciation": "アニヨ トゥィガ アニエヨ",
+                "japanese": "いいえ、後ろじゃありません。",
+                "glosses": [
+                  {
+                    "text": "뒤가",
+                    "vocab": "vocab_140",
+                    "noteJa": "뒤（後ろ）＋가"
+                  },
+                  {
+                    "text": "아니에요",
+                    "pronunciation": "アニエヨ",
+                    "japanese": "〜ではありません"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "銀行の前で右ですか？",
+          "answers": [
+            "은행 앞에서 오른쪽이요?",
+            "은행 앞에서 오른쪽이에요?",
+            "은행 앞에서 오른쪽으로 가요?",
+            "은행 앞에서 오른쪽?",
+            "오른쪽이요?",
+            "은행 앞에서 오른쪽이죠?",
+            "은행 앞에서 오른쪽으로 가면 돼요?"
+          ]
+        }
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。シジャン駅の出口をまちがえて、通りかかった人（名札だけの人物 passerby）に3番出口を聞く。早口で分からない → 다시 한번 말해 주세요 → まだ速い → 한국어를 잘 못해요. 천천히 말해 주세요 → ゆっくり言ってもらって確かめる（計画）。道案内の言葉（은행・앞・오른쪽・쭉・가세요）は第6章の使い直し。イベント（駅）と同じ施設にするため、会話の場所は station（イベントの中では背景 downtown）。早口の道案内には未習の形（가서・건너면・보여요）が入るが、聞き取れない場面なので注釈だけにした／ChatGPT の確認で、通行人の言葉を知らない人へのていねいな形（괜찮으세요?・길 찾으세요?・어디 가세요?）にし、不正解への返事 얼굴은 안 괜찮아요 を 얼굴이 안 좋아 보이는데요 にした。ゆっくり言い直す文は、語ごとの読点をやめて、句の切れ目だけにした。書く問題の正解を足した。ChatGPT から 3번 출구 を〔サムッポン チュルック〕、한 번・8번 を〔ハンッポン〕〔パルッポン〕と濃い音で書く案があったが、採らなかった。한자어の ㄹ のあとで濃い音になるのは ㄷ・ㅅ・ㅈ だけで（標準発音法 第26項）、출구 は［출구］。삼 번・한 번・팔 번 も［삼번］［한번］［팔번］（第6・8章と同じ）／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "market_003",
+    "chapter": 9,
+    "location": "market",
+    "character": "friend",
+    "turns": [
+      {
+        "task": "「おなかいっぱいで、もう食べられない」と答えよう（タメ口で）",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "와, 호떡이다! 호떡도 먹을까?",
+            "pronunciation": "ワ ホットギダ ホットクト モグルッカ",
+            "japanese": "わあ、ホットクだ！ホットクも食べる？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "호떡이다",
+                "vocab": "vocab_175",
+                "noteJa": "호떡（ホットク）＋이다（〜だ）"
+              },
+              {
+                "text": "호떡도",
+                "vocab": "vocab_175",
+                "noteJa": "호떡＋도（〜も）"
+              },
+              {
+                "text": "먹을까",
+                "pronunciation": "モグルッカ",
+                "japanese": "食べようか",
+                "noteJa": "먹다＋을까（タメ口）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "아니, 배불러서 못 먹어...",
+            "pronunciation": "アニ ペブルロソ モン モゴ",
+            "japanese": "ううん、おなかいっぱいで食べられない……",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 그렇지? 빙수 진짜 많이 먹었어!",
+                "pronunciation": "ハハ クロチ ピンス ジンッチャ マニ モゴッソ",
+                "japanese": "あはは、だよね？ピンス、本当にたくさん食べたもんね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그렇지",
+                    "pronunciation": "クロチ",
+                    "japanese": "だよね"
+                  },
+                  {
+                    "text": "빙수",
+                    "vocab": "vocab_206"
+                  },
+                  {
+                    "text": "진짜",
+                    "pronunciation": "チンッチャ",
+                    "japanese": "本当に"
+                  },
+                  {
+                    "text": "많이",
+                    "vocab": "vocab_179"
+                  },
+                  {
+                    "text": "먹었어",
+                    "pronunciation": "モゴッソ",
+                    "japanese": "食べた",
+                    "noteJa": "먹다 の過去の形（タメ口）。第10章で習う"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "아니, 호떡은 안 먹어!",
+            "pronunciation": "アニ ホットグン アン モゴ",
+            "japanese": "ううん、ホットクは食べない！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "응? 호떡 싫어? 하하, 이모가 슬퍼하겠다!",
+                "pronunciation": "ウン ホットク シロ ハハ イモガ スルポハゲッタ",
+                "japanese": "え？ホットクきらい？あはは、おばさんが悲しむよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "호떡",
+                    "vocab": "vocab_175"
+                  },
+                  {
+                    "text": "싫어",
+                    "pronunciation": "シロ",
+                    "japanese": "きらい",
+                    "noteJa": "싫다（きらいだ）のタメ口。第7章の 싫어해요 の仲間"
+                  },
+                  {
+                    "text": "이모가",
+                    "vocab": "vocab_170",
+                    "noteJa": "이모（おばさん）＋가"
+                  },
+                  {
+                    "text": "슬퍼하겠다",
+                    "pronunciation": "スルポハゲッタ",
+                    "japanese": "悲しむだろうな"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응, 못 먹어!",
+            "pronunciation": "ウン モン モゴ",
+            "japanese": "うん、食べられない！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "응? 먹어? 안 먹어? 하하, 어느 쪽이야?",
+                "pronunciation": "ウン モゴ アン モゴ ハハ オヌ ッチョギヤ",
+                "japanese": "え？食べるの？食べないの？あはは、どっち？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "먹어",
+                    "vocab": "vocab_165",
+                    "noteJa": "먹어요 のタメ口"
+                  },
+                  {
+                    "text": "안 먹어",
+                    "pronunciation": "アン モゴ",
+                    "japanese": "食べない"
+                  },
+                  {
+                    "text": "어느 쪽이야",
+                    "pronunciation": "オヌ ッチョギヤ",
+                    "japanese": "どっち？"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "ううん、おなかいっぱいで食べられない……（タメ口で）",
+          "answers": [
+            "아니, 배불러서 못 먹어...",
+            "아니, 배불러서 못 먹어.",
+            "배불러서 못 먹어.",
+            "아니, 이제 배불러서 못 먹어.",
+            "너무 배불러서 못 먹어.",
+            "아니, 이제 못 먹어.",
+            "아니, 못 먹어.",
+            "아니, 더 못 먹어.",
+            "아니, 더는 못 먹겠어.",
+            "이제 배불러서 못 먹겠어."
+          ]
+        }
+      },
+      {
+        "task": "おなかが痛いと言おう（タメ口で）",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "어? 괜찮아? 얼굴이 안 좋아.",
+            "pronunciation": "オ ケンチャナ オルグリ アン ジョア",
+            "japanese": "あれ？大丈夫？顔色がよくないよ。",
+            "expression": "troubled",
+            "glosses": [
+              {
+                "text": "괜찮아",
+                "vocab": "vocab_026",
+                "noteJa": "괜찮아요 のタメ口"
+              },
+              {
+                "text": "얼굴이",
+                "pronunciation": "オルグリ",
+                "japanese": "顔が"
+              },
+              {
+                "text": "안 좋아",
+                "pronunciation": "アン ジョア",
+                "japanese": "よくない",
+                "noteJa": "안（〜ない）＋좋아（いい）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "배가 아파...",
+            "pronunciation": "ペガ アパ",
+            "japanese": "おなかが痛い……",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "진짜? 많이 아파?",
+                "pronunciation": "チンッチャ マニ アパ",
+                "japanese": "本当？すごく痛い？",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "진짜",
+                    "pronunciation": "チンッチャ",
+                    "japanese": "本当"
+                  },
+                  {
+                    "text": "많이",
+                    "vocab": "vocab_179"
+                  },
+                  {
+                    "text": "아파",
+                    "vocab": "vocab_224",
+                    "noteJa": "아파요 のタメ口"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "배가 고파...",
+            "pronunciation": "ペガ ゴパ",
+            "japanese": "おなかがすいた……",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "배고파? 하하, 방금 빙수 먹었어!",
+                "pronunciation": "ペゴパ ハハ パングム ビンス モゴッソ",
+                "japanese": "おなかすいた？あはは、さっきピンス食べたじゃん！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "배고파",
+                    "vocab": "vocab_164",
+                    "noteJa": "배고파요 のタメ口"
+                  },
+                  {
+                    "text": "방금",
+                    "pronunciation": "パングム",
+                    "japanese": "さっき"
+                  },
+                  {
+                    "text": "빙수",
+                    "vocab": "vocab_206"
+                  },
+                  {
+                    "text": "먹었어",
+                    "pronunciation": "モゴッソ",
+                    "japanese": "食べた"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "배가 아파요...",
+            "pronunciation": "ペガ アパヨ",
+            "japanese": "おなかが痛いです……",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 왜 존댓말이야? 우리 친구잖아!",
+                "pronunciation": "ハハ ウェ ジョンデンマリヤ ウリ チングジャナ",
+                "japanese": "あはは、なんで敬語なの？わたしたち友だちでしょ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "왜",
+                    "pronunciation": "ウェ",
+                    "japanese": "なんで"
+                  },
+                  {
+                    "text": "존댓말이야",
+                    "pronunciation": "チョンデンマリヤ",
+                    "japanese": "敬語なの",
+                    "noteJa": "존댓말（ていねいな話し方）。반말（タメ口。第5章）の反対"
+                  },
+                  {
+                    "text": "우리",
+                    "vocab": "vocab_125"
+                  },
+                  {
+                    "text": "친구잖아",
+                    "pronunciation": "チングジャナ",
+                    "japanese": "友だちでしょ",
+                    "noteJa": "친구（友だち）＋잖아（〜じゃない）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "おなかが痛い……（タメ口で）",
+          "answers": [
+            "배가 아파...",
+            "배가 아파.",
+            "배 아파...",
+            "배 아파.",
+            "배가 좀 아파.",
+            "배가 많이 아파.",
+            "나 배가 아파.",
+            "배가 너무 아파.",
+            "응, 배가 아파.",
+            "배가 아픈데..."
+          ]
+        }
+      },
+      {
+        "kind": "decision",
+        "task": "どのくらい痛いか答えよう（タメ口で）",
+        "choices": [
+          {
+            "korean": "응, 많이 아파...",
+            "pronunciation": "ウン マニ アパ",
+            "japanese": "うん、すごく痛い……",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "큰일이다! 빨리 약 먹자!",
+                "pronunciation": "クニリダ ッパルリ ヤク モクチャ",
+                "japanese": "大変！早く薬を飲もう！",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "큰일이다",
+                    "pronunciation": "クニリダ",
+                    "japanese": "大変だ"
+                  },
+                  {
+                    "text": "빨리",
+                    "pronunciation": "ッパルリ",
+                    "japanese": "早く"
+                  },
+                  {
+                    "text": "약",
+                    "vocab": "vocab_228"
+                  },
+                  {
+                    "text": "먹자",
+                    "pronunciation": "モクチャ",
+                    "japanese": "飲もう",
+                    "noteJa": "먹다＋자（〜しよう）。薬も 먹다 で言う"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응, 조금 아파...",
+            "pronunciation": "ウン チョグム アパ",
+            "japanese": "うん、ちょっと痛い……",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "조금? 그래도 약 먹자!",
+                "pronunciation": "チョグム クレド ヤク モクチャ",
+                "japanese": "ちょっと？でも、薬を飲もう！",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "조금",
+                    "vocab": "vocab_180"
+                  },
+                  {
+                    "text": "그래도",
+                    "pronunciation": "クレド",
+                    "japanese": "それでも"
+                  },
+                  {
+                    "text": "약",
+                    "vocab": "vocab_228"
+                  },
+                  {
+                    "text": "먹자",
+                    "pronunciation": "モクチャ",
+                    "japanese": "飲もう"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "머리도 좀 아파...",
+            "pronunciation": "モリド ジョム アパ",
+            "japanese": "頭もちょっと痛い……",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "머리도? 그럼 약국 가자!",
+                "pronunciation": "モリド クロム ヤククク カジャ",
+                "japanese": "頭も？じゃあ、薬局に行こう！",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "머리도",
+                    "vocab": "vocab_226",
+                    "noteJa": "머리（頭）＋도（〜も）"
+                  },
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "약국",
+                    "vocab": "vocab_229"
+                  },
+                  {
+                    "text": "가자",
+                    "pronunciation": "カジャ",
+                    "japanese": "行こう"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "저기 약국 있어! 같이 가자!",
+            "pronunciation": "チョギ ヤククク イッソ カチ ガジャ",
+            "japanese": "あそこに薬局がある！一緒に行こう！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "저기",
+                "vocab": "vocab_085"
+              },
+              {
+                "text": "약국",
+                "vocab": "vocab_229"
+              },
+              {
+                "text": "있어",
+                "vocab": "vocab_087",
+                "noteJa": "있어요 のタメ口"
+              },
+              {
+                "text": "같이",
+                "vocab": "vocab_112"
+              },
+              {
+                "text": "가자",
+                "pronunciation": "カジャ",
+                "japanese": "行こう"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。ピンスとトッポッキを食べたあと、市場でハナがホットクもさそう。못 먹어（もう食べられない）と答え、おなかが痛いと伝える（grammar_019 の 못、計画の 배가 아파요）。不正解の 안 먹어 は「食べない（自分で決めて）」になるので、ハナが「ホットクきらい？」と受ける。배가 아파요（ていねい語）は、ハナとはタメ口で話す決まり（第5章）の確かめ。ホットク・おばさん（이모）は第7章の使い直し。3つ目は選択の往復（正解なし）／ChatGPT の確認で、おなかいっぱいで食べられないときに 이제 안 먹어 と言うこともあるので、正解を 배불러서 못 먹어（おなかいっぱいで食べられない）、不正解を 호떡은 안 먹어（ホットクは食べない）にして、안 と 못 の違いがはっきり出るようにした。ハナの返事を 슬퍼하겠다 にした／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "pharmacy_001",
+    "chapter": 9,
+    "location": "pharmacy",
+    "character": "pharmacist",
+    "turns": [
+      {
+        "task": "おなかが痛いと伝えよう",
+        "lines": [
+          {
+            "speaker": "pharmacist",
+            "korean": "어서 오세요. 어디가 아프세요?",
+            "pronunciation": "オソ オセヨ オディガ アプセヨ",
+            "japanese": "いらっしゃいませ。どこが痛みますか？",
+            "glosses": [
+              {
+                "text": "어서 오세요",
+                "vocab": "vocab_010"
+              },
+              {
+                "text": "어디가",
+                "vocab": "vocab_123",
+                "noteJa": "어디（どこ）＋가"
+              },
+              {
+                "text": "아프세요",
+                "pronunciation": "アプセヨ",
+                "japanese": "痛みますか",
+                "noteJa": "아프다（痛い）の尊敬の形。お客にていねいに聞く"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "배가 아파요.",
+            "pronunciation": "ペガ アパヨ",
+            "japanese": "おなかが痛いです。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "pharmacist",
+                "korean": "배요? 열은 있으세요?",
+                "pronunciation": "ペヨ ヨルン イッスセヨ",
+                "japanese": "おなかですか？熱はありますか？",
+                "glosses": [
+                  {
+                    "text": "배요",
+                    "vocab": "vocab_225",
+                    "noteJa": "배（おなか）＋요"
+                  },
+                  {
+                    "text": "열은",
+                    "vocab": "vocab_231",
+                    "noteJa": "열（熱）＋은"
+                  },
+                  {
+                    "text": "있으세요",
+                    "pronunciation": "イッスセヨ",
+                    "japanese": "ありますか",
+                    "noteJa": "있어요 を、お客にていねいに聞く形"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "배가 고파요.",
+            "pronunciation": "ペガ ゴパヨ",
+            "japanese": "おなかがすいています。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "pharmacist",
+                "korean": "하하, 여기는 약국이에요. 식당이 아니에요.",
+                "pronunciation": "ハハ ヨギヌン ヤククギエヨ シクタンイ アニエヨ",
+                "japanese": "あはは、ここは薬局ですよ。食堂じゃありません。",
+                "glosses": [
+                  {
+                    "text": "여기는",
+                    "vocab": "vocab_044",
+                    "noteJa": "여기（ここ）＋는"
+                  },
+                  {
+                    "text": "약국이에요",
+                    "vocab": "vocab_229",
+                    "noteJa": "약국（薬局）＋이에요"
+                  },
+                  {
+                    "text": "식당이",
+                    "pronunciation": "シクタンイ",
+                    "japanese": "食堂"
+                  },
+                  {
+                    "text": "아니에요",
+                    "pronunciation": "アニエヨ",
+                    "japanese": "〜ではありません"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "약국이 아파요.",
+            "pronunciation": "ヤククギ アパヨ",
+            "japanese": "薬局が痛いです。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "pharmacist",
+                "korean": "네? 약국은 안 아파요... 하하. 어디가 아프세요?",
+                "pronunciation": "ネ ヤククグン アン アパヨ ハハ オディガ アプセヨ",
+                "japanese": "えっ？薬局は痛くありませんよ……あはは。どこが痛みますか？",
+                "glosses": [
+                  {
+                    "text": "약국은",
+                    "vocab": "vocab_229",
+                    "noteJa": "약국（薬局）＋은"
+                  },
+                  {
+                    "text": "안 아파요",
+                    "pronunciation": "アン アパヨ",
+                    "japanese": "痛くありません",
+                    "noteJa": "안（〜ない）＋아파요"
+                  },
+                  {
+                    "text": "어디가",
+                    "vocab": "vocab_123",
+                    "noteJa": "어디（どこ）＋가"
+                  },
+                  {
+                    "text": "아프세요",
+                    "pronunciation": "アプセヨ",
+                    "japanese": "痛みますか"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "おなかが痛いです。",
+          "answers": [
+            "배가 아파요.",
+            "배 아파요.",
+            "배가 좀 아파요.",
+            "배가 많이 아파요.",
+            "저 배가 아파요.",
+            "배가 조금 아파요.",
+            "배가 너무 아파요.",
+            "배가 아픈데요.",
+            "배가 아파서 왔어요."
+          ]
+        }
+      },
+      {
+        "task": "熱はないと答えよう",
+        "choices": [
+          {
+            "korean": "아니요, 열은 없어요.",
+            "pronunciation": "アニヨ ヨルン オプソヨ",
+            "japanese": "いいえ、熱はありません。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "pharmacist",
+                "korean": "그럼 감기는 아닌 것 같네요. 오늘 뭐 드셨어요?",
+                "pronunciation": "クロム ガムギヌン アニン ゴッ カンネヨ オヌル ムォ ドゥショッソヨ",
+                "japanese": "では、風邪ではなさそうですね。今日は何を召し上がりましたか？",
+                "glosses": [
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "감기는",
+                    "vocab": "vocab_230",
+                    "noteJa": "감기（風邪）＋는"
+                  },
+                  {
+                    "text": "아닌 것 같네요",
+                    "pronunciation": "アニン ゴッ カンネヨ",
+                    "japanese": "〜ではなさそうですね"
+                  },
+                  {
+                    "text": "오늘",
+                    "vocab": "vocab_045"
+                  },
+                  {
+                    "text": "뭐",
+                    "vocab": "vocab_041"
+                  },
+                  {
+                    "text": "드셨어요",
+                    "pronunciation": "トゥショッソヨ",
+                    "japanese": "召し上がりましたか",
+                    "noteJa": "드시다（召し上がる）の過去の形"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네, 열은 없어요.",
+            "pronunciation": "ネ ヨルン オプソヨ",
+            "japanese": "はい、熱はありません。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "pharmacist",
+                "korean": "네? 있어요? 없어요? 하하.",
+                "pronunciation": "ネ イッソヨ オプソヨ ハハ",
+                "japanese": "えっ？あるんですか？ないんですか？あはは。",
+                "glosses": [
+                  {
+                    "text": "있어요",
+                    "vocab": "vocab_087"
+                  },
+                  {
+                    "text": "없어요",
+                    "vocab": "vocab_088"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "아니요, 열 개 있어요.",
+            "pronunciation": "アニヨ ヨル ッケ イッソヨ",
+            "japanese": "いいえ、10個あります。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "pharmacist",
+                "korean": "열 개요? 하하, 숫자 열이 아니에요. 몸에 열이요!",
+                "pronunciation": "ヨル ッケヨ ハハ スッチャ ヨリ アニエヨ モメ ヨリヨ",
+                "japanese": "10個？あはは、数字の「10」じゃありませんよ。体の「熱」です！",
+                "glosses": [
+                  {
+                    "text": "열 개요",
+                    "pronunciation": "ヨル ッケヨ",
+                    "japanese": "10個ですか",
+                    "noteJa": "열（10。固有数詞）＋개（〜個）＋요"
+                  },
+                  {
+                    "text": "숫자",
+                    "pronunciation": "スッチャ",
+                    "japanese": "数字"
+                  },
+                  {
+                    "text": "열이",
+                    "pronunciation": "ヨリ",
+                    "japanese": "10（数字の）"
+                  },
+                  {
+                    "text": "아니에요",
+                    "pronunciation": "アニエヨ",
+                    "japanese": "〜ではありません"
+                  },
+                  {
+                    "text": "몸에",
+                    "pronunciation": "モメ",
+                    "japanese": "体の"
+                  },
+                  {
+                    "text": "열이요",
+                    "vocab": "vocab_231",
+                    "noteJa": "열（熱）＋이요"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "熱はありません。",
+          "answers": [
+            "아니요, 열은 없어요.",
+            "열은 없어요.",
+            "열 없어요.",
+            "아니요, 열 없어요.",
+            "아니요, 없어요.",
+            "열이 없어요.",
+            "아니요, 열이 없어요.",
+            "열은 안 나요.",
+            "아니요, 열이 안 나요."
+          ]
+        }
+      },
+      {
+        "kind": "decision",
+        "task": "食べたものを答えよう",
+        "choices": [
+          {
+            "korean": "빙수하고 떡볶이요...",
+            "pronunciation": "ピンスハゴ ットクポッキヨ",
+            "japanese": "ピンスとトッポッキです……",
+            "reply": [
+              {
+                "speaker": "pharmacist",
+                "korean": "아, 찬 음식을 많이 드셨네요.",
+                "pronunciation": "ア チャン ウムシグル マニ ドゥションネヨ",
+                "japanese": "あ、冷たいものをたくさん召し上がりましたね。",
+                "glosses": [
+                  {
+                    "text": "찬",
+                    "pronunciation": "チャン",
+                    "japanese": "冷たい"
+                  },
+                  {
+                    "text": "음식을",
+                    "vocab": "vocab_167",
+                    "noteJa": "음식（食べ物）＋을"
+                  },
+                  {
+                    "text": "많이",
+                    "vocab": "vocab_179"
+                  },
+                  {
+                    "text": "드셨네요",
+                    "pronunciation": "トゥションネヨ",
+                    "japanese": "召し上がったんですね"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "빙수 두 개요...",
+            "pronunciation": "ピンス ドゥ ゲヨ",
+            "japanese": "ピンスを2つです……",
+            "reply": [
+              {
+                "speaker": "pharmacist",
+                "korean": "두 개요? 하하, 많이 드셨네요.",
+                "pronunciation": "トゥ ゲヨ ハハ マニ ドゥションネヨ",
+                "japanese": "2つですか？あはは、たくさん召し上がりましたね。",
+                "glosses": [
+                  {
+                    "text": "두 개요",
+                    "pronunciation": "トゥ ゲヨ",
+                    "japanese": "2つですか"
+                  },
+                  {
+                    "text": "많이",
+                    "vocab": "vocab_179"
+                  },
+                  {
+                    "text": "드셨네요",
+                    "pronunciation": "トゥションネヨ",
+                    "japanese": "召し上がったんですね"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "빙수요... 많이...",
+            "pronunciation": "ピンスヨ マニ",
+            "japanese": "ピンスです……たくさん……",
+            "reply": [
+              {
+                "speaker": "pharmacist",
+                "korean": "아, 빙수를 많이 드셨네요. 하하.",
+                "pronunciation": "ア ピンスルル マニ ドゥションネヨ ハハ",
+                "japanese": "あ、ピンスをたくさん召し上がったんですね。あはは。",
+                "glosses": [
+                  {
+                    "text": "빙수를",
+                    "vocab": "vocab_206",
+                    "noteJa": "빙수（ピンス）＋를"
+                  },
+                  {
+                    "text": "많이",
+                    "vocab": "vocab_179"
+                  },
+                  {
+                    "text": "드셨네요",
+                    "pronunciation": "トゥションネヨ",
+                    "japanese": "召し上がったんですね"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "speaker": "pharmacist",
+            "korean": "잠시만 기다려 주세요.",
+            "pronunciation": "チャムシマン ギダリョ ジュセヨ",
+            "japanese": "少々お待ちください。",
+            "glosses": [
+              {
+                "text": "잠시만",
+                "pronunciation": "チャムシマン",
+                "japanese": "少しの間"
+              },
+              {
+                "text": "기다려 주세요",
+                "pronunciation": "キダリョ ジュセヨ",
+                "japanese": "待ってください",
+                "noteJa": "기다리다（待つ）＋어 주세요（grammar_020）"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。薬剤師（名札だけの人物。キャラクターIDの案 pharmacist。計画で男性）に症状を伝える（計画：배가 아파요）。2つ目の不正解 네, 열은 없어요 は、「ありますか？」に 네 で答えると「はい（あります）」になって合わない、という確かめ。열 개（10個）は、熱の 열 と数の 열 の取り違え。열 개 は［열깨］と濃く読むので、열 시（ヨル ッシ。第8章）と同じく ヨル ッケ と書いた。3つ目は選択の往復（正解なし）。過去の形（드셨어요・드셨네요）は、薬剤師の言葉として注釈だけ／ChatGPT の確認で、熱がないだけで風邪ではないと言い切れないので、그럼 감기는 아니에요 を 아닌 것 같네요（ではなさそうですね）にし、열은 있어요? を 있으세요? にした。네, 열은 없어요 は相づちの 네 としてなら言えなくはないが、ここでは「ありますか？」への答えとして合わないので不正解のままにした。書く問題の正解を足した／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "pharmacy_002",
+    "chapter": 9,
+    "location": "pharmacy",
+    "character": "pharmacist",
+    "turns": [
+      {
+        "task": "1日に何回飲むか聞こう",
+        "lines": [
+          {
+            "speaker": "pharmacist",
+            "korean": "이 약 드세요. 소화제예요.",
+            "pronunciation": "イ ヤク トゥセヨ ソファジェエヨ",
+            "japanese": "この薬をお飲みください。消化薬です。",
+            "glosses": [
+              {
+                "text": "이",
+                "vocab": "vocab_124"
+              },
+              {
+                "text": "약",
+                "vocab": "vocab_228"
+              },
+              {
+                "text": "드세요",
+                "vocab": "vocab_233"
+              },
+              {
+                "text": "소화제예요",
+                "pronunciation": "ソファジェエヨ",
+                "japanese": "消化薬です",
+                "noteJa": "소화（消化）＋제（薬）＋예요"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "하루에 몇 번 먹어요?",
+            "pronunciation": "ハルエ ミョッ ポン モゴヨ",
+            "japanese": "1日に何回飲みますか？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "pharmacist",
+                "korean": "하루에 세 번 드세요.",
+                "pronunciation": "ハルエ セ ボン ドゥセヨ",
+                "japanese": "1日に3回お飲みください。",
+                "glosses": [
+                  {
+                    "text": "하루에",
+                    "vocab": "vocab_232",
+                    "noteJa": "하루（1日）＋에"
+                  },
+                  {
+                    "text": "세 번",
+                    "pronunciation": "セ ボン",
+                    "japanese": "3回",
+                    "noteJa": "셋（3つ）→ 세。번 は「〜番」のほかに「〜回」"
+                  },
+                  {
+                    "text": "드세요",
+                    "vocab": "vocab_233"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "하루에 몇 번 사요?",
+            "pronunciation": "ハルエ ミョッ ポン サヨ",
+            "japanese": "1日に何回買いますか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "pharmacist",
+                "korean": "네? 약은 한 번만 사면 돼요... 하하.",
+                "pronunciation": "ネ ヤグン ハン ボンマン サミョン ドェヨ ハハ",
+                "japanese": "えっ？薬は、1回買えば大丈夫ですよ……あはは。",
+                "glosses": [
+                  {
+                    "text": "약은",
+                    "vocab": "vocab_228",
+                    "noteJa": "약（薬）＋은"
+                  },
+                  {
+                    "text": "한 번만",
+                    "pronunciation": "ハン ボンマン",
+                    "japanese": "1回だけ"
+                  },
+                  {
+                    "text": "사면 돼요",
+                    "pronunciation": "サミョン ドェヨ",
+                    "japanese": "買えばいいです",
+                    "noteJa": "사다（買う）＋면 돼요（〜すればいいです）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "하루에 몇 번 아파요?",
+            "pronunciation": "ハルエ ミョッ ポン アパヨ",
+            "japanese": "1日に何回痛いですか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "pharmacist",
+                "korean": "네? 그건 손님이 알아요... 하하.",
+                "pronunciation": "ネ クゴン ソンニミ アラヨ ハハ",
+                "japanese": "えっ？それは、お客さんのほうが分かりますよね……あはは。",
+                "glosses": [
+                  {
+                    "text": "그건",
+                    "pronunciation": "クゴン",
+                    "japanese": "それは"
+                  },
+                  {
+                    "text": "손님이",
+                    "pronunciation": "ソンニミ",
+                    "japanese": "お客さんが"
+                  },
+                  {
+                    "text": "알아요",
+                    "pronunciation": "アラヨ",
+                    "japanese": "知っています・分かります"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "1日に何回飲みますか？",
+          "answers": [
+            "하루에 몇 번 먹어요?",
+            "몇 번 먹어요?",
+            "하루 몇 번 먹어요?",
+            "하루에 몇 번 먹으면 돼요?",
+            "하루에 몇 번 먹어야 돼요?",
+            "이 약 하루에 몇 번 먹어요?",
+            "하루에 몇 번이요?",
+            "이 약은 하루에 몇 번 먹어요?",
+            "하루에 몇 번 복용해요?"
+          ]
+        }
+      },
+      {
+        "task": "「シク」がどういう意味か聞こう",
+        "lines": [
+          {
+            "speaker": "pharmacist",
+            "korean": "식후 삼십 분에 드세요.",
+            "pronunciation": "シク サムシプ プネ ドゥセヨ",
+            "japanese": "食後30分にお飲みください。",
+            "glosses": [
+              {
+                "text": "식후",
+                "vocab": "vocab_234"
+              },
+              {
+                "text": "삼십 분에",
+                "pronunciation": "サムシプ プネ",
+                "japanese": "30分に"
+              },
+              {
+                "text": "드세요",
+                "vocab": "vocab_233"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "식후가 무슨 뜻이에요?",
+            "pronunciation": "シクガ ムスン ットゥシエヨ",
+            "japanese": "「シク」はどういう意味ですか？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "pharmacist",
+                "korean": "밥 먹고 나서예요. 밥을 먹고, 삼십 분 후에 드세요.",
+                "pronunciation": "パプ モクコ ナソエヨ パブル モクコ サムシプ プン フエ ドゥセヨ",
+                "japanese": "ご飯を食べたあと、という意味です。ご飯を食べて、30分たったらお飲みください。",
+                "glosses": [
+                  {
+                    "text": "밥",
+                    "pronunciation": "パプ",
+                    "japanese": "ご飯"
+                  },
+                  {
+                    "text": "먹고 나서예요",
+                    "pronunciation": "モクコ ナソエヨ",
+                    "japanese": "食べたあとです"
+                  },
+                  {
+                    "text": "밥을",
+                    "pronunciation": "パブル",
+                    "japanese": "ご飯を"
+                  },
+                  {
+                    "text": "먹고",
+                    "pronunciation": "モクコ",
+                    "japanese": "食べて",
+                    "noteJa": "먹다＋고（〜して）"
+                  },
+                  {
+                    "text": "삼십 분",
+                    "pronunciation": "サムシプ プン",
+                    "japanese": "30分"
+                  },
+                  {
+                    "text": "후에",
+                    "pronunciation": "フエ",
+                    "japanese": "あとに"
+                  },
+                  {
+                    "text": "드세요",
+                    "vocab": "vocab_233"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "식후가 얼마예요?",
+            "pronunciation": "シクガ オルマエヨ",
+            "japanese": "「シク」はいくらですか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "pharmacist",
+                "korean": "네? 식후는 안 팔아요... 하하.",
+                "pronunciation": "ネ シクヌン アン パラヨ ハハ",
+                "japanese": "えっ？「シク」は売っていませんよ……あはは。",
+                "glosses": [
+                  {
+                    "text": "식후는",
+                    "vocab": "vocab_234",
+                    "noteJa": "식후＋는"
+                  },
+                  {
+                    "text": "안 팔아요",
+                    "pronunciation": "アン パラヨ",
+                    "japanese": "売っていません"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "식후가 몇 시예요?",
+            "pronunciation": "シクガ ミョッ シエヨ",
+            "japanese": "「シク」は何時ですか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "pharmacist",
+                "korean": "음... 몇 시는 사람마다 달라요.",
+                "pronunciation": "ウム ミョッ シヌン サラムマダ ダルラヨ",
+                "japanese": "うーん……何時かは、人によってちがいますね。",
+                "glosses": [
+                  {
+                    "text": "몇 시는",
+                    "pronunciation": "ミョッ シヌン",
+                    "japanese": "何時かは"
+                  },
+                  {
+                    "text": "사람마다",
+                    "pronunciation": "サラムマダ",
+                    "japanese": "人によって",
+                    "noteJa": "사람（人）＋마다（〜ごとに）"
+                  },
+                  {
+                    "text": "달라요",
+                    "pronunciation": "タルラヨ",
+                    "japanese": "ちがいます"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "「シク」はどういう意味ですか？",
+          "answers": [
+            "식후가 무슨 뜻이에요?",
+            "식후는 무슨 뜻이에요?",
+            "식후 무슨 뜻이에요?",
+            "식후가 뭐예요?",
+            "식후는 뭐예요?",
+            "식후가 무슨 뜻이에요",
+            "식후라는 게 무슨 뜻이에요?",
+            "식후가 무슨 말이에요?"
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "speaker": "pharmacist",
+            "korean": "물 많이 드시고, 오늘은 푹 쉬세요.",
+            "pronunciation": "ムル マニ ドゥシゴ オヌルン プク シュィセヨ",
+            "japanese": "お水をたくさん飲んで、今日はゆっくり休んでくださいね。",
+            "glosses": [
+              {
+                "text": "물",
+                "vocab": "vocab_016"
+              },
+              {
+                "text": "많이",
+                "vocab": "vocab_179"
+              },
+              {
+                "text": "드시고",
+                "pronunciation": "トゥシゴ",
+                "japanese": "飲んで",
+                "noteJa": "드시다＋고"
+              },
+              {
+                "text": "오늘은",
+                "vocab": "vocab_045",
+                "noteJa": "오늘（今日）＋은"
+              },
+              {
+                "text": "푹",
+                "pronunciation": "プク",
+                "japanese": "ぐっすり・ゆっくり"
+              },
+              {
+                "text": "쉬세요",
+                "pronunciation": "シュィセヨ",
+                "japanese": "休んでください"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。薬の飲み方を聞く（計画：하루에 몇 번 먹어요?）と、分からない言葉の意味を聞く（무슨 뜻이에요?）。不正解の 마셔요 は、薬は 먹다 で言う決まり（つまずきリスト W04）。薬剤師は 드세요（G12・V06）。物・水（물）・많이 は前の章の使い直し／ChatGPT の確認で、飲み薬には 마시다 も使うので、不正解の 하루에 몇 번 마셔요? を 하루에 몇 번 사요?（何回買いますか？）にした。書く問題の正解を足した／確認：ChatGPT（2026-12-09）"
+  }
+]

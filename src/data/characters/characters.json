@@ -64,7 +64,7 @@
   },
   {
     "id": "announcement",
-    "roleJa": "館内放送",
+    "roleJa": "放送",
     "voiceOnly": true
   },
   {
@@ -92,5 +92,9 @@
   {
     "id": "passerby",
     "roleJa": "通行人"
+  },
+  {
+    "id": "pharmacist",
+    "roleJa": "薬剤師"
   }
 ]

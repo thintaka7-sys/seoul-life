@@ -10,7 +10,7 @@ const EXPRESSION_LABEL: Record<Expression, string> = { normal: '通常', smile: 
  * キャラクターの立ち絵。表情ごとの画像を重ねておき、いまの表情だけを見せる（切り替えは重ねて変わる）。
  * 画像がないキャラクターは、テーマカラーの仮の絵（人の形と顔文字）を出す。
  * 名札だけの人物（名前のない人物。通行人など）は、顔文字のない落ち着いた色の人影にする（立ち絵を作らない決まり。GAME_SPEC 2-3）。
- * 声だけで出るもの（館内放送）は、何も出さない。
+ * 声だけで出るもの（放送）は、何も出さない。
  */
 export function Portrait({ characterId, expression, className = '' }: { characterId: string; expression: Expression; className?: string }) {
   const character = findCharacter(characterId)

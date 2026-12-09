@@ -94,11 +94,39 @@ describe('data/ の実データ', () => {
   })
 })
 
+describe('教材の件数（第9章まで）', () => {
+  it('単語237・文法20・会話26・イベント35・おはなし29・読み物7・リスニング43・コラム9・ドリル12・章末テスト9・家具32', () => {
+    expect({
+      vocabulary: content.vocabulary.length,
+      grammar: content.grammar.length,
+      conversations: content.conversations.length,
+      events: content.events.length,
+      stories: content.stories.length,
+      readings: content.readings.length,
+      listening: content.listening.length,
+      columns: content.columns.length,
+      drills: content.drills.length,
+      chapterTests: content.chapterTests.length,
+      furniture: content.furniture.length,
+    }).toEqual({ vocabulary: 237, grammar: 20, conversations: 26, events: 35, stories: 29, readings: 7, listening: 43, columns: 9, drills: 12, chapterTests: 9, furniture: 32 })
+  })
+
+  it('第9章で足したもの：薬局（繁華街）・薬剤師・場面の背景 subway と downtown・効果音 subway・図の絵 body の絵と音がある', () => {
+    expect(findLocation('pharmacy')).toMatchObject({ nameJa: '薬局', district: 'downtown', bgm: 'bookstore' })
+    expect(findLocation('pharmacy')?.staff).toBeUndefined()
+    expect(findCharacter('pharmacist')).toEqual({ id: 'pharmacist', roleJa: '薬剤師' })
+    for (const key of ['pharmacy', 'subway', 'downtown']) expect(assets.backgrounds[key], key).toBeDefined()
+    expect(assets.figures['body']).toBeDefined()
+    expect(audioAssets.sfx.subway).toBeDefined()
+    expect(content.events.find((e) => e.id === 'event_034')?.unlocks).toEqual(['pharmacy'])
+  })
+})
+
 describe('家具と部屋（Phase 4 区切り3）', () => {
-  it('家具は30点（カタログ25点・節目専用4点・物語でもらう1点。第4章でお菓子のかご furniture_022、第5章でギター furniture_023・写真の額 furniture_024、第6章で勉強机 furniture_025・地球儀 furniture_026、第7章で灯ろう furniture_027・つぼ furniture_028、第8章でカレンダー furniture_029・ござ furniture_030 を足した）。どの場所にも、カタログで買える家具がある', () => {
-    expect(content.furniture).toHaveLength(30)
-    expect(content.furniture.filter((f) => f.milestone === null && f.giftEvent === undefined)).toHaveLength(25)
-    expect(content.furniture.filter((f) => f.giftEvent !== undefined).map((f) => f.id)).toEqual(['furniture_024'])
+  it('家具は32点（カタログ26点・節目専用4点・物語でもらう2点。第4章でお菓子のかご furniture_022、第5章でギター furniture_023・写真の額 furniture_024、第6章で勉強机 furniture_025・地球儀 furniture_026、第7章で灯ろう furniture_027・つぼ furniture_028、第8章でカレンダー furniture_029・ござ furniture_030、第9章でクマのぬいぐるみ furniture_031・薬箱 furniture_032 を足した）。どの場所にも、カタログで買える家具がある', () => {
+    expect(content.furniture).toHaveLength(32)
+    expect(content.furniture.filter((f) => f.milestone === null && f.giftEvent === undefined)).toHaveLength(26)
+    expect(content.furniture.filter((f) => f.giftEvent !== undefined).map((f) => f.id)).toEqual(['furniture_024', 'furniture_031'])
     for (const slot of content.balance.room.slots) {
       // 物語とつながる家具（afterEvent）・物語でもらう家具（giftEvent）でなく、最初から並ぶ家具
       expect(content.furniture.some((f) => f.slot === slot.id && f.milestone === null && f.afterEvent === undefined && f.giftEvent === undefined), slot.id).toBe(true)
@@ -130,6 +158,16 @@ describe('家具と部屋（Phase 4 区切り3）', () => {
     expect(find('furniture_030')).toMatchObject({ afterEvent: 'event_031', slot: 'rug', image: 'picnic_mat', vocab: 'vocab_209' })
   })
 
+  it('第9章の家具：クマのぬいぐるみは買わずに event_035（薬局のあと）を終えたときにもらう。薬箱は event_036（先生とふり返り）のあとでカタログに並ぶ。どちらも部屋の絵がある', () => {
+    const find = (id: string) => content.furniture.find((f) => f.id === id)
+    expect(find('furniture_031')).toMatchObject({ giftEvent: 'event_035', price: null, level: null, milestone: null, slot: 'floor_right', image: 'teddy_bear', vocab: 'vocab_236' })
+    expect(find('furniture_032')).toMatchObject({ afterEvent: 'event_036', price: 150, level: 8, slot: 'wall_right', image: 'medicine_box', vocab: 'vocab_237' })
+    for (const key of ['teddy_bear', 'medicine_box']) {
+      expect(assets.furniture[key], key).toBeDefined()
+      expect(assets.roomFurniture[key], key).toBeDefined()
+    }
+  })
+
   it('どの家具にも、韓国語の名前（確認済みの名詞）がある。観葉植物と鉢植え・本棚2つ・ラグ3つは同じ単語', () => {
     for (const f of content.furniture) {
       const v = content.vocabulary.find((x) => x.id === f.vocab)
@@ -140,7 +178,7 @@ describe('家具と部屋（Phase 4 区切り3）', () => {
     expect(shared('vocab_070')).toEqual(['furniture_007', 'furniture_014'])
     expect(shared('vocab_072')).toEqual(['furniture_009', 'furniture_012'])
     expect(shared('vocab_077')).toEqual(['furniture_016', 'furniture_017', 'furniture_020'])
-    expect(new Set(content.furniture.map((f) => f.vocab)).size).toBe(26)
+    expect(new Set(content.furniture.map((f) => f.vocab)).size).toBe(28)
   })
 
   it('節目専用の家具は 7・30・50・100 日（docs/PHASE4_HOME_PLAN.md）', () => {
@@ -252,8 +290,8 @@ describe('第7章：繁華街の地区・市場・おかみ（Phase 5 区切り4
     expect(content.districts.find((d) => d.id === 'downtown')?.exits.map((e) => e.to)).toEqual(['town'])
   })
 
-  it('第6章までの施設は家の近く。市場は繁華街で、event_025（駅でハナと待ち合わせ）で開く', () => {
-    expect(content.locations.filter((l) => l.district === 'downtown').map((l) => l.id)).toEqual(['market'])
+  it('第6章までの施設は家の近く。市場は繁華街で、event_025（駅でハナと待ち合わせ）で開く（第9章で、繁華街に薬局を足した）', () => {
+    expect(content.locations.filter((l) => l.district === 'downtown').map((l) => l.id)).toEqual(['market', 'pharmacy'])
     expect(content.events.find((e) => e.id === 'event_025')).toMatchObject({ location: 'station', unlocks: ['market'] })
   })
 
@@ -316,22 +354,26 @@ describe('施設の画面に立つ人（区切り4 のあとの直し）', () =>
       event_029: 'friend',
       event_030: 'friend',
       event_031: 'friend',
+      // 第9章：市場の前の駅の出口（downtown）から市場（market）に戻ってハナと話す。駅で話す通行人・薬局の薬剤師は名札だけなので立たない
+      event_034: 'friend',
     }
     for (const e of content.events) expect(at(e.location, e.id), e.id).toBe(expected[e.id] ?? null)
   })
 
   it('次のイベントがその施設にないとき（ほかの施設が次・全部終えた）は、働いている人', () => {
     const staff = Object.fromEntries(content.locations.map((l) => [l.id, at(l.id, undefined)]))
-    expect(staff).toEqual({ home: null, cafe: 'cafe_staff', convenience_store: 'store_clerk', bookstore: 'bookstore_clerk', park: null, station: null, market: 'market_vendor' })
+    expect(staff).toEqual({ home: null, cafe: 'cafe_staff', convenience_store: 'store_clerk', bookstore: 'bookstore_clerk', park: null, station: null, market: 'market_vendor', pharmacy: null })
   })
 
-  it('名札だけの人物は、名前のない人物。館内放送は声だけ', () => {
+  it('名札だけの人物は、名前のない人物。放送は声だけ', () => {
     const nameOnly = content.characters.filter((c) => figureOf(c) !== 'portrait').map((c) => [c.id, figureOf(c)])
     expect(nameOnly).toEqual([
       ['taxi_driver', 'silhouette'],
       ['airport_staff', 'silhouette'],
       ['announcement', 'none'],
       ['passerby', 'silhouette'],
+      ['pharmacist', 'silhouette'],
     ])
+    expect(content.characters.find((c) => c.id === 'announcement')?.roleJa).toBe('放送')
   })
 })

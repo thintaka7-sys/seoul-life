@@ -357,6 +357,13 @@ for (const s of config.cellSheets) {
   }
 }
 
+for (const f of config.figures) {
+  console.log(`説明の図の絵：${f.id}（${f.file}）`)
+  const file = inputPath(f.file)
+  if (file === null) continue
+  manifest.figures[f.id] = await writeWebp(sharp(file).resize({ width: config.figureWidth, withoutEnlargement: true }), `fig/${f.id}.webp`)
+}
+
 for (const { id, file: name } of config.maps) {
   console.log(`マップ（${id}：${name}）`)
   const file = inputPath(name)

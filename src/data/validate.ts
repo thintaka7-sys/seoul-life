@@ -1139,7 +1139,7 @@ function parseCharacter(o: Obj, _ctx: ReferenceContext, errs: FieldError[]): Cha
   const themeColor = optionalText(o, 'themeColor', '', errs)
   if (themeColor !== undefined && !HEX_COLOR.test(themeColor)) errs.push({ path: 'themeColor', message: '#RRGGBB の形（例：#B9783F）にしてください' })
   const voiceOnly = o['voiceOnly'] === undefined ? undefined : bool(o, 'voiceOnly', '', errs)
-  if (voiceOnly === true && name !== undefined) errs.push({ path: 'voiceOnly', message: '声だけで出るもの（館内放送など）には、名前（name）を付けません' })
+  if (voiceOnly === true && name !== undefined) errs.push({ path: 'voiceOnly', message: '声だけで出るもの（放送など）には、名前（name）を付けません' })
   if (errs.length > 0 || id === undefined || roleJa === undefined) return undefined
   const character: Character = { id, roleJa }
   if (name !== undefined) character.name = name

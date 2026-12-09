@@ -256,6 +256,13 @@ describe('設定（assets.config.json）', () => {
     expect(() => parseAssetConfig({ ...valid, maps: [{ id: 'town', file: 'a' }, { id: 'town', file: 'b' }] })).toThrow()
   })
 
+  it('枠線のない1枚の図の絵（figures）は、マスの図のキーと重ならない', () => {
+    expect(parseAssetConfig(valid).figures).toEqual([])
+    expect(parseAssetConfig({ ...valid, figures: [{ id: 'body', file: 'fig_body' }] }).figures).toEqual([{ id: 'body', file: 'fig_body' }])
+    const sheet = { kind: 'figure', file: 'f.png', rows: 1, cols: 1, inset: 4, keys: ['body'] }
+    expect(() => parseAssetConfig({ ...valid, cellSheets: [sheet], figures: [{ id: 'body', file: 'fig_body' }] })).toThrow(/重複/)
+  })
+
   it('背景の代わりの絵（fallbackId）は、fallbackId のない背景を指す', () => {
     const backgrounds = [
       { id: 'home', file: 'bg_home_room', fallbackId: 'home_moving' },

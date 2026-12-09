@@ -530,7 +530,7 @@ export type EventStep =
 export const EVENT_STEP_TYPES = ['message', 'learn', 'conversation', 'column', 'dictionary', 'dayEnd', 'background', 'story', 'reading', 'order', 'listening', 'chapterEnd', 'hangulIntro', 'book'] as const
 
 /** 施設のほかに使える、場面の背景のID（画像は docs/ART_GUIDE.md の手順で作る。画像がなければ施設の背景のまま） */
-export const SCENE_BACKGROUNDS = ['entrance', 'airport', 'taxi', 'street', 'home_moving'] as const
+export const SCENE_BACKGROUNDS = ['entrance', 'airport', 'taxi', 'street', 'home_moving', 'subway', 'downtown'] as const
 
 /** イベント：どの施設で、何を、どの順に行うか */
 export interface GameEvent {
@@ -574,7 +574,7 @@ export const FIGURE_ARROWS = ['up', 'down', 'left', 'right'] as const
  * 図の絵のキー（docs/CONTENT_FORMAT.md 10-15）。口の形・息の出方は Gemini の絵（fig_mouth_sheet・fig_breath_sheet のマス）、
  * パッチムで止める位置（final_…）は画面の作りで描く図（components/figures/finalDiagram.ts）
  */
-export const FIGURE_IMAGES = ['mouth_eo', 'mouth_o', 'mouth_eu', 'mouth_u', 'breath_weak', 'breath_strong', 'final_back', 'final_tip', 'final_lips'] as const
+export const FIGURE_IMAGES = ['mouth_eo', 'mouth_o', 'mouth_eu', 'mouth_u', 'breath_weak', 'breath_strong', 'final_back', 'final_tip', 'final_lips', 'body'] as const
 
 /** 比べる図の1つ */
 export interface CompareItem {
@@ -604,7 +604,7 @@ export const BGM_IDS = ['title', 'home', 'map', 'cafe', 'study', 'story', 'conve
 export type BgmId = (typeof BGM_IDS)[number]
 
 /** おはなしで鳴らす場面の効果音のID */
-export const SCENE_SOUNDS = ['door_bell', 'cup', 'buzzer', 'page', 'car_door', 'call', 'door_chime', 'scanner', 'microwave', 'birds', 'phone_message', 'dog', 'sizzle'] as const
+export const SCENE_SOUNDS = ['door_bell', 'cup', 'buzzer', 'page', 'car_door', 'call', 'door_chime', 'scanner', 'microwave', 'birds', 'phone_message', 'dog', 'sizzle', 'subway'] as const
 export type SceneSound = (typeof SCENE_SOUNDS)[number]
 
 /** おはなしの台詞（話者と表情は会話の台詞と同じ） */
@@ -1050,7 +1050,7 @@ export interface Character {
   profileJa?: string
   /** テーマカラー（#RRGGBB）。名前の札などに使う */
   themeColor?: string
-  /** 声だけで出る（館内放送など、人ではないもの）。人影も出さず、名札だけにする */
+  /** 声だけで出る（空港の館内放送・地下鉄の車内放送など、人ではないもの。名札は「放送」）。人影も出さず、名札だけにする */
   voiceOnly?: boolean
 }
 

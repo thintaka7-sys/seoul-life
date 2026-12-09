@@ -1,0 +1,201 @@
+[
+  {
+    "id": "drill_012",
+    "titleJa": "体の部分",
+    "introJa": "体の部分の名前です。「〜が痛いです」は 〜이／가 아파요 と言います（머리가 아파요＝頭が痛いです）。",
+    "questionCount": 10,
+    "items": [
+      {
+        "id": "dq_198",
+        "korean": "머리",
+        "pronunciation": "モリ",
+        "japanese": "頭"
+      },
+      {
+        "id": "dq_199",
+        "korean": "눈",
+        "pronunciation": "ヌン",
+        "japanese": "目"
+      },
+      {
+        "id": "dq_200",
+        "korean": "코",
+        "pronunciation": "コ",
+        "japanese": "鼻"
+      },
+      {
+        "id": "dq_201",
+        "korean": "입",
+        "pronunciation": "イプ",
+        "japanese": "口"
+      },
+      {
+        "id": "dq_202",
+        "korean": "귀",
+        "pronunciation": "クィ",
+        "japanese": "耳"
+      },
+      {
+        "id": "dq_203",
+        "korean": "목",
+        "pronunciation": "モク",
+        "japanese": "首・のど"
+      },
+      {
+        "id": "dq_204",
+        "korean": "어깨",
+        "pronunciation": "オッケ",
+        "japanese": "肩"
+      },
+      {
+        "id": "dq_205",
+        "korean": "팔",
+        "pronunciation": "パル",
+        "japanese": "腕"
+      },
+      {
+        "id": "dq_206",
+        "korean": "손",
+        "pronunciation": "ソン",
+        "japanese": "手"
+      },
+      {
+        "id": "dq_207",
+        "korean": "배",
+        "pronunciation": "ペ",
+        "japanese": "おなか"
+      },
+      {
+        "id": "dq_208",
+        "korean": "다리",
+        "pronunciation": "タリ",
+        "japanese": "脚"
+      },
+      {
+        "id": "dq_209",
+        "korean": "무릎",
+        "pronunciation": "ムルプ",
+        "japanese": "ひざ"
+      },
+      {
+        "id": "dq_210",
+        "korean": "발",
+        "pronunciation": "パル",
+        "japanese": "足（足首から先）"
+      },
+      {
+        "id": "dq_211",
+        "korean": "머리가 아파요.",
+        "pronunciation": "モリガ アパヨ",
+        "japanese": "頭が痛いです。"
+      },
+      {
+        "id": "dq_212",
+        "korean": "목이 아파요.",
+        "pronunciation": "モギ アパヨ",
+        "japanese": "のどが痛いです。"
+      },
+      {
+        "id": "dq_213",
+        "korean": "배가 아파요.",
+        "pronunciation": "ペガ アパヨ",
+        "japanese": "おなかが痛いです。"
+      }
+    ],
+    "figures": [
+      {
+        "type": "image",
+        "image": "body",
+        "captionJa": "顔：머리（頭）・눈（目）・코（鼻）・입（口）・귀（耳）",
+        "labels": [
+          {
+            "x": 35,
+            "y": 16,
+            "textJa": "머리",
+            "arrow": "right"
+          },
+          {
+            "x": 53,
+            "y": 17,
+            "textJa": "눈",
+            "arrow": "down"
+          },
+          {
+            "x": 42,
+            "y": 27.5,
+            "textJa": "코",
+            "arrow": "right"
+          },
+          {
+            "x": 50,
+            "y": 38,
+            "textJa": "입",
+            "arrow": "up"
+          },
+          {
+            "x": 64.3,
+            "y": 26,
+            "textJa": "귀",
+            "arrow": "left"
+          }
+        ]
+      },
+      {
+        "type": "image",
+        "image": "body",
+        "captionJa": "体：목（首・のど）・어깨（肩）・팔（腕）・배（おなか）・손（手）・무릎（ひざ）・다리（脚）・발（足）",
+        "labels": [
+          {
+            "x": 41,
+            "y": 35,
+            "textJa": "목",
+            "arrow": "right"
+          },
+          {
+            "x": 68,
+            "y": 40.5,
+            "textJa": "어깨",
+            "arrow": "left"
+          },
+          {
+            "x": 34,
+            "y": 50,
+            "textJa": "팔",
+            "arrow": "right"
+          },
+          {
+            "x": 50,
+            "y": 53,
+            "textJa": "배"
+          },
+          {
+            "x": 31,
+            "y": 61,
+            "textJa": "손",
+            "arrow": "right"
+          },
+          {
+            "x": 64,
+            "y": 74,
+            "textJa": "무릎",
+            "arrow": "left"
+          },
+          {
+            "x": 36.5,
+            "y": 82,
+            "textJa": "다리",
+            "arrow": "right"
+          },
+          {
+            "x": 63,
+            "y": 90,
+            "textJa": "발",
+            "arrow": "left"
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章で足すテーマ（計画 5-2）。図は fig_body（ART_GUIDE「体の部分」）の上に、名前の札を重ねる。1枚の絵に13枚の札は多すぎて顔がかくれるので、同じ絵で「顔」と「体」の2つの図に分けた。札は韓国語だけにして小さくし、日本語の意味は図の下の説明に書いた（札の位置は、画面の札と同じくらいの大きさで重ねて確かめた）。팔（腕）と 발（足）は、カタカナではどちらも パル（팔 は息を強く出す ㅍ、발 は息を強く出さない ㅂ。第2章「息の出方」）／ChatGPT の確認で問題なし／確認：ChatGPT（2026-12-09）"
+  }
+]

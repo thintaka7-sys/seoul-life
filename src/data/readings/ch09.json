@@ -1,0 +1,172 @@
+[
+  {
+    "id": "reading_007",
+    "chapter": 9,
+    "titleJa": "薬の袋",
+    "style": "notice",
+    "lines": [
+      {
+        "korean": "소화제",
+        "pronunciation": "ソファジェ",
+        "japanese": "消化薬",
+        "glosses": [
+          {
+            "text": "소화제",
+            "pronunciation": "ソファジェ",
+            "japanese": "消化薬",
+            "noteJa": "소화（消化）＋제（薬）"
+          }
+        ]
+      },
+      {
+        "korean": "하루 세 번",
+        "pronunciation": "ハル セ ボン",
+        "japanese": "1日3回",
+        "glosses": [
+          {
+            "text": "하루",
+            "vocab": "vocab_232"
+          },
+          {
+            "text": "세 번",
+            "pronunciation": "セ ボン",
+            "japanese": "3回",
+            "noteJa": "번 は「〜番」のほかに「〜回」"
+          }
+        ]
+      },
+      {
+        "korean": "아침, 점심, 저녁",
+        "pronunciation": "アチム チョムシム チョニョク",
+        "japanese": "朝・昼・夜",
+        "glosses": [
+          {
+            "text": "아침",
+            "pronunciation": "アチム",
+            "japanese": "朝"
+          },
+          {
+            "text": "점심",
+            "pronunciation": "チョムシム",
+            "japanese": "昼"
+          },
+          {
+            "text": "저녁",
+            "pronunciation": "チョニョク",
+            "japanese": "夕方・夜"
+          }
+        ]
+      },
+      {
+        "korean": "식후 삼십 분에 드세요.",
+        "pronunciation": "シク サムシプ プネ ドゥセヨ",
+        "japanese": "食後30分にお飲みください。",
+        "glosses": [
+          {
+            "text": "식후",
+            "vocab": "vocab_234"
+          },
+          {
+            "text": "삼십 분에",
+            "pronunciation": "サムシプ プネ",
+            "japanese": "30分に"
+          },
+          {
+            "text": "드세요",
+            "vocab": "vocab_233"
+          }
+        ]
+      },
+      {
+        "korean": "물과 함께 드세요.",
+        "pronunciation": "ムルグァ ハムッケ ドゥセヨ",
+        "japanese": "水と一緒にお飲みください。",
+        "glosses": [
+          {
+            "text": "물과",
+            "vocab": "vocab_016",
+            "noteJa": "물（水）＋과（〜と。書き言葉に多い）"
+          },
+          {
+            "text": "함께",
+            "pronunciation": "ハムッケ",
+            "japanese": "一緒に",
+            "noteJa": "같이（第5章）と同じ意味。書き言葉に多い"
+          },
+          {
+            "text": "드세요",
+            "vocab": "vocab_233"
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "type": "choice",
+        "questionJa": "1日に何回飲む？",
+        "choices": [
+          {
+            "textJa": "3回",
+            "correct": true
+          },
+          {
+            "textJa": "2回",
+            "correct": false
+          },
+          {
+            "textJa": "1回",
+            "correct": false
+          }
+        ],
+        "explanationJa": "하루 세 번（ハル セ ボン）は「1日3回」です。번 は「〜番」のほかに「〜回」の意味もあります。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "いつ飲む？",
+        "choices": [
+          {
+            "textJa": "食事のあと30分",
+            "correct": true
+          },
+          {
+            "textJa": "食事の前",
+            "correct": false
+          },
+          {
+            "textJa": "寝る前",
+            "correct": false
+          }
+        ],
+        "explanationJa": "식후（シク）は「食後」、삼십 분（サムシプ プン）は「30分」です。"
+      },
+      {
+        "type": "find",
+        "findIn": "lines",
+        "questionJa": "「食後」はどれ？本文から探して押そう",
+        "answer": "식후",
+        "explanationJa": "식후（シク）が「食後」です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "何と一緒に飲む？",
+        "choices": [
+          {
+            "textJa": "水",
+            "correct": true
+          },
+          {
+            "textJa": "牛乳",
+            "correct": false
+          },
+          {
+            "textJa": "コーヒー",
+            "correct": false
+          }
+        ],
+        "explanationJa": "물과 함께（ムルグァ ハムッケ）は「水と一緒に」です。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。第9章。薬の袋の説明（計画：하루 세 번、식후 30분。style: notice）。本物の袋では「식후 30분」と数字で書くことが多いが、読みを付けやすいように 삼십 분 とハングルで書いた／ChatGPT の確認で問題なし（実際の袋の 1일 3회・식후 30분 の書き方もあると分かったが、読む練習なのでハングルのままにした）／確認：ChatGPT（2026-12-09）"
+  }
+]

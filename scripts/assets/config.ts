@@ -43,6 +43,8 @@ export interface AssetConfig {
   menuSize: number
   /** 説明の図の絵の幅（px） */
   figureWidth: number
+  /** 枠線のない1枚の説明の図の絵（id は図の絵のキー。元の画像は fig_キー。そのまま figureWidth に縮める） */
+  figures: { id: string; file: string }[]
   /** 家具のデータのフォルダ（家具の image のキーを読み、元の画像 fur_キー を探す） */
   furnitureData: string
   /** 家具の絵の長い辺の最大（px） */
@@ -250,8 +252,9 @@ export function parseAssetConfig(raw: unknown): AssetConfig {
     if (keys.length !== rows * cols) throw new Error(`${where}.keys の数を、マスの数（${rows * cols}）に合わせてください`)
     return { kind, file: str(s, 'file', where), rows, cols, keys, inset: posInt(s, 'inset') }
   })
-  const allKeys = cellSheets.flatMap((s) => s.keys.map((k) => `${s.kind}:${k}`))
-  if (new Set(allKeys).size !== allKeys.length) throw new Error('cellSheets の keys に同じキーが重複しています')
+  const figures = raw['figures'] === undefined ? [] : list(raw, 'figures').map((b, i) => ({ id: str(b, 'id', `figures[${i}]`), file: str(b, 'file', `figures[${i}]`) }))
+  const allKeys = [...cellSheets.flatMap((s) => s.keys.map((k) => `${s.kind}:${k}`)), ...figures.map((f) => `figure:${f.id}`)]
+  if (new Set(allKeys).size !== allKeys.length) throw new Error('cellSheets の keys と figures の id に、同じキーが重複しています')
   const rawMaps = raw['maps'] ?? []
   if (!Array.isArray(rawMaps)) throw new Error('maps は配列にしてください')
   const maps = rawMaps.map((m, i) => {
@@ -279,6 +282,7 @@ export function parseAssetConfig(raw: unknown): AssetConfig {
     cellSheets,
     menuSize: posInt(raw, 'menuSize'),
     figureWidth: posInt(raw, 'figureWidth'),
+    figures,
     furnitureData: str(raw, 'furnitureData', ''),
     furnitureSize: posInt(raw, 'furnitureSize'),
     roomCut: parseRoomCut(raw['roomCut']),

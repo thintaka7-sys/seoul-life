@@ -362,5 +362,33 @@
     "exampleJapanese": "漢江でござを広げます。",
     "reviewed": true,
     "notes": "教材側で作成（2026-12-06）。Phase 5 の家具の名前（furniture_030 ござ）。韓国では、漢江の川べりなどでピクニックをするときに敷く。[돋짜리]／確認：ChatGPT（2026-12-07）"
+  },
+  {
+    "id": "vocab_236",
+    "korean": "곰 인형",
+    "pronunciation": "コム イニョン",
+    "japanese": "クマのぬいぐるみ",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "곰 인형이 귀여워요.",
+    "examplePronunciation": "コム イニョンイ グィヨウォヨ",
+    "exampleJapanese": "クマのぬいぐるみがかわいいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。Phase 5 の家具の名前（furniture_031 クマのぬいぐるみ）。곰（クマ）＋인형（人形・ぬいぐるみ）。読みは、空白で区切って語ごとに読む決まりで コム イニョン／ChatGPT から、곰 인형 を続けて読む〔コムニヒョン〕案があったが、空白で区切って語ごとに読む決まり（数と単位などの例外のほか、空白をまたぐ変化は書かない）なので〔コム イニョン〕のままにした／確認：ChatGPT（2026-12-09）"
+  },
+  {
+    "id": "vocab_237",
+    "korean": "약상자",
+    "pronunciation": "ヤクサンジャ",
+    "japanese": "薬箱",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "약상자에 약이 있어요.",
+    "examplePronunciation": "ヤクサンジャエ ヤギ イッソヨ",
+    "exampleJapanese": "薬箱に薬があります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-09）。Phase 5 の家具の名前（furniture_032 薬箱）。약（薬）＋상자（箱）。［약쌍자］／確認：ChatGPT（2026-12-09）"
   }
 ]

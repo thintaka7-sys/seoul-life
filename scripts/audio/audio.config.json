@@ -86,6 +86,10 @@
     {
       "id": "sizzle",
       "file": "sfx/sizzle.wav"
+    },
+    {
+      "id": "subway",
+      "file": "sfx/subway.wav"
     }
   ]
 }

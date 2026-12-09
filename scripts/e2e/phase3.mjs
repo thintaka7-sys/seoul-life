@@ -20,6 +20,8 @@ const events = readDir('events')
 const vocab = readDir('vocabulary')
 const drills = readDir('drills')
 const withForms = vocab.filter((v) => (v.forms ?? []).length > 0)
+/** 図鑑で「形が変わる言葉」を出す単語：形（forms）か元の形（base）があるもの（第9章の 드세요 は base だけ） */
+const withFormsOrBase = vocab.filter((v) => (v.forms ?? []).length > 0 || v.base !== undefined)
 // 図のある基礎ドリル（教材）
 const figureDrills = drills.filter((d) => (d.figures ?? []).length > 0)
 const lessons = readDir('hangul').sort((a, b) => a.order - b.order)
@@ -195,7 +197,7 @@ for (const [W, H, mobile] of [
   await click('図鑑を見る')
   await sleep(150)
   const details = await evaluate(`document.querySelectorAll('.dict-entry__forms').length`)
-  check(`${P} 図鑑：形が変わる単語（${withForms.length}語）に「形が変わる言葉」を出す`, details === withForms.length, String(details))
+  check(`${P} 図鑑：形が変わる単語（形か元の形がある${withFormsOrBase.length}語）に「形が変わる言葉」を出す`, details === withFormsOrBase.length, String(details))
   await evaluate(`document.querySelector('.dict-entry__forms summary').click()`)
   await sleep(100)
   check(`${P} 図鑑：開くと、部品 → くっついた形の図`, await evaluate(`!!document.querySelector('.dict-entry__forms[open] .formation__result')`))

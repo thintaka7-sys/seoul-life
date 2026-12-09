@@ -83,6 +83,31 @@ const initialLocations = readJson('game/balance.json').initialLocations
 const unlockedBy = (completed) => new Set([...initialLocations, ...events.filter((e) => completed.has(e.id)).flatMap((e) => e.unlocks ?? [])])
 const bookXp = readJson('game/balance.json').xp.book
 const cgManifest = readJson('assets/manifest.json').cg ?? {}
+const bgManifest = readJson('assets/manifest.json').backgrounds ?? {}
+const sfxManifest = readJson('assets/audio.json').sfx ?? {}
+/** 場面の背景のキー（施設の背景・引っ越したばかりの部屋でないもの）。イベントの段階とおはなしの scene に出てくる順 */
+const sceneBackgroundsOf = (ev) => {
+  const keys = ev.steps.flatMap((s) =>
+    s.type === 'background' ? [s.id] : s.type === 'story' ? (stories.get(s.id)?.beats ?? []).filter((b) => b.type === 'scene' && typeof b.background === 'string').map((b) => b.background) : [],
+  )
+  return keys.filter((k, i) => !locations.has(k) && k !== 'home_moving' && bgManifest[k] !== undefined && keys[i - 1] !== k)
+}
+/** おはなしの台詞の話者のうち、名札だけで出るもの（主人公・名前のない人物・声だけのもの）と、その名札の言葉 */
+const storyPlatesOf = (ev) => {
+  const plates = new Map()
+  for (const s of ev.steps.filter((x) => x.type === 'story')) {
+    for (const beat of stories.get(s.id)?.beats ?? []) {
+      if (beat.type !== 'line') continue
+      if (beat.speaker === 'player') plates.set('player', 'あなた')
+      else if (characters.get(beat.speaker)?.name === undefined) plates.set(beat.speaker, characters.get(beat.speaker)?.roleJa ?? beat.speaker)
+    }
+  }
+  return plates
+}
+/** おはなしで鳴らす、音のファイルのある場面の効果音（ゲームの中で作る音は、ファイルを読み込まないので除く） */
+const storySfxFilesOf = (ev) => [
+  ...new Set(ev.steps.filter((x) => x.type === 'story').flatMap((s) => (stories.get(s.id)?.beats ?? []).filter((b) => b.type === 'sfx' && sfxManifest[b.id] !== undefined).map((b) => b.id))),
+]
 /** そのイベントのおはなしで出す一枚絵のキー（画像があるものだけ。GAME_SPEC 3-2） */
 const cgOfEvent = (ev) =>
   ev.steps.filter((s) => s.type === 'story').flatMap((s) => (stories.get(s.id)?.beats ?? []).filter((b) => b.type === 'scene' && typeof b.image === 'string' && cgManifest[b.image] !== undefined).map((b) => b.image))
@@ -92,6 +117,8 @@ const DRAFT_EVENTS = new Set(events.filter((e) => e.steps.some((s) => s.type ===
 const bgmChecked = new Set()
 /** 時計の図・コラムを確かめた段階（幅ごと） */
 const clocksChecked = new Set()
+/** 読み込んだ効果音のファイル（段階を進めるたびに performance の記録から集める。幅ごとに空にする） */
+const sfxLoaded = new Set()
 const columnChecked = new Set()
 const chapterTitles = new Map(readDir('chapters').map((c) => [c.chapter, c.titleJa]))
 
@@ -104,6 +131,9 @@ const chaptersInRange = [...new Set(targets.map((e) => e.chapter))].sort((a, b) 
 
 const b = await openBrowser('playthrough')
 const { evaluate, click, clickChoice, chooseMode, mainText, saved, viewport, shot, freshStart, check, layoutCheck, send } = b
+// 読み込んだ音のファイルは performance の resource の記録で確かめる。記録はふつう 250 件までで、第1章から通すと途中であふれて、
+// あとから読み込んだ音（BGM・効果音）が記録に残らなくなるので、多めにしておく
+await send('Page.addScriptToEvaluateOnNewDocument', { source: 'performance.setResourceTimingBufferSize(100000)' })
 if (IOS) {
   await send('Page.addScriptToEvaluateOnNewDocument', {
     source: `(() => {
@@ -480,6 +510,12 @@ async function playEvent(ev, W) {
   // おはなしの一枚絵：出した絵のキーと、一枚絵と一緒に立ち絵・通話の枠を出したか
   const cgSeen = new Set()
   let cgWithPortrait = false
+  // 場面の背景（出た順）・おはなしの名札・声だけの話者のときに人影を出したか
+  const bgSeen = []
+  const platesSeen = new Set()
+  let voiceWithFigure = false
+  let sfxTapped = false
+  const voiceOnlyRoles = [...characters.values()].filter((c) => c.voiceOnly === true).map((c) => c.roleJa)
   let draft = false
   let idle = 0
   for (let guard = 0; guard < 3000; guard++) {
@@ -512,6 +548,23 @@ async function playEvent(ev, W) {
       await settle()
       await layoutCheck(`${P} の段階「${step.type}」`)
       if (SHOTS && ev.chapter >= FROM) await shot(`step-${W}-${ev.id}-${String(a.step).padStart(2, '0')}-${step.type}`)
+    }
+    // 場面の背景・おはなしの名札を、段階を進めるたびに記録する
+    const look = await evaluate(`(() => ({ bg: document.querySelector('.backdrop__sharp')?.getAttribute('src') ?? '', plates: [...document.querySelectorAll('.story .nameplate')].map((n) => n.textContent.trim()), figure: !!document.querySelector('.story .portrait'), sfx: performance.getEntriesByType('resource').map((e) => e.name).filter((n) => n.includes('/audio/sfx/')) }))()`)
+    const bgKey = Object.entries(bgManifest).find(([, v]) => look.bg.endsWith(v.src))?.[0]
+    if (bgKey !== undefined && bgSeen.at(-1) !== bgKey) bgSeen.push(bgKey)
+    for (const plate of look.plates) platesSeen.add(plate)
+    for (const name of look.sfx) sfxLoaded.add(name.split('?')[0])
+    if (look.figure && look.plates.some((p) => voiceOnlyRoles.includes(p))) voiceWithFigure = true
+    // 音のファイルがある効果音を鳴らすおはなしでは、最初の「次へ」を本物のマウス操作で押す（遊ぶ人がタップしたのと同じく、
+    // ブラウザが利用者の操作と認めて、止まっていた音の出口を動かせるように。スクリプトの click() では動かせない）
+    if (step.type === 'story' && !sfxTapped && storySfxFilesOf(ev).length > 0 && (await has('.dialogue__next'))) {
+      sfxTapped = true
+      const pt = await evaluate(`(() => { const r = document.querySelector('.dialogue__next').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 } })()`)
+      await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: pt.x, y: pt.y, button: 'left', clickCount: 1 })
+      await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: pt.x, y: pt.y, button: 'left', clickCount: 1 })
+      await sleep(150)
+      continue
     }
     if (step.type === 'story') {
       const cg = await evaluate(`(() => { const l = document.querySelector('.cg-layer:not(.cg-layer--leaving)'); if (!l) return null; return { src: l.dataset.cg ?? '', portrait: !!document.querySelector('.story__portrait, .story__stage .call-frame') } })()`)
@@ -549,6 +602,22 @@ async function playEvent(ev, W) {
   const nextAuto = after.progress.activeEvent !== null && eventsById.get(after.progress.activeEvent.id)?.start === 'auto'
   check(`${P}：終えたイベントとして記録し、施設の画面に戻る（次が自動で始まるイベントなら、それが始まる）`, after.progress.completedEvents.includes(ev.id) && (nextAuto || (after.progress.activeEvent === null && (await evaluate(atLocationScreen)))), JSON.stringify(after.progress.activeEvent))
   check(`${P}：仮データの印（reviewed: false）を出さない`, !draft || DRAFT_EVENTS.has(ev.id), DRAFT_EVENTS.has(ev.id) ? 'ChatGPT の確認待ちのおはなしがあるイベント' : '')
+  const expectedBg = sceneBackgroundsOf(ev)
+  if (expectedBg.length > 0) {
+    const inOrder = expectedBg.reduce((at, k) => (at < 0 ? at : bgSeen.indexOf(k, at) < 0 ? -1 : bgSeen.indexOf(k, at) + 1), 0) >= 0
+    check(`${P}：場面の背景を、${expectedBg.join(' → ')} の順に出す`, inOrder, bgSeen.join(' → '))
+  }
+  const plates = storyPlatesOf(ev)
+  if (plates.size > 0) {
+    check(`${P}：おはなしの名札だけの話者（${[...plates.keys()].join('・')}）は、名札「${[...plates.values()].join('」「')}」で出す`, [...plates.values()].every((t) => platesSeen.has(t)), [...platesSeen].join('・'))
+    check(`${P}：声だけの話者（${voiceOnlyRoles.join('・')}）の台詞では、人影を出さない`, !voiceWithFigure)
+  }
+  for (const id of storySfxFilesOf(ev)) {
+    const src = sfxManifest[id].src.split('?')[0]
+    // 段階を進めるたびに記録した分も見る（途中でページを読み込み直すと、performance の記録は消えるため）
+    const loaded = () => [...sfxLoaded].some((n) => n.endsWith(src))
+    check(`${P}：おはなしの効果音 ${id}（${src}）を鳴らす`, loaded() || (await waitFor(`performance.getEntriesByType('resource').some((e) => e.name.includes(${JSON.stringify(src)}))`, 5000)), [...sfxLoaded].map((n) => n.split('/').at(-1)).join('・'))
+  }
   const expectedCg = cgOfEvent(ev)
   if (expectedCg.length > 0) {
     check(`${P}：おはなしの一枚絵（${expectedCg.join('・')}）を、画面いっぱいに出す`, expectedCg.every((k) => cgSeen.has(k)) && cgSeen.size === expectedCg.length, [...cgSeen].join('・'))
@@ -578,6 +647,7 @@ async function playEvent(ev, W) {
 for (const [W, H, mobile] of WIDTHS) {
   await viewport(W, H, mobile)
   clearedChapters.clear()
+  sfxLoaded.clear()
   if (FROM === 1) {
     await freshStart()
     await start('はじめから')
