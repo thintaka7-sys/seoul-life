@@ -13,9 +13,13 @@
 // 使い方: node scripts/e2e/playthrough.mjs <URL> [--from 4] [--to 10] [--width 375|1280|both] [--shots] [--order forward|reverse]
 //   --from 1 にすると、はじめから（第1章）遊ぶ。2以上なら、その前の章のイベントを終えたセーブデータから始める。
 //   教材が --from の章にまだなければ、その旨を出して終わる（終了コード 0）。
+//   --save-points <フォルダ>：Antigravity の検証用に、決めた場所（save-points.mjs）に来るたびに、そこまでのセーブデータを
+//   書き出しファイルの形で書く（--from 1・--order forward で。2つの幅なら、最初の幅の分だけ）。QA_PHASE5.md
 
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync } from 'node:fs'
 import { openBrowser, saveAtHome, sleep } from './browser.mjs'
+import { FURNITURE_EXTRA, SAVE_POINTS, writeExport } from './save-points.mjs'
 
 const args = process.argv.slice(3)
 const option = (name, fallback) => {
@@ -31,9 +35,10 @@ const IOS = args.includes('--ios')
 const TO = Number(option('--to', '99'))
 // --order reverse：前提を満たしたイベントが複数あるとき（好きな順のイベント）、ファイルで後のものから遊ぶ（ふだんは forward：ファイルで先のものから）
 const ORDER = option('--order', 'forward')
+const SAVE_POINTS_DIR = option('--save-points', null)
 const WIDTHS = { 375: [[375, 760, true]], 1280: [[1280, 800, false]], both: [[375, 760, true], [1280, 800, false]] }[option('--width', 'both')]
-if (!Number.isInteger(FROM) || FROM < 1 || !Number.isInteger(TO) || TO < FROM || WIDTHS === undefined || !['forward', 'reverse'].includes(ORDER)) {
-  console.error('使い方: node scripts/e2e/playthrough.mjs <URL> [--from 4] [--to 10] [--width 375|1280|both] [--shots] [--order forward|reverse]')
+if (!Number.isInteger(FROM) || FROM < 1 || !Number.isInteger(TO) || TO < FROM || WIDTHS === undefined || !['forward', 'reverse'].includes(ORDER) || (SAVE_POINTS_DIR !== null && (FROM !== 1 || ORDER !== 'forward'))) {
+  console.error('使い方: node scripts/e2e/playthrough.mjs <URL> [--from 4] [--to 10] [--width 375|1280|both] [--shots] [--order forward|reverse] [--save-points <フォルダ>（--from 1 だけ）]')
   process.exit(2)
 }
 
@@ -148,6 +153,43 @@ const chaptersInRange = [...new Set(targets.map((e) => e.chapter))].sort((a, b) 
 
 const b = await openBrowser('playthrough')
 const { evaluate, click, clickChoice, chooseMode, mainText, saved, viewport, shot, freshStart, check, layoutCheck, send } = b
+
+/**
+ * all-clear のレベル・コインで、コートハンガー（furniture_034。第10章で足した中で、レベル・値段がいちばん高い家具）をカタログで買えるか。
+ * 買えなければ、レベル（経験値）とコインだけを足したデータを別に書く（ゲームの中に裏口は作らない。ファイルを作るのはこの e2e）。
+ * 足す量は、まだ持っていないカタログの家具をすべて買えるだけ（いちばん高いレベルの経験値・値段の合計のコイン）
+ */
+async function dumpFurnitureExtra(save) {
+  const thresholds = readJson('game/balance.json').levels.thresholds
+  const levelOf = (xp) => thresholds.filter((t) => xp >= t).length
+  const coatRack = furniture.find((f) => f.id === 'furniture_034')
+  const level = levelOf(save.stats.xp)
+  const canBuy = level >= coatRack.level && save.stats.coins >= coatRack.price
+  console.log(`all-clear：Lv.${level}（経験値 ${save.stats.xp}）・コイン ${save.stats.coins}。コートハンガー（Lv.${coatRack.level}・${coatRack.price}コイン）を${canBuy ? '買える' : '買えない'}`)
+  if (canBuy) return
+  const catalog = furniture.filter((f) => f.price !== null && f.level !== null && save.home.owned[f.id] === undefined)
+  const extra = structuredClone(save)
+  extra.stats.xp = Math.max(save.stats.xp, thresholds[Math.max(...catalog.map((f) => f.level)) - 1])
+  extra.stats.coins = Math.max(save.stats.coins, catalog.reduce((sum, f) => sum + f.price, 0))
+  const path = writeExport(SAVE_POINTS_DIR, FURNITURE_EXTRA.file, extra)
+  console.log(`セーブデータを書き出した：${path}（${FURNITURE_EXTRA.ja}。Lv.${level} → Lv.${levelOf(extra.stats.xp)}（経験値 ${save.stats.xp} → ${extra.stats.xp}）・コイン ${save.stats.coins} → ${extra.stats.coins}）`)
+}
+
+// ---------- Antigravity の検証用のセーブデータ（--save-points。save-points.mjs・QA_PHASE5.md） ----------
+const savePointsDone = new Set()
+let savePointsWidth = null
+if (SAVE_POINTS_DIR !== null) mkdirSync(SAVE_POINTS_DIR, { recursive: true })
+/** その場所のセーブデータを書き出す（最初の幅の分だけ・1回だけ） */
+async function dumpSavePoint(point, W, save) {
+  if (SAVE_POINTS_DIR === null || point === undefined || savePointsDone.has(point.file)) return
+  if (savePointsWidth !== null && savePointsWidth !== W) return
+  savePointsWidth = W
+  savePointsDone.add(point.file)
+  const path = writeExport(SAVE_POINTS_DIR, point.file, save ?? (await saved()))
+  console.log(`セーブデータを書き出した：${path}（${point.ja}）`)
+}
+const savePointBefore = (id) => SAVE_POINTS.find((p) => p.before === id)
+const savePointAt = (id, step) => SAVE_POINTS.find((p) => p.at?.event === id && p.at.step === step)
 // 読み込んだ音のファイルは performance の resource の記録で確かめる。記録はふつう 250 件までで、第1章から通すと途中であふれて、
 // あとから読み込んだ音（BGM・効果音）が記録に残らなくなるので、多めにしておく
 await send('Page.addScriptToEvaluateOnNewDocument', { source: 'performance.setResourceTimingBufferSize(100000)' })
@@ -582,6 +624,7 @@ async function playEvent(ev, W) {
       continue
     }
     const step = ev.steps[a.step]
+    await dumpSavePoint(savePointAt(ev.id, a.step), W)
     if (await has('.draft-badge')) draft = true
     // 段階の種類ごとに1回、画面の作りを確かめる（その段階の画面が出てから）
     const ready = {
@@ -748,6 +791,7 @@ for (const [W, H, mobile] of WIDTHS) {
         check(`${W}：次に遊べるイベントがある（前提 requires を満たすもの）`, false, targets.filter((e) => !completed.has(e.id)).map((e) => `${e.id}←${e.requires.join('+')}`).join(' '))
         break
       }
+      await dumpSavePoint(savePointBefore(ev.id), W)
       const P = `${W} ${ev.id}（第${ev.chapter}章）`
       await goTo(ev.location, P, W)
       await checkLocationBgm(ev.location, W, P)
@@ -788,6 +832,8 @@ for (const [W, H, mobile] of WIDTHS) {
   check(`${W}：章の終わりの画面が、章の数（${withEnd.length}）だけ出た`, withEnd.every((c) => clearedChapters.has(c)), [...clearedChapters].join(','))
   check(`${W}：経験値が増えた`, final.stats.xp > xp0, `${xp0} → ${final.stats.xp}`)
   if (events.every((e) => done.has(e.id))) {
+    await dumpSavePoint(SAVE_POINTS.find((p) => p.end === true), W, final)
+    if (SAVE_POINTS_DIR !== null && savePointsWidth === W) await dumpFurnitureExtra(final)
     // すべてのイベントを終えたときの HUD の言葉（GAME_SPEC v2.20）
     check(`${W}：すべて終えたら、HUD の目標が「${ALL_DONE_TEXT}」`, (await hudText()) === ALL_DONE_TEXT, (await hudText()) ?? 'なし')
     await shot(`${W}-hud-done`)

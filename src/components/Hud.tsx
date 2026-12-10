@@ -47,7 +47,7 @@ export function Hud() {
           <span className="hud__label">目標</span>
           {objective.lead}
           {/* 「（残り4）」が「（残／り4）」と折れないように、まとめて折り返す（区切り7 のあとの直し） */}
-          <span className="hud__nowrap">{objective.rest}</span>
+          <span className="nowrap">{objective.rest}</span>
         </p>
       ) : objective !== null ? (
         <p className="hud__objective">

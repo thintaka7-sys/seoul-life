@@ -1,0 +1,1048 @@
+{
+  "format": "seoul-life-export",
+  "exportVersion": 1,
+  "exportedAt": "2026-12-10T14:58:58.792Z",
+  "save": {
+    "version": 8,
+    "createdAt": "2026-12-10T14:56:57.485Z",
+    "updatedAt": "2026-12-10T14:58:58.420Z",
+    "progress": {
+      "currentLocationId": "home",
+      "completedEvents": [
+        "event_004",
+        "event_005",
+        "event_001",
+        "event_006",
+        "event_007",
+        "event_008",
+        "event_009",
+        "event_002",
+        "event_010",
+        "event_011"
+      ],
+      "activeEvent": null,
+      "storiesSeen": {
+        "story_001": {
+          "seenAt": "2026-12-10T14:57:03.438Z"
+        },
+        "story_002": {
+          "seenAt": "2026-12-10T14:57:10.711Z"
+        },
+        "story_003": {
+          "seenAt": "2026-12-10T14:57:19.359Z"
+        },
+        "story_004": {
+          "seenAt": "2026-12-10T14:57:42.913Z"
+        },
+        "story_005": {
+          "seenAt": "2026-12-10T14:57:48.099Z"
+        },
+        "story_006": {
+          "seenAt": "2026-12-10T14:58:08.802Z"
+        },
+        "story_007": {
+          "seenAt": "2026-12-10T14:58:14.980Z"
+        },
+        "story_008": {
+          "seenAt": "2026-12-10T14:58:44.678Z"
+        },
+        "story_009": {
+          "seenAt": "2026-12-10T14:58:56.798Z"
+        }
+      },
+      "booksRead": {},
+      "notices": []
+    },
+    "learning": {
+      "words": {
+        "vocab_027": {
+          "learnedAt": "2026-12-10T14:57:13.117Z",
+          "chapter": 1
+        },
+        "vocab_028": {
+          "learnedAt": "2026-12-10T14:57:13.117Z",
+          "chapter": 1
+        },
+        "vocab_029": {
+          "learnedAt": "2026-12-10T14:57:13.117Z",
+          "chapter": 1
+        },
+        "vocab_030": {
+          "learnedAt": "2026-12-10T14:57:19.776Z",
+          "chapter": 1
+        },
+        "vocab_001": {
+          "learnedAt": "2026-12-10T14:57:25.860Z",
+          "chapter": 1
+        },
+        "vocab_004": {
+          "learnedAt": "2026-12-10T14:57:25.860Z",
+          "chapter": 1
+        },
+        "vocab_005": {
+          "learnedAt": "2026-12-10T14:57:25.860Z",
+          "chapter": 1
+        },
+        "vocab_006": {
+          "learnedAt": "2026-12-10T14:57:25.860Z",
+          "chapter": 1
+        },
+        "vocab_009": {
+          "learnedAt": "2026-12-10T14:57:25.860Z",
+          "chapter": 1
+        },
+        "vocab_002": {
+          "learnedAt": "2026-12-10T14:57:32.022Z",
+          "chapter": 1
+        },
+        "vocab_003": {
+          "learnedAt": "2026-12-10T14:57:32.022Z",
+          "chapter": 1
+        },
+        "vocab_007": {
+          "learnedAt": "2026-12-10T14:57:32.022Z",
+          "chapter": 1
+        },
+        "vocab_008": {
+          "learnedAt": "2026-12-10T14:57:32.022Z",
+          "chapter": 1
+        },
+        "vocab_024": {
+          "learnedAt": "2026-12-10T14:57:32.022Z",
+          "chapter": 1
+        },
+        "vocab_031": {
+          "learnedAt": "2026-12-10T14:57:53.044Z",
+          "chapter": 2
+        },
+        "vocab_032": {
+          "learnedAt": "2026-12-10T14:57:53.044Z",
+          "chapter": 2
+        },
+        "vocab_033": {
+          "learnedAt": "2026-12-10T14:57:53.044Z",
+          "chapter": 2
+        },
+        "vocab_034": {
+          "learnedAt": "2026-12-10T14:57:53.044Z",
+          "chapter": 2
+        },
+        "vocab_035": {
+          "learnedAt": "2026-12-10T14:57:53.044Z",
+          "chapter": 2
+        },
+        "vocab_036": {
+          "learnedAt": "2026-12-10T14:57:53.044Z",
+          "chapter": 2
+        },
+        "vocab_042": {
+          "learnedAt": "2026-12-10T14:57:53.044Z",
+          "chapter": 2
+        },
+        "vocab_043": {
+          "learnedAt": "2026-12-10T14:57:53.044Z",
+          "chapter": 2
+        },
+        "vocab_037": {
+          "learnedAt": "2026-12-10T14:57:58.582Z",
+          "chapter": 2
+        },
+        "vocab_038": {
+          "learnedAt": "2026-12-10T14:57:58.582Z",
+          "chapter": 2
+        },
+        "vocab_039": {
+          "learnedAt": "2026-12-10T14:57:58.582Z",
+          "chapter": 2
+        },
+        "vocab_040": {
+          "learnedAt": "2026-12-10T14:57:58.582Z",
+          "chapter": 2
+        },
+        "vocab_041": {
+          "learnedAt": "2026-12-10T14:57:58.582Z",
+          "chapter": 2
+        },
+        "vocab_049": {
+          "learnedAt": "2026-12-10T14:57:58.582Z",
+          "chapter": 2
+        },
+        "vocab_010": {
+          "learnedAt": "2026-12-10T14:58:20.519Z",
+          "chapter": 3
+        },
+        "vocab_023": {
+          "learnedAt": "2026-12-10T14:58:20.519Z",
+          "chapter": 3
+        },
+        "vocab_012": {
+          "learnedAt": "2026-12-10T14:58:20.519Z",
+          "chapter": 3
+        },
+        "vocab_013": {
+          "learnedAt": "2026-12-10T14:58:20.519Z",
+          "chapter": 3
+        },
+        "vocab_014": {
+          "learnedAt": "2026-12-10T14:58:20.519Z",
+          "chapter": 3
+        },
+        "vocab_015": {
+          "learnedAt": "2026-12-10T14:58:20.519Z",
+          "chapter": 3
+        },
+        "vocab_016": {
+          "learnedAt": "2026-12-10T14:58:20.519Z",
+          "chapter": 3
+        },
+        "vocab_017": {
+          "learnedAt": "2026-12-10T14:58:25.288Z",
+          "chapter": 3
+        },
+        "vocab_019": {
+          "learnedAt": "2026-12-10T14:58:25.288Z",
+          "chapter": 3
+        },
+        "vocab_020": {
+          "learnedAt": "2026-12-10T14:58:25.288Z",
+          "chapter": 3
+        },
+        "vocab_022": {
+          "learnedAt": "2026-12-10T14:58:25.288Z",
+          "chapter": 3
+        },
+        "vocab_025": {
+          "learnedAt": "2026-12-10T14:58:25.288Z",
+          "chapter": 3
+        },
+        "vocab_026": {
+          "learnedAt": "2026-12-10T14:58:25.288Z",
+          "chapter": 3
+        },
+        "vocab_011": {
+          "learnedAt": "2026-12-10T14:58:29.475Z",
+          "chapter": 3
+        },
+        "vocab_050": {
+          "learnedAt": "2026-12-10T14:58:35.894Z",
+          "chapter": 3
+        },
+        "vocab_051": {
+          "learnedAt": "2026-12-10T14:58:35.894Z",
+          "chapter": 3
+        },
+        "vocab_052": {
+          "learnedAt": "2026-12-10T14:58:35.894Z",
+          "chapter": 3
+        },
+        "vocab_053": {
+          "learnedAt": "2026-12-10T14:58:35.894Z",
+          "chapter": 3
+        },
+        "vocab_054": {
+          "learnedAt": "2026-12-10T14:58:35.894Z",
+          "chapter": 3
+        },
+        "vocab_055": {
+          "learnedAt": "2026-12-10T14:58:35.894Z",
+          "chapter": 3
+        },
+        "vocab_062": {
+          "learnedAt": "2026-12-10T14:58:35.894Z",
+          "chapter": 3
+        },
+        "vocab_056": {
+          "learnedAt": "2026-12-10T14:58:46.525Z",
+          "chapter": 3
+        },
+        "vocab_057": {
+          "learnedAt": "2026-12-10T14:58:46.525Z",
+          "chapter": 3
+        },
+        "vocab_058": {
+          "learnedAt": "2026-12-10T14:58:46.525Z",
+          "chapter": 3
+        },
+        "vocab_059": {
+          "learnedAt": "2026-12-10T14:58:46.525Z",
+          "chapter": 3
+        },
+        "vocab_060": {
+          "learnedAt": "2026-12-10T14:58:46.525Z",
+          "chapter": 3
+        },
+        "vocab_061": {
+          "learnedAt": "2026-12-10T14:58:46.525Z",
+          "chapter": 3
+        },
+        "vocab_018": {
+          "learnedAt": "2026-12-10T14:58:46.525Z",
+          "chapter": 3
+        },
+        "vocab_021": {
+          "learnedAt": "2026-12-10T14:58:46.525Z",
+          "chapter": 3
+        },
+        "vocab_063": {
+          "learnedAt": "2026-12-10T14:58:46.525Z",
+          "chapter": 3
+        }
+      },
+      "grammar": {
+        "grammar_001": {
+          "learnedAt": "2026-12-10T14:57:32.022Z",
+          "chapter": 1
+        },
+        "grammar_004": {
+          "learnedAt": "2026-12-10T14:57:53.044Z",
+          "chapter": 2
+        },
+        "grammar_005": {
+          "learnedAt": "2026-12-10T14:57:53.044Z",
+          "chapter": 2
+        },
+        "grammar_006": {
+          "learnedAt": "2026-12-10T14:57:58.582Z",
+          "chapter": 2
+        },
+        "grammar_002": {
+          "learnedAt": "2026-12-10T14:58:25.288Z",
+          "chapter": 3
+        },
+        "grammar_003": {
+          "learnedAt": "2026-12-10T14:58:25.288Z",
+          "chapter": 3
+        }
+      },
+      "conversations": {
+        "home_005#0": {
+          "choice": true,
+          "write": false
+        },
+        "home_006#0": {
+          "choice": true,
+          "write": false
+        },
+        "home_006#1": {
+          "choice": true,
+          "write": false
+        },
+        "home_007#0": {
+          "choice": true,
+          "write": false
+        },
+        "home_007#1": {
+          "choice": true,
+          "write": false
+        },
+        "home_008#1": {
+          "choice": true,
+          "write": false
+        },
+        "home_008#2": {
+          "choice": true,
+          "write": false
+        },
+        "cafe_008#0": {
+          "choice": true,
+          "write": false
+        },
+        "cafe_009#0": {
+          "choice": true,
+          "write": false
+        },
+        "cafe_009#1": {
+          "choice": true,
+          "write": false
+        },
+        "cafe_010#0": {
+          "choice": true,
+          "write": false
+        },
+        "cafe_010#1": {
+          "choice": true,
+          "write": false
+        }
+      },
+      "hangul": {},
+      "listening": {
+        "sentence:listen_011": {
+          "correctAt": "2026-12-10T14:58:51.060Z"
+        },
+        "sentence:listen_012": {
+          "correctAt": "2026-12-10T14:58:51.351Z"
+        },
+        "sentence:listen_013": {
+          "correctAt": "2026-12-10T14:58:51.613Z"
+        }
+      },
+      "review": {
+        "word:vocab_027": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_028": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_029": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_030": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_001": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_004": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_005": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_006": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_009": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "turn:home_005#0": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_002": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_003": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_007": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_008": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_024": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "grammar:grammar_001": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "turn:home_006#0": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "turn:home_006#1": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_031": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_032": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_033": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_034": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_035": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_036": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_042": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_043": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "grammar:grammar_004": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "grammar:grammar_005": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "form:vocab_031#전": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "form:vocab_043#반가워요": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "turn:home_007#0": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "turn:home_007#1": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_037": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_038": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_039": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_040": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_041": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_049": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "grammar:grammar_006": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "form:vocab_041#뭐예요": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "turn:home_008#1": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "turn:home_008#2": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_010": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_023": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_012": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_013": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_014": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_015": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_016": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "turn:cafe_008#0": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_017": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_019": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_020": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_022": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_025": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_026": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "grammar:grammar_002": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "grammar:grammar_003": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "turn:cafe_009#0": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "turn:cafe_009#1": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_011": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "turn:cafe_010#0": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "turn:cafe_010#1": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_050": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_051": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_052": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_053": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_054": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_055": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_062": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "form:vocab_062#따뜻한": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "form:vocab_062#따뜻해요": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_056": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_057": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_058": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_059": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_060": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_061": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_018": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_021": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "word:vocab_063": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "form:vocab_063#맛있어요": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        },
+        "form:vocab_063#맛있었어요": {
+          "stage": 0,
+          "due": "2026-12-11",
+          "correct": 0,
+          "wrong": 0,
+          "lastAt": null
+        }
+      },
+      "drills": {},
+      "tests": {},
+      "seen": {},
+      "readings": {
+        "reading_001#0": {
+          "correctAt": "2026-12-10T14:58:38.480Z"
+        },
+        "reading_001#1": {
+          "correctAt": "2026-12-10T14:58:39.111Z"
+        },
+        "reading_001#2": {
+          "correctAt": "2026-12-10T14:58:39.793Z"
+        },
+        "reading_001#3": {
+          "correctAt": "2026-12-10T14:58:40.444Z"
+        }
+      },
+      "orders": {
+        "order_001": {
+          "firstAt": "2026-12-10T14:58:48.756Z",
+          "items": [
+            "americano"
+          ]
+        }
+      },
+      "forms": {}
+    },
+    "stats": {
+      "xp": 480,
+      "coins": 600,
+      "levelShown": 4
+    },
+    "achievements": {
+      "achievement_001": {
+        "at": "2026-12-10T14:57:25.860Z"
+      },
+      "achievement_005": {
+        "at": "2026-12-10T14:57:44.482Z"
+      },
+      "achievement_019": {
+        "at": "2026-12-10T14:57:48.099Z"
+      },
+      "achievement_002": {
+        "at": "2026-12-10T14:57:53.044Z"
+      },
+      "achievement_006": {
+        "at": "2026-12-10T14:58:10.358Z"
+      },
+      "achievement_016": {
+        "at": "2026-12-10T14:58:40.444Z"
+      },
+      "achievement_003": {
+        "at": "2026-12-10T14:58:46.525Z"
+      },
+      "achievement_017": {
+        "at": "2026-12-10T14:58:48.756Z"
+      },
+      "achievement_007": {
+        "at": "2026-12-10T14:58:58.420Z"
+      }
+    },
+    "home": {
+      "owned": {},
+      "placement": {}
+    },
+    "daily": {
+      "stamps": [
+        "2026-12-10"
+      ],
+      "rewards": {}
+    }
+  },
+  "settings": {
+    "version": 7,
+    "furigana": "recommended",
+    "translation": "always",
+    "speechRate": "normal",
+    "textSpeed": "normal",
+    "soundEffects": true,
+    "effects": "normal",
+    "voiceInput": true,
+    "voiceInputNoticeSeen": false,
+    "bgm": true,
+    "bgmVolume": 60,
+    "sfxVolume": 80
+  }
+}

@@ -111,7 +111,10 @@ export function LocationPage({ locationId }: { locationId: string }) {
 
         {locationId === 'home' && (
           <>
-            <Button onClick={() => dispatch({ type: 'openStudy' })}>勉強する（復習・練習・ハングル）</Button>
+            <Button onClick={() => dispatch({ type: 'openStudy' })}>
+              {/* 幅320 で「ハング／ル）」と語の途中で折れないよう、かっこの所はまとめて折り返す（HUD の「（残りn）」と同じ） */}
+              勉強する<span className="nowrap">（復習・練習・ハングル）</span>
+            </Button>
             {save !== null && isMovedIn(save.progress, content.balance.room) && <Button onClick={() => dispatch({ type: 'openRoom' })}>部屋を飾る（家具）</Button>}
             <Button onClick={() => dispatch({ type: 'openDictionary' })}>図鑑を見る</Button>
             <Button onClick={() => dispatch({ type: 'openStamps' })}>スタンプカード</Button>
