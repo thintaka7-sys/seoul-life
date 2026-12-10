@@ -20,7 +20,7 @@
 | 画面に出しているバージョン | 「開発版（Phase 5）」（`src/app/gameInfo.ts` の `BUILD_LABEL`。**Phase ごとに変える。忘れると不具合として報告される**（BUG-006）） |
 | 仕様書 | GAME_SPEC.md **v2.20**（2026-12-10。第10章、好きな順に訪ねるイベント、施設ポジャンマチャ、全部を終えたときの目標の言葉。どれもゲームに入れた） |
 | 単体テスト | 65ファイル・991件（すべて成功。2026-12-11） |
-| ブラウザでの確認 | `scripts/e2e/` の12本（3章）。2026-12-11（区切り8）の結果：chapters 297・phase2 91・phase3 114・phase25 253・phase26 108・phase4 196・screens 69・silent-mode 48・old-saves 23・qa-saves 37・playthrough（2つの幅）--from 1 で 1334・--from 10 で 270・--from 10 --order reverse で 274・pwa-update 18（前の版 dc8c55b から）、すべて成功。手元の preview で全部を1本ずつ流して約48分（--from 1 が約17分）。公開URLでも流す。phase25・phase26 は出る問題の形が毎回変わるので件数が少し動く。各スクリプトの件数は `scripts/e2e/README.md` |
+| ブラウザでの確認 | `scripts/e2e/` の12本（3章）。2026-12-11（区切り8）の結果：chapters 297・phase2 91・phase3 114・phase25 253・phase26 108・phase4 196・screens 69・silent-mode 48・old-saves 23・qa-saves 37・playthrough（2つの幅）--from 1 で 1334・--from 10 で 270・--from 10 --order reverse で 274・pwa-update 18（前の版 dc8c55b から）、すべて成功。手元の preview で全部を1本ずつ流して約48分（--from 1 が約17分）。公開URL（d03214f）でも pwa-update 以外の13本を流し、同じ件数ですべて成功（約43分）。phase25・phase26 は出る問題の形が毎回変わるので件数が少し動く。各スクリプトの件数は `scripts/e2e/README.md` |
 | QA_REPORT.md | BUG-001〜010 すべて再検証OK。Phase 4 は Antigravity の検証（2026-11-26）で合格・不具合なし。Phase 5 の検証はまだ（区切り8） |
 | セーブデータ | **v8**（`seoul-life:save`。v7 に、読んだ絵本の記録 `progress.booksRead` を追加（Phase 5 の第6章）。`src/storage/saveData.ts` の `SaveDataV8`）。設定は **v7**（`seoul-life:settings`。v7 で最後に書き出した日時 `lastExportAt`）。Phase 5 で形式を変えたのは v8 の1回だけ |
 
