@@ -158,6 +158,13 @@ describe('教材の件数（第10章まで）', () => {
     for (const id of ['market_005', 'market_006']) expect(content.conversations.find((c) => c.id === id)?.location, id).toBe('market')
     expect(find('event_043')?.requires).toEqual(['event_042'])
   })
+
+  it('スジンへの訪問 event_040 は、第6章 event_021 と同じく玄関（entrance）で話し、会話のあとで部屋（home）に戻る（区切り7 のあとの直し）', () => {
+    const steps = content.events.find((e) => e.id === 'event_040')?.steps ?? []
+    const talk = steps.findIndex((s) => s.type === 'conversation' && s.id === 'home_010')
+    expect(steps[talk - 1]).toEqual({ type: 'background', id: 'entrance' })
+    expect(steps[talk + 1]).toEqual({ type: 'background', id: 'home' })
+  })
 })
 
 describe('家具と部屋（Phase 4 区切り3）', () => {
@@ -406,10 +413,10 @@ describe('施設の画面に立つ人（区切り4 のあとの直し）', () =>
       event_034: 'friend',
       // 薬局の薬剤師（2026-12-09 に名前と立ち絵を付けた）
       event_035: 'pharmacist',
-      // 第10章：好きな順の訪問（それぞれの施設の人）。スジンへの訪問は自宅の部屋で話す
+      // 第10章：好きな順の訪問（それぞれの施設の人）。スジンへの訪問 event_040 は event_021 と同じく玄関で話すので、部屋に立たない（区切り7 のあとの直し）
       event_038: 'cafe_staff',
       event_039: 'store_clerk',
-      event_040: 'neighbor',
+      event_040: null,
       event_041: 'market_vendor',
       // お祝いは最初に背景をポジャンマチャに切り替えるので、会話の相手（ハナ）ではなく市場のおかみ
       event_042: 'market_vendor',

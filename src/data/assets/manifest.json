@@ -1588,23 +1588,23 @@
         "h": 51.1628
       },
       "itemBox": {
-        "x": 0.7813,
-        "y": 48.4375,
-        "w": 32.8776,
-        "h": 48.6555
+        "x": 1.9531,
+        "y": 48.5102,
+        "w": 31.5104,
+        "h": 48.5465
       },
       "item": {
-        "src": "assets/room/coat_rack.webp?v=11fd4337b7",
+        "src": "assets/room/coat_rack.webp?v=1c903ac3c5",
         "width": 405,
         "height": 990
       },
       "shadow": {
-        "src": "assets/room/coat_rack_shadow.webp?v=e93076f4b3",
+        "src": "assets/room/coat_rack_shadow.webp?v=08188fc0d0",
         "width": 405,
         "height": 990
       },
       "glow": {
-        "src": "assets/room/coat_rack_glow.webp?v=176c159fe1",
+        "src": "assets/room/coat_rack_glow.webp?v=abea37ab43",
         "width": 405,
         "height": 990
       }

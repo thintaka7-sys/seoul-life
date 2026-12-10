@@ -74,8 +74,8 @@ describe('好きな順に訪ねるイベント（第10章。GAME_SPEC v2.20）',
   })
 
   it('HUD の目標：2つ以上なら「好きな順に：…（残りn）」、1つならそのイベントの目標、全部終えたら「ソウルでの1か月をクリアしました！…」', () => {
-    expect(hudObjective(free, done(), place)).toEqual({ kind: 'anyOrder', text: '好きな順に：カフェ・コンビニ・自宅・市場（残り4）' })
-    expect(hudObjective(free, done('event_041', 'event_038'), place)).toEqual({ kind: 'anyOrder', text: '好きな順に：コンビニ・自宅（残り2）' })
+    expect(hudObjective(free, done(), place)).toEqual({ kind: 'anyOrder', text: '好きな順に：カフェ・コンビニ・自宅・市場（残り4）', lead: '好きな順に：カフェ・コンビニ・自宅・市場', rest: '（残り4）' })
+    expect(hudObjective(free, done('event_041', 'event_038'), place)).toEqual({ kind: 'anyOrder', text: '好きな順に：コンビニ・自宅（残り2）', lead: '好きな順に：コンビニ・自宅', rest: '（残り2）' })
     expect(hudObjective(free, done('event_038', 'event_039', 'event_040'), place)).toMatchObject({ kind: 'event', event: { id: 'event_041' }, placeJa: '市場' })
     const all = withProgress({ completedEvents: free.map((e) => e.id) }).progress
     expect(hudObjective(free, all, place)).toEqual({ kind: 'done', text: ALL_DONE_TEXT })

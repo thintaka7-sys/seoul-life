@@ -12,8 +12,11 @@ export const ALL_DONE_TEXT = 'ソウルでの1か月をクリアしました！�
 export type Objective =
   /** 始められるイベントが1つ（途中のイベントを含む）：そのイベントの目標と場所 */
   | { kind: 'event'; event: GameEvent; placeJa: string | undefined }
-  /** 始められるイベントが2つ以上：「好きな順に：カフェ・コンビニ（残り2）」 */
-  | { kind: 'anyOrder'; text: string }
+  /**
+   * 始められるイベントが2つ以上：「好きな順に：カフェ・コンビニ（残り2）」。
+   * 画面では rest（「（残り2）」）を行の途中で折らないため、lead と rest にも分けて持つ（text = lead + rest）
+   */
+  | { kind: 'anyOrder'; text: string; lead: string; rest: string }
   /** すべて終えた */
   | { kind: 'done'; text: string }
 
@@ -24,7 +27,9 @@ export function hudObjective(events: readonly GameEvent[], progress: Progress, p
   if (available.length >= 2) {
     // 場所の並びはイベントのファイルの順（区切り7 の Q2 の A）
     const places = [...new Set(available.map((e) => placeName(e.location) ?? e.location))]
-    return { kind: 'anyOrder', text: `好きな順に：${places.join('・')}（残り${available.length}）` }
+    const lead = `好きな順に：${places.join('・')}`
+    const rest = `（残り${available.length}）`
+    return { kind: 'anyOrder', text: lead + rest, lead, rest }
   }
   if (first !== undefined) return { kind: 'event', event: first, placeJa: placeName(first.location) }
   return allEventsCompleted(events, progress) ? { kind: 'done', text: ALL_DONE_TEXT } : null

@@ -466,6 +466,10 @@ rt {
   color: var(--color-muted);
 }
 
+.hud__nowrap {
+  white-space: nowrap;
+}
+
 /* 下に出すとキーボードや画面下のボタンに重なるため、上に出す */
 .toast-area {
   position: fixed;
