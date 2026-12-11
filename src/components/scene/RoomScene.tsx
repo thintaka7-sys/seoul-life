@@ -90,7 +90,9 @@ export function RoomScene({ image, placed, imageClassName, slots, selected = nul
       <img className={`room__bg${imageClassName === undefined ? '' : ` ${imageClassName}`}`} src={src} alt="" decoding="async" />
       {placed.map((p) => {
         const cut = roomFurnitureImage(p.item.image)
-        return cut === undefined ? <Placeholder key={p.slot.id} {...p} roomAspect={roomAspect} /> : <CutPiece key={p.slot.id} {...p} cut={cut} />
+        // 家具を替えたら絵を作り直す（同じ img の src だけを替えると、新しい絵が届くまで前の絵が新しい枠に引き伸ばされて見える）
+        const key = `${p.slot.id}:${p.item.id}`
+        return cut === undefined ? <Placeholder key={key} {...p} roomAspect={roomAspect} /> : <CutPiece key={key} {...p} cut={cut} />
       })}
       {slots?.map((s, i) => {
         const area = slotArea(s, roomAspect)

@@ -16,6 +16,11 @@ const BROWSER_CANDIDATES = [
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
+/** CDP の命令の返事を待つ時間の上限（BUG-013）。evaluate はページの中で待つ式があるので長め */
+const SEND_TIMEOUT_MS = 30_000
+const EVALUATE_TIMEOUT_MS = 90_000
+const LOAD_TIMEOUT_MS = 60_000
+
 /** 設定を「文字送りなし」にして、操作を速く・確実にする（文字送りの確認をするときは使わない） */
 export const FAST_SETTINGS = {
   version: 7,
@@ -132,25 +137,62 @@ export async function openBrowser(name) {
   if (!target) throw new Error(`ブラウザに接続できません port=${port}`)
 
   const ws = new WebSocket(target.webSocketDebuggerUrl)
-  await new Promise((r) => ws.addEventListener('open', r))
+  await new Promise((resolve, reject) => {
+    ws.addEventListener('open', resolve)
+    ws.addEventListener('error', () => reject(new Error(`ブラウザとの接続（CDP）を開けません port=${port}`)))
+  })
   let nextId = 0
+  /** 返事を待っている命令。id → { resolve, reject, method, timer } */
   const pending = new Map()
   const listeners = []
+  /** 接続が切れた理由（切れたあとの命令は、すぐにこの理由でエラーにする） */
+  let closedReason = null
   ws.addEventListener('message', (ev) => {
     const msg = JSON.parse(ev.data)
     if (msg.id !== undefined) {
       const p = pending.get(msg.id)
+      if (p === undefined) return
       pending.delete(msg.id)
-      if (msg.error) p.reject(new Error(JSON.stringify(msg.error)))
+      clearTimeout(p.timer)
+      if (msg.error) p.reject(new Error(`${p.method}: ${JSON.stringify(msg.error)}`))
       else p.resolve(msg.result)
     } else for (const l of listeners) l(msg)
   })
-  const send = (method, params = {}) =>
-    new Promise((resolve, reject) => {
+  // 接続が切れたら、待っている命令をまとめてエラーにする（BUG-013。待ったままだと Node が「unsettled top-level await」で終了コード13になり、理由も場所も出ない）
+  const failAll = (reason) => {
+    if (closedReason !== null) return
+    closedReason = reason
+    for (const [id, p] of pending) {
+      pending.delete(id)
+      clearTimeout(p.timer)
+      p.reject(p.withCallSite(`ブラウザとの接続（CDP）が切れました（${reason}）。待っていた命令: ${p.method}`))
+    }
+  }
+  ws.addEventListener('close', (ev) => failAll(`close code=${ev.code}${ev.reason ? ' ' + ev.reason : ''}`))
+  // error のすぐあとに close が来るので、閉じたときのコードを理由に出せるよう少し待つ
+  ws.addEventListener('error', () => setTimeout(() => failAll('error'), 200))
+  /**
+   * CDP の命令を送り、返事を待つ。timeoutMs を過ぎても返事がなければエラーにする（BUG-013）。
+   * エラーには、命令を呼んだスクリプトの場所（スタック）を付ける
+   */
+  const send = (method, params = {}, timeoutMs = SEND_TIMEOUT_MS) => {
+    const callSite = new Error()
+    const withCallSite = (message) => {
+      const e = new Error(message)
+      e.stack = `Error: ${message}\n${callSite.stack.split('\n').slice(2).join('\n')}`
+      return e
+    }
+    if (closedReason !== null) return Promise.reject(withCallSite(`ブラウザとの接続（CDP）が切れています（${closedReason}）。送れなかった命令: ${method}`))
+    return new Promise((resolve, reject) => {
       const id = ++nextId
-      pending.set(id, { resolve, reject })
+      const timer = setTimeout(() => {
+        pending.delete(id)
+        reject(withCallSite(`ブラウザ（CDP）から ${timeoutMs / 1000}秒たっても返事がありません。命令: ${method}`))
+      }, timeoutMs)
+      pending.set(id, { resolve, reject, method, timer, withCallSite })
       ws.send(JSON.stringify({ id, method, params }))
     })
+  }
 
   // コンソールのエラー・警告、通信の失敗、ダイアログを記録する
   const problems = []
@@ -160,7 +202,7 @@ export async function openBrowser(name) {
     if (m.method === 'Log.entryAdded' && m.params.entry.level === 'error') problems.push(`log: ${m.params.entry.text} ${m.params.entry.url ?? ''}`)
     if (m.method === 'Network.loadingFailed' && !m.params.canceled) problems.push(`network failed: ${m.params.errorText}`)
     if (m.method === 'Network.responseReceived' && m.params.response.status >= 400) problems.push(`HTTP ${m.params.response.status}: ${m.params.response.url}`)
-    if (m.method === 'Page.javascriptDialogOpening') void send('Page.handleJavaScriptDialog', { accept: true })
+    if (m.method === 'Page.javascriptDialogOpening') send('Page.handleJavaScriptDialog', { accept: true }).catch(() => {})
   })
   await send('Page.enable')
   await send('Runtime.enable')
@@ -168,14 +210,22 @@ export async function openBrowser(name) {
   await send('Network.enable')
 
   const evaluate = async (expression) => {
-    const r = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })
+    // ページの中で待つ式（phase4 の Service Worker の60秒など）があるので、ほかの命令より長く待つ
+    const r = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }, EVALUATE_TIMEOUT_MS)
     if (r.exceptionDetails) throw new Error(`evaluate: ${r.exceptionDetails.exception?.description ?? r.exceptionDetails.text}`)
     return r.result.value
   }
   async function load(u = url) {
     const loaded = new Promise((r) => listeners.push((m) => m.method === 'Page.loadEventFired' && r()))
     await send('Page.navigate', { url: u })
-    await loaded
+    const callSite = new Error(`ページの読み込みが ${LOAD_TIMEOUT_MS / 1000}秒で終わりません: ${u}`)
+    let timer
+    await Promise.race([
+      loaded,
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(callSite), LOAD_TIMEOUT_MS)
+      }),
+    ]).finally(() => clearTimeout(timer))
     await sleep(500)
   }
   const reload = () => load(url)
@@ -300,10 +350,14 @@ export async function openBrowser(name) {
     process.exit(passed === results.length && problems.length === 0 ? 0 : 1)
   }
 
+  /** CDP のイベント（Network.requestWillBeSent など）を受け取る関数を足す */
+  const onEvent = (fn) => listeners.push(fn)
+
   return {
     url,
     outDir,
     send,
+    onEvent,
     evaluate,
     load,
     reload,

@@ -19,9 +19,9 @@
 | 最新のコミット | `git log -1` で確認。Phase 5 の主なコミットは1章の表 |
 | 画面に出しているバージョン | 「開発版（Phase 5）」（`src/app/gameInfo.ts` の `BUILD_LABEL`。**Phase ごとに変える。忘れると不具合として報告される**（BUG-006）） |
 | 仕様書 | GAME_SPEC.md **v2.20**（2026-12-10。第10章、好きな順に訪ねるイベント、施設ポジャンマチャ、全部を終えたときの目標の言葉。どれもゲームに入れた） |
-| 単体テスト | 65ファイル・991件（すべて成功。2026-12-11） |
-| ブラウザでの確認 | `scripts/e2e/` の12本（3章）。2026-12-11（区切り8）の結果：chapters 297・phase2 91・phase3 114・phase25 253・phase26 108・phase4 196・screens 69・silent-mode 48・old-saves 23・qa-saves 37・playthrough（2つの幅）--from 1 で 1334・--from 10 で 270・--from 10 --order reverse で 274・pwa-update 18（前の版 dc8c55b から）、すべて成功。手元の preview で全部を1本ずつ流して約48分（--from 1 が約17分）。公開URL（d03214f）でも pwa-update 以外の13本を流し、同じ件数ですべて成功（約43分）。phase25・phase26 は出る問題の形が毎回変わるので件数が少し動く。各スクリプトの件数は `scripts/e2e/README.md` |
-| QA_REPORT.md | BUG-001〜010 すべて再検証OK。Phase 4 は Antigravity の検証（2026-11-26）で合格・不具合なし。Phase 5 の検証はまだ（区切り8） |
+| 単体テスト | 66ファイル・1004件（すべて成功。2026-12-11、検証のあとの直し） |
+| ブラウザでの確認 | `scripts/e2e/` の12本（3章）。2026-12-11（区切り8）の結果：chapters 297・phase2 91・phase3 114・phase25 253・phase26 108・phase4 196・screens 69・silent-mode 48・old-saves 23・qa-saves 37・playthrough（2つの幅）--from 1 で 1334・--from 10 で 270・--from 10 --order reverse で 274・pwa-update 18（前の版 dc8c55b から）、すべて成功。手元の preview で全部を1本ずつ流して約48分（--from 1 が約17分）。公開URL（d03214f）でも pwa-update 以外の13本を流し、同じ件数ですべて成功（約43分）。検証のあとの直しで playthrough に報酬の知らせの確かめを足し、--from 1 で 1418・--from 10 で 284・reverse で 288 になった（ほかは同じ。phase25 252・phase26 116）。phase25・phase26 は出る問題の形が毎回変わるので件数が少し動く。各スクリプトの件数は `scripts/e2e/README.md` |
+| QA_REPORT.md | BUG-001〜010 すべて再検証OK。Phase 4 は Antigravity の検証（2026-11-26）で合格・不具合なし。Phase 5 は Antigravity の検証（2026-12-11）で Critical・High なし。BUG-011（Medium）・012・013（Low）を直して「修正済み（再検証待ち）」（5章「検証のあとの直し」） |
 | セーブデータ | **v8**（`seoul-life:save`。v7 に、読んだ絵本の記録 `progress.booksRead` を追加（Phase 5 の第6章）。`src/storage/saveData.ts` の `SaveDataV8`）。設定は **v7**（`seoul-life:settings`。v7 で最後に書き出した日時 `lastExportAt`）。Phase 5 で形式を変えたのは v8 の1回だけ |
 
 **中身（第1〜3章）**
@@ -447,7 +447,7 @@
 - GAME_SPEC 12章の Phase 5：1章ずつ「教材の用意 → 確認 → 実装 → 検証」を繰り返す。完了条件は「10章分のストーリーを通して遊べる」「ゲームに入っている教材がすべて reviewed: true」。
 - 区切りの番号：0（準備）・1（第4章）・2（第5章）・3（第6章）・4（第7章）・5（第8章）・6（第9章）・7（第10章）は終わった（1章の表）。**残りは区切り8（Antigravity の検証）。**
 - 第1〜10章を `playthrough --from 1` で通して遊べることを確かめた（完了条件「10章分のストーリーを通して遊べる」）。`npm run content:status -- --strict` で reviewed: false は0件（完了条件「ゲームに入っている教材がすべて reviewed: true」）。
-- 区切り8：Antigravity 向けの検証の手順（QA_PHASE5.md）とセーブデータを作った（下の「区切り8」）。**次は、Antigravity の検証**（依頼文は教材担当が作る）。検証の間は main に push しない（2章「検証」）。Critical・High の不具合がなくなり、人間が承認したら Phase 5 の完了。そのとき、このメモを Phase 5 の完了の形に書き直す。
+- 区切り8：Antigravity 向けの検証の手順（QA_PHASE5.md）とセーブデータを作った（下の「区切り8」）。Antigravity の検証（2026-12-11）は Critical・High なしで、不具合3件と改善提案3つを直した（下の「検証のあとの直し」）。**次は、Antigravity の短い再検証**（BUG-011・012 と基本の流れ。依頼文は教材担当が作る）。その間も main に push しない（2章「検証」）。再検証で問題がなく、人間が承認したら Phase 5 の完了。そのとき、このメモを Phase 5 の完了の形に書き直す。
 
 ### 区切り8：Antigravity の検証の準備（2026-12-11）
 - 手順は **QA_PHASE5.md**（リポジトリの一番上。QA_GUIDE には案内の1行）。2026-12-06 の検証が、20項目を1本の自作スクリプトで流して CDP の応答待ちで固まり、6時間で中止になったので、(A) 既存の e2e を1本ずつ・(B) 個別の確かめを1項目ずつ・どのステップにも時間の上限・詰まったら止めて QA_REPORT に書く、の形にした。typecheck・lint・単体テスト・build は Antigravity の手順から省き、Claude Code の報告を引用してもらう。検証する場所は公開URL。
@@ -458,6 +458,12 @@
   - 書き出しファイルの設定（`PORTABLE_DEFAULT_SETTINGS`）がゲームの初めの設定と同じことは、単体テスト `src/storage/qaSavePoints.test.ts` で確かめる。
 - **確かめ**：`scripts/e2e/qa-saves.mjs` が、各セーブデータを本当に読み込み、(B) の各項目の始まりの画面まで行けることを確かめる（写真は `e2e-output/qa-saves/`）。
 - 小さな直し：施設の画面の「勉強する（復習・練習・ハングル）」は、かっこの所を `.nowrap` で包み、幅320 で「ハング／ル）」と折れないようにした（HUD の「（残りn）」も同じ `.nowrap`）。
+
+### 検証のあとの直し（2026-12-11）
+- **注文の判定（BUG-011）**：終わりの言い方は、合うものをすべて試す（前は一番長いものだけで、市場の「떡볶이요」が「이요」で切れて 떡볶 になり、注文できなかった）。「メニューにない」を返すのは、`주세요` ならハングルだけの名前、`요`・`이요` なら教材の単語の名詞（`partOfSpeech: "noun"`）のときだけ。それ以外（모르겠어요 など）は「もう一度」。`OrderContext.isNoun`（`nounChecker(content.vocabulary)`）。教材担当向けに CONTENT_FORMAT 10-1・27-1 に書いた（人間の決定 Q1 の A）。本物の3つの注文での分かれ方は `src/learning/order/orderContent.test.ts`。
+- **報酬の知らせ（BUG-012）**：`.toast` は折り返して並べる（Q2 の A）。項目は意味の切れ目で `.nowrap` のかたまりに分ける（「🎁 家具「花びん」」／「をもらいました」）。知らせの位置は変えていない（HUD・地区の切り替えに数秒重なるが、押す操作はさえぎらない）。e2e の playthrough が、知らせが出るたびに幅に収まるかを確かめる（`--width 320` も選べる）。
+- **e2e の土台（BUG-013）**：`browser.mjs` の CDP の命令に時間の上限（30秒・evaluate 90秒・読み込み60秒）。接続が切れたら、待っている命令をまとめてエラーにし、理由・命令・呼んだ行を出して終了コード1。Antigravity の環境で接続が切れる原因そのものは分かっていない。phase2 の「途中の結果」は見張って待つ形に、playthrough の場所の曲は「曲を頼んだこと」でも認める形にした。
+- 改善提案：家具の小さな絵の `loading="lazy"` を外した。部屋の家具の key を「場所:家具」にした（試しに置くときに前の絵が引き伸ばされないように）。QA_PHASE5 の B3・B9 の文を仕様に合わせた。
 
 ### 区切り7 で決めたこと（2026-12-10）
 - 好きな順のイベントの仕組みは2章「好きな順に訪ねるイベント」。第10章の訪問を逆の順に遊ぶ確かめは、`playthrough.mjs --from 10 --order reverse` と、単体テスト `gameState.test.ts` の「第10章：好きな順に訪ねる」。

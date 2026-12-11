@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Menu, Order, Vocab } from '../../data/types'
-import { judgeOrder, judgeSpokenOrder, orderExample, orderReaction, type OrderContext } from './order'
+import { judgeOrder, judgeSpokenOrder, nounChecker, orderExample, orderReaction, type OrderContext } from './order'
 
 const line = (korean: string) => ({ speaker: 'cafe_staff', korean, pronunciation: 'カナ', japanese: '訳' })
 
@@ -44,7 +44,12 @@ const order: Order = {
   reviewed: false,
 }
 
-const ctx: OrderContext = { order, menu, vocab: (id) => vocab[id] }
+const nouns: Vocab[] = [
+  ...Object.values(vocab),
+  { id: 'v_ramen', korean: '라면', pronunciation: 'ラミョン', japanese: 'ラーメン', partOfSpeech: 'noun', genre: 'food_drink', level: 1, reviewed: false },
+  { id: 'v_tasty', korean: '맛있어요', pronunciation: 'マシッソヨ', japanese: 'おいしいです', partOfSpeech: 'adjective', genre: 'food_drink', level: 1, reviewed: false },
+]
+const ctx: OrderContext = { order, menu, vocab: (id) => vocab[id], isNoun: nounChecker(nouns) }
 const ok = (input: string, spoken = false) => {
   const j = judgeOrder(input, ctx, spoken)
   return j.kind === 'ok' ? { item: j.item.key, count: j.count?.korean ?? null, mismatch: j.counterMismatch } : j.kind
@@ -82,6 +87,21 @@ describe('注文の判定（CONTENT_FORMAT 27-1）', () => {
     expect(ok('')).toBe('unclear')
     // 아이스 は 잔 の品物にだけ
     expect(ok('아이스 치즈케이크 주세요')).not.toMatchObject({ item: 'cheesecake' })
+  })
+
+  it('요・이요 で答えたとき「メニューにない」と返すのは、教材の名詞のときだけ（BUG-011）', () => {
+    expect(ok('라면요')).toBe('notOnMenu')
+    expect(ok('라면이요')).toBe('notOnMenu')
+    expect(ok('모르겠어요')).toBe('unclear')
+    expect(ok('맛있어요')).toBe('unclear')
+    expect(ok('피자요')).toBe('unclear')
+    // 주세요 は今までどおり、ハングルだけの名前なら「メニューにない」
+    expect(ok('피자 주세요')).toBe('notOnMenu')
+  })
+
+  it('名詞かどうかは、見出し語と別表記で調べる（空白を除いた形）', () => {
+    const isNoun = nounChecker(nouns)
+    expect([isNoun('아메리카노'), isNoun('아아'), isNoun('라면'), isNoun('맛있어요'), isNoun('모르겠어')]).toEqual([true, true, true, false, false])
   })
 
   it('店員の反応：数の確かめ → 品物のひとこと → 締め。メニューにない・分からないときはその台詞', () => {

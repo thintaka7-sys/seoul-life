@@ -1,9 +1,11 @@
 // カフェの注文（GAME_SPEC 4-4。docs/CONTENT_FORMAT.md 27-1）の判定。
 // 正解にする形：［前に付けてよい言葉］＋ 品名 ＋［数］＋ 終わりの言い方（［ ］はなくてもよい）。1回に1品。
 // 空白・句読点・全角半角の違いは吸収する（空白を除いてくらべる）。話して答えたときは、数を数字（1잔）で言っても認める。
+// 「メニューにない」と返すのは、品物を頼んだと分かるときだけ（BUG-011）：주세요 で終わればハングルだけの名前、
+// くっつける言い方（요・이요）なら教材の単語の名詞のとき。それ以外（모르겠어요 など）は「分からない」。
 // 店員の反応は、すべて教材に書いた台詞を使う（プログラムで韓国語を組み立てない）。
 
-import type { ConversationLine, Menu, MenuItem, Order, OrderCount, OrderEnding, OrderModifier, Vocab } from '../../data/types'
+import type { ConversationLine, Menu, MenuItem, Order, OrderCount, OrderModifier, Vocab } from '../../data/types'
 import { normalizeAnswer } from '../judge/judgeAnswer'
 
 export type OrderJudge =
@@ -18,6 +20,14 @@ export interface OrderContext {
   order: Order
   menu: Menu
   vocab: (id: string) => Vocab | undefined
+  /** 教材の単語の名詞か（空白を除いた形で調べる。nounChecker で作る） */
+  isNoun: (name: string) => boolean
+}
+
+/** 教材の単語の名詞（partOfSpeech: noun）の見出し語と別表記で調べる関数を作る */
+export function nounChecker(vocabulary: readonly Vocab[]): (name: string) => boolean {
+  const nouns = new Set(vocabulary.filter((v) => v.partOfSpeech === 'noun').flatMap((v) => [v.korean, ...(v.alternatives ?? [])].map(squash)))
+  return (name) => nouns.has(name)
 }
 
 function squash(s: string): string {
@@ -49,15 +59,15 @@ export function judgeOrder(input: string, ctx: OrderContext, spoken = false): Or
     if (RANK[j.kind] > RANK[best.kind]) best = j
   }
 
-  const endings: OrderEnding[] = [...order.endings].sort((a, b) => squash(b.korean).length - squash(a.korean).length)
   const counts: (OrderCount | null)[] = [null, ...order.counts]
   const modifiers: (OrderModifier | null)[] = [null, ...(order.modifiers ?? [])]
-  // いちばん長く一致した終わりの言い方だけを使う（주세요 を 주세＋요 と分けないため）
-  const ending = endings.find((e) => text.endsWith(squash(e.korean)))
   /** 数だけで品名がない言い方（한 잔 주세요）があったか。それなら「メニューにない」ではなく、分からないとする */
   let countOnly = false
-  const end = ending === undefined ? '' : squash(ending.korean)
-  if (ending !== undefined && text.length > end.length) {
+  // 合う終わりの言い方をすべて試す（떡볶이요 は 이요 で切ると 떡볶 になるので、요 でも切る。BUG-011）。
+  // 주세요 を 주세＋요 と切っても、주세 で終わる名詞はないので「メニューにない」にはならない
+  for (const ending of order.endings) {
+    const end = squash(ending.korean)
+    if (!text.endsWith(end) || text.length <= end.length) continue
     const beforeEnding = text.slice(0, text.length - end.length)
     for (const count of counts) {
       for (const countText of count === null ? [''] : countForms(count, spoken)) {
@@ -73,8 +83,8 @@ export function judgeOrder(input: string, ctx: OrderContext, spoken = false): Or
           }
           const item = menu.items.find((i) => itemNames(i, ctx.vocab).includes(name))
           if (item === undefined) {
-            // ハングルだけの名前なら「メニューにない品物」、それ以外は分からない
-            if (/^[가-힣]+$/.test(name)) consider({ kind: 'notOnMenu' })
+            // 品物を頼んだと分かるときだけ「メニューにない品物」：주세요 ならハングルだけの名前、요・이요 なら教材の名詞
+            if (ending.attached === true ? ctx.isNoun(name) : /^[가-힣]+$/.test(name)) consider({ kind: 'notOnMenu' })
             continue
           }
           // 前に付ける言葉は、その数え方の品物にだけ付けられる（아이스 치즈케이크 は分からない）

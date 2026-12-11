@@ -19,10 +19,13 @@ import { Translation } from '../../components/Translation'
 import { useGlossPopup } from '../../components/useGlossPopup'
 import { content, findVocab } from '../../data'
 import type { ConversationLine, Order } from '../../data/types'
-import { judgeOrder, judgeSpokenOrder, orderExample, orderReaction, type OrderContext, type OrderJudge } from '../../learning/order/order'
+import { judgeOrder, judgeSpokenOrder, nounChecker, orderExample, orderReaction, type OrderContext, type OrderJudge } from '../../learning/order/order'
 import { orderWords } from './orderWords'
 
 type Mode = 'write' | 'speak'
+
+/** 教材の単語の名詞か（요・이요 で答えたとき「メニューにない」と返すかを決める。BUG-011） */
+const isNoun = nounChecker(content.vocabulary)
 
 /** 店員の台詞（読み上げ・訳・単語のタップつき） */
 function StaffLine({ line, chapter }: { line: ConversationLine; chapter: number }) {
@@ -59,7 +62,7 @@ export function OrderStep({ order, onDone, doneLabel = '次へ' }: { order: Orde
   const [showExample, setShowExample] = useState(false)
   const menu = content.menus.find((m) => m.id === order.menu)
   const words = orderWords(order)
-  const ctx: OrderContext | null = menu === undefined ? null : { order, menu, vocab: findVocab }
+  const ctx: OrderContext | null = menu === undefined ? null : { order, menu, vocab: findVocab, isNoun }
   const example = ctx === null ? null : orderExample(ctx)
   const done = judge?.kind === 'ok'
   const lines = judge === null ? order.lines : orderReaction(judge, order)

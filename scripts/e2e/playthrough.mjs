@@ -10,7 +10,7 @@
 // - 好きな順のイベント（前提を満たしたイベントが複数。第10章）：マップの目標の印が始められる施設すべてに付き、HUD が「好きな順に：…（残りn）」。
 //   --order reverse で、ファイルと逆の順に遊ぶ。まだ前提を満たしていないイベントのボタンは出ない。全部を終えたら HUD に「ソウルでの1か月をクリアしました！…」
 // - 段階の種類ごとに、横スクロールなし・ボタン44px以上。仮データの印（reviewed: false）が出ない
-// 使い方: node scripts/e2e/playthrough.mjs <URL> [--from 4] [--to 10] [--width 375|1280|both] [--shots] [--order forward|reverse]
+// 使い方: node scripts/e2e/playthrough.mjs <URL> [--from 4] [--to 10] [--width 320|375|1280|both] [--shots] [--order forward|reverse]
 //   --from 1 にすると、はじめから（第1章）遊ぶ。2以上なら、その前の章のイベントを終えたセーブデータから始める。
 //   教材が --from の章にまだなければ、その旨を出して終わる（終了コード 0）。
 //   --save-points <フォルダ>：Antigravity の検証用に、決めた場所（save-points.mjs）に来るたびに、そこまでのセーブデータを
@@ -36,9 +36,9 @@ const TO = Number(option('--to', '99'))
 // --order reverse：前提を満たしたイベントが複数あるとき（好きな順のイベント）、ファイルで後のものから遊ぶ（ふだんは forward：ファイルで先のものから）
 const ORDER = option('--order', 'forward')
 const SAVE_POINTS_DIR = option('--save-points', null)
-const WIDTHS = { 375: [[375, 760, true]], 1280: [[1280, 800, false]], both: [[375, 760, true], [1280, 800, false]] }[option('--width', 'both')]
+const WIDTHS = { 320: [[320, 640, true]], 375: [[375, 760, true]], 1280: [[1280, 800, false]], both: [[375, 760, true], [1280, 800, false]] }[option('--width', 'both')]
 if (!Number.isInteger(FROM) || FROM < 1 || !Number.isInteger(TO) || TO < FROM || WIDTHS === undefined || !['forward', 'reverse'].includes(ORDER) || (SAVE_POINTS_DIR !== null && (FROM !== 1 || ORDER !== 'forward'))) {
-  console.error('使い方: node scripts/e2e/playthrough.mjs <URL> [--from 4] [--to 10] [--width 375|1280|both] [--shots] [--order forward|reverse] [--save-points <フォルダ>（--from 1 だけ）]')
+  console.error('使い方: node scripts/e2e/playthrough.mjs <URL> [--from 4] [--to 10] [--width 320|375|1280|both] [--shots] [--order forward|reverse] [--save-points <フォルダ>（--from 1 だけ）]')
   process.exit(2)
 }
 
@@ -155,6 +155,26 @@ const b = await openBrowser('playthrough')
 const { evaluate, click, clickChoice, chooseMode, mainText, saved, viewport, shot, freshStart, check, layoutCheck, send } = b
 
 /**
+ * 頼んだ音声のファイル（CDP の Network.requestWillBeSent で見る）。曲を流したかは、読み込みが終わった記録（resource timing）か、
+ * 頼んだことのどちらかで確かめる。通信の遅い環境では、5秒では読み込みが終わらないことがあった（QA_REPORT BUG-013）
+ */
+const requestedAudio = new Set()
+b.onEvent((m) => {
+  // resource timing と同じく、ページを開き直したら数え直す
+  if (m.method === 'Page.frameNavigated' && m.params.frame.parentId === undefined) requestedAudio.clear()
+  if (m.method === 'Network.requestWillBeSent' && m.params.request.url.includes('/audio/')) requestedAudio.add(m.params.request.url)
+})
+async function bgmRequested(track, ms = 10000) {
+  const file = `audio/bgm_${track}.mp3`
+  for (let t = 0; t < ms; t += 100) {
+    if ([...requestedAudio].some((u) => u.includes(file))) return true
+    if (await evaluate(`performance.getEntriesByType('resource').some((e) => e.name.includes(${JSON.stringify(file)}))`)) return true
+    await sleep(100)
+  }
+  return false
+}
+
+/**
  * all-clear のレベル・コインで、コートハンガー（furniture_034。第10章で足した中で、レベル・値段がいちばん高い家具）をカタログで買えるか。
  * 買えなければ、レベル（経験値）とコインだけを足したデータを別に書く（ゲームの中に裏口は作らない。ファイルを作るのはこの e2e）。
  * 足す量は、まだ持っていないカタログの家具をすべて買えるだけ（いちばん高いレベルの経験値・値段の合計のコイン）
@@ -267,6 +287,23 @@ async function advanceOnce() {
 }
 
 /**
+ * イベントを終えたときの報酬の知らせ（BUG-012）：画面の幅に収まり、意味のかたまり（.nowrap）が画面からはみ出さないこと。
+ * --shots なら知らせを撮る（e2e-output/playthrough/toast-幅-イベント.png）
+ */
+async function checkToastLayout(ev, P, W) {
+  if (!(await waitFor(`!!document.querySelector('.toast')`, 1500))) return
+  const r = await evaluate(`(() => {
+    const t = document.querySelector('.toast'); if (!t) return null
+    const box = t.getBoundingClientRect()
+    const out = [...t.querySelectorAll('.nowrap')].filter((e) => [...e.getClientRects()].some((c) => c.left < -0.5 || c.right > innerWidth + 0.5 || c.left < box.left - 0.5 || c.right > box.right + 0.5)).map((e) => e.textContent)
+    return { items: t.children.length, lines: [...t.children].map((c) => c.getBoundingClientRect()).sort((a, b) => a.top - b.top).reduce((n, r, i, all) => (i > 0 && r.top >= all[i - 1].bottom - 2 ? n + 1 : n), 1), left: Math.round(box.left), right: Math.round(box.right), vw: innerWidth, out, text: t.textContent }
+  })()`)
+  if (r === null) return
+  check(`${P}：報酬の知らせ（${r.items}項目・${r.lines}行）が画面の幅に収まり、語の途中で折れない`, r.left >= 0 && r.right <= r.vw && r.out.length === 0, JSON.stringify(r))
+  if (SHOTS) await shot(`toast-${W}-${ev.id}`)
+}
+
+/**
  * 場所の曲（GAME_SPEC 10-4）：その場所の曲を読み込む。曲を決めていない場所は、街のマップの曲のまま。
  * ブラウザは「操作の前は音を出さない」設定なので、本物のマウス操作（題の文字の上。何も起きない所）を1回してから確かめる
  */
@@ -278,7 +315,7 @@ async function checkLocationBgm(locationId, W, P) {
   const pt = await evaluate(`(() => { const r = document.querySelector('h1').getBoundingClientRect(); return { x: r.left + 2, y: r.top + r.height / 2 } })()`)
   await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: pt.x, y: pt.y, button: 'left', clickCount: 1 })
   await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: pt.x, y: pt.y, button: 'left', clickCount: 1 })
-  check(`${P}：「${locations.get(locationId)?.nameJa ?? locationId}」の曲（bgm_${track}）を流す`, await waitFor(`performance.getEntriesByType('resource').some((e) => e.name.includes('audio/bgm_${track}.mp3'))`, 5000))
+  check(`${P}：「${locations.get(locationId)?.nameJa ?? locationId}」の曲（bgm_${track}）を流す`, await bgmRequested(track))
 }
 
 /** マップの上の地区の切り替え（名前・押されているか・目標の印） */
@@ -501,7 +538,7 @@ async function playBook(id, P) {
     if (i < book.pages.length - 1) await click('次のページ →')
   }
   check(`${P}：絵本 ${id}：${book.pages.length}ページを1ページずつ読める（絵・本文・押せる単語。訳はページごとに「日本語訳を見る」で出し、めくると隠す）`, problems.length === 0, problems.join(' / '))
-  check(`${P}：絵本 ${id}：読んでいる間は絵本の曲（bgm_book）を流す`, await waitFor(`performance.getEntriesByType('resource').some((e) => e.name.includes('audio/bgm_book.mp3'))`, 5000))
+  check(`${P}：絵本 ${id}：読んでいる間は絵本の曲（bgm_book）を流す`, await bgmRequested('book'))
   const before = await saved()
   await click('読み終える')
   await sleep(200)
@@ -691,6 +728,7 @@ async function playEvent(ev, W) {
     else continue
     idle = 0
   }
+  await checkToastLayout(ev, P, W)
   const after = await saved()
   const nextAuto = after.progress.activeEvent !== null && eventsById.get(after.progress.activeEvent.id)?.start === 'auto'
   check(`${P}：終えたイベントとして記録し、施設の画面に戻る（次が自動で始まるイベントなら、それが始まる）`, after.progress.completedEvents.includes(ev.id) && (nextAuto || (after.progress.activeEvent === null && (await evaluate(atLocationScreen)))), JSON.stringify(after.progress.activeEvent))

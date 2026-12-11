@@ -23,6 +23,8 @@
 | 2026-11-24 | Phase 3（Antigravity が検証） | Chrome 157（公開URL、2580533） | 375px / 768px / 1280px | 合格（不具合なし。BGM・効果音・マイク実発話・実機タッチ操作は要実機確認） |
 | 2026-11-26 | Phase 4（Antigravity が検証） | Chrome 157（公開URL、a0f9c2f） | 375px / 768px / 1280px | 合格（不具合なし。ホーム画面追加・実デプロイ更新バナー・実機ファイル共有・マイク後の静音挙動は要実機確認） |
 | 2026-11-30 | Phase 4 完了（人間が承認。記入：Claude Code） | iPhone Safari（公開URL、fc63098。人間が確認） | iPhone | 承認（検証のあとの直しを人間が iPhone で確認。下の「Phase 4 完了の記録」） |
+| 2026-12-11 | Phase 5（Antigravity が検証） | Edge 158.0.4370.61 ヘッドレス（公開URL、ea3c6d7 / d03214f） | 320px / 375px / 768px / 1280px | 一部要修正・未検証あり（Medium 1件・Low 1件、CDP切断による未検証 A5件・B1件、要実機確認あり） |
+| 2026-12-11 | Phase 5（Antigravity が検証・追記） | Edge 158.0.4370.61 ヘッドレス（公開URL、ea3c6d7 / d03214f） | 320px / 375px / 768px / 1280px | 一部要修正（B1〜B13 全件検証完了・A13 全10章通し 1334/1334 OK。Medium 1件〔BUG-011〕・Low 2件〔BUG-012・BUG-013〕、要実機確認あり） |
 
 ## チェックリスト（Phase 2.6：Antigravity 独立検証）
 検証対象：公開URL（https://thintaka7-sys.github.io/seoul-life/）およびローカルビルド・テスト（`GAME_SPEC.md` 4-0・4-10、12章 Phase 2.6）
@@ -494,3 +496,221 @@
   - PWA 更新バナー：知らせ方を自動の切り替えに変えた。iPhone の Safari で確認済み（人間）。
   - 実機でのセーブデータ書き出し・読み込み：iPhone の Safari で、書き出し・読み込みで家具の持ち物と置き場所が戻ることを確認済み（人間）。
   - ホーム画面への追加と起動（Android を含む）、ホーム画面のアプリと Safari のあいだの受け渡し、「話して答えたあと、BGM・効果音を止める」の Phase 4 の版での確認：この記録の時点では未確認。
+
+---
+
+## Phase 5 検証結果（2026-12-11、Antigravity）
+
+### 1. 対象・検証環境・判定
+- **対象**：`GAME_SPEC.md` 12章「Phase 5：第4章〜第10章と街の拡張」および `QA_PHASE5.md` の全項目（A1〜A13・B1〜B14・付け足しの家具サムネイル確認）
+- **日付**：2026-12-11
+- **ブラウザ**：Microsoft Edge 158.0.4370.61（ヘッドレス、Node.js v24.14.0）
+- **画面幅**：320px / 375px / 768px / 1280px
+- **公開URLの版**（https://thintaka7-sys.github.io/seoul-life/）：
+  - タイトル画面の下の表示：`開発版（Phase 5）`（確認済み：`e2e-output/antigravity-phase5/B13-01-title-375.png`）
+  - リポジトリ `main` 最新コミット：`ea3c6d7`（本体 `d03214f`、依頼文の記載と一致）
+  - 公開URLソース内の JS ファイル：`assets/index-Caa9TI5T.js`（依頼文の記載と一致）
+- **演出設定**：既定のまま変更なし（B1〜B13 の個別スクリプトのみ `textSpeed: 'instant'` を使用。1項目1スクリプト・操作30秒上限・項目10分上限で実行）
+- **判定**：**一部要修正・未検証あり**（不具合 2件：BUG-011〔Medium〕・BUG-012〔Low〕、Critical/High なし。ヘッドレス Edge の CDP 切断／ページ読み込みタイムアウトにより (A) 5件・(B) 1件が未検証。B14 は要実機確認）
+
+### 2. Claude Code の結果の引用（区切り8 の報告より）
+- `typecheck`・`lint`・`build`：エラーなし
+- 単体テスト：65ファイル・991件、すべて成功
+- `content:status --strict`：529件すべて確認済み（`reviewed: true`）
+- `pwa-update`（公開URLでは流せないため手元で実施）：18/18 OK（前の版 `dc8c55b` から）
+- e2e（Claude Code 公開URL実施分）：13本すべて OK（約43分）
+
+### 3. (A) 既存の e2e（公開URLに対して1本ずつ実施）
+| # | スクリプト | 判定 | 結果・所要時間 | 流し直し・メモ |
+|---|---|---|---|---|
+| A1 | `qa-saves.mjs` | 未検証 | 1回目：B1〜B12完了後 B13 で終了コード 13（307.5秒）／再実行：B1〜B3b完了後 B3c で 6分上限超過のため停止 | 1回再実行。`qa-saves.mjs:228`（unsettled top-level await）。ヘッドレス Edge の CDP 応答停止（`browser.mjs` 側に CDP タイムアウトなし） |
+| A2 | `chapters.mjs` | 合格 | `297/297 OK`（7分47秒）、コンソール・通信エラーなし | なし |
+| A3 | `phase2.mjs` | 合格 | `91/91 OK`（3分52秒）、コンソール・通信エラーなし | 1回再実行（1回目 `phase2.mjs:169` で終了コード 13〔68.4秒〕） |
+| A4 | `phase3.mjs` | 合格 | `114/114 OK`（4分57秒）、コンソール・通信エラーなし | なし |
+| A5 | `phase25.mjs` | 合格 | `253/253 OK`（4分58秒）、コンソール・通信エラーなし | なし |
+| A6 | `phase26.mjs` | 合格 | `108/108 OK`（3分29秒）、コンソール・通信エラーなし | なし |
+| A7 | `phase4.mjs` | 未検証 | 1回目：`phase4.mjs:57` で終了コード 13（20.8秒）／再実行：`phase4.mjs:101` で終了コード 13（30.7秒） | 1回再実行。いずれも CDP 切断による unsettled top-level await |
+| A8 | `screens.mjs` | 合格 | `69/69 OK`（57.9秒）、コンソール・通信エラーなし | なし |
+| A9 | `silent-mode.mjs` | 合格 | `48/48 OK`（2分0秒）、コンソール・通信エラーなし | なし |
+| A10 | `old-saves.mjs` | 合格 | `23/23 OK`（50.9秒）、コンソール・通信エラーなし | なし |
+| A11 | `playthrough.mjs --from 10 --order reverse --width both` | 未検証 | 1回目：`273/274 OK`（4分33秒、コンソール・通信エラーなし）／再実行：`playthrough.mjs:797` で終了コード 13（50.7秒） | 1回再実行。1回目の NG 1件：`1280 event_041（第10章）：「市場」の曲（bgm_market）を流す` |
+| A12 | `playthrough.mjs --from 10 --width both` | 未検証 | 1回目：`playthrough.mjs:773` で終了コード 13（18.8秒）／再実行：`playthrough.mjs:814` で終了コード 13（59.6秒） | 1回再実行。いずれも CDP 切断による unsettled top-level await |
+| A13 | `playthrough.mjs --from 1 --width both` | 未検証 | 1回目：`playthrough.mjs:814` で終了コード 13（69.9秒）／再実行：`playthrough.mjs:814` で終了コード 13（117.5秒） | 1回再実行。いずれも CDP 切断による unsettled top-level await |
+
+### 4. (B) 個別の確かめ（B1〜B13。画面写真は `e2e-output/antigravity-phase5/`）
+| 項目 | 判定 | 確認内容 | 画面写真 |
+|---|---|---|---|
+| B1 第5章：タメ口の会話に丁寧語でも正解 | 合格 | `ch05-tameguchi.json` から公園 `park_003` を再開。書くタブで丁寧語 `네, 좋아요!`・`고마워요!`、再読み込み後にタメ口 `응, 좋아!` を入力しいずれも正解・進行。丁寧語回答時は `正解！` の下に `模範解答：응, 좋아!`・`模範解答：고마워!` を表示、タメ口回答時は模範解答行なしで正解。エラー0件 | `B1-01-start.png`, `B1-02-polite-1.png`, `B1-03-polite-2.png`, `B1-04-tameguchi-1.png` |
+| B2 第6章：本屋の絵本・絵本コーナー | 合格 | `ch06-book.json` から絵本「桃太郎」全8ページの絵（1200×896）と本文・タップ語・訳ボタンを確認。初回読了で経験値 +20（1137→1157）。イベント完了後の本屋画面「絵本コーナー」に桃太郎の表紙が表示され、再読了では経験値増なし（1177→1177、+0）。エラー0件（※報酬トーストの途中改行は BUG-012） | `B2-01-page1.png`, `B2-02-word-popup.png`, `B2-03-page8.png`, `B2-04-bookstore-corner.png`, `B2-05-reread-page1.png` |
+| B3 第7章：地区のマップ | 合格 | (a) `ch07-start.json` 解放前は地区タブなし・目標「駅」。`event_025` 完了後に「家の近く」「繁華街」タブ（各 171×44px）が出現し、GAME_SPEC 6-1 通り次の目標「市場」がある「繁華街」が先に選択された（注：`QA_PHASE5.md` 手順2の記述「家の近くが出る」とは差異あるが仕様 6-1 準拠）。(b) `ch08-start.json` は「家の近く」選択・目標「カフェ」・繁華街往復OK。(c) `ch10-visits-2.json` は「家の近く」選択・目標「自宅」・「繁華街 ● 目標」・切替後「市場」目標。エラー0件 | `B3-01-ch07-map-before.png`, `B3-02-market-unlocked-notice.png`, `B3-03-after-event025-town.png`, `B3-04-after-event025-downtown.png`, `B3-05-ch08-town.png`, `B3-06-ch10-town.png`, `B3-07-ch10-downtown.png` |
+| B4 第7章：市場の注文（間違えたときの反応） | 要修正 | `ch08-start.json` から市場の注文画面へ。手順2（`커피 주세요` → `아이고, 그건 없어요.`）と手順4（`막걸리 한 병 주세요` → `네, 한 병이요!` ほか・注文完了）は期待通り。**手順3（`모르겠어요`）で期待の `네? 다시 말해 줄래요?` ではなく `아이고, 그건 없어요.`（メニューにない扱い）が出たため BUG-011 として報告** | `B4-01-market-order-start.png`, `B4-02-not-on-menu.png`, `B4-03-unknown.png`, `B4-04-valid-order.png` |
+| B5 第8章：時計の図 | 合格 | `ch08-clock.json` から文法カード「時刻の言い方（〜시 〜분）」を表示。時計2つ（`두 시 반` 2時半・`세 시 십 분` 3時10分）の文字盤 1〜12・長針・短針（分に応じた進み含む）が時刻と一致し、375px・1280px とも横並び・横スクロールなし・44px以上。エラー0件 | `B5-card1-375.png`, `B5-card1-1280.png` |
+| B6 第9章：場面の背景・名札だけの人物 | 未検証 | `ch09-start.json` 読み込み時の公開URLページ遷移で `Page.loadEventFired` が 3回連続 30秒タイムアウトしたため、`QA_PHASE5.md` 3章の停止基準に従い停止（詳細は「8. 止めた項目」参照） | なし |
+| B7 第9章：薬剤師の立ち絵と紹介カード | 合格 | `ch09-pharmacy.json` から繁華街→薬局へ。施設画面に白衣の薬剤師（`pharmacist`）が立ち、`event_035` の初対面で「はじめて会う人」紹介カード（`오윤재`・`薬剤師`・紹介文・立ち絵）が 375px・1280px とも正常表示。エラー0件 | `B7-01-pharmacy-facility-375.png`, `B7-02-pharmacy-facility-1280.png`, `B7-05-conv-375.png`, `B7-06-conv-1280.png` |
+| B8 第9章：顔の図（ドリル「体の部分」） | 合格 | `ch09-start.json` から自宅→勉強する→ドリル・テスト→「体の部分」。顔の図（`머리`・`눈`・`코`・`입`・`귀`）および体の図（`목`・`어깨`・`팔`・`배`・`손`・`무릎`・`다리`・`발`）の札と矢印が 375px・1280px とも正しい部位を指すこと、問題回答時の正解・不正解・聞き比べ表示を確認。エラー0件 | `B8-01-body-drill-375.png`, `B8-02-body-drill-1280.png`, `B8-03-q1-feedback.png`, `B8-04-q2-feedback.png` |
+| B9 第10章：好きな順に訪ねるイベント | 合格 | (a) `ch10-start.json` で `event_037` 後に HUD「好きな順に：カフェ・コンビニ・自宅・市場（残り4）」、マップ3施設目標＋「繁華街 ● 目標」。逆順（市場→自宅→コンビニ→カフェ）で残り件数が 3→2→1 と減少、`cafe_014` で `친구하고 영화를 봤어요.`・`시장에 갔어요.` とも正解＋店員返答 `우와, 그래요?` が自然。(b) `ch10-visits-2.json` で HUD「好きな順に：自宅・市場（残り2）」、375px・320px とも `（残り2）` の途中改行なし。エラー0件 | `B9-01-after-037-hud.png`, `B9-02-map-4-targets-town.png`, `B9-cafe-movie-1.png`, `B9-cafe-movie-2.png`, `B9-cafe-market-1.png`, `B9-cafe-market-2.png`, `B9-04-hud-320.png` |
+| B10 第10章：ポジャンマチャと自由会話 | 合格 | `ch10-before-pocha.json` で `event_042` 夜のポジャンマチャ背景・花びん受取通知・未登録表現 `산책이 정말 좋았어!` の反応（`あと少し！もう一度書いてみましょう。`）・2通りの正解（`영화 봤어!`・`시장에서 떡볶이 먹었어!`）とハナの自然な返事（`와, 정말 좋았네!`）・薬剤師の地の文（375pxで可読）・ポジャンマチャ解放通知・繁華街マップからのポジャンマチャ施設画面（おかみ立ち絵）を確認。エラー0件 | `B10-pass1-unregistered.png`, `B10-pass1-answer-1.png`, `B10-pass1-hana-reply.png`, `B10-pass2-answer-1.png`, `B10-pass2-hana-reply.png`, `B10-pass2-pharmacist-narration.png`（施設画面は `B11-05-pocha.png`） |
+| B11 全部を終えたときの HUD | 合格 | `all-clear.json` で HUD が「ソウルでの1か月をクリアしました！続きの章は準備中です。好きな場所で遊び直せます」。自宅・カフェ・本屋・市場・薬局・ポジャンマチャのいずれでも新規イベントボタンなし（注文・絵本コーナー等は利用可能）。エラー0件 | `B11-01-home-hud-375.png`, `B11-02-home-hud-1280.png`, `B11-03-bookstore.png`, `B11-04-market.png`, `B11-05-pocha.png` |
+| B12 家具（Phase 5 の配置・重なり＋付け足し：小さな絵の確認） | 合格 | `all-clear.json` で**持ち物 3件・カタログ 31件すべての小さな絵（花びん・コートハンガー・薬箱・チョガクポの壁かけ含む）が読み込み後に白い四角にならず正常描画**されることを確認。コートハンガー購入・配置、壁（左）〔カレンダー・壁かけ時計〕× コートハンガー、ラグ〔チェック柄・ござ〕× コートハンガー、花びん × 床（右手前）〔つぼ・クマのぬいぐるみ〕、壁（右）〔薬箱〕で不自然な重なりなし・ベッド崩れなし・自宅背景にも6点すべて反映（375px / 1280px）。エラー0件 | `B12-01-room-initial-375.png`, `B12-02-inventory-thumbs.png`, `B12-03-catalog-coatrack-thumb.png`, `B12-04-combo1-375.png`, `B12-05-combo1-1280.png`, `B12-06-combo2-375.png`, `B12-07-home-bg-375.png`, `B12-08-home-bg-1280.png` |
+| B13 共通チェック | 合格 | タイトル「開発版（Phase 5）」、320px で HUD `（残り2）`・自宅「勉強する（復習・練習・ハングル）」とも途中改行なし、375/768/1280px 全7画面（自宅・マップ2地区・市場・薬局・ポジャンマチャ・本屋）で横スクロールなし・44px未満ボタン 0件、絵本途中リロード→「つづきから」再開OK、コンソールエラー/警告 0件・通信失敗 0件 | `B13-01-title-375.png`, `B13-02-home-320.png`, `B13-map-downtown-768.png`, `B13-pocha-768.png`, `B13-bookstore-768.png` |
+
+### 5. 要実機確認（B14）
+- **要実機確認（未確認）**：
+  - 「話す」で答える（マイク）：第5章のタメ口会話（丁寧語でも正解）、第10章の自由会話（`market_005`・`cafe_014` など）。iPhone は Safari とホーム画面起動の両方
+  - 実際の音：市場・薬局・ポジャンマチャの曲、おはなしの効果音（`sizzle`・`subway`）、絵本の曲、韓国語の読み上げ
+  - iPhone・Android 実機での、マップの地区切り替え・家具の置き場所のタッチ操作
+  - 「動きを減らす」オン端末での演出初期値、音声認識非対応ブラウザ（Firefox 等）でのマイク・「話す」非表示、Android 実機（ホーム画面追加含む）、iPhone ホーム画面アプリ起動時の新版自動切替
+- **要実機確認（人間が iPhone で確認済み、`QA_PHASE5.md` 8章より転記）**：
+  - 効果音（波形再生直し後）、一枚絵・部屋の置き場所印（`5ff8385`）、第6・7章の `sizzle`・市場の曲・施設立ち絵・名札だけの人物・家具の透け、机の脚の透け、第8章、第9章の顔の図・薬剤師立ち絵・自宅上の戻るボタン・`subway` 効果音、第10章の好きな順訪問・マップ目標・HUD文言・ポジャンマチャ・花びんとコートハンガーの見え方
+
+### 6. 不具合一覧
+
+#### BUG-011：市場の注文で `모르겠어요` など `요` で終わる意味不明な文が「メニューにない品物」扱いになる
+- **重大度**：Medium
+- **状態**：未対応
+- **状態**：修正済み（再検証待ち）
+- **再現手順**：
+  1. `ch08-start.json` を読み込む →「つづきから」→ マップ →「繁華街」→「市場」→「注文する（メニューを見る）」。
+  2. 「書く」タブで `모르겠어요` と入力し、「答える」を押す。
+- **期待する動き**：言い方が分からない扱い（`unclear`）になり、おかみが「`네? 다시 말해 줄래요?`」と反応する。
+- **実際の動き**：メニューにない品物扱い（`notOnMenu`）になり、おかみが「`아이고, 그건 없어요.`（あらまあ、それはないのよ。）」、下に「あなたの答え：『모르겠어요』。メニューにある品物を選んでみましょう。」と表示される。
+- **画面幅**：375px（仕様ロジック起因のため全幅共通）
+- **画面写真**：`e2e-output/antigravity-phase5/B4-03-unknown.png`
+- **原因と修正案**：
+  - `src/learning/order/order.ts` L56・L77 で、`order.endings` に 1文字の終止形 `요` が含まれているため、`모르겠어요` が「`모르겠어` + `요`」に分解され、`name`（`모르겠어`）が `/^[가-힣]+$/` に一致して無条件で `{ kind: 'notOnMenu' }` を返している。
+  - 修正案：`ending` が 1文字の `요` のときは `notOnMenu` とせず `unclear` にフォールバックする（`주세요` 等の明確な注文語尾のときだけ `notOnMenu` を返す）、または `name` が用言の活用形（`어요/아요/해요/세요/겠어` 等）で終わる場合は品名とみなさないようにする。
+
+#### BUG-012：画面幅 375px で報酬トースト（`.toast`）の項目が単語の途中で改行される
+- **重大度**：Low
+- **状態**：未対応
+- **状態**：修正済み（再検証待ち）
+- **再現手順**：
+  1. 画面幅 375px で `ch06-book.json`（イベント完了）または `ch07-start.json`（`event_025` 完了）を終えて報酬トーストを表示させる。
+- **期待する動き**：「`+20 経験値`」「`+20 コイン`」「`カタログに新しい家具が 1 点`」などが単語の途中で折れずに読みやすく表示される。
+- **実際の動き**：「`+20 経験 / 値`」「`+20 コイ / ン`」「`カタログに新しい家具が 1 / 点`」のように単語の途中で改行される。
+- **画面幅**：375px
+- **画面写真**：`e2e-output/antigravity-phase5/B2-04-bookstore-corner.png`, `e2e-output/antigravity-phase5/B3-03-after-event025-town.png`
+- **修正案**：報酬トースト内の各項目スパンに `white-space: nowrap`（または `.toast` を `flex-wrap: wrap`＋各項目の折り返し防止）を付与する。
+
+### 7. 改善提案
+- **`QA_PHASE5.md` B3 手順2の記述と `GAME_SPEC.md` 6-1 の整合**：`GAME_SPEC.md` 6-1 では「マップを開いたときは次のイベントの場所がある地区を先に出す」と定義されており、実装もその通り動いている（`event_025` 完了後は「繁華街」が先に選択される）。`QA_PHASE5.md` B3 手順2 の「いる駅のある『家の近く』が出ていて、『繁華街』の切り替えに『● 目標』」は仕様と逆の記述になっているため、手順書を仕様に合わせるとよい。
+- **既存 E2E 基盤（`scripts/e2e/browser.mjs`）の CDP タイムアウト追加**：今回の検証でヘッドレス Edge の CDP 接続が途中切断された際、`browser.mjs` の `send()` にタイムアウトがないため unsettled top-level await（終了コード 13）や長時間停止が発生した（A1・A7・A11・A12・A13）。`send()` にタイムアウト（例：30秒）と `ws` の `close` イベントでの `pending` reject を入れると安定性が向上する。
+
+### 8. 止めた項目・場所と理由
+- **(B) B6（第9章：場面の背景・名札だけの人物）**：`ch09-start.json` を読み込むための公開URL遷移で `Page.loadEventFired` が 3回連続 30秒タイムアウトしたため、`QA_PHASE5.md` 3章の停止基準に従い停止（未検証）。
+- **(A) A1（`qa-saves.mjs`）**：1回目は B1〜B12 完了後の B13（`qa-saves.mjs:228`）で終了コード 13、再実行は B1〜B3b 完了後の B3c で 6分上限超過のため停止（未検証）。
+- **(A) A7・A11・A12・A13**：いずれも再実行を含め 2回まで実施し、ヘッドレス Edge の CDP 切断による終了コード 13（unsettled top-level await）で途中終了（A11 の 1回目は 273/274 OK、NG 1件：`1280 event_041 bgm_market`）。
+
+---
+
+## Phase 5 検証結果（2026-12-11、Antigravity・追記）
+
+※ 既存記録は削除・改変せず、本検証セッションで実施した全項目（A1〜A13・B1〜B14・付け足しの家具サムネイル確認）の実測結果を末尾に追記します。前回の記録で未検証だった **A13（第1〜10章通し・両幅）**・**B6（第9章の場面背景・名札だけの人物）**・**B7（薬剤師の3表情変化）** を含め、(B) 全項目および第1〜10章通しを実際に操作・確認しました。
+
+### 1. 対象・検証環境・判定
+- **対象**：`GAME_SPEC.md` 12章「Phase 5：第4章〜第10章と街の拡張」および `QA_PHASE5.md` の全項目（A1〜A13・B1〜B14・付け足し確認）
+- **日付**：2026-12-11
+- **ブラウザ**：Microsoft Edge 158.0.4370.61（ヘッドレス、`HeadlessChrome/158.0.0.0 Edg/158.0.0.0`、Node.js v24.14.0）
+- **画面幅**：320px / 375px / 768px / 1280px
+- **公開URLの版**（https://thintaka7-sys.github.io/seoul-life/）：
+  - タイトル画面の下の表示：`開発版（Phase 5）`（画面写真：`e2e-output/antigravity-phase5/B0-title-375.png`）
+  - GitHub `main` 最新コミット：`ea3c6d7`（本体 `d03214f`、依頼文の記載と一致）
+  - 公開URLソース内の JS ファイル：`/seoul-life/assets/index-Caa9TI5T.js`（依頼文の記載と一致）
+- **演出・実行方針**：ゲームの「演出」設定は初期値のまま（変更なし）。(B) の自作スクリプトは `QA_PHASE5.md` 3章に従い 1項目1本（ワークスペース外の scratch に配置、リポジトリのコードは一切変更なし）、CDP 1操作 30秒・1項目 10分のタイムアウトを設定し、1ブラウザずつ実行。
+- **判定**：**一部要修正**（ゲーム本体は **Medium 1件〔BUG-011〕**・**Low 1件〔BUG-012〕**、既存 e2e 基盤は **Low 1件〔BUG-013〕**。Critical / High なし。第1〜10章通し A13 `1334/1334 OK` および B1〜B3・B5〜B12 すべて合格。B14 は要実機確認）
+
+### 2. Claude Code の結果の引用（区切り8 の報告より）
+- `typecheck`・`lint`・`build`：エラーなし
+- 単体テスト：65ファイル・991件、すべて成功
+- `content:status --strict`：529件すべて確認済み（`reviewed: true`）
+- `pwa-update`（公開URLでは流せないため手元で実施）：18/18 OK（前の版 `dc8c55b` から）
+- e2e（Claude Code 公開URL実施分）：13本すべて OK（約43分）
+
+### 3. (A) 既存の e2e（公開URLに対して1本ずつ実施）
+| # | スクリプト | 判定 | 結果・所要時間 | 流し直し・メモ |
+|---|---|---|---|---|
+| A1 | `qa-saves.mjs` | 要修正 | 1回目：192.1秒 `EXIT_CODE=13`（B3b 付近で `qa-saves.mjs:228`）／2回目（単独実行）：317.0秒 `EXIT_CODE=13`（B1〜B9a 通過後、B9b `ch10-visits-2` で 120秒タイムアウト → `qa-saves.mjs:228`） | 1回流し直し。2回とも CDP 切断による unsettled top-level await（BUG-013）。※対象セーブデータ自体は (B) B1〜B13 ですべて正常読込を確認済み |
+| A2 | `chapters.mjs` | 合格 | `297/297 OK`（325.3秒 / 約5分25秒）、コンソール・通信エラーなし | なし |
+| A3 | `phase2.mjs` | 要修正 | 1回目：`90/91 OK`（314.3秒、コンソール・通信エラーなし）／2回目：32.1秒 `EXIT_CODE=13`（`phase2.mjs:92 await freshStart()`） | 1回流し直し。1回目の NG 1件：`話す：途中の結果を「聞こえた言葉」として出す`（偽の音声認識の確定結果が先に届いたタイミングずれ）。2回目は CDP 切断（BUG-013） |
+| A4 | `phase3.mjs` | 合格 | `114/114 OK`（216.6秒 / 約3分37秒）、コンソール・通信エラーなし | なし |
+| A5 | `phase25.mjs` | 合格 | `250/250 OK`（289.8秒 / 約4分50秒）、コンソール・通信エラーなし | なし |
+| A6 | `phase26.mjs` | 合格 | `100/100 OK`（221.0秒 / 約3分41秒）、コンソール・通信エラーなし | なし |
+| A7 | `phase4.mjs` | 要修正 | 1回目：251.4秒 `EXIT_CODE=13`（`phase4.mjs:633` Service Worker 待機）／2回目：25.6秒 `EXIT_CODE=13`（`phase4.mjs:57 await freshStart()`） | 1回流し直し。2回とも CDP 切断（BUG-013） |
+| A8 | `screens.mjs` | 合格 | `69/69 OK`（155.8秒 / 約2分36秒）、コンソール・通信エラーなし | なし |
+| A9 | `silent-mode.mjs` | 合格 | `48/48 OK`（187.9秒 / 約3分8秒）、コンソール・通信エラーなし | なし |
+| A10 | `old-saves.mjs` | 合格 | `23/23 OK`（78.4秒 / 約1分18秒）、コンソール・通信エラーなし | なし |
+| A11 | `playthrough.mjs --from 10 --order reverse --width both` | 要修正 | 1回目：68.8秒 `EXIT_CODE=13`（`playthrough.mjs:814`）／2回目：153.6秒 `EXIT_CODE=13`（`playthrough.mjs:814`） | 1回流し直し。2回とも CDP 切断（BUG-013）。※第10章逆順訪問自体は B9 で完走確認済み |
+| A12 | `playthrough.mjs --from 10 --width both` | 要修正 | 1回目：31.8秒 `EXIT_CODE=13`（`playthrough.mjs:764`）／2回目：60.1秒 `EXIT_CODE=13`（`playthrough.mjs:814`） | 1回流し直し。2回とも CDP 切断（BUG-013） |
+| A13 | `playthrough.mjs --from 1 --width both` | 合格 | `1334/1334 OK`（1002.1秒 / 約16分42秒）、コンソール・通信エラーなし | なし（第1〜10章・42イベント・375px/1280px 両幅を初回一発完走） |
+
+### 4. (B) 個別の確かめ（B1〜B13。画面写真は `e2e-output/antigravity-phase5/`）
+| 項目 | 判定 | 確認内容 | 画面写真 |
+|---|---|---|---|
+| B1 第5章：タメ口の会話に丁寧語でも正解 | 合格 | `ch05-tameguchi.json` を「ファイルから読み込む」→「つづきから」で `park_003` を開始。手順2で丁寧語 `네, 좋아요!` → **正解！**（直下に「`模範解答：응, 좋아!`」表示）で進行。手順3で丁寧語 `고마워요!` → **正解！**（直下に「`模範解答：고마워!`」表示）でハナの返事 `헤헤, 액자에 넣어 줘!` へ進行。手順4でセーブを読み込み直し、タメ口 `응, 좋아!` → **正解！**（模範解答行なしで `응, 좋아!` 表示）。コンソール・通信エラー 0件 | `B1-turn1-start.png`, `B1-turn1-polite-result.png`, `B1-turn2-polite-result.png`, `B1-turn1-casual-result.png` |
+| B2 第6章：本屋の絵本・絵本コーナー | 合格 | `ch06-book.json` から絵本「桃太郎（`모모타로`）」全8ページ（`momotaro_1.webp`〜`8.webp`、1200×896）の絵・本文・単語タップ（`옛날` → `イェンナル / 昔`・注釈ポップアップ）・ページごとの「日本語訳を見る」を確認。初回読了で経験値 +20（`1137 → 1157`、イベント完了で `1177`）。本屋画面の「絵本コーナー」に桃太郎の表紙が並び、表紙押下から全8ページを読み返して閉じられること、読み返しでは経験値が増えないこと（`1177 → 1177`）を確認。コンソール・通信エラー 0件（※イベント完了時の報酬トースト途中折り返しは BUG-012） | `B2-book-page1.png`, `B2-book-word-popup.png`, `B2-book-page1-trans.png`, `B2-book-page8.png`, `B2-bookstore-corner.png`, `B2-reread-page1.png` |
+| B3 第7章：地区のマップ | 合格 | (a) `ch07-start.json` 解放前は地区タブなし・目標「駅」。`event_025` 完了後に「市場に行けるようになりました」通知が出て「家の近く」「繁華街」タブ（各 `171×44px`・44px以上）が出現。マップを開いた時点で `GAME_SPEC.md` 6-1 通り次の目標（市場）がある「繁華街」が先に選択された（注：`QA_PHASE5.md` B3手順2の記述とは差異あるが仕様通り）。(b) `ch08-start.json` は「家の近く」選択・目標「カフェ」・繁華街（市場）との往復OK。(c) `ch10-visits-2.json` は「家の近く」選択・目標「自宅」・「繁華街 ● 目標」表示、切替後「市場」目標＆「家の近く ● 目標」。エラー 0件 | `B3-step1-ch07-map-no-tabs.png`, `B3-step2-map-town-with-tabs.png`, `B3-step2-map-downtown.png`, `B3-step3-ch08-map-town.png`, `B3-step4-ch10-map-town.png`, `B3-step4-ch10-map-downtown.png` |
+| B4 第7章：市場の注文（間違えたときの反応） | 要修正 | `ch08-start.json` → 繁華街 → 市場 →「注文する（メニューを見る）」。手順2：`커피 주세요` → おかみ「`아이고, 그건 없어요.`」で再回答可（OK）。手順4：`막걸리 한 병 주세요` → 数の確かめ「`네, 한 병이요!`」＋品物のひとこと「`시원한 막걸리 최고예요!`」＋締めで注文完了（OK）。**手順3：`모르겠어요` で期待の「`네? 다시 말해 줄래요?`」ではなく「`아이고, 그건 없어요.`」（メニューにない品物扱い）が出た（BUG-011）** | `B4-market-screen.png`, `B4-order-menu.png`, `B4-step2-not-on-menu.png`, `B4-step3-unknown.png`, `B4-step4-success.png` |
+| B5 第8章：時計の図 | 合格 | `ch08-clock.json` から単語カードをめくり文法カード「時刻の言い方（〜시 〜분）」を確認。2つの時計（`두 시 반` 2時半・`세 시 십 분` 3時10分）の文字盤 1〜12、長針、分に応じて進んだ短針が時刻と一致。375px・1280px とも2つ横並び・横スクロールなし・44px以上。エラー 0件 | `B5-clock-375.png`, `B5-clock-375-full.png`, `B5-clock-1280.png` |
+| B6 第9章：場面の背景・名札だけの人物 | 合格 | `ch09-start.json` → 駅 → `event_033`（地下鉄に乗る）〜 市場 → `event_034`（3番出口へ行く）を完走。背景が `station.webp` → `subway.webp`（地下鉄）→ `downtown.webp`（繁華街）→ `market.webp`（市場）の順に遷移。声だけの話者「`放送`」は人影なしで名札のみ表示。名前のない人物「`通行人`」（`station_002`）は紹介カードが出ず、顔のない半透明灰色の人影（`data-figure="silhouette"`）と役割の名札「`通行人`」で表示。`event_034` 完了後に「薬局に行けるようになりました」通知を確認。エラー 0件 | `B6-station-before.png`, `B6-bg-subway.png`, `B6-voice-only-plate.png`, `B6-bg-downtown.png`, `B6-nameless-passerby.png`, `B6-bg-market.png`, `B6-after-event-034.png` |
+| B7 第9章：薬剤師の立ち絵と紹介カード | 合格 | `ch09-pharmacy.json` → 繁華街 → 薬局。施設画面に白衣の薬剤師（`pharmacist`、`normal.webp`）が立ち、`event_035` 初回会話で「はじめて会う人」紹介カード（`오윤재`・`薬剤師`・紹介文）を確認（375px・1280px 両方）。さらに `pharmacy_001` で誤答（`배가 고파요.`）時に困り顔（`troubled`）、正答（`배가 아파요.`）時に笑顔（`smile`）へ表情が切り替わることを画像で目視確認。エラー 0件 | `B7-pharmacy-facility-375.png`, `B7-pharmacy-facility-1280.png`, `B7-pharmacist-intro-375.png`, `B7-pharmacist-intro-1280.png`, `B7-pharmacist-conv-375.png`, `B7-pharmacist-expr-troubled.png`, `B7-pharmacist-expr-smile.png` |
+| B8 第9章：顔の図（ドリル「体の部分」） | 合格 | `ch09-start.json` → 自宅 → 勉強する → ドリル・テスト →「体の部分」。顔の図（`face.webp`：`머리`・`눈`・`코`・`입`・`귀`）および体の図（`body.webp`：`목`・`어깨`・`팔`・`배`・`손`・`무릎`・`다리`・`발`）の札と矢印が 375px・1280px とも正しい部位を指すことを目視確認。ドリルを4問回答し、選択正解・選択不正解（✗/✓）・書く不正解（差分ハイライト）・聞く不正解（聞き比べる）の表示を確認。エラー 0件 | `B8-body-drill-375-full.png`, `B8-body-drill-1280-full.png`, `B8-drill-q1.png`, `B8-drill-q1-feedback.png`, `B8-drill-q2-feedback.png` |
+| B9 第10章：好きな順に訪ねるイベント | 合格 | (a) `ch10-start.json` で `event_037` 完了後に HUD「好きな順に：カフェ・コンビニ・自宅・市場（残り4）」（375px で `（残り4）` 途中折れなし）、マップにカフェ・コンビニ・自宅の目標＋「繁華街 ● 目標」＋繁華街の市場目標。逆順（市場 `041` → 自宅 `040`〔スジンと玄関 `entrance` で話し完了後部屋 `home` に戻る〕→ コンビニ `039`〔残り1のため単一目標表示＋「いまは、ここですることはありません。」〕→ カフェ `038`）で進行し、4つ完了後に HUD が「夜のポジャンマチャで、ハナとお祝いしよう（市場）」へ遷移。`cafe_014` で `친구하고 영화를 봤어요.`・`시장에 갔어요.` とも正解＋店員返答 `우와, 그래요?` が自然。(b) `ch10-visits-2.json` で HUD「好きな順に：自宅・市場（残り2）」。エラー 0件 | `B9-step2-hud-4.png`, `B9-step2-map-town.png`, `B9-step2-map-downtown.png`, `B9-step3-event040-entrance.png`, `B9-step4-hud-pocha.png`, `B9-step5a-movie-judgment.png`, `B9-step5a-movie-reply.png`, `B9-step5b-market-judgment.png`, `B9-step5b-market-reply.png`, `B9-step6-visits-2.png` |
+| B10 第10章：ポジャンマチャと自由会話 | 合格 | `ch10-before-pocha.json` → 市場 → `event_042`（ポジャンマチャへ行く）。背景が夜のポジャンマチャ（`pocha.webp`）に切替。`market_005` の自由会話で未登録文 `그냥 집에서 잤어` を入力すると「`あと少し！もう一度書いてみましょう。あなたの答え：「그냥 집에서 잤어」`」で再回答可。`영화 봤어!` と読み込み直した `시장에서 떡볶이 먹었어!` のいずれも正解（模範解答表示）となり、ハナの返事「`와, 정말 좋았네!`」がどちらも自然。薬剤師の地の文「仕事帰りなのか、白衣のまま、手には薬の袋を持っています。」は 375px で可読。`market_006`・聞き取り完走後に「🎁 家具「花びん」をもらいました」「🗺 ポジャンマチャに行けるようになりました」通知を確認。繁華街マップに「ポジャンマチャ」の札が出現し、施設画面におかみ（`market_vendor`）が立つことを確認。エラー 0件 | `B10-bg-pocha.png`, `B10-free-turn-prompt.png`, `B10-unregistered-answer.png`, `B10-step3-movie-judgment.png`, `B10-step3-hana-reply.png`, `B10-step4-tteokbokki-judgment.png`, `B10-step4-hana-reply.png`, `B10-step5-pharmacist-narration.png`, `B10-step6-map-downtown-pocha.png`, `B10-step6-pocha-facility.png` |
+| B11 全部を終えたときの HUD | 合格 | `all-clear.json` で HUD「ソウルでの1か月をクリアしました！続きの章は準備中です。好きな場所で遊び直せます」を確認。全9施設（自宅・カフェ・コンビニ・公園・本屋・駅・市場・薬局・ポジャンマチャ）を巡回し、新規イベントボタンなし（「いまは、ここですることはありません。」表示）、本屋の絵本コーナー・カフェと市場の注文・コンビニの買い物・もう一度遊ぶは利用可能。エラー 0件 | `B11-hud-all-clear-375.png`, `B11-pocha-all-clear.png` |
+| B12 家具（Phase 5 配置・重なり＋付け足し：小さな絵の確認） | 合格 | `all-clear.json` → 自宅 → 部屋を飾る。**【付け足し確認】**持ち物の小さな絵（初回 3/3、購入後 13/13：花びん・コートハンガー・薬箱等）とカタログの小さな絵（31/31：コートハンガー・薬箱・チョガクポの壁かけ・月の形のランプ・ふかふかのラグ等）は、スクロール後に 3〜5秒待つことですべて正常に描画されることを確認（※初回訪問直後の Service Worker プリキャッシュと `loading="lazy"` が重なると 2秒時点では未描画のまま残るため、改善提案1として記載）。コートハンガー購入・配置および全組み合わせ（壁の左〔コルクボード・チョガクポ・カレンダー・壁かけ時計〕× コートハンガー、ラグ〔丸い・チェック柄・ふかふか・ござ〕× コートハンガー、花びん × 床の右手前〔クッション・クマのぬいぐるみ・つぼ〕、さらに薬箱・写真の額・勉強机・ギター・地球儀・灯ろう）で不自然な重なりなし、ベッドの布団・クッションの崩れなし、自宅画面の背景への反映も 375px・1280px で確認。エラー 0件 | `B12-01-room-initial-375.png`, `B12v-02-catalog-coat-after-5s.png`, `B12v-03-catalog-jogakbo-after-10s.png`, `B12v-04-owned-after-buy-coat-medbox.png`, `B12v-05-combo-coat-cork-round-vase-bear-medbox-375.png`, `B12v-06-combo-coat-cork-round-vase-bear-medbox-1280.png`, `B12v-07-combo-coat-calendar-mat-vase-jar-frame-375.png`, `B12v-08-combo-coat-clock-check-vase-cushion-375.png`, `B12v-09-tryon-jogakbo-with-coat-375.png`, `B12v-10-tryon-fluffy-with-coat-375.png`, `B12v-11-tryon-desk-375.png`, `B12v-12-tryon-guitar-375.png`, `B12v-13-tryon-globe-375.png`, `B12v-14-tryon-lantern-375.png`, `B12-15-home-bg-with-furniture-375.png`, `B12-16-home-bg-with-furniture-1280.png` |
+| B13 共通チェック | 要修正 | 幅 320px：HUD `（残り2）`（1行）と自宅「勉強する（復習・練習・ハングル）」（途中折れなし）を確認。セーブ：途中リロード→「つづきから」で同じ場所（自宅）・同じ目標に戻ることを確認。幅 375px / 768px / 1280px：Phase 5 追加画面（マップ2地区・市場・薬局・ポジャンマチャ・本屋絵本コーナー・絵本画面・時計の図・ドリル体の部分・自宅全クリアHUD・部屋を飾る）のすべてで横スクロールなし・44px未満ボタン 0件。全項目でコンソールエラー/警告 0件・通信失敗 0件。**ただし幅 375px で3〜4項目が同時に出る報酬トースト（`.toast`）が文字の途中で折り返されて崩れる（BUG-012）** | `B13-320-hud-nowrap.png`, `B13-320-study-nowrap.png`, `B13-map-town-375.png`, `B13-map-downtown-768.png`, `B13-home-allclear-1280.png`, `B13-book-768.png`, `B13-clock-768.png`, `B13-body-drill-768.png`, `B13-room-768.png` |
+
+### 5. 要実機確認（B14）
+- **要実機確認（未確認）**：
+  - 「話す」で答える（マイク）：第5章のタメ口会話（丁寧語でも正解）、第10章の自由会話（`market_005`・`cafe_014` など）。iPhone は Safari とホーム画面起動の両方
+  - 実際の音：市場・薬局・ポジャンマチャの曲、おはなしの効果音（`sizzle`・`subway`）、絵本の曲、韓国語の読み上げ
+  - iPhone・Android 実機での、マップの地区切り替え・家具の置き場所のタッチ操作
+  - 「動きを減らす」オン端末での演出初期値、音声認識非対応ブラウザ（Firefox 等）でのマイク・「話す」非表示、Android 実機（ホーム画面追加含む）、iPhone ホーム画面アプリ起動時の新版自動切替
+- **要実機確認（人間が iPhone で確認済み、`QA_PHASE5.md` 8章より転記）**：
+  - 効果音（波形再生直し後）、一枚絵・部屋の置き場所印（`5ff8385`）、第6・7章の `sizzle`・市場の曲・施設立ち絵・名札だけの人物・家具の透け、机の脚の透け、第8章、第9章の顔の図・薬剤師立ち絵・自宅上の戻るボタン・`subway` 効果音、第10章の好きな順訪問・マップ目標・HUD文言・ポジャンマチャ・花びんとコートハンガーの見え方
+
+### 6. 不具合（本セッションでの再確認・追加分）
+※ `BUG-011`・`BUG-012` は上記記録と同じ番号に合わせて詳細・追加証跡を記載し、e2e 基盤の CDP 切断終了を `BUG-013` として追加します。
+
+#### BUG-011（再確認）：市場の注文で「모르겠어요」等の 해요体（〜요）の不適切な答えが「メニューにない品物」扱いになる
+- **重大度**：Medium
+- **状態**：未対応
+- **状態**：修正済み（再検証待ち）
+- **再現手順**：`ch08-start.json` を読み込み → 繁華街 → 市場 →「注文する（メニューを見る）」→「書く」に `모르겠어요` と入力して「答える」を押す（B4 手順3）。
+- **期待する動き**：おかみが「`네? 다시 말해 줄래요?`（え？もう一回言ってくれる？）」（`order.unclear`）と反応し、画面の案内が「「品物の名前 ＋ 주세요」の形で言ってみましょう。」になる。
+- **実際の動き**：おかみが「`아이고, 그건 없어요.`（あらまあ、それはないのよ。）」（`order.notOnMenu`）と反応し、「あなたの答え：「모르겠어요」。メニューにある品物を選んでみましょう。」と表示される。
+- **画面幅**：375px（全幅共通）
+- **画面写真**：`e2e-output/antigravity-phase5/B4-step3-unknown.png`
+- **原因と修正案**：`src/data/orders/market.json`（`order_003`）の `endings` に `{ "korean": "요", "attached": true }` が含まれており、`src/learning/order/order.ts` L56・L77 で `모르겠어요` の末尾 `요` が一致し、残りの `모르겠어` が `/^[가-힣]+$/` に一致するため `notOnMenu` になっている。`order.ts` L77 を `if (ending.attached !== true && /^[가-힣]+$/.test(name)) consider({ kind: 'notOnMenu' })` とする（明確な注文語尾 `주세요` 等でのみ `notOnMenu` とする）ことで、`커피 주세요` は `notOnMenu`、`떡볶이요` は `ok`、`모르겠어요` は `unclear` に正しく分岐する。
+
+#### BUG-012（再確認・4項目ケース追加）：幅 375px で報酬トースト（`.toast`）に3〜4項目が同時に出ると単語の途中で折り返されて崩れる
+- **重大度**：Low
+- **状態**：未対応
+- **状態**：修正済み（再検証待ち）
+- **再現手順**：幅 375px でイベント完了時に経験値・コイン・解放／家具通知が同時に出る場面（B2 `event_022` 完了、B3 `event_025` 完了、B6 `event_034` 完了、B10 `event_042` 完了直後など）。
+- **期待する動き**：各項目が単語の途中で折れずに読みやすく収まる。
+- **実際の動き**：`src/styles/global.css` の `.toast` が `display: flex`（`flex-wrap` 未指定）・`border-radius: 999px` のため横1列に押し込まれ、4項目同時表示時（`B10-step6-map-downtown-pocha.png`）には「`+20 / 経験 / 値`」「`+20 / コイン`」「`🎁 家具「花び / ん」をもらいまし / た`」「`🗺 ポジャンマチャに / 行けるようになりまし / た`」のように縦長に崩れ、下の HUD や地区タブに重なる。
+- **画面幅**：375px
+- **画面写真**：`e2e-output/antigravity-phase5/B3-step2-map-town-with-tabs.png`, `B6-after-event-034.png`, `B10-step6-map-downtown-pocha.png`
+- **修正案**：`src/styles/global.css` の `.toast` に `flex-wrap: wrap; justify-content: center; max-width: calc(100vw - 24px); border-radius: 20px; row-gap: 4px;` を指定し、`.toast__plus` 等に `white-space: nowrap` を付与する。
+
+#### BUG-013：既存 e2e の共通処理 `scripts/e2e/browser.mjs` で CDP 切断時に Promise が未解決のまま `EXIT_CODE=13` で終了する
+- **重大度**：Low（ゲーム本体ではなく e2e テスト基盤の不具合）
+- **状態**：未対応
+- **状態**：修正済み（再検証待ち）
+- **再現手順**：公開URLに対して `node scripts/e2e/qa-saves.mjs`（A1）、`phase2.mjs`（A3）、`phase4.mjs`（A7）、`playthrough.mjs --from 10`（A11・A12）を Windows 環境の Edge 158 ヘッドレスで実行する。
+- **期待する動き**：タイムアウトや接続断が発生した場合も、理由と位置を明示してエラー終了（または再接続）する。
+- **実際の動き**：Edge との WebSocket 接続が途中で閉じた際、`browser.mjs` の `send()`（L148〜153）にタイムアウトおよび `ws` の `close` イベントでの `pending` reject 処理がないため、Node.js が `Warning: Detected unsettled top-level await`（`EXIT_CODE=13`）で途中終了する。A1・A3（再実行）・A7・A11・A12 で発生。
+- **修正案**：`scripts/e2e/browser.mjs` の `send()` に 30秒のタイムアウトを付け、`ws.addEventListener('close', ...)` / `'error'` で未解決の `pending` Promise を一括 reject する。あわせて `phase2.mjs` の偽音声認識テストで途中結果の確認タイミングに余裕を持たせる。
+
+### 7. 改善提案
+- **B12 カタログの小さな絵の初回読み込み速度**：持ち物（13/13）・カタログ（31/31）ともスクロール後に 3〜5秒待てばすべてのサムネイルが正常表示されることを確認済み（`B12v-02`・`B12v-03`・`B12v-04`）。ただし初回訪問直後は Service Worker のバックグラウンドプリキャッシュと `<img loading="lazy">` が競合し、素早くスクロールすると 2秒前後白い四角が残るケースがあった（`B12-03`・`B12-04`）。各画像は軽量 WebP（6〜15KB 程度）のため、カタログ表示時に `loading="lazy"` を外すか `fetchPriority="high"` を指定すると体感が向上する。
+- **B12「試しに置いてみる」切替時の一瞬の画像引き伸ばし**：壁（左）に丸い「壁かけ時計」を置いた状態で縦長の「チョガクポの壁かけ」を試し置きした直後、`pojagi.webp` 読み込み完了前の一瞬、前の `wall_clock.webp` が縦長枠に引き伸ばされる瞬間を確認した（`B12-11-tryon-jogakbo-with-coat-375.png`。読込完了後は `B12v-09` の通り正常）。`RoomScene.tsx` の家具 `<img>` に `key={item.id}` を付けると防げる。
+- **`QA_PHASE5.md` B3 手順2・B9 手順3 の文言と `GAME_SPEC.md` の整合**：B3 手順2（`event_025` 完了後のマップ初期地区は `GAME_SPEC.md` 6-1 通り「繁華街」）および B9 手順3（残り1件時点の HUD は `GAME_SPEC.md` 3-1 B 通り単一目標表示）は仕様どおり実装されているため、手順書の記述を仕様にそろえると分かりやすい。
+
+### 8. 止めた項目・場所と理由
+- **(B) B1〜B13**：途中で止めた項目なし（全13項目を完了）。
+- **(A) A1（`qa-saves.mjs`）**：1回目 `qa-saves.mjs:228`（192.1秒）、2回目 B9b `ch10-visits-2` タイムアウト後の `qa-saves.mjs:228`（317.0秒）で `EXIT_CODE=13`（BUG-013）。
+- **(A) A3（`phase2.mjs`）**：1回目 `90/91 OK`（途中結果のタイミング1件 NG）、2回目 `phase2.mjs:92` で `EXIT_CODE=13`（32.1秒、BUG-013）。
+- **(A) A7（`phase4.mjs`）**：1回目 `phase4.mjs:633`（251.4秒）、2回目 `phase4.mjs:57`（25.6秒）で `EXIT_CODE=13`（BUG-013）。
+- **(A) A11・A12（`playthrough.mjs --from 10`）**：各2回とも `playthrough.mjs:764` または `814` で `EXIT_CODE=13`（BUG-013）。なお全章通しの **A13（`playthrough.mjs --from 1 --width both`）は `1334/1334 OK`（16分42秒）で完走**。
