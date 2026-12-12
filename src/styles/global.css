@@ -558,6 +558,11 @@ h2.step-heading {
   font-size: 1.05rem;
 }
 
+/* 単語の小テスト（GAME_SPEC 4-2）の、問題の上の一言 */
+.word-quiz__lead {
+  margin: 0;
+}
+
 .nav-row {
   display: grid;
   grid-template-columns: 1fr 2fr;

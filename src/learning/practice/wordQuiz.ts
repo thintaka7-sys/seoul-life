@@ -1,0 +1,98 @@
+// 「覚えよう」のあとの単語の小テスト（GAME_SPEC 4-2。Phase 6 区切り1）の、出す単語・形・まちがいの選択肢の決め方。
+// 教材担当の確かめ用の一覧（scripts/content/quizList.ts。npm run quiz:list）からも使うので、
+// 実行時に読み込むものを持たない（型だけを読み込む。Node でそのまま動くように）。
+
+// 拡張子を付けている：scripts/（Node・nodenext）からも型を確かめるため
+import type { GameEvent, Vocab } from '../../data/types.ts'
+
+/** 1回の小テストの問題の数の上限 */
+export const WORD_QUIZ_MAX = 5
+/** まちがいの選択肢の数（今の練習と同じく、正解を入れて3つ） */
+export const WORD_QUIZ_DISTRACTORS = 2
+
+/** 小テストの問題の形：意味を選ぶ（韓国語を見て日本語を選ぶ）・聞いて選ぶ（聞いて韓国語を選ぶ） */
+export type WordQuizForm = 'koJa' | 'listen'
+
+type Random = () => number
+
+function shuffled<T>(items: readonly T[], random: Random): T[] {
+  const a = [...items]
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1))
+    const t = a[i] as T
+    a[i] = a[j] as T
+    a[j] = t
+  }
+  return a
+}
+
+/** 出す単語：同じものを除き、多ければランダムに5語。出す順も混ぜる */
+export function pickQuizWords(ids: readonly string[], random: Random): string[] {
+  return shuffled([...new Set(ids)], random).slice(0, WORD_QUIZ_MAX)
+}
+
+/** 問題の形：意味を選ぶ・聞いて選ぶを交互に（1問目は意味を選ぶ）。読み上げが使えなければ、意味を選ぶだけ */
+export function quizForms(count: number, audio: boolean): WordQuizForm[] {
+  return Array.from({ length: count }, (_, i) => (audio && i % 2 === 1 ? 'listen' : 'koJa'))
+}
+
+/** その章のイベントの「覚えよう」の単語（ファイルの順、同じものは1つ） */
+export function chapterLearnWords(events: readonly GameEvent[], chapter: number): string[] {
+  const ids: string[] = []
+  for (const event of events) {
+    if (event.chapter !== chapter) continue
+    for (const step of event.steps) if (step.type === 'learn') ids.push(...step.vocabulary)
+  }
+  return [...new Set(ids)]
+}
+
+/**
+ * まちがいの選択肢を選ぶ順。
+ * 1：すでに覚えた単語のうち同じジャンル、2：すでに覚えた単語のうちほかのジャンル、
+ * 3：同じ「覚えよう」のほかの単語、4：同じ章の「覚えよう」の単語（3・4 は同じジャンルが先）。
+ * 正解の単語と、日本語の意味か韓国語が同じ単語（감사합니다 と 고맙습니다 など）は入れない
+ */
+export type DistractorTier = 1 | 2 | 3 | 4
+
+export interface DistractorSources {
+  /** すでに覚えた単語（セーブデータの learning.words） */
+  learned: readonly Vocab[]
+  /** 同じ「覚えよう」の単語 */
+  sameLearn: readonly Vocab[]
+  /** 同じ章の「覚えよう」の単語 */
+  chapter: readonly Vocab[]
+}
+
+/** まちがいの選択肢になりうる単語を、選ぶ順に並べる（random を渡さなければ、同じ順の中は教材の順のまま） */
+export function distractorOrder(answer: Vocab, sources: DistractorSources, random?: Random): { vocab: Vocab; tier: DistractorTier }[] {
+  const mix = (items: readonly Vocab[]) => (random === undefined ? [...items] : shuffled(items, random))
+  const usable = (v: Vocab) => v.id !== answer.id && v.japanese !== answer.japanese && v.korean !== answer.korean
+  const sameGenreFirst = (items: readonly Vocab[]) => [...mix(items.filter((v) => v.genre === answer.genre)), ...mix(items.filter((v) => v.genre !== answer.genre))]
+  const groups: [DistractorTier, Vocab[]][] = [
+    [1, mix(sources.learned.filter((v) => v.genre === answer.genre))],
+    [2, mix(sources.learned.filter((v) => v.genre !== answer.genre))],
+    [3, sameGenreFirst(sources.sameLearn)],
+    [4, sameGenreFirst(sources.chapter)],
+  ]
+  const seen = new Set<string>()
+  const result: { vocab: Vocab; tier: DistractorTier }[] = []
+  for (const [tier, items] of groups) {
+    for (const vocab of items) {
+      if (!usable(vocab) || seen.has(vocab.id)) continue
+      seen.add(vocab.id)
+      result.push({ vocab, tier })
+    }
+  }
+  return result
+}
+
+/** まちがいの選択肢を選ぶ（選択肢どうしも、意味と韓国語が重ならないように） */
+export function pickDistractors(answer: Vocab, sources: DistractorSources, random: Random, count = WORD_QUIZ_DISTRACTORS): Vocab[] {
+  const chosen: Vocab[] = []
+  for (const { vocab } of distractorOrder(answer, sources, random)) {
+    if (chosen.length >= count) break
+    if (chosen.some((c) => c.japanese === vocab.japanese || c.korean === vocab.korean)) continue
+    chosen.push(vocab)
+  }
+  return chosen
+}

@@ -10,6 +10,8 @@
 // - 好きな順のイベント（前提を満たしたイベントが複数。第10章）：マップの目標の印が始められる施設すべてに付き、HUD が「好きな順に：…（残りn）」。
 //   --order reverse で、ファイルと逆の順に遊ぶ。まだ前提を満たしていないイベントのボタンは出ない。全部を終えたら HUD に「ソウルでの1か月をクリアしました！…」
 // - 段階の種類ごとに、横スクロールなし・ボタン44px以上。仮データの印（reviewed: false）が出ない
+// - 単語の小テスト（GAME_SPEC 4-2。Phase 6）：各章の最初の単語の「覚えよう」だけ設定でオンにし、問題の数・形・選択肢・最後のもう一度・
+//   終わりの画面・復習の記録を確かめる（偽の読み上げで「聞いて選ぶ」も出す）。幅の最後に、日付を1日進めて今日の復習に出ることも確かめる
 // 使い方: node scripts/e2e/playthrough.mjs <URL> [--from 4] [--to 10] [--width 320|375|1280|both] [--shots] [--order forward|reverse]
 //   --from 1 にすると、はじめから（第1章）遊ぶ。2以上なら、その前の章のイベントを終えたセーブデータから始める。
 //   教材が --from の章にまだなければ、その旨を出して終わる（終了コード 0）。
@@ -152,7 +154,7 @@ if (targets.length === 0) {
 const chaptersInRange = [...new Set(targets.map((e) => e.chapter))].sort((a, b) => a - b)
 
 const b = await openBrowser('playthrough')
-const { evaluate, click, clickChoice, chooseMode, mainText, saved, viewport, shot, freshStart, check, layoutCheck, send } = b
+const { evaluate, click, clickChoice, chooseMode, mainText, saved, viewport, shot, freshStart, check, layoutCheck, send, reload } = b
 
 /**
  * 頼んだ音声のファイル（CDP の Network.requestWillBeSent で見る）。曲を流したかは、読み込みが終わった記録（resource timing）か、
@@ -228,6 +230,35 @@ if (IOS) {
     })()`,
   })
 }
+// 単語の小テスト（GAME_SPEC 4-2）の「聞いて選ぶ」を出すための偽の読み上げ（phase26.mjs と同じ作り）。
+// localStorage の e2e:fakeSpeech が '1' のときだけ入れる（小テストを確かめる間だけ。ほかの段階は今までどおり、韓国語の音声がない端末で遊ぶ）
+await send('Page.addScriptToEvaluateOnNewDocument', {
+  source: `(() => {
+    if (localStorage.getItem('e2e:fakeSpeech') !== '1') return
+    const voice = { lang: 'ko-KR', name: 'e2e', localService: true, default: false, voiceURI: 'e2e-ko' }
+    window.__spokenLog = []
+    const synth = {
+      speaking: false, pending: false, paused: false,
+      getVoices: () => [voice],
+      speak(u) {
+        window.__spokenLog.push(u.text)
+        const syllables = [...u.text].filter((c) => /[가-힣]/.test(c)).length || 1
+        setTimeout(() => { u.onstart?.(); setTimeout(() => u.onend?.({ elapsedTime: 0 }), 100 * syllables) }, 10)
+      },
+      cancel() {}, pause() {}, resume() {},
+      addEventListener() {}, removeEventListener() {},
+    }
+    class Utterance { constructor(text) { this.text = text; this.lang = ''; this.voice = null; this.rate = 1; this.pitch = 1; this.volume = 1 } }
+    Object.defineProperty(window, 'speechSynthesis', { value: synth, configurable: true })
+    window.SpeechSynthesisUtterance = Utterance
+  })()`,
+})
+// ページの「今」を dayOffset 日進める（phase25.mjs と同じ。localStorage の e2e:dayOffset。小テストで間違えた単語が翌日の復習に出るかの確かめ）
+await send('Page.addScriptToEvaluateOnNewDocument', {
+  source: `(() => { const days = Number(localStorage.getItem('e2e:dayOffset') || 0); if (!days) return; const off = days * 86400000; const R = Date;
+    class D extends R { constructor(...a) { if (a.length === 0) super(R.now() + off); else super(...a) } static now() { return R.now() + off } }
+    window.Date = D })()`,
+})
 /** 本物のマウス操作で押す（ブラウザが「利用者の操作」と認め、音の出口を作れるように）。--ios のときだけ使う */
 async function realClick(text) {
   const pt = await evaluate(`(() => { const el = [...document.querySelectorAll('button')].find((x) => x.textContent.trim().startsWith(${JSON.stringify(text)})); if (!el) return null; const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 } })()`)
@@ -621,6 +652,174 @@ async function playListening(eventId, P) {
   await click('次へ')
 }
 
+// ---------- 単語の小テスト（GAME_SPEC 4-2。Phase 6 区切り1） ----------
+// e2e の初めの設定では小テストはオフ（browser.mjs の FAST_SETTINGS）。各章の最初の単語の「覚えよう」だけ、設定の画面でオンにして答える。
+// 1問目はわざと間違え、ほかは正解する。最後の「もう一度」で正解し、結果のあと、間違えた単語が翌日の復習に入ったことを確かめる
+/** 小テストを確かめた「幅:章」 */
+const quizTried = new Set()
+/** 小テストで間違えた単語（幅ごと。幅の最後に、翌日の今日の復習に出ることを確かめる） */
+const quizMissed = new Map()
+const QUIZ_LEAD = 'いま覚えた単語を、確かめてみましょう。'
+const QUIZ_RETRY_LEAD = '間違えた単語を、もう一度確かめましょう。'
+const QUIZ_HEADING = '覚えたか確かめよう'
+const localDay = (offset) => {
+  const d = new Date(Date.now() + offset * 86400000)
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+/** その要素の文字が何行で出ているか（幅320 で折れないかの確かめ） */
+const textLines = (selector) =>
+  evaluate(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); if (!el) return 0; const r = document.createRange(); r.selectNodeContents(el); return new Set([...r.getClientRects()].filter((x) => x.width > 0).map((x) => Math.round(x.top))).size })()`)
+/** いまの小テストの画面（問題・見出し・一言） */
+const readQuiz = () =>
+  evaluate(`(() => {
+    const plain = (el) => { if (!el) return null; const c = el.cloneNode(true); c.querySelectorAll('rt, .quiz-option__mark').forEach((r) => r.remove()); return c.textContent.replace(/\\s+/g, ' ').trim() }
+    const q = document.querySelector('.practice')
+    return {
+      heading: plain(document.querySelector('main .step-heading')),
+      leads: [...document.querySelectorAll('.word-quiz__lead')].map(plain),
+      question: q ? plain(q.querySelector('.step-heading')) : null,
+      target: q ? plain(q.querySelector('.quiz-target')) : null,
+      audio: q ? [...q.querySelectorAll('button')].some((b) => b.textContent.includes('聞く')) : false,
+      options: q ? [...q.querySelectorAll('.quiz-option')].map(plain) : [],
+      result: !!document.querySelector('.result'),
+    }
+  })()`)
+const clickOption = (text) =>
+  evaluate(`(() => { const plain = (el) => { const c = el.cloneNode(true); c.querySelectorAll('rt, .quiz-option__mark').forEach((r) => r.remove()); return c.textContent.replace(/\\s+/g, ' ').trim() }; const b = [...document.querySelectorAll('.practice .quiz-option')].find((o) => plain(o) === ${JSON.stringify(text)}); if (!b || b.disabled) return false; b.click(); return true })()`)
+
+/** 設定の画面（イベントの上の「設定」から）で、単語の小テストを on にする。first なら、切り替える前とあとを撮る */
+async function setWordQuiz(on, Q, W, first) {
+  await click('設定')
+  await waitFor(`!!document.querySelector('input[name="wordQuiz"]')`)
+  const inputs = `[...document.querySelectorAll('input[name="wordQuiz"]')]`
+  await evaluate(`${inputs}[0]?.closest('fieldset')?.scrollIntoView({ block: 'center' })`)
+  if (first) {
+    check(`${Q}：設定の画面に「単語の小テスト」（する／しない）がある。e2e の初めの設定では「しない」`, (await evaluate(`${inputs}.map((i) => i.closest('label').textContent.trim() + ':' + i.checked).join(',')`)) === 'する:false,しない:true')
+    if (SHOTS) await shot(`quiz-${W}-settings-off`)
+  }
+  await evaluate(`${inputs}[${on ? 0 : 1}].click()`)
+  await sleep(150)
+  check(`${Q}：設定で小テストを「${on ? 'する' : 'しない'}」にすると、設定（v8）に保存する`, await evaluate(`(() => { const s = JSON.parse(localStorage.getItem('seoul-life:settings')); return s.version === 8 && s.wordQuiz === ${on} })()`))
+  if (first && SHOTS) await shot(`quiz-${W}-settings-on`)
+  await click('戻る')
+  await sleep(200)
+}
+
+/** 小テストを確かめる（その章の最初の単語の「覚えよう」で、カードの1枚目が出ているときに呼ぶ） */
+async function playWordQuiz(ev, step, stepIndex, P, W) {
+  const firstInWidth = ![...quizTried].some((k) => k.startsWith(`${W}:`))
+  quizTried.add(`${W}:${ev.chapter}`)
+  const Q = `${P} 小テスト`
+  const shots = SHOTS && firstInWidth
+  // 偽の読み上げを入れて開き直し（「聞いて選ぶ」を出すため）、イベントの続きから
+  await evaluate(`localStorage.setItem('e2e:fakeSpeech', '1')`)
+  await reload()
+  await start('つづきから')
+  await waitFor(`!!document.querySelector('.learn-card')`, 5000)
+  await setWordQuiz(true, Q, W, firstInWidth)
+  // カードをめくって「覚えた！」
+  for (let i = 0; i < 40 && !(await evaluate(`[...document.querySelectorAll('main button')].some((b) => b.textContent.trim() === '覚えた！')`)); i++) await click('次へ')
+  await click('覚えた！')
+  await waitFor(`!!document.querySelector('.practice')`)
+
+  const words = [...new Set(step.vocabulary)].map((id) => vocab.get(id)).filter((v) => v !== undefined)
+  const byKo = new Map(words.map((v) => [v.korean, v]))
+  const expected = Math.min(5, words.length)
+  const forms = []
+  const positions = []
+  let missed = null
+  let optionsOk = true
+  let leadOk = true
+  let retried = []
+  let retryLeadOk = false
+  let headingLines = 1
+  for (let guard = 0; guard < 20; guard++) {
+    const q = await readQuiz()
+    if (q.result || q.question === null) break
+    const retry = q.heading?.includes('もう一度') ?? false
+    positions.push(q.heading)
+    headingLines = Math.max(headingLines, await textLines('main .step-heading'))
+    let v
+    if (q.audio) {
+      await evaluate(`window.__spokenLog.length = 0`)
+      await click('▶ 聞く')
+      await waitFor(`window.__spokenLog.length > 0`)
+      v = byKo.get(await evaluate(`window.__spokenLog.at(-1)`))
+    } else v = byKo.get(q.target)
+    if (v === undefined) await stuck(`${Q}：問題の単語が「覚えよう」の単語にありません（${q.target ?? '聞く問題'}）`)
+    const answer = q.audio ? v.korean : v.japanese
+    if (!retry) forms.push(q.audio ? 'listen' : 'koJa')
+    optionsOk &&= q.options.length === 3 && new Set(q.options).size === 3 && q.options.filter((o) => o === answer).length === 1
+    const first = positions.length === 1
+    if (first) leadOk = q.leads.length === 1 && q.leads[0] === QUIZ_LEAD
+    else if (retry && retried.length === 0) retryLeadOk = q.leads.length === 1 && q.leads[0] === QUIZ_RETRY_LEAD
+    else if (q.leads.length > 0) leadOk = false
+    if (retry) retried.push(v.id)
+    if (shots && first) await shot(`quiz-${W}-1-koja`)
+    if (shots && q.audio && !retry && forms.filter((f) => f === 'listen').length === 1) await shot(`quiz-${W}-listen`)
+    if (shots && retry && retried.length === 1) await shot(`quiz-${W}-retry`)
+    // 1問目はわざと間違える
+    const choice = first ? q.options.find((o) => o !== answer) : answer
+    if (first) missed = v
+    if (!(await clickOption(choice))) await stuck(`${Q}：選択肢が押せません（${choice}）`)
+    await sleep(150)
+    const text = await mainText()
+    check(`${Q}：${retry ? 'もう一度の問題' : `${positions.length}問目`}は、${first ? 'わざと間違えて「おしい！」' : '正解して「正解！」'}`, first ? text.includes('おしい！') : text.includes('正解！'), text.slice(0, 120))
+    if (shots && first) await shot(`quiz-${W}-wrong`)
+    await layoutCheck(`${Q}（${retry ? 'もう一度' : `${positions.length}問目`}）`)
+    const next = (await evaluate(`[...document.querySelectorAll('main button')].some((b) => b.textContent.trim() === '結果を見る')`)) ? '結果を見る' : '次へ'
+    await click(next)
+    await sleep(150)
+  }
+  const audioForms = Array.from({ length: expected }, (_, i) => (i % 2 === 1 ? 'listen' : 'koJa'))
+  check(`${Q}：問題は ${expected}問（「覚えよう」の単語 ${words.length}語から、5語まで）。見出しは「${QUIZ_HEADING}（1 / ${expected}）」から`, forms.length === expected && positions[0] === `${QUIZ_HEADING}（1 / ${expected}）`, positions.join(' | '))
+  check(`${Q}：意味を選ぶ・聞いて選ぶを交互に出す（1問目は意味を選ぶ）`, forms.join(',') === audioForms.join(','), forms.join(','))
+  check(`${Q}：選択肢は3つで重ならず、正解が1つ入る`, optionsOk)
+  check(`${Q}：1問目の上に「${QUIZ_LEAD}」（ほかの問題にはない）`, leadOk)
+  check(`${Q}：最後に、間違えた単語だけをもう一度（1問）。上に「${QUIZ_RETRY_LEAD}」`, retried.length === 1 && retried[0] === missed?.id && retryLeadOk && positions.at(-1) === `${QUIZ_HEADING}（もう一度 1 / 1）`, `${retried.join(',')} ${positions.at(-1)}`)
+  check(`${Q}：見出しが幅${W}で折れない（1行）`, headingLines === 1, `${headingLines}行`)
+  const result = await mainText()
+  check(`${Q}：終わりに「${expected}問中 ${expected - 1}問正解」と、間違えた単語は明日の復習に出ることを出す`, result.includes(`${expected}問中 ${expected - 1}問正解`) && result.includes('明日の復習にもう一度出ます'), result.slice(0, 200))
+  if (SHOTS && (firstInWidth || W === 320)) await shot(`quiz-${W}-result`)
+  if (W === 320) check(`${Q}：終わりの画面が幅320に収まる`, (await textLines('.result .correct')) === 1)
+  await layoutCheck(`${Q}（終わり）`)
+  await click('先へ進む')
+  await sleep(200)
+  const s = await saved()
+  const rec = missed === null ? undefined : s.learning.review[`word:${missed.id}`]
+  check(`${Q}：間違えた単語（${missed?.korean}）は覚えた記録が付き、復習の記録が「間違い・翌日（${localDay(1)}）」になる`, missed !== null && s.learning.words[missed.id] !== undefined && rec?.stage === 0 && rec.wrong >= 1 && rec.due === localDay(1), JSON.stringify(rec))
+  check(`${Q}：「先へ進む」で「覚えよう」の次の段階へ`, s.progress.activeEvent === null || s.progress.activeEvent.id !== ev.id || s.progress.activeEvent.step > stepIndex, JSON.stringify(s.progress.activeEvent))
+  if (missed !== null) quizMissed.set(W, [...(quizMissed.get(W) ?? []), missed])
+  // 小テストをオフに戻し、偽の読み上げを外して開き直す（ほかの段階は今までどおり）
+  await evaluate(`(() => { const s = JSON.parse(localStorage.getItem('seoul-life:settings')); s.wordQuiz = false; localStorage.setItem('seoul-life:settings', JSON.stringify(s)); localStorage.removeItem('e2e:fakeSpeech') })()`)
+  await reload()
+  await start('つづきから')
+  await sleep(300)
+}
+
+/** 幅の最後に：日付を1日進めると、小テストで間違えた単語が今日の復習の最初に出る（間違えた回数の多い順のため） */
+async function checkQuizReview(W) {
+  const missed = quizMissed.get(W) ?? []
+  if (missed.length === 0) return
+  await evaluate(`localStorage.setItem('e2e:dayOffset', '1')`)
+  await reload()
+  await start('つづきから')
+  await sleep(300)
+  if (!(await evaluate(`[...document.querySelectorAll('main button')].some((b) => b.textContent.includes('勉強する'))`))) await goTo(initialLocations[0] ?? 'home', `${W} 小テストの復習`, undefined)
+  await click('勉強する', { exact: false })
+  await click('今日の復習', { exact: false })
+  await click('はじめる')
+  await waitFor(`!!document.querySelector('.practice')`, 8000)
+  const q = await evaluate(`(() => { const plain = (el) => { if (!el) return null; const c = el.cloneNode(true); c.querySelectorAll('rt').forEach((r) => r.remove()); return c.textContent.replace(/\\s+/g, ' ').trim() }; const p = document.querySelector('.practice'); return { target: plain(p?.querySelector('.quiz-target')), ja: plain(p?.querySelector('.practice-ja__text')), blankJa: plain(p?.querySelector('.practice-ja .muted')) } })()`)
+  const hit = missed.find((v) => v.korean === q.target || [v.japanese, v.exampleJapanese].includes(q.ja) || [v.japanese, v.exampleJapanese].includes(q.blankJa))
+  check(`${W}：翌日の今日の復習の最初の問題は、小テストで間違えた単語（${missed.map((v) => v.korean).join('・')}）のどれか`, hit !== undefined, JSON.stringify(q))
+  if (hit === undefined) {
+    await shot(`quiz-review-${W}`)
+    console.log((await mainText()).slice(0, 400))
+  }
+  await evaluate(`localStorage.removeItem('e2e:dayOffset')`)
+}
+
 const clearedChapters = new Set()
 /** 章の終わりの画面 */
 async function playChapterEnd(ev, P, W) {
@@ -717,7 +916,9 @@ async function playEvent(ev, W) {
       const plain = (t) => t.replace(/\s/g, '')
       check(`${P}：コラム ${step.id} の韓国語 ${koreans.length} 文を、そのまま出す（ㅋㅋㅋ などの字母も）`, koreans.every((k) => plain(text).includes(plain(k))), text.slice(0, 200))
     }
-    if (step.type === 'conversation' && (await has('.conversation'))) await playConversation(step.id, P, a.step, ev.id)
+    // 単語の小テスト（GAME_SPEC 4-2）：各章の最初の単語の「覚えよう」だけ、オンにして答える
+    if (step.type === 'learn' && step.vocabulary.length > 0 && !quizTried.has(`${W}:${ev.chapter}`) && (await has('.learn-card'))) await playWordQuiz(ev, step, a.step, P, W)
+    else if (step.type === 'conversation' && (await has('.conversation'))) await playConversation(step.id, P, a.step, ev.id)
     else if (step.type === 'reading' && (await has('.reading-step'))) await playReading(step.id, P)
     else if (step.type === 'order' && (await has('.order-step'))) await playOrder(step.id, P)
     else if (step.type === 'listening' && (await has('.quiz .choice__button, .notice--warn'))) await playListening(ev.id, P)
@@ -886,6 +1087,8 @@ for (const [W, H, mobile] of WIDTHS) {
     console.log(`音の記録：e2e-output/playthrough/audio-log-${W}.txt`)
     if (IOS) console.log(`鳴らした数：波形 ${await evaluate('window.__bufferStarts')}・発振器 ${await evaluate('window.__oscStarts')}`)
   }
+  // 小テストで間違えた単語が、翌日の今日の復習に出る（最後に1回。日付を進めて開き直すので、ほかの確かめのあと）
+  await checkQuizReview(W)
 }
 
 await b.finish()

@@ -17,7 +17,8 @@
     "assets": "node scripts/assets/build.ts",
     "audio": "node scripts/audio/build.ts",
     "icons": "node scripts/icons/build.ts",
-    "content:status": "node scripts/content/status.ts"
+    "content:status": "node scripts/content/status.ts",
+    "quiz:list": "node scripts/content/quizList.ts"
   },
   "dependencies": {
     "es-hangul": "^2.4.0",

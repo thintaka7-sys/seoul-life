@@ -36,7 +36,7 @@ describe('書き出しファイル', () => {
     const file = createExport(playedSave(), deviceA, T)
     expect(file).toMatchObject({ format: EXPORT_FORMAT, exportVersion: EXPORT_VERSION, exportedAt: T, save: playedSave() })
     for (const key of DEVICE_SETTING_KEYS) expect(file.settings, key).not.toHaveProperty(key)
-    expect(file.settings).toMatchObject({ furigana: 'tap', bgmVolume: 30, version: 7 })
+    expect(file.settings).toMatchObject({ furigana: 'tap', bgmVolume: 30, version: 8 })
     expect(portableSettings(deviceA)).toEqual(file.settings)
   })
 
@@ -63,7 +63,7 @@ describe('書き出しファイル', () => {
     if (!result.ok) return
     expect(result.save.version).toBe(CURRENT_SAVE_VERSION)
     expect(result.migratedFrom).toBe(1)
-    expect(result.settings).toMatchObject({ furigana: 'tap', speechRate: 'slow', version: 7 })
+    expect(result.settings).toMatchObject({ furigana: 'tap', speechRate: 'slow', version: 8 })
   })
 
   it('設定が読めないファイルでも、セーブデータは読み込み、設定は今のまま', () => {

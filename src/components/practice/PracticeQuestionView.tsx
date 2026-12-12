@@ -227,7 +227,7 @@ export function PracticeQuestionView({ q, position, onAnswered, onNext, nextLabe
 
   return (
     <section className="panel quiz practice" aria-label="問題">
-      <p className="muted small">{position}</p>
+      {position !== '' && <p className="muted small">{position}</p>}
       <p className="step-heading">{q.heading}</p>
       <PromptView prompt={q.prompt} display={display} answered={answered} />
       {promptExtra}

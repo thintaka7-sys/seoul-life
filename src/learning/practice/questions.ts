@@ -254,6 +254,20 @@ export function wordQuestions(v: Vocab, pool: readonly Vocab[], options: Questio
 
 // ---------- 文法 ----------
 
+/**
+ * 「覚えよう」のあとの小テスト（GAME_SPEC 4-2）の1問。形とまちがいの選択肢は呼び出し側で決める（wordQuiz.ts）。
+ * 問題文・答え方は、練習の「意味を選ぶ」（koJa）・「聞いて選ぶ」（listen）と同じ
+ */
+export function wordQuizQuestion(v: Vocab, form: 'koJa' | 'listen', distractors: readonly Vocab[], options: { random: Random; chapter: number }): PracticeQuestion {
+  const model = vocabPhrase(v)
+  const base = { key: `word:${v.id}`, chapter: options.chapter, model }
+  const choices = shuffle([v, ...distractors], options.random)
+  if (form === 'koJa') {
+    return { ...base, form, heading: 'この言葉の意味を選んでください', prompt: { kind: 'korean', phrase: model }, body: { type: 'choose', options: choices.map((o) => jaOption(o.japanese)), answers: [v.japanese] } }
+  }
+  return { ...base, form, heading: '聞こえた言葉を選んでください', prompt: { kind: 'audio', phrase: model }, body: { type: 'choose', options: choices.map((o) => koOption(o)), answers: [v.korean] } }
+}
+
 function examplePhrase(ex: GrammarExample): Phrase {
   return { korean: ex.korean, pronunciation: ex.pronunciation, japanese: ex.japanese }
 }

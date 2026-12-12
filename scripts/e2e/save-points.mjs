@@ -49,7 +49,7 @@ export const FURNITURE_EXTRA = { file: 'all-clear-furniture-plus-level-coins', j
 
 /** ゲームの初めの設定（src/storage/settings.ts の defaultSettings()）から、端末ごとの値（slowSpeech・quietAfterVoiceInput・lastExportAt）を除いたもの */
 export const PORTABLE_DEFAULT_SETTINGS = {
-  version: 7,
+  version: 8,
   furigana: 'recommended',
   translation: 'always',
   speechRate: 'normal',
@@ -61,6 +61,7 @@ export const PORTABLE_DEFAULT_SETTINGS = {
   bgm: true,
   bgmVolume: 60,
   sfxVolume: 80,
+  wordQuiz: true,
 }
 
 /** セーブデータを、書き出しファイルの形で書く（ゲームの serializeExport と同じ：2文字の字下げ・最後に改行） */

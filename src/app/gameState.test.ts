@@ -596,6 +596,34 @@ describe('復習・練習・ドリル・テスト・スタンプ（Phase 2.5）'
     expect(answered.save?.learning.drills['dq_001']).toEqual({ correctAt: T1 })
     expect(answered.save?.stats.xp).toBe(content.balance.xp.drillItem)
   })
+
+  it('「覚えよう」のあとの小テスト（GAME_SPEC 4-2）：覚えた記録を付け、間違えた単語は間違い1・翌日の復習に。正解は覚えた日と同じ。経験値は覚えた分だけ', () => {
+    let s = run(atHome(), { type: 'startEvent', eventId: 'event_001', now: T1 })
+    while (s.run !== null && eventById(s.run.eventId).steps[s.run.step]?.type !== 'learn') s = completeCurrentStep(s)
+    const step = s.run === null ? undefined : eventById(s.run.eventId).steps[s.run.step]
+    if (step?.type !== 'learn') throw new Error('event_001 に「覚えよう」がない')
+    const [wrongId, rightId] = step.vocabulary
+    if (wrongId === undefined || rightId === undefined) throw new Error('単語が2つ以上いる')
+    const plain = reducer(s, { type: 'learnDone', now: T1 })
+    const quizzed = reducer(s, { type: 'learnDone', now: T1, quiz: [{ key: `word:${wrongId}`, correct: false }, { key: `word:${rightId}`, correct: true }] })
+    expect(quizzed.save?.learning.words[wrongId]).toBeDefined()
+    expect(quizzed.save?.learning.review[`word:${wrongId}`]).toEqual({ stage: 0, due: '2026-11-19', correct: 0, wrong: 1, lastAt: null })
+    expect(quizzed.save?.learning.review[`word:${rightId}`]).toEqual(plain.save?.learning.review[`word:${rightId}`])
+    expect(quizzed.save?.stats.xp).toBe(plain.save?.stats.xp)
+    expect(quizzed.run?.step).toBe(plain.run?.step)
+  })
+
+  it('前に覚えた単語を小テストで間違えたら、最初の間隔に戻す', () => {
+    let s = run(atHome(), { type: 'startEvent', eventId: 'event_001', now: T1 })
+    while (s.run !== null && eventById(s.run.eventId).steps[s.run.step]?.type !== 'learn') s = completeCurrentStep(s)
+    const step = s.run === null ? undefined : eventById(s.run.eventId).steps[s.run.step]
+    const id = step?.type === 'learn' ? step.vocabulary[0] : undefined
+    if (id === undefined || s.save === null) throw new Error('単語がない')
+    const key = `word:${id}`
+    const save = { ...s.save, learning: { ...s.save.learning, words: { [id]: { learnedAt: T0, chapter: 1 } }, review: { [key]: { stage: 3, due: '2026-12-01', correct: 3, wrong: 0, lastAt: T0 } } } }
+    const quizzed = reducer({ ...s, save }, { type: 'learnDone', now: T1, quiz: [{ key, correct: false }] })
+    expect(quizzed.save?.learning.review[key]).toMatchObject({ stage: 0, due: '2026-11-19', wrong: 1, correct: 3 })
+  })
 })
 
 describe('選択の往復（Phase 2.5）', () => {

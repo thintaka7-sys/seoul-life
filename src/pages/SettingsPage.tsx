@@ -218,6 +218,17 @@ export function SettingsPage() {
       </fieldset>
 
       <fieldset className="field">
+        <legend>単語の小テスト</legend>
+        {([true, false] as const).map((on) => (
+          <label key={String(on)} className="radio">
+            <input type="radio" name="wordQuiz" checked={settings.wordQuiz === on} onChange={() => change({ wordQuiz: on })} />
+            <span>{on ? 'する' : 'しない'}</span>
+          </label>
+        ))}
+        <p className="muted small">「覚えよう」で単語を見たあとに、覚えたかを確かめる問題を出します。間違えた単語は、次の日の復習に出ます。</p>
+      </fieldset>
+
+      <fieldset className="field">
         <legend>音声入力（話して答える）</legend>
         {([true, false] as const).map((on) => (
           <label key={String(on)} className="radio">

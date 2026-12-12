@@ -127,7 +127,8 @@ export type GameAction =
   /** message・dictionary・dayEnd の段階を終えた */
   | { type: 'stepDone'; now: string }
   /** learn の段階（単語カード）を見終えた */
-  | { type: 'learnDone'; now: string }
+  /** 「覚えよう」を終えた。quiz は単語の小テスト（GAME_SPEC 4-2）の1回目の答え（出さなかったときは省略） */
+  | { type: 'learnDone'; now: string; quiz?: readonly { key: string; correct: boolean }[] }
   /** 会話の1往復に答えた（往復ごとに経験値を付ける） */
   | { type: 'conversationAnswered'; turn: number; method: ClearMethod; now: string }
   /** 会話を最後まで見た */
@@ -783,7 +784,9 @@ export function createGameReducer(deps: GameDeps) {
         const chapter = findEvent(events, run.eventId)?.chapter ?? 1
         const forms = deps.formKeysOf === undefined ? [] : step.vocabulary.flatMap(deps.formKeysOf)
         const learned = learnItems(state.save, { ...step, forms }, chapter, balance, action.now)
-        return finishStep({ ...state, save: learned.save }, learned.reward, action.now)
+        // 小テストの答えは、覚えた記録を付けたあとに、練習と同じく記録する（間違えた単語は最初の間隔に戻り、翌日の復習に出る。経験値なし）
+        const quizzed = (action.quiz ?? []).reduce((save, a) => answerReview(save, a.key, a.correct, 'practice', balance, action.now).save, learned.save)
+        return finishStep({ ...state, save: quizzed }, learned.reward, action.now)
       }
 
       case 'conversationAnswered': {

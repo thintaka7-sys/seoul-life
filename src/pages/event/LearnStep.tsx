@@ -1,17 +1,20 @@
 import { useState } from 'react'
 import { useGame, nowIso } from '../../app/GameContext'
-import { useFuriganaDisplay } from '../../app/hooks'
+import { useFuriganaDisplay, useSpeechStatus } from '../../app/hooks'
 import { Button } from '../../components/Button'
 import { KoreanText } from '../../components/KoreanText'
 import { SpeakButton } from '../../components/SpeakButton'
 import { SpeechNotice } from '../../components/SpeechNotice'
 import { Translation } from '../../components/Translation'
-import { findGrammar, findVocab } from '../../data'
+import { content, findGrammar, findVocab } from '../../data'
 import type { Grammar, Vocab } from '../../data/types'
 import type { FuriganaDisplay } from '../../learning/furigana/furigana'
 import { Figures } from '../../components/figures/Figure'
 import { TeacherSays } from '../../components/TeacherCall'
 import { VocabForms } from '../../components/VocabForms'
+import { PracticeRunner } from '../../components/practice/PracticeRunner'
+import type { PracticeQuestion } from '../../learning/practice/questions'
+import { buildWordQuiz } from '../../learning/practice/wordQuizQuestions'
 
 type Card = { kind: 'vocab'; vocab: Vocab } | { kind: 'grammar'; grammar: Grammar }
 
@@ -70,10 +73,68 @@ function GrammarCard({ grammar, display }: { grammar: Grammar; display: Furigana
   )
 }
 
-export function LearnStep({ vocabulary, grammar, chapter }: { vocabulary: readonly string[]; grammar: readonly string[]; chapter: number }) {
+/**
+ * 「覚えよう」のあとの単語の小テスト（GAME_SPEC 4-2）。答えは、終えて「先へ進む」を押したときに、覚えた記録と一緒に保存する
+ * （途中でアプリを閉じたら何も記録しない。開き直すと「覚えよう」の1枚目から）
+ */
+function WordQuiz({ questions }: { questions: readonly PracticeQuestion[] }) {
   const { dispatch } = useGame()
+  return (
+    <PracticeRunner
+      questions={questions}
+      retry
+      onAnswer={() => {}}
+      header={({ position, first, retryStart }) => (
+        <>
+          <p className="step-heading">覚えたか確かめよう（{position}）</p>
+          {/* 狭い画面では読点のあとで折る（「確かめましょ／う。」のように語の途中で折れないように） */}
+          {first && (
+            <p className="word-quiz__lead">
+              <span className="nowrap">いま覚えた単語を、</span>
+              <span className="nowrap">確かめてみましょう。</span>
+            </p>
+          )}
+          {retryStart && (
+            <p className="word-quiz__lead">
+              <span className="nowrap">間違えた単語を、</span>
+              <span className="nowrap">もう一度確かめましょう。</span>
+            </p>
+          )}
+        </>
+      )}
+      resultTitle={(round) => (round.results.every((r) => r.correct) ? '全部正解！ しっかり覚えましたね。' : 'おつかれさまでした')}
+      finish={(round) => (
+        <Button variant="primary" onClick={() => dispatch({ type: 'learnDone', now: nowIso(), quiz: round.results.map((r) => ({ key: r.key, correct: r.correct })) })}>
+          先へ進む
+        </Button>
+      )}
+    />
+  )
+}
+
+export function LearnStep({ vocabulary, grammar, chapter }: { vocabulary: readonly string[]; grammar: readonly string[]; chapter: number }) {
+  const { state, dispatch } = useGame()
   const display = useFuriganaDisplay(chapter)
+  const speech = useSpeechStatus()
   const [index, setIndex] = useState(0)
+  const [quiz, setQuiz] = useState<PracticeQuestion[] | null>(null)
+
+  /** 「覚えた！」：小テストを出すときは出し、出さないときはそのまま終える（遊び直しでは出さない） */
+  function done() {
+    const save = state.save
+    if (save !== null && state.settings.wordQuiz && state.run?.replay !== true && vocabulary.length > 0) {
+      const learned = Object.keys(save.learning.words)
+      const questions = buildWordQuiz({ vocabulary, chapter, learned, audio: speech.state === 'available', random: Math.random }, content.vocabulary, content.events)
+      if (questions.length > 0) {
+        setQuiz(questions)
+        window.scrollTo(0, 0)
+        return
+      }
+    }
+    dispatch({ type: 'learnDone', now: nowIso() })
+  }
+
+  if (quiz !== null) return <WordQuiz questions={quiz} />
 
   const cards: Card[] = [
     ...vocabulary.flatMap((id): Card[] => {
@@ -101,7 +162,7 @@ export function LearnStep({ vocabulary, grammar, chapter }: { vocabulary: readon
           前へ
         </Button>
         {last ? (
-          <Button variant="primary" onClick={() => dispatch({ type: 'learnDone', now: nowIso() })}>
+          <Button variant="primary" onClick={done}>
             覚えた！
           </Button>
         ) : (

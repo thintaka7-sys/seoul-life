@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_SETTINGS, SETTINGS_KEY, defaultSettings, loadSettings, saveSettings, type Settings, type SettingsV5, type SettingsV6 } from './settings'
+import { DEFAULT_SETTINGS, SETTINGS_KEY, defaultSettings, loadSettings, saveSettings, type Settings, type SettingsV5, type SettingsV6, type SettingsV7 } from './settings'
 import { MemoryStorage, quotaError } from './testing'
 
 describe('設定の保存と読み込み', () => {
   it('保存されていなければ初期値（フリガナはおすすめ、訳はいつも表示、読み上げ・文字送りはふつう、効果音はオン、演出はふつう、音声入力はオンで説明は未読）', () => {
     expect(loadSettings(new MemoryStorage())).toEqual({ kind: 'default', settings: DEFAULT_SETTINGS })
     expect(DEFAULT_SETTINGS).toEqual({
-      version: 7,
+      version: 8,
       furigana: 'recommended',
       translation: 'always',
       speechRate: 'normal',
@@ -21,6 +21,7 @@ describe('設定の保存と読み込み', () => {
       sfxVolume: 80,
       quietAfterVoiceInput: false,
       lastExportAt: null,
+      wordQuiz: true,
     })
   })
 
@@ -36,7 +37,7 @@ describe('設定の保存と読み込み', () => {
     expect(defaultSettings({ prefersReducedMotion: true })).toEqual({ ...DEFAULT_SETTINGS, effects: 'reduced' })
   })
 
-  it('v1 の設定は、フリガナと読み上げを引き継いで v7 にする（増えた項目は初期値）', () => {
+  it('v1 の設定は、フリガナと読み上げを引き継いで v8 にする（増えた項目は初期値）', () => {
     const storage = new MemoryStorage()
     storage.setItem(SETTINGS_KEY, JSON.stringify({ version: 1, furigana: 'tap', speechRate: 'slow' }))
     expect(loadSettings(storage)).toEqual({ kind: 'ok', settings: { ...DEFAULT_SETTINGS, furigana: 'tap', speechRate: 'slow' } })
@@ -49,7 +50,7 @@ describe('設定の保存と読み込み', () => {
     expect(loadSettings(storage)).toMatchObject({ kind: 'repaired', settings: { furigana: 'recommended', speechRate: 'slow', textSpeed: 'normal' } })
   })
 
-  it('v2 の設定は、すべての項目を引き継いで v7 にする（訳・音声入力・ゆっくりの読み上げは初期値）', () => {
+  it('v2 の設定は、すべての項目を引き継いで v8 にする（訳・音声入力・ゆっくりの読み上げは初期値）', () => {
     const storage = new MemoryStorage()
     storage.setItem(SETTINGS_KEY, JSON.stringify({ version: 2, furigana: 'off', speechRate: 'slow', textSpeed: 'fast', soundEffects: false, effects: 'reduced' }))
     expect(loadSettings(storage)).toEqual({
@@ -58,21 +59,21 @@ describe('設定の保存と読み込み', () => {
     })
   })
 
-  it('v3 の設定は、すべての項目を引き継いで v7 にする（ゆっくりの読み上げは、まだ確かめていない）', () => {
+  it('v3 の設定は、すべての項目を引き継いで v8 にする（ゆっくりの読み上げは、まだ確かめていない）', () => {
     const storage = new MemoryStorage()
     const { slowSpeech: _omit, ...v3 } = { ...DEFAULT_SETTINGS, version: 3, furigana: 'off', translation: 'tap', voiceInputNoticeSeen: true }
     storage.setItem(SETTINGS_KEY, JSON.stringify(v3))
     expect(loadSettings(storage)).toEqual({ kind: 'ok', settings: { ...DEFAULT_SETTINGS, furigana: 'off', translation: 'tap', voiceInputNoticeSeen: true } })
   })
 
-  it('v4 の設定は、すべての項目を引き継いで v7 にする（BGM はオン、音量は初期値）', () => {
+  it('v4 の設定は、すべての項目を引き継いで v8 にする（BGM はオン、音量は初期値）', () => {
     const storage = new MemoryStorage()
     const { bgm: _b, bgmVolume: _v, sfxVolume: _s, quietAfterVoiceInput: _q, lastExportAt: _e, ...v4 } = { ...DEFAULT_SETTINGS, version: 4, soundEffects: false, slowSpeech: { rate: 0.35, measuredAt: '2026-11-22T10:00:00.000Z' } }
     storage.setItem(SETTINGS_KEY, JSON.stringify(v4))
     expect(loadSettings(storage)).toEqual({ kind: 'ok', settings: { ...DEFAULT_SETTINGS, soundEffects: false, slowSpeech: v4.slowSpeech } })
   })
 
-  it('v5 の設定は、すべての項目を引き継いで v7 にする（話して答えたあと止めるかは、端末に合わせた初期値）', () => {
+  it('v5 の設定は、すべての項目を引き継いで v8 にする（話して答えたあと止めるかは、端末に合わせた初期値）', () => {
     const storage = new MemoryStorage()
     const { quietAfterVoiceInput: _q, lastExportAt: _e, ...rest } = { ...DEFAULT_SETTINGS, bgm: false, bgmVolume: 30, voiceInputNoticeSeen: true }
     const v5: SettingsV5 = { ...rest, version: 5 }
@@ -91,12 +92,28 @@ describe('設定の保存と読み込み', () => {
     expect(loadSettings(storage, { hasAudioSession: true })).toMatchObject({ kind: 'repaired', settings: { quietAfterVoiceInput: true } })
   })
 
-  it('v6 の設定は、すべての項目を引き継いで v7 にする（まだ書き出していない）', () => {
+  it('v6 の設定は、すべての項目を引き継いで v8 にする（まだ書き出していない）', () => {
     const storage = new MemoryStorage()
     const { lastExportAt: _e, ...rest } = { ...DEFAULT_SETTINGS, quietAfterVoiceInput: true, furigana: 'off' as const }
     const v6: SettingsV6 = { ...rest, version: 6 }
     storage.setItem(SETTINGS_KEY, JSON.stringify(v6))
     expect(loadSettings(storage)).toEqual({ kind: 'ok', settings: { ...DEFAULT_SETTINGS, quietAfterVoiceInput: true, furigana: 'off', lastExportAt: null } })
+  })
+
+  it('v7 の設定は、すべての項目を引き継いで v8 にする（単語の小テストはオン）', () => {
+    const storage = new MemoryStorage()
+    const { wordQuiz: _w, ...rest } = { ...DEFAULT_SETTINGS, furigana: 'off' as const, lastExportAt: '2026-11-25T12:00:00.000Z' }
+    const v7: SettingsV7 = { ...rest, version: 7 }
+    storage.setItem(SETTINGS_KEY, JSON.stringify(v7))
+    expect(loadSettings(storage)).toEqual({ kind: 'ok', settings: { ...DEFAULT_SETTINGS, furigana: 'off', lastExportAt: '2026-11-25T12:00:00.000Z', wordQuiz: true } })
+  })
+
+  it('単語の小テストのオン・オフを読み込む。正しくない値は初期値（オン）に戻す', () => {
+    const storage = new MemoryStorage()
+    storage.setItem(SETTINGS_KEY, JSON.stringify({ ...DEFAULT_SETTINGS, wordQuiz: false }))
+    expect(loadSettings(storage)).toEqual({ kind: 'ok', settings: { ...DEFAULT_SETTINGS, wordQuiz: false } })
+    storage.setItem(SETTINGS_KEY, JSON.stringify({ ...DEFAULT_SETTINGS, wordQuiz: 'off' }))
+    expect(loadSettings(storage)).toMatchObject({ kind: 'repaired', settings: { wordQuiz: true } })
   })
 
   it('書き出した日時（lastExportAt）を読み込む。日時でない値は「まだ書き出していない」に戻す', () => {
@@ -136,7 +153,7 @@ describe('設定の保存と読み込み', () => {
   it('保存した設定を読み込める', () => {
     const storage = new MemoryStorage()
     const settings: Settings = {
-      version: 7,
+      version: 8,
       furigana: 'tap',
       translation: 'off',
       speechRate: 'slow',
@@ -151,6 +168,7 @@ describe('設定の保存と読み込み', () => {
       sfxVolume: 0,
       quietAfterVoiceInput: true,
       lastExportAt: '2026-11-25T12:00:00.000Z',
+      wordQuiz: false,
     }
     expect(saveSettings(storage, settings)).toEqual({ ok: true })
     expect(loadSettings(storage)).toEqual({ kind: 'ok', settings })
