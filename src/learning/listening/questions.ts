@@ -5,6 +5,7 @@
 
 import type { Conversation, GameEvent, ListeningSentence, Vocab } from '../../data/types'
 import { shuffle, type Random } from '../hangul/quiz'
+import { avoids, NO_AVOID, type AvoidPairs } from '../practice/confusables'
 
 export type ListeningKind = 'word' | 'reply' | 'sentence'
 
@@ -41,6 +42,8 @@ export interface ListeningSources {
   conversations: readonly Conversation[]
   events: readonly GameEvent[]
   sentences: readonly ListeningSentence[]
+  /** まちがいの選択肢にしない単語の組 */
+  avoid?: AvoidPairs
 }
 
 export interface ListeningProgress {
@@ -52,8 +55,10 @@ export interface ListeningProgress {
 function wordQuestions(sources: ListeningSources, progress: ListeningProgress, random: Random): ListeningQuestion[] {
   const learned = sources.vocabulary.filter((v) => progress.words[v.id] !== undefined)
   return learned.flatMap((v) => {
-    const sameCategory = learned.filter((o) => o.id !== v.id && o.genre === v.genre && o.korean !== v.korean)
-    const others = learned.filter((o) => o.id !== v.id && o.genre !== v.genre && o.korean !== v.korean)
+    const avoid = sources.avoid ?? NO_AVOID
+    const usable = (o: Vocab) => o.id !== v.id && o.korean !== v.korean && !avoids(avoid, v.id, o.id)
+    const sameCategory = learned.filter((o) => usable(o) && o.genre === v.genre)
+    const others = learned.filter((o) => usable(o) && o.genre !== v.genre)
     const picked: Vocab[] = []
     for (const o of [...shuffle(sameCategory, random), ...shuffle(others, random)]) {
       if (picked.length >= WORD_OPTIONS - 1) break

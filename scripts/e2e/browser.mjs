@@ -23,7 +23,7 @@ const LOAD_TIMEOUT_MS = 60_000
 
 /** 設定を「文字送りなし」にして、操作を速く・確実にする（文字送りの確認をするときは使わない） */
 export const FAST_SETTINGS = {
-  version: 8,
+  version: 9,
   furigana: 'recommended',
   translation: 'always',
   speechRate: 'normal',
@@ -40,10 +40,12 @@ export const FAST_SETTINGS = {
   lastExportAt: null,
   // 単語の小テスト（GAME_SPEC 4-2）は、e2e ではふだんオフ。オンで答える確かめは playthrough.mjs（各章の最初の単語の「覚えよう」）
   wordQuiz: false,
+  // ノートの書き取り（GAME_SPEC 4-12）の日本語のヒント。初期値（出す）
+  noteHint: true,
 }
 
 /** いまのセーブデータの版（src/storage/saveData.ts の CURRENT_SAVE_VERSION） */
-export const SAVE_VERSION = 8
+export const SAVE_VERSION = 9
 
 /**
  * いまの版のセーブデータ。第1章のはじめ（空港・タクシー・先生の授業。event_004・005）を終えて、自宅にいる。
@@ -62,6 +64,7 @@ export function saveAtHome(patch = {}) {
     achievements: {},
     home: { owned: {}, placement: {} },
     daily: { stamps: [], rewards: {} },
+    note: { introSeen: false, sessions: 0, retry: [], xpDay: null },
   }
   return {
     ...base,
@@ -70,6 +73,7 @@ export function saveAtHome(patch = {}) {
     learning: { ...base.learning, ...patch.learning },
     stats: { ...base.stats, ...patch.stats },
     daily: { ...base.daily, ...patch.daily },
+    note: { ...base.note, ...patch.note },
   }
 }
 

@@ -93,7 +93,7 @@ for (const [W, H] of [
     JSON.stringify(file?.settings),
   )
   check(`${P} 書き出し：「書き出しました」と出し、最後に書き出した日時を出す`, (await settingsText()).includes('書き出しました') && (await settingsText()).includes('最後に書き出した日時'), await settingsText())
-  check(`${P} 書き出し：書き出した日時を設定（v8）に保存する`, await evaluate(`(() => { const s = JSON.parse(localStorage.getItem('seoul-life:settings')); return s.version === 8 && typeof s.lastExportAt === 'string' })()`))
+  check(`${P} 書き出し：書き出した日時を設定（v9）に保存する`, await evaluate(`(() => { const s = JSON.parse(localStorage.getItem('seoul-life:settings')); return s.version === 9 && typeof s.lastExportAt === 'string' })()`))
   if (W === 375) await shot('375-02-settings-exported')
   await layoutCheck(`${P} 設定画面（書き出した後）`)
   await click('戻る')

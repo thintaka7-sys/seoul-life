@@ -20,5 +20,8 @@
   { "id": "achievement_019", "titleJa": "おはなし好き", "descriptionJa": "おはなしを5つ見る", "condition": { "type": "storiesSeen", "target": 5 }, "coins": 20, "reviewed": true, "notes": "Claude Code の案（2026-11-25）／確認：開発者・教材担当（2026-11-25）" },
   { "id": "achievement_020", "titleJa": "気になる言葉", "descriptionJa": "見かけた単語を3つ覚える（言葉を押して「覚える」）", "condition": { "type": "wordsSeen", "target": 3 }, "coins": 20, "reviewed": true, "notes": "Claude Code の案（2026-11-25）／確認：開発者・教材担当（2026-11-25）" },
   { "id": "achievement_021", "titleJa": "ソウル暮らしに慣れてきた", "descriptionJa": "レベル5になる", "condition": { "type": "level", "target": 5 }, "coins": 50, "reviewed": true, "notes": "Claude Code の案（2026-11-25）／確認：開発者・教材担当（2026-11-25）" },
-  { "id": "achievement_022", "titleJa": "すっかりソウルの住人", "descriptionJa": "レベル10になる", "condition": { "type": "level", "target": 10 }, "coins": 80, "reviewed": true, "notes": "Claude Code の案（2026-11-25）／確認：開発者・教材担当（2026-11-25）" }
+  { "id": "achievement_022", "titleJa": "すっかりソウルの住人", "descriptionJa": "レベル10になる", "condition": { "type": "level", "target": 10 }, "coins": 80, "reviewed": true, "notes": "Claude Code の案（2026-11-25）／確認：開発者・教材担当（2026-11-25）" },
+  { "id": "achievement_023", "titleJa": "はじめてのノート", "descriptionJa": "ノートの書き取りを1回する", "condition": { "type": "notesWritten", "target": 1 }, "coins": 20, "reviewed": true, "notes": "教材担当の案（2026-12-13）" },
+  { "id": "achievement_024", "titleJa": "手が覚えてきた", "descriptionJa": "ノートの書き取りを10回する", "condition": { "type": "notesWritten", "target": 10 }, "coins": 40, "reviewed": true, "notes": "教材担当の案（2026-12-13）" },
+  { "id": "achievement_025", "titleJa": "書き取りの達人", "descriptionJa": "ノートの書き取りを50回する", "condition": { "type": "notesWritten", "target": 50 }, "coins": 80, "reviewed": true, "notes": "教材担当の案（2026-12-13）" }
 ]

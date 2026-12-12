@@ -5,7 +5,7 @@
 
 import { isDateString } from '../learning/review/dates'
 
-export const CURRENT_SAVE_VERSION = 8
+export const CURRENT_SAVE_VERSION = 9
 
 /** v1（Phase 0）。移行のために型を残しておく */
 export interface SaveDataV1 {
@@ -239,8 +239,41 @@ export interface SaveDataV8 extends Omit<SaveDataV7, 'version' | 'progress'> {
   }
 }
 
+/** 経験値が付いたノートの回数（その日の分。GAME_SPEC 7-1 の上限のため） */
+export interface NoteXpDay {
+  /** 端末の日付（YYYY-MM-DD） */
+  date: string
+  /** その日に経験値が付いた回数 */
+  count: number
+}
+
+/**
+ * ノートの書き取りの記録（GAME_SPEC 4-12）。自分で付けた ○・△・× は、今日の復習・図鑑の習得状況に入れない
+ */
+export interface NoteRecord {
+  /** 先生の説明を見たか（初めて開いたときだけ出す） */
+  introSeen: boolean
+  /** 1回分を書き終えた回数（実績に使う） */
+  sessions: number
+  /** 「もう一度書く」リスト（△・× を付けた単語ID。入った順） */
+  retry: string[]
+  /** 経験値が付いた日と回数。まだなら null */
+  xpDay: NoteXpDay | null
+}
+
+/** v9（Phase 6）：ノートの書き取りの記録を追加 */
+export interface SaveDataV9 extends Omit<SaveDataV8, 'version'> {
+  version: 9
+  note: NoteRecord
+}
+
 /** 現在のバージョンのセーブデータ */
-export type SaveData = SaveDataV8
+export type SaveData = SaveDataV9
+
+/** ノートの記録の初め */
+export function emptyNoteRecord(): NoteRecord {
+  return { introSeen: false, sessions: 0, retry: [], xpDay: null }
+}
 
 /** 会話の記録のキー（会話ID#往復の番号） */
 export function conversationTurnKey(conversationId: string, turn: number): string {
@@ -249,7 +282,7 @@ export function conversationTurnKey(conversationId: string, turn: number): strin
 
 export function createNewSave(nowIso: string): SaveData {
   return {
-    version: 8,
+    version: 9,
     createdAt: nowIso,
     updatedAt: nowIso,
     progress: { currentLocationId: null, completedEvents: [], activeEvent: null, storiesSeen: {}, booksRead: {}, notices: [] },
@@ -258,6 +291,7 @@ export function createNewSave(nowIso: string): SaveData {
     achievements: {},
     home: { owned: {}, placement: {} },
     daily: { stamps: [], rewards: {} },
+    note: emptyNoteRecord(),
   }
 }
 
@@ -322,6 +356,20 @@ function isDatedRecord(v: unknown): boolean {
   return isObj(v) && isIsoDate(v['at'])
 }
 
+function isNoteRecord(v: unknown): boolean {
+  if (!isObj(v)) return false
+  const retry = v['retry']
+  const xpDay = v['xpDay']
+  return (
+    typeof v['introSeen'] === 'boolean' &&
+    isNonNegativeInt(v['sessions']) &&
+    Array.isArray(retry) &&
+    retry.every((id) => typeof id === 'string') &&
+    new Set(retry).size === retry.length &&
+    (xpDay === null || (isObj(xpDay) && isDateString(xpDay['date']) && isNonNegativeInt(xpDay['count'])))
+  )
+}
+
 function isTestRecord(v: unknown): boolean {
   if (!isObj(v)) return false
   const passedAt = v['passedAt']
@@ -368,6 +416,8 @@ export function isSaveData(v: unknown): v is SaveData {
   if (!isRecordOf(v['achievements'], isDatedRecord)) return false
   const home = v['home']
   if (!isObj(home) || !isRecordOf(home['owned'], isDatedRecord) || !isRecordOf(home['placement'], (id) => typeof id === 'string')) return false
+
+  if (!isNoteRecord(v['note'])) return false
 
   const daily = v['daily']
   return isObj(daily) && Array.isArray(daily['stamps']) && daily['stamps'].every(isDateString) && isRecordOf(daily['rewards'], isDatedRecord)

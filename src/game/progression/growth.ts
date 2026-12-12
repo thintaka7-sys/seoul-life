@@ -51,6 +51,7 @@ export function achievementValue(condition: Achievement['condition'], save: Save
     itemsOrdered: () => Object.values(learning.orders).reduce((sum, o) => sum + o.items.length, 0),
     storiesSeen: () => count(progress.storiesSeen),
     level: () => levelOf(save.stats.xp, ctx.balance.levels),
+    notesWritten: () => save.note.sessions,
   }
   return values[condition.type]()
 }

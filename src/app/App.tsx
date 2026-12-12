@@ -17,6 +17,7 @@ import { ChapterTestPage } from '../pages/study/ChapterTestPage'
 import { DrillPage } from '../pages/study/DrillPage'
 import { EarListPage } from '../pages/study/EarListPage'
 import { EarSetPage } from '../pages/study/EarSetPage'
+import { NotePage } from '../pages/study/NotePage'
 import { DrillsPage } from '../pages/study/DrillsPage'
 import { StampCardPage } from '../pages/StampCardPage'
 import { AchievementsPage } from '../pages/AchievementsPage'
@@ -84,6 +85,8 @@ function SceneView({ scene }: { scene: Scene }) {
       return <EarListPage />
     case 'earSet':
       return <EarSetPage setId={scene.setId} />
+    case 'note':
+      return <NotePage />
     case 'conversations':
       return <ConversationListPage />
     case 'conversationReplay':

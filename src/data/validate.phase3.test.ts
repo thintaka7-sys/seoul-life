@@ -98,7 +98,7 @@ const event = (id: string, extra: Record<string, unknown> = {}) => ({
 })
 
 const balance = {
-  xp: { learnWord: 2, conversationChoice: 10, conversationWrite: 15, eventComplete: 20, hangulLesson: 20, listening: 3, review: 3, drillItem: 2, chapterTest: 30, readingQuestion: 5, order: 15, book: 20 },
+  xp: { learnWord: 2, conversationChoice: 10, conversationWrite: 15, eventComplete: 20, hangulLesson: 20, listening: 3, review: 3, drillItem: 2, chapterTest: 30, readingQuestion: 5, order: 15, book: 20, note: 10 },
   furiganaAlwaysUntilChapter: 3,
   initialLocations: ['home'],
   startLocation: 'home',
@@ -112,6 +112,8 @@ const balance = {
   testQuestions: 10,
   testPassPercent: 80,
   earQuestions: 10,
+  noteQuestions: 5,
+  noteXpPerDay: 3,
   stampActivities: ['review'],
   levels: { thresholds: [0, 100, 250], stepAfter: 200 },
   coins: { eventComplete: 20, chapterClear: 50, chapterTest: 50 },
@@ -132,6 +134,7 @@ const base: ContentInput = {
   chapters: { 'ch.json': [1, 2, 3].map((chapter) => ({ chapter, titleJa: `第${chapter}章`, goalJa: 'できること' })) },
   achievements: {},
   furniture: {},
+  confusables: {},
   vocabulary: { 'v.json': [vocab('vocab_001', '커피', 'コピ'), vocab('vocab_002', '아메리카노', 'アメリカノ'), vocab('vocab_003', '치즈케이크', 'チジュケイク')] },
   grammar: {},
   conversations: {},

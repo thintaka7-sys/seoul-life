@@ -353,15 +353,52 @@ describe('v7 → v8', () => {
     expect(result.ok).toBe(true)
     if (!result.ok) return
     expect(result.data).toEqual({ ...v7, version: 8, progress: { ...v7.progress, booksRead: {} } })
-    expect(isSaveData(result.data)).toBe(true)
+    const current = migrate(structuredClone(v7), MIGRATIONS, CURRENT_SAVE_VERSION)
+    expect(current.ok && isSaveData(current.data)).toBe(true)
   })
 
   it('読んだ絵本の記録の値が正しくなければ、壊れたデータとして扱う', () => {
-    const result = migrate(structuredClone(v7), MIGRATIONS, 8)
+    const result = migrate(structuredClone(v7), MIGRATIONS, CURRENT_SAVE_VERSION)
     if (!result.ok) throw new Error(result.detail)
     const v8 = result.data as unknown as SaveData
     expect(isSaveData({ ...v8, progress: { ...v8.progress, booksRead: { book_001: { readAt: '2026-12-05T10:00:00.000Z' } } } })).toBe(true)
     expect(isSaveData({ ...v8, progress: { ...v8.progress, booksRead: { book_001: { readAt: 'x' } } } })).toBe(false)
     expect(isSaveData({ ...v8, progress: { ...v8.progress, booksRead: undefined } })).toBe(false)
+  })
+})
+
+describe('v8 → v9', () => {
+  const v8 = {
+    version: 8,
+    createdAt: '2026-11-18T10:00:00.000Z',
+    updatedAt: '2026-12-13T03:00:00.000Z',
+    progress: { currentLocationId: 'home', completedEvents: ['event_004', 'event_005'], activeEvent: null, storiesSeen: {}, booksRead: { book_001: { readAt: '2026-12-05T10:00:00.000Z' } }, notices: [] },
+    learning: { words: { vocab_001: { learnedAt: '2026-11-18T10:05:00.000Z', chapter: 1 } }, grammar: {}, conversations: {}, hangul: {}, listening: {}, review: {}, drills: {}, tests: {}, seen: {}, readings: {}, orders: {}, forms: {} },
+    stats: { xp: 1500, coins: 400, levelShown: 7 },
+    achievements: { achievement_001: { at: '2026-11-18T10:05:00.000Z' } },
+    home: { owned: {}, placement: {} },
+    daily: { stamps: ['2026-12-12', '2026-12-13'], rewards: {} },
+  }
+
+  it('ノートの書き取りの記録を空で足し、ほかはそのまま引き継ぐ', () => {
+    const result = migrate(structuredClone(v8), MIGRATIONS, 9)
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(result.data).toEqual({ ...v8, version: 9, note: { introSeen: false, sessions: 0, retry: [], xpDay: null } })
+    expect(isSaveData(result.data)).toBe(true)
+  })
+
+  it('ノートの記録の値が正しくなければ、壊れたデータとして扱う', () => {
+    const result = migrate(structuredClone(v8), MIGRATIONS, 9)
+    if (!result.ok) throw new Error(result.detail)
+    const v9 = result.data as unknown as SaveData
+    const note = (patch: Record<string, unknown>) => ({ ...v9, note: { ...v9.note, ...patch } })
+    expect(isSaveData(note({ introSeen: true, sessions: 3, retry: ['vocab_001', 'vocab_002'], xpDay: { date: '2026-12-13', count: 2 } }))).toBe(true)
+    expect(isSaveData(note({ introSeen: 'yes' }))).toBe(false)
+    expect(isSaveData(note({ sessions: -1 }))).toBe(false)
+    expect(isSaveData(note({ retry: ['vocab_001', 'vocab_001'] }))).toBe(false)
+    expect(isSaveData(note({ retry: [1] }))).toBe(false)
+    expect(isSaveData(note({ xpDay: { date: 'x', count: 1 } }))).toBe(false)
+    expect(isSaveData({ ...v9, note: undefined })).toBe(false)
   })
 })

@@ -1,7 +1,7 @@
 // 教材が差し替わる前のセーブデータ（古い会話IDの記録・ずれた段階の番号・旧形式 v2）を読み込めることを確かめる。
 // Phase 3（セーブデータ v6）で物語を章立てに組み直したので、物語の進み具合は最初から（第1章の空港）になり、
 // 覚えた単語・会話の記録・経験値は残り、「物語が新しくなりました」と「レベル・コイン・実績が加わりました」を一度だけ知らせる（Phase 3 計画 Q5・Phase 4）。
-// v7 のセーブデータが v8（第6章。読んだ絵本の記録）に移ることも確かめる。
+// v7 のセーブデータが v8（第6章。読んだ絵本の記録）に移ること、v8 のセーブデータが v9（Phase 6 区切り2。ノートの書き取りの記録）に移ることも確かめる。
 // 使い方: node scripts/e2e/old-saves.mjs <URL>
 
 import { SAVE_VERSION, openBrowser, sleep } from './browser.mjs'
@@ -105,6 +105,26 @@ check(
     v8.progress.notices.length === 0 &&
     (await evaluate(`document.querySelector('h1')?.textContent`)) === '自宅',
   JSON.stringify({ version: v8.version, progress: v8.progress, stats: v8.stats }),
+)
+check(`v7 → v${SAVE_VERSION}：ノートの書き取りの記録（空）も足す`, JSON.stringify(v8.note) === JSON.stringify({ introSeen: false, sessions: 0, retry: [], xpDay: null }), JSON.stringify(v8.note))
+
+// v8（第6章〜Phase 6 区切り1）→ v9（Phase 6 区切り2）：ノートの書き取りの記録を空で足すだけ。ほかはそのまま、お知らせも出さない
+const v8Save = { ...v7, version: 8, progress: { ...v7.progress, booksRead: { book_001: { readAt: T } } }, stats: { xp: 900, coins: 300, levelShown: 5 } }
+await freshStart({ save: v8Save })
+await click('つづきから')
+await sleep(300)
+const v9 = await saved()
+check(
+  `v8 → v${SAVE_VERSION}：ノートの書き取りの記録（空）を足し、読んだ絵本・進み具合・経験値・家具はそのまま。お知らせは出さない`,
+  v9.version === SAVE_VERSION &&
+    JSON.stringify(v9.note) === JSON.stringify({ introSeen: false, sessions: 0, retry: [], xpDay: null }) &&
+    v9.progress.booksRead.book_001?.readAt === T &&
+    JSON.stringify(v9.progress.completedEvents) === JSON.stringify(v7Events) &&
+    v9.stats.xp === 900 &&
+    v9.home.placement.wall_left === 'furniture_001' &&
+    v9.progress.notices.length === 0 &&
+    (await evaluate(`document.querySelector('h1')?.textContent`)) === '自宅',
+  JSON.stringify({ version: v9.version, note: v9.note, progress: v9.progress, stats: v9.stats }),
 )
 
 b.finish()

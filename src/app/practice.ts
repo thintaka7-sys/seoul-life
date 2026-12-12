@@ -2,9 +2,13 @@
 
 import { content } from '../data'
 import { parseFormId } from '../learning/forms/forms'
+import { avoidPairs } from '../learning/practice/confusables'
 import { createPracticeIndex } from '../learning/practice/questions'
 import { parseReviewKey, reviewKey } from '../learning/review/review'
 import type { SaveData } from '../storage/saveData'
+
+/** まちがいの選択肢にしない単語の組（小テスト・練習・今日の復習・リスニングで使う） */
+export const wordAvoid = avoidPairs(content.confusables)
 
 /** 教材から問題を作る索引（ドリルとテストの問題も含む） */
 export const practiceIndex = createPracticeIndex({
@@ -13,6 +17,7 @@ export const practiceIndex = createPracticeIndex({
   conversations: content.conversations,
   drillGroups: [...content.drills.map((d) => d.items), ...content.chapterTests.map((t) => t.items)],
   earSets: content.earSets,
+  avoid: wordAvoid,
 })
 
 /**

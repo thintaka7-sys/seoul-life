@@ -19,10 +19,10 @@
 | 最新のコミット | `git log -1` で確認。Phase 5 の主なコミットは1章の表 |
 | 画面に出しているバージョン | 「開発版（Phase 6）」（`src/app/gameInfo.ts` の `BUILD_LABEL`。e2e の phase4.mjs が文字を確かめている）。これまでは「Phase の最初のコミットで変える」決まりだった（BUG-006）。**Phase 6 の完了のときに、タイトル画面の「開発版」の表示を消し、版の番号を設定の画面の下に小さく出す**（開発者の希望。PHASE6_PLAN 3-2・Q7、GAME_SPEC 3-1 A・G）。版の番号の形は、そのときの計画で決める |
 | 仕様書 | GAME_SPEC.md **v2.21**（2026-12-13。Phase 6 の中身：単語の小テスト（4-2）・ノートの書き取り（4-12）・復習とスタンプとの関係（7-1・7-4・7-5・7-6）・12章の Phase 6 と完了条件。まだゲームには入っていない）。v2.20（2026-12-10）までの中身はゲームに入っている |
-| 単体テスト | 67ファイル・1015件（すべて成功。2026-12-13、Phase 6 区切り1） |
-| ブラウザでの確認 | `scripts/e2e/` の12本（3章）。2026-12-11（区切り8）の結果：chapters 297・phase2 91・phase3 114・phase25 253・phase26 108・phase4 196・screens 69・silent-mode 48・old-saves 23・qa-saves 37・playthrough（2つの幅）--from 1 で 1334・--from 10 で 270・--from 10 --order reverse で 274・pwa-update 18（前の版 dc8c55b から）、すべて成功。手元の preview で全部を1本ずつ流して約48分（--from 1 が約17分）。公開URL（d03214f）でも pwa-update 以外の13本を流し、同じ件数ですべて成功（約43分）。検証のあとの直しで playthrough に報酬の知らせの確かめを足し、--from 1 で 1418・--from 10 で 284・reverse で 288 になった（ほかは同じ。phase25 252・phase26 116）。Phase 6 区切り1（2026-12-13）で playthrough に単語の小テストの確かめを足し、--from 1 で 1850・--from 10 で 332・reverse で 336 になった（ほかは chapters 297・phase2 91・phase3 114・phase25 254・phase26 116・phase4 196・screens 69・silent-mode 48・old-saves 23・qa-saves 37・pwa-update 18）。phase25・phase26 は出る問題の形が毎回変わるので件数が少し動く。各スクリプトの件数は `scripts/e2e/README.md` |
+| 単体テスト | 69ファイル・1044件（すべて成功。2026-12-13、Phase 6 区切り2） |
+| ブラウザでの確認 | `scripts/e2e/` の12本（3章）。2026-12-11（区切り8）の結果：chapters 297・phase2 91・phase3 114・phase25 253・phase26 108・phase4 196・screens 69・silent-mode 48・old-saves 23・qa-saves 37・playthrough（2つの幅）--from 1 で 1334・--from 10 で 270・--from 10 --order reverse で 274・pwa-update 18（前の版 dc8c55b から）、すべて成功。手元の preview で全部を1本ずつ流して約48分（--from 1 が約17分）。公開URL（d03214f）でも pwa-update 以外の13本を流し、同じ件数ですべて成功（約43分）。検証のあとの直しで playthrough に報酬の知らせの確かめを足し、--from 1 で 1418・--from 10 で 284・reverse で 288 になった（ほかは同じ。phase25 252・phase26 116）。Phase 6 区切り1（2026-12-13）で playthrough に単語の小テストの確かめを足し、--from 1 で 1850・--from 10 で 332・reverse で 336 になった（ほかは chapters 297・phase2 91・phase3 114・phase25 254・phase26 116・phase4 196・screens 69・silent-mode 48・old-saves 23・qa-saves 37・pwa-update 18）。Phase 6 区切り2（2026-12-13）：note 133 を足して13本。chapters 297・phase2 91・phase3 114・phase25 251・phase26 116・phase4 196・screens 73・silent-mode 48・note 133・old-saves 25・qa-saves 37・playthrough --from 1 で 1850・--from 10 で 332・reverse で 336・第1章だけ（2つの幅）146・幅320 で 74・pwa-update 18（前の版 9837197 から）、すべて成功（phase3 の形の問題 1件と playthrough の翌日の復習の確かめ 1件は、流し直し・確かめの直しで通った）。phase25・phase26 は出る問題の形が毎回変わるので件数が少し動く。各スクリプトの件数は `scripts/e2e/README.md` |
 | QA_REPORT.md | BUG-001〜013 すべて再検証OK。Phase 4 は Antigravity の検証（2026-11-26）で合格・不具合なし。Phase 5 は Antigravity の検証（2026-12-11）で Critical・High なし。BUG-011（Medium）・012・013（Low）を直し、再検証（2026-12-11）で合格。最後に「Phase 5 完了の記録」（2026-12-12） |
-| セーブデータ | **v8**（`seoul-life:save`。v7 に、読んだ絵本の記録 `progress.booksRead` を追加（Phase 5 の第6章）。`src/storage/saveData.ts` の `SaveDataV8`）。設定は **v8**（`seoul-life:settings`。v7 で最後に書き出した日時 `lastExportAt`、v8（Phase 6 区切り1）で単語の小テストのオン・オフ `wordQuiz`。初めはオン。書き出しに入れる）。Phase 5 で形式を変えたのは v8 の1回だけ。Phase 6 ではセーブデータは変えず、設定を v8 にした |
+| セーブデータ | **v8**（`seoul-life:save`。v7 に、読んだ絵本の記録 `progress.booksRead` を追加（Phase 5 の第6章）。`src/storage/saveData.ts` の `SaveDataV8`）。設定は **v8**（`seoul-life:settings`。v7 で最後に書き出した日時 `lastExportAt`、v8（Phase 6 区切り1）で単語の小テストのオン・オフ `wordQuiz`。初めはオン。書き出しに入れる）。Phase 5 で形式を変えたのは v8 の1回だけ。**Phase 6 区切り2（2026-12-13）でセーブデータを v9 に**（ノートの書き取りの記録 `note`：先生の説明を見たか `introSeen`・書いた回数 `sessions`・「もう一度書く」リスト `retry`・経験値が付いた日と回数 `xpDay`。`SaveDataV9`）、**設定を v9 に**（ノートの日本語のヒント `noteHint`。初めは出す。書き出しに入れる） |
 
 **中身（第1〜3章）**
 - 章：`src/data/chapters/chapters.json`（第1章「韓国に到着」・第2章「自己紹介」・第3章「初めてのカフェ」）
@@ -373,7 +373,7 @@
 
 ### ブラウザでの確認（`scripts/e2e/`）
 - 使い方と各スクリプトの中身・件数は `scripts/e2e/README.md`。`npm run build` → `npm run preview` → `node scripts/e2e/chapters.mjs http://localhost:4173/seoul-life/`。公開URLでも同じように動かせる。
-- 12本：chapters（第1〜3章を通して遊ぶ。旧 first-day）・**playthrough（Phase 5。教材のイベントに沿って章を通して遊ぶ。`--save-points` で検証用のセーブデータも書き出す）**・**qa-saves（区切り8。検証用のセーブデータを読み込み、QA_PHASE5 の (B) の始まりの画面まで行けるか）**・phase3（読み物・注文・図・形が変わる言葉など）・phase4（書き出し・読み込み・PWA・成長・部屋を飾る）・pwa-update（新しい版への切り替え。2つの build を渡す）・silent-mode（マナーモード・マイク・`?debug=audio`）・phase2・phase25・phase26・screens・old-saves、と共通の部品 browser.mjs・practice-answers.mjs・staticServer.mjs（pwa-update が使う）。
+- 13本：note（Phase 6 区切り2。ノートの書き取り）・chapters（第1〜3章を通して遊ぶ。旧 first-day）・**playthrough（Phase 5。教材のイベントに沿って章を通して遊ぶ。`--save-points` で検証用のセーブデータも書き出す）**・**qa-saves（区切り8。検証用のセーブデータを読み込み、QA_PHASE5 の (B) の始まりの画面まで行けるか）**・phase3（読み物・注文・図・形が変わる言葉など）・phase4（書き出し・読み込み・PWA・成長・部屋を飾る）・pwa-update（新しい版への切り替え。2つの build を渡す）・silent-mode（マナーモード・マイク・`?debug=audio`）・phase2・phase25・phase26・screens・old-saves、と共通の部品 browser.mjs・practice-answers.mjs・staticServer.mjs（pwa-update が使う）。
 - **playthrough.mjs の使い方**：`node scripts/e2e/playthrough.mjs <URL> --from 9 --width both`。
   - `--from N`：N が2以上なら、その前の章のイベントを終えたセーブデータから始める。`--from 1` は、はじめから（第10章までで 1332件。35分ほどかかる）。`--to N` で終わりの章、`--width 375|1280|both`。
   - 新しい章を入れたときは `--from <その章>`（第10章で 270件）と、ときどき `--from 1` を流す。公開URLでは `--from <前の章>` で2章分を流している。
@@ -384,7 +384,8 @@
 - e2e をまとめて流すときは、`npm run build` → `npx vite preview --port 4173 --strictPort` を裏で動かし、スクリプトを順に流して結果をファイルに書く（30〜40分）。終わったら preview を止める。
 - pwa-update の前の版の build は `git worktree add <場所> <前のコミット>` で取り出して作る（README）。Windows の Node 24 の `fs.cpSync` は、日本語を含む場所で落ちる（終了コードだけ残る）ことがあったので、e2e では使わない。
 - ヘッドレスの Edge（なければ Chrome）を使う。追加のパッケージは不要。
-- **ヘッドレスでは音が聞けず、韓国語の音声もない**。読み上げ・音声認識・`navigator.audioSession` は偽物を入れて流れを確かめる（phase2・phase26・silent-mode）。実際の音・認識のよさ・マナーモードの効き方は、報告で「未確認」に入れる。
+- **ヘッドレスでは音が聞けない**。読み上げ・音声認識・`navigator.audioSession` は偽物を入れて流れを確かめる（phase2・phase26・silent-mode・note）。実際の音・認識のよさ・マナーモードの効き方は、報告で「未確認」に入れる。
+- **韓国語の声があるかは、PC と Edge による**：この作業 PC のヘッドレスの Edge には、通信で使う韓国語の声（Microsoft … Online (Natural) の ko-KR）がある（2026-12-13 に分かった）。「読み上げが使えない端末」を確かめるときは、偽物で韓国語の声を隠す（note.mjs の `e2e:noSpeech`、phase26 の `e2e:noSpeech`）。
 - 効果音は、ブラウザを「操作の前は音を出さない」設定で起動し、本物のマウス・指の操作（`Input.dispatchMouseEvent`・`dispatchTouchEvent`）で確かめる。
 - 重ねて出す板は `main` の外（`#overlay-root`）にあるので、`mainText()` では読めない。
 - 日付をずらす確認：localStorage の `e2e:dayOffset`（日数）。
@@ -394,6 +395,7 @@
 - **偽の読み上げ（`phase26.mjs`）**：localStorage の `e2e:noSpeech`・`e2e:rateStrength`・`e2e:latency`・`e2e:elapsed` で端末の性質を変えられる。
 - **偽の audioSession（`silent-mode.mjs`）**：`e2e:sessionType` で、開いたときの値を決められる（前のページの値が残っている端末をまねる）。
 - **確認の前に、必ずビルドし直す**（`npm run preview` は `dist/` を出すだけ）。
+- **playthrough の「翌日の今日の復習」の確かめ**（区切り2 で直した）：この PC の Edge には韓国語の声があるので、復習の最初の問題が「聞いて選ぶ」になることがある。そのときは偽の読み上げを入れて「▶ 聞く」を押し、読み上げた言葉で確かめる。
 - **単語の小テスト（Phase 6）**：e2e の初めの設定ではオフ。オンで遊ぶ確かめは playthrough だけ（各章の最初の単語の「覚えよう」。localStorage の `e2e:fakeSpeech` を '1' にして開き直すと偽の読み上げが入り、「聞いて選ぶ」が出る。終えたら設定をオフに戻し、偽の読み上げを外して開き直す）。新しい e2e で「覚えよう」を通るときは、`FAST_SETTINGS` を使う（使わないと小テストが出て「覚えた！」の先で止まる）。
 - phase2 の「話す：途中の結果を『聞こえた言葉』として出す」は、まれに1件落ちる。流し直せば通る。
 - 教材を変えたら、chapters.mjs の教材に合わせた部分を直す（多くは教材から値を読むようにしてある）。
@@ -457,8 +459,8 @@
 | 区切り | 中身 | 主にする人 | 状態 |
 |---|---|---|---|
 | 0 | タイトル画面を「開発版（Phase 6）」に。PHASE6_PLAN のコミット、GAME_SPEC v2.21、この引き継ぎメモ、QA_GUIDE の実機の行 | Claude Code | 済み（2026-12-13） |
-| 1 | 単語の小テスト（GAME_SPEC 4-2） | Claude Code（選択肢の確かめは教材担当） | 済み（2026-12-13。教材担当の一覧の確かめ待ち） |
-| 2 | ノートの書き取り（GAME_SPEC 4-12） | Claude Code（先生の説明の文は教材担当） | |
+| 1 | 単語の小テスト（GAME_SPEC 4-2） | Claude Code（選択肢の確かめは教材担当） | 済み（2026-12-13。教材担当が一覧を確かめ、選択肢にしない組を6組決めた → 区切り2 で入れた） |
+| 2 | ノートの書き取り（GAME_SPEC 4-12）と、区切り1 のあとの直し（選択肢にしない組） | Claude Code（先生の説明の文は教材担当） | 済み（2026-12-13） |
 | 3 | 表示・操作の改善（表示の速さ・会話の「もう一度」・最初の案内の「戻る」・模範解答の見え方。4章の表） | Claude Code | |
 | 4 | 韓国語の最終確認と直し（区切り1〜3 と並べて進められる） | 教材担当 → Claude Code | |
 | 5 | 遊び方の説明・知り合い向けの準備 | 教材担当（文）→ Claude Code | |
@@ -468,10 +470,21 @@
 - **区切り1（単語の小テスト）で決めたこと・作り**（2026-12-13）：
   - 仕組み：「覚えよう」の最後の「覚えた！」で小テストを出す（設定 `wordQuiz` がオン・単語が1語以上・遊び直しでない）。問題の作りは `src/learning/practice/wordQuiz.ts`（出す単語・形・まちがいの選択肢の順。型だけを読み込み、Node の一覧のスクリプトからも使う）と `wordQuizQuestions.ts`。画面は `LearnStep.tsx` が今の練習の部品 `PracticeRunner`（見出し `header`・結果の題 `resultTitle` を足した）で出す。
   - 記録：答えは「先へ進む」で `learnDone` の `quiz` としてまとめて送り、覚えた記録を付けたあと、練習と同じ `answerReview(…, 'practice')` で記録する（間違えた単語は最初の間隔＝翌日の復習・間違い1。正解と「もう一度」の答えは何も変えない。経験値なし）。途中で閉じたら何も記録せず、開き直すと「覚えよう」の1枚目から。
-  - まちがいの選択肢：①覚えた単語の同じジャンル → ②覚えた単語のほかのジャンル → ③同じ「覚えよう」の単語 → ④同じ章の「覚えよう」の単語（③④は同じジャンルが先）の順に2つ。日本語の意味か韓国語が同じ単語は入れない。まちがいの選択肢にしない組をデータに書く形は、まだ作っていない（教材担当が一覧を見て決める）。
+  - まちがいの選択肢：①覚えた単語の同じジャンル → ②覚えた単語のほかのジャンル → ③同じ「覚えよう」の単語 → ④同じ章の「覚えよう」の単語（③④は同じジャンルが先）の順に2つ。日本語の意味か韓国語が同じ単語は入れない。選択肢にしない組（`src/data/confusables/`）も入れない（区切り2 で足した）。
   - 教材担当の確かめ用の一覧：`npm run quiz:list` → `e2e-output/quiz-list.md`（git に入れない。教材が変わったら作り直す。⚠ は意味か韓国語の片方がもう片方を含む組）。
   - 画面の文は教材担当が決めた（見出し「覚えたか確かめよう（1 / 5）」、一言「いま覚えた単語を、確かめてみましょう。」「間違えた単語を、もう一度確かめましょう。」（狭い画面では読点のあとで折る）、全部正解「全部正解！ しっかり覚えましたね。」、ボタン「先へ進む」、設定「単語の小テスト：する／しない」）。
   - e2e：初めの設定 `FAST_SETTINGS` は v8・小テストはオフ。playthrough が各章の最初の単語の「覚えよう」だけオンにして答える（3章「ブラウザでの確認」・scripts/e2e/README.md）。qa/phase5-saves の設定は v7 のまま（読み込むと小テストはオン）。区切り6 で作り直す。
+- **区切り2（ノートの書き取りと、区切り1 のあとの直し）で決めたこと・作り**（2026-12-13）：
+  - **まちがいの選択肢にしない組**：教材担当が quiz-list.md の ⚠ 21組を見て、どちらを選んでも正解に見える6組を決めた（ほかは、違いを確かめること自体が練習になるので残す）。データは `src/data/confusables/confusables.json`（`pair_001` の形・`words` に単語ID 2つ・理由 `reasonJa`。CONTENT_FORMAT 32章。Q1 の A）。組は向きを持たない。使うところは、単語の選択肢を作るところすべて（小テスト・練習と今日の復習の「意味を選ぶ」「韓国語で何と言いますか」「聞いて選ぶ」「（ ）に入る」・リスニングの単語の問題。Q2 の A）。引く部品は `src/learning/practice/confusables.ts`、ゲームでは `app/practice.ts` の `wordAvoid`。quiz-list.md には「選択肢にしない組」の表と、表の「外した：~~単語~~」、⚠ の一覧の「→ 外した」を出す。
+  - **ノートの書き取り**（GAME_SPEC 4-12）：学習の画面の「ドリル・テスト」の下の「ノートに書く」→ 場面 `note`（画面は `src/pages/study/NotePage.tsx`。先生の説明・範囲を選ぶ・問題・終わりを画面の中で切り替える）。決まりは `src/learning/note/note.ts`、記録は `game/progression/progression.ts` の `seeNoteIntro`・`finishNote`。画面の文は `src/pages/study/noteText.ts`（先生の説明・ヒントの説明）と NotePage（教材担当の案のとおり。先生の説明の2つ目は『脳と』）。
+    - 先生の説明は初めて開いたときだけ（「はじめる」で `note.introSeen`）。範囲を選ぶ画面の「先生の説明をもう一度読む」で読み直せる。
+    - 範囲：「もう一度書く（◯語）」（リストに単語があるときだけ）・「覚えた単語ぜんぶ（◯語）」・「第1〜10章の単語（◯語）」（その章の「覚えよう」の単語のうち覚えたものだけ。0語の章は押せない）。長い決まり文句も単語の教材にあるものはすべて出す。
+    - 1回 `balance.noteQuestions`（5）問。範囲の中の「もう一度書く」リストの単語を入った順に先に選び、残りはランダム。出す順はまぜる。範囲が5語より少なければその数だけで、終えたら1回と数える（Q6 の A）。
+    - 読み上げは「▶ 聞く」「ゆっくり」を押して聞く（自動では読まない。Q4 の A）。日本語のヒントは設定 `noteHint`（範囲を選ぶ画面と設定の画面の両方で切り替える。Q5 の A）。読み上げが使えない端末では、ヒントの設定にかかわらず日本語の意味を出し、一言を「日本語の意味を見て、ノートに書きましょう。」、入口の説明を「日本語の意味を見て、紙のノートに書く練習です（5問）」にする。
+    - 「答えを見る」で大きなハングル（端末の字のまま・太さ 500）とカタカナの読み・日本語の意味。○・△・× を押すと次へ。見た目は罫線と左の余白の線（CSS だけ）。○△× のボタンは語の途中で折らない（狭い画面では縦に並ぶ）。
+    - 記録は最後の問題の印を押したときにまとめて（途中でやめた・読み直したら何も残らない）：△× の単語をリストの後ろに足し、○ の単語を外す。書いた回数 +1。経験値 `balance.xp.note`（10）は **1日 `balance.noteXpPerDay`（3）回まで**（Q3 の A。`note.xpDay` に日付と回数）。今日のスタンプ（`stampActivities` の `note`）。実績 achievement_023〜025（条件 `notesWritten`：1・10・50回。20・40・80コイン。教材担当の案）。今日の復習・図鑑には入れない。
+    - 新しい版への切り替えでは「やりかけ」（`updatePoint` の busy）。BGM は学習の画面と同じ。
+  - e2e：`note.mjs`（幅 320・375・1280）。初めの設定 `FAST_SETTINGS` は v9（ヒントは出す）。`saveAtHome` に `note` を足した。pwa-update は前の版に v8 の設定とセーブデータを渡す。old-saves に v8 → v9 を足した。screens の「勉強する」の中の一覧に「ノートに書く」を足した。
 - 区切り1〜3 を作るときに決めること（区切り0 の報告に書いた。それぞれの区切りの計画で、選択肢と推奨案を出す）：
   - 区切り1（小テスト）：設定に「単語の小テスト」を足すので、設定の形が v7 → v8 になる（セーブデータの形は変えない見込み。間違いは今の `recordMistake` で記録できる）。e2e は初めの設定がオンになるので、`FAST_SETTINGS` でオフにして今の e2e を通し、オンで答える確かめを別に書く（ヘッドレスは韓国語の音声がないので、聞いて選ぶは偽の読み上げで出す）。まちがいの選択肢にしない組（안녕하세요 と 안녕 など）は、日本語が違うと今の「同じ意味」の決まりでは外れないので、データに書く形が要るかもしれない（教材データの構造の変更なので確認を取る）。読み上げが使えない端末・遊び直し（アルバム）のときの出し方、5語より多いときの選び方、選択肢の一覧（教材担当の確かめ用）の出し方も決める。
   - 区切り2（ノート）：「もう一度書く」リスト・書いた回数・先生の説明を見たか・ヒントの出し方を保存するので、セーブデータ（v8 → v9）か設定の形が変わる。スタンプの種類 `note` を `balance.stampActivities` と型に足す。実績の文、先生の説明の文は教材担当。「第◯章の単語」はその章の単語すべてか覚えた単語だけか、長い決まり文句も出すか、読み上げが使えない端末での出し方、答えのハングルの字（端末の字のまま／字のファイルを足す）を決める。新しい画面は `updatePoint` と e2e の screens に足す。

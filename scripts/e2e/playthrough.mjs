@@ -699,7 +699,7 @@ async function setWordQuiz(on, Q, W, first) {
   }
   await evaluate(`${inputs}[${on ? 0 : 1}].click()`)
   await sleep(150)
-  check(`${Q}：設定で小テストを「${on ? 'する' : 'しない'}」にすると、設定（v8）に保存する`, await evaluate(`(() => { const s = JSON.parse(localStorage.getItem('seoul-life:settings')); return s.version === 8 && s.wordQuiz === ${on} })()`))
+  check(`${Q}：設定で小テストを「${on ? 'する' : 'しない'}」にすると、設定（v9）に保存する`, await evaluate(`(() => { const s = JSON.parse(localStorage.getItem('seoul-life:settings')); return s.version === 9 && s.wordQuiz === ${on} })()`))
   if (first && SHOTS) await shot(`quiz-${W}-settings-on`)
   await click('戻る')
   await sleep(200)
@@ -801,7 +801,8 @@ async function playWordQuiz(ev, step, stepIndex, P, W) {
 async function checkQuizReview(W) {
   const missed = quizMissed.get(W) ?? []
   if (missed.length === 0) return
-  await evaluate(`localStorage.setItem('e2e:dayOffset', '1')`)
+  // 偽の読み上げも入れる（「聞いて選ぶ」の問題が出たら、読み上げた言葉で確かめるため。この PC の Edge には韓国語の声があり、聞く問題が出ることがある）
+  await evaluate(`localStorage.setItem('e2e:dayOffset', '1'); localStorage.setItem('e2e:fakeSpeech', '1')`)
   await reload()
   await start('つづきから')
   await sleep(300)
@@ -810,14 +811,14 @@ async function checkQuizReview(W) {
   await click('今日の復習', { exact: false })
   await click('はじめる')
   await waitFor(`!!document.querySelector('.practice')`, 8000)
-  const q = await evaluate(`(() => { const plain = (el) => { if (!el) return null; const c = el.cloneNode(true); c.querySelectorAll('rt').forEach((r) => r.remove()); return c.textContent.replace(/\\s+/g, ' ').trim() }; const p = document.querySelector('.practice'); return { target: plain(p?.querySelector('.quiz-target')), ja: plain(p?.querySelector('.practice-ja__text')), blankJa: plain(p?.querySelector('.practice-ja .muted')) } })()`)
-  const hit = missed.find((v) => v.korean === q.target || [v.japanese, v.exampleJapanese].includes(q.ja) || [v.japanese, v.exampleJapanese].includes(q.blankJa))
+  const q = await evaluate(`(async () => { const plain = (el) => { if (!el) return null; const c = el.cloneNode(true); c.querySelectorAll('rt').forEach((r) => r.remove()); return c.textContent.replace(/\\s+/g, ' ').trim() }; const p = document.querySelector('.practice'); const listen = p?.querySelector('.listen-buttons button'); if (listen) { listen.click(); await new Promise((r) => setTimeout(r, 150)) } return { target: plain(p?.querySelector('.quiz-target')), ja: plain(p?.querySelector('.practice-ja__text')), blankJa: plain(p?.querySelector('.practice-ja .muted')), spoken: listen ? (window.__spokenLog?.at(-1) ?? null) : null } })()`)
+  const hit = missed.find((v) => v.korean === q.target || v.korean === q.spoken || [v.japanese, v.exampleJapanese].includes(q.ja) || [v.japanese, v.exampleJapanese].includes(q.blankJa))
   check(`${W}：翌日の今日の復習の最初の問題は、小テストで間違えた単語（${missed.map((v) => v.korean).join('・')}）のどれか`, hit !== undefined, JSON.stringify(q))
   if (hit === undefined) {
     await shot(`quiz-review-${W}`)
     console.log((await mainText()).slice(0, 400))
   }
-  await evaluate(`localStorage.removeItem('e2e:dayOffset')`)
+  await evaluate(`localStorage.removeItem('e2e:dayOffset'); localStorage.removeItem('e2e:fakeSpeech')`)
 }
 
 const clearedChapters = new Set()

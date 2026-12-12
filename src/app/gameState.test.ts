@@ -851,3 +851,63 @@ describe('部屋を飾る（家具。Phase 4 区切り3）', () => {
     expect(s.reward?.milestones).toEqual([3, 7])
   })
 })
+
+describe('ノートの書き取り（GAME_SPEC 4-12。Phase 6 区切り2）', () => {
+  const marks = [
+    { id: 'vocab_001', mark: 'good' as const },
+    { id: 'vocab_002', mark: 'close' as const },
+    { id: 'vocab_003', mark: 'miss' as const },
+  ]
+  const atNote = () => run(atHome(), { type: 'openStudy' }, { type: 'openNote' })
+
+  it('学習画面から開き、戻ると学習画面に戻る。学習画面のほかからは開かない', () => {
+    const s = atNote()
+    expect(s.scene).toMatchObject({ name: 'note', back: { name: 'study' } })
+    expect(run(s, { type: 'closeStudyScene' }).scene.name).toBe('study')
+    expect(run(atHome(), { type: 'openNote' }).scene).toEqual(atHome().scene)
+  })
+
+  it('先生の説明を見たことを記録する（2回目は何も変えない）', () => {
+    const s = run(atNote(), { type: 'noteIntroSeen', now: T1 })
+    expect(s.save?.note.introSeen).toBe(true)
+    expect(run(s, { type: 'noteIntroSeen', now: T1 })).toBe(s)
+  })
+
+  it('1回分を書き終えると、△×をリストに入れて○を外し、回数・経験値・スタンプ・実績を付ける（今日の復習・図鑑には入れない）', () => {
+    const before = atNote()
+    const s = run(before, { type: 'noteFinished', marks, now: T1 })
+    const save = s.save
+    if (save === null || before.save === null) throw new Error('save')
+    expect(save.note).toMatchObject({ sessions: 1, retry: ['vocab_002', 'vocab_003'], xpDay: { date: '2026-11-18', count: 1 } })
+    expect(save.stats.xp - before.save.stats.xp).toBe(content.balance.xp.note)
+    expect(save.daily.stamps).toContain('2026-11-18')
+    expect(save.achievements['achievement_023']).toBeDefined()
+    expect(s.reward).toMatchObject({ xp: content.balance.xp.note, stamp: true, achievements: ['achievement_023'] })
+    expect(save.learning.review).toEqual(before.save.learning.review)
+    expect(save.learning.words).toEqual(before.save.learning.words)
+    // 次の回で ○ を付けると外れる
+    const again = run(s, { type: 'noteFinished', marks: [{ id: 'vocab_002', mark: 'good' }], now: T1 })
+    expect(again.save?.note.retry).toEqual(['vocab_003'])
+    expect(again.save?.note.sessions).toBe(2)
+  })
+
+  it('経験値は1日 noteXpPerDay 回まで。回数・実績はその後も数え、次の日にはまた付く', () => {
+    const limit = content.balance.noteXpPerDay
+    let s = atNote()
+    const xp0 = s.save?.stats.xp ?? 0
+    for (let i = 0; i < limit + 2; i++) s = run(s, { type: 'noteFinished', marks, now: T1 })
+    expect((s.save?.stats.xp ?? 0) - xp0).toBe(limit * content.balance.xp.note)
+    expect(s.save?.note.sessions).toBe(limit + 2)
+    expect(s.save?.note.xpDay).toEqual({ date: '2026-11-18', count: limit })
+    const nextDay = run(s, { type: 'noteFinished', marks, now: '2026-11-19T10:00:00.000Z' })
+    expect((nextDay.save?.stats.xp ?? 0) - (s.save?.stats.xp ?? 0)).toBe(content.balance.xp.note)
+    expect(nextDay.save?.note.xpDay).toEqual({ date: '2026-11-19', count: 1 })
+  })
+
+  it('ノートの画面の外や、印が1つもないときは記録しない', () => {
+    const home = atHome()
+    expect(run(home, { type: 'noteFinished', marks, now: T1 })).toBe(home)
+    const s = atNote()
+    expect(run(s, { type: 'noteFinished', marks: [], now: T1 })).toBe(s)
+  })
+})

@@ -28,6 +28,7 @@ export const content: LoadedContent = loadContent({
   districts: import.meta.glob<unknown>('./districts/*.json', { eager: true, import: 'default' }),
   achievements: import.meta.glob<unknown>('./achievements/*.json', { eager: true, import: 'default' }),
   furniture: import.meta.glob<unknown>('./furniture/*.json', { eager: true, import: 'default' }),
+  confusables: import.meta.glob<unknown>('./confusables/*.json', { eager: true, import: 'default' }),
   balance: import.meta.glob<unknown>('./game/balance.json', { eager: true, import: 'default' }),
 })
 

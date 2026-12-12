@@ -7,7 +7,8 @@
 
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
-import { GENRE_LABELS, type GameEvent, type Vocab } from '../../src/data/types.ts'
+import { GENRE_LABELS, type Confusable, type GameEvent, type Vocab } from '../../src/data/types.ts'
+import { avoidPairs, avoids } from '../../src/learning/practice/confusables.ts'
 import { WORD_QUIZ_DISTRACTORS, WORD_QUIZ_MAX, chapterLearnWords, distractorOrder, type DistractorTier } from '../../src/learning/practice/wordQuiz.ts'
 
 const ROOT = join(import.meta.dirname, '..', '..')
@@ -53,6 +54,9 @@ function main() {
 
   const vocabulary = readFolder<Vocab>('vocabulary')
   const events = readFolder<GameEvent>('events')
+  const pairs = readFolder<Confusable>('confusables')
+  const avoid = avoidPairs(pairs)
+  const pairOf = (a: string, b: string) => pairs.find((p) => p.words.includes(a) && p.words.includes(b))
   const byId = new Map(vocabulary.map((v) => [v.id, v]))
   const lookup = (ids: readonly string[]) => ids.flatMap((id) => byId.get(id) ?? [])
 
@@ -74,13 +78,21 @@ function main() {
         }
         learnCount++
         wordCount += ids.length
-        const sources = { learned: lookup(learned), sameLearn: lookup(ids), chapter: lookup(chapterLearnWords(events, event.chapter)) }
+        const sources = { learned: lookup(learned), sameLearn: lookup(ids), chapter: lookup(chapterLearnWords(events, event.chapter)), avoid }
         const many = ids.length > WORD_QUIZ_MAX ? `。${WORD_QUIZ_MAX}語より多いので、この中からランダムに${WORD_QUIZ_MAX}語` : ''
         details.push(`### ${event.id}（${event.objectiveJa ?? ''}）の「覚えよう」（${stepIndex + 1}段目）`, '', `単語 ${ids.length}語${many}。このときに覚えている単語：${learned.length}語`, '')
         details.push('| 出る単語 | まちがいの選択肢になりうる単語（選ぶ順。2つ選ぶ） |', '|---|---|')
         for (const v of lookup(ids)) {
           const order = distractorOrder(v, sources)
+          // 選択肢にしない組で外した単語（外さなければ候補だったもの）
+          const removed = distractorOrder(v, { ...sources, avoid: undefined }).filter((o) => avoids(avoid, v.id, o.vocab.id))
           const cells: string[] = []
+          for (const { vocab: d } of removed) {
+            const pair = pairOf(v.id, d.id)
+            const why = confusable(v, d)
+            const key = [v.id, d.id].sort().join('|')
+            if (why !== null && !warnings.has(key)) warnings.set(key, `- ⚠ ${word(v)} と ${word(d)}：${why}（${event.id}）→ **外した**（${pair?.id ?? ''}：${pair?.reasonJa ?? ''}）`)
+          }
           let before = 0
           for (const tier of [1, 2, 3, 4] as const) {
             const items = order.filter((o) => o.tier === tier).map((o) => o.vocab)
@@ -99,6 +111,7 @@ function main() {
             cells.push(`${TIER_LABELS[tier]}：${listed.join('・')}`)
             before += items.length
           }
+          if (removed.length > 0) cells.push(`外した：${removed.map((o) => `~~${word(o.vocab)}~~`).join('・')}（選択肢にしない組）`)
           details.push(`| ${word(v)}<br>${GENRE_LABELS[v.genre]} | ${cells.length === 0 ? '（候補なし。問題を作れない）' : cells.join('<br>')} |`)
         }
         details.push('')
@@ -116,8 +129,15 @@ function main() {
     '- 正解の単語と、日本語の意味か韓国語が同じ単語は、はじめから入れない。',
     '- 第10章の訪問（好きな順）は、ファイルの順に遊んだとして数えている。',
     '- ⚠：意味の片方がもう片方を含む、または韓国語の片方がもう片方を含む（2字以上）組。まぎらわしいかを見てほしい所（機械で探した目安）。',
+    `- 選択肢にしない組（src/data/confusables/。教材担当が決めた${pairs.length}組）は、おたがいの選択肢にしない。表では「外した：~~単語~~」と書く。練習・今日の復習・リスニングの選択肢でも同じ。外した組は、⚠ の一覧にも「→ 外した」と書く（小テストでは使わない順番（③④）の組も載せる）。`,
     '',
-    `「覚えよう」${learnCount}か所・単語${wordCount}語（のべ）。⚠ の組 ${warnings.size}組。`,
+    `「覚えよう」${learnCount}か所・単語${wordCount}語（のべ）。⚠ の組 ${warnings.size}組（うち 外した組 ${[...warnings.values()].filter((w) => w.includes('**外した**')).length}組）。`,
+    '',
+    '## 選択肢にしない組（src/data/confusables/）',
+    '',
+    '| ID | 組 | 理由 |',
+    '|---|---|---|',
+    ...pairs.map((p) => `| ${p.id} | ${lookup(p.words).map(word).join(' と ')} | ${p.reasonJa} |`),
     '',
     '## ⚠ の組の一覧',
     '',
@@ -126,7 +146,7 @@ function main() {
   ]
   mkdirSync(dirname(out), { recursive: true })
   writeFileSync(out, [...head, ...details].join('\n'), 'utf8')
-  process.stdout.write(Buffer.from(`書き出しました：${out}（「覚えよう」${learnCount}か所・⚠ ${warnings.size}組）\n`, 'utf8'))
+  process.stdout.write(Buffer.from(`書き出しました：${out}（「覚えよう」${learnCount}か所・⚠ ${warnings.size}組・選択肢にしない組 ${pairs.length}組）\n`, 'utf8'))
 }
 
 main()

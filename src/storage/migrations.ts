@@ -111,6 +111,8 @@ export const MIGRATIONS: MigrationTable = {
     const progress = isObj(d['progress']) ? d['progress'] : {}
     return { ...d, version: 8, progress: { ...progress, booksRead: {} } }
   },
+  // v8（Phase 5）→ v9（Phase 6）：ノートの書き取りの記録を空で足す。ほかはそのまま
+  8: (d) => ({ ...d, version: 9, note: { introSeen: false, sessions: 0, retry: [], xpDay: null } }),
 }
 
 export type MigrateResult =

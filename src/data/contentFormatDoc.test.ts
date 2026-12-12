@@ -81,9 +81,9 @@ function labelsInSection(markdown: string, headingPrefix: string): Record<string
 
 describe('docs/CONTENT_FORMAT.md の見本', () => {
   const samples = extractSamples(doc)
-  const kinds = ['vocabulary', 'grammar', 'conversations', 'columns', 'events', 'hangulLessons', 'listening', 'drills', 'chapterTests', 'earSets', 'stories', 'readings', 'menus', 'orders', 'books', 'achievements', 'furniture'] as const
+  const kinds = ['vocabulary', 'grammar', 'conversations', 'columns', 'events', 'hangulLessons', 'listening', 'drills', 'chapterTests', 'earSets', 'stories', 'readings', 'menus', 'orders', 'books', 'achievements', 'furniture', 'confusables'] as const
 
-  it('単語・文法・会話・コラム・イベント・ハングルのレッスン・リスニングの文・基礎ドリル・章末テスト・聞き分けの組・おはなし・読み物・メニュー・注文・絵本・実績の見本がそろっている', () => {
+  it('単語・文法・会話・コラム・イベント・ハングルのレッスン・リスニングの文・基礎ドリル・章末テスト・聞き分けの組・おはなし・読み物・メニュー・注文・絵本・実績・家具・選択肢にしない組の見本がそろっている', () => {
     expect(sorted(samples.keys())).toEqual(sorted(kinds))
   })
 
@@ -111,6 +111,7 @@ describe('docs/CONTENT_FORMAT.md の見本', () => {
       districts: { 'districts.json': content.districts },
       achievements: { 'sample-achievements': samples.get('achievements') },
       furniture: { 'sample-furniture': samples.get('furniture') },
+      confusables: { 'sample-confusables': samples.get('confusables') },
       balance: { 'balance.json': content.balance },
     })
     expect(result.issues.map(formatIssue)).toEqual([])

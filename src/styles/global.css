@@ -4644,3 +4644,99 @@ body:has(.audio-debug) {
   font-family: var(--font-ko);
   font-size: 0.9rem;
 }
+
+/* ---------- ノートの書き取り（GAME_SPEC 4-12） ---------- */
+
+.note-intro,
+.note-range,
+.note-paper {
+  display: grid;
+  gap: 12px;
+}
+
+.note-range__list {
+  display: grid;
+  gap: 8px;
+}
+
+@media (min-width: 720px) {
+  .note-range__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.note-range .field {
+  margin: 0;
+}
+
+/* ノートの紙のような見た目（罫線と、左の余白の線） */
+.note-paper {
+  --note-line: 2.2rem;
+  background-color: #fffdf7;
+  background-image:
+    linear-gradient(90deg, transparent 22px, rgba(196, 92, 80, 0.35) 22px, rgba(196, 92, 80, 0.35) 24px, transparent 24px),
+    repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--note-line) - 1px), rgba(70, 110, 160, 0.22) calc(var(--note-line) - 1px), rgba(70, 110, 160, 0.22) var(--note-line));
+  padding-left: 36px;
+}
+
+.note-paper .step-heading,
+.note-paper__lead {
+  margin: 0;
+}
+
+.note-paper__meaning {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+/* 答え：手で書き写しやすい、くせのない太さで大きく（端末の字のまま） */
+.note-answer {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  padding: 8px 0;
+}
+
+.note-answer__korean {
+  margin: 0;
+  font-family: var(--font-ko);
+  font-size: clamp(2.6rem, 11vw, 4rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.note-answer__reading {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--color-muted);
+}
+
+/* ○・△・× は語の途中で折らない（狭い画面では縦に並べる） */
+.note-marks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 8px;
+}
+
+.note-marks .button {
+  white-space: nowrap;
+}
+
+.note-marks__good {
+  color: var(--color-correct);
+}
+
+.note-marks__miss {
+  color: var(--color-wrong);
+}
+
+.note-result__counts {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+}

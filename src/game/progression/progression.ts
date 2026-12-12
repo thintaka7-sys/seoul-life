@@ -5,6 +5,7 @@ import type { Balance, GameEvent, StampActivity } from '../../data/types'
 import { localDate } from '../../learning/review/dates'
 import { answerScheduled, freshRecord, isDue, recordMistake, reviewKey } from '../../learning/review/review'
 import { conversationTurnKey, type ReviewRecord, type SaveData } from '../../storage/saveData'
+import { applyNoteMarks, type NoteMark } from '../../learning/note/note'
 import { playableStep, resumeStep } from '../events/events'
 import { withStamp } from '../stamps/stamps'
 
@@ -209,6 +210,31 @@ export function finishChapterTest(save: SaveData, testId: string, score: number,
   if (!firstPass) return { save: next, reward: NO_REWARD }
   const coins = balance.coins.chapterTest
   return { save: addCoins(addXp(next, balance.xp.chapterTest, now), coins), reward: { xp: balance.xp.chapterTest, newWords: 0, ...(coins > 0 ? { coins } : {}) } }
+}
+
+/** ノートの先生の説明を見た（初めて開いたときだけ出す。GAME_SPEC 4-12） */
+export function seeNoteIntro(save: SaveData, now: string): SaveData {
+  if (save.note.introSeen) return save
+  return { ...save, updatedAt: now, note: { ...save.note, introSeen: true } }
+}
+
+/**
+ * ノートの書き取りを1回分書き終えた（GAME_SPEC 4-12）。印は「もう一度書く」リストだけに使い、今日の復習・図鑑には入れない。
+ * 書いた回数を1つ足し、経験値は1日 noteXpPerDay 回まで（○の数には付けない。GAME_SPEC 7-1）。スタンプは呼び出し側で押す
+ */
+export function finishNote(save: SaveData, marks: readonly { id: string; mark: NoteMark }[], balance: Balance, now: string): Updated {
+  if (marks.length === 0) return { save, reward: NO_REWARD }
+  const today = localDate(now)
+  const done = save.note.xpDay?.date === today ? save.note.xpDay.count : 0
+  const xp = done < balance.noteXpPerDay ? balance.xp.note : 0
+  const note = {
+    ...save.note,
+    sessions: save.note.sessions + 1,
+    retry: applyNoteMarks(save.note.retry, marks),
+    xpDay: xp > 0 ? { date: today, count: done + 1 } : save.note.xpDay,
+  }
+  const next: SaveData = { ...save, updatedAt: now, note }
+  return { save: xp > 0 ? addXp(next, xp, now) : next, reward: { xp, newWords: 0 } }
 }
 
 /** その日の学習を終えたら、スタンプを押す（balance の stampActivities にある学習だけ。1日1つ） */

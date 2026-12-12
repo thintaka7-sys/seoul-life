@@ -68,8 +68,9 @@ export const PART_OF_SPEECH_LABELS: Record<PartOfSpeech, string> = {
  * - review：今日の復習を最後まで（今日の復習がない日は、練習1回で代わりにする）
  * - drill：基礎ドリル1回、chapterTest：章末テスト1回、hangulLesson：ハングルのレッスンに合格、listening：リスニング1回、event：イベントを1つ完了
  * - ear：聞き分け練習1回
+ * - note：ノートの書き取り1回（GAME_SPEC 4-12。Phase 6）
  */
-export const STAMP_ACTIVITIES = ['review', 'drill', 'chapterTest', 'hangulLesson', 'listening', 'event', 'ear'] as const
+export const STAMP_ACTIVITIES = ['review', 'drill', 'chapterTest', 'hangulLesson', 'listening', 'event', 'ear', 'note'] as const
 export type StampActivity = (typeof STAMP_ACTIVITIES)[number]
 
 /** 会話の話者IDのうち、主人公（プレイヤー）を表すもの */
@@ -892,6 +893,7 @@ export interface Chapter {
  * - itemsOrdered：注文できた品物の種類の数
  * - storiesSeen：見たおはなしの数
  * - level：レベル
+ * - notesWritten：ノートの書き取り（GAME_SPEC 4-12）を終えた回数
  */
 export const ACHIEVEMENT_CONDITIONS = [
   'wordsLearned',
@@ -906,6 +908,7 @@ export const ACHIEVEMENT_CONDITIONS = [
   'itemsOrdered',
   'storiesSeen',
   'level',
+  'notesWritten',
 ] as const
 export type AchievementConditionType = (typeof ACHIEVEMENT_CONDITIONS)[number]
 
@@ -919,6 +922,20 @@ export interface Achievement {
   condition: { type: AchievementConditionType; target: number }
   /** 達成したときにもらえるコイン */
   coins: number
+  reviewed: boolean
+  notes?: string
+}
+
+/**
+ * まちがいの選択肢にしない単語の組（src/data/confusables/。教材担当が決める）。
+ * どちらを選んでも正解に見える組を、おたがいの選択肢にしない（小テスト・練習・今日の復習・リスニング）
+ */
+export interface Confusable {
+  id: string
+  /** 組にする2つの単語ID */
+  words: [string, string]
+  /** 選択肢にしない理由（例：どちらも謝る言葉） */
+  reasonJa: string
   reviewed: boolean
   notes?: string
 }
@@ -1131,6 +1148,8 @@ export interface Balance {
     order: number
     /** 絵本を初めて最後まで読んだとき（絵本ごと） */
     book: number
+    /** ノートの書き取りを1回分書き終えたとき（○の数には付けない。1日 noteXpPerDay 回まで。GAME_SPEC 4-12） */
+    note: number
   }
   /** フリガナを「おすすめ」設定でいつも表示する最後の章 */
   furiganaAlwaysUntilChapter: number
@@ -1164,6 +1183,10 @@ export interface Balance {
   testPassPercent: number
   /** 聞き分け練習の1回の問題数 */
   earQuestions: number
+  /** ノートの書き取りの1回の問題数（GAME_SPEC 4-12） */
+  noteQuestions: number
+  /** ノートの書き取りで経験値が付く、1日の回数の上限（同じことのくり返しで経験値を無制限に得られないように。GAME_SPEC 7-1） */
+  noteXpPerDay: number
   /** どの学習を終えたらスタンプを押すか */
   stampActivities: StampActivity[]
   /**

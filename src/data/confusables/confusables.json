@@ -1,0 +1,8 @@
+[
+  { "id": "pair_001", "words": ["vocab_223", "vocab_004"], "reasonJa": "どちらも謝る言葉", "reviewed": true, "notes": "教材担当（2026-12-13。quiz-list.md の確かめ）" },
+  { "id": "pair_002", "words": ["vocab_223", "vocab_155"], "reasonJa": "「すみません」が謝る意味にも取れる", "reviewed": true, "notes": "教材担当（2026-12-13。quiz-list.md の確かめ）" },
+  { "id": "pair_003", "words": ["vocab_155", "vocab_148"], "reasonJa": "どちらも「すみません」", "reviewed": true, "notes": "教材担当（2026-12-13。quiz-list.md の確かめ）" },
+  { "id": "pair_004", "words": ["vocab_245", "vocab_217"], "reasonJa": "どちらも「また」", "reviewed": true, "notes": "教材担当（2026-12-13。quiz-list.md の確かめ）" },
+  { "id": "pair_005", "words": ["vocab_043", "vocab_042"], "reasonJa": "どちらも「会えてうれしい」", "reviewed": true, "notes": "教材担当（2026-12-13。quiz-list.md の確かめ）。同じ「覚えよう」で覚えるので小テストでは組にならないが、練習・今日の復習では組になりうる" },
+  { "id": "pair_006", "words": ["vocab_215", "vocab_216"], "reasonJa": "どちらも「分かりません」", "reviewed": true, "notes": "教材担当（2026-12-13。quiz-list.md の確かめ）。同じ「覚えよう」で覚えるので小テストでは組にならないが、練習・今日の復習では組になりうる" }
+]

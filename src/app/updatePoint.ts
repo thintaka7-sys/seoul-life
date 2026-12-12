@@ -33,6 +33,7 @@ export function updatePoint(scene: Scene): UpdatePoint {
     case 'drill':
     case 'chapterTest':
     case 'earSet':
+    case 'note':
     case 'conversationReplay':
     case 'storyReplay':
     case 'bookReplay':

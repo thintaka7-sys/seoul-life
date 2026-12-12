@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useGame, nowIso } from '../../app/GameContext'
+import { wordAvoid } from '../../app/practice'
 import { useFuriganaDisplay, useSpeechStatus } from '../../app/hooks'
 import { Button } from '../../components/Button'
 import { KoreanText } from '../../components/KoreanText'
@@ -124,7 +125,7 @@ export function LearnStep({ vocabulary, grammar, chapter }: { vocabulary: readon
     const save = state.save
     if (save !== null && state.settings.wordQuiz && state.run?.replay !== true && vocabulary.length > 0) {
       const learned = Object.keys(save.learning.words)
-      const questions = buildWordQuiz({ vocabulary, chapter, learned, audio: speech.state === 'available', random: Math.random }, content.vocabulary, content.events)
+      const questions = buildWordQuiz({ vocabulary, chapter, learned, audio: speech.state === 'available', random: Math.random, avoid: wordAvoid }, content.vocabulary, content.events)
       if (questions.length > 0) {
         setQuiz(questions)
         window.scrollTo(0, 0)

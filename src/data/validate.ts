@@ -31,6 +31,7 @@ import {
   STAMP_ACTIVITIES,
   VOCAB_GENRES,
   type Achievement,
+  type Confusable,
   type Furniture,
   type Room,
   type RoomSlot,
@@ -2433,6 +2434,48 @@ function loadAchievements(files: FileMap, chapters: readonly Chapter[], issues: 
   return achievements
 }
 
+const CONFUSABLE_KEYS = ['id', 'words', 'reasonJa', 'reviewed', 'notes'] as const
+const CONFUSABLE_ID = /^pair_\d{3}$/
+
+/**
+ * まちがいの選択肢にしない単語の組（src/data/confusables/）。ID は pair_001 の形で重ねない。
+ * words は、ある単語IDを2つ（同じIDは不可）。同じ組を2回書かない
+ */
+function loadConfusables(files: FileMap, vocabularyIds: ReadonlySet<string>, issues: ValidationIssue[]): Confusable[] {
+  const pairs: Confusable[] = []
+  const pairKey = (a: string, b: string) => [a, b].sort().join('+')
+  for (const file of Object.keys(files).sort()) {
+    const raw = files[file]
+    if (!Array.isArray(raw)) {
+      issues.push({ file, index: null, id: null, path: '', message: 'ファイル全体を配列（[ ]）にしてください' })
+      continue
+    }
+    raw.forEach((entry: unknown, index) => {
+      if (!isObj(entry)) {
+        issues.push({ file, index, id: null, path: '', message: 'オブジェクト（{ }）にしてください' })
+        return
+      }
+      const errs: FieldError[] = []
+      checkKnownKeys(entry, CONFUSABLE_KEYS, '', errs)
+      const id = text(entry, 'id', '', errs)
+      if (id !== undefined && !CONFUSABLE_ID.test(id)) errs.push({ path: 'id', message: 'pair_001 の形にしてください' })
+      if (id !== undefined && pairs.some((p) => p.id === id)) errs.push({ path: 'id', message: `${id} が2回あります。後から出てきた方を除外しました` })
+      const words = idList(entry, 'words', '', errs, vocabularyIds, '単語ID', false)
+      if (words !== undefined && words.length !== 2) errs.push({ path: 'words', message: '単語IDを2つ書いてください' })
+      if (words !== undefined && words.length === 2 && words[0] === words[1]) errs.push({ path: 'words', message: '違う単語を2つ書いてください' })
+      const reasonJa = japaneseText(entry, 'reasonJa', '', errs)
+      const reviewed = bool(entry, 'reviewed', '', errs)
+      const notes = optionalText(entry, 'notes', '', errs)
+      const [a, b] = words ?? []
+      if (a !== undefined && b !== undefined && pairs.some((p) => pairKey(...p.words) === pairKey(a, b))) errs.push({ path: 'words', message: `${a} と ${b} の組が2回あります。後から出てきた方を除外しました` })
+      for (const e of errs) issues.push({ file, index, id: id ?? null, path: e.path, message: e.message })
+      if (errs.length > 0 || id === undefined || a === undefined || b === undefined || reasonJa === undefined || reviewed === undefined) return
+      pairs.push({ id, words: [a, b], reasonJa, reviewed, ...(notes === undefined ? {} : { notes }) })
+    })
+  }
+  return pairs
+}
+
 // ---------- ファイル単位の検証 ----------
 
 type ItemParser<T> = (o: Obj, ctx: ReferenceContext, errs: FieldError[]) => T | undefined
@@ -2540,6 +2583,8 @@ export interface ContentInput {
   achievements: FileMap
   /** 家具・小物（ゲームデータ） */
   furniture: FileMap
+  /** まちがいの選択肢にしない単語の組（教材） */
+  confusables: FileMap
   /** ゲームの調整用の数値。ファイルは1つだけ置く */
   balance: FileMap
 }
@@ -2576,13 +2621,15 @@ export interface LoadedContent {
   achievements: Achievement[]
   /** ファイルの名前順・ファイル内の順 */
   furniture: Furniture[]
+  /** まちがいの選択肢にしない単語の組（ファイルの名前順・ファイル内の順） */
+  confusables: Confusable[]
   balance: Balance
   issues: ValidationIssue[]
 }
 
 /** balance.json が読めなかったときに使う値（ゲームを止めないため） */
 export const DEFAULT_BALANCE: Balance = {
-  xp: { learnWord: 2, conversationChoice: 10, conversationWrite: 15, eventComplete: 20, hangulLesson: 20, listening: 3, review: 3, drillItem: 2, chapterTest: 30, readingQuestion: 5, order: 15, book: 20 },
+  xp: { learnWord: 2, conversationChoice: 10, conversationWrite: 15, eventComplete: 20, hangulLesson: 20, listening: 3, review: 3, drillItem: 2, chapterTest: 30, readingQuestion: 5, order: 15, book: 20, note: 10 },
   furiganaAlwaysUntilChapter: 3,
   initialLocations: ['home', 'cafe'],
   startLocation: 'home',
@@ -2596,7 +2643,9 @@ export const DEFAULT_BALANCE: Balance = {
   testQuestions: 10,
   testPassPercent: 80,
   earQuestions: 10,
-  stampActivities: ['review', 'drill', 'chapterTest', 'hangulLesson', 'listening', 'event', 'ear'],
+  noteQuestions: 5,
+  noteXpPerDay: 3,
+  stampActivities: ['review', 'drill', 'chapterTest', 'hangulLesson', 'listening', 'event', 'ear', 'note'],
   levels: { thresholds: [0, 100, 250, 450, 700, 1000, 1350, 1750, 2200, 2700, 3250, 3850, 4500, 5200, 5950], stepAfter: 800 },
   coins: { eventComplete: 20, chapterClear: 50, chapterTest: 50 },
   stampMilestones: [
@@ -2635,6 +2684,8 @@ const BALANCE_KEYS = [
   'testQuestions',
   'testPassPercent',
   'earQuestions',
+  'noteQuestions',
+  'noteXpPerDay',
   'stampActivities',
   'levels',
   'coins',
@@ -2647,7 +2698,7 @@ const ROOM_SLOT_ID = /^[a-z][a-z0-9_]*$/
 const LEVEL_KEYS = ['thresholds', 'stepAfter'] as const
 const COIN_KEYS = ['eventComplete', 'chapterClear', 'chapterTest'] as const
 const MILESTONE_KEYS = ['days', 'coins'] as const
-const XP_KEYS = ['learnWord', 'conversationChoice', 'conversationWrite', 'eventComplete', 'hangulLesson', 'listening', 'review', 'drillItem', 'chapterTest', 'readingQuestion', 'order', 'book'] as const
+const XP_KEYS = ['learnWord', 'conversationChoice', 'conversationWrite', 'eventComplete', 'hangulLesson', 'listening', 'review', 'drillItem', 'chapterTest', 'readingQuestion', 'order', 'book', 'note'] as const
 const REVIEW_KEYS = ['intervalsDays', 'masteredDays', 'dailyLimit'] as const
 
 /** 復習の間隔など（balance.json の review） */
@@ -2809,6 +2860,8 @@ function parseBalance(raw: unknown, ctx: ReferenceContext, errs: FieldError[]): 
   const testQuestions = integer(raw, 'testQuestions', '', errs, 1, 50)
   const testPassPercent = integer(raw, 'testPassPercent', '', errs, 0, 100)
   const earQuestions = integer(raw, 'earQuestions', '', errs, 1, 50)
+  const noteQuestions = integer(raw, 'noteQuestions', '', errs, 1, 50)
+  const noteXpPerDay = integer(raw, 'noteXpPerDay', '', errs, 0, 50)
   const stampActivities = stampActivityList(raw['stampActivities'], errs)
   const levels = parseLevels(raw['levels'], errs)
   const coins = parseCoins(raw['coins'], errs)
@@ -2817,7 +2870,7 @@ function parseBalance(raw: unknown, ctx: ReferenceContext, errs: FieldError[]): 
   if (startLocation !== undefined && initialLocations !== undefined && !initialLocations.includes(startLocation)) {
     errs.push({ path: 'startLocation', message: 'startLocation は initialLocations に含めてください' })
   }
-  const { learnWord, conversationChoice, conversationWrite, eventComplete, hangulLesson, listening, drillItem, chapterTest, readingQuestion, order, book } = xp
+  const { learnWord, conversationChoice, conversationWrite, eventComplete, hangulLesson, listening, drillItem, chapterTest, readingQuestion, order, book, note } = xp
   const reviewXp = xp.review
   if (
     errs.length > 0 ||
@@ -2833,6 +2886,7 @@ function parseBalance(raw: unknown, ctx: ReferenceContext, errs: FieldError[]): 
     readingQuestion === undefined ||
     order === undefined ||
     book === undefined ||
+    note === undefined ||
     furiganaAlwaysUntilChapter === undefined ||
     initialLocations === undefined ||
     startLocation === undefined ||
@@ -2846,6 +2900,8 @@ function parseBalance(raw: unknown, ctx: ReferenceContext, errs: FieldError[]): 
     testQuestions === undefined ||
     testPassPercent === undefined ||
     earQuestions === undefined ||
+    noteQuestions === undefined ||
+    noteXpPerDay === undefined ||
     stampActivities === undefined ||
     levels === undefined ||
     coins === undefined ||
@@ -2855,7 +2911,7 @@ function parseBalance(raw: unknown, ctx: ReferenceContext, errs: FieldError[]): 
     return undefined
   }
   return {
-    xp: { learnWord, conversationChoice, conversationWrite, eventComplete, hangulLesson, listening, review: reviewXp, drillItem, chapterTest, readingQuestion, order, book },
+    xp: { learnWord, conversationChoice, conversationWrite, eventComplete, hangulLesson, listening, review: reviewXp, drillItem, chapterTest, readingQuestion, order, book, note },
     furiganaAlwaysUntilChapter,
     initialLocations,
     startLocation,
@@ -2869,6 +2925,8 @@ function parseBalance(raw: unknown, ctx: ReferenceContext, errs: FieldError[]): 
     testQuestions,
     testPassPercent,
     earQuestions,
+    noteQuestions,
+    noteXpPerDay,
     stampActivities,
     levels,
     coins,
@@ -3216,6 +3274,7 @@ export function loadContent(input: ContentInput): LoadedContent {
   checkEventOrder(events, balance.initialLocations, issues, eventFiles)
   const achievements = loadAchievements(input.achievements, chapters, issues)
   const furniture = loadFurniture(input.furniture, balance, ctx.vocabularyIds, eventIds, issues)
+  const confusables = loadConfusables(input.confusables, ctx.vocabularyIds, issues)
 
   return {
     vocabulary,
@@ -3239,6 +3298,7 @@ export function loadContent(input: ContentInput): LoadedContent {
     districts,
     achievements,
     furniture,
+    confusables,
     balance,
     issues,
   }

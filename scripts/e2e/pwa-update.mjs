@@ -121,9 +121,11 @@ const controllerId = () => evaluate(`navigator.serviceWorker.controller ? (navig
 
 // ================= A. 前の版 → 新しい版 =================
 await serve(prevDir)
-// 設定は、前の版も読める v7 の形で入れる（新しい版は v7 → v8 に移す。前の版が v8 を知らないと「対応していないバージョン」の警告になるため。Phase 6 区切り1）
-const { wordQuiz: _wordQuiz, ...FAST_SETTINGS_V7 } = { ...FAST_SETTINGS, version: 7 }
-await freshStart({ settings: { ...FAST_SETTINGS_V7, lastExportAt: new Date().toISOString() }, save: SAVE })
+// 設定とセーブデータは、前の版も読める形（設定 v8・セーブデータ v8）で入れる（新しい版は v9 に移す。
+// 前の版が新しい版の形を知らないと「対応していないバージョン」になるため。Phase 6 区切り1・2）
+const { noteHint: _noteHint, ...FAST_SETTINGS_PREV } = { ...FAST_SETTINGS, version: 8 }
+const { note: _note, ...SAVE_PREV } = { ...SAVE, version: 8 }
+await freshStart({ settings: { ...FAST_SETTINGS_PREV, lastExportAt: new Date().toISOString() }, save: SAVE_PREV })
 // 前の版の Service Worker は、開いているページを受け持たない（clientsClaim なし）ので、保存が終わったら開き直す
 await evaluate(`Promise.race([navigator.serviceWorker.ready.then(() => true), new Promise((r) => setTimeout(() => r(false), 60000))])`)
 await load()

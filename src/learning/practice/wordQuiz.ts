@@ -4,6 +4,7 @@
 
 // 拡張子を付けている：scripts/（Node・nodenext）からも型を確かめるため
 import type { GameEvent, Vocab } from '../../data/types.ts'
+import { avoids, NO_AVOID, type AvoidPairs } from './confusables.ts'
 
 /** 1回の小テストの問題の数の上限 */
 export const WORD_QUIZ_MAX = 5
@@ -50,7 +51,7 @@ export function chapterLearnWords(events: readonly GameEvent[], chapter: number)
  * まちがいの選択肢を選ぶ順。
  * 1：すでに覚えた単語のうち同じジャンル、2：すでに覚えた単語のうちほかのジャンル、
  * 3：同じ「覚えよう」のほかの単語、4：同じ章の「覚えよう」の単語（3・4 は同じジャンルが先）。
- * 正解の単語と、日本語の意味か韓国語が同じ単語（감사합니다 と 고맙습니다 など）は入れない
+ * 正解の単語と、日本語の意味か韓国語が同じ単語（감사합니다 と 고맙습니다 など）、選択肢にしない組（confusables.ts）は入れない
  */
 export type DistractorTier = 1 | 2 | 3 | 4
 
@@ -61,12 +62,15 @@ export interface DistractorSources {
   sameLearn: readonly Vocab[]
   /** 同じ章の「覚えよう」の単語 */
   chapter: readonly Vocab[]
+  /** まちがいの選択肢にしない組（省略すると、なし） */
+  avoid?: AvoidPairs
 }
 
 /** まちがいの選択肢になりうる単語を、選ぶ順に並べる（random を渡さなければ、同じ順の中は教材の順のまま） */
 export function distractorOrder(answer: Vocab, sources: DistractorSources, random?: Random): { vocab: Vocab; tier: DistractorTier }[] {
   const mix = (items: readonly Vocab[]) => (random === undefined ? [...items] : shuffled(items, random))
-  const usable = (v: Vocab) => v.id !== answer.id && v.japanese !== answer.japanese && v.korean !== answer.korean
+  const avoid = sources.avoid ?? NO_AVOID
+  const usable = (v: Vocab) => v.id !== answer.id && v.japanese !== answer.japanese && v.korean !== answer.korean && !avoids(avoid, answer.id, v.id)
   const sameGenreFirst = (items: readonly Vocab[]) => [...mix(items.filter((v) => v.genre === answer.genre)), ...mix(items.filter((v) => v.genre !== answer.genre))]
   const groups: [DistractorTier, Vocab[]][] = [
     [1, mix(sources.learned.filter((v) => v.genre === answer.genre))],

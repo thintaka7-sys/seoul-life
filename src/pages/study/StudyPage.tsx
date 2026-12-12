@@ -33,6 +33,11 @@ export function StudyPage() {
 
         <Button onClick={() => dispatch({ type: 'openDrills' })}>ドリル・テスト</Button>
         <p className="muted small">数字・曜日などの基礎ドリルと、章末テストです。</p>
+
+        <Button onClick={() => dispatch({ type: 'openNote' })}>ノートに書く</Button>
+        <p className="muted small">
+          {speech.state === 'available' ? '聞こえた言葉を、紙のノートに書く練習です' : '日本語の意味を見て、紙のノートに書く練習です'}（{content.balance.noteQuestions}問）
+        </p>
       </div>
       <div className="panel actions">
         <Button onClick={() => dispatch({ type: 'openHangul' })} disabled={lessons.length === 0}>

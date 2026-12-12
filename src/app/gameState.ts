@@ -3,6 +3,7 @@
 
 import type { Achievement, Balance, Chapter, Conversation, Furniture, GameEvent, StampActivity } from '../data/types'
 import type { AnswerMode } from '../learning/conversation/session'
+import type { NoteMark } from '../learning/note/note'
 import { isReplayable } from '../game/conversations/replayList'
 import { autoStartEvent, canStartEvent, findEvent, newlyUnlocked, playableStep, resumeStep, unlockedLocations } from '../game/events/events'
 import { buyFurniture, isMovedIn, placeFurniture } from '../game/home/home'
@@ -13,6 +14,7 @@ import {
   answerReview,
   clearConversationTurn,
   finishChapterTest,
+  finishNote,
   learnItems,
   passHangulLesson,
   readBook,
@@ -20,6 +22,7 @@ import {
   recordOrder,
   recordReadingCorrect,
   rememberWord,
+  seeNoteIntro,
   seeStory,
   stampToday,
   startEvent,
@@ -66,6 +69,8 @@ export type Scene =
   | { name: 'room'; back: Scene }
   /** 聞き分け練習：組の一覧（GAME_SPEC 4-10） */
   | { name: 'ear'; back: Scene }
+  /** ノートの書き取り（GAME_SPEC 4-12。先生の説明・範囲を選ぶ・問題・終わりは画面の中で切り替える） */
+  | { name: 'note'; back: Scene }
   /** 聞き分け練習：1つの組（試しに聞く・練習）。setId が null なら全部の組からまぜて練習 */
   | { name: 'earSet'; setId: string | null; back: Scene }
   /** 会話をもう一度：終えたイベントの会話の一覧（BUG-007） */
@@ -176,6 +181,12 @@ export type GameAction =
   | { type: 'placeFurniture'; slot: string; furnitureId: string | null; now: string }
   | { type: 'openConversations' }
   | { type: 'openEar' }
+  /** ノートの書き取りを開く（学習画面から） */
+  | { type: 'openNote' }
+  /** ノートの先生の説明を見た（「はじめる」を押した） */
+  | { type: 'noteIntroSeen'; now: string }
+  /** ノートの書き取りを1回分書き終えた（最後の問題の印を付けた。途中でやめたら送らない） */
+  | { type: 'noteFinished'; marks: readonly { id: string; mark: NoteMark }[]; now: string }
   /** 聞き分けの組を開く（null なら全部の組からまぜて練習） */
   | { type: 'openEarSet'; setId: string | null }
   /** 会話をもう一度遊ぶ（会話の一覧・章末テストから。終えたイベントの会話だけ） */
@@ -314,6 +325,7 @@ export function backTarget(state: GameState): GameAction['type'] | null {
     case 'conversationReplay':
     case 'ear':
     case 'earSet':
+    case 'note':
     case 'album':
     case 'storyReplay':
     case 'bookReplay':
@@ -349,6 +361,7 @@ type StudyScene = Extract<
       | 'conversationReplay'
       | 'ear'
       | 'earSet'
+      | 'note'
       | 'album'
       | 'storyReplay'
       | 'bookReplay'
@@ -373,6 +386,7 @@ const STUDY_SCENES: readonly Scene['name'][] = [
   'conversationReplay',
   'ear',
   'earSet',
+  'note',
   'album',
   'storyReplay',
   'bookReplay',
@@ -613,6 +627,25 @@ export function createGameReducer(deps: GameDeps) {
       case 'openEar':
         if (state.scene.name !== 'study') return state
         return { ...state, scene: { name: 'ear', back: state.scene } }
+
+      case 'openNote':
+        if (state.scene.name !== 'study') return state
+        return { ...state, scene: { name: 'note', back: state.scene } }
+
+      case 'noteIntroSeen': {
+        if (state.save === null) return state
+        const seen = seeNoteIntro(state.save, action.now)
+        return seen === state.save ? state : { ...state, save: seen }
+      }
+
+      case 'noteFinished': {
+        if (state.save === null || state.scene.name !== 'note') return state
+        const finished = finishNote(state.save, action.marks, balance, action.now)
+        if (finished.save === state.save) return state
+        // 1回分を書き終えたら、今日のスタンプ（GAME_SPEC 7-6）
+        const stamped = withStampFor(finished.save, finished.reward, 'note', balance, action.now)
+        return { ...state, save: stamped.save, reward: addReward(state, stamped.reward) }
+      }
 
       case 'openEarSet':
         if (state.scene.name !== 'ear') return state

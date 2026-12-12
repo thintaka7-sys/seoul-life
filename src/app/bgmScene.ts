@@ -73,6 +73,7 @@ export function bgmFor(scene: Scene, override: BgmId | 'none' | null = null): Bg
     case 'conversations':
     case 'ear':
     case 'earSet':
+    case 'note':
       return STUDY
     case 'saveError':
       return { track: null, level: 1 }

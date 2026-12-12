@@ -13,11 +13,12 @@ describe('新しい版に切り替えて読み直してよい画面（GAME_SPEC 
     }
   })
 
-  it('会話・おはなし・レッスン・テスト・復習・注文・設定の途中は待つ', () => {
+  it('会話・おはなし・レッスン・テスト・復習・ノートの書き取り・注文・設定の途中は待つ', () => {
     const busy: Scene[] = [
       { name: 'event', locationId: 'home' },
       { name: 'storyReplay', storyId: 'story_001', back: home },
       { name: 'review', back: home },
+      { name: 'note', back: { name: 'study', back: home } },
       { name: 'chapterTest', testId: 'test_001', back: home },
       { name: 'order', orderId: 'order_001', locationId: 'cafe', back: home },
       { name: 'settings', back: title },

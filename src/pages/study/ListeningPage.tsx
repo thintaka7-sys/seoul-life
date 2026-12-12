@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { playSfx } from '../../audio/sfx'
 import { nowIso, useGame } from '../../app/GameContext'
+import { wordAvoid } from '../../app/practice'
 import { useFuriganaDisplay, useSpeechStatus } from '../../app/hooks'
 import { Button } from '../../components/Button'
 import { KoreanText } from '../../components/KoreanText'
@@ -98,7 +99,7 @@ export function ListeningPage() {
     save === null
       ? []
       : listeningCandidates(
-          { vocabulary: content.vocabulary, conversations: content.conversations, events: content.events, sentences: content.listening },
+          { vocabulary: content.vocabulary, conversations: content.conversations, events: content.events, sentences: content.listening, avoid: wordAvoid },
           { words: save.learning.words, completedEvents: save.progress.completedEvents },
           Math.random,
         )

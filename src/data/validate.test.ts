@@ -92,7 +92,7 @@ const validEvent = {
 }
 
 const validBalance = {
-  xp: { learnWord: 2, conversationChoice: 10, conversationWrite: 15, eventComplete: 20, hangulLesson: 20, listening: 3, review: 3, drillItem: 2, chapterTest: 30, readingQuestion: 5, order: 15, book: 20 },
+  xp: { learnWord: 2, conversationChoice: 10, conversationWrite: 15, eventComplete: 20, hangulLesson: 20, listening: 3, review: 3, drillItem: 2, chapterTest: 30, readingQuestion: 5, order: 15, book: 20, note: 10 },
   furiganaAlwaysUntilChapter: 3,
   initialLocations: ['home', 'cafe'],
   startLocation: 'home',
@@ -106,6 +106,8 @@ const validBalance = {
   testQuestions: 10,
   testPassPercent: 80,
   earQuestions: 10,
+  noteQuestions: 5,
+  noteXpPerDay: 3,
   stampActivities: ['review', 'drill', 'chapterTest', 'hangulLesson', 'listening', 'event'],
   levels: { thresholds: [0, 100, 250], stepAfter: 200 },
   coins: { eventComplete: 20, chapterClear: 50, chapterTest: 50 },
@@ -453,6 +455,7 @@ const base: ContentInput = {
   chapters: { 'ch.json': Array.from({ length: 10 }, (_, i) => ({ chapter: i + 1, titleJa: `第${i + 1}章`, goalJa: 'できること' })) },
   achievements: {},
   furniture: {},
+  confusables: {},
   balance: { 'balance.json': validBalance },
 }
 
@@ -1219,6 +1222,41 @@ describe('実績（src/data/achievements/。Phase 4）', () => {
     const result = loadContent({ ...base, achievements: { 'a.json': [a(), a({ titleJa: '二つ目' })] } })
     expect(result.achievements.map((x) => x.titleJa)).toEqual(['はじめの一歩'])
     expect(result.issues[0]?.message).toContain('2回あります')
+  })
+})
+
+describe('まちがいの選択肢にしない組（src/data/confusables/。Phase 6）', () => {
+  const p = (patch: Record<string, unknown> = {}) => ({ id: 'pair_001', words: ['vocab_001', 'vocab_002'], reasonJa: 'どちらも飲み物', reviewed: true, ...patch })
+  const words = { 'v.json': [validVocab, { ...validVocab, id: 'vocab_002', korean: '녹차', pronunciation: 'ノクチャ', japanese: '緑茶' }, { ...validVocab, id: 'vocab_003', korean: '물', pronunciation: 'ムル', japanese: '水' }] }
+
+  it('正しい組を読む', () => {
+    const result = loadContent({ ...base, vocabulary: words, confusables: { 'c.json': [p(), p({ id: 'pair_002', words: ['vocab_002', 'vocab_003'], notes: 'メモ' })] } })
+    expect(result.issues).toEqual([])
+    expect(result.confusables.map((x) => x.words)).toEqual([
+      ['vocab_001', 'vocab_002'],
+      ['vocab_002', 'vocab_003'],
+    ])
+    expect(result.confusables[1]?.notes).toBe('メモ')
+  })
+
+  it.each([
+    [p({ id: 'avoid_1' }), 'id'],
+    [p({ words: ['vocab_001'] }), 'words'],
+    [p({ words: ['vocab_001', 'vocab_001'] }), 'words'],
+    [p({ words: ['vocab_001', 'vocab_999'] }), 'words'],
+    [p({ reasonJa: '' }), 'reasonJa'],
+    [p({ reviewed: 'yes' }), 'reviewed'],
+    [p({ extra: 1 }), 'extra'],
+  ])('誤りのある組は除外する %#', (entry, path) => {
+    const result = loadContent({ ...base, vocabulary: words, confusables: { 'c.json': [entry] } })
+    expect(result.confusables).toEqual([])
+    expect(result.issues[0]?.path).toBe(path)
+  })
+
+  it('同じ ID・同じ組（向きが逆でも）は、後のほうを除外する', () => {
+    const result = loadContent({ ...base, vocabulary: words, confusables: { 'c.json': [p(), p({ id: 'pair_002', words: ['vocab_002', 'vocab_001'] }), p({ words: ['vocab_001', 'vocab_003'] })] } })
+    expect(result.confusables.map((x) => x.id)).toEqual(['pair_001'])
+    expect(result.issues.map((i) => i.message).join()).toContain('2回あります')
   })
 })
 

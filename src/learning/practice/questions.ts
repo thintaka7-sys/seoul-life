@@ -7,6 +7,7 @@ import { formQuestions, parseFormId } from '../forms/forms'
 import { shuffle, type Random } from '../hangul/quiz'
 import { normalizeAnswer } from '../judge/judgeAnswer'
 import { parseReviewKey } from '../review/review'
+import { avoids, NO_AVOID, type AvoidPairs } from './confusables'
 
 /** 問題に出す韓国語（読みと意味つき） */
 export interface Phrase {
@@ -201,14 +202,15 @@ function vocabPhrase(v: Vocab): Phrase {
 }
 
 /** 単語の問題の候補（使える形すべて） */
-export function wordQuestions(v: Vocab, pool: readonly Vocab[], options: QuestionOptions): PracticeQuestion[] {
+export function wordQuestions(v: Vocab, pool: readonly Vocab[], options: QuestionOptions, avoid: AvoidPairs = NO_AVOID): PracticeQuestion[] {
   const { random, audio } = options
   const chapter = options.chapter ?? 1
   const key = `word:${v.id}`
   const model = vocabPhrase(v)
   // 同じ意味の言葉（감사합니다 と 고맙습니다 など）は、まぎらわしい選択肢に使わず、書く問題では正解にする
   const synonyms = pool.filter((o) => o.id !== v.id && o.japanese === v.japanese)
-  const others = pool.filter((o) => o.id !== v.id && o.japanese !== v.japanese)
+  // 選択肢にしない組（미안해요 と 죄송합니다 など。src/data/confusables/）は、まちがいの選択肢に使わない
+  const others = pool.filter((o) => o.id !== v.id && o.japanese !== v.japanese && !avoids(avoid, v.id, o.id))
   const sameGenre = others.filter((o) => o.genre === v.genre)
   const base = { key, chapter, model }
   const questions: PracticeQuestion[] = []
@@ -435,6 +437,8 @@ export interface PracticeSources {
   drillGroups: readonly (readonly DrillItem[])[]
   /** 聞き分けの組 */
   earSets?: readonly EarSet[]
+  /** まちがいの選択肢にしない単語の組 */
+  avoid?: AvoidPairs
 }
 
 export interface PracticeIndex {
@@ -477,7 +481,7 @@ export function createPracticeIndex(sources: PracticeSources): PracticeIndex {
     switch (parsed.kind) {
       case 'word': {
         const v = vocab.get(parsed.id)
-        return v === undefined ? [] : wordQuestions(v, sources.vocabulary, options)
+        return v === undefined ? [] : wordQuestions(v, sources.vocabulary, options, sources.avoid)
       }
       case 'grammar': {
         const g = grammar.get(parsed.id)

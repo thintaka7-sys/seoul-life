@@ -2,6 +2,7 @@
 // 出す単語・形・まちがいの選択肢の決め方は wordQuiz.ts（教材担当の一覧と同じ決まり）。
 
 import type { GameEvent, Vocab } from '../../data/types'
+import type { AvoidPairs } from './confusables'
 import { wordQuizQuestion, type PracticeQuestion } from './questions'
 import { chapterLearnWords, pickDistractors, pickQuizWords, quizForms } from './wordQuiz'
 
@@ -15,6 +16,8 @@ export interface WordQuizInput {
   /** 読み上げが使えるか（使えなければ「意味を選ぶ」だけ） */
   audio: boolean
   random: () => number
+  /** まちがいの選択肢にしない組 */
+  avoid?: AvoidPairs
 }
 
 /** 小テストの問題（作れなければ []。単語のない「覚えよう」など） */
@@ -25,6 +28,7 @@ export function buildWordQuiz(input: WordQuizInput, vocabulary: readonly Vocab[]
     learned: lookup(input.learned),
     sameLearn: lookup(input.vocabulary),
     chapter: lookup(chapterLearnWords(events, input.chapter)),
+    avoid: input.avoid,
   }
   const words = lookup(pickQuizWords(input.vocabulary, input.random))
   const forms = quizForms(words.length, input.audio)

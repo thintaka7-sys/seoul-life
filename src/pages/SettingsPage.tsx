@@ -13,6 +13,7 @@ import { useTypewriter } from '../components/dialogue/useTypewriter'
 import { pairReading } from '../learning/furigana/furigana'
 import { InstallSection } from './settings/InstallSection'
 import { SaveDataSection } from './settings/SaveDataSection'
+import { NOTE_HINT_HELP } from './study/noteText'
 import {
   EFFECT_LEVELS,
   FURIGANA_MODES,
@@ -226,6 +227,17 @@ export function SettingsPage() {
           </label>
         ))}
         <p className="muted small">「覚えよう」で単語を見たあとに、覚えたかを確かめる問題を出します。間違えた単語は、次の日の復習に出ます。</p>
+      </fieldset>
+
+      <fieldset className="field">
+        <legend>日本語のヒント（ノートに書く）</legend>
+        {([true, false] as const).map((on) => (
+          <label key={String(on)} className="radio">
+            <input type="radio" name="noteHint" checked={settings.noteHint === on} onChange={() => change({ noteHint: on })} />
+            <span>{on ? '出す' : '出さない'}</span>
+          </label>
+        ))}
+        <p className="muted small">{NOTE_HINT_HELP}</p>
       </fieldset>
 
       <fieldset className="field">
