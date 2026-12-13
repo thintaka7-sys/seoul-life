@@ -206,7 +206,8 @@ export async function openBrowser(name) {
     if (m.method === 'Runtime.consoleAPICalled' && ['error', 'warning'].includes(m.params.type)) problems.push(`console.${m.params.type}: ${m.params.args.map((a) => a.value ?? a.description).join(' ')}`)
     if (m.method === 'Runtime.exceptionThrown') problems.push(`exception: ${m.params.exceptionDetails.exception?.description ?? m.params.exceptionDetails.text}`)
     if (m.method === 'Log.entryAdded' && m.params.entry.level === 'error') problems.push(`log: ${m.params.entry.text} ${m.params.entry.url ?? ''}`)
-    if (m.method === 'Network.loadingFailed' && !m.params.canceled) problems.push(`network failed: ${m.params.errorText}`)
+    // e2e が自分で止めた通信（Network.setBlockedURLs。blockedReason が inspector）は数えない
+    if (m.method === 'Network.loadingFailed' && !m.params.canceled && m.params.blockedReason !== 'inspector') problems.push(`network failed: ${m.params.errorText}`)
     if (m.method === 'Network.responseReceived' && m.params.response.status >= 400) problems.push(`HTTP ${m.params.response.status}: ${m.params.response.url}`)
     if (m.method === 'Page.javascriptDialogOpening') send('Page.handleJavaScriptDialog', { accept: true }).catch(() => {})
   })
@@ -240,7 +241,8 @@ export async function openBrowser(name) {
   async function click(text, { within = 'body', exact = true } = {}) {
     const ok = await evaluate(`(() => {
       const els = [...document.querySelectorAll(${JSON.stringify(within)} + ' button')]
-      const b = els.find(b => { const t = b.textContent.replace(/▼/g, '').trim(); return (${exact} ? t === ${JSON.stringify(text)} : t.includes(${JSON.stringify(text)})) && !b.disabled })
+      // 設定を上に重ねている間、隠した下の画面（inert）のボタンは押さない（Phase 6 区切り3）
+      const b = els.find(b => { const t = b.textContent.replace(/▼/g, '').trim(); return (${exact} ? t === ${JSON.stringify(text)} : t.includes(${JSON.stringify(text)})) && !b.disabled && !b.closest('[inert]') })
       if (!b) return false; b.click(); return true })()`)
     if (!ok) throw new Error(`ボタンが押せません: ${text}`)
     await sleep(120)
@@ -248,7 +250,7 @@ export async function openBrowser(name) {
   /** 会話の選択肢を韓国語で探して押す（フリガナは除いて比べる） */
   async function clickChoice(korean) {
     const ok = await evaluate(
-      `(() => { const plain = (el) => { const c = el.cloneNode(true); c.querySelectorAll('rt').forEach(r => r.remove()); return c.textContent.replace(/\\s+/g, ' ').trim() }; const b = [...document.querySelectorAll('.choice__button')].find(b => plain(b) === ${JSON.stringify(korean)}); if (!b || b.disabled) return false; b.click(); return true })()`,
+      `(() => { const plain = (el) => { const c = el.cloneNode(true); c.querySelectorAll('rt').forEach(r => r.remove()); return c.textContent.replace(/\\s+/g, ' ').trim() }; const b = [...document.querySelectorAll('.choice__button')].find(b => plain(b) === ${JSON.stringify(korean)} && !b.closest('[inert]')); if (!b || b.disabled) return false; b.click(); return true })()`,
     )
     if (!ok) throw new Error(`選択肢が押せません: ${korean}`)
     await sleep(120)
@@ -323,12 +325,21 @@ export async function openBrowser(name) {
     if (await evaluate(`!!document.querySelector('.event-header')`)) await click('やめる')
   }
 
+  /** 画面の出入りの動き（有限のアニメーション）が終わるまで待つ（最大2秒） */
+  const settle = () =>
+    evaluate(`Promise.race([
+      Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().endTime !== Infinity).map((a) => a.finished.catch(() => {}))),
+      new Promise((r) => setTimeout(r, 2000)),
+    ])`)
+
   const results = []
   const check = (label, ok, detail = '') => results.push([label, !!ok, ok ? '' : detail])
-  /** 横スクロールがないこと、ボタンが44px以上あることを確かめる */
+  /** 横スクロールがないこと、ボタンが44px以上あることを確かめる。
+   *  画面の出入りの動き（有限のアニメーション）の途中で測ると 44px が 43.99px になるので、終わるのを待ってから測る（最大2秒。Phase 6 区切り3） */
   async function layoutCheck(label) {
+    await settle()
     const r = await evaluate(`(() => {
-      const small = [...document.querySelectorAll('button, input[type=radio], input[type=text]')].filter(b => !b.closest('.keyboard') && !b.classList.contains('ko-text--tap')).map(b => {
+      const small = [...document.querySelectorAll('button, input[type=radio], input[type=text]')].filter(b => !b.closest('.keyboard') && !b.classList.contains('ko-text--tap') && !b.closest('[inert]')).map(b => {
         const el = b.type === 'radio' ? b.closest('label') : b
         const r = el.getBoundingClientRect(); return { t: (b.textContent || b.value || b.type).trim().slice(0,12), w: Math.round(r.width), h: Math.round(r.height) } }).filter(x => x.w < 44 || x.h < 44)
       const keys = [...document.querySelectorAll('.keyboard button')].map(b => b.getBoundingClientRect()).filter(r => r.height < 44)
@@ -381,6 +392,7 @@ export async function openBrowser(name) {
     freshStart,
     check,
     layoutCheck,
+    settle,
     nextCards,
     advanceEvent,
     continueToHome,

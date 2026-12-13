@@ -9,6 +9,14 @@ import { FAST_SETTINGS, openBrowser, saveAtHome, sleep } from './browser.mjs'
 
 const b = await openBrowser('phase3')
 const { send, evaluate, click, mainText, saved, viewport, shot, freshStart, check, layoutCheck } = b
+/** 条件を満たすまで待つ（最大 ms）。満たしたら true */
+async function waitFor(cond, ms) {
+  for (let t = 0; t < ms; t += 100) {
+    if (await evaluate(cond)) return true
+    await sleep(100)
+  }
+  return false
+}
 
 const dataDir = new URL('../../src/data/', import.meta.url)
 const readDir = (d) =>
@@ -164,6 +172,8 @@ for (const [W, H, mobile] of [
   await click('はじめる').catch(() => undefined)
   let answered = 0
   const headings = new Set()
+  /** 正解と読めなかった問題（NG のときに出す） */
+  const formLog = []
   for (let i = 0; i < formKeys.length + 4; i++) {
     const heading = await evaluate(`document.querySelector('.practice .step-heading')?.textContent ?? ''`)
     if (heading === '') break
@@ -174,18 +184,22 @@ for (const [W, H, mobile] of [
     const answer = target === undefined ? '' : heading.includes('くっつけた') ? target.f.korean : (target.v.base?.korean ?? target.v.korean)
     const ok = await evaluate(`(() => { const plain = (el) => { const c = el.cloneNode(true); c.querySelectorAll('rt').forEach(r => r.remove()); return c.textContent.replace(/\\s+/g, '') }; const b = [...document.querySelectorAll('.practice .choice__button')].find(b => plain(b).startsWith(${JSON.stringify(answer)})); if (!b) return false; b.click(); return true })()`)
     if (!ok) break
-    await sleep(150)
+    // 答えの表示が出るまで待つ（決まった時間だけ待つと、遅いときに読めず1問ずれた。Phase 6 区切り3）
+    const shownFeedback = await waitFor(`!!document.querySelector('.practice .practice-feedback')`, 3000)
     if ((await mainText()).includes('正解！')) answered++
+    else formLog.push({ i, heading, prompt, answer, feedback: shownFeedback })
     if (i === 0) {
       if (W === 320) await shot('form-question-320')
       await layoutCheck(`${P} 形の問題`)
     }
     await evaluate(`[...document.querySelectorAll('.practice-feedback button')].at(-1)?.click()`)
-    await sleep(200)
+    // 次の問題（か終わりの画面）に変わるまで待つ
+    await waitFor(`!document.querySelector('.practice .practice-feedback')`, 3000)
+    await sleep(100)
   }
   // どちらの問題になるかはランダムなので、出た見出しが2種類のどちらかであることを確かめる（作り分けは forms.test.ts で確かめる）
   const knownHeading = (h) => h.includes('元の形') || h.includes('縮める前の形') || h.includes('くっつけた')
-  check(`${P} 形の問題：元の形（縮める前の形）を選ぶ・部品から形を選ぶ問題が出て、すべて正解できる`, answered === shownForms && headings.size > 0 && [...headings].every(knownHeading), JSON.stringify({ answered, headings: [...headings] }))
+  check(`${P} 形の問題：元の形（縮める前の形）を選ぶ・部品から形を選ぶ問題が出て、すべて正解できる`, answered === shownForms && headings.size > 0 && [...headings].every(knownHeading), JSON.stringify({ answered, headings: [...headings], formLog }))
   const forms = (await saved()).learning.forms
   check(`${P} 形の問題に初めて正解した記録を付ける（出た${shownForms}問）`, formKeys.filter((k) => forms[k.slice('form:'.length)] !== undefined).length === shownForms, JSON.stringify(forms))
   await evaluate(`[...document.querySelectorAll('button')].find(b => b.textContent.trim() === '戻る')?.click()`)

@@ -14,6 +14,7 @@ import { KoreanText } from '../../components/KoreanText'
 import { MicButton } from '../../components/MicButton'
 import { Notice } from '../../components/Notice'
 import { AnswerCompare, OptionMark } from '../../components/practice/AnswerFeedback'
+import { ALTERNATIVE_LABEL } from '../../components/practice/PracticeQuestionView'
 import { Stage } from '../../components/scene/Stage'
 import { TaskLabel } from '../../components/TaskLabel'
 import { SpeakButton } from '../../components/SpeakButton'
@@ -72,7 +73,7 @@ function givenLabel(method: TurnMistake['method'] | TurnAnswer['method']): strin
 
 /**
  * 答えた直後に、主人公の返事の上に出す知らせ（選択の往復では出さない。GAME_SPEC 4-0）。
- * 「答えを見る」の後は、最後に書いた（話した）答えと正解を並べる。別解で正解したときは模範解答を添える
+ * 「答えを見る」の後は、最後に書いた（話した）答えと正解を並べる。別解で正解したときは模範解答を「ほかの言い方」として添える
  */
 function AnswerBadge({ answer, model, lastMistake }: { answer: TurnAnswer; model: TurnModel | null; lastMistake: TurnMistake | undefined }) {
   if (answer.method === 'decision') return null
@@ -99,7 +100,7 @@ function AnswerBadge({ answer, model, lastMistake }: { answer: TurnAnswer; model
       <p className="correct">正解！</p>
       {alternative && (
         <p className="muted small">
-          模範解答：<span lang="ko">{modelLine}</span>
+          {ALTERNATIVE_LABEL}：<span lang="ko">{modelLine}</span>
         </p>
       )}
     </div>

@@ -1,5 +1,6 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
+import { useSceneHidden } from '../app/sceneHidden'
 
 /** 重ねて出す画面の置き場所（App の一番外側の枠の中。設定の「動き」などの指定が届くように、body ではなくここに置く） */
 export const OVERLAY_ROOT_ID = 'overlay-root'
@@ -23,6 +24,9 @@ interface OverlayProps {
  */
 export function Overlay({ labelledBy, label, className, style, children, actions }: OverlayProps) {
   const [root] = useState(() => (typeof document === 'undefined' ? null : (document.getElementById(OVERLAY_ROOT_ID) ?? document.body)))
+  // 設定を上に重ねている間は、下の画面が開いていた板を出さない（閉じたらまた出す）
+  const hidden = useSceneHidden()
+  if (hidden) return null
   const content = (
     <div className="overlay" role="dialog" aria-modal="true" aria-labelledby={labelledBy} aria-label={labelledBy === undefined ? label : undefined}>
       <div className={`overlay__panel${className === undefined ? '' : ` ${className}`}`} style={style}>

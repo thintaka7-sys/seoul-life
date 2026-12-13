@@ -373,7 +373,13 @@ for (const [W, H] of [
   await click('カタログ')
   await sleep(200)
   await evaluate(`document.querySelector('.room-view .room__marker[data-slot-marker="rug"]').click()`)
-  await sleep(600)
+  await sleep(300)
+  // なめらかなスクロールで「ラグに置く」まで動くので、見えるまで待つ（最大2秒。途中で測ると落ちた。Phase 6 区切り3）
+  for (let t = 0; t < 2000; t += 100) {
+    if (await evaluate(`(() => { const r = document.querySelector('section[aria-label="ラグに置く家具"]')?.getBoundingClientRect(); return r !== undefined && r.top < innerHeight && r.bottom > 0 })()`)) break
+    await sleep(100)
+  }
+  await sleep(300)
   const picked = await evaluate(`(() => { const sec = document.querySelector('section[aria-label="ラグに置く家具"]'); const r = sec?.getBoundingClientRect(); return { tab: [...document.querySelectorAll('.mode-tab')].find((t) => t.getAttribute('aria-pressed') === 'true')?.textContent, section: !!sec, visible: r !== undefined && r.top < innerHeight && r.bottom > 0, marker: document.querySelector('.room__marker[data-slot-marker="rug"]')?.getAttribute('aria-pressed'), list: document.querySelector('.slot-tab[data-slot="rug"]')?.getAttribute('aria-pressed'), frame: !!document.querySelector('.room__slot--selected[data-slot-area="rug"]') } })()`)
   check(`${P} 部屋の印：「ラグ」の印を押すと（カタログを見ていても）、飾るに切り替わり、「ラグに置く」が見える。リストと枠も同じ場所を選ぶ`, picked.tab === '飾る' && picked.section && picked.visible && picked.marker === 'true' && picked.list === 'true' && picked.frame, JSON.stringify(picked))
   if (W === 375) await shot('375-09b-room-marker')

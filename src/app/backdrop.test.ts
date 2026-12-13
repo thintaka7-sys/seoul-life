@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { assets, backgroundImage, content } from '../data'
+import type { MapAsset } from '../data/types'
 import { backdropFor, eventBackdrop, isRoomBackdrop, sceneBackground } from './backdrop'
 
 describe('画面の後ろに敷く絵', () => {
@@ -16,6 +17,14 @@ describe('画面の後ろに敷く絵', () => {
     expect(assets.maps['town']).toBeDefined()
     expect(backdropFor({ name: 'title' })).toBe(assets.maps['town'])
     expect(backdropFor({ name: 'settings', back: { name: 'title' } })).toBe(assets.maps['town'])
+  })
+
+  it('タイトル画面のマップには、先に出す小さい絵がある（Phase 6 区切り3）', () => {
+    // タイトル画面の背景は地区のマップ（MapAsset）
+    const map = backdropFor({ name: 'title' }) as MapAsset | undefined
+    const small = map?.small
+    expect(small?.src).toContain('town_small')
+    expect(small?.width ?? Infinity).toBeLessThan(map?.width ?? 0)
   })
 
   it('施設・イベントと、そこから開いた設定・図鑑は、その施設の背景を敷く', () => {

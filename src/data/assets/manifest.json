@@ -223,12 +223,22 @@
     "town": {
       "src": "assets/map/town.webp?v=0300a46cb8",
       "width": 1080,
-      "height": 1935
+      "height": 1935,
+      "small": {
+        "src": "assets/map/town_small.webp?v=9953ffab92",
+        "width": 360,
+        "height": 645
+      }
     },
     "downtown": {
       "src": "assets/map/downtown.webp?v=3d8f536493",
       "width": 1080,
-      "height": 1935
+      "height": 1935,
+      "small": {
+        "src": "assets/map/downtown_small.webp?v=201f0785de",
+        "width": 360,
+        "height": 645
+      }
     }
   },
   "cg": {

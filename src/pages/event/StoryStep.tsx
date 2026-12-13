@@ -23,6 +23,7 @@ import { PLAYER_SPEAKER_ID, type Story } from '../../data/types'
 import { advanceStory, chooseInStory, currentShown, skipStory, startStory, type StoryLogEntry, type StoryShown } from '../../game/story/storyRunner'
 import { pairReading, type FuriganaDisplay } from '../../learning/furigana/furigana'
 import type { TranslationMode } from '../../storage/settings'
+import { useSceneHidden } from '../../app/sceneHidden'
 
 /** 早送りのとき、次へ進むまでの間（ミリ秒） */
 const FAST_FORWARD_MS = 700
@@ -90,6 +91,8 @@ export function StoryStep({ story, background, onDone }: StoryStepProps) {
   const [logOpen, setLogOpen] = useState(false)
   const [skipAsk, setSkipAsk] = useState(false)
   const [fast, setFast] = useState(false)
+  // 設定を上に重ねている間は、早送りを止める
+  const hidden = useSceneHidden()
   const settingsDisplay = useFuriganaDisplay(story.chapter)
   const [furigana, setFurigana] = useState<FuriganaDisplay | null>(null)
   const [translation, setTranslation] = useState<TranslationMode | null>(null)
@@ -143,10 +146,10 @@ export function StoryStep({ story, background, onDone }: StoryStepProps) {
 
   // 早送り：選択まで、少しずつ自動で進める
   useEffect(() => {
-    if (!fast || run.done || shown?.kind === 'choice' || logOpen || skipAsk) return
+    if (!fast || hidden || run.done || shown?.kind === 'choice' || logOpen || skipAsk) return
     const id = window.setTimeout(() => setRun((r) => advanceStory(story, r)), FAST_FORWARD_MS)
     return () => window.clearTimeout(id)
-  }, [fast, run, shown?.kind, story, logOpen, skipAsk])
+  }, [fast, hidden, run, shown?.kind, story, logOpen, skipAsk])
 
   const spans = useMemo(() => (korean === null ? [] : glossSpansOf(korean.korean, korean.glosses)), [korean])
 

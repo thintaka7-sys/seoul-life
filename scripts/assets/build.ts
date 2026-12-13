@@ -29,10 +29,10 @@ function fromRgba(img: RGBAImage) {
 }
 
 /** WebP にして書き出し、一覧に載せる情報を返す（メタデータは付けない） */
-async function writeWebp(pipeline: Sharp, outRelative: string): Promise<ImageAsset> {
+async function writeWebp(pipeline: Sharp, outRelative: string, quality = config.webpQuality): Promise<ImageAsset> {
   const out = join(root, config.outputDir, outRelative)
   mkdirSync(dirname(out), { recursive: true })
-  const buffer = await pipeline.webp({ quality: config.webpQuality, alphaQuality: 90, effort: 6 }).toBuffer()
+  const buffer = await pipeline.webp({ quality, alphaQuality: 90, effort: 6 }).toBuffer()
   writeFileSync(out, buffer)
   const meta = await sharp(buffer).metadata()
   const hash = createHash('sha256').update(buffer).digest('hex').slice(0, 10)
@@ -367,7 +367,11 @@ for (const f of config.figures) {
 for (const { id, file: name } of config.maps) {
   console.log(`マップ（${id}：${name}）`)
   const file = inputPath(name)
-  if (file !== null) manifest.maps[id] = await writeWebp(sharp(file).resize({ width: config.mapWidth }), `map/${id}.webp`)
+  if (file === null) continue
+  const full = await writeWebp(sharp(file).resize({ width: config.mapWidth }), `map/${id}.webp`)
+  // 小さい絵：タイトル画面で先に出し、元の絵が読めたら切り替える（Phase 6 区切り3。遅い回線で背景が早く出るように）
+  const small = await writeWebp(sharp(file).resize({ width: config.mapSmallWidth }), `map/${id}_small.webp`, config.mapSmallQuality)
+  manifest.maps[id] = { ...full, small }
 }
 
 if (notes.length > 0) {

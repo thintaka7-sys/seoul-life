@@ -3,6 +3,7 @@ import { useGame } from '../app/GameContext'
 import { useCanSpeak } from '../app/hooks'
 import { recognizeKorean, type RecognitionSession } from '../audio/recognition'
 import { stopSpeaking } from '../audio/speech'
+import { useSceneHidden } from '../app/sceneHidden'
 import { Notice } from './Notice'
 import { VoiceInputNotice } from './VoiceInputNotice'
 
@@ -41,6 +42,11 @@ export function MicButton({ onHeard, label = '話す', retryLabel = 'もう一�
 
   // 画面を離れたら聞き取りをやめる
   useEffect(() => () => session.current?.abort(), [])
+  // 設定を上に重ねて、この画面が隠れたときも、聞き取りをやめる
+  const hidden = useSceneHidden()
+  useEffect(() => {
+    if (hidden) session.current?.abort()
+  }, [hidden])
 
   if (!canSpeak) return null
 

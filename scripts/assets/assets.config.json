@@ -6,6 +6,8 @@
   "characterHeight": 1200,
   "backgroundWidth": 1080,
   "mapWidth": 1080,
+  "mapSmallWidth": 360,
+  "mapSmallQuality": 55,
   "menuSize": 400,
   "figureWidth": 720,
   "furnitureData": "src/data/furniture",

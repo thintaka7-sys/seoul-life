@@ -195,6 +195,15 @@ code {
   border-color: var(--color-primary-hover);
 }
 
+/* 画面の入れ物（設定を上に重ねている間は、下の画面を隠す。Phase 6 区切り3） */
+.scene-holder {
+  display: contents;
+}
+
+.scene-holder[hidden] {
+  display: none;
+}
+
 /* ---------- タイトル画面 ---------- */
 
 .screen--title {
@@ -964,6 +973,22 @@ h2.step-heading {
   width: min(100%, calc(var(--content-width) + 2 * var(--gutter)));
   translate: -50% 0;
   animation: fade-in var(--duration-move) ease-out;
+}
+
+/* タイトルのマップ：小さい絵の上に、読み終えた元の絵を重ねる（Phase 6 区切り3） */
+.backdrop__sharp--small {
+  z-index: 0;
+}
+
+.backdrop__sharp--full {
+  z-index: 1;
+  opacity: 0;
+  animation: none;
+  transition: opacity var(--duration-move) ease-out;
+}
+
+.backdrop__sharp--ready {
+  opacity: 1;
 }
 
 /* おはなしの一枚絵（CgLayer。docs/ART_GUIDE.md 4-9）：背景の上に重ねる。絵は縦16：横9。

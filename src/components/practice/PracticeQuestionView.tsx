@@ -265,6 +265,9 @@ export function PracticeQuestionView({ q, position, onAnswered, onNext, nextLabe
   )
 }
 
+/** 別解で正解したときに、模範解答に付ける見出し（会話の書く・話すも同じ。教材担当の希望。Phase 6 区切り3） */
+export const ALTERNATIVE_LABEL = 'ほかの言い方'
+
 /** 答えた直後に見せるもの（GAME_SPEC 4-0）：自分の答えと正解、模範解答、説明、聞き比べ */
 function PracticeFeedback({
   q,
@@ -286,7 +289,7 @@ function PracticeFeedback({
   const body = q.body
   const written = body.type === 'write' || body.type === 'arrange' || body.type === 'number'
   const answers = body.type === 'write' ? body.answers : body.type === 'arrange' ? [body.answer] : body.type === 'number' ? [body.digits] : []
-  // 書いて（並べて）正解したが、模範解答と違う形（別解・別の語順）なら「模範解答」として添える
+  // 書いて（並べて）正解したが、模範解答と違う形（別解・別の語順）なら、まちがいの指摘に見えないよう「ほかの言い方」として添える（Phase 6 区切り3）
   const alternative = result.correct && (body.type === 'write' || body.type === 'arrange') && isAlternative(result.matched, q.model.korean)
   const chosenKorean = body.type === 'choose' && body.options.find((o) => o.text === selected)?.lang === 'ko' ? selected : null
   return (
@@ -302,7 +305,7 @@ function PracticeFeedback({
       )}
       {written && (!result.correct || result.spacing) && <AnswerCompare given={given} answers={result.correct ? [result.matched] : answers} digits={body.type === 'number'} />}
       <div className="practice-model">
-        <p className="muted small">{alternative ? '模範解答' : '正解'}</p>
+        <p className="muted small">{alternative ? ALTERNATIVE_LABEL : '正解'}</p>
         {q.model.korean === '' ? (
           // 読み物の日本語の選択肢・数字の問題は、正解を日本語（数字）だけで見せる
           <p className="practice-model__ja">{q.model.japanese}</p>

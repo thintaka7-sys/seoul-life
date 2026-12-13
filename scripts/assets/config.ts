@@ -26,6 +26,9 @@ export interface AssetConfig {
   backgroundWidth: number
   /** マップの幅（px） */
   mapWidth: number
+  /** マップの小さい絵（タイトル画面で先に出す。約50KB。Phase 6 区切り3）の幅（px）と WebP の品質 */
+  mapSmallWidth: number
+  mapSmallQuality: number
   characters: CharacterSheetConfig[]
   /** id は施設ID か場面の背景のID。fallbackId：元の画像がまだないときに、代わりに使う背景（仮の絵） */
   backgrounds: { id: string; file: string; fallbackId?: string }[]
@@ -273,6 +276,8 @@ export function parseAssetConfig(raw: unknown): AssetConfig {
     characterHeight: posInt(raw, 'characterHeight'),
     backgroundWidth: posInt(raw, 'backgroundWidth'),
     mapWidth: posInt(raw, 'mapWidth'),
+    mapSmallWidth: raw['mapSmallWidth'] === undefined ? 360 : posInt(raw, 'mapSmallWidth'),
+    mapSmallQuality: raw['mapSmallQuality'] === undefined ? 55 : Math.min(100, posInt(raw, 'mapSmallQuality')),
     characters,
     backgrounds,
     maps,

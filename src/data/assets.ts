@@ -1,7 +1,7 @@
 // 加工済みの画像の一覧（src/data/assets/manifest.json。npm run assets が書き出す）を読み、確かめる。
 // 一覧がない・壊れている・知らないキャラクターや背景を指している場合は、その画像を使わない（画面では仮の絵を出す）。
 
-import { BGM_IDS, EXPRESSIONS, MENU_IMAGES, SCENE_SOUNDS, type AssetManifest, type BgmId, type Expression, type ImageAsset, type RoomBox, type RoomCutAsset, type SceneSound, type ValidationIssue } from './types'
+import { BGM_IDS, EXPRESSIONS, MENU_IMAGES, SCENE_SOUNDS, type AssetManifest, type BgmId, type Expression, type ImageAsset, type MapAsset, type RoomBox, type RoomCutAsset, type SceneSound, type ValidationIssue } from './types'
 
 const FILE = 'assets/manifest.json'
 
@@ -127,8 +127,16 @@ export function parseAssetManifest(
   const maps = isObj(raw['maps']) ? raw['maps'] : {}
   for (const [key, image] of Object.entries(maps)) {
     const parsed = parseImage(image)
-    if (!/^[a-z][a-z0-9_]*$/.test(key) || parsed === null) issue(`maps.${key}`, '地区のマップの絵のキーか画像の情報が正しくありません')
-    else manifest.maps[key] = parsed
+    if (!/^[a-z][a-z0-9_]*$/.test(key) || parsed === null) {
+      issue(`maps.${key}`, '地区のマップの絵のキーか画像の情報が正しくありません')
+      continue
+    }
+    // 小さい絵（任意）。正しくなければ、元の絵だけを使う
+    const rawSmall = isObj(image) ? image['small'] : undefined
+    const small = rawSmall === undefined ? null : parseImage(rawSmall)
+    if (rawSmall !== undefined && small === null) issue(`maps.${key}.small`, '地区のマップの小さい絵の情報が正しくありません')
+    const entry: MapAsset = small === null ? parsed : { ...parsed, small }
+    manifest.maps[key] = entry
   }
   return { manifest, issues }
 }

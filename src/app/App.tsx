@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Notice } from '../components/Notice'
 import { RewardToast } from '../components/RewardToast'
 import { Backdrop } from '../components/scene/Backdrop'
@@ -32,6 +32,8 @@ import { OrderPage } from '../pages/OrderPage'
 import { BookReplayPage } from '../pages/BookReplayPage'
 import { StoryReplayPage } from '../pages/StoryReplayPage'
 import { setBgm } from '../audio/bgm'
+import { stopSpeaking } from '../audio/speech'
+import { SceneHiddenContext } from './sceneHidden'
 import { cgImage, content } from '../data'
 import { bgmFor } from './bgmScene'
 import { useBackdropOverride, useBgmOverride, useCgOverride } from './overrides'
@@ -39,7 +41,7 @@ import { TitlePage } from '../pages/TitlePage'
 import { OVERLAY_ROOT_ID } from '../components/Overlay'
 import { backdropFor, isRoomBackdrop, sceneBackground } from './backdrop'
 import { nowIso, useGame } from './GameContext'
-import { backTarget, type GameState, type Scene } from './gameState'
+import type { GameState, Scene } from './gameState'
 import { setUpdated, setUpdatePoint } from '../pwa/pwaState'
 import { showsUpdatedNotice, updatePoint } from './updatePoint'
 
@@ -48,7 +50,8 @@ function SceneView({ scene }: { scene: Scene }) {
     case 'title':
       return <TitlePage imported={scene.imported} />
     case 'settings':
-      return <SettingsPage />
+      // 設定は App が上に重ねて出す（ここには来ない）
+      return null
     case 'main':
       return <MainPage />
     case 'location':
@@ -119,35 +122,80 @@ function sceneKey(scene: Scene): string {
 }
 
 /**
- * ブラウザ（Android）の「戻る」を、画面内の「戻る」と同じ動きにする。
- * 戻れる画面にいる間は履歴に1つ印を積んでおき、「戻る」でその印が消えたら、ゲーム内で1つ戻って印を積み直す。
- * タイトル画面では印を積まないので、「戻る」でそのままサイトを離れられる。
+ * ブラウザの「戻る」を、画面内の「戻る」と同じ動きにする。
+ * いつも履歴に1つ印を積んでおき、「戻る」でその印が消えたら、ゲーム内で1つ戻って印を積み直す。
+ * 戻る先がない画面（タイトル画面・セーブデータが読めない画面。backTarget が null）では何もせず、その画面のまま（Phase 6 区切り3。サイトを離れないように）。
+ * ブラウザは、ページを一度も触っていないときに積んだ印を「戻る」で飛ばすので、印は最初のタップ（キー入力）のあとに積む。
  */
 function useBrowserBack(state: GameState, onBack: () => void) {
   const armed = useRef(false)
-  const canGoBack = backTarget(state) !== null
   const onBackRef = useRef(onBack)
+  const [touched, setTouched] = useState(() => typeof navigator !== 'undefined' && navigator.userActivation?.hasBeenActive === true)
+  // 「戻る」を押した回数（戻る先がなく画面が変わらないときも、印を積み直すため）
+  const [pops, setPops] = useState(0)
 
   useEffect(() => {
     onBackRef.current = onBack
   }, [onBack])
 
   useEffect(() => {
-    if (canGoBack && !armed.current) {
+    if (touched) return
+    const on = () => setTouched(true)
+    const opts = { capture: true, once: true } as const
+    window.addEventListener('pointerdown', on, opts)
+    window.addEventListener('keydown', on, opts)
+    return () => {
+      window.removeEventListener('pointerdown', on, opts)
+      window.removeEventListener('keydown', on, opts)
+    }
+  }, [touched])
+
+  useEffect(() => {
+    if (touched && !armed.current) {
       window.history.pushState({ seoulLife: true }, '')
       armed.current = true
     }
-  }, [canGoBack, state.scene])
+  }, [touched, state.scene, pops])
 
   useEffect(() => {
     const handler = () => {
       if (!armed.current) return
       armed.current = false
       onBackRef.current()
+      setPops((n) => n + 1)
     }
     window.addEventListener('popstate', handler)
     return () => window.removeEventListener('popstate', handler)
   }, [])
+}
+
+/**
+ * 設定を閉じて元の画面に戻ったら、開く前のスクロール位置に戻す（それ以外で画面が変わったら先頭へ。イベントの段階が進んだときも）。
+ * 設定を開いている間は下の画面が隠れて、ページが短くなりスクロール位置が変わるので、開く前の位置を覚えておく。
+ */
+function useSceneScroll(scene: Scene, step: number | undefined) {
+  const lastScroll = useRef(0)
+  const settingsOpen = useRef(false)
+  const prev = useRef(scene)
+
+  useEffect(() => {
+    const onScroll = () => {
+      if (!settingsOpen.current) lastScroll.current = window.scrollY
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useLayoutEffect(() => {
+    settingsOpen.current = scene.name === 'settings'
+  }, [scene])
+
+  useEffect(() => {
+    const from = prev.current
+    prev.current = scene
+    if (from.name === 'settings' && from.back === scene) window.scrollTo(0, lastScroll.current)
+    else window.scrollTo(0, 0)
+  }, [scene, step])
 }
 
 export function App() {
@@ -161,10 +209,15 @@ export function App() {
     if (!showsUpdatedNotice(state.scene)) setUpdated(null)
   }, [state.scene])
 
-  // 画面が切り替わったら先頭に戻す（イベントの段階が進んだときも）
+  // 画面が切り替わったら先頭に戻す（設定から戻ったときは、開く前の位置に）
+  useSceneScroll(state.scene, state.run?.step)
+
+  // 設定は今の画面の上に重ねて出す。下の画面は消さずに隠しておき、閉じたらそのまま続きを出す（Phase 6 区切り3）
+  const settingsOpen = state.scene.name === 'settings'
+  const base = state.scene.name === 'settings' ? state.scene.back : state.scene
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [state.scene, state.run?.step])
+    if (settingsOpen) stopSpeaking()
+  }, [settingsOpen])
 
   // おはなしの場面で変えた背景があれば、それを敷く（画像がなければ、ふだんの背景）
   const override = useBackdropOverride()
@@ -175,7 +228,8 @@ export function App() {
   const room = save !== null && isRoomBackdrop(backdrop) ? placedFurniture(save, content.balance.room, content.furniture) : undefined
   // おはなしの一枚絵（背景の上に重ねる）
   const cgKey = useCgOverride()
-  const cg = cgKey === null ? undefined : cgImage(cgKey)
+  // 設定を開いている間は、おはなしの一枚絵を出さない
+  const cg = cgKey === null || settingsOpen ? undefined : cgImage(cgKey)
 
   // 場面に合わせて BGM を流す（おはなしで指定した曲があれば、それ）
   const bgmOverride = useBgmOverride()
@@ -196,7 +250,12 @@ export function App() {
           {state.saveFailure !== null && <Notice tone="warn">保存に失敗しました：{state.saveFailure}</Notice>}
         </div>
       )}
-      <SceneView key={sceneKey(state.scene)} scene={state.scene} />
+      {settingsOpen && <SettingsPage />}
+      <SceneHiddenContext.Provider value={settingsOpen}>
+        <div className="scene-holder" hidden={settingsOpen} inert={settingsOpen}>
+          <SceneView key={sceneKey(base)} scene={base} />
+        </div>
+      </SceneHiddenContext.Provider>
       <RewardToast />
       <div id={OVERLAY_ROOT_ID} />
     </div>

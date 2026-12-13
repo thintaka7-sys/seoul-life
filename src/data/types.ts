@@ -1079,6 +1079,11 @@ export interface ImageAsset {
   height: number
 }
 
+/** 地区のマップの絵。small は先に出す小さい絵（タイトル画面。約50KB。Phase 6 区切り3） */
+export interface MapAsset extends ImageAsset {
+  small?: ImageAsset
+}
+
 /** 加工済みの画像の一覧。画像がないものは載らない（画面では仮の絵を出す） */
 export interface AssetManifest {
   /** キャラクターID → 表情ごとの立ち絵（どの表情も同じ大きさで、体の位置がそろっている） */
@@ -1086,7 +1091,7 @@ export interface AssetManifest {
   /** 施設ID → 背景 */
   backgrounds: Record<string, ImageAsset>
   /** 地区のマップ（地区の map のキー → 画像。元の画像は map_キー。GAME_SPEC 6-1） */
-  maps: Record<string, ImageAsset>
+  maps: Record<string, MapAsset>
   /** おはなしの一枚絵（キー → 画像。元の画像は cg_キー） */
   cg: Record<string, ImageAsset>
   /** 絵本の絵（ページの image のキー → 横長 4:3 の画像。元の画像は book_キー） */

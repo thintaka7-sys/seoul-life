@@ -154,7 +154,7 @@ if (targets.length === 0) {
 const chaptersInRange = [...new Set(targets.map((e) => e.chapter))].sort((a, b) => a - b)
 
 const b = await openBrowser('playthrough')
-const { evaluate, click, clickChoice, chooseMode, mainText, saved, viewport, shot, freshStart, check, layoutCheck, send, reload } = b
+const { evaluate, click, clickChoice, chooseMode, mainText, saved, viewport, shot, freshStart, check, layoutCheck, settle, send, reload } = b
 
 /**
  * 頼んだ音声のファイル（CDP の Network.requestWillBeSent で見る）。曲を流したかは、読み込みが終わった記録（resource timing）か、
@@ -289,12 +289,6 @@ async function waitFor(cond, ms = 3000) {
   return false
 }
 
-/** 画面の出入りの動き（有限のアニメーション）が終わるまで待つ（最大2秒）。動きの途中で大きさを測ると、44px が 43.99px になるため */
-const settle = () =>
-  evaluate(`Promise.race([
-    Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().endTime !== Infinity).map((a) => a.finished.catch(() => {}))),
-    new Promise((r) => setTimeout(r, 2000)),
-  ])`)
 
 /** 進めなくなったら、画面写真と画面の文字を残して止める */
 async function stuck(message) {

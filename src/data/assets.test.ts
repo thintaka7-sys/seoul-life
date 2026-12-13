@@ -35,6 +35,15 @@ describe('画像の一覧', () => {
     expect(issues.map((i) => i.path)).toEqual(['characters.friend', 'characters.cafe_staff.angry', 'characters.cafe_staff.normal', 'backgrounds.park', 'backgrounds.cafe', 'maps.town'])
   })
 
+  it('マップの小さい絵（small）を読む。壊れていれば小さい絵だけを除いて知らせる（Phase 6 区切り3）', () => {
+    const map = { src: 'assets/map/town.webp?v=abc', width: 1080, height: 1935 }
+    const small = { src: 'assets/map/town_small.webp?v=def', width: 360, height: 645 }
+    const { manifest, issues } = parseAssetManifest({ maps: { town: { ...map, small }, downtown: { ...map, small: { src: 'x.png' } } } }, ids)
+    expect(manifest.maps['town']).toEqual({ ...map, small })
+    expect(manifest.maps['downtown']).toEqual(map)
+    expect(issues.map((i) => i.path)).toEqual(['maps.downtown.small'])
+  })
+
   it('部屋に描き込んだ家具：家具・影・光と範囲を読む。範囲が絵の外・画像の情報が壊れているものは除いて知らせる', () => {
     const layer = (name: string) => ({ src: `assets/room/${name}.webp?v=abc`, width: 90, height: 120 })
     const cut = { box: { x: 4, y: 20, w: 12.5, h: 7 }, itemBox: { x: 5, y: 21, w: 9, h: 5 }, item: layer('wall_clock'), shadow: layer('wall_clock_shadow'), glow: null }
@@ -109,11 +118,18 @@ describe('実際の画像の一覧（src/data/assets/manifest.json）', () => {
 })
 
 describe('一覧の画像ファイル', () => {
+  it('マップには小さい絵がある（タイトル画面で先に出す）', () => {
+    for (const [key, m] of Object.entries(assets.maps)) {
+      expect(m.small, key).toBeDefined()
+      expect(m.small?.width ?? 0, key).toBeLessThan(m.width)
+    }
+  })
+
   it('public/ に実際にある', () => {
     const all = [
       ...Object.values(assets.characters).flatMap((c) => Object.values(c)),
       ...Object.values(assets.backgrounds),
-      ...Object.values(assets.maps),
+      ...Object.values(assets.maps).flatMap((m) => (m.small === undefined ? [m] : [m, m.small])),
       ...Object.values(assets.roomFurniture).flatMap((c) => [c.item, c.shadow, c.glow].flatMap((l) => (l === null ? [] : [l]))),
     ]
     for (const image of all) {
