@@ -171,6 +171,8 @@ async function titleMap() {
     await sleep(500)
     const s2 = await evaluate(`(() => ({ first: document.querySelector('.backdrop__sharp')?.getAttribute('src') ?? '', opacity: getComputedStyle(document.querySelector('.backdrop__sharp--full')).opacity }))()`)
     check(`幅${W} タイトル：元の絵が読めたら上に重ねる（最初の .backdrop__sharp は元の絵）`, ready && s2.first.includes('map/town.webp') && s2.opacity === '1', JSON.stringify(s2))
+    const order = await evaluate(`(() => { const e = performance.getEntriesByType('resource'); const sm = e.find((x) => x.name.includes('town_small')); const full = e.find((x) => x.name.includes('map/town.webp')); return { smallEnd: Math.round(sm?.responseEnd ?? -1), fullStart: Math.round(full?.startTime ?? -1) } })()`)
+    check(`幅${W} タイトル：元の絵は、小さい絵を読み終えてから読み始める（遅い回線で取り合わないように）`, order.smallEnd >= 0 && order.fullStart >= order.smallEnd, JSON.stringify(order))
     await view(`${tag}-title-${W}-full`)
     await layoutCheck(`幅${W} タイトル`)
   }

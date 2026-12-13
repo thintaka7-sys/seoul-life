@@ -32,19 +32,30 @@ export function Backdrop({ image, room }: { image: ImageAsset | MapAsset | undef
   )
 }
 
-/** 小さい絵の上に、元の絵を読み終えたら重ねる（元の絵を先に置くのは、e2e などが最初の .backdrop__sharp を元の絵として読むため） */
+/**
+ * 小さい絵の上に、元の絵を読み終えたら重ねる（元の絵を先に置くのは、e2e などが最初の .backdrop__sharp を元の絵として読むため）。
+ * 元の絵は、小さい絵を読み終えてから読み始める（遅い回線で同時に読むと、小さい絵も遅れるため）
+ */
 function ProgressiveSharp({ src, small }: { src: string; small: string }) {
+  const [smallDone, setSmallDone] = useState(false)
   const [ready, setReady] = useState(false)
-  const ref = useRef<HTMLImageElement>(null)
+  const smallRef = useRef<HTMLImageElement>(null)
+  const fullRef = useRef<HTMLImageElement>(null)
   // 端末に保存してあって、onLoad より先に読み終えていた場合
   useEffect(() => {
-    const img = ref.current
-    if (img !== null && img.complete && img.naturalWidth > 0) setReady(true)
+    const img = smallRef.current
+    if (img !== null && img.complete) setSmallDone(true)
   }, [])
+  useEffect(() => {
+    const img = fullRef.current
+    if (smallDone && img !== null && img.complete && img.naturalWidth > 0) setReady(true)
+  }, [smallDone])
   return (
     <>
-      <img ref={ref} className={`backdrop__sharp backdrop__sharp--full${ready ? ' backdrop__sharp--ready' : ''}`} src={src} alt="" decoding="async" onLoad={() => setReady(true)} />
-      <img className="backdrop__sharp backdrop__sharp--small" src={small} alt="" decoding="async" />
+      {smallDone && (
+        <img ref={fullRef} className={`backdrop__sharp backdrop__sharp--full${ready ? ' backdrop__sharp--ready' : ''}`} src={src} alt="" decoding="async" onLoad={() => setReady(true)} />
+      )}
+      <img ref={smallRef} className="backdrop__sharp backdrop__sharp--small" src={small} alt="" decoding="async" onLoad={() => setSmallDone(true)} onError={() => setSmallDone(true)} />
     </>
   )
 }
