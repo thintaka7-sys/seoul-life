@@ -197,7 +197,7 @@ async function dumpFurnitureExtra(save) {
   console.log(`セーブデータを書き出した：${path}（${FURNITURE_EXTRA.ja}。Lv.${level} → Lv.${levelOf(extra.stats.xp)}（経験値 ${save.stats.xp} → ${extra.stats.xp}）・コイン ${save.stats.coins} → ${extra.stats.coins}）`)
 }
 
-// ---------- Antigravity の検証用のセーブデータ（--save-points。save-points.mjs・QA_PHASE5.md） ----------
+// ---------- Antigravity の検証用のセーブデータ（--save-points。save-points.mjs・QA_PHASE5.md・QA_PHASE6.md） ----------
 const savePointsDone = new Set()
 let savePointsWidth = null
 if (SAVE_POINTS_DIR !== null) mkdirSync(SAVE_POINTS_DIR, { recursive: true })
@@ -209,6 +209,40 @@ async function dumpSavePoint(point, W, save) {
   savePointsDone.add(point.file)
   const path = writeExport(SAVE_POINTS_DIR, point.file, save ?? (await saved()))
   console.log(`セーブデータを書き出した：${path}（${point.ja}）`)
+}
+/**
+ * note-retry（Phase 6 区切り6）：全部を終えた所から、ノートを1回（覚えた単語ぜんぶ・5問）本当に書き、1問目に △、2問目に × を付けて
+ * 書き出す（「もう一度書く」リストに2語）。ファイルの中身は手で足さない。書き終えたら学習の画面を閉じて施設の画面に戻る
+ */
+async function dumpNoteRetry(W) {
+  const point = SAVE_POINTS.find((p) => p.noteRetry === true)
+  if (SAVE_POINTS_DIR === null || point === undefined || savePointsDone.has(point.file) || savePointsWidth !== W) return
+  if (!(await evaluate(`[...document.querySelectorAll('main button')].some((b) => b.textContent.includes('勉強する'))`))) await goTo('home', `${W} ノート（note-retry）`, undefined)
+  await click('勉強する', { exact: false })
+  await sleep(300)
+  await click('ノートに書く')
+  await sleep(300)
+  if (await evaluate(`[...document.querySelectorAll('main button')].some((b) => b.textContent.trim() === 'はじめる')`)) {
+    await click('はじめる')
+    await sleep(200)
+  }
+  await click('覚えた単語ぜんぶ', { exact: false })
+  await sleep(300)
+  for (let i = 0; i < 5; i++) {
+    await click('答えを見る')
+    await sleep(200)
+    await click(i === 0 ? '△ 少し違った' : i === 1 ? '× 書けなかった' : '○ 書けた')
+    await sleep(300)
+  }
+  const after = await saved()
+  check(`${W} note-retry：ノートを1回書き、「もう一度書く」リストに2語（書いた回数1）`, after.note.retry.length === 2 && after.note.sessions === 1, JSON.stringify(after.note))
+  savePointsDone.add(point.file)
+  const path = writeExport(SAVE_POINTS_DIR, point.file, after)
+  console.log(`セーブデータを書き出した：${path}（${point.ja}）`)
+  await click('学習の画面にもどる')
+  await sleep(300)
+  await click('戻る', { within: '.screen__footer' })
+  await sleep(300)
 }
 const savePointBefore = (id) => SAVE_POINTS.find((p) => p.before === id)
 const savePointAt = (id, step) => SAVE_POINTS.find((p) => p.at?.event === id && p.at.step === step)
@@ -1068,6 +1102,7 @@ for (const [W, H, mobile] of WIDTHS) {
   if (events.every((e) => done.has(e.id))) {
     await dumpSavePoint(SAVE_POINTS.find((p) => p.end === true), W, final)
     if (SAVE_POINTS_DIR !== null && savePointsWidth === W) await dumpFurnitureExtra(final)
+    await dumpNoteRetry(W)
     // すべてのイベントを終えたときの HUD の言葉（GAME_SPEC v2.20）
     check(`${W}：すべて終えたら、HUD の目標が「${ALL_DONE_TEXT}」`, (await hudText()) === ALL_DONE_TEXT, (await hudText()) ?? 'なし')
     await shot(`${W}-hud-done`)

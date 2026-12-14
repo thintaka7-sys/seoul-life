@@ -7,6 +7,7 @@ interface SavePoint {
   before?: string
   at?: { event: string; step: number }
   end?: boolean
+  noteRetry?: boolean
   ja: string
 }
 // .mjs には型がないので、文字列で読み込む（形は上の SavePoint）
@@ -20,9 +21,9 @@ describe('Antigravity の検証用のセーブデータ（save-points.mjs）', (
     expect(mod.PORTABLE_DEFAULT_SETTINGS).toEqual(expected)
   })
 
-  it('ファイル名は重ならず、どれも場所（before・at・end）を1つだけ持つ', () => {
+  it('ファイル名は重ならず、どれも場所（before・at・end・noteRetry）を1つだけ持つ', () => {
     const files = mod.SAVE_POINTS.map((p) => p.file)
     expect(new Set(files).size).toBe(files.length)
-    for (const p of mod.SAVE_POINTS) expect([p.before, p.at, p.end].filter((x) => x !== undefined), p.file).toHaveLength(1)
+    for (const p of mod.SAVE_POINTS) expect([p.before, p.at, p.end, p.noteRetry].filter((x) => x !== undefined), p.file).toHaveLength(1)
   })
 })

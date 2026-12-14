@@ -216,6 +216,24 @@ export async function openBrowser(name) {
   await send('Log.enable')
   await send('Network.enable')
 
+  // ヘッドレスのブラウザが、ときどき勝手にページを「見えない」（visibilityState が hidden）にする（Phase 6 区切り6。
+  // 公開URL・手元の両方。原因はブラウザか Windows の側で、まだ分からない）。見えない間は、ゲームが決まりどおり BGM・音の出口を止め、
+  // 画面も描かれないので、音の確かめが NG になり、写真の命令が返らずに止まる。そこで1秒ごとに本当の見え方を調べ、見えなければページを前に出す。
+  // chapters は visibilityState を書きかえて「見えない」を確かめるので、書きかえる前の本当の値（Document.prototype の getter）で調べる
+  await send('Page.addScriptToEvaluateOnNewDocument', {
+    source: `window.__realVisibility = (() => { const g = Object.getOwnPropertyDescriptor(Document.prototype, 'visibilityState').get; return () => g.call(document) })()`,
+  })
+  let hiddenFixes = 0
+  const visibilityTimer = setInterval(async () => {
+    if (closedReason !== null) return clearInterval(visibilityTimer)
+    const r = await send('Runtime.evaluate', { expression: `typeof window.__realVisibility === 'function' ? window.__realVisibility() : document.visibilityState`, returnByValue: true }, 5_000).catch(() => null)
+    if (r?.result?.value !== 'hidden') return
+    hiddenFixes++
+    console.log(`（ページが勝手に見えない状態になったので、前に出した。${hiddenFixes}回目）`)
+    await send('Page.bringToFront').catch(() => {})
+  }, 1_000)
+  visibilityTimer.unref()
+
   const evaluate = async (expression) => {
     // ページの中で待つ式（phase4 の Service Worker の60秒など）があるので、ほかの命令より長く待つ
     const r = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }, EVALUATE_TIMEOUT_MS)
@@ -285,13 +303,31 @@ export async function openBrowser(name) {
   const viewport = (width, height, mobile) => send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile })
   /** ページ全体のスクリーンショット */
   async function shot(fileName) {
-    const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true })
+    const data = await capture({ format: 'png', captureBeyondViewport: true })
     writeFileSync(join(outDir, `${fileName}.png`), Buffer.from(data, 'base64'))
   }
   /** 見えている範囲だけのスクリーンショット */
   async function view(fileName) {
-    const { data } = await send('Page.captureScreenshot', { format: 'png' })
+    const data = await capture({ format: 'png' })
     writeFileSync(join(outDir, `${fileName}.png`), Buffer.from(data, 'base64'))
+  }
+  /**
+   * 写真を撮る。返事がなければ、ページを前に出して1回だけ撮り直す（Phase 6 区切り6）。
+   * ヘッドレスのブラウザが、ときどき画面を描かなくなり（ページの JS は動き、visibilityState が hidden）、
+   * 写真の命令が返らずに止まることがあった（公開URL・手元の両方。どの画面かは決まっていない）。ゲームの作りの問題ではない。
+   * 撮り直したときは、そのときのページの様子を出しておく（原因を調べるため）。
+   */
+  async function capture(params) {
+    try {
+      return (await send('Page.captureScreenshot', params, 15_000)).data
+    } catch (e) {
+      if (!String(e).includes('たっても返事がありません')) throw e
+      const state = await evaluate(`({ visibility: document.visibilityState, focus: document.hasFocus() })`).catch((err) => String(err).slice(0, 80))
+      console.log(`（写真の命令が15秒で返らないので、ページを前に出して撮り直す。ページの様子：${JSON.stringify(state)}）`)
+      await send('Page.bringToFront')
+      await sleep(500)
+      return (await send('Page.captureScreenshot', params)).data
+    }
   }
   /** localStorage を消して、設定（とセーブデータ）を入れてから読み込み直す */
   async function freshStart({ settings = FAST_SETTINGS, save = null } = {}) {

@@ -1,4 +1,5 @@
-// Antigravity の検証（Phase 5 区切り8。QA_PHASE5.md）で使う、始める場所のセーブデータ（qa/phase5-saves/）の決まり。
+// Antigravity の検証（Phase 5 区切り8。QA_PHASE5.md、Phase 6 区切り6。QA_PHASE6.md）で使う、始める場所のセーブデータの決まり。
+// Phase 6 の検証は qa/phase6-saves/（セーブデータ v9・設定 v9）。qa/phase5-saves/ は Phase 5 の検証の記録として残す（作り直さない）。
 // playthrough.mjs --from 1 --save-points <フォルダ> が、第1章から遊び通す途中でこの場所に来るたびに、
 // ゲームの「ファイルに書き出す」と同じ形（format: seoul-life-export）でセーブデータを書き出す。
 // 本当に遊んで着いた状態なので、覚えた単語・コイン・家具・読んだ絵本の記録がそろう。ゲームの動きは変えない（裏口は作らない）。
@@ -33,6 +34,8 @@ const firstOf = (chapter) => events.find((e) => e.chapter === chapter).id
  * - extra：end のデータに、レベル・コインだけを足したもの（家具を買える確かめ用。ゲームの中には裏口を作らず、ファイルを作る側で足す）
  */
 export const SAVE_POINTS = [
+  // Phase 6：単語の小テスト（初めの設定でオン）を、第1章の最初の「覚えよう」から確かめる
+  { file: 'ch01-first-learn', at: { event: 'event_004', step: stepOf('event_004', (s) => s.type === 'learn' && (s.vocabulary ?? []).length > 0) }, ja: '第1章 event_004 の、最初の「覚えよう」（単語カードと小テスト）の手前' },
   ...[4, 5, 6, 7, 8, 9, 10].map((c) => ({ file: `ch${String(c).padStart(2, '0')}-start`, before: firstOf(c), ja: `第${c}章の始まりの手前（第${c - 1}章までを終えた所）` })),
   { file: 'ch05-tameguchi', at: { event: 'event_019', step: stepOf('event_019', (s) => s.type === 'conversation' && s.id === 'park_003') }, ja: '第5章 event_019 の、ハナとのタメ口の会話（park_003）の手前' },
   { file: 'ch06-book', at: { event: 'event_022', step: stepOf('event_022', (s) => s.type === 'book') }, ja: '第6章 event_022 の、絵本（book_001）を読む段階の手前' },
@@ -42,6 +45,9 @@ export const SAVE_POINTS = [
   { file: 'ch10-visits-2', before: 'event_040', ja: '第10章の訪問を2つ（カフェ・コンビニ）終えた所。残りは自宅・市場（HUD は「残り2」）' },
   { file: 'ch10-before-pocha', before: 'event_042', ja: '第10章の訪問を4つとも終え、お祝い（event_042。ポジャンマチャ）の前' },
   { file: 'all-clear', end: true, ja: 'すべてのイベント（第1〜10章）を終えた所' },
+  // Phase 6：ノートの「もう一度書く」リストに単語がある所。all-clear から、ノートを1回（覚えた単語ぜんぶ・5問）本当に書き、
+  // 1問目に △、2問目に × を付けた（リストに2語。書いた回数1・経験値とスタンプも、書いたとおりに付く）
+  { file: 'note-retry', noteRetry: true, ja: 'all-clear から、ノートを1回書き、△ と × を1つずつ付けた所（「もう一度書く」リストに2語）' },
 ]
 
 /** all-clear のレベル・コインで家具を買えないときに作る、家具の確かめ用のデータ（レベル・コインを足したもの） */

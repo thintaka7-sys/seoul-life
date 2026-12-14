@@ -1,15 +1,17 @@
-// Antigravity の検証（QA_PHASE5.md）の (B) の各項目について、用意したセーブデータ（qa/phase5-saves/）を
-// 設定の画面の「ファイルから読み込む」で読み込み、その項目の始まりの画面まで行けることを確かめる（Phase 5 区切り8）。
+// Antigravity の検証（QA_PHASE6.md。Phase 5 は QA_PHASE5.md）の (B) の各項目について、用意したセーブデータ（qa/phase6-saves/）を
+// 設定の画面の「ファイルから読み込む」で読み込み、その項目の始まりの画面まで行けることを確かめる（Phase 5 区切り8・Phase 6 区切り6）。
+// Phase 6 で足した項目（小テスト・ノート）と、Phase 6 の (B) でも使う Phase 5 の項目（「P5-B1」のように Phase 5 の番号で書く）。
 // Antigravity が最初の一歩で詰まらないようにするための確かめ。項目の中身（正解になるか など）は Antigravity が確かめる。
 // 項目ごとにタイムアウト（ITEM_TIMEOUT_MS）を付け、1つが詰まってもほかの項目は続ける。
-// 使い方: node scripts/e2e/qa-saves.mjs <URL>   （写真は e2e-output/qa-saves/）
+// 使い方: node scripts/e2e/qa-saves.mjs <URL> [--dir qa/phase6-saves]   （写真は e2e-output/qa-saves/）
 
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { openBrowser, sleep } from './browser.mjs'
 import { FURNITURE_EXTRA, SAVE_POINTS } from './save-points.mjs'
 
-const SAVES_DIR = resolve('qa/phase5-saves')
+const dirArg = process.argv.indexOf('--dir')
+const SAVES_DIR = resolve(dirArg > 0 ? process.argv[dirArg + 1] : 'qa/phase6-saves')
 const ITEM_TIMEOUT_MS = 120_000
 const ALL_DONE_TEXT = 'ソウルでの1か月をクリアしました！続きの章は準備中です。好きな場所で遊び直せます'
 
@@ -37,7 +39,7 @@ async function waitFor(cond, ms = 8000) {
 /** 何もない状態から、設定の画面の「ファイルから読み込む」でセーブデータを読み込み、タイトルの「つづきから」を押す */
 async function importSave(file) {
   const path = resolve(SAVES_DIR, `${file}.json`)
-  if (!existsSync(path)) throw new Error(`セーブデータ ${path} がありません（playthrough.mjs --from 1 --save-points qa/phase5-saves で作る）`)
+  if (!existsSync(path)) throw new Error(`セーブデータ ${path} がありません（playthrough.mjs --from 1 --save-points qa/phase6-saves で作る）`)
   await freshStart()
   await click('設定')
   await sleep(300)
@@ -81,70 +83,89 @@ const extraFile = existsSync(resolve(SAVES_DIR, `${FURNITURE_EXTRA.file}.json`))
 
 // ---------- (B) の各項目：始めるセーブデータと、始まりの画面まで行く手順 ----------
 const ITEMS = [
-  ['B1 第5章 タメ口に丁寧語で答える', 'ch05-tameguchi', async () => {
+  // --- Phase 6 で足した項目（QA_PHASE6.md の番号） ---
+  ['B1 小テスト（第1章の最初の「覚えよう」）', 'ch01-first-learn', async () => {
+    await resumeEvent()
+    const ok = await waitFor(`!!document.querySelector('.learn-card')`)
+    const heading = await evaluate(`document.querySelector('.step-heading')?.textContent ?? ''`)
+    check('B1：event_004 の「覚えよう」（単語カード）から始まる', ok && heading.includes('覚えよう'), heading)
+    await view('B1-ch01-first-learn')
+  }],
+  ['B2 ノート（もう一度書く）', 'note-retry', async () => {
+    if ((await title()) !== '自宅') await goTo('自宅')
+    await click('勉強する（復習・練習・ハングル）')
+    await sleep(300)
+    await click('ノートに書く')
+    await sleep(400)
+    const retry = await evaluate(`(() => { const b = [...document.querySelectorAll('main button')].find((x) => x.textContent.trim().startsWith('もう一度書く（')); return b ? { text: b.textContent.trim(), disabled: b.disabled } : null })()`)
+    check('B2：ノートの範囲の画面に「もう一度書く（2語）」が出て、押せる（先生の説明は見たあと）', retry?.text === 'もう一度書く（2語）' && !retry.disabled, JSON.stringify(retry))
+    await view('B2-note-retry')
+  }],
+  // --- Phase 5 の項目（Phase 5 の番号。Phase 6 の (B) では B9 で P5-B1・B4・B6・B9・B10 を使う） ---
+  ['P5-B1 第5章 タメ口に丁寧語で答える', 'ch05-tameguchi', async () => {
     await resumeEvent()
     await waitFor(`!!document.querySelector('.conversation')`)
     const t = await mainText()
-    check('B1：会話 park_003（ハナ）が始まり、「言うこと」に「タメ口で「うん、いいよ！」と答えよう」が出る', (await has('.conversation')) && t.includes('タメ口で「うん、いいよ！」と答えよう'), t.slice(0, 200))
-    await view('B1-ch05-tameguchi')
+    check('P5-B1：会話 park_003（ハナ）が始まり、「言うこと」に「タメ口で「うん、いいよ！」と答えよう」が出る', (await has('.conversation')) && t.includes('タメ口で「うん、いいよ！」と答えよう'), t.slice(0, 200))
+    await view('P5-B1-ch05-tameguchi')
   }],
-  ['B2 第6章 絵本', 'ch06-book', async () => {
+  ['P5-B2 第6章 絵本', 'ch06-book', async () => {
     await resumeEvent()
-    check('B2：本屋のイベントの、絵本の段階（.book-step）から始まる', await waitFor(`!!document.querySelector('.book-step')`))
-    await view('B2-ch06-book')
+    check('P5-B2：本屋のイベントの、絵本の段階（.book-step）から始まる', await waitFor(`!!document.querySelector('.book-step')`))
+    await view('P5-B2-ch06-book')
   }],
-  ['B3a 第7章 地区（1つだけ）', 'ch07-start', async () => {
+  ['P5-B3a 第7章 地区（1つだけ）', 'ch07-start', async () => {
     await click('外に出る（マップへ）')
     await sleep(400)
     const t = await tabs()
-    check('B3a：第7章の始まり（市場が開く前）は、地区の切り替えを出さない', t.length === 0, JSON.stringify(t))
-    check('B3a：マップの目標は「駅」', JSON.stringify(await mapTargets()) === JSON.stringify(['駅']), JSON.stringify(await mapTargets()))
-    await view('B3a-ch07-map')
+    check('P5-B3a：第7章の始まり（市場が開く前）は、地区の切り替えを出さない', t.length === 0, JSON.stringify(t))
+    check('P5-B3a：マップの目標は「駅」', JSON.stringify(await mapTargets()) === JSON.stringify(['駅']), JSON.stringify(await mapTargets()))
+    await view('P5-B3a-ch07-map')
   }],
-  ['B3b 第8章 地区（2つ）', 'ch08-start', async () => {
+  ['P5-B3b 第8章 地区（2つ）', 'ch08-start', async () => {
     await click('外に出る（マップへ）')
     await sleep(400)
     const t = await tabs()
-    check('B3b：市場が開いたあとは、地区の切り替え（家の近く・繁華街）を出し、目標（カフェ）のある家の近くを先に出す', t.length === 2 && t.find((x) => x.pressed)?.name === '家の近く', JSON.stringify(t))
-    check('B3b：マップの目標は「カフェ」', JSON.stringify(await mapTargets()) === JSON.stringify(['カフェ']), JSON.stringify(await mapTargets()))
-    await view('B3b-ch08-map')
+    check('P5-B3b：市場が開いたあとは、地区の切り替え（家の近く・繁華街）を出し、目標（カフェ）のある家の近くを先に出す', t.length === 2 && t.find((x) => x.pressed)?.name === '家の近く', JSON.stringify(t))
+    check('P5-B3b：マップの目標は「カフェ」', JSON.stringify(await mapTargets()) === JSON.stringify(['カフェ']), JSON.stringify(await mapTargets()))
+    await view('P5-B3b-ch08-map')
   }],
-  ['B3c 第10章 ほかの地区の「● 目標」', 'ch10-visits-2', async () => {
+  ['P5-B3c 第10章 ほかの地区の「● 目標」', 'ch10-visits-2', async () => {
     await click('外に出る（マップへ）')
     await sleep(400)
     const t = await tabs()
-    check('B3c：訪問の途中（自宅・市場が残り）は、いる地区（家の近く）を出し、繁華街の切り替えに「● 目標」', t.find((x) => x.pressed)?.name === '家の近く' && t.find((x) => x.name === '繁華街')?.target === true, JSON.stringify(t))
-    await view('B3c-ch10-map-town')
+    check('P5-B3c：訪問の途中（自宅・市場が残り）は、いる地区（家の近く）を出し、繁華街の切り替えに「● 目標」', t.find((x) => x.pressed)?.name === '家の近く' && t.find((x) => x.name === '繁華街')?.target === true, JSON.stringify(t))
+    await view('P5-B3c-ch10-map-town')
   }],
-  ['B4 第7章 市場の注文', 'ch08-start', async () => {
+  ['P5-B4 第7章 市場の注文', 'ch08-start', async () => {
     await goTo('市場', '繁華街')
     await click('注文する（メニューを見る）')
-    check('B4：市場の注文（メニューと、書く・話すで答える画面）が出る', await waitFor(`!!document.querySelector('.order-step') || !!document.querySelector('.order')`), (await mainText()).slice(0, 200))
-    await view('B4-market-order')
+    check('P5-B4：市場の注文（メニューと、書く・話すで答える画面）が出る', await waitFor(`!!document.querySelector('.order-step') || !!document.querySelector('.order')`), (await mainText()).slice(0, 200))
+    await view('P5-B4-market-order')
   }],
-  ['B5 第8章 時計の図', 'ch08-clock', async () => {
+  ['P5-B5 第8章 時計の図', 'ch08-clock', async () => {
     await resumeEvent()
     for (let i = 0; i < 12 && !(await has('.figure--clock')); i++) {
       await evaluate(`(() => { const b = [...document.querySelectorAll('main button')].find((b) => b.textContent.trim() === '次へ' && !b.disabled); b?.click() })()`)
       await sleep(400)
     }
     const n = await evaluate(`document.querySelectorAll('.figure--clock').length`)
-    check('B5：単語カードを「次へ」で進めると、文法カード（grammar_016）に時計の図が出る', n >= 1, `時計 ${n}個`)
+    check('P5-B5：単語カードを「次へ」で進めると、文法カード（grammar_016）に時計の図が出る', n >= 1, `時計 ${n}個`)
     await evaluate(`document.querySelector('.figure--clock')?.scrollIntoView({ block: 'center' })`)
     await sleep(300)
-    await view('B5-ch08-clock')
+    await view('P5-B5-ch08-clock')
   }],
-  ['B6 第9章 場面の背景・名札だけの人物', 'ch09-start', async () => {
+  ['P5-B6 第9章 場面の背景・名札だけの人物', 'ch09-start', async () => {
     await goTo('駅')
     check(`B6：駅の画面に「${actionOf('event_033')}」がある（event_033）`, await eventButton(actionOf('event_033')))
-    await view('B6-ch09-station')
+    await view('P5-B6-ch09-station')
   }],
-  ['B7 第9章 薬剤師', 'ch09-pharmacy', async () => {
+  ['P5-B7 第9章 薬剤師', 'ch09-pharmacy', async () => {
     await goTo('薬局', '繁華街')
     check(`B7：薬局の画面に「${actionOf('event_035')}」があり、薬剤師（pharmacist）が立つ`, (await eventButton(actionOf('event_035'))) && (await person()) === 'pharmacist', String(await person()))
-    await view('B7-ch09-pharmacy')
+    await view('P5-B7-ch09-pharmacy')
   }],
-  ['B8 第9章 顔の図（ドリル「体の部分」）', 'ch09-start', async () => {
+  ['P5-B8 第9章 顔の図（ドリル「体の部分」）', 'ch09-start', async () => {
     if ((await title()) !== '自宅') await goTo('自宅')
     await click('勉強する（復習・練習・ハングル）')
     await sleep(300)
@@ -156,54 +177,54 @@ const ITEMS = [
       await evaluate(`(() => { const b = [...document.querySelectorAll('main button')].find((b) => /^(はじめる|始める|次へ)/.test(b.textContent.trim()) && !b.disabled); b?.click() })()`)
       await sleep(400)
     }
-    check('B8：ドリル「体の部分」に、体の図（絵）が出る', await has('.figure--image'), (await mainText()).slice(0, 200))
-    await view('B8-body-drill')
+    check('P5-B8：ドリル「体の部分」に、体の図（絵）が出る', await has('.figure--image'), (await mainText()).slice(0, 200))
+    await view('P5-B8-body-drill')
   }],
-  ['B9a 第10章の始まり', 'ch10-start', async () => {
+  ['P5-B9a 第10章の始まり', 'ch10-start', async () => {
     check(`B9a：自宅の画面に「${actionOf('event_037')}」がある（event_037）`, await eventButton(actionOf('event_037')))
-    await view('B9a-ch10-start')
+    await view('P5-B9a-ch10-start')
   }],
-  ['B9b 第10章 訪問の途中', 'ch10-visits-2', async () => {
+  ['P5-B9b 第10章 訪問の途中', 'ch10-visits-2', async () => {
     const h = await hud()
-    check('B9b：HUD が「好きな順に：自宅・市場（残り2）」', h === '好きな順に：自宅・市場（残り2）', String(h))
-    await view('B9b-ch10-visits-2')
+    check('P5-B9b：HUD が「好きな順に：自宅・市場（残り2）」', h === '好きな順に：自宅・市場（残り2）', String(h))
+    await view('P5-B9b-ch10-visits-2')
   }],
-  ['B10 ポジャンマチャの手前', 'ch10-before-pocha', async () => {
+  ['P5-B10 ポジャンマチャの手前', 'ch10-before-pocha', async () => {
     if ((await title()) !== '市場') await goTo('市場', '繁華街')
     check(`B10：市場の画面に「${actionOf('event_042')}」がある（event_042）`, await eventButton(actionOf('event_042')))
-    await view('B10-ch10-before-pocha')
+    await view('P5-B10-ch10-before-pocha')
   }],
-  ['B11 全部を終えたときの HUD', 'all-clear', async () => {
-    check('B11：HUD が全部を終えたときの言葉', (await hud()) === ALL_DONE_TEXT, String(await hud()))
-    await view('B11-all-clear')
+  ['P5-B11 全部を終えたときの HUD', 'all-clear', async () => {
+    check('P5-B11：HUD が全部を終えたときの言葉', (await hud()) === ALL_DONE_TEXT, String(await hud()))
+    await view('P5-B11-all-clear')
   }],
-  ['B12 家具（花びん・コートハンガー）', extraFile ?? 'all-clear', async () => {
+  ['P5-B12 家具（花びん・コートハンガー）', extraFile ?? 'all-clear', async () => {
     if ((await title()) !== '自宅') await goTo('自宅')
     await click('部屋を飾る（家具）')
     await sleep(800)
-    await view('B12-room')
+    await view('P5-B12-room')
     const t = await mainText()
-    check('B12：部屋を飾る画面で、花びん（第10章でもらう。窓のそば）が置いてある', t.includes('3. 窓のそば花びん'), t.slice(0, 300))
+    check('P5-B12：部屋を飾る画面で、花びん（第10章でもらう。窓のそば）が置いてある', t.includes('3. 窓のそば花びん'), t.slice(0, 300))
     await click('カタログ', { within: 'main' })
     await sleep(500)
     const coat = await evaluate(`(() => { const li = document.querySelector('.catalog-item[data-id="furniture_034"]'); const buy = li && [...li.querySelectorAll('button')].find((b) => b.textContent.trim() === '買う'); return { shown: !!li, buyable: !!buy && !buy.disabled, state: li?.querySelector('.catalog-item__state')?.textContent ?? '' } })()`)
-    check('B12：カタログにコートハンガーが出て、そのレベル・コインで買える（「買う」が押せる）', coat.shown && coat.buyable, JSON.stringify(coat))
+    check('P5-B12：カタログにコートハンガーが出て、そのレベル・コインで買える（「買う」が押せる）', coat.shown && coat.buyable, JSON.stringify(coat))
     await evaluate(`document.querySelector('.catalog-item[data-id="furniture_034"]')?.scrollIntoView({ block: 'center' })`)
     await sleep(300)
-    await view('B12-catalog-coat-rack')
+    await view('P5-B12-catalog-coat-rack')
   }],
-  ['B13 幅320 で言葉が途中で折れない', 'ch10-visits-2', async () => {
+  ['P5-B13 幅320 で言葉が途中で折れない', 'ch10-visits-2', async () => {
     await viewport(320, 700, true)
     await sleep(400)
     const rest = await evaluate(`(() => { const n = document.querySelector('.hud__objective .nowrap'); return n ? { text: n.textContent, boxes: n.getClientRects().length } : null })()`)
-    check('B13（幅320）：HUD の「（残り2）」が1つのまとまりで出る（行の途中で折れない）', rest?.text === '（残り2）' && rest.boxes === 1, JSON.stringify(rest))
-    await view('B13-320-hud')
+    check('P5-B13（幅320）：HUD の「（残り2）」が1つのまとまりで出る（行の途中で折れない）', rest?.text === '（残り2）' && rest.boxes === 1, JSON.stringify(rest))
+    await view('P5-B13-320-hud')
     await goTo('自宅')
     const study = await evaluate(`(() => { const b = [...document.querySelectorAll('.actions button')].find((x) => x.textContent === '勉強する（復習・練習・ハングル）'); const n = b?.querySelector('.nowrap'); return n ? { boxes: n.getClientRects().length, height: Math.round(b.getBoundingClientRect().height) } : null })()`)
-    check('B13（幅320）：自宅の「勉強する（復習・練習・ハングル）」の「（復習・練習・ハングル）」が1つのまとまりで出る（「ハング／ル）」と折れない）', study?.boxes === 1, JSON.stringify(study))
+    check('P5-B13（幅320）：自宅の「勉強する（復習・練習・ハングル）」の「（復習・練習・ハングル）」が1つのまとまりで出る（「ハング／ル）」と折れない）', study?.boxes === 1, JSON.stringify(study))
     await evaluate(`[...document.querySelectorAll('.actions button')].find((x) => x.textContent.startsWith('勉強する'))?.scrollIntoView({ block: 'center' })`)
     await sleep(300)
-    await view('B13-320-study-button')
+    await view('P5-B13-320-study-button')
     await viewport(375, 760, true)
   }],
 ]
