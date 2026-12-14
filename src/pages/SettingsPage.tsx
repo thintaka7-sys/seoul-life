@@ -1,3 +1,4 @@
+import { BUILD_INFO, versionLabel } from '../app/buildInfo'
 import { nowIso, useGame } from '../app/GameContext'
 import { useFuriganaDisplay, useRecognitionStatus, useSpeechStatus } from '../app/hooks'
 import { Button } from '../components/Button'
@@ -172,6 +173,11 @@ export function SettingsPage() {
 
   return (
     <ScreenLayout title="設定" footer={<Button onClick={() => dispatch({ type: 'closeSettings' })}>戻る</Button>}>
+      {/* 遊び方（区切り5 の計画 Q4：設定の画面のいちばん上） */}
+      <div className="settings-howto">
+        <Button onClick={() => dispatch({ type: 'openHowto' })}>遊び方</Button>
+      </div>
+
       <fieldset className="field">
         <legend>フリガナ（カタカナの読み）</legend>
         {FURIGANA_MODES.map((mode) => (
@@ -330,6 +336,9 @@ export function SettingsPage() {
       <SaveDataSection />
 
       <InstallSection />
+
+      {/* 版の番号（不具合を知らせてもらうとき用。遊び方の「困ったときは」で触れている。区切り5） */}
+      <p className="muted small version-label">{versionLabel(BUILD_INFO)}</p>
     </ScreenLayout>
   )
 }

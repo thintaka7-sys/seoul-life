@@ -25,6 +25,8 @@ export function updatePoint(scene: Scene): UpdatePoint {
       return 'safe'
     // やりかけのもの。設定（書き出し・読み込みの途中かもしれない）も、閉じるまで待つ
     case 'settings':
+    // 遊び方も、読んでいる途中で切り替わらないよう、閉じるまで待つ（下の画面がやりかけのこともある）
+    case 'howto':
     case 'event':
     case 'hangulLesson':
     case 'listening':

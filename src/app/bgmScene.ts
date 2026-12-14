@@ -55,6 +55,7 @@ export function bgmFor(scene: Scene, override: BgmId | 'none' | null = null): Bg
       if (override !== null) return { track: override, level: 1 }
       return replayWithoutOverride(scene.storyId, scene.back)
     case 'settings':
+    case 'howto':
     case 'dictionary':
     case 'stamps':
     case 'achievements':

@@ -4765,3 +4765,81 @@ body:has(.audio-debug) {
   font-size: 1.3rem;
   font-weight: 700;
 }
+
+/* ---------- 遊び方（Phase 6 区切り5）：見出しごとに開け閉めする ---------- */
+
+.howto {
+  gap: 0;
+}
+
+.howto__section + .howto__section {
+  border-top: 1px solid var(--color-border);
+}
+
+.howto__summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+}
+
+.howto__summary::-webkit-details-marker {
+  display: none;
+}
+
+/* 開け閉めの印（閉じているときは ▼、開いているときは ▲） */
+.howto__summary::after {
+  content: '▼';
+  flex: none;
+  font-size: 0.75rem;
+  color: var(--color-primary);
+}
+
+.howto__section[open] > .howto__summary::after {
+  content: '▲';
+}
+
+.howto__content {
+  padding-bottom: 12px;
+}
+
+.howto__content > * + * {
+  margin-top: 8px;
+}
+
+.howto__list {
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+ol.howto__list {
+  list-style: decimal;
+}
+
+ul.howto__list {
+  list-style: disc;
+}
+
+.howto__list li::marker {
+  color: var(--color-primary);
+}
+
+.howto__list li + li {
+  margin-top: 6px;
+}
+
+.settings-howto {
+  display: flex;
+}
+
+/* 版の番号：背景の絵の上でも読めるよう、タイトル画面の「開発版」と同じく、うすい下地を敷く */
+.version-label {
+  align-self: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--color-glass);
+}

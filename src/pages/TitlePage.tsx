@@ -47,6 +47,7 @@ export function TitlePage({ imported }: { imported?: string | undefined }) {
             </p>
           )}
           <Button onClick={() => dispatch({ type: 'openSettings' })}>設定</Button>
+          <Button onClick={() => dispatch({ type: 'openHowto' })}>遊び方</Button>
         </div>
       </div>
 

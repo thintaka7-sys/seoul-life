@@ -38,6 +38,8 @@ export type Scene =
   /** imported：ファイルから読み込んだ直後（書き出した日時。タイトルに「読み込みました」と出す） */
   | { name: 'title'; imported?: string }
   | { name: 'settings'; back: Scene }
+  /** 遊び方（Phase 6 区切り5）。設定と同じく、今の画面（設定から開いたら設定）の上に重ねて出す */
+  | { name: 'howto'; back: Scene }
   | { name: 'main' }
   | { name: 'location'; locationId: string }
   /** イベントの段階を進めている画面（中身は run で決まる） */
@@ -125,6 +127,8 @@ export type GameAction =
   | { type: 'backToTitle' }
   | { type: 'openSettings' }
   | { type: 'closeSettings' }
+  | { type: 'openHowto' }
+  | { type: 'closeHowto' }
   | { type: 'changeSettings'; settings: Settings }
   | { type: 'openDictionary' }
   | { type: 'closeDictionary' }
@@ -305,6 +309,8 @@ export function backTarget(state: GameState): GameAction['type'] | null {
   switch (state.scene.name) {
     case 'settings':
       return 'closeSettings'
+    case 'howto':
+      return 'closeHowto'
     case 'dictionary':
       return 'closeDictionary'
     case 'event':
@@ -777,6 +783,13 @@ export function createGameReducer(deps: GameDeps) {
       case 'closeSettings':
         return state.scene.name === 'settings' ? { ...state, scene: state.scene.back } : state
 
+      case 'openHowto':
+        if (state.scene.name === 'howto') return state
+        return { ...state, scene: { name: 'howto', back: state.scene } }
+
+      case 'closeHowto':
+        return state.scene.name === 'howto' ? { ...state, scene: state.scene.back } : state
+
       case 'changeSettings':
         return { ...state, settings: action.settings }
 
@@ -844,7 +857,7 @@ export function createGameReducer(deps: GameDeps) {
         const target = backTarget(state)
         if (target === null) return state
         if (target === 'backToMap') return gameReducer(state, { type: 'backToMap', now: action.now })
-        if (target === 'closeSettings' || target === 'closeDictionary' || target === 'leaveEvent' || target === 'backToTitle' || target === 'closeStudyScene') {
+        if (target === 'closeSettings' || target === 'closeHowto' || target === 'closeDictionary' || target === 'leaveEvent' || target === 'backToTitle' || target === 'closeStudyScene') {
           return gameReducer(state, { type: target })
         }
         return state

@@ -9,6 +9,7 @@ import { LocationPage } from '../pages/LocationPage'
 import { MainPage } from '../pages/MainPage'
 import { SaveErrorPage } from '../pages/SaveErrorPage'
 import { SettingsPage } from '../pages/SettingsPage'
+import { HowtoPage } from '../pages/HowtoPage'
 import { HangulLessonPage } from '../pages/study/HangulLessonPage'
 import { HangulListPage } from '../pages/study/HangulListPage'
 import { ListeningPage } from '../pages/study/ListeningPage'
@@ -50,7 +51,8 @@ function SceneView({ scene }: { scene: Scene }) {
     case 'title':
       return <TitlePage imported={scene.imported} />
     case 'settings':
-      // 設定は App が上に重ねて出す（ここには来ない）
+    case 'howto':
+      // 設定・遊び方は App が上に重ねて出す（ここには来ない）
       return null
     case 'main':
       return <MainPage />
@@ -169,32 +171,42 @@ function useBrowserBack(state: GameState, onBack: () => void) {
   }, [])
 }
 
+/** 今の画面の上に重ねて出す画面（設定・遊び方）。下の画面は消さずに隠しておく */
+function isLayer(scene: Scene): scene is Extract<Scene, { name: 'settings' | 'howto' }> {
+  return scene.name === 'settings' || scene.name === 'howto'
+}
+
+/** 重ねた画面をはがした、いちばん下の画面 */
+function baseOf(scene: Scene): Scene {
+  return isLayer(scene) ? baseOf(scene.back) : scene
+}
+
 /**
- * 設定を閉じて元の画面に戻ったら、開く前のスクロール位置に戻す（それ以外で画面が変わったら先頭へ。イベントの段階が進んだときも）。
- * 設定を開いている間は下の画面が隠れて、ページが短くなりスクロール位置が変わるので、開く前の位置を覚えておく。
+ * 重ねた画面（設定・遊び方）を閉じて元の画面に戻ったら、開く前のスクロール位置に戻す（それ以外で画面が変わったら先頭へ。イベントの段階が進んだときも）。
+ * 重ねた画面を開くと下の画面が隠れて、ページが短くなりスクロール位置が変わるので、開く前の位置を画面ごとに覚えておく
+ * （遊び方を設定から開いて閉じたら、設定の位置に戻る。区切り5）。
+ * 画面が切り替わったすぐ後（同じ描画の中）なら、lastScroll はまだ前の画面の位置（scroll の知らせは後から届く）。
  */
 function useSceneScroll(scene: Scene, step: number | undefined) {
   const lastScroll = useRef(0)
-  const settingsOpen = useRef(false)
+  const saved = useRef(new WeakMap<Scene, number>())
   const prev = useRef(scene)
 
   useEffect(() => {
     const onScroll = () => {
-      if (!settingsOpen.current) lastScroll.current = window.scrollY
+      lastScroll.current = window.scrollY
     }
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   useLayoutEffect(() => {
-    settingsOpen.current = scene.name === 'settings'
-  }, [scene])
-
-  useEffect(() => {
     const from = prev.current
     prev.current = scene
-    if (from.name === 'settings' && from.back === scene) window.scrollTo(0, lastScroll.current)
-    else window.scrollTo(0, 0)
+    if (from !== scene && isLayer(scene) && scene.back === from) saved.current.set(from, lastScroll.current)
+    const restore = from !== scene && isLayer(from) && from.back === scene ? saved.current.get(scene) : undefined
+    window.scrollTo(0, restore ?? 0)
+    lastScroll.current = window.scrollY
   }, [scene, step])
 }
 
@@ -212,12 +224,12 @@ export function App() {
   // 画面が切り替わったら先頭に戻す（設定から戻ったときは、開く前の位置に）
   useSceneScroll(state.scene, state.run?.step)
 
-  // 設定は今の画面の上に重ねて出す。下の画面は消さずに隠しておき、閉じたらそのまま続きを出す（Phase 6 区切り3）
-  const settingsOpen = state.scene.name === 'settings'
-  const base = state.scene.name === 'settings' ? state.scene.back : state.scene
+  // 設定・遊び方は今の画面の上に重ねて出す。下の画面は消さずに隠しておき、閉じたらそのまま続きを出す（Phase 6 区切り3・5）
+  const layerOpen = isLayer(state.scene)
+  const base = baseOf(state.scene)
   useEffect(() => {
-    if (settingsOpen) stopSpeaking()
-  }, [settingsOpen])
+    if (layerOpen) stopSpeaking()
+  }, [layerOpen])
 
   // おはなしの場面で変えた背景があれば、それを敷く（画像がなければ、ふだんの背景）
   const override = useBackdropOverride()
@@ -228,8 +240,8 @@ export function App() {
   const room = save !== null && isRoomBackdrop(backdrop) ? placedFurniture(save, content.balance.room, content.furniture) : undefined
   // おはなしの一枚絵（背景の上に重ねる）
   const cgKey = useCgOverride()
-  // 設定を開いている間は、おはなしの一枚絵を出さない
-  const cg = cgKey === null || settingsOpen ? undefined : cgImage(cgKey)
+  // 設定・遊び方を開いている間は、おはなしの一枚絵を出さない
+  const cg = cgKey === null || layerOpen ? undefined : cgImage(cgKey)
 
   // 場面に合わせて BGM を流す（おはなしで指定した曲があれば、それ）
   const bgmOverride = useBgmOverride()
@@ -250,9 +262,10 @@ export function App() {
           {state.saveFailure !== null && <Notice tone="warn">保存に失敗しました：{state.saveFailure}</Notice>}
         </div>
       )}
-      {settingsOpen && <SettingsPage />}
-      <SceneHiddenContext.Provider value={settingsOpen}>
-        <div className="scene-holder" hidden={settingsOpen} inert={settingsOpen}>
+      {state.scene.name === 'settings' && <SettingsPage />}
+      {state.scene.name === 'howto' && <HowtoPage />}
+      <SceneHiddenContext.Provider value={layerOpen}>
+        <div className="scene-holder" hidden={layerOpen} inert={layerOpen}>
           <SceneView key={sceneKey(base)} scene={base} />
         </div>
       </SceneHiddenContext.Provider>

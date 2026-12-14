@@ -57,6 +57,7 @@ export function backdropFor(scene: Scene, run: EventRun | null = null, movedIn =
     case 'order':
       return sceneBackground(scene.locationId, movedIn)
     case 'settings':
+    case 'howto':
     case 'dictionary':
     case 'study':
     case 'hangul':

@@ -63,6 +63,15 @@ for (const [w, h, m] of [
   await sleep(300)
   bd = await backdrop()
   check(`${w} カフェから開いた設定：カフェの背景のまま`, bd.cls && (bd.src ?? '').includes('bg/cafe'), JSON.stringify(bd))
+  // 設定から開いた遊び方（Phase 6 区切り5）：背景はそのまま、戻ると設定
+  await click('遊び方')
+  await sleep(300)
+  bd = await backdrop()
+  check(`${w} 設定から開いた遊び方：カフェの背景のまま`, (await heading()) === '遊び方' && bd.cls && (bd.src ?? '').includes('bg/cafe'), JSON.stringify(bd))
+  await layoutCheck(`${w} 遊び方`)
+  await click('戻る', { within: '.screen__footer' })
+  await sleep(300)
+  check(`${w} 遊び方から戻ると設定`, (await heading()) === '設定')
 
   // --- 図鑑 ---
   await freshStart({ save: dictSave })

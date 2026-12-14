@@ -1,10 +1,27 @@
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
+import { execFileSync } from 'node:child_process'
 import { defineConfig } from 'vitest/config'
+
+// 版の番号（設定の画面の下に出す。src/app/buildInfo.ts）：最後のコミットの日付と番号。
+// 手元でコミットしていない変更があるときは、番号に「+」を付ける（公開する版は GitHub Actions がコミットから作るので付かない）
+function buildInfo(): { date: string; commit: string } {
+  try {
+    const git = (...args: string[]) => execFileSync('git', args, { encoding: 'utf8' }).trim()
+    const [commit, date] = git('log', '-1', '--format=%h %cd', '--date=format:%Y-%m-%d').split(' ')
+    const dirty = git('status', '--porcelain', '--untracked-files=no') !== ''
+    return { date, commit: dirty ? `${commit}+` : commit }
+  } catch {
+    return { date: '不明', commit: '不明' }
+  }
+}
 
 // GitHub Pages では https://<ユーザー名>.github.io/seoul-life/ で公開されるため、base をリポジトリ名に合わせる。
 export default defineConfig({
   base: '/seoul-life/',
+  define: {
+    __BUILD_INFO__: JSON.stringify(buildInfo()),
+  },
   plugins: [
     react(),
     // PWA（ホーム画面への追加・オフラインでの起動。GAME_SPEC 10-1・10-6。Phase 4 計画 Q10〜Q13）
