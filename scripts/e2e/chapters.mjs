@@ -611,6 +611,8 @@ const clickByMouse = async (text) => {
 const loaded = (name) => evaluate(`performance.getEntriesByType('resource').some((e) => e.name.includes(${JSON.stringify(name)}))`)
 check('BGM：操作の前は曲を読み込まない', !(await loaded('audio/bgm_')))
 await clickByMouse('はじめから')
+// 読み込みの記録は曲を受け取り終えてから付くので、通信の遅い公開URLでは少し待つ（Phase 6 区切り6。1.5秒では間に合わないことがあった）
+for (let i = 0; i < 40 && !(await loaded('audio/bgm_story')); i++) await sleep(250)
 check('BGM：はじめからで、おはなしの曲（story）を読み込む', await loaded('audio/bgm_story'))
 
 // 画面が見えなくなったら（別のタブ・ホーム画面）、BGM を止め、音の出口（効果音）も止める。戻ったら BGM を続きから

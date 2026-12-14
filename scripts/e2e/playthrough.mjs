@@ -336,6 +336,9 @@ ${text}`)
 /** 進めるボタン（おはなしの選択・台詞の次へ・カードの「覚えた！」・案内文の「次へ」など）を1つ押す。押せたら true */
 async function advanceOnce() {
   const did = await evaluate(`(() => {
+    // 章の終わりの画面の「次へ」は押さない（playChapterEnd が確かめてから押す）。前の「次へ」のあとの描き直しが遅いと、
+    // セーブデータの段階がまだおはなしのうちに章の終わりの画面が出て、ここで押して飛ばしてしまうため（Phase 6 区切り6。公開URL・手元の --from 9 の幅375）
+    if (document.querySelector('.chapter-end')) return ''
     const byText = (t) => [...document.querySelectorAll('main button, .overlay button')].find((b) => b.textContent.replace(/▼/g, '').trim() === t && !b.disabled)
     const c = document.querySelector('.story__choice-button'); if (c) { c.click(); return 'choice' }
     const n = document.querySelector('.dialogue__next'); if (n) { n.click(); return 'next' }
