@@ -562,7 +562,7 @@
           {
             "speaker": "store_clerk",
             "korean": "어서 오세요! 이거, 이번 주 신상품이에요. 바나나우유 맛 젤리예요!",
-            "pronunciation": "オソ オセヨ イゴ イボン ジュ シンサンプミエヨ パナナウユ マッ チェルリエヨ",
+            "pronunciation": "オソ オセヨ イゴ イボン ッチュ シンサンプミエヨ パナナウユ マッ チェルリエヨ",
             "japanese": "いらっしゃいませ！これ、今週の新商品です。バナナ牛乳味のグミです！",
             "expression": "smile",
             "glosses": [
@@ -576,7 +576,7 @@
               },
               {
                 "text": "이번 주",
-                "pronunciation": "イボン ジュ",
+                "pronunciation": "イボン ッチュ",
                 "japanese": "今週"
               },
               {

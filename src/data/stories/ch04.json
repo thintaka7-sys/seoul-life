@@ -27,7 +27,7 @@
         "glosses": [
           {
             "text": "봐요",
-            "pronunciation": "ポァヨ",
+            "pronunciation": "プァヨ",
             "japanese": "見てください",
             "noteJa": "보다（見る）の 해요 の形。ここでは「見て」という誘い"
           },
@@ -575,7 +575,7 @@
               {
                 "speaker": "teacher",
                 "korean": "오, 좋네요! 저도 먹고 싶어요!",
-                "pronunciation": "オ チョンネヨ チョド モッコ シポヨ",
+                "pronunciation": "オ チョンネヨ チョド モクコ シポヨ",
                 "japanese": "おお、いいですね！私も食べたいです！",
                 "expression": "smile",
                 "glosses": [
@@ -586,7 +586,7 @@
                   },
                   {
                     "text": "먹고 싶어요",
-                    "pronunciation": "モッコ シポヨ",
+                    "pronunciation": "モクコ シポヨ",
                     "japanese": "食べたいです"
                   }
                 ]

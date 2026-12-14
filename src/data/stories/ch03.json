@@ -109,7 +109,7 @@
         "type": "line",
         "speaker": "friend",
         "korean": "집 앞 카페예요. 크로플이 정말 맛있어요!",
-        "pronunciation": "チ バプ カペエヨ クロプリ ジョンマル マシッソヨ",
+        "pronunciation": "チプ アプ カペエヨ クロプリ ジョンマル マシッソヨ",
         "japanese": "家の前のカフェです。クロッフルが本当においしいんです！",
         "expression": "smile",
         "glosses": [
@@ -472,7 +472,7 @@
               {
                 "speaker": "teacher",
                 "korean": "와, 좋겠다! 저도 먹고 싶어요!",
-                "pronunciation": "ワ チョケッタ チョド モッコ シポヨ",
+                "pronunciation": "ワ チョケッタ チョド モクコ シポヨ",
                 "japanese": "わあ、いいなあ！私も食べたいです！",
                 "expression": "smile"
               }
