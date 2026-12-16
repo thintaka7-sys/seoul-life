@@ -55,8 +55,8 @@ for (const [W, H] of [
 
   // ---------- セーブデータがないとき ----------
   await freshStart({ settings: FAST_SETTINGS })
-  // 画面の表記は Phase ごとに変える（BUG-006）。Phase を進めたら、ここも変える
-  check(`${P} タイトルの表示は「開発版（Phase 6）」`, (await evaluate(`document.querySelector('.build-label')?.textContent`)) === '開発版（Phase 6）')
+  // タイトル画面の「開発版」の表示は、Phase 6 の完了のときに消した（版の番号は設定の画面のいちばん下）
+  check(`${P} タイトル画面に「開発版」の表示がない`, (await evaluate(`!document.querySelector('.build-label') && !document.body.innerText.includes('開発版')`)) === true)
   await click('設定')
   await sleep(300)
   check(`${P} セーブデータがないときは、書き出せない（理由を出す）`, (await evaluate(`[...document.querySelectorAll('button')].find((b) => b.textContent === 'ファイルに書き出す')?.disabled`)) === true && (await settingsText()).includes('まだセーブデータがありません'), await settingsText())

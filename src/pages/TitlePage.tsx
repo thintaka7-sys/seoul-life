@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useGame, nowIso } from '../app/GameContext'
-import { BUILD_LABEL, GAME_TITLE_JA, GAME_TITLE_KO } from '../app/gameInfo'
+import { GAME_TITLE_JA, GAME_TITLE_KO } from '../app/gameInfo'
 import { formatDateTime } from '../app/saveSummary'
 import { Button } from '../components/Button'
 import { Notice } from '../components/Notice'
@@ -57,7 +57,6 @@ export function TitlePage({ imported }: { imported?: string | undefined }) {
         </Notice>
       )}
 
-      <p className="build-label">{BUILD_LABEL}</p>
     </main>
   )
 }

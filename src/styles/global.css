@@ -245,11 +245,6 @@ code {
   color: var(--color-muted);
 }
 
-.build-label {
-  font-size: 0.8rem;
-  color: var(--color-muted);
-}
-
 /* ---------- マップ（仮） ---------- */
 
 .tile-grid {
@@ -1371,13 +1366,6 @@ h2.step-heading {
   box-shadow: var(--shadow-panel);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
-}
-
-.app--backdrop .build-label {
-  align-self: center;
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: var(--color-glass);
 }
 
 /* ---------- 演出を控えめにする（設定）：動きはフェードだけにする ---------- */
@@ -4836,7 +4824,7 @@ ul.howto__list {
   display: flex;
 }
 
-/* 版の番号：背景の絵の上でも読めるよう、タイトル画面の「開発版」と同じく、うすい下地を敷く */
+/* 版の番号：背景の絵の上でも読めるよう、うすい下地を敷く */
 .version-label {
   align-self: center;
   padding: 2px 10px;
