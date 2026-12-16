@@ -2,6 +2,7 @@
 //   npm run ai:eval                      4つのモデルに、まだ終わっていない分を送る（続きから）
 //   npm run ai:eval -- --models gemma-4-31b-it   モデルを選ぶ（カンマ区切り）
 //   npm run ai:eval -- --max 5           1モデルあたり送る件数の上限（試しに流すとき）
+//   npm run ai:eval -- --models gemini-3.5-flash-lite --run 2   同じモデルをもう1回（記録は runs/<モデル>.run2.jsonl）
 //   npm run ai:report                    記録から docs/ai-eval/results.md を作り直す（送らない）
 // キーは .env.local の GEMINI_API_KEY（git に入らない）。キーは表示・記録しない。
 
@@ -15,6 +16,7 @@ import { DEFAULT_INTERVAL_MS, EVAL_MODELS, SEND_MODES, TEMPERATURE, pacificDate 
 import { replySchema } from './prompt.ts'
 import { lastSuccess, parseRecords, pendingItems, type RunRecord } from './records.ts'
 import { renderReport, type LimitsNote } from './report.ts'
+import type { ScoreOverride } from './score.ts'
 import { KnownWords } from './unknownWords.ts'
 
 const ROOT = join(import.meta.dirname, '..', '..')
@@ -40,13 +42,21 @@ function readDataFiles(): DataFile[] {
   return files
 }
 
-function runsFile(model: string): string {
-  return join(RUNS_DIR, `${model}.jsonl`)
+/** 1回目は runs/<モデル>.jsonl、2回目からは runs/<モデル>.run2.jsonl（同じモデルをもう1回流して、ぶれと混雑を見る） */
+function runsFile(model: string, run = 1): string {
+  return join(RUNS_DIR, run > 1 ? `${model}.run${run}.jsonl` : `${model}.jsonl`)
 }
 
-function readRuns(model: string): RunRecord[] {
-  const f = runsFile(model)
+function readRuns(model: string, run = 1): RunRecord[] {
+  const f = runsFile(model, run)
   return existsSync(f) ? parseRecords(readFileSync(f, 'utf8')) : []
+}
+
+/** 流した回（1回目と、ファイルがある2回目以降） */
+function runsOf(model: string): number[] {
+  const runs = [1]
+  for (let n = 2; n <= 9; n++) if (existsSync(runsFile(model, n))) runs.push(n)
+  return runs
 }
 
 function arg(name: string): string | undefined {
@@ -72,9 +82,12 @@ function report(): void {
   const limits = existsSync(limitsPath) ? (JSON.parse(readFileSync(limitsPath, 'utf8')) as LimitsNote) : undefined
   const notesPath = join(EVAL_DIR, 'notes.json')
   const notes = existsSync(notesPath) ? (JSON.parse(readFileSync(notesPath, 'utf8')) as Record<string, string>) : {}
+  const overridesPath = join(EVAL_DIR, 'scoring-overrides.json')
+  const overrides = existsSync(overridesPath) ? (JSON.parse(readFileSync(overridesPath, 'utf8')) as { overrides: ScoreOverride[] }).overrides : []
   const md = renderReport({
     testCases,
-    models: EVAL_MODELS.map((m) => ({ model: m, records: readRuns(m.id) })),
+    models: EVAL_MODELS.flatMap((m) => runsOf(m.id).map((run) => ({ model: m, records: readRuns(m.id, run), run }))),
+    overrides,
     known,
     limits,
     notes,
@@ -88,16 +101,16 @@ function report(): void {
   write(`docs/ai-eval/results.md を書きました`)
 }
 
-async function runModel(modelId: string, apiKey: string, max: number, interval: number): Promise<'done' | 'rateLimited' | 'stopped'> {
+async function runModel(modelId: string, run: number, apiKey: string, max: number, interval: number): Promise<'done' | 'rateLimited' | 'stopped'> {
   mkdirSync(RUNS_DIR, { recursive: true })
-  const records = readRuns(modelId)
+  const records = readRuns(modelId, run)
   // 前に通った送り方の段から始める（400 で落ちた段を毎回試さない）
   const lastMode = [...records].reverse().find((r) => r.ok)?.mode
   let modeIndex = Math.max(0, SEND_MODES.findIndex((m) => m.name === lastMode))
   let sent = 0
   let lastStart = 0
   for (;;) {
-    const all = readRuns(modelId)
+    const all = readRuns(modelId, run)
     const pending = pendingItems(testCases, all)
     if (pending.length === 0) return 'done'
     if (sent >= max) return 'stopped'
@@ -136,7 +149,7 @@ async function runModel(modelId: string, apiKey: string, max: number, interval: 
         rec.status = result.status
         rec.error = result.message
       }
-      appendFileSync(runsFile(modelId), `${JSON.stringify(rec)}\n`, 'utf8')
+      appendFileSync(runsFile(modelId, run), `${JSON.stringify(rec)}\n`, 'utf8')
       if (result.ok) {
         write(`  ${modelId} ${item.key} OK ${(result.ms / 1000).toFixed(1)}秒（${mode.name}）`)
         break
@@ -171,10 +184,12 @@ async function main(): Promise<void> {
   const selected = arg('--models')?.split(',') ?? EVAL_MODELS.map((m) => m.id)
   const max = Number(arg('--max') ?? Infinity)
   const interval = Number(arg('--interval') ?? DEFAULT_INTERVAL_MS)
+  const run = Number(arg('--run') ?? 1)
   for (const id of selected) {
-    write(`${id}：始めます（まだの分 ${pendingItems(testCases, readRuns(id)).length} 件）`)
-    const r = await runModel(id, apiKey, max, interval)
-    const left = pendingItems(testCases, readRuns(id)).length
+    const runText = run > 1 ? `${run}回目・` : ''
+    write(`${id}：${runText}始めます（まだの分 ${pendingItems(testCases, readRuns(id, run)).length} 件）`)
+    const r = await runModel(id, run, apiKey, max, interval)
+    const left = pendingItems(testCases, readRuns(id, run)).length
     const msg = { done: '全部終わりました', rateLimited: '回数の上限（429）に当たったので止めました。次の日（太平洋時間の0時を過ぎてから）に同じコマンドで続きから流せます', stopped: '止めました' }[r]
     write(`${id}：${msg}（残り ${left} 件）`)
   }

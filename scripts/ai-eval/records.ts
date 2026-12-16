@@ -72,6 +72,71 @@ export interface DailyUsage {
   unavailable: number
 }
 
+export interface HourlyUsage {
+  /** 日本時間の「2026-12-17 01時」 */
+  slot: string
+  sent: number
+  ok: number
+  rateLimited: number
+  unavailable: number
+  /** 時間切れ・通信できなかった（status 0） */
+  timeout: number
+}
+
+/** 日本時間の1時間ごとに、送った回数・成功・429・5xx・時間切れの回数（混雑が時間帯で変わるかを見る） */
+export function usageByJstHour(records: readonly RunRecord[]): HourlyUsage[] {
+  const m = new Map<string, HourlyUsage>()
+  for (const r of records) {
+    const jst = new Date(new Date(r.at).getTime() + 9 * 3600_000).toISOString()
+    const slot = `${jst.slice(0, 10)} ${jst.slice(11, 13)}時`
+    const u = m.get(slot) ?? { slot, sent: 0, ok: 0, rateLimited: 0, unavailable: 0, timeout: 0 }
+    u.sent++
+    if (r.ok) u.ok++
+    if (r.status === 429) u.rateLimited++
+    if (r.status !== undefined && r.status >= 500) u.unavailable++
+    if (r.status === 0) u.timeout++
+    m.set(slot, u)
+  }
+  return [...m.values()].sort((a, b) => a.slot.localeCompare(b.slot))
+}
+
+export interface RetryStats {
+  /** 送った送り先の数（成功しなかったものも入る） */
+  items: number
+  /** 1回目で返事が来た送り先 */
+  firstOk: number
+  /** 送り直して返事が来た送り先 */
+  laterOk: number
+  /** 返事が来なかった送り先 */
+  failed: number
+  /** 1つの送り先に送った回数のいちばん多いもの */
+  maxSends: number
+}
+
+/**
+ * 送り先ごとに、返事が来るまで何回送ったか（ゲームで「1回でつながる」割合の目安）。
+ * 送り方の設定を受け付けなかった分（400）は、ゲームでは起きないので数えない。
+ */
+export function retryStats(records: readonly RunRecord[]): RetryStats {
+  const byKey = new Map<string, RunRecord[]>()
+  for (const r of records) {
+    if (r.status === 400) continue
+    const list = byKey.get(r.key) ?? []
+    list.push(r)
+    byKey.set(r.key, list)
+  }
+  const s: RetryStats = { items: byKey.size, firstOk: 0, laterOk: 0, failed: 0, maxSends: 0 }
+  for (const list of byKey.values()) {
+    const i = list.findIndex((r) => r.ok)
+    const sends = i >= 0 ? i + 1 : list.length
+    s.maxSends = Math.max(s.maxSends, sends)
+    if (i === 0) s.firstOk++
+    else if (i > 0) s.laterOk++
+    else s.failed++
+  }
+  return s
+}
+
 /** 太平洋時間の日付ごとに、送った回数・成功した回数・429 と 5xx の回数 */
 export function usageByDate(records: readonly RunRecord[]): DailyUsage[] {
   const m = new Map<string, DailyUsage>()

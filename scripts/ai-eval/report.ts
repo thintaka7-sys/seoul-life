@@ -4,8 +4,8 @@
 import type { EvalCase, Scenario, TestCases } from './cases.ts'
 import type { EvalModel } from './models.ts'
 import { parseReply, sentenceCount, type AiReply } from './reply.ts'
-import { lastSuccess, usageByDate, type RunRecord } from './records.ts'
-import { isRealCorrection, scoreCorrect, scoreError, type CorrectVerdict, type ErrorVerdict } from './score.ts'
+import { lastSuccess, retryStats, usageByDate, usageByJstHour, type RunRecord } from './records.ts'
+import { applyOverride, isRealCorrection, scoreCorrect, scoreError, type CorrectVerdict, type ErrorVerdict, type ScoreOverride } from './score.ts'
 import type { KnownWords } from './unknownWords.ts'
 
 /** AI Studio の「Rate Limits」の画面で見た数字（開発者が見て、docs/ai-eval/limits.json に書く） */
@@ -13,11 +13,14 @@ export type LimitsNote = Record<string, { rpm?: number | string; rpd?: number | 
 
 export interface ReportInput {
   testCases: TestCases
-  models: Array<{ model: EvalModel; records: RunRecord[] }>
+  /** run：同じモデルを2回目以降に流した記録（runs/<モデル>.run2.jsonl）。1回目は省く */
+  models: Array<{ model: EvalModel; records: RunRecord[]; run?: number }>
   known: (chapter: number) => KnownWords
   limits?: LimitsNote
-  /** 読んだ所見（キーは「モデル|送り先」。例「gemini-3.8-flash|eval_s01#1」、台本全体は「モデル|eval_s01」） */
+  /** 読んだ所見（キーは「モデル|送り先」。例「gemini-3.8-flash|eval_s01#1」、台本全体は「モデル|eval_s01」。2回目は「モデル@2|送り先」） */
   notes: Record<string, string>
+  /** 採点の手直し（docs/ai-eval/scoring-overrides.json） */
+  overrides?: readonly ScoreOverride[]
   temperature: number
   partnerName: (partnerId: string) => string
 }
@@ -34,12 +37,12 @@ export interface ItemResult {
   unknown: string[]
 }
 
-function analyze(input: string, kind: 'correct' | 'error', expected: readonly string[] | undefined, focus: string | undefined, rec: RunRecord | undefined, withGoal: boolean, known: KnownWords): ItemResult {
+function analyze(input: string, kind: 'correct' | 'error', expected: readonly string[] | undefined, focus: string | undefined, rec: RunRecord | undefined, withGoal: boolean, known: KnownWords, overrides: readonly ScoreOverride[]): ItemResult {
   if (rec?.raw === undefined) return { key: '', strict: false, unknown: [] }
   const parsed = parseReply(rec.raw, withGoal)
   if (!parsed.ok) return { key: rec.key, record: rec, strict: false, parseError: parsed.error, unknown: known.unknownIn(rec.raw.replace(/[{}"]/g, ' ')) }
   const reply = parsed.reply
-  const verdict = kind === 'correct' ? scoreCorrect(reply.corrections) : scoreError(input, expected ?? [], focus ?? '', reply.corrections)
+  const verdict = kind === 'correct' ? scoreCorrect(reply.corrections) : applyOverride(scoreError(input, expected ?? [], focus ?? '', reply.corrections), rec.key, reply.corrections, overrides)
   return { key: rec.key, record: rec, reply, strict: parsed.strict, verdict, sentences: sentenceCount(reply.reply_ko), unknown: known.unknownIn(reply.reply_ko) }
 }
 
@@ -125,23 +128,28 @@ function correctionsMd(reply: AiReply | undefined, indent = ''): string[] {
   return out
 }
 
-function caseResult(c: EvalCase, rec: RunRecord | undefined, known: KnownWords): ItemResult {
-  return analyze(c.input, c.kind, c.expected, c.focus, rec, false, known)
+function caseResult(c: EvalCase, rec: RunRecord | undefined, known: KnownWords, overrides: readonly ScoreOverride[]): ItemResult {
+  return analyze(c.input, c.kind, c.expected, c.focus, rec, false, known, overrides)
 }
 
-function scenarioResults(s: Scenario, done: ReadonlyMap<string, RunRecord>, known: KnownWords): Array<{ kind: 'correct' | 'error'; r: ItemResult }> {
-  return s.turns.map((t, i) => ({ kind: t.kind, r: analyze(t.input, t.kind, t.expected, t.focus, done.get(`${s.id}#${i}`), true, known) }))
+function scenarioResults(s: Scenario, done: ReadonlyMap<string, RunRecord>, known: KnownWords, overrides: readonly ScoreOverride[]): Array<{ kind: 'correct' | 'error'; r: ItemResult }> {
+  return s.turns.map((t, i) => ({ kind: t.kind, r: analyze(t.input, t.kind, t.expected, t.focus, done.get(`${s.id}#${i}`), true, known, overrides) }))
 }
 
 export function renderReport(input: ReportInput): string {
   const { testCases: tc, known } = input
   const L: string[] = []
-  const perModel = input.models.map(({ model, records }) => {
+  const overrides = input.overrides ?? []
+  const perModel = input.models.map(({ model: base, records, run }) => {
+    const second = run !== undefined && run > 1
+    // 2回目以降は、名前と所見のキーを分ける（表の行・吹き出しを1回目と並べる）
+    const model: EvalModel = second ? { ...base, label: `${base.label}（${run}回目）` } : base
+    const noteId = second ? `${base.id}@${run}` : base.id
     const done = lastSuccess(records)
-    const cases = tc.cases.map((c) => ({ c, kind: c.kind, r: caseResult(c, done.get(c.id), known(c.scene.chapter)) }))
-    const scen = tc.scenarios.map((s) => ({ s, results: scenarioResults(s, done, known(s.scene.chapter)) }))
+    const cases = tc.cases.map((c) => ({ c, kind: c.kind, r: caseResult(c, done.get(c.id), known(c.scene.chapter), overrides) }))
+    const scen = tc.scenarios.map((s) => ({ s, results: scenarioResults(s, done, known(s.scene.chapter), overrides) }))
     const modes = [...new Set(records.filter((r) => r.ok).map((r) => r.mode))]
-    return { model, records, cases, scen, modes, caseTally: tally(cases), scenTally: tally(scen.flatMap((x) => x.results)) }
+    return { model, idText: base.id, noteId, records, cases, scen, modes, caseTally: tally(cases), scenTally: tally(scen.flatMap((x) => x.results)) }
   })
 
   L.push('# AI会話の評価の結果（Phase 7 区切り0）', '')
@@ -149,6 +157,7 @@ export function renderReport(input: ReportInput): string {
   L.push(`- 送った内容：評価の20文と台本3本、AIへの指示（場面・人物・習った単語と文法）だけ。温度 ${input.temperature}。各文は1回ずつ送った`)
   L.push('- 「部分的に指摘」：間違えた所（focus）は直したが、文全体は教材の元の文と同じではない')
   L.push('- 「形式」：返事の本文をそのまま JSON として読めなかった件数（前後の文を取り除けば読めたものを含む。その数をかっこに書く）')
+  if (overrides.length > 0) L.push(`- 採点の手直し（docs/ai-eval/scoring-overrides.json）：${overrides.map((o) => `${o.key} の「${o.corrected}」は${o.verdict === 'fixed' ? '正しく指摘' : '部分的に指摘'}に数える（${o.reasonJa}）`).join('。')}`)
   L.push('- 「教材にない言葉」：その章までの教材にない語節の数の平均（1回の返事あたり）。字母の先頭5つで比べる粗い目安（scripts/ai-eval/unknownWords.ts）')
   L.push('')
 
@@ -157,7 +166,7 @@ export function renderReport(input: ReportInput): string {
   L.push('|---|---|---|---|---|---|---|---|---|---|---|')
   for (const m of perModel) {
     const t = m.caseTally
-    L.push(`| ${m.model.label}（\`${m.model.id}\`） | ${t.done}/${t.total} | ${t.falseCorrections}/${t.correctTotal} | ${t.fixed}/${t.errorTotal} | ${t.partial} | ${t.wrongFix}・${t.missed} | ${t.formatFail}（${t.extracted}） | ${sec(t.avgMs)}（${sec(t.maxMs)}） | ${t.short}/${t.replies} | ${t.unknownAvg === null ? '—' : t.unknownAvg.toFixed(1)} | ${m.modes.join('、') || '—'} |`)
+    L.push(`| ${m.model.label}（\`${m.idText}\`） | ${t.done}/${t.total} | ${t.falseCorrections}/${t.correctTotal} | ${t.fixed}/${t.errorTotal} | ${t.partial} | ${t.wrongFix}・${t.missed} | ${t.formatFail}（${t.extracted}） | ${sec(t.avgMs)}（${sec(t.maxMs)}） | ${t.short}/${t.replies} | ${t.unknownAvg === null ? '—' : t.unknownAvg.toFixed(1)} | ${m.modes.join('、') || '—'} |`)
   }
   L.push('')
   L.push('## 2. 台本3本の表（往復ごとに数える）', '')
@@ -177,13 +186,34 @@ export function renderReport(input: ReportInput): string {
   L.push('| モデル | 日付（太平洋時間） | 送った回数 | 成功 | 429（上限） | 503 など（混雑） | AI Studio の表示（1分・1日） |')
   L.push('|---|---|---|---|---|---|---|')
   for (const m of perModel) {
-    const lim = input.limits?.[m.model.id]
-    const limText = lim ? `${lim.rpm ?? '?'}回/分・${lim.rpd ?? '?'}回/日${lim.checkedAt ? `（${lim.checkedAt} に確認）` : ''}${lim.noteJa ? ` ${lim.noteJa}` : ''}` : '未確認'
+    const lim = input.limits?.[m.idText]
+    const limText = lim ? `${lim.rpm ?? '?'}回/分・${lim.rpd ?? '?'}回/日${lim.tpm !== undefined ? `・${lim.tpm} トークン/分` : ''}${lim.checkedAt ? `（${lim.checkedAt} に確認）` : ''}` : '未確認'
     const usage = usageByDate(m.records)
     if (usage.length === 0) L.push(`| ${m.model.label} | — | 0 | 0 | 0 | 0 | ${limText} |`)
     for (const u of usage) L.push(`| ${m.model.label} | ${u.ptDate} | ${u.sent} | ${u.ok} | ${u.rateLimited} | ${u.unavailable} | ${limText} |`)
   }
   L.push('', '429 に当たらなかった日は、その日に使えた回数の上限ではなく「使った回数」。503 など（混雑）・時間切れは、間をあけて送り直した（はじめは2回まで、2026-12-17 から5回まで）。送った回数には、失敗した分と、送り方の設定を受け付けなかった分（400）も入る。', '')
+  const lims = Object.entries(input.limits ?? {}).filter(([, v]) => v.noteJa)
+  for (const [id, v] of lims) L.push(`- ${id}：${v.noteJa ?? ''}`)
+  if (lims.length > 0) L.push('')
+
+  L.push('### 3-1. 返事が来るまでに送った回数（ゲームで「1回でつながる」割合の目安）', '')
+  L.push('送り先（1文・1往復）ごとに数える。送り方の設定を受け付けなかった分（400）はゲームでは起きないので除く。', '')
+  L.push('| モデル | 送り先 | 1回目で返事 | 送り直して返事 | 返事なし（止めた） | 1つの送り先に送ったいちばん多い回数 |')
+  L.push('|---|---|---|---|---|---|')
+  for (const m of perModel) {
+    const s = retryStats(m.records)
+    const pct = s.items === 0 ? '—' : `${Math.round((s.firstOk / s.items) * 100)}%`
+    L.push(`| ${m.model.label} | ${s.items} | ${s.firstOk}（${pct}） | ${s.laterOk} | ${s.failed} | ${s.maxSends} |`)
+  }
+  L.push('')
+  L.push('### 3-2. 時間帯ごとの混雑（日本時間・1時間ごと）', '')
+  L.push('| モデル | 時間帯（日本時間） | 送った回数 | 成功 | 503 など（混雑） | 時間切れ | 429 |')
+  L.push('|---|---|---|---|---|---|---|')
+  for (const m of perModel) {
+    for (const u of usageByJstHour(m.records)) L.push(`| ${m.model.label} | ${u.slot} | ${u.sent} | ${u.ok} | ${u.unavailable} | ${u.timeout} | ${u.rateLimited} |`)
+  }
+  L.push('')
 
   L.push('## 4. 20文のすべての返事', '')
   for (const c of tc.cases) {
@@ -203,7 +233,7 @@ export function renderReport(input: ReportInput): string {
           L.push('')
         }
         if (r.unknown.length > 0) L.push(`教材にない言葉（目安）：${r.unknown.join('、')}`, '')
-        const note = input.notes[`${m.model.id}|${c.id}`]
+        const note = input.notes[`${m.noteId}|${c.id}`]
         if (note) L.push(`所見：${note}`, '')
       }
     }
@@ -220,7 +250,7 @@ export function renderReport(input: ReportInput): string {
     for (const m of perModel) {
       const sr = m.scen.find((x) => x.s.id === s.id)
       L.push(`#### ${m.model.label}`, '')
-      const overall = input.notes[`${m.model.id}|${s.id}`]
+      const overall = input.notes[`${m.noteId}|${s.id}`]
       if (overall) L.push(`所見（全体）：${overall}`, '')
       L.push(`> **${who}**：${s.aiFirstLine}`, '>')
       s.turns.forEach((t, i) => {
@@ -239,7 +269,7 @@ export function renderReport(input: ReportInput): string {
         const marks = [verdictJa(r.verdict), sec(r.record.ms), r.reply.goal_reached === undefined ? '' : `goal_reached: ${r.reply.goal_reached}`]
         if (r.unknown.length > 0) marks.push(`教材にない言葉（目安）：${r.unknown.join('、')}`)
         L.push(`> 　〔${marks.filter((x) => x !== '').join('・')}〕`)
-        const note = input.notes[`${m.model.id}|${s.id}#${i}`]
+        const note = input.notes[`${m.noteId}|${s.id}#${i}`]
         if (note) L.push(`> 　〔所見：${cell(note)}〕`)
         L.push('>')
       })

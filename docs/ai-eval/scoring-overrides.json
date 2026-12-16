@@ -1,0 +1,11 @@
+{
+  "_noteJa": "採点の手直し。expected にない直しでも、正しいと認めたものをここで数える（test-cases.json は評価の途中で変えない）。expected に足すかは、最終の報告のあとに教材担当が決める",
+  "overrides": [
+    {
+      "key": "eval_e09",
+      "corrected": "주말에는 운동을 안 해요.",
+      "verdict": "partial",
+      "reasonJa": "正しい韓国語で、間違えた所（안 の位置）も直している。開発者の判断（2026-12-17）"
+    }
+  ]
+}

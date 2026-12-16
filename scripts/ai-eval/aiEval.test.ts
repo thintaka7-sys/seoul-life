@@ -11,9 +11,9 @@ import { buildMaterials, chapterOf, hangulStrings, knownTextsUpTo, type DataFile
 import { pacificDate } from './models.ts'
 import { buildSystemPrompt, parseStyleTable, replySchema, styleFor } from './prompt.ts'
 import { parseReply, sentenceCount } from './reply.ts'
-import { allItems, lastSuccess, parseRecords, pendingItems, usageByDate, type RunRecord } from './records.ts'
+import { allItems, lastSuccess, parseRecords, pendingItems, retryStats, usageByDate, usageByJstHour, type RunRecord } from './records.ts'
 import { renderReport, tally } from './report.ts'
-import { correctedCandidates, scoreCorrect, scoreError } from './score.ts'
+import { applyOverride, correctedCandidates, scoreCorrect, scoreError } from './score.ts'
 import { KnownWords, toJamo, words } from './unknownWords.ts'
 
 const ROOT = join(import.meta.dirname, '..', '..')
@@ -249,5 +249,42 @@ describe('送る形と結果の表', () => {
     expect(md).toContain('### eval_s01')
     const t = tally([{ kind: 'correct', r: { key: 'x', strict: true, unknown: [] } }])
     expect(t.done).toBe(0)
+  })
+})
+
+describe('2回目の評価で足したもの', () => {
+  const rec = (key: string, at: string, ok: boolean, status?: number): RunRecord => ({ key, model: 'm', mode: 'x', at, ptDate: '2026-12-17', ms: 1, ok, ...(status === undefined ? {} : { status }), ...(ok ? { raw: '{}' } : {}) })
+  it('日本時間の1時間ごとに、混雑・時間切れ・429 を数える', () => {
+    const hours = usageByJstHour([rec('a', '2026-12-16T15:10:00Z', false, 503), rec('a', '2026-12-16T15:40:00Z', true), rec('b', '2026-12-16T16:05:00Z', false, 0), rec('b', '2026-12-16T16:06:00Z', false, 429)])
+    expect(hours).toEqual([
+      { slot: '2026-12-17 00時', sent: 2, ok: 1, rateLimited: 0, unavailable: 1, timeout: 0 },
+      { slot: '2026-12-17 01時', sent: 2, ok: 0, rateLimited: 1, unavailable: 0, timeout: 1 },
+    ])
+  })
+  it('返事が来るまでに送った回数を数える（400 は数えない）', () => {
+    const s = retryStats([rec('a', '2026-12-17T00:00:00Z', false, 400), rec('a', '2026-12-17T00:00:01Z', true), rec('b', '2026-12-17T00:00:02Z', false, 503), rec('b', '2026-12-17T00:00:03Z', false, 503), rec('b', '2026-12-17T00:00:04Z', true), rec('c', '2026-12-17T00:00:05Z', false, 0)])
+    expect(s).toEqual({ items: 3, firstOk: 1, laterOk: 1, failed: 1, maxSends: 3 })
+  })
+  it('採点の手直し：認めた直しなら「直し違い」を「部分的に指摘」にする（ほかの文・ほかの直しは変えない）', () => {
+    const o = [{ key: 'eval_e09', corrected: '주말에는 운동을 안 해요.', verdict: 'partial' as const, reasonJa: '' }]
+    const fix = [c('주말에는 안 운동해요.', '주말에는 운동을 안 해요')]
+    expect(applyOverride({ kind: 'wrongFix' }, 'eval_e09', fix, o)).toEqual({ kind: 'partial', candidate: '주말에는 운동을 안 해요', otherChanges: false })
+    expect(applyOverride({ kind: 'wrongFix' }, 'eval_e08', fix, o).kind).toBe('wrongFix')
+    expect(applyOverride({ kind: 'wrongFix' }, 'eval_e09', [c('주말에는 안 운동해요.', '주말에는 운동 해요')], o).kind).toBe('wrongFix')
+  })
+  it('2回目は表に別の行で出し、所見のキーを分ける', () => {
+    const md = renderReport({
+      testCases: tc,
+      models: [
+        { model: { id: 'm', label: 'M', family: 'Flash' }, records: [], run: 1 },
+        { model: { id: 'm', label: 'M', family: 'Flash' }, records: [], run: 2 },
+      ],
+      known: () => new KnownWords([]),
+      notes: {},
+      temperature: 0.4,
+      partnerName: (id) => id,
+    })
+    expect(md).toContain('| M（2回目）（`m`） | 0/20 |')
+    expect(md).toContain('3-2. 時間帯ごとの混雑')
   })
 })

@@ -7,7 +7,9 @@ Phase 7 区切り0 で作った、AI会話の評価の置き場所です。評�
 | `test-cases.json` | 評価用の20文（正しい文10・よくある間違い10）と、場面つきの会話の台本3本。教材担当が確認済みの教材から写した（2026-12-16、`content-inbox/phase7-eval/` から中身を変えずにコミット）。採点のしかたは中の `scoringJa` |
 | `results.md` | 結果（モデルごとの表・すべての返事・台本を吹き出しの形で）。`npm run ai:report` で作り直す。**手で書き換えない** |
 | `runs/<モデル>.jsonl` | 送った記録（1行に1回。送り先・送り方・日時・かかった時間・返事の本文）。続きから流すときに使う。キーは入らない |
-| `notes.json` | 読んだ所見（台本のずれなど）。キーは「モデル\|送り先」（例 `gemini-3.8-flash|eval_s01#1`。台本全体は `gemini-3.8-flash|eval_s01`）。results.md に入る |
+| `runs/<モデル>.run2.jsonl` | 同じモデルをもう1回流した記録（`--run 2`）。結果がぶれないか・時間帯で混雑が変わるかを見る。results.md では「（2回目）」の行になる |
+| `notes.json` | 読んだ所見（台本のずれなど）。キーは「モデル\|送り先」（例 `gemini-3.8-flash|eval_s01#1`。台本全体は `gemini-3.8-flash|eval_s01`。2回目は `gemini-3.5-flash-lite@2|eval_s01#1`）。results.md に入る |
+| `scoring-overrides.json` | 採点の手直し。expected にない直しでも、開発者・教材担当が正しいと認めたものを「部分的に指摘」などに数える（test-cases.json は評価の途中で変えないため、ここに置く） |
 | `limits.json` | AI Studio の「Rate Limits」の画面で見た数字（モデルごとの1分・1日の回数）。results.md の回数の表に入る。なければ「未確認」 |
 
 スクリプトは `scripts/ai-eval/`（単体テストは `aiEval.test.ts`）。
@@ -24,6 +26,7 @@ Phase 7 区切り0 で作った、AI会話の評価の置き場所です。評�
 npm run ai:eval                                   # 4つのモデルに、まだ終わっていない分を送る（続きから）
 npm run ai:eval -- --models gemini-3.8-flash      # モデルを選ぶ（カンマ区切り）
 npm run ai:eval -- --max 5                        # 1モデルあたり送る件数の上限
+npm run ai:eval -- --models gemini-3.5-flash-lite --run 2   # 同じモデルをもう1回（記録は runs/<モデル>.run2.jsonl）
 npm run ai:report                                 # 記録から results.md を作り直す（送らない）
 ```
 

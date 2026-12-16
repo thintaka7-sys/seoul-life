@@ -65,6 +65,31 @@ export function scoreCorrect(corrections: readonly Correction[]): CorrectVerdict
   return real === 0 ? { kind: 'ok', emptyCorrections: empty } : { kind: 'falseCorrection', count: real, emptyCorrections: empty }
 }
 
+/**
+ * 採点の手直し（docs/ai-eval/scoring-overrides.json）。expected にない直しでも、開発者・教材担当が
+ * 正しいと認めたものを「部分的に指摘」などに数える。test-cases.json は評価の途中で変えないため、別のファイルに置く。
+ */
+export interface ScoreOverride {
+  /** 'eval_e09'、台本の往復なら 'eval_s01#1' */
+  key: string
+  /** この直しを返したときに使う（空白・句読点などは整えて比べる） */
+  corrected: string
+  verdict: 'fixed' | 'partial'
+  reasonJa: string
+}
+
+/** 直し違い・見逃しのうち、手直しに当たるものを置きかえる */
+export function applyOverride(verdict: ErrorVerdict, key: string, corrections: readonly Correction[], overrides: readonly ScoreOverride[]): ErrorVerdict {
+  if (verdict.kind === 'fixed' || verdict.kind === 'partial') return verdict
+  for (const o of overrides) {
+    if (o.key !== key) continue
+    const hit = corrections.find((c) => compact(c.corrected) === compact(o.corrected))
+    if (hit === undefined) continue
+    return o.verdict === 'fixed' ? { kind: 'fixed', candidate: hit.corrected } : { kind: 'partial', candidate: hit.corrected, otherChanges: false }
+  }
+  return verdict
+}
+
 export function scoreError(input: string, expected: readonly string[], focus: string, corrections: readonly Correction[]): ErrorVerdict {
   const candidates = correctedCandidates(input, corrections)
   if (candidates.length === 0) return { kind: 'missed' }
