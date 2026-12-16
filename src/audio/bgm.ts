@@ -85,15 +85,21 @@ function play(deck: Deck): void {
     .then(() => {
       deck.starting = false
       deck.pending = false
+      // 返事を待つ間に曲を外した（切り替え・オフ）ときは止める（BUG-015）
+      if (deck.track === null) {
+        deck.el.pause()
+        return
+      }
       // 返事を待つ間に、見えなくなった・読み上げが始まったときは止める（後で続きから流す）
       if (!mayPlay()) {
         deck.el.pause()
-        deck.pending = deck.track !== null
+        deck.pending = true
       }
     })
     .catch(() => {
       deck.starting = false
-      deck.pending = true
+      // 断られたら、次の操作などで流し直す。ただし、曲を外したデッキ（消し終えて止めたので失敗した など）は流し直さない（BUG-015）
+      deck.pending = deck.track !== null
     })
 }
 
@@ -105,6 +111,17 @@ function fadeOut(deck: Deck, sec: number): void {
     deck.el.pause()
     deck.pending = false
   }, sec * 1000 + 100)
+}
+
+/**
+ * もう使わないデッキを手放す：曲を外し、「後で流す」の印を消し、流れている・読み込み中なら sec 秒かけて消して止める（BUG-015）。
+ * 曲を止めるところ（オフ・切り替え・曲の終わりのつなぎ）は、すべてここを通す。
+ * 読み込み中（play() の返事待ち）のデッキも消す：返事が来たときは play() の then で止める
+ */
+function release(deck: Deck, sec: number): void {
+  deck.track = null
+  deck.pending = false
+  if (!deck.el.paused || deck.starting) fadeOut(deck, sec)
 }
 
 /** deck で track を始めから流し、sec 秒かけて大きくする */
@@ -134,9 +151,8 @@ function apply(): void {
   const other = decks[flip(active)]
   const target = enabled ? desired.track : null
   if (target === null || urlOf(target) === null) {
-    if (!current.el.paused) fadeOut(current, SWITCH_FADE_SEC)
-    if (!other.el.paused) fadeOut(other, SWITCH_FADE_SEC)
-    current.track = null
+    release(current, SWITCH_FADE_SEC)
+    release(other, SWITCH_FADE_SEC)
     return
   }
   if (current.track === target && (!current.el.paused || current.pending || current.starting)) {
@@ -144,10 +160,10 @@ function apply(): void {
     if (current.pending) play(current)
     return
   }
-  if (!current.el.paused) fadeOut(current, SWITCH_FADE_SEC)
-  current.track = null
+  const wasSilent = current.el.paused && !current.starting
+  release(current, SWITCH_FADE_SEC)
   active = flip(active)
-  start(other, target, current.el.paused ? 0.3 : SWITCH_FADE_SEC)
+  start(other, target, wasSilent ? 0.3 : SWITCH_FADE_SEC)
 }
 
 /** 全体の大きさを合わせる：マイクで聞いている間は 0、読み上げの間は小さく、それ以外はふつう */
@@ -169,14 +185,16 @@ function tick(): void {
   // 曲の終わりまで流れてしまった（ended）ときも、始めから流し直す
   if (track !== null && entry !== undefined && (current.el.ended || (!current.el.paused && loopDue(current.el.currentTime, entry.duration)))) {
     const other = decks[flip(active)]
-    fadeOut(current, LOOP_CROSSFADE_SEC)
-    current.track = null
+    release(current, LOOP_CROSSFADE_SEC)
     active = flip(active)
     start(other, track, LOOP_CROSSFADE_SEC)
   } else if (track !== null && current.el.paused && !current.pending && !current.starting && ctx !== null && ctx.state === 'running') {
     // こちらが止めたときは track を外すか（曲の切り替え・オフ）、hidden にしている。それ以外で止まっていたら流し直す（断られたら次の操作で）
     play(current)
   }
+  // 安全網（BUG-015）：曲を外したのに流れていて、止める予定もないデッキは、消して止める（どの道筋でも、二重に鳴らさない）
+  const other = decks[flip(active)]
+  if (other.track === null && !other.el.paused && other.stopTimer === null && !other.starting) fadeOut(other, SWITCH_FADE_SEC)
   updateMix()
 }
 
@@ -184,7 +202,11 @@ function tick(): void {
 function onGesture(): void {
   if (decks === null || !mayPlay()) return
   void resumeAudioEngineIfAllowed()
-  for (const deck of decks) if (deck.pending) play(deck)
+  // 流し直すのは、曲を受け持っているデッキだけ（曲を外したデッキの印は消す。BUG-015）
+  for (const deck of decks) {
+    if (deck.pending && deck.track !== null) play(deck)
+    else deck.pending = false
+  }
   if (!primed) {
     primed = true
     const idle = decks[flip(active)]
