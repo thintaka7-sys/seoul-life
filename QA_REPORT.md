@@ -28,6 +28,7 @@
 | 2026-12-11 | Phase 5 再検証（Antigravity） | Edge 158.0.4370.61 ヘッドレス（公開URL、7e411e8・新規プロフィール） | 320px / 375px / 768px / 1280px | 合格（R1〜R5 すべて合格。BUG-011〜013 すべて再検証OK・改善提案2件確認OK・新規不具合なし） |
 | 2026-12-12 | Phase 5 完了（人間が承認。記入：Claude Code） | Edge 158 ヘッドレス（公開URL、7e411e8。Antigravity の再検証）・iPhone Safari（公開URL、7e411e8。人間が確認） | 320px / 375px / 768px / 1280px・iPhone | 承認（Critical・High なし。BUG-011〜013 再検証OK。検証のあとの直しを人間が iPhone で確認。下の「Phase 5 完了の記録」） |
 | 2026-12-15 | Phase 6（Antigravity が検証） | Edge 159.0.4402.55 ヘッドレス（公開URL、aa0565e） | 320px / 375px / 768px / 1280px | 一部要修正（B1〜B10 全件合格・A16 全10章通し 1850/1850 OK・(A) 14/16 合格。Medium 1件〔BUG-015：BGM二重再生〕・Low 2件〔BUG-016・BUG-017：e2eスクリプト〕、Critical/High なし、要実機確認あり） |
+| 2026-12-16 | Phase 6 再検証（Antigravity） | Edge 159.0.4402.55 ヘッドレス（公開URL、3916430・新規プロフィール） | 375px / 768px / 1280px | 合格（R1〜R4 すべて合格。BUG-015〜017 すべて再検証OK・R2 chapters 301/301・phase4 196/196・R4 A16 1934/1934 OK・新規不具合なし） |
 
 ## チェックリスト（Phase 2.6：Antigravity 独立検証）
 検証対象：公開URL（https://thintaka7-sys.github.io/seoul-life/）およびローカルビルド・テスト（`GAME_SPEC.md` 4-0・4-10、12章 Phase 2.6）
@@ -880,6 +881,7 @@
 - **重大度**：Medium
 - **状態**：未対応
 - **状態**：修正済み（再検証待ち）
+- **状態**：再検証OK
 - **再現手順**：
   1. 公開URL（https://thintaka7-sys.github.io/seoul-life/）に対して `node scripts/e2e/chapters.mjs https://thintaka7-sys.github.io/seoul-life/`（A2）を実行する（または自宅のおはなしのアルバムから、別BGMのおはなし `story_008`〔cafe〕を開いて閉じ、続けて `story_010`〔home〕を開く操作を通信遅延のある環境で行う）。
 - **期待する動き**：`story_008`（`bgm_cafe.mp3`）を閉じた後は自宅の曲（`bgm_home.mp3`）のみが再生され、続けて `story_010`（`home`）を開いても `bgm_home.mp3` の1曲だけが再生される。
@@ -901,6 +903,7 @@
 - **重大度**：Low（ゲーム本体ではなく e2e テストスクリプトの不具合）
 - **状態**：未対応
 - **状態**：修正済み（再検証待ち）
+- **状態**：再検証OK
 - **再現手順**：
   1. 公開URLに対して `node scripts/e2e/chapters.mjs https://thintaka7-sys.github.io/seoul-life/`（A2）を実行する。
 - **期待する動き**：「はじめから」押下後におはなしの曲（`audio/bgm_story`）を読み込んだことが `OK` と判定される。
@@ -915,6 +918,7 @@
 - **重大度**：Low（ゲーム本体ではなく e2e テストスクリプトの不具合）
 - **状態**：未対応
 - **状態**：修正済み（再検証待ち）
+- **状態**：再検証OK
 - **再現手順**：
   1. 公開URLに対して `node scripts/e2e/phase4.mjs https://thintaka7-sys.github.io/seoul-life/`（A7）を実行する。
 - **期待する動き**：Service Worker の登録・プリキャッシュ完了後にリロードし、PWA 関連項目（全196件）が合格する。
@@ -933,3 +937,51 @@
 
 ### 8. 止めた項目・場所と理由
 - 途中で止めた項目なし（(A) A1〜A16・(B) B1〜B11 の全項目を完走）。
+
+---
+
+## Phase 6 再検証（2026-12-16、Antigravity）
+
+### 1. 対象・検証環境・判定
+- **対象**：Phase 6 検証後に Claude Code が修正した **BUG-015〜017**（コミット `5d91e46`・`3916430`、公開済み）の再検証（R1〜R4）
+- **日付**：2026-12-16
+- **公開URL**：https://thintaka7-sys.github.io/seoul-life/
+- **公開URLの版**：
+  - 設定画面いちばん下の版の番号：`版 2026-12-16・3916430`（画面写真：`e2e-output/antigravity-phase6-reverify/R0-settings-version-375.png`）
+  - タイトル画面の下の表示：`開発版（Phase 6）`（画面写真：`e2e-output/antigravity-phase6-reverify/R0-title-375.png`）
+  - GitHub `origin/main` 最新コミット：`3916430`（`39164303761c778bf19ac16f144c8d8eb0fc301a`、設定画面の版の番号と一致）
+  - 公開URLソース内の JS / CSS ファイル：`assets/index-yUyPe9H5.js`・`assets/index-BKl-V7tp.css`
+  - 検証完了時の再確認：`origin/main`（`3916430`）・公開URLソース（`assets/index-yUyPe9H5.js`）ともに検証中の変更なし
+- **ブラウザ**：Microsoft Edge 159.0.4402.55（ヘッドレス、`HeadlessChrome/159.0.0.0 Edg/159.0.0.0`、Node.js v24.14.0）。各項目ごとに前回とは別の新しいブラウザプロフィールで起動して実施。
+- **実行方針**：コードは一切変更せず、自作の確認スクリプトは `QA_PHASE6.md` 3章に従い 1項目1本・1操作30秒・1項目10分のタイムアウトで実行。既存の e2e（R4 `playthrough`、R2 `chapters`・`phase4`）は同時に2本流さず1本ずつ単独実行。
+- **画面幅**：375px / 768px / 1280px
+- **判定**：**合格**（R1〜R4 すべて合格。**BUG-015・BUG-016・BUG-017 はいずれも再検証 OK**、新しい不具合なし、止めた項目なし）
+
+### 2. Claude Code の結果の引用（報告より）
+- `typecheck`・`lint`・`build`：エラーなし
+- 単体テスト：72ファイル・1069件、すべて成功（新しい `bgm.test.ts` 10件。直す前のコードでは3件が落ちた）
+- `content:status --strict`：538件すべて確認済み
+- 直す前の build の `chapters` で、前回と同じ二重再生が2件再現し、直したあとは `301/301`
+- 公開URL：`chapters` `301/301`・`phase4` `196/196`・`playthrough --from 9` `556/556`・`howto --commit 3916430` `45/45`
+
+### 3. 再検証結果（R1〜R4）
+画面写真の保存先：`e2e-output/antigravity-phase6-reverify/`
+
+| 項目 | 判定 | 確認内容 | 画面写真 |
+|---|---|---|---|
+| R1 BUG-015：曲の二重再生 | 合格（BUG-015 再検証OK） | ページの全 `<audio>` 要素（`window.__audios` の `!a.paused`・`src`・`currentTime`）を監視し、以下の5系統すべてで二重再生や前の曲の誤再生が発生しないことを確認（コンソール・通信エラー 0件）：<br>・**アルバム高速切替（通常回線・6回連続）**：`all-clear.json` → 自宅 → アルバムで `名物のクロッフル`（`story_008`・`bgm_cafe`）を開いて閉じ、すぐ `ハナさんとコンビニのお菓子`（`story_010`・`bgm_home`）を開いてタップ→閉じる操作を6回連続実施。全6回とも切替・閉鎖後の再生曲は `bgm_home.mp3` の1曲のみ。<br>・**アルバム高速切替（低速回線）**：キャッシュ無効・SW Bypass・低速回線（480kbps・遅延500ms）下で `コンに会う`（`park`）→ `名物のクロッフル`（`cafe`）→ `ハナさんとコンビニのお菓子`（`home`）を連続切替＋タップ。落ち着き後は `bgm_home.mp3` 1曲のみ再生。<br>・**施設の高速出入り**：`自宅 ⇄ カフェ ⇄ 市場` を連続往復し、自宅（`bgm_home.mp3`）・カフェ（`bgm_cafe.mp3`）・市場（`bgm_market.mp3`）それぞれで1曲のみ再生。<br>・**ポジャンマチャ・イベント背景変化**：`ch10-before-pocha.json` から `event_042`（ポジャンマチャ）に入った直後（`bgm_market.mp3` 1曲のみ）、および `ch09-start.json` の `event_033` で背景が `station → subway → downtown` と変化した各時点（`bgm_station.mp3` 1曲のみ）で二重再生なし。<br>・**最初のタップ前の場面切替**：初回ユーザー操作前に `自宅 → マップ → カフェ` と遷移してからカフェで初回実タップを実施。タップ後に `bgm_cafe.mp3` のみが再生され、前の場面の `bgm_home.mp3`・`bgm_map.mp3` は一度も `play()` されないことを確認。 | `R1-01-album-after-6rounds-375.png`, `R1-02-slow-network-album-375.png`, `R1-03-facility-hops-home-375.png`, `R1-04-pocha-scene-375.png`, `R1-05-ch9-bg-subway-375.png`, `R1-05-ch9-bg-downtown-375.png`, `R1-06-pretap-cafe-375.png` |
+| R2 BUG-016・017：e2e（A2・A7） | 合格（BUG-016・017 再検証OK） | 公開URLに対して A2（`chapters.mjs`）と A7（`phase4.mjs`）を1本ずつ単独実行し、いずれも**初回一発合格**（コンソール・通信エラー 0件、流し直しなし。下表参照）。<br>・A2 `chapters.mjs`：`301/301 OK`（214.2秒）。`BGM：はじめからで、おはなしの曲（story）を読み込む`（BUG-016）、`story_010` のアルバム曲、および追加された低速BGM高速切替4件（BUG-015）すべて OK。<br>・A7 `phase4.mjs`：`196/196 OK`（157.9秒）。Service Worker の登録・プリキャッシュ・オフライン起動と自宅背景表示まで含め全件 OK（打ち切りなし）。 | 各 e2e 出力先（`e2e-output/chapters`, `e2e-output/phase4`） |
+| R3 基本の流れと共通チェック | 合格 | 新規プロフィールで `タイトル（「開発版（Phase 6）」） → はじめから → 第1章開始イベント → 自宅 → マップ →（ch04-start 読込後）カフェ → 会話（操作・やめる）→ 自宅 → 単語図鑑（375px / 768px / 1280px）` の基本動線を確認。各画面で横スクロールなし、R1〜R4 を通じてコンソールエラー・警告 0件、通信失敗 0件。 | `R3-01-title-375.png`, `R3-02-fresh-start-event-375.png`, `R3-03-fresh-home-375.png`, `R3-04-fresh-map-375.png`, `R3-05-cafe-375.png`, `R3-06-cafe-conversation-375.png`, `R3-07-dictionary-375.png`, `R3-07-dictionary-768.png`, `R3-07-dictionary-1280.png` |
+| R4 A16（全章通し・両幅） | 合格 | 公開URLに対して `playthrough.mjs --from 1 --width both` を実施し、**`1934/1934 OK`**（1031.0秒 / 約17分11秒、終了コード 0、コンソール・通信エラー 0件、流し直しなし）。第1〜10章・42イベント・両幅すべてで、追加された「BGM が二重に鳴らない（2つの曲が4秒以上いっしょに流れていない。BUG-015）」を含め全件合格。 | `e2e-output/playthrough` |
+
+### 4. R2・R4（既存 e2e 3 本）の実行明細
+| # | コマンド | 判定 | 結果・所要時間 | 流し直し・メモ |
+|---|---|---|---|---|
+| R2 (A2) | `node scripts/e2e/chapters.mjs https://thintaka7-sys.github.io/seoul-life/` | 合格 | `301/301 OK`（214.2秒 / 約3分34秒、終了コード 0）、コンソール・通信エラーなし | なし（途中に「前に出した。1回目」印あり）。BUG-015 再現4件・BUG-016 とも OK |
+| R2 (A7) | `node scripts/e2e/phase4.mjs https://thintaka7-sys.github.io/seoul-life/` | 合格 | `196/196 OK`（157.9秒 / 約2分38秒、終了コード 0）、コンソール・通信エラーなし | なし（途中に「前に出した。1回目」印あり）。BUG-017（PWA・Service Worker 登録〜オフライン復帰）全件 OK |
+| R4 (A16) | `node scripts/e2e/playthrough.mjs https://thintaka7-sys.github.io/seoul-life/ --from 1 --width both` | 合格 | `1934/1934 OK`（1031.0秒 / 約17分11秒、終了コード 0）、コンソール・通信エラーなし | なし（途中に「前に出した。1回目」印あり）。全イベントの BUG-015 二重再生チェックおよび翌日の小テスト復習チェックとも OK |
+
+### 5. 不具合・止めた項目
+- **再検証 OK にした不具合**：`BUG-015`、`BUG-016`、`BUG-017` のすべてに「状態：再検証OK」を追記済み。
+- **新しい不具合（BUG-018〜）**：なし。
+- **止めた項目**：なし（R1〜R4 すべて完走）。
