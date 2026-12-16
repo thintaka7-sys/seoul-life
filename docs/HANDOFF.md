@@ -3,7 +3,7 @@
 新しいチャットの Claude Code が、これを読めば続きから作業できるようにするためのメモです。
 仕様書（GAME_SPEC.md）・CLAUDE.md・docs/CONTENT_FORMAT.md に書いてあることは繰り返しません。
 
-- 最終更新：2026-12-16（**Phase 6 完了**。このとき、長い記録を docs/archive/ に、機能ごとの決まりを docs/DECISIONS.md に、手順を docs/PROCEDURES.md に移して、このファイルを短くした）
+- 最終更新：2026-12-17（**Phase 7 区切り0（評価）を始めた**）。その前：2026-12-16（**Phase 6 完了**。このとき、長い記録を docs/archive/ に、機能ごとの決まりを docs/DECISIONS.md に、手順を docs/PROCEDURES.md に移して、このファイルを短くした）
 - 更新のきまり：Phase が完了したら（人間の承認後）、このファイルを更新してコミットする（CLAUDE.md）。**このファイルには、今の状態・毎回守る決まり・次にやること・先送りの課題だけを書く**。Phase の途中の記録が長くなったら、完了のときに docs/archive/ に移す
 - **新しいチャットで最初に読むところ**：このファイルの全部 → GAME_SPEC.md の冒頭・1章・12章（今の Phase）。ほかは4章の索引から、作業に関わるものだけ読む
 - 文中の「2章「…」」「3章「…」」（移したファイルの中や表の中の古い書き方）は、分ける前の章の番号：2章は docs/DECISIONS.md、3章は docs/PROCEDURES.md、5章・6章は docs/archive/HANDOFF_phase6-complete.md
@@ -15,7 +15,7 @@
 | 項目 | 内容 |
 |---|---|
 | 完了した Phase | Phase 0、1、1.5、2（2026-11-20 承認）、2.5（2026-11-21）、2.6（2026-11-22）、3（2026-11-25 承認）、4（2026-11-30 承認。Antigravity の検証（2026-11-26）は合格・不具合なし。そのあと人間が iPhone で家具の見え方などを確かめ、直した）、**5「第4章〜第10章と街の拡張」（2026-12-12 承認。Antigravity の検証（2026-12-11）は Critical・High なし。BUG-011〜013 を直し、再検証で合格。検証のあとの直しは人間が iPhone で確かめた）**、**6「仕上げ・公開」（2026-12-16 承認。Antigravity の検証（2026-12-15）は Critical・High なし。BUG-015〜017 を直し、再検証（2026-12-16）で合格）** |
-| 今の Phase | **なし。次の Phase（Phase 7「AI会話」など）は未定。人間の指示を待つ**。Phase 6 の中身は docs/archive/PHASE6_PLAN.md と GAME_SPEC 12章、記録は docs/archive/HANDOFF_phase6-complete.md 5章 |
+| 今の Phase | **Phase 7 区切り0（評価）**（2026-12-16 承認）。Gemini API の無料枠の4つのモデル（Flash・Flash-Lite・Gemma 4 の大と中）に、評価の20文と台本3本を送り、結果を docs/ai-eval/results.md に記録する。**ゲームの画面・セーブデータ・教材データは変えない**（docs と scripts だけ）。結果を見て、採用するかを開発者が決める（不合格なら、会話方式の切り替え口だけ残して見送る）。採用なら区切り1 以降で、章の中の「会話をやってみよう」セクションとして作る（方向は下の2章）。Ollama（A）は今回は比べない。Phase 6 の記録は docs/archive/HANDOFF_phase6-complete.md 5章 |
 | 公開URL | https://thintaka7-sys.github.io/seoul-life/ （main に push すると GitHub Actions が検査・ビルド・公開する）。検索サイトには載せない（2章） |
 | 最新のコミット | `git log -1` で確認。Phase 5・6 の主なコミットは docs/archive/HANDOFF_phase6-complete.md の1章・5章 |
 | 画面に出しているバージョン | **タイトル画面の「開発版」の表示は、Phase 6 の完了のときに消した**（開発者の希望。PHASE6_PLAN 3-2・Q7、GAME_SPEC 3-1 A・G。e2e の phase4.mjs が「出ていない」ことを確かめている）。**版の番号は設定の画面のいちばん下**（「版 2026-12-16・3916430」の形。最後のコミットの日付と番号。build のときに `vite.config.ts` が git から入れる（`__BUILD_INFO__`・`src/app/buildInfo.ts`）。手元でコミットしていない変更があると番号に「+」。遊び方の「困ったときは」が、この番号を知らせてもらう案内） |
@@ -36,8 +36,9 @@
 
 ## 2. 次にやること
 
-- **次の Phase は未定。人間の指示を待つ**（Phase 7「AI会話」（GAME_SPEC 12章・docs/AI_CONVERSATION.md）、第2部（第11章〜。Phase 6 のあとに相談する約束）など）。
-- 指示が来たら、CLAUDE.md の「計画 → 承認 → 実装 → 報告」で進める。
+- **Phase 7 区切り0（評価）**：評価の流し方は docs/ai-eval/README.md。Flash の1日の回数が足りずに終わらなかった分は、次の日に `npm run ai:eval` で続きから流し、`npm run ai:report` で results.md を作り直す。AI Studio の「Rate Limits」の数字を開発者にもらったら `docs/ai-eval/limits.json` に書く。開発者が試しの画面（`npm run ai:try`）で話してみて、採用するかを決める。
+- 採用なら、評価のあとの計画で GAME_SPEC と docs/AI_CONVERSATION.md を次の形に書き直す（開発者と教材担当で決めた方向。2026-12-16）：設定のスイッチで使う「機能」ではなく、章の中の「会話をやってみよう」セクション（単語・選ぶ問題のあと。スキップでき、スキップしても損はない）／場面とゴールがある短い会話（長くても6往復くらい。ゴールに着いたら終わる）／AI の返事と直しは1回でまとめて返させ、直しは会話の中に出す（キャラクターが正しい形で聞き返す＋吹き出しの下に「こう言うと自然：〜」。言い直しは任意）／AI の返事にカタカナを付けない（読み上げと日本語訳のボタン）／困ったときのヒントは章の教材から出す（AI の回数を使わない）／空・日本語だけ・長すぎる答えは AI に送らない／回数を使い切ったら日本語で知らせてスキップできる／「話す」と読み上げを使う。
+- 第2部（第11章〜。Phase 6 のあとに相談する約束）は、まだ決まっていない。
 - 先送りの課題（5章）のうち「次の Phase で調べる」としたもの：e2e pwa-update の A。
 
 ---
@@ -120,7 +121,7 @@
 | セーブデータ・設定の形を変える | docs/PROCEDURES.md「セーブデータの移行」 |
 | e2e（ブラウザでの確認） | docs/PROCEDURES.md「ブラウザでの確認」、scripts/e2e/README.md |
 | Antigravity の検証の準備 | QA_GUIDE.md、前回の手順 docs/archive/QA_PHASE6.md、検証用のセーブデータ qa/phase6-saves/（作り方は docs/DECISIONS.md「Phase 6 で決めたこと」の区切り6） |
-| AI会話（Phase 7） | docs/AI_CONVERSATION.md、GAME_SPEC 12章 |
+| AI会話（Phase 7） | docs/AI_CONVERSATION.md、GAME_SPEC 12章、評価の流し方と置き場所 docs/ai-eval/README.md（スクリプトは scripts/ai-eval/。キーは `.env.local` の GEMINI_API_KEY。git に入らない） |
 | 経緯・前の Phase の記録・計画・変更履歴 | docs/archive/（README.md に一覧） |
 
 ---

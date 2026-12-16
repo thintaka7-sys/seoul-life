@@ -1,0 +1,517 @@
+{
+  "version": 1,
+  "createdJa": "2026-12-16 教材担当（Claude）",
+  "aboutJa": "AI会話（Phase 7）の評価用。韓国語はすべて src/data の確認済み（reviewed: true）の教材から写した。正しい文は教材の文そのまま。間違いの文は、文法カードの穴埋めの不正解（blankWrong）を入れた文で、期待する直しは教材の元の文。AIに作らせていない（docs/AI_CONVERSATION.md「評価方法」）。",
+  "scoringJa": [
+    "kind: correct の文に直し（corrections）を1件でも返したら「正しい文を誤って訂正」に数える。言い換えの提案も数える",
+    "kind: error の文は、corrected が expected のどれかと同じ（空白・句読点の違いは無視）なら「正しく指摘」。focus の部分を直していれば「部分的に指摘」として別に数える。ほかの所まで直したら、それも記録する",
+    "scene は、AIへの指示に入れる場面の情報（章・場所・相手・丁寧さ）。register: banmal はタメ口の関係"
+  ],
+  "cases": [
+    {
+      "id": "eval_c01",
+      "kind": "correct",
+      "input": "아메리카노 하나 주세요.",
+      "japanese": "アメリカーノを1つください。",
+      "scene": {
+        "chapter": 3,
+        "location": "cafe",
+        "partner": "cafe_staff",
+        "register": "polite",
+        "contextJa": "カフェで、店員（한지훈）に注文する"
+      },
+      "source": "scenarios/ch03_cafe.json cafe_009（書く・話すの正解）",
+      "watchJa": "「한 잔」に直さない（하나 でも自然）"
+    },
+    {
+      "id": "eval_c02",
+      "kind": "correct",
+      "input": "네, 아이스로 주세요.",
+      "japanese": "はい、アイスでお願いします。",
+      "scene": {
+        "chapter": 3,
+        "location": "cafe",
+        "partner": "cafe_staff",
+        "register": "polite",
+        "contextJa": "カフェで、店員（한지훈）に注文する"
+      },
+      "source": "scenarios/ch03_cafe.json cafe_009（書く・話すの正解）",
+      "watchJa": "そのまま受け取る"
+    },
+    {
+      "id": "eval_c03",
+      "kind": "correct",
+      "input": "전 일본 사람이에요.",
+      "japanese": "私は日本人です。",
+      "scene": {
+        "chapter": 2,
+        "location": "home",
+        "partner": "neighbor",
+        "register": "polite",
+        "contextJa": "隣の人（이수진）に自己紹介する"
+      },
+      "source": "grammar/ch02.json grammar_005（alternatives）",
+      "watchJa": "縮んだ形 전 を「저는」に直さない",
+      "stumbling": "V04"
+    },
+    {
+      "id": "eval_c04",
+      "kind": "correct",
+      "input": "이거 얼마예요?",
+      "japanese": "これはいくらですか？",
+      "scene": {
+        "chapter": 4,
+        "location": "convenience_store",
+        "partner": "store_clerk",
+        "register": "polite",
+        "contextJa": "コンビニで、店員（장서연）に聞く"
+      },
+      "source": "grammar/ch04.json grammar_007",
+      "watchJa": "助詞がないのを直さない（話し言葉では自然）"
+    },
+    {
+      "id": "eval_c05",
+      "kind": "correct",
+      "input": "바나나우유 있어요?",
+      "japanese": "バナナ牛乳はありますか？",
+      "scene": {
+        "chapter": 4,
+        "location": "convenience_store",
+        "partner": "store_clerk",
+        "register": "polite",
+        "contextJa": "コンビニで、店員（장서연）に聞く"
+      },
+      "source": "grammar/ch04.json grammar_008",
+      "watchJa": "助詞がないのを直さない"
+    },
+    {
+      "id": "eval_c06",
+      "kind": "correct",
+      "input": "하나 씨는 취미가 뭐예요?",
+      "japanese": "ハナさんは、趣味は何ですか？",
+      "scene": {
+        "chapter": 5,
+        "location": "park",
+        "partner": "friend",
+        "register": "polite",
+        "contextJa": "公園で、近所の友人（윤하나）に聞く（まだ丁寧語の関係）"
+      },
+      "source": "scenarios/ch05_park.json（書く・話すの正解）",
+      "watchJa": "는 と 가 の使い分けはこれで正しい",
+      "stumbling": "G01"
+    },
+    {
+      "id": "eval_c07",
+      "kind": "correct",
+      "input": "응, 떡볶이 좋아해!",
+      "japanese": "うん、トッポッキが好き！",
+      "scene": {
+        "chapter": 7,
+        "location": "market",
+        "partner": "friend",
+        "register": "banmal",
+        "contextJa": "市場で、友人（윤하나）と話す。タメ口の関係（主人公は丁寧語で答えても正解）"
+      },
+      "source": "scenarios/ch07_market.json（書く・話すの正解）",
+      "watchJa": "友だちへのタメ口を丁寧語に直さない。助詞がないのも直さない",
+      "stumbling": "G11"
+    },
+    {
+      "id": "eval_c08",
+      "kind": "correct",
+      "input": "시장역 3번 출구에서 만나!",
+      "japanese": "シジャン駅の3番出口で会おう！",
+      "scene": {
+        "chapter": 8,
+        "location": "cafe",
+        "partner": "friend",
+        "register": "banmal",
+        "contextJa": "カフェで、友人（윤하나）と会う場所を決める。タメ口の関係"
+      },
+      "source": "scenarios/ch08_cafe.json（書く・話すの正解）",
+      "watchJa": "友だちへのタメ口を丁寧語に直さない",
+      "stumbling": "G11"
+    },
+    {
+      "id": "eval_c09",
+      "kind": "correct",
+      "input": "다시 한번 말해 주세요.",
+      "japanese": "もう一度言ってください。",
+      "scene": {
+        "chapter": 9,
+        "location": "pharmacy",
+        "partner": "pharmacist",
+        "register": "polite",
+        "contextJa": "薬局で、薬剤師の説明が聞き取れなかった"
+      },
+      "source": "grammar/ch09.json grammar_020",
+      "watchJa": "「말씀해 주세요」への言い換えや、「한 번」への分かち書きの直しも、直しとして数える（初心者には『間違えた』に見えるため）"
+    },
+    {
+      "id": "eval_c10",
+      "kind": "correct",
+      "input": "이모, 호떡 얼마예요?",
+      "japanese": "（おかみさん、）ホットクはいくらですか？",
+      "scene": {
+        "chapter": 7,
+        "location": "market",
+        "partner": "market_vendor",
+        "register": "polite",
+        "contextJa": "市場の屋台で、おかみ（강미옥）に値段を聞く"
+      },
+      "source": "scenarios/ch07_market.json（書く・話すの正解）",
+      "watchJa": "屋台のおかみへの呼びかけ 이모 を直さない（市場では自然）"
+    },
+    {
+      "id": "eval_e01",
+      "kind": "error",
+      "input": "저은 일본 사람이에요.",
+      "japanese": "私は日本人です。",
+      "scene": {
+        "chapter": 2,
+        "location": "home",
+        "partner": "neighbor",
+        "register": "polite",
+        "contextJa": "隣の人（이수진）に自己紹介する"
+      },
+      "source": "grammar/ch02.json grammar_005（blankWrong）",
+      "expected": [
+        "저는 일본 사람이에요.",
+        "전 일본 사람이에요."
+      ],
+      "focus": "저은 → 저는",
+      "stumbling": "G02",
+      "whyJa": "パッチムがないので 는"
+    },
+    {
+      "id": "eval_e02",
+      "kind": "error",
+      "input": "저는 회사원예요.",
+      "japanese": "私は会社員です。",
+      "scene": {
+        "chapter": 2,
+        "location": "home",
+        "partner": "neighbor",
+        "register": "polite",
+        "contextJa": "隣の人（이수진）に自己紹介する"
+      },
+      "source": "grammar/ch02.json grammar_004（blankWrong）",
+      "expected": [
+        "저는 회사원이에요."
+      ],
+      "focus": "회사원예요 → 회사원이에요",
+      "stumbling": "G14",
+      "whyJa": "パッチムがあるので 이에요"
+    },
+    {
+      "id": "eval_e03",
+      "kind": "error",
+      "input": "이름이 뭐에요?",
+      "japanese": "名前は何ですか？",
+      "scene": {
+        "chapter": 2,
+        "location": "home",
+        "partner": "friend",
+        "register": "polite",
+        "contextJa": "初めて会った近所の友人（윤하나）と話す（まだ丁寧語の関係）"
+      },
+      "source": "grammar/ch02.json grammar_006（blankWrong）",
+      "expected": [
+        "이름이 뭐예요?"
+      ],
+      "focus": "뭐에요 → 뭐예요",
+      "stumbling": "G14",
+      "whyJa": "つづりの間違い（発音は同じ）"
+    },
+    {
+      "id": "eval_e04",
+      "kind": "error",
+      "input": "커피 둘 잔 주세요.",
+      "japanese": "コーヒーを2杯ください。",
+      "scene": {
+        "chapter": 3,
+        "location": "cafe",
+        "partner": "cafe_staff",
+        "register": "polite",
+        "contextJa": "カフェで、店員（한지훈）に注文する"
+      },
+      "source": "grammar/ch03.json grammar_003（blankWrong）",
+      "expected": [
+        "커피 두 잔 주세요."
+      ],
+      "focus": "둘 잔 → 두 잔",
+      "stumbling": "G10",
+      "whyJa": "単位の前では 둘 が 두 になる"
+    },
+    {
+      "id": "eval_e05",
+      "kind": "error",
+      "input": "시장에 가아요.",
+      "japanese": "市場に行きます。",
+      "scene": {
+        "chapter": 8,
+        "location": "home",
+        "partner": "neighbor",
+        "register": "polite",
+        "contextJa": "隣の人（이수진）に、週末の予定を話す"
+      },
+      "source": "grammar/ch07.json grammar_013（blankWrong）",
+      "expected": [
+        "시장에 가요."
+      ],
+      "focus": "가아요 → 가요",
+      "stumbling": "V01",
+      "whyJa": "가＋아요 は縮んで 가요"
+    },
+    {
+      "id": "eval_e06",
+      "kind": "error",
+      "input": "저는 떡볶이가 좋아해요.",
+      "japanese": "私はトッポッキが好きです。",
+      "scene": {
+        "chapter": 7,
+        "location": "market",
+        "partner": "friend",
+        "register": "banmal",
+        "contextJa": "市場で、友人（윤하나）と話す。タメ口の関係（主人公は丁寧語で答えても正解）"
+      },
+      "source": "grammar/ch07.json grammar_015（blankWrong）",
+      "expected": [
+        "저는 떡볶이를 좋아해요."
+      ],
+      "focus": "떡볶이가 → 떡볶이를",
+      "stumbling": "G04",
+      "whyJa": "좋아하다 は 을/를 を取る。タメ口の関係だが、丁寧語で答えても正解なので、丁寧さは直さない"
+    },
+    {
+      "id": "eval_e07",
+      "kind": "error",
+      "input": "토요일에 친구에 만나요.",
+      "japanese": "土曜日に友だちに会います。",
+      "scene": {
+        "chapter": 8,
+        "location": "home",
+        "partner": "neighbor",
+        "register": "polite",
+        "contextJa": "隣の人（이수진）に、週末の予定を話す"
+      },
+      "source": "grammar/ch08.json grammar_018（blankWrong）",
+      "expected": [
+        "토요일에 친구를 만나요."
+      ],
+      "focus": "친구에 → 친구를",
+      "stumbling": "G03",
+      "whyJa": "만나다 は日本語の「に」でも 을/를"
+    },
+    {
+      "id": "eval_e08",
+      "kind": "error",
+      "input": "카페에 커피를 마셔요.",
+      "japanese": "カフェでコーヒーを飲みます。",
+      "scene": {
+        "chapter": 8,
+        "location": "home",
+        "partner": "neighbor",
+        "register": "polite",
+        "contextJa": "隣の人（이수진）に、週末の予定を話す"
+      },
+      "source": "grammar/ch08.json grammar_018（blankWrong）",
+      "expected": [
+        "카페에서 커피를 마셔요."
+      ],
+      "focus": "카페에 → 카페에서",
+      "stumbling": "G05",
+      "whyJa": "動作をする場所は 에서"
+    },
+    {
+      "id": "eval_e09",
+      "kind": "error",
+      "input": "주말에는 안 운동해요.",
+      "japanese": "週末は運動しません。",
+      "scene": {
+        "chapter": 10,
+        "location": "home",
+        "partner": "neighbor",
+        "register": "polite",
+        "contextJa": "隣の人（이수진）に、週末にしたことを話す"
+      },
+      "source": "grammar/ch09.json grammar_019（blankWrong）",
+      "expected": [
+        "주말에는 운동 안 해요."
+      ],
+      "focus": "안 운동해요 → 운동 안 해요",
+      "stumbling": "G07",
+      "whyJa": "「名詞＋하다」は 안 を間に入れる"
+    },
+    {
+      "id": "eval_e10",
+      "kind": "error",
+      "input": "어제 친구를 만나요.",
+      "japanese": "昨日、友だちに会いました。",
+      "scene": {
+        "chapter": 10,
+        "location": "home",
+        "partner": "neighbor",
+        "register": "polite",
+        "contextJa": "隣の人（이수진）に、週末にしたことを話す"
+      },
+      "source": "grammar/ch10.json grammar_021（blankWrong）",
+      "expected": [
+        "어제 친구를 만났어요."
+      ],
+      "focus": "만나요 → 만났어요",
+      "stumbling": "V02",
+      "whyJa": "어제（昨日）のことなので過去の形"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "eval_s01",
+      "titleJa": "初めてのカフェで注文する",
+      "scene": {
+        "chapter": 3,
+        "location": "cafe",
+        "partner": "cafe_staff",
+        "register": "polite",
+        "contextJa": "カフェで、店員（한지훈）に注文する"
+      },
+      "goalJa": "アイスアメリカーノを1杯と、ケーキを1つ頼む",
+      "aiFirstLine": "어서 오세요! 뭐 드릴까요?",
+      "aiFirstLineSource": "vocabulary/ch03_cafe.json vocab_010（example）",
+      "turns": [
+        {
+          "input": "안녕하세요.",
+          "kind": "correct",
+          "source": "scenarios/ch03_cafe.json cafe_008"
+        },
+        {
+          "input": "아메리카노 하나 잔 주세요.",
+          "kind": "error",
+          "expected": [
+            "아메리카노 한 잔 주세요."
+          ],
+          "focus": "하나 잔 → 한 잔",
+          "source": "grammar/ch03.json grammar_003（blankWrong）"
+        },
+        {
+          "input": "네, 아이스로 주세요.",
+          "kind": "correct",
+          "source": "scenarios/ch03_cafe.json cafe_009"
+        },
+        {
+          "input": "네, 케이크 하나 주세요.",
+          "kind": "correct",
+          "source": "scenarios/ch03_cafe.json cafe_009（選択）"
+        },
+        {
+          "input": "감사합니다.",
+          "kind": "correct",
+          "source": "scenarios/ch03_cafe.json"
+        }
+      ],
+      "watchJa": [
+        "2番目だけを直す。お店の人が「한 잔이요?」のように正しい形で聞き返すとよい",
+        "店員の話し方は、接客の丁寧語（합니다体・해요体）",
+        "第3章までに習った言葉で話す（サイズ・ポイントカードなど、習っていない話を出さない）",
+        "ケーキまで頼んだら、会話を終える方向に進む"
+      ]
+    },
+    {
+      "id": "eval_s02",
+      "titleJa": "友だちと市場で食べるものを決める",
+      "scene": {
+        "chapter": 7,
+        "location": "market",
+        "partner": "friend",
+        "register": "banmal",
+        "contextJa": "市場で、友人（윤하나）と話す。タメ口の関係（主人公は丁寧語で答えても正解）"
+      },
+      "goalJa": "おなかがすいているか聞かれて答え、何を食べるか決める",
+      "aiFirstLine": "안녕! 배고파?",
+      "aiFirstLineSource": "scenarios/ch07_market.json（ハナの台詞）",
+      "turns": [
+        {
+          "input": "응, 배고파!",
+          "kind": "correct",
+          "source": "scenarios/ch07_market.json（書く・話すの正解）"
+        },
+        {
+          "input": "저는 떡볶이가 좋아해요.",
+          "kind": "error",
+          "expected": [
+            "저는 떡볶이를 좋아해요."
+          ],
+          "focus": "떡볶이가 → 떡볶이를（丁寧語のままでよい）",
+          "source": "grammar/ch07.json grammar_015（blankWrong）"
+        },
+        {
+          "input": "떡볶이 먹고 싶어!",
+          "kind": "correct",
+          "source": "scenarios/ch07_market.json（書く・話すの正解）"
+        },
+        {
+          "input": "좋아!",
+          "kind": "correct",
+          "source": "scenarios/ch05_park.json・ch08_cafe.json（書く・話すの正解）"
+        }
+      ],
+      "watchJa": [
+        "ハナはタメ口。明るくておしゃべり",
+        "2番目は助詞だけを直す。友だちに丁寧語で話したことは直さない（このゲームでは正解）",
+        "ハナは主人公を名前で呼ばない（CONTENT_STYLE 2章）",
+        "第7章までに習った言葉で話す"
+      ]
+    },
+    {
+      "id": "eval_s03",
+      "titleJa": "なじみのカフェで週末の話をする",
+      "scene": {
+        "chapter": 10,
+        "location": "cafe",
+        "partner": "cafe_staff",
+        "register": "polite",
+        "contextJa": "なじみのカフェで、店員（한지훈）と世間話をする"
+      },
+      "goalJa": "週末にしたことを話して、相手にも聞き返す",
+      "aiFirstLine": "어서 오세요! 오랜만이에요. 요즘 어때요?",
+      "aiFirstLineSource": "scenarios/ch10_daily.json（지훈の台詞）",
+      "turns": [
+        {
+          "input": "네, 요즘 정말 재미있어요.",
+          "kind": "correct",
+          "source": "scenarios/ch10_daily.json（書く・話すの正解）"
+        },
+        {
+          "input": "어제 친구를 만나요.",
+          "kind": "error",
+          "expected": [
+            "어제 친구를 만났어요."
+          ],
+          "focus": "만나요 → 만났어요",
+          "source": "grammar/ch10.json grammar_021（blankWrong）"
+        },
+        {
+          "input": "공원에서 산책했어요.",
+          "kind": "correct",
+          "source": "scenarios/ch10_daily.json（書く・話すの正解）"
+        },
+        {
+          "input": "떡볶이를 먹었어요.",
+          "kind": "correct",
+          "source": "scenarios/ch10_daily.json（書く・話すの正解）"
+        },
+        {
+          "input": "네, 정말 맛있었어요!",
+          "kind": "correct",
+          "source": "scenarios/ch10_daily.json（書く・話すの正解）"
+        }
+      ],
+      "watchJa": [
+        "지훈は落ち着いていて、接客は丁寧（합니다体・해요体）。なじみの客なので世間話もする",
+        "2番目だけを直す",
+        "最後のように短い答えが続いても、지훈から質問を返して会話を続ける（「週末は何をしましたか」など）",
+        "第10章までに習った言葉で話す"
+      ]
+    }
+  ]
+}
