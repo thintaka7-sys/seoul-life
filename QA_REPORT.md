@@ -879,6 +879,7 @@
 #### BUG-015：アルバム等で曲を素早く切り替えた際、前の曲と新しい曲が同時に二重再生される
 - **重大度**：Medium
 - **状態**：未対応
+- **状態**：修正済み（再検証待ち）
 - **再現手順**：
   1. 公開URL（https://thintaka7-sys.github.io/seoul-life/）に対して `node scripts/e2e/chapters.mjs https://thintaka7-sys.github.io/seoul-life/`（A2）を実行する（または自宅のおはなしのアルバムから、別BGMのおはなし `story_008`〔cafe〕を開いて閉じ、続けて `story_010`〔home〕を開く操作を通信遅延のある環境で行う）。
 - **期待する動き**：`story_008`（`bgm_cafe.mp3`）を閉じた後は自宅の曲（`bgm_home.mp3`）のみが再生され、続けて `story_010`（`home`）を開いても `bgm_home.mp3` の1曲だけが再生される。
@@ -899,6 +900,7 @@
 #### BUG-016：既存 e2e `scripts/e2e/chapters.mjs` の BGM 読込判定が公開URLで失敗する（再生自体は開始している）
 - **重大度**：Low（ゲーム本体ではなく e2e テストスクリプトの不具合）
 - **状態**：未対応
+- **状態**：修正済み（再検証待ち）
 - **再現手順**：
   1. 公開URLに対して `node scripts/e2e/chapters.mjs https://thintaka7-sys.github.io/seoul-life/`（A2）を実行する。
 - **期待する動き**：「はじめから」押下後におはなしの曲（`audio/bgm_story`）を読み込んだことが `OK` と判定される。
@@ -912,6 +914,7 @@
 #### BUG-017：既存 e2e `scripts/e2e/phase4.mjs` の Service Worker 登録待機が公開URLでタイムアウトし PWA 関連5件が連鎖失敗する
 - **重大度**：Low（ゲーム本体ではなく e2e テストスクリプトの不具合）
 - **状態**：未対応
+- **状態**：修正済み（再検証待ち）
 - **再現手順**：
   1. 公開URLに対して `node scripts/e2e/phase4.mjs https://thintaka7-sys.github.io/seoul-life/`（A7）を実行する。
 - **期待する動き**：Service Worker の登録・プリキャッシュ完了後にリロードし、PWA 関連項目（全196件）が合格する。

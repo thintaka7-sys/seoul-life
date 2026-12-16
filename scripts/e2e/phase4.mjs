@@ -624,7 +624,35 @@ await send('Page.addScriptToEvaluateOnNewDocument', {
     }
   })()`,
 })
-await evaluate(`(async () => { for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); for (const k of await caches.keys()) await caches.delete(k); return true })()`)
+// Service Worker の待ち（BUG-017）：公開URLでは、初めの先読み（ゲーム全体の保存）に60秒より長くかかることがある。
+// ページの中で始めて、状態を見ながら最大180秒待つ。打ち切ったときは、そのときの状態（installing・waiting・active、保存した数）を出す
+const SW_WAIT_MS = 180_000
+const swState = () =>
+  evaluate(`(async () => {
+    const r = await navigator.serviceWorker.getRegistration()
+    let entries = 0
+    for (const k of await caches.keys()) entries += (await (await caches.open(k)).keys()).length
+    return { installing: r?.installing?.state ?? null, waiting: r?.waiting?.state ?? null, active: r?.active?.state ?? null, controller: navigator.serviceWorker.controller !== null, caches: (await caches.keys()).length, entries }
+  })()`)
+async function waitSw(label, done) {
+  const t0 = Date.now()
+  let state = null
+  while (Date.now() - t0 < SW_WAIT_MS) {
+    state = await swState().catch((e) => String(e).slice(0, 120))
+    if (typeof state === 'object' && done(state)) return true
+    await sleep(1000)
+  }
+  console.log(`（${label}：${SW_WAIT_MS / 1000}秒待っても終わらない。状態：${JSON.stringify(state)}）`)
+  return false
+}
+// 前の Service Worker と保存を消す（ページの中で始めて、終わるのを待つ）
+await evaluate(`window.__swCleanup = 'running'; (async () => { for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); for (const k of await caches.keys()) await caches.delete(k) })().then(() => { window.__swCleanup = 'done' }, (e) => { window.__swCleanup = 'error: ' + e }); true`)
+{
+  const t0 = Date.now()
+  let s = null
+  while (Date.now() - t0 < SW_WAIT_MS && (s = await evaluate(`window.__swCleanup`)) === 'running') await sleep(1000)
+  if (s !== 'done') console.log(`（前の Service Worker と保存を消す：終わらない。${s}・状態：${JSON.stringify(await swState().catch((e) => String(e)))}）`)
+}
 await reload()
 await sleep(4000)
 const firstTitle = await evaluate(`(async () => ({ controller: !!navigator.serviceWorker.controller, reg: !!(await navigator.serviceWorker.getRegistration()), called: window.__swRegister ?? null, caches: (await caches.keys()).length }))()`)
@@ -636,7 +664,8 @@ for (let i = 0; i < 80 && firstCall === null; i++) {
   firstCall = await evaluate(`window.__swRegister ?? null`)
 }
 check('PWA：初めて開いたとき、「つづきから」の自宅の絵が読み込み終わってから、ゲーム全体の保存を始める', firstCall !== null && !firstCall.onTitle && firstCall.home && firstCall.imagesDone && firstCall.loaded, JSON.stringify(firstCall))
-await evaluate(`Promise.race([navigator.serviceWorker.ready.then(() => true), new Promise((r) => setTimeout(() => r(false), 60000))])`)
+// 先読みを終えて働き始める（active が activated）まで待つ
+await waitSw('Service Worker の先読み', (s) => s.active === 'activated')
 await reload()
 let againCall = null
 for (let i = 0; i < 40 && againCall === null; i++) {

@@ -249,6 +249,26 @@ const savePointAt = (id, step) => SAVE_POINTS.find((p) => p.at?.event === id && 
 // 読み込んだ音のファイルは performance の resource の記録で確かめる。記録はふつう 250 件までで、第1章から通すと途中であふれて、
 // あとから読み込んだ音（BGM・効果音）が記録に残らなくなるので、多めにしておく
 await send('Page.addScriptToEvaluateOnNewDocument', { source: 'performance.setResourceTimingBufferSize(100000)' })
+// BGM が二重に鳴っていないか（BUG-015）：BGM の audio 要素を記録し、0.5秒ごとに、流れている曲が2つ以上のままで4秒たったら記録する。
+// 曲の切り替え（1.2秒）・曲の終わりのつなぎ（2.5秒）で重ねている間は数えない。イベントを終えるたびに確かめる（施設の出入り・場面の切り替え・ポジャンマチャも含む）
+await send('Page.addScriptToEvaluateOnNewDocument', {
+  source: `(() => {
+    window.__audios = new Set()
+    window.__doubleBgm = []
+    const play = HTMLMediaElement.prototype.play
+    HTMLMediaElement.prototype.play = function () { window.__audios.add(this); return play.call(this) }
+    let since = 0
+    setInterval(() => {
+      const p = [...window.__audios].filter((a) => !a.paused)
+      if (p.length < 2) { since = 0; return }
+      if (since === 0) since = Date.now()
+      else if (Date.now() - since >= 4000) {
+        window.__doubleBgm.push(p.map((a) => a.src.split('/').pop().split('?')[0]).join(' + ') + '（' + (document.querySelector('h1, .step-heading')?.textContent.trim().slice(0, 20) ?? '') + '）')
+        since = Date.now()
+      }
+    }, 500)
+  })()`,
+})
 if (IOS) {
   await send('Page.addScriptToEvaluateOnNewDocument', {
     source: `(() => {
@@ -962,6 +982,8 @@ async function playEvent(ev, W) {
     idle = 0
   }
   await checkToastLayout(ev, P, W)
+  const doubles = await evaluate(`(window.__doubleBgm ?? []).splice(0)`)
+  check(`${P}：BGM が二重に鳴らない（2つの曲が4秒以上いっしょに流れていない。前のイベントのあとの施設の出入りも含む。BUG-015）`, doubles.length === 0, doubles.join('、'))
   const after = await saved()
   const nextAuto = after.progress.activeEvent !== null && eventsById.get(after.progress.activeEvent.id)?.start === 'auto'
   check(`${P}：終えたイベントとして記録し、施設の画面に戻る（次が自動で始まるイベントなら、それが始まる）`, after.progress.completedEvents.includes(ev.id) && (nextAuto || (after.progress.activeEvent === null && (await evaluate(atLocationScreen)))), JSON.stringify(after.progress.activeEvent))

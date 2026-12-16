@@ -601,17 +601,23 @@ await send('Page.addScriptToEvaluateOnNewDocument', {
   })()`,
 })
 await viewport(375, 760, true)
+// 曲を頼んだ記録（Network.requestWillBeSent）。読み込みの記録（performance）は曲を受け取り終えてから付くので、
+// 通信の遅い公開URLでは、頼んだことでも認める（playthrough と同じ。BUG-016）
+const requested = new Set()
+b.onEvent((m) => {
+  if (m.method === 'Network.requestWillBeSent') requested.add(m.params.request.url)
+})
 await freshStart()
+requested.clear()
 const clickByMouse = async (text) => {
   const pt = await evaluate(`(() => { const b = [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === ${JSON.stringify(text)}); const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 } })()`)
   await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: pt.x, y: pt.y, button: 'left', clickCount: 1 })
   await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: pt.x, y: pt.y, button: 'left', clickCount: 1 })
   await sleep(1500)
 }
-const loaded = (name) => evaluate(`performance.getEntriesByType('resource').some((e) => e.name.includes(${JSON.stringify(name)}))`)
-check('BGM：操作の前は曲を読み込まない', !(await loaded('audio/bgm_')))
+const loaded = async (name) => [...requested].some((u) => u.includes(name)) || (await evaluate(`performance.getEntriesByType('resource').some((e) => e.name.includes(${JSON.stringify(name)}))`))
+check('BGM：操作の前は曲を読み込まない（頼みもしない）', !(await loaded('audio/bgm_')), [...requested].filter((u) => u.includes('bgm_')).join(' '))
 await clickByMouse('はじめから')
-// 読み込みの記録は曲を受け取り終えてから付くので、通信の遅い公開URLでは少し待つ（Phase 6 区切り6。1.5秒では間に合わないことがあった）
 for (let i = 0; i < 40 && !(await loaded('audio/bgm_story')); i++) await sleep(250)
 check('BGM：はじめからで、おはなしの曲（story）を読み込む', await loaded('audio/bgm_story'))
 
@@ -702,6 +708,40 @@ await shot('375-06-settings')
     await click('閉じる')
     check(`アルバムの曲：「${title}」を閉じると、自宅の曲に戻る`, await waitPlaying('home'), JSON.stringify(await audioState()))
   }
+  // 曲の読み込みが遅いときに素早く切り替えても、鳴るのは1曲だけ（BUG-015。公開URLで、カフェの曲と自宅の曲が二重に鳴った）。
+  // 曲の通信だけを 2.5秒遅らせ、おはなしを開いてすぐ閉じ、すぐ次のおはなしを開く。そのあと操作（pointerdown）をして、前の曲が流れ出さないことも確かめる
+  await send('Network.setCacheDisabled', { cacheDisabled: true })
+  await send('Fetch.enable', { patterns: [{ urlPattern: '*audio/bgm_*', requestStage: 'Request' }] })
+  let slowAudio = true
+  b.onEvent((m) => {
+    if (m.method !== 'Fetch.requestPaused') return
+    const go = () => send('Fetch.continueRequest', { requestId: m.params.requestId }).catch(() => undefined)
+    if (slowAudio) setTimeout(go, 2500)
+    else go()
+  })
+  const stillOnly = async (track) => {
+    await evaluate(`window.dispatchEvent(new Event('pointerdown'))`)
+    await sleep(2500)
+    return onlyPlaying(track)
+  }
+  for (const [from, to] of [
+    ['story_008', 'story_010'],
+    ['story_016', 'story_008'],
+  ]) {
+    const titleOf = (id) => storyFiles.find((s) => s.id === id).titleJa
+    const trackOf = (id) => replays.find(([r]) => r === id)[1]
+    await click(titleOf(from))
+    await click('閉じる')
+    await click(titleOf(to))
+    const ok = (await waitPlaying(trackOf(to))) && (await stillOnly(trackOf(to)))
+    check(`曲の読み込みが遅いとき：「${titleOf(from)}」を開いてすぐ閉じ、すぐ「${titleOf(to)}」を開いても、${trackOf(to)} の曲だけ（BUG-015）`, ok, JSON.stringify(await audioState()))
+    await click('閉じる')
+    const back = (await waitPlaying('home')) && (await stillOnly('home'))
+    check(`曲の読み込みが遅いとき：「${titleOf(to)}」を閉じると、自宅の曲だけ（BUG-015）`, back, JSON.stringify(await audioState()))
+  }
+  slowAudio = false
+  await send('Fetch.disable')
+  await send('Network.setCacheDisabled', { cacheDisabled: false })
   // 本屋の曲と、絵本コーナーで読み返すときの絵本の曲（GAME_SPEC 4-7・10-4）
   await click('戻る')
   await click('外に出る（マップへ）')
