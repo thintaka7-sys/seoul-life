@@ -22,6 +22,9 @@ const DATA_DIR = join(ROOT, 'src', 'data')
 const EVAL_DIR = join(ROOT, 'docs', 'ai-eval')
 const RUNS_DIR = join(EVAL_DIR, 'runs')
 
+/** 混雑（5xx）・時間切れのときに、同じ文を送り直す回数 */
+const MAX_RETRIES = 5
+
 const write = (text: string) => process.stdout.write(Buffer.from(`${text}\n`, 'utf8'))
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
@@ -146,10 +149,10 @@ async function runModel(modelId: string, apiKey: string, max: number, interval: 
         continue
       }
       if (result.status === 401 || result.status === 403 || result.status === 404) return 'stopped'
-      // 混雑（5xx）・時間切れ → 少し待って2回まで送り直す
+      // 混雑（5xx）・時間切れ → 30秒・60秒…と間をのばして5回まで送り直す（2026-12-17、503 が多かったため）
       attempts++
-      if (attempts > 2) return 'stopped'
-      await sleep(20_000)
+      if (attempts > MAX_RETRIES) return 'stopped'
+      await sleep(30_000 * attempts)
     }
   }
 }

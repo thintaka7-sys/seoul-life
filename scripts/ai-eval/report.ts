@@ -183,7 +183,7 @@ export function renderReport(input: ReportInput): string {
     if (usage.length === 0) L.push(`| ${m.model.label} | — | 0 | 0 | 0 | 0 | ${limText} |`)
     for (const u of usage) L.push(`| ${m.model.label} | ${u.ptDate} | ${u.sent} | ${u.ok} | ${u.rateLimited} | ${u.unavailable} | ${limText} |`)
   }
-  L.push('', '429 に当たらなかった日は、その日に使えた回数の上限ではなく「使った回数」。503 など（混雑）は、20秒待って2回まで送り直した。送った回数には、失敗した分と、送り方の設定を受け付けなかった分（400）も入る。', '')
+  L.push('', '429 に当たらなかった日は、その日に使えた回数の上限ではなく「使った回数」。503 など（混雑）・時間切れは、間をあけて送り直した（はじめは2回まで、2026-12-17 から5回まで）。送った回数には、失敗した分と、送り方の設定を受け付けなかった分（400）も入る。', '')
 
   L.push('## 4. 20文のすべての返事', '')
   for (const c of tc.cases) {
