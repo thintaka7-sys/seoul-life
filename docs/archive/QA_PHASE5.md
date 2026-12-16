@@ -1,3 +1,5 @@
+> **記録（Phase 5 の Antigravity の検証の手順）。必要なときだけ読む。** 中身は移す前のまま（2026-12-16 に docs/archive/ に移した）。文中のファイルの場所や章の番号は、移す前のもの（docs/archive/README.md）。
+
 # QA_PHASE5.md — Phase 5 の検証の手順（Antigravity 用）
 
 Phase 5（第4章〜第10章と街の拡張）を検証する手順です。役割・守ること・判定の区分は QA_GUIDE.md のとおりです。この手順は、QA_GUIDE の「検証の手順」の代わりに使います。

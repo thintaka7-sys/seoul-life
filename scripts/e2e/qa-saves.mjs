@@ -1,4 +1,4 @@
-// Antigravity の検証（QA_PHASE6.md。Phase 5 は QA_PHASE5.md）の (B) の各項目について、用意したセーブデータ（qa/phase6-saves/）を
+// Antigravity の検証（docs/archive/QA_PHASE6.md。Phase 5 は docs/archive/QA_PHASE5.md）の (B) の各項目について、用意したセーブデータ（qa/phase6-saves/）を
 // 設定の画面の「ファイルから読み込む」で読み込み、その項目の始まりの画面まで行けることを確かめる（Phase 5 区切り8・Phase 6 区切り6）。
 // Phase 6 で足した項目（小テスト・ノート）と、Phase 6 の (B) でも使う Phase 5 の項目（「P5-B1」のように Phase 5 の番号で書く）。
 // Antigravity が最初の一歩で詰まらないようにするための確かめ。項目の中身（正解になるか など）は Antigravity が確かめる。
@@ -83,7 +83,7 @@ const extraFile = existsSync(resolve(SAVES_DIR, `${FURNITURE_EXTRA.file}.json`))
 
 // ---------- (B) の各項目：始めるセーブデータと、始まりの画面まで行く手順 ----------
 const ITEMS = [
-  // --- Phase 6 で足した項目（QA_PHASE6.md の番号） ---
+  // --- Phase 6 で足した項目（docs/archive/QA_PHASE6.md の番号） ---
   ['B1 小テスト（第1章の最初の「覚えよう」）', 'ch01-first-learn', async () => {
     await resumeEvent()
     const ok = await waitFor(`!!document.querySelector('.learn-card')`)

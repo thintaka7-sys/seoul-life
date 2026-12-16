@@ -14,8 +14,8 @@ Claude Codeが実装した機能を、ブラウザで実際に操作して確認
 - 検証の開始時に、日付・ブラウザ・画面幅・対象のPhaseを記録する。
 
 ## 検証の手順
-Phase 5 の検証は、QA_PHASE5.md の手順で行う（セーブデータの用意・(A) 既存の e2e・(B) 個別の確かめ・止め方・QA_REPORT への書き方）。
-Phase 6 の検証は、QA_PHASE6.md の手順で行う（セーブデータは qa/phase6-saves/。形は Phase 5 と同じ。結果は QA_REPORT の「Phase 6 検証結果」に書く）。
+Phase 5 の検証は、QA_PHASE5.md（今は docs/archive/QA_PHASE5.md）の手順で行った（セーブデータの用意・(A) 既存の e2e・(B) 個別の確かめ・止め方・QA_REPORT への書き方）。
+Phase 6 の検証は、QA_PHASE6.md（今は docs/archive/QA_PHASE6.md。次の検証の手順を作るときの形の見本）の手順で行った（セーブデータは qa/phase6-saves/。形は Phase 5 と同じ。結果は QA_REPORT の「Phase 6 検証結果」。今は docs/archive/QA_REPORT_phase0-6.md）。
 1. GAME_SPEC.md 12章から、今回のPhaseの実装項目と完了条件を一覧にし、QA_REPORT.mdのチェックリストに書く。
 2. 開発サーバーを起動し、一覧の項目を順に操作して確認する。
 3. 共通チェック（下記）を行う。

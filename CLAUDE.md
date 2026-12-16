@@ -7,9 +7,17 @@
 - 何を作るか：GAME_SPEC.md（最優先の仕様書。Phase 0〜7の内容と完了条件は12章）
 - AI会話の仕様：docs/AI_CONVERSATION.md
 - 不具合報告：QA_REPORT.md（検証担当のAntigravityが書く）
-- 引き継ぎメモ：docs/HANDOFF.md（今の状態・決めたこと・注意点・先送りにした課題。チャットが変わっても作業を続けられるようにする）
+- 引き継ぎメモ：docs/HANDOFF.md（今の状態・毎回守る決まり・次にやること・先送りにした課題・必要なときに読むものの索引。チャットが変わっても作業を続けられるようにする）
 
 仕様書とこのファイルが食い違う場合は、作業を止めて質問すること。
+
+## 最初に読むもの
+新しいチャットでは、次だけを最初に読む。ほかは必要なときだけ読む。
+1. docs/HANDOFF.md（全部）
+2. GAME_SPEC.md の冒頭・1章・12章（今のPhaseの内容と完了条件）。ほかの章は、作業に関わるときに読む（見出しで探す）
+3. 作業に関わる文書は、docs/HANDOFF.md の索引（4章）から読む（機能ごとの決まり docs/DECISIONS.md、作業の手順 docs/PROCEDURES.md、教材の形 docs/CONTENT_FORMAT.md など）
+- docs/archive/ は終わったPhaseの記録（経緯・検証結果・計画・仕様書の変更履歴）。必要なときだけ読み、中身は書き換えない。一覧は docs/archive/README.md
+- Phaseが完了したら、そのPhaseの長い記録は docs/archive/ に移し、最初に読むファイルを短く保つ
 
 ## 進め方
 - GAME_SPEC.md 12章のPhaseを順番に進める。1回の依頼で扱うのは1つのPhaseだけ。
@@ -82,6 +90,7 @@ Phaseの完了は、Antigravityの検証で重大度Critical・Highの不具合�
 ## QA_REPORT.mdの扱い
 - 不具合を修正したら、その項目の状態を「修正済み（再検証待ち）」に変える。
 - 項目を削除したり、Antigravityの記述を書き換えたりしない。
+- 終わったPhaseの記録は、Phaseの完了のときに、そのまま docs/archive/ に移す（Phase 0〜6 は docs/archive/QA_REPORT_phase0-6.md）。移すのは削除・書き換えに当たらないが、移した先でも書き換えない。
 
 ## 報告の書式
 - 実装した機能

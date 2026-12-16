@@ -1,4 +1,4 @@
-// Antigravity の検証（Phase 5 区切り8。QA_PHASE5.md、Phase 6 区切り6。QA_PHASE6.md）で使う、始める場所のセーブデータの決まり。
+// Antigravity の検証（Phase 5 区切り8。docs/archive/QA_PHASE5.md、Phase 6 区切り6。docs/archive/QA_PHASE6.md）で使う、始める場所のセーブデータの決まり。
 // Phase 6 の検証は qa/phase6-saves/（セーブデータ v9・設定 v9）。qa/phase5-saves/ は Phase 5 の検証の記録として残す（作り直さない）。
 // playthrough.mjs --from 1 --save-points <フォルダ> が、第1章から遊び通す途中でこの場所に来るたびに、
 // ゲームの「ファイルに書き出す」と同じ形（format: seoul-life-export）でセーブデータを書き出す。

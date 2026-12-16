@@ -16,7 +16,7 @@
 //   --from 1 にすると、はじめから（第1章）遊ぶ。2以上なら、その前の章のイベントを終えたセーブデータから始める。
 //   教材が --from の章にまだなければ、その旨を出して終わる（終了コード 0）。
 //   --save-points <フォルダ>：Antigravity の検証用に、決めた場所（save-points.mjs）に来るたびに、そこまでのセーブデータを
-//   書き出しファイルの形で書く（--from 1・--order forward で。2つの幅なら、最初の幅の分だけ）。QA_PHASE5.md
+//   書き出しファイルの形で書く（--from 1・--order forward で。2つの幅なら、最初の幅の分だけ）。docs/archive/QA_PHASE5.md
 
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { mkdirSync } from 'node:fs'
@@ -197,7 +197,7 @@ async function dumpFurnitureExtra(save) {
   console.log(`セーブデータを書き出した：${path}（${FURNITURE_EXTRA.ja}。Lv.${level} → Lv.${levelOf(extra.stats.xp)}（経験値 ${save.stats.xp} → ${extra.stats.xp}）・コイン ${save.stats.coins} → ${extra.stats.coins}）`)
 }
 
-// ---------- Antigravity の検証用のセーブデータ（--save-points。save-points.mjs・QA_PHASE5.md・QA_PHASE6.md） ----------
+// ---------- Antigravity の検証用のセーブデータ（--save-points。save-points.mjs・docs/archive/QA_PHASE5.md・docs/archive/QA_PHASE6.md） ----------
 const savePointsDone = new Set()
 let savePointsWidth = null
 if (SAVE_POINTS_DIR !== null) mkdirSync(SAVE_POINTS_DIR, { recursive: true })
