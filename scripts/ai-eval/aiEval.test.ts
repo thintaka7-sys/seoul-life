@@ -287,4 +287,16 @@ describe('2回目の評価で足したもの', () => {
     expect(md).toContain('| M（2回目）（`m`） | 0/20 |')
     expect(md).toContain('3-2. 時間帯ごとの混雑')
   })
+  it('途中で止めたモデルは、表に「途中まで」と理由を出す', () => {
+    const md = renderReport({
+      testCases: tc,
+      models: [{ model: { id: 'm', label: 'M', family: 'Gemma' }, records: [] }],
+      known: () => new KnownWords([]),
+      notes: { 'm|_status': '打ち切り' },
+      temperature: 0.4,
+      partnerName: (id) => id,
+    })
+    expect(md).toContain('| M（`m`） | 0/20（途中まで） |')
+    expect(md).toContain('- M：打ち切り')
+  })
 })

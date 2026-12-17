@@ -64,7 +64,10 @@
 
 ## Phase 7 区切り0 の結果（2026-12-17）
 - ブラウザから直接呼べるか：**呼べる**。公開URL（https://thintaka7-sys.github.io）のページの中から fetch で、モデルの一覧（GET）と会話（POST・JSON、キーは x-goog-api-key のヘッダー）の両方が 200 で返った（scripts/ai-eval/browserCheck.mjs）。事前確認（CORS）の応答も、公開URLのオリジンとヘッダー content-type・x-goog-api-key を許していた。ゲームのページには、通信先を制限する設定（CSP）はない。
-- 評価の結果：docs/ai-eval/results.md。
+- 評価の結果：docs/ai-eval/results.md（所見は docs/ai-eval/notes.json、採点の手直しは docs/ai-eval/scoring-overrides.json）。2026-12-16〜17 に流し、2026-12-17 に打ち切った。
+  - Flash-Lite（gemini-3.5-flash-lite）：20文・台本3本を2回（日本時間0時台・19時台）。2回とも、正しい文の誤った訂正 0/10、誤りの指摘 9/10（ほかに部分的に1）、形式の誤り 0、平均応答 3.9秒・1.6秒。混雑（503）で失敗したのは 50回中16回・45回中11回（1回目の送信で返事が来たのは71%・76%）。立場の取り違え、タメ口の関係での丁寧語、日本語訳と丁寧さの食い違い、ゴールの先取り（goal_reached が早い）、直しへのカタカナの混じり（1件）があった。
+  - 3.8 Flash・Gemma 4 31B・Gemma 4 26B：途中まで（遅く（平均22〜48秒）、無料枠ではほとんどつながらない（Gemma は7〜8割が503、3.8 Flash は1日20回）ため、開発者の判断で打ち切り。2026-12-17）。
+  - 無料枠の数字（Flash-Lite）：1分15回・1日500回（AI Studio、2026-12-17）。混雑で失敗した分も1日の回数に数えられているらしい。
 
 ## AIへの指示（システムプロンプト）
 - コードに直接書かず、src/learning/conversation/prompts/ にキャラクターごとのファイルで置く。

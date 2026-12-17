@@ -17,7 +17,7 @@ export interface ReportInput {
   models: Array<{ model: EvalModel; records: RunRecord[]; run?: number }>
   known: (chapter: number) => KnownWords
   limits?: LimitsNote
-  /** 読んだ所見（キーは「モデル|送り先」。例「gemini-3.8-flash|eval_s01#1」、台本全体は「モデル|eval_s01」。2回目は「モデル@2|送り先」） */
+  /** 読んだ所見（キーは「モデル|送り先」。評価を途中で止めたモデルは「モデル|_status」に理由を書く。例「gemini-3.8-flash|eval_s01#1」、台本全体は「モデル|eval_s01」。2回目は「モデル@2|送り先」） */
   notes: Record<string, string>
   /** 採点の手直し（docs/ai-eval/scoring-overrides.json） */
   overrides?: readonly ScoreOverride[]
@@ -161,12 +161,20 @@ export function renderReport(input: ReportInput): string {
   L.push('- 「教材にない言葉」：その章までの教材にない語節の数の平均（1回の返事あたり）。字母の先頭5つで比べる粗い目安（scripts/ai-eval/unknownWords.ts）')
   L.push('')
 
+  const stopped = (m: { noteId: string }) => input.notes[`${m.noteId}|_status`]
+  const stoppedList = perModel.filter((m) => stopped(m) !== undefined)
+  if (stoppedList.length > 0) {
+    L.push('## 評価の状態', '')
+    for (const m of stoppedList) L.push(`- ${m.model.label}：${stopped(m) ?? ''}`)
+    L.push('')
+  }
+
   L.push('## 1. 20文の表（評価項目1〜5）', '')
   L.push('| モデル | 終わった件数 | 1. 正しい文を誤って訂正 | 2. 誤りを正しく指摘 | 部分的に指摘 | 直し違い・見逃し | 3. 形式（JSON）で返せなかった | 4. 平均応答時間（最大） | 5. 2文以内 | 教材にない言葉 | 送り方 |')
   L.push('|---|---|---|---|---|---|---|---|---|---|---|')
   for (const m of perModel) {
     const t = m.caseTally
-    L.push(`| ${m.model.label}（\`${m.idText}\`） | ${t.done}/${t.total} | ${t.falseCorrections}/${t.correctTotal} | ${t.fixed}/${t.errorTotal} | ${t.partial} | ${t.wrongFix}・${t.missed} | ${t.formatFail}（${t.extracted}） | ${sec(t.avgMs)}（${sec(t.maxMs)}） | ${t.short}/${t.replies} | ${t.unknownAvg === null ? '—' : t.unknownAvg.toFixed(1)} | ${m.modes.join('、') || '—'} |`)
+    L.push(`| ${m.model.label}（\`${m.idText}\`） | ${t.done}/${t.total}${stopped(m) ? '（途中まで）' : ''} | ${t.falseCorrections}/${t.correctTotal} | ${t.fixed}/${t.errorTotal} | ${t.partial} | ${t.wrongFix}・${t.missed} | ${t.formatFail}（${t.extracted}） | ${sec(t.avgMs)}（${sec(t.maxMs)}） | ${t.short}/${t.replies} | ${t.unknownAvg === null ? '—' : t.unknownAvg.toFixed(1)} | ${m.modes.join('、') || '—'} |`)
   }
   L.push('')
   L.push('## 2. 台本3本の表（往復ごとに数える）', '')
@@ -178,7 +186,7 @@ export function renderReport(input: ReportInput): string {
       const last = results[results.length - 1]?.r.reply
       return `${s.id.replace('eval_', '')}:${last?.goal_reached === undefined ? '—' : last.goal_reached ? 'true' : 'false'}`
     })
-    L.push(`| ${m.model.label} | ${t.done}/${t.total} | ${t.falseCorrections}/${t.correctTotal} | ${t.fixed}/${t.errorTotal} | ${t.partial} | ${t.wrongFix}・${t.missed} | ${t.formatFail}（${t.extracted}） | ${sec(t.avgMs)}（${sec(t.maxMs)}） | ${t.short}/${t.replies} | ${t.unknownAvg === null ? '—' : t.unknownAvg.toFixed(1)} | ${goals.join(' ')} |`)
+    L.push(`| ${m.model.label} | ${t.done}/${t.total}${stopped(m) ? '（途中まで）' : ''} | ${t.falseCorrections}/${t.correctTotal} | ${t.fixed}/${t.errorTotal} | ${t.partial} | ${t.wrongFix}・${t.missed} | ${t.formatFail}（${t.extracted}） | ${sec(t.avgMs)}（${sec(t.maxMs)}） | ${t.short}/${t.replies} | ${t.unknownAvg === null ? '—' : t.unknownAvg.toFixed(1)} | ${goals.join(' ')} |`)
   }
   L.push('')
 
