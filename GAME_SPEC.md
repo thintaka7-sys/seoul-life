@@ -2,7 +2,7 @@
 
 **韓国語学習ライフシミュレーションゲーム 開発仕様書**
 
-- バージョン：2.21（2026-12-13 見直し。変更点は docs/archive/GAME_SPEC_CHANGELOG.md）
+- バージョン：2.22（2026-12-18 見直し。変更点は18章、v2.21 までは docs/archive/GAME_SPEC_CHANGELOG.md）
 - 開発方針：本格的なゲームを目標にする。まず小さく遊べる形を作り、遊んで確かめながら広げる
 - 対象プラットフォーム：PC・スマートフォンのブラウザ（ホーム画面に追加して遊ぶ形にも対応）
 - 開発体制：Claude Code（実装）／Antigravity（検証）／Claude（教材の作成。2026-12-09 からは、Gemini の絵・ChatGPT の確認・Gemini Notebook の動画のやりとりも、Claude がブラウザで行う）／ChatGPTなど（教材の確認・画像）／開発者本人（判断・プレイ確認）
@@ -1607,6 +1607,8 @@ Phase 1を遊んで「演出が少なくてワクワクしない」と分かっ�
 
 docs/AI_CONVERSATION.md に従い、AI会話の接続先を比較・評価してから実装する。評価で合格しなければ、正式機能にしない。
 
+- 2026-12-18：評価と試しの結果、正式機能にしない（見送り）。くわしくは docs/AI_CONVERSATION.md
+
 ---
 
 ## 13. 品質基準
@@ -1749,4 +1751,8 @@ Claude CodeとAntigravityは以下を守る。
 
 ## 18. 変更履歴
 
-変更履歴（v2.21 まで）は docs/archive/GAME_SPEC_CHANGELOG.md に移した（2026-12-16。必要なときだけ読む）。
+変更履歴（v2.21 まで）は docs/archive/GAME_SPEC_CHANGELOG.md に移した（2026-12-16。必要なときだけ読む）。v2.22 からは、ここに書く。
+
+### v2.22（2026-12-18）
+
+- Phase 7「AI会話」を見送りで終えた（12章）。Gemini API の無料枠で評価し（docs/ai-eval/）、開発者が試しの画面で話してみた結果、正式機能にしない。理由と「次に試すなら」は docs/AI_CONVERSATION.md「Phase 7 の結論」。ゲーム本体は変えていない。

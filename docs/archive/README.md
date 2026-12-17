@@ -11,6 +11,7 @@
 | PHASE3_MATERIALS_PLAN.md | Phase 3 の教材の計画（章ごとの教材の見取り図） | 2026-12-16 | docs/ |
 | PHASE5_MATERIALS_PLAN.md | Phase 5 の教材の計画（第4〜10章の施設・人物・文法・ドリル・家具の表） | 2026-12-16 | docs/ |
 | PHASE6_PLAN.md | Phase 6 の計画（教材担当と開発者が決めたこと Q1〜Q7） | 2026-12-16 | docs/ |
+| HANDOFF_phase7-complete.md | Phase 7 完了（見送り）のときの引き継ぎメモの全文（Phase 7 区切り0（評価）の今の状態・次にやること、採用した場合の区切り1 の方向（開発者と教材担当で決めた形）） | 2026-12-18 | docs/HANDOFF.md |
 | QA_PHASE5.md・QA_PHASE6.md | Antigravity の検証の手順（Phase 5・6）。次の検証の手順を作るときの形の見本 | 2026-12-16 | リポジトリの一番上 |
 
 - 分ける前の docs/HANDOFF.md の章の番号：1章（今の状態）・4章（先送りの課題）・5章（Phase 6）・6章（Phase 5 の記録）は HANDOFF_phase6-complete.md、2章（決めたこと）は docs/DECISIONS.md、3章（手順）は docs/PROCEDURES.md。毎回守る決まりと先送りの課題は、今の docs/HANDOFF.md にもある。

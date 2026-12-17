@@ -3,7 +3,7 @@
 新しいチャットの Claude Code が、これを読めば続きから作業できるようにするためのメモです。
 仕様書（GAME_SPEC.md）・CLAUDE.md・docs/CONTENT_FORMAT.md に書いてあることは繰り返しません。
 
-- 最終更新：2026-12-18（**Phase 7 区切り0（評価）の最終の報告**。評価は 2026-12-17 に打ち切り）。その前：2026-12-17（**Phase 7 区切り0（評価）を始めた**）
+- 最終更新：2026-12-18（**Phase 7「AI会話」完了（見送り）**。開発者の承認。そのときの引き継ぎメモの全文は docs/archive/HANDOFF_phase7-complete.md）。その前：2026-12-16（Phase 6 完了）
 - 更新のきまり：Phase が完了したら（人間の承認後）、このファイルを更新してコミットする（CLAUDE.md）。**このファイルには、今の状態・毎回守る決まり・次にやること・先送りの課題だけを書く**。Phase の途中の記録が長くなったら、完了のときに docs/archive/ に移す
 - **新しいチャットで最初に読むところ**：このファイルの全部 → GAME_SPEC.md の冒頭・1章・12章（今の Phase）。ほかは4章の索引から、作業に関わるものだけ読む
 - 文中の「2章「…」」「3章「…」」（移したファイルの中や表の中の古い書き方）は、分ける前の章の番号：2章は docs/DECISIONS.md、3章は docs/PROCEDURES.md、5章・6章は docs/archive/HANDOFF_phase6-complete.md
@@ -14,13 +14,13 @@
 
 | 項目 | 内容 |
 |---|---|
-| 完了した Phase | Phase 0、1、1.5、2（2026-11-20 承認）、2.5（2026-11-21）、2.6（2026-11-22）、3（2026-11-25 承認）、4（2026-11-30 承認。Antigravity の検証（2026-11-26）は合格・不具合なし。そのあと人間が iPhone で家具の見え方などを確かめ、直した）、**5「第4章〜第10章と街の拡張」（2026-12-12 承認。Antigravity の検証（2026-12-11）は Critical・High なし。BUG-011〜013 を直し、再検証で合格。検証のあとの直しは人間が iPhone で確かめた）**、**6「仕上げ・公開」（2026-12-16 承認。Antigravity の検証（2026-12-15）は Critical・High なし。BUG-015〜017 を直し、再検証（2026-12-16）で合格）** |
-| 今の Phase | **Phase 7 区切り0（評価）**（2026-12-16 承認）。Gemini API の無料枠の4つのモデル（Flash・Flash-Lite・Gemma 4 の大と中）に、評価の20文と台本3本を送り、結果を docs/ai-eval/results.md に記録する。**ゲームの画面・セーブデータ・教材データは変えない**（docs と scripts だけ）。結果を見て、採用するかを開発者が決める（不合格なら、会話方式の切り替え口だけ残して見送る）。採用なら区切り1 以降で、章の中の「会話をやってみよう」セクションとして作る（方向は下の2章）。Ollama（A）は今回は比べない。Phase 6 の記録は docs/archive/HANDOFF_phase6-complete.md 5章 |
+| 完了した Phase | Phase 0、1、1.5、2（2026-11-20 承認）、2.5（2026-11-21）、2.6（2026-11-22）、3（2026-11-25 承認）、4（2026-11-30 承認。Antigravity の検証（2026-11-26）は合格・不具合なし。そのあと人間が iPhone で家具の見え方などを確かめ、直した）、**5「第4章〜第10章と街の拡張」（2026-12-12 承認。Antigravity の検証（2026-12-11）は Critical・High なし。BUG-011〜013 を直し、再検証で合格。検証のあとの直しは人間が iPhone で確かめた）**、**6「仕上げ・公開」（2026-12-16 承認。Antigravity の検証（2026-12-15）は Critical・High なし。BUG-015〜017 を直し、再検証（2026-12-16）で合格）**、**7「AI会話」（2026-12-18、見送りで完了。開発者の承認。ゲーム本体は変えていないので Antigravity の検証なし。評価と試しの結果、正式機能にしない。理由と「次に試すなら」は docs/AI_CONVERSATION.md「Phase 7 の結論」）** |
+| 今の Phase | **なし**（次は第2部（第11章〜）の相談。2章）。Phase 7 の記録は docs/archive/HANDOFF_phase7-complete.md、Phase 6 の記録は docs/archive/HANDOFF_phase6-complete.md 5章 |
 | 公開URL | https://thintaka7-sys.github.io/seoul-life/ （main に push すると GitHub Actions が検査・ビルド・公開する）。検索サイトには載せない（2章） |
 | 最新のコミット | `git log -1` で確認。Phase 5・6 の主なコミットは docs/archive/HANDOFF_phase6-complete.md の1章・5章 |
 | 画面に出しているバージョン | **タイトル画面の「開発版」の表示は、Phase 6 の完了のときに消した**（開発者の希望。PHASE6_PLAN 3-2・Q7、GAME_SPEC 3-1 A・G。e2e の phase4.mjs が「出ていない」ことを確かめている）。**版の番号は設定の画面のいちばん下**（「版 2026-12-16・3916430」の形。最後のコミットの日付と番号。build のときに `vite.config.ts` が git から入れる（`__BUILD_INFO__`・`src/app/buildInfo.ts`）。手元でコミットしていない変更があると番号に「+」。遊び方の「困ったときは」が、この番号を知らせてもらう案内） |
-| 仕様書 | GAME_SPEC.md **v2.21**（2026-12-13。Phase 6 の中身：単語の小テスト（4-2）・ノートの書き取り（4-12）・復習とスタンプとの関係（7-1・7-4・7-5・7-6）・12章の Phase 6 と完了条件）。v2.21 までの中身はすべてゲームに入っている |
-| 単体テスト | 72ファイル・1069件（すべて成功。2026-12-16、Phase 6 完了） |
+| 仕様書 | GAME_SPEC.md **v2.22**（2026-12-18。12章の Phase 7 に「見送り」を書いた。v2.22 からの変更履歴は18章、v2.21 までは docs/archive/GAME_SPEC_CHANGELOG.md）。中身はすべてゲームに入っている（Phase 7 の AI会話は見送り） |
+| 単体テスト | 73ファイル・1103件（すべて成功。2026-12-18、Phase 7 完了。Phase 6 完了から増えた34件は AI会話の評価のスクリプト scripts/ai-eval/aiEval.test.ts） |
 | ブラウザでの確認 | `scripts/e2e/` の15本（docs/PROCEDURES.md「ブラウザでの確認」、件数は `scripts/e2e/README.md`）。最後の結果（2026-12-16、Phase 6 完了。手元の preview）：chapters 301・phase2 91・phase3 114・phase25 252・phase26 108・phase4 196・screens 79・silent-mode 48・old-saves 25・qa-saves 42・note 133・ux 50・howto 44・playthrough --from 1 で 1934・--from 10 で 346・reverse で 350・第1章だけ（2つの幅）154・幅320 で 78、すべて成功。pwa-update は 16/18（A の2件。5章の先送りの課題）。phase25・phase26 は出る問題の形で件数が少し動く。手元で全部を1本ずつ流して約55分（--from 1 が約17分）。Phase ごとの結果の移り変わりは docs/archive/HANDOFF_phase6-complete.md の1章 |
 | QA_REPORT.md | BUG-001〜017 すべて再検証OK。Phase 6 は Antigravity の検証（2026-12-15）で Critical・High なし。BUG-015（Medium）・016・017（Low）を直し、再検証（2026-12-16）で合格。最後に「Phase 6 完了の記録」（2026-12-16）。**次の不具合の番号は BUG-018** |
 | セーブデータ | **v8**（`seoul-life:save`。v7 に、読んだ絵本の記録 `progress.booksRead` を追加（Phase 5 の第6章）。`src/storage/saveData.ts` の `SaveDataV8`）。設定は **v8**（`seoul-life:settings`。v7 で最後に書き出した日時 `lastExportAt`、v8（Phase 6 区切り1）で単語の小テストのオン・オフ `wordQuiz`。初めはオン。書き出しに入れる）。Phase 5 で形式を変えたのは v8 の1回だけ。**Phase 6 区切り2（2026-12-13）でセーブデータを v9 に**（ノートの書き取りの記録 `note`：先生の説明を見たか `introSeen`・書いた回数 `sessions`・「もう一度書く」リスト `retry`・経験値が付いた日と回数 `xpDay`。`SaveDataV9`）、**設定を v9 に**（ノートの日本語のヒント `noteHint`。初めは出す。書き出しに入れる） |
@@ -36,9 +36,7 @@
 
 ## 2. 次にやること
 
-- **Phase 7 区切り0（評価）**：評価は 2026-12-17 に打ち切り、最終の報告をした（結果は docs/ai-eval/results.md、まとめは docs/AI_CONVERSATION.md「Phase 7 区切り0 の結果」）。候補は Flash-Lite。開発者が試しの画面（`npm run ai:try`）で話してみて、採用するかと、報告の Q（区切り1 に向けた対策の案など）を決める。評価データ（test-cases.json）の直し（e06・e09）は、教材担当が決める。流し方は docs/ai-eval/README.md（2回目は `--run 2`）。
-- 採用なら、評価のあとの計画で GAME_SPEC と docs/AI_CONVERSATION.md を次の形に書き直す（開発者と教材担当で決めた方向。2026-12-16）：設定のスイッチで使う「機能」ではなく、章の中の「会話をやってみよう」セクション（単語・選ぶ問題のあと。スキップでき、スキップしても損はない）／場面とゴールがある短い会話（長くても6往復くらい。ゴールに着いたら終わる）／AI の返事と直しは1回でまとめて返させ、直しは会話の中に出す（キャラクターが正しい形で聞き返す＋吹き出しの下に「こう言うと自然：〜」。言い直しは任意）／AI の返事にカタカナを付けない（読み上げと日本語訳のボタン）／困ったときのヒントは章の教材から出す（AI の回数を使わない）／空・日本語だけ・長すぎる答えは AI に送らない／回数を使い切ったら日本語で知らせてスキップできる／「話す」と読み上げを使う。
-- 第2部（第11章〜。Phase 6 のあとに相談する約束）は、まだ決まっていない。
+- **第2部（第11章〜）の相談**（章を細かく分けるか、まとめられる内容はないか）。教材担当と開発者で決める。
 - 先送りの課題（5章）のうち「次の Phase で調べる」としたもの：e2e pwa-update の A。
 
 ---
@@ -121,7 +119,7 @@
 | セーブデータ・設定の形を変える | docs/PROCEDURES.md「セーブデータの移行」 |
 | e2e（ブラウザでの確認） | docs/PROCEDURES.md「ブラウザでの確認」、scripts/e2e/README.md |
 | Antigravity の検証の準備 | QA_GUIDE.md、前回の手順 docs/archive/QA_PHASE6.md、検証用のセーブデータ qa/phase6-saves/（作り方は docs/DECISIONS.md「Phase 6 で決めたこと」の区切り6） |
-| AI会話（Phase 7） | docs/AI_CONVERSATION.md、GAME_SPEC 12章、評価の流し方と置き場所 docs/ai-eval/README.md（スクリプトは scripts/ai-eval/。キーは `.env.local` の GEMINI_API_KEY。git に入らない） |
+| AI会話（Phase 7。見送り） | docs/AI_CONVERSATION.md（「Phase 7 の結論」に不採用の理由と「次に試すなら」）、GAME_SPEC 12章。評価を流し直すときは docs/ai-eval/README.md（スクリプトは scripts/ai-eval/。`npm run ai:eval`・`ai:report`・`ai:try`。キーは `.env.local` の GEMINI_API_KEY。git に入らない）。区切り0 の経緯と、採用した場合の区切り1 の方向は docs/archive/HANDOFF_phase7-complete.md |
 | 経緯・前の Phase の記録・計画・変更履歴 | docs/archive/（README.md に一覧） |
 
 ---
