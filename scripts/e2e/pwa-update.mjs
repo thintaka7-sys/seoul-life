@@ -126,8 +126,16 @@ await serve(prevDir)
 const { noteHint: _noteHint, ...FAST_SETTINGS_PREV } = { ...FAST_SETTINGS, version: 8 }
 const { note: _note, ...SAVE_PREV } = { ...SAVE, version: 8 }
 await freshStart({ settings: { ...FAST_SETTINGS_PREV, lastExportAt: new Date().toISOString() }, save: SAVE_PREV })
-// 前の版の Service Worker は、開いているページを受け持たない（clientsClaim なし）ので、保存が終わったら開き直す
+// 前の版の Service Worker は、開いているページを受け持たない（clientsClaim なし）ので、保存が終わったら開き直す。
+// ready は受け持ちを始める途中（activating）で返るので、activated になるまで待つ（2026-12-18。Phase 8 区切り0 の調べ）：
+// 途中で開き直すと、ページは初めは受け持たれず（controller が null）、ゲームは最初の画面が出終わって3秒たってから登録する
+// （src/pwa/register.ts）。その前に新しい版を出すと、前の版のページは新しい版が受け持ったことを知らず、自分で読み直さなかった
 await evaluate(`Promise.race([navigator.serviceWorker.ready.then(() => true), new Promise((r) => setTimeout(() => r(false), 60000))])`)
+await evaluate(`(async () => {
+  const reg = await navigator.serviceWorker.getRegistration()
+  for (let i = 0; i < 300 && reg?.active?.state !== 'activated'; i++) await new Promise((r) => setTimeout(r, 100))
+  return reg?.active?.state ?? null
+})()`)
 await load()
 check('A 前の版：Service Worker が受け持つ', await waitControlled())
 await b.continueToHome()
