@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import type { Balance, GameEvent } from '../data/types'
+import type { Balance, Chapter, GameEvent } from '../data/types'
 import { DEFAULT_BALANCE } from '../data/validate'
 import { daysBetween } from '../learning/review/dates'
 import { isMastered } from '../learning/review/review'
 import { createNewSave, type SaveData } from '../storage/saveData'
 import { allEventsCompleted, ancestorsOf, availableEvents, backgroundAt, canStartEvent, completedEventsAt, conversationsOf, eventsOfDay, nextEvent, nextEventAt, playableStep, resumeStep, stepProgress, targetLocations, vocabularyOf } from './events/events'
-import { ALL_DONE_TEXT, hudObjective } from './events/objective'
+import { allDoneText, hudObjective } from './events/objective'
 import { advanceEvent, answerReview, clearConversationTurn, learnItems, passHangulLesson, recordListeningCorrect, startEvent } from './progression/progression'
 
 const T0 = '2026-11-18T10:00:00.000Z'
@@ -73,18 +73,36 @@ describe('好きな順に訪ねるイベント（第10章。GAME_SPEC v2.20）',
     expect(targetLocations(free, p)).toEqual(['home'])
   })
 
-  it('HUD の目標：2つ以上なら「好きな順に：…（残りn）」、1つならそのイベントの目標、全部終えたら「ソウルでの1か月をクリアしました！…」', () => {
-    expect(hudObjective(free, done(), place)).toEqual({ kind: 'anyOrder', text: '好きな順に：カフェ・コンビニ・自宅・市場（残り4）', lead: '好きな順に：カフェ・コンビニ・自宅・市場', rest: '（残り4）' })
-    expect(hudObjective(free, done('event_041', 'event_038'), place)).toEqual({ kind: 'anyOrder', text: '好きな順に：コンビニ・自宅（残り2）', lead: '好きな順に：コンビニ・自宅', rest: '（残り2）' })
-    expect(hudObjective(free, done('event_038', 'event_039', 'event_040'), place)).toMatchObject({ kind: 'event', event: { id: 'event_041' }, placeJa: '市場' })
+  it('HUD の目標：2つ以上なら「好きな順に：…（残りn）」、1つならそのイベントの目標、全部終えたら終わりの言葉（doneText）', () => {
+    const doneText = 'すべて終えた'
+    expect(hudObjective(free, done(), place, doneText)).toEqual({ kind: 'anyOrder', text: '好きな順に：カフェ・コンビニ・自宅・市場（残り4）', lead: '好きな順に：カフェ・コンビニ・自宅・市場', rest: '（残り4）' })
+    expect(hudObjective(free, done('event_041', 'event_038'), place, doneText)).toEqual({ kind: 'anyOrder', text: '好きな順に：コンビニ・自宅（残り2）', lead: '好きな順に：コンビニ・自宅', rest: '（残り2）' })
+    expect(hudObjective(free, done('event_038', 'event_039', 'event_040'), place, doneText)).toMatchObject({ kind: 'event', event: { id: 'event_041' }, placeJa: '市場' })
     const all = withProgress({ completedEvents: free.map((e) => e.id) }).progress
-    expect(hudObjective(free, all, place)).toEqual({ kind: 'done', text: ALL_DONE_TEXT })
-    expect(ALL_DONE_TEXT).toBe('ソウルでの1か月をクリアしました！続きの章は準備中です。好きな場所で遊び直せます')
+    expect(hudObjective(free, all, place, doneText)).toEqual({ kind: 'done', text: doneText })
+    // 終わりの言葉がないとき（教材の検査で知らせる）は、目標を出さない
+    expect(hudObjective(free, all, place, undefined)).toBeNull()
   })
 
   it('前提をさかのぼったすべて（同時に始められるかの判定に使う）', () => {
     expect([...ancestorsOf(free, 'event_042')].sort()).toEqual(['event_037', 'event_038', 'event_039', 'event_040', 'event_041'])
     expect(ancestorsOf(free, 'event_040').has('event_038')).toBe(false)
+  })
+})
+
+describe('すべてのイベントを終えたときの言葉（Phase 8 の Q5）', () => {
+  const chapter = (n: number, allDoneJa?: string): Chapter => ({ chapter: n, titleJa: `第${n}章`, goalJa: '目標', ...(allDoneJa === undefined ? {} : { allDoneJa }) })
+  const inChapter = (id: string, n: number): GameEvent => ({ ...ev(id, 'home', []), chapter: n })
+  const chapters = [chapter(10, '第10章の言葉'), chapter(11, '第11章までクリアしました！続きの章は準備中です。好きな場所で遊び直せます'), chapter(12)]
+
+  it('ゲームに入っているいちばん後ろの章（イベントのある章）の allDoneJa を使う。章の一覧に先の章があっても、イベントがなければ使わない', () => {
+    expect(allDoneText(chapters, [inChapter('event_001', 10)])).toBe('第10章の言葉')
+    expect(allDoneText(chapters, [inChapter('event_001', 10), inChapter('event_002', 11)])).toBe('第11章までクリアしました！続きの章は準備中です。好きな場所で遊び直せます')
+  })
+
+  it('いちばん後ろの章に言葉がない・イベントがないときは undefined', () => {
+    expect(allDoneText(chapters, [inChapter('event_001', 12)])).toBeUndefined()
+    expect(allDoneText(chapters, [])).toBeUndefined()
   })
 })
 

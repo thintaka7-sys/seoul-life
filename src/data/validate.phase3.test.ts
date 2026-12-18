@@ -131,7 +131,7 @@ const base: ContentInput = {
   districts: { 'd.json': [{ id: 'town', nameJa: '家の近く', map: 'town' }] },
   locations: { 'l.json': [{ id: 'cafe', nameJa: 'カフェ', district: 'town', bgm: 'cafe' }, { id: 'home', nameJa: '自宅', district: 'town' }] },
   characters: { 'c.json': [{ id: 'cafe_staff', roleJa: '店員' }, { id: 'teacher', roleJa: '先生' }] },
-  chapters: { 'ch.json': [1, 2, 3].map((chapter) => ({ chapter, titleJa: `第${chapter}章`, goalJa: 'できること' })) },
+  chapters: { 'ch.json': [1, 2, 3].map((chapter) => ({ chapter, titleJa: `第${chapter}章`, goalJa: 'できること', allDoneJa: `第${chapter}章までクリア` })) },
   achievements: {},
   furniture: {},
   confusables: {},
@@ -167,6 +167,21 @@ describe('章の一覧（19-1）', () => {
     const dup = with_({ chapters: { 'ch.json': [{ chapter: 1, titleJa: 'a', goalJa: 'b' }, { chapter: 1, titleJa: 'c', goalJa: 'd' }] } })
     expect(dup.chapters.map((c) => c.titleJa)).toEqual(['a'])
     expect(with_({ chapters: { 'ch.json': [{ chapter: 1, titleJa: '카페', goalJa: 'b' }] } }).chapters).toEqual([])
+  })
+
+  it('すべてのイベントを終えたときの言葉（allDoneJa。Phase 8 の Q5）：いちばん後ろの章（イベントのある章）にないと知らせる。ほかの章にはなくてよい。ハングルは入れられない', () => {
+    const chapters = (last: Record<string, unknown>) => ({ 'ch.json': [{ chapter: 1, titleJa: 'a', goalJa: 'b' }, { chapter: 2, titleJa: 'c', goalJa: 'd' }, { chapter: 3, titleJa: 'e', goalJa: 'f', ...last }] })
+    const events = { 'e.json': [event('event_001'), event('event_002', { chapter: 3, requires: ['event_001'] })] }
+    const with2 = (patch: Partial<ContentInput>) => with_({ events, ...patch })
+    const ok = with2({ chapters: chapters({ allDoneJa: '第3章までクリアしました！' }) })
+    expect(ok.issues.filter((i) => i.path === 'allDoneJa')).toEqual([])
+    expect(ok.chapters.find((c) => c.chapter === 3)?.allDoneJa).toBe('第3章までクリアしました！')
+    const missing = with2({ chapters: chapters({}) })
+    expect(missing.issues.filter((i) => i.path === 'allDoneJa').map((i) => i.message)).toEqual(['いちばん後ろの章（第3章）に、すべてのイベントを終えたときの言葉（allDoneJa）がありません'])
+    const hangul = with2({ chapters: chapters({ allDoneJa: '클리어' }) })
+    expect(hangul.issues.some((i) => i.id === '第3章' && i.path === 'allDoneJa')).toBe(true)
+    // イベントのない章（第2部の先の章など）は、言葉がなくてよい
+    expect(with_({ chapters: chapters({}) }).issues.filter((i) => i.path === 'allDoneJa')).toEqual([])
   })
 })
 

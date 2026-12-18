@@ -177,7 +177,8 @@ export type ContentKind =
   | 'orders'
   | 'books'
 
-const MAX_CHAPTER = 10
+/** 章の番号の上限（第2部の第20章まで。Phase 8） */
+const MAX_CHAPTER = 20
 
 // ---------- 項目を確かめる小さな関数 ----------
 
@@ -2265,7 +2266,7 @@ function parseBook(o: Obj, ctx: ReferenceContext, errs: FieldError[]): Book | un
 
 // ---------- 章（GAME_SPEC 5章） ----------
 
-const CHAPTER_KEYS = ['chapter', 'titleJa', 'goalJa'] as const
+const CHAPTER_KEYS = ['chapter', 'titleJa', 'goalJa', 'allDoneJa'] as const
 
 /** 章の一覧（src/data/chapters/）。章の番号は重ねない。章の順に並べて返す */
 function loadChapters(files: FileMap, issues: ValidationIssue[]): Chapter[] {
@@ -2286,9 +2287,10 @@ function loadChapters(files: FileMap, issues: ValidationIssue[]): Chapter[] {
       const chapter = integer(entry, 'chapter', '', errs, 1, MAX_CHAPTER)
       const titleJa = japaneseText(entry, 'titleJa', '', errs)
       const goalJa = japaneseText(entry, 'goalJa', '', errs)
+      const allDoneJa = entry['allDoneJa'] === undefined ? undefined : japaneseText(entry, 'allDoneJa', '', errs)
       if (chapter !== undefined && chapters.some((c) => c.chapter === chapter)) errs.push({ path: 'chapter', message: `第${chapter}章が2回あります。後から出てきた方を除外しました` })
       for (const e of errs) issues.push({ file, index, id: chapter === undefined ? null : `第${chapter}章`, path: e.path, message: e.message })
-      if (errs.length === 0 && chapter !== undefined && titleJa !== undefined && goalJa !== undefined) chapters.push({ chapter, titleJa, goalJa })
+      if (errs.length === 0 && chapter !== undefined && titleJa !== undefined && goalJa !== undefined) chapters.push({ chapter, titleJa, goalJa, ...(allDoneJa === undefined ? {} : { allDoneJa }) })
     })
   }
   return chapters.sort((a, b) => a.chapter - b.chapter)
@@ -3272,6 +3274,7 @@ export function loadContent(input: ContentInput): LoadedContent {
   const eventIds = new Set(events.map((e) => e.id))
   const balance = loadBalance(input.balance, { ...ctx, eventIds }, issues)
   checkEventOrder(events, balance.initialLocations, issues, eventFiles)
+  checkAllDoneText(events, chapters, issues)
   const achievements = loadAchievements(input.achievements, chapters, issues)
   const furniture = loadFurniture(input.furniture, balance, ctx.vocabularyIds, eventIds, issues)
   const confusables = loadConfusables(input.confusables, ctx.vocabularyIds, issues)
@@ -3301,6 +3304,18 @@ export function loadContent(input: ContentInput): LoadedContent {
     confusables,
     balance,
     issues,
+  }
+}
+
+/**
+ * すべてのイベントを終えたときの言葉（Phase 8 の Q5）：ゲームに入っているいちばん後ろの章（イベントのある章）に、allDoneJa があるか。
+ * ない場合は HUD に目標を出さない（クラッシュはしない）
+ */
+function checkAllDoneText(events: readonly GameEvent[], chapters: readonly Chapter[], issues: ValidationIssue[]): void {
+  if (events.length === 0) return
+  const last = Math.max(...events.map((e) => e.chapter))
+  if (chapters.find((c) => c.chapter === last)?.allDoneJa === undefined) {
+    issues.push({ file: 'chapters.json', index: null, id: `第${last}章`, path: 'allDoneJa', message: `いちばん後ろの章（第${last}章）に、すべてのイベントを終えたときの言葉（allDoneJa）がありません` })
   }
 }
 

@@ -13,7 +13,6 @@ import { FURNITURE_EXTRA, SAVE_POINTS } from './save-points.mjs'
 const dirArg = process.argv.indexOf('--dir')
 const SAVES_DIR = resolve(dirArg > 0 ? process.argv[dirArg + 1] : 'qa/phase6-saves')
 const ITEM_TIMEOUT_MS = 120_000
-const ALL_DONE_TEXT = 'ソウルでの1か月をクリアしました！続きの章は準備中です。好きな場所で遊び直せます'
 
 const b = await openBrowser('qa-saves')
 const { evaluate, click, viewport, view, freshStart, check, send, mainText } = b
@@ -78,6 +77,8 @@ async function resumeEvent() {
 const eventButton = (text) => evaluate(`[...document.querySelectorAll('.actions button')].some((b) => b.textContent.startsWith(${JSON.stringify(text)}) && !b.disabled)`)
 const events = (await import('node:fs')).readdirSync(resolve('src/data/events')).filter((f) => f.endsWith('.json')).sort().flatMap((f) => JSON.parse(readFileSync(resolve('src/data/events', f), 'utf8')))
 const actionOf = (id) => events.find((e) => e.id === id).actionJa
+/** すべて終えたときの HUD の目標の言葉（ゲームの allDoneText と同じ：いちばん後ろの章の allDoneJa。Phase 8 の Q5） */
+const ALL_DONE_TEXT = JSON.parse(readFileSync(resolve('src/data/chapters/chapters.json'), 'utf8')).find((c) => c.chapter === Math.max(...events.map((e) => e.chapter)))?.allDoneJa
 
 const extraFile = existsSync(resolve(SAVES_DIR, `${FURNITURE_EXTRA.file}.json`)) ? FURNITURE_EXTRA.file : null
 

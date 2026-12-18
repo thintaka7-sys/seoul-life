@@ -8,6 +8,7 @@ import { contrastRatio, readableTextOn } from '../game/theme/color'
 import { formatIssue } from './validate'
 import { chapterTestKeys, chapterTurnIds, testSettings } from '../game/tests/chapterTest'
 import { formKeysOf } from '../learning/forms/forms'
+import { allDoneText } from '../game/events/objective'
 
 describe('data/ の実データ', () => {
   it('検証で問題が1件もない', () => {
@@ -438,5 +439,39 @@ describe('施設の画面に立つ人（区切り4 のあとの直し）', () =>
       ['passerby', 'silhouette'],
     ])
     expect(content.characters.find((c) => c.id === 'announcement')?.roleJa).toBe('放送')
+  })
+})
+
+describe('第2部（Phase 8）の準備', () => {
+  it('すべてのイベントを終えたときの言葉は、ゲームに入っているいちばん後ろの章の allDoneJa（Q5。第10章までの今は、今までの言葉のまま）', () => {
+    expect(allDoneText(content.chapters, content.events)).toBe('ソウルでの1か月をクリアしました！続きの章は準備中です。好きな場所で遊び直せます')
+  })
+
+  type Area = { x: number; y: number; w: number; h: number }
+  const overlaps = (a: Area, b: Area) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
+  const inside = (a: Area) => a.x >= 0 && a.y >= 0 && a.x + a.w <= 100 && a.y + a.h <= 100
+
+  // 第2部で足す施設の札の位置（Phase 8 の計画。繁華街のマップの絵の建物に合わせた。施設は、その章の教材が届いた区切りで locations.json に入れる）
+  const planned: Record<string, Area> = {
+    big_cafe: { x: 55, y: 36, w: 40, h: 20 }, // 市場の右の、テラスにパラソルのあるガラスの建物（第12章）
+    hospital: { x: 60, y: 6, w: 37, h: 24 }, // 右上の白い大きな建物（入口に屋根）（第13章）
+    cinema: { x: 3, y: 4, w: 42, h: 22 }, // 左上のフィルムの飾りの建物（第17章。Phase 9）
+  }
+
+  it('第2部で足す施設（big_cafe・hospital・cinema）の札の位置は、繁華街のほかの札と重ならず、マップの外にはみ出さない', () => {
+    const downtown = content.districts.find((d) => d.id === 'downtown')
+    const others: [string, Area][] = [
+      ...content.locations.flatMap((l): [string, Area][] => (l.district === 'downtown' && l.mapArea !== undefined && !(l.id in planned) ? [[l.id, l.mapArea]] : [])),
+      ...(downtown?.exits ?? []).map((e): [string, Area] => [e.nameJa, e.mapArea]),
+    ]
+    const entries = Object.entries(planned)
+    for (const [id, area] of entries) {
+      expect(inside(area), id).toBe(true)
+      for (const [other, otherArea] of others) expect(overlaps(area, otherArea), `${id} と ${other}`).toBe(false)
+      for (const [id2, area2] of entries) if (id2 !== id) expect(overlaps(area, area2), `${id} と ${id2}`).toBe(false)
+      // locations.json に入れたら、計画の位置と同じにする（変えるときはここも直す）
+      const added = findLocation(id)
+      if (added !== undefined) expect(added).toMatchObject({ district: 'downtown', mapArea: area })
+    }
   })
 })

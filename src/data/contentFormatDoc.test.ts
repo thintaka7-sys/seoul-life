@@ -107,7 +107,8 @@ describe('docs/CONTENT_FORMAT.md の見本', () => {
       // 施設・キャラクター・章・調整値は実際のデータを使う
       locations: { 'locations.json': content.locations },
       characters: { 'characters.json': content.characters },
-      chapters: { 'chapters.json': content.chapters },
+      // 見本のイベントは第10章より前の章までなので、終わりの言葉（allDoneJa）を足しておく
+      chapters: { 'chapters.json': content.chapters.map((c) => ({ allDoneJa: `第${c.chapter}章までクリア`, ...c })) },
       districts: { 'districts.json': content.districts },
       achievements: { 'sample-achievements': samples.get('achievements') },
       furniture: { 'sample-furniture': samples.get('furniture') },

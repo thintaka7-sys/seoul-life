@@ -279,7 +279,9 @@ describe('会話の検証', () => {
 
   it('章が範囲外だと除外される', () => {
     expect(issuesOf('conversations', { ...validConversation, chapter: 0 })[0]?.path).toBe('chapter')
-    expect(issuesOf('conversations', { ...validConversation, chapter: 11 })[0]?.path).toBe('chapter')
+    expect(issuesOf('conversations', { ...validConversation, chapter: 21 })[0]?.path).toBe('chapter')
+    // 第2部（第11〜20章。Phase 8）の章は書ける
+    expect(issuesOf('conversations', { ...validConversation, chapter: 20 })).toEqual([])
   })
 
   it('freeAnswer.answers が空だと除外される', () => {
@@ -452,7 +454,7 @@ const base: ContentInput = {
   books: {},
   menus: {},
   orders: {},
-  chapters: { 'ch.json': Array.from({ length: 10 }, (_, i) => ({ chapter: i + 1, titleJa: `第${i + 1}章`, goalJa: 'できること' })) },
+  chapters: { 'ch.json': Array.from({ length: 20 }, (_, i) => ({ chapter: i + 1, titleJa: `第${i + 1}章`, goalJa: 'できること', allDoneJa: `第${i + 1}章までクリア` })) },
   achievements: {},
   furniture: {},
   confusables: {},
@@ -1208,7 +1210,7 @@ describe('実績（src/data/achievements/。Phase 4）', () => {
     [a({ titleJa: '첫걸음' }), 'titleJa'],
     [a({ condition: { type: 'unknown', target: 5 } }), 'condition.type'],
     [a({ condition: { type: 'wordsLearned', target: 0 } }), 'condition.target'],
-    [a({ condition: { type: 'chapterCleared', target: 11 } }), 'condition.target'],
+    [a({ condition: { type: 'chapterCleared', target: 21 } }), 'condition.target'],
     [a({ coins: -5 }), 'coins'],
     [a({ reviewed: 'yes' }), 'reviewed'],
     [a({ extra: 1 }), 'extra'],

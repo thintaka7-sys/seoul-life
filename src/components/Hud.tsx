@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useGame } from '../app/GameContext'
 import { content, findLocation } from '../data'
-import { hudObjective } from '../game/events/objective'
+import { allDoneText, hudObjective } from '../game/events/objective'
 import { levelProgress } from '../game/progression/level'
 import { useCountUp } from './useCountUp'
 
@@ -18,7 +18,7 @@ export function Hud() {
     lastShownXp = value
   }, [value])
   if (save === null) return null
-  const objective = hudObjective(content.events, save.progress, (id) => findLocation(id)?.nameJa)
+  const objective = hudObjective(content.events, save.progress, (id) => findLocation(id)?.nameJa, allDoneText(content.chapters, content.events))
   const level = levelProgress(value, content.balance.levels)
 
   return (

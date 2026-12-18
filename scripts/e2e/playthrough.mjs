@@ -8,7 +8,7 @@
 // - 章の終わりの画面に「第N章 クリア」と章の題が出る。unlocks の施設が開いた知らせが出る
 // - イベントを終えると施設の画面に戻り、終えたイベントとして記録される
 // - 好きな順のイベント（前提を満たしたイベントが複数。第10章）：マップの目標の印が始められる施設すべてに付き、HUD が「好きな順に：…（残りn）」。
-//   --order reverse で、ファイルと逆の順に遊ぶ。まだ前提を満たしていないイベントのボタンは出ない。全部を終えたら HUD に「ソウルでの1か月をクリアしました！…」
+//   --order reverse で、ファイルと逆の順に遊ぶ。まだ前提を満たしていないイベントのボタンは出ない。全部を終えたら HUD に、いちばん後ろの章の終わりの言葉（chapters.json の allDoneJa）
 // - 段階の種類ごとに、横スクロールなし・ボタン44px以上。仮データの印（reviewed: false）が出ない
 // - 単語の小テスト（GAME_SPEC 4-2。Phase 6）：各章の最初の単語の「覚えよう」だけ設定でオンにし、問題の数・形・選択肢・最後のもう一度・
 //   終わりの画面・復習の記録を確かめる（偽の読み上げで「聞いて選ぶ」も出す）。幅の最後に、日付を1日進めて今日の復習に出ることも確かめる
@@ -99,8 +99,8 @@ function availableIn(progress) {
   const done = new Set(progress.completedEvents)
   return events.filter((e) => !done.has(e.id) && e.requires.every((r) => done.has(r)))
 }
-/** HUD の目標の言葉（ゲームの src/game/events/objective.ts と同じ） */
-const ALL_DONE_TEXT = 'ソウルでの1か月をクリアしました！続きの章は準備中です。好きな場所で遊び直せます'
+/** すべて終えたときの HUD の目標の言葉（ゲームの src/game/events/objective.ts の allDoneText と同じ：いちばん後ろの章の allDoneJa。Phase 8 の Q5） */
+const ALL_DONE_TEXT = readJson('chapters/chapters.json').find((c) => c.chapter === Math.max(...events.map((e) => e.chapter)))?.allDoneJa
 const hudText = () => evaluate(`document.querySelector('.hud__objective')?.textContent.replace(/^目標/, '') ?? null`)
 const anyOrderText = (available) => `好きな順に：${[...new Set(available.map((e) => locations.get(e.location)?.nameJa ?? e.location))].join('・')}（残り${available.length}）`
 /** 好きな順のイベントを確かめた幅（マップの写真は幅ごとに1回） */

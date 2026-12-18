@@ -875,6 +875,11 @@ export interface Chapter {
   titleJa: string
   /** できるようになること */
   goalJa: string
+  /**
+   * すべてのイベントを終えたときに HUD の目標に出す言葉（Phase 8 の Q5）。
+   * ゲームに入っているいちばん後ろの章（イベントのある章）で使うので、その章には必ず書く
+   */
+  allDoneJa?: string
 }
 
 // ---------- 実績（GAME_SPEC 7-2・7-3。Phase 4） ----------
