@@ -3333,6 +3333,253 @@ h2.step-heading {
   font-size: 0.85rem;
 }
 
+/* 分かれ道の図（figures の branch。Phase 8 区切り0.5）。図の幅が足りるときだけ道を横に並べ（道1本あたり約180px）、足りなければ縦に並べる。
+   文法カードは PC でも幅が約500px なので、画面の幅ではなく図の幅で決める。
+   種類（kind）の色は、音節の図のマスに合わせる（パッチム＝緑、母音＝オレンジ） */
+.figure--branch {
+  container-type: inline-size;
+  --branch-accent: var(--color-border);
+  --branch-tint: #fff;
+  gap: 8px;
+}
+.branch--batchim {
+  --branch-accent: #8cbf85;
+  --branch-tint: #dcefd9;
+}
+.branch--vowel {
+  --branch-accent: #e7a86a;
+  --branch-tint: #fde2c8;
+}
+.branch__kind {
+  justify-self: start;
+  margin: 0;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--branch-tint);
+  border: 1px solid var(--branch-accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.branch__question {
+  margin: 0;
+  justify-self: center;
+  padding: 6px 14px;
+  border-radius: 10px;
+  background: #fff;
+  border: 2px solid var(--branch-accent);
+  font-weight: 700;
+  text-align: center;
+}
+.branch__routes {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0 0 0 14px;
+  list-style: none;
+  border-left: 3px solid var(--branch-accent);
+}
+.branch__route {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  min-width: 0;
+}
+.branch__route::before {
+  content: '';
+  position: absolute;
+  left: -17px;
+  top: 22px;
+  width: 16px;
+  border-top: 3px solid var(--branch-accent);
+}
+.branch__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+.branch__condition {
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 8px;
+  background: var(--branch-tint);
+}
+.branch__form {
+  font-family: var(--font-ko);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+.branch__examples {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.branch__example {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.branch__example-text {
+  font-family: var(--font-ko);
+  overflow-wrap: anywhere;
+}
+.branch__example-text > [lang='ko'] {
+  white-space: nowrap;
+}
+.branch__example-korean {
+  font-weight: 700;
+}
+.branch__example-reading {
+  display: block;
+  font-family: inherit;
+}
+.branch__note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+@container (min-width: 400px) {
+  .branch__routes--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 14px 0 0;
+    border-left: none;
+    border-top: 3px solid var(--branch-accent);
+  }
+  .branch__routes--2 > .branch__route::before {
+    left: 50%;
+    top: -17px;
+    width: 0;
+    height: 16px;
+    border-top: none;
+    border-left: 3px solid var(--branch-accent);
+  }
+  .branch__routes--2 .branch__head {
+    justify-content: center;
+  }
+}
+@container (min-width: 560px) {
+  .branch__routes--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 14px 0 0;
+    border-left: none;
+    border-top: 3px solid var(--branch-accent);
+  }
+  .branch__routes--3 > .branch__route::before {
+    left: 50%;
+    top: -17px;
+    width: 0;
+    height: 16px;
+    border-top: none;
+    border-left: 3px solid var(--branch-accent);
+  }
+  .branch__routes--3 .branch__head {
+    justify-content: center;
+  }
+}
+@container (min-width: 720px) {
+  .branch__routes--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 14px 0 0;
+    border-left: none;
+    border-top: 3px solid var(--branch-accent);
+  }
+  .branch__routes--4 > .branch__route::before {
+    left: 50%;
+    top: -17px;
+    width: 0;
+    height: 16px;
+    border-top: none;
+    border-left: 3px solid var(--branch-accent);
+  }
+  .branch__routes--4 .branch__head {
+    justify-content: center;
+  }
+}
+
+/* 変化の段階の図（figures の change。Phase 8 区切り0.5）。ふだんは縦（↓ の下にひとこと）、図の幅が 640px 以上あれば横に並べる */
+.figure--change {
+  container-type: inline-size;
+}
+.change {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.change__step {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.change__arrow {
+  display: grid;
+  grid-template-columns: auto;
+  justify-items: center;
+  gap: 2px;
+}
+.change__arrow-mark {
+  display: inline-block;
+  transform: rotate(90deg);
+  color: var(--color-muted);
+  font-weight: 700;
+}
+.change__note {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  text-align: center;
+  max-width: 18em;
+}
+.change__form-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.change__mark {
+  background: #fde2c8;
+  color: inherit;
+  border-radius: 4px;
+  padding: 0 2px;
+  box-shadow: inset 0 -3px 0 #e7a86a;
+}
+@container (min-width: 640px) {
+  .change {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .change__step {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .change__step > .formation__group,
+  .change__step > .change__form-line {
+    min-height: 44px;
+    align-items: center;
+  }
+  .change__arrow {
+    max-width: 9em;
+    padding-top: 10px;
+  }
+  .change__arrow-mark {
+    transform: none;
+  }
+}
+
 /* 時計の図（figures の clock。区切り5）。文字盤・数字・針は画面の作りで描く。続いた時計は横に並べる */
 .figures__row {
   display: grid;

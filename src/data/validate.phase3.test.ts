@@ -279,6 +279,92 @@ describe('figures（23章）', () => {
     }
   })
 
+  describe('分かれ道の図（branch）・変化の段階の図（change）。Phase 8 区切り0.5', () => {
+    const route = (form: string, korean: string, extra: Record<string, unknown> = {}) => ({ conditionJa: `条件${form}`, form, examples: [{ korean }], ...extra })
+    const branch = (extra: Record<string, unknown> = {}) => ({
+      type: 'branch',
+      kind: 'vowel',
+      questionJa: '語幹の最後の母音は？',
+      routes: [route('아요', '가요'), route('어요', '먹어요'), route('해요', '공부해요')],
+      ...extra,
+    })
+    const change = (extra: Record<string, unknown> = {}) => ({
+      type: 'change',
+      stages: [{ parts: ['마시', '어요'] }, { korean: '마시어요', mark: '시어' }, { korean: '마셔요', mark: '셔', noteJa: 'ㅣ と ㅓ がくっついて ㅕ になる' }],
+      resultPronunciation: 'マショヨ',
+      ...extra,
+    })
+
+    it('正しい形を読み込む（kind・noteJa・例の base・pronunciation は任意）', () => {
+      const r = grammar([
+        branch({ noteJa: 'ひとこと', routes: [route('로', '저기로', { noteJa: 'ㄹ も 로' }), { conditionJa: 'ほか', form: '으로', examples: [{ korean: '오른쪽으로', base: '오른쪽', pronunciation: 'オルンチョグロ' }, { korean: '집으로' }] }] }),
+        branch({ kind: undefined }),
+        change(),
+        { type: 'change', stages: [{ korean: '저는' }, { korean: '전', mark: '전' }] },
+      ])
+      expect(r.issues).toEqual([])
+      expect(r.grammar[0]?.figures).toEqual([
+        {
+          type: 'branch',
+          kind: 'vowel',
+          questionJa: '語幹の最後の母音は？',
+          noteJa: 'ひとこと',
+          routes: [
+            { conditionJa: '条件로', form: '로', examples: [{ korean: '저기로' }], noteJa: 'ㄹ も 로' },
+            { conditionJa: 'ほか', form: '으로', examples: [{ korean: '오른쪽으로', base: '오른쪽', pronunciation: 'オルンチョグロ' }, { korean: '집으로' }] },
+          ],
+        },
+        { type: 'branch', questionJa: '語幹の最後の母音は？', routes: [{ conditionJa: '条件아요', form: '아요', examples: [{ korean: '가요' }] }, { conditionJa: '条件어요', form: '어요', examples: [{ korean: '먹어요' }] }, { conditionJa: '条件해요', form: '해요', examples: [{ korean: '공부해요' }] }] },
+        { type: 'change', stages: [{ parts: ['마시', '어요'] }, { korean: '마시어요', mark: '시어' }, { korean: '마셔요', mark: '셔', noteJa: 'ㅣ と ㅓ がくっついて ㅕ になる' }], resultPronunciation: 'マショヨ' },
+        { type: 'change', stages: [{ korean: '저는' }, { korean: '전', mark: '전' }] },
+      ])
+    })
+
+    it('分かれ道の図の誤りを見つける', () => {
+      const four = [route('가', '가요'), route('나', '나요'), route('다', '다요'), route('라', '라요')]
+      expect(grammar([branch({ routes: four })]).issues).toEqual([])
+      const bads: Record<string, unknown>[] = [
+        { routes: [route('아요', '가요')] },
+        { routes: [...four, route('마', '마요')] },
+        { kind: 'final' },
+        { questionJa: undefined },
+        { color: 'red' },
+        { routes: [route('아요', '가요', { examples: [] }), route('어요', '먹어요')] },
+        { routes: [route('아요', '가요', { examples: [{ korean: '가요' }, { korean: '봐요' }, { korean: '와요' }] }), route('어요', '먹어요')] },
+        { routes: [{ conditionJa: '条件', examples: [{ korean: '가요' }] }, route('어요', '먹어요')] },
+        { routes: [{ form: '아요', examples: [{ korean: '가요' }] }, route('어요', '먹어요')] },
+        { routes: [route('아요', '가요', { image: 'x' }), route('어요', '먹어요')] },
+        { routes: [route('아요', '가요', { examples: [{ korean: '가요', pronunciation: 'kayo' }] }), route('어요', '먹어요')] },
+        { routes: [route('아요', '가요', { examples: [{ base: '가다' }] }), route('어요', '먹어요')] },
+      ]
+      for (const bad of bads) expect(grammar([branch(bad)]).issues, JSON.stringify(bad)).not.toEqual([])
+    })
+
+    it('変化の段階の図の誤りを見つける', () => {
+      const five = [{ parts: ['가', '아요'] }, { korean: '가아요' }, { korean: '가요' }, { korean: '가요' }, { korean: '가요' }]
+      expect(grammar([change({ stages: five, resultPronunciation: undefined })]).issues).toEqual([])
+      const bads: Record<string, unknown>[] = [
+        { stages: [{ korean: '마셔요' }] },
+        { stages: [...five, { korean: '가요' }], resultPronunciation: undefined },
+        // parts は最初の段階だけ。korean と parts の両方・どちらもなしは誤り
+        { stages: [{ korean: '마시어요' }, { parts: ['마시', '어요'] }, { korean: '마셔요' }] },
+        { stages: [{ parts: ['마시', '어요'], korean: '마시어요' }, { korean: '마셔요' }] },
+        { stages: [{ noteJa: 'x' }, { korean: '마셔요' }] },
+        { stages: [{ parts: ['마시어요'] }, { korean: '마셔요' }] },
+        // mark は korean の中にある文字だけ。parts の段階には書けない
+        { stages: [{ parts: ['마시', '어요'] }, { korean: '마셔요', mark: '셰' }] },
+        { stages: [{ parts: ['마시', '어요'], mark: '시' }, { korean: '마셔요' }] },
+        // 最初の段階の noteJa、最後が parts、知らない項目、読みの誤り
+        { stages: [{ korean: '저는', noteJa: 'x' }, { korean: '전' }] },
+        { stages: [{ parts: ['저', '는'] }, { parts: ['저', '는'] }] },
+        { stages: [{ parts: ['마시', '어요'] }, { korean: '마셔요', color: 'red' }] },
+        { resultPronunciation: 'mashoyo' },
+        { result: '마셔요' },
+      ]
+      for (const bad of bads) expect(grammar([change(bad)]).issues, JSON.stringify(bad)).not.toEqual([])
+    })
+  })
+
   it('ハングルのレッスン・文字・ドリル・聞き分けの組にも付けられる', () => {
     const fig = [{ type: 'syllable', korean: '아' }]
     const r = with_({

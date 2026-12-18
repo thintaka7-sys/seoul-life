@@ -38,6 +38,10 @@ import {
   type Balance,
   type Chapter,
   type ChapterTest,
+  BRANCH_KINDS,
+  type BranchExample,
+  type BranchRoute,
+  type ChangeStage,
   type CompareItem,
   type Figure,
   type FigureLabel,
@@ -474,12 +478,86 @@ const FIGURE_KEYS: Record<FigureType, readonly string[]> = {
   syllable: ['type', 'korean', 'noteJa'],
   compare: ['type', 'items', 'captionJa'],
   clock: ['type', 'hour', 'minute', 'korean', 'pronunciation', 'noteJa'],
+  branch: ['type', 'kind', 'questionJa', 'routes', 'noteJa'],
+  change: ['type', 'stages', 'resultPronunciation'],
 }
 const FIGURE_LABEL_KEYS = ['x', 'y', 'textJa', 'arrow'] as const
 const COMPARE_ITEM_KEYS = ['korean', 'pronunciation', 'image', 'noteJa'] as const
 const SYLLABLE = /^[가-힣]$/
 const COMPARE_MIN = 2
 const COMPARE_MAX = 3
+const BRANCH_ROUTE_KEYS = ['conditionJa', 'form', 'examples', 'noteJa'] as const
+const BRANCH_EXAMPLE_KEYS = ['korean', 'base', 'pronunciation'] as const
+const BRANCH_ROUTES_MIN = 2
+const BRANCH_ROUTES_MAX = 4
+const BRANCH_EXAMPLES_MAX = 2
+const CHANGE_STAGE_KEYS = ['parts', 'korean', 'mark', 'noteJa'] as const
+const CHANGE_STAGES_MIN = 2
+const CHANGE_STAGES_MAX = 5
+
+/** 配列の数が多すぎないか（少なすぎるのは objArray が知らせる） */
+function checkMaxLength(o: Obj, key: string, base: string, errs: FieldError[], min: number, max: number, what: string): void {
+  const v = o[key]
+  if (Array.isArray(v) && v.length > max) errs.push({ path: joinPath(base, key), message: `${what}は ${min}〜${max} 個にしてください` })
+}
+
+/** 分かれ道の図の1本 */
+function parseBranchRoute(r: Obj, rPath: string, errs: FieldError[]): BranchRoute | undefined {
+  checkKnownKeys(r, BRANCH_ROUTE_KEYS, rPath, errs)
+  const conditionJa = text(r, 'conditionJa', rPath, errs)
+  const form = text(r, 'form', rPath, errs)
+  const noteJa = optionalText(r, 'noteJa', rPath, errs)
+  const examples: BranchExample[] = []
+  for (const { value: e, path: ePath } of objArray(r, 'examples', rPath, errs, 1) ?? []) {
+    checkKnownKeys(e, BRANCH_EXAMPLE_KEYS, ePath, errs)
+    const korean = text(e, 'korean', ePath, errs)
+    const base = optionalText(e, 'base', ePath, errs)
+    const pronunciation = e['pronunciation'] === undefined ? undefined : reading(e, 'pronunciation', ePath, errs, korean)
+    if (korean === undefined) continue
+    const example: BranchExample = { korean }
+    if (base !== undefined) example.base = base
+    if (pronunciation !== undefined) example.pronunciation = pronunciation
+    examples.push(example)
+  }
+  checkMaxLength(r, 'examples', rPath, errs, 1, BRANCH_EXAMPLES_MAX, '例')
+  if (conditionJa === undefined || form === undefined) return undefined
+  const route: BranchRoute = { conditionJa, form, examples }
+  if (noteJa !== undefined) route.noteJa = noteJa
+  return route
+}
+
+/** 変化の段階の1つ（最初の段階だけ parts で書ける） */
+function parseChangeStage(st: Obj, stPath: string, index: number, errs: FieldError[]): ChangeStage | undefined {
+  checkKnownKeys(st, CHANGE_STAGE_KEYS, stPath, errs)
+  const noteJa = optionalText(st, 'noteJa', stPath, errs)
+  const hasParts = st['parts'] !== undefined
+  const hasKorean = st['korean'] !== undefined
+  if (hasParts === hasKorean) {
+    errs.push({ path: stPath, message: '段階には parts（部品）か korean（形）のどちらか1つを書いてください' })
+    return undefined
+  }
+  if (hasParts) {
+    if (index !== 0) {
+      errs.push({ path: joinPath(stPath, 'parts'), message: 'parts（部品）は最初の段階にだけ書けます' })
+      return undefined
+    }
+    if (st['mark'] !== undefined) errs.push({ path: joinPath(stPath, 'mark'), message: 'mark（色を付ける文字）は、korean を書いた段階にだけ書けます' })
+    const parts = textArray(st, 'parts', stPath, errs, { optional: false, min: 2 })
+    if (parts === undefined) return undefined
+    return noteJa === undefined ? { parts } : { parts, noteJa }
+  }
+  const korean = text(st, 'korean', stPath, errs)
+  const mark = optionalText(st, 'mark', stPath, errs)
+  if (korean === undefined) return undefined
+  if (mark !== undefined && !korean.includes(mark)) {
+    errs.push({ path: joinPath(stPath, 'mark'), message: `mark（色を付ける文字）「${mark}」が、この段階の korean「${korean}」の中にありません` })
+    return undefined
+  }
+  const stage: ChangeStage = { korean }
+  if (mark !== undefined) stage.mark = mark
+  if (noteJa !== undefined) stage.noteJa = noteJa
+  return stage
+}
 
 function parseFigure(value: Obj, path: string, errs: FieldError[]): Figure | undefined {
   const type = oneOf(value, 'type', path, errs, FIGURE_TYPES)
@@ -565,6 +643,42 @@ function parseFigure(value: Obj, path: string, errs: FieldError[]): Figure | und
       if (hour === undefined || minute === undefined || korean === undefined || pronunciation === undefined) return undefined
       const fig: Figure = { type, hour, minute, korean, pronunciation }
       if (noteJa !== undefined) fig.noteJa = noteJa
+      return fig
+    }
+    case 'branch': {
+      const kind = value['kind'] === undefined ? undefined : oneOf(value, 'kind', path, errs, BRANCH_KINDS)
+      const questionJa = text(value, 'questionJa', path, errs)
+      const noteJa = optionalText(value, 'noteJa', path, errs)
+      const routes: BranchRoute[] = []
+      for (const { value: r, path: rPath } of objArray(value, 'routes', path, errs, BRANCH_ROUTES_MIN) ?? []) {
+        const route = parseBranchRoute(r, rPath, errs)
+        if (route !== undefined) routes.push(route)
+      }
+      checkMaxLength(value, 'routes', path, errs, BRANCH_ROUTES_MIN, BRANCH_ROUTES_MAX, '道')
+      if (questionJa === undefined) return undefined
+      const fig: Figure = { type, questionJa, routes }
+      if (kind !== undefined) fig.kind = kind
+      if (noteJa !== undefined) fig.noteJa = noteJa
+      return fig
+    }
+    case 'change': {
+      const stages: ChangeStage[] = []
+      const stageValues = objArray(value, 'stages', path, errs, CHANGE_STAGES_MIN) ?? []
+      stageValues.forEach(({ value: st, path: stPath }, i) => {
+        const stage = parseChangeStage(st, stPath, i, errs)
+        if (stage !== undefined) stages.push(stage)
+      })
+      checkMaxLength(value, 'stages', path, errs, CHANGE_STAGES_MIN, CHANGE_STAGES_MAX, '段階')
+      const first = stageValues[0]
+      if (first !== undefined && first.value['noteJa'] !== undefined) {
+        errs.push({ path: joinPath(first.path, 'noteJa'), message: 'noteJa は、その段階に入る矢印の下に出すので、最初の段階には書けません' })
+      }
+      const last = stages[stages.length - 1]
+      const lastKorean = last !== undefined && 'korean' in last ? last.korean : undefined
+      if (last !== undefined && lastKorean === undefined) errs.push({ path: joinPath(path, 'stages'), message: '最後の段階は korean（形）で書いてください' })
+      const resultPronunciation = value['resultPronunciation'] === undefined ? undefined : reading(value, 'resultPronunciation', path, errs, lastKorean)
+      const fig: Figure = { type, stages }
+      if (resultPronunciation !== undefined) fig.resultPronunciation = resultPronunciation
       return fig
     }
   }

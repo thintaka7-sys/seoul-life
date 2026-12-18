@@ -3,7 +3,7 @@
 新しいチャットの Claude Code が、これを読めば続きから作業できるようにするためのメモです。
 仕様書（GAME_SPEC.md）・CLAUDE.md・docs/CONTENT_FORMAT.md に書いてあることは繰り返しません。
 
-- 最終更新：2026-12-18（**Phase 8「第2部の前半（第11〜15章）」区切り0**）。その前：2026-12-18（Phase 7「AI会話」完了（見送り）。そのときの引き継ぎメモの全文は docs/archive/HANDOFF_phase7-complete.md）
+- 最終更新：2026-12-18（**Phase 8「第2部の前半（第11〜15章）」区切り0.5（新しい図の種類）**）。その前：同じ日の区切り0。その前：2026-12-18（Phase 7「AI会話」完了（見送り）。そのときの引き継ぎメモの全文は docs/archive/HANDOFF_phase7-complete.md）
 - 更新のきまり：Phase が完了したら（人間の承認後）、このファイルを更新してコミットする（CLAUDE.md）。**このファイルには、今の状態・毎回守る決まり・次にやること・先送りの課題だけを書く**。Phase の途中の記録が長くなったら、完了のときに docs/archive/ に移す
 - **新しいチャットで最初に読むところ**：このファイルの全部 → GAME_SPEC.md の冒頭・1章・12章（今の Phase）。ほかは4章の索引から、作業に関わるものだけ読む
 - 文中の「2章「…」」「3章「…」」（移したファイルの中や表の中の古い書き方）は、分ける前の章の番号：2章は docs/DECISIONS.md、3章は docs/PROCEDURES.md、5章・6章は docs/archive/HANDOFF_phase6-complete.md
@@ -15,13 +15,13 @@
 | 項目 | 内容 |
 |---|---|
 | 完了した Phase | Phase 0、1、1.5、2（2026-11-20 承認）、2.5（2026-11-21）、2.6（2026-11-22）、3（2026-11-25 承認）、4（2026-11-30 承認。Antigravity の検証（2026-11-26）は合格・不具合なし。そのあと人間が iPhone で家具の見え方などを確かめ、直した）、**5「第4章〜第10章と街の拡張」（2026-12-12 承認。Antigravity の検証（2026-12-11）は Critical・High なし。BUG-011〜013 を直し、再検証で合格。検証のあとの直しは人間が iPhone で確かめた）**、**6「仕上げ・公開」（2026-12-16 承認。Antigravity の検証（2026-12-15）は Critical・High なし。BUG-015〜017 を直し、再検証（2026-12-16）で合格）**、**7「AI会話」（2026-12-18、見送りで完了。開発者の承認。ゲーム本体は変えていないので Antigravity の検証なし。評価と試しの結果、正式機能にしない。理由と「次に試すなら」は docs/AI_CONVERSATION.md「Phase 7 の結論」）** |
-| 今の Phase | **Phase 8「第2部の前半（第11〜15章）」**（2026-12-18 に計画を承認。GAME_SPEC 12章。教材の計画は docs/PART2_MATERIALS_PLAN.md）。**区切り0（教材が届く前の準備）を終えた**。次は区切り1〜5（第11〜15章を1章ずつ。2章）。Phase 7 の記録は docs/archive/HANDOFF_phase7-complete.md、Phase 6 の記録は docs/archive/HANDOFF_phase6-complete.md 5章 |
+| 今の Phase | **Phase 8「第2部の前半（第11〜15章）」**（2026-12-18 に計画を承認。GAME_SPEC 12章。教材の計画は docs/PART2_MATERIALS_PLAN.md）。**区切り0（教材が届く前の準備）と区切り0.5（新しい図の種類：分かれ道の図・変化の段階の図。CONTENT_FORMAT 23章）を終えた**。次は区切り1〜5（第11〜15章を1章ずつ。2章）。Phase 7 の記録は docs/archive/HANDOFF_phase7-complete.md、Phase 6 の記録は docs/archive/HANDOFF_phase6-complete.md 5章 |
 | 公開URL | https://thintaka7-sys.github.io/seoul-life/ （main に push すると GitHub Actions が検査・ビルド・公開する）。検索サイトには載せない（2章） |
 | 最新のコミット | `git log -1` で確認。Phase 5・6 の主なコミットは docs/archive/HANDOFF_phase6-complete.md の1章・5章 |
 | 画面に出しているバージョン | **タイトル画面の「開発版」の表示は、Phase 6 の完了のときに消した**（開発者の希望。PHASE6_PLAN 3-2・Q7、GAME_SPEC 3-1 A・G。e2e の phase4.mjs が「出ていない」ことを確かめている）。**版の番号は設定の画面のいちばん下**（「版 2026-12-16・3916430」の形。最後のコミットの日付と番号。build のときに `vite.config.ts` が git から入れる（`__BUILD_INFO__`・`src/app/buildInfo.ts`）。手元でコミットしていない変更があると番号に「+」。遊び方の「困ったときは」が、この番号を知らせてもらう案内） |
 | 仕様書 | GAME_SPEC.md **v2.23**（2026-12-18。第2部（第11〜20章）を5章・2-3・6-1・12章・15章に入れた。v2.22 からの変更履歴は18章、v2.21 までは docs/archive/GAME_SPEC_CHANGELOG.md）。第10章までの中身はすべてゲームに入っている（Phase 7 の AI会話は見送り）。第11〜20章は Phase 8・9 で入れる |
-| 単体テスト | 73ファイル・1108件（すべて成功。2026-12-18、Phase 8 区切り0。Phase 7 完了から5件増えた：終わりの言葉・章の上限・第2部の施設の札の位置） |
-| ブラウザでの確認 | `scripts/e2e/` の15本（docs/PROCEDURES.md「ブラウザでの確認」、件数は `scripts/e2e/README.md`）。最後の結果（2026-12-16、Phase 6 完了。手元の preview）：chapters 301・phase2 91・phase3 114・phase25 252・phase26 108・phase4 196・screens 79・silent-mode 48・old-saves 25・qa-saves 42・note 133・ux 50・howto 44・playthrough --from 1 で 1934・--from 10 で 346・reverse で 350・第1章だけ（2つの幅）154・幅320 で 78、すべて成功。pwa-update は 16/18（A の2件）だったが、**Phase 8 区切り0 で台本の待ち方を直し、18/18 を6回続けて通った**（5章）。phase25・phase26 は出る問題の形で件数が少し動く。手元で全部を1本ずつ流して約55分（--from 1 が約17分）。Phase ごとの結果の移り変わりは docs/archive/HANDOFF_phase6-complete.md の1章 |
+| 単体テスト | 74ファイル・1116件（すべて成功。2026-12-18、Phase 8 区切り0.5。区切り0 から8件増えた：新しい図の形の検査3件・描き方5件。描き方のテスト `*.test.tsx` も流れるように vite.config.ts の include に足した） |
+| ブラウザでの確認 | `scripts/e2e/` の16本（区切り0.5 で figures を足した）（docs/PROCEDURES.md「ブラウザでの確認」、件数は `scripts/e2e/README.md`）。最後の結果（2026-12-16、Phase 6 完了。手元の preview）：chapters 301・phase2 91・phase3 114・phase25 252・phase26 108・phase4 196・screens 79・silent-mode 48・old-saves 25・qa-saves 42・note 133・ux 50・howto 44・playthrough --from 1 で 1934・--from 10 で 346・reverse で 350・第1章だけ（2つの幅）154・幅320 で 78、すべて成功。pwa-update は 16/18（A の2件）だったが、**Phase 8 区切り0 で台本の待ち方を直し、18/18 を6回続けて通った**（5章）。phase25・phase26 は出る問題の形で件数が少し動く。手元で全部を1本ずつ流して約55分（--from 1 が約17分）。Phase ごとの結果の移り変わりは docs/archive/HANDOFF_phase6-complete.md の1章 |
 | QA_REPORT.md | BUG-001〜017 すべて再検証OK。Phase 6 は Antigravity の検証（2026-12-15）で Critical・High なし。BUG-015（Medium）・016・017（Low）を直し、再検証（2026-12-16）で合格。最後に「Phase 6 完了の記録」（2026-12-16）。**次の不具合の番号は BUG-018** |
 | セーブデータ | **v8**（`seoul-life:save`。v7 に、読んだ絵本の記録 `progress.booksRead` を追加（Phase 5 の第6章）。`src/storage/saveData.ts` の `SaveDataV8`）。設定は **v8**（`seoul-life:settings`。v7 で最後に書き出した日時 `lastExportAt`、v8（Phase 6 区切り1）で単語の小テストのオン・オフ `wordQuiz`。初めはオン。書き出しに入れる）。Phase 5 で形式を変えたのは v8 の1回だけ。**Phase 6 区切り2（2026-12-13）でセーブデータを v9 に**（ノートの書き取りの記録 `note`：先生の説明を見たか `introSeen`・書いた回数 `sessions`・「もう一度書く」リスト `retry`・経験値が付いた日と回数 `xpDay`。`SaveDataV9`）、**設定を v9 に**（ノートの日本語のヒント `noteHint`。初めは出す。書き出しに入れる） |
 
@@ -44,7 +44,10 @@
   - KTX の切符は会話・リスニング・読み物で作る（Q3）。
   - **すべてのイベントを終えたときの言葉**は、章の一覧（chapters.json）の `allDoneJa` を、ゲームに入っているいちばん後ろの章から出す（Q5）。章を足すたびに、その章に入れる：第11〜14章は「第○章までクリアしました！続きの章は準備中です。好きな場所で遊び直せます」、第15章は「釜山行きの KTX の切符を手に入れました！旅の続きは準備中です。好きな場所で遊び直せます」（教材担当の案。第15章の教材のときに見直す）。章の一覧の `titleJa`・`goalJa` も章を足すときに入れる（GAME_SPEC 5章）。
   - **第11章を入れるときに直すもの**：遊び方の文（`src/app/howtoText.ts` の「1か月の暮らし」「全10章」）。言葉は区切り1 の計画で案を出す。
-  - 区切り0 の報告で開発者に聞いたこと（服屋の注文を、施設の画面から注文し直せるか。下の Q）の答えを、区切り1 の計画に入れる。
+  - **服屋の注文は、施設の画面から注文し直さない**（区切り0 の Q の答えは B、2026-12-18）。注文に「施設の画面から注文し直さない」任意の項目を足す（教材データの形の変更。区切り1 で入れる。練習はイベントの「遊び直し」で）。
+  - 服屋の店員の立ち絵は `assets-inbox/char_clothes_clerk_base.jpeg`・`char_clothes_clerk_sheet.jpeg` に届いている。区切り1 で取り込む（キャラクターID の案は `clothes_clerk`。名前は第11章の教材と一緒に届く。docs/ART_GUIDE.md 3-12）。
+  - **新しい図の種類（区切り0.5、2026-12-18 承認。Q1〜Q5 すべて A）**：分かれ道の図（`branch`。`kind` は `batchim`・`vowel` で札と色がそろう）と変化の段階の図（`change`。`stages`・`mark`）。形と見た目は CONTENT_FORMAT 23-1・23-2・23-4。図は文法カードの中で、図の幅が足りるときだけ横に並べる（PC の文法カードは図の幅が約476px なので、道が3本以上・変化の段階は PC でも縦）。表はまだ作らない（第12・16・17章を作るときに相談）。
+  - **第1部の文法カードに図を足すとき**（教材担当が第2・6・7・8・10章の分を content-inbox に置く。PART2_MATERIALS_PLAN 5-0 (3)）：カードごとの `figures` の配列全体を入れ替えるだけで、ほかの項目は変えない。入れる前と後で `figures` のほかに変わった所がないことを確かめて報告に書く。`reviewed: true` はそのまま（CONTENT_FORMAT 23-5）。入れたら `node scripts/e2e/figures.mjs` で写真を撮る。第6章 grammar_011 の位置の言葉の絵（image＋labels）は、絵が届いてから。
 
 ---
 

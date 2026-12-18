@@ -556,7 +556,7 @@ export interface GameEvent {
 // ---------- 図と絵（GAME_SPEC 4-11） ----------
 
 /** 図の種類。文字・矢印・ハングルは画像に描かず、画面の作りで描く */
-export const FIGURE_TYPES = ['image', 'formation', 'syllable', 'compare', 'clock'] as const
+export const FIGURE_TYPES = ['image', 'formation', 'syllable', 'compare', 'clock', 'branch', 'change'] as const
 export type FigureType = (typeof FIGURE_TYPES)[number]
 
 /** 絵の上に重ねる札（位置は絵の幅・高さに対する割合。0〜100） */
@@ -586,6 +586,28 @@ export interface CompareItem {
   noteJa?: string
 }
 
+/** 分かれ道の図の種類。書くと決まった札と色が付き、何度出ても同じ見た目になる（パッチム・母音の分かれ方） */
+export const BRANCH_KINDS = ['batchim', 'vowel'] as const
+export type BranchKind = (typeof BRANCH_KINDS)[number]
+
+/** 分かれ道の図の例（base があれば「가다 → 가요」と出す） */
+export interface BranchExample {
+  korean: string
+  base?: string
+  pronunciation?: string
+}
+
+/** 分かれ道の1本（条件 → 付ける形 → 例） */
+export interface BranchRoute {
+  conditionJa: string
+  form: string
+  examples: BranchExample[]
+  noteJa?: string
+}
+
+/** 変化の段階の1つ。最初の段階だけ parts（部品）で書ける。noteJa はこの段階に入る矢印の下に出す */
+export type ChangeStage = { parts: string[]; noteJa?: string } | { korean: string; mark?: string; noteJa?: string }
+
 export type Figure =
   /** 絵（Gemini で作る。文字は入れない）。札を重ねられる */
   | { type: 'image'; image: string; captionJa?: string; labels?: FigureLabel[] }
@@ -597,6 +619,10 @@ export type Figure =
   | { type: 'compare'; items: CompareItem[]; captionJa?: string }
   /** アナログ時計（文字盤・針は画面の作りで描く）。下に時刻の韓国語と読み（例：두 시 반） */
   | { type: 'clock'; hour: number; minute: number; korean: string; pronunciation: string; noteJa?: string }
+  /** 分かれ道（上に「何を見て決めるか」、2〜4本の道ごとに「条件 → 付ける形 → 例」） */
+  | { type: 'branch'; kind?: BranchKind; questionJa: string; routes: BranchRoute[]; noteJa?: string }
+  /** 変化の段階（例：마시＋어요 → 마시어요 → 마셔요。mark の文字に色を付ける） */
+  | { type: 'change'; stages: ChangeStage[]; resultPronunciation?: string }
 
 // ---------- おはなし（GAME_SPEC 3-2） ----------
 

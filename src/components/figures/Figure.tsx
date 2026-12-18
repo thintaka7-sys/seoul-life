@@ -1,8 +1,9 @@
 import type { CSSProperties } from 'react'
 import { assets } from '../../data'
-import type { CompareItem, Figure as FigureData, FigureLabel } from '../../data/types'
+import type { BranchKind, BranchRoute, ChangeStage, CompareItem, Figure as FigureData, FigureLabel } from '../../data/types'
 import { splitSyllable } from '../../learning/hangul/jamo'
 import { assetUrl } from '../scene/assetUrl'
+import { BRANCH_KIND_LABELS } from './branch'
 import { SpeakButton } from '../SpeakButton'
 import { CLOCK_RADIUS, CLOCK_SIZE, clockLabel, clockNumbers, clockTicks, hourHandAngle, minuteHandAngle, pointAt } from './clock'
 import { FINAL_COLORS as C, FINAL_VIEWBOX as V, finalDiagram, isBuiltInFigure, type BuiltInFigure } from './finalDiagram'
@@ -191,6 +192,115 @@ function ClockFigure({ hour, minute, korean, pronunciation, noteJa }: { hour: nu
   )
 }
 
+/** 分かれ道（上に「何を見て決めるか」、道ごとに「条件 → 付ける形 → 例」）。PC は道を横に、狭い画面は縦に並べる */
+function BranchFigure({ kind, questionJa, routes, noteJa }: { kind?: BranchKind; questionJa: string; routes: readonly BranchRoute[]; noteJa?: string }) {
+  return (
+    <div className={`figure figure--branch${kind === undefined ? '' : ` branch--${kind}`}`}>
+      {kind !== undefined && <p className="branch__kind">{BRANCH_KIND_LABELS[kind]}</p>}
+      <p className="branch__question">{questionJa}</p>
+      <ul className={`branch__routes branch__routes--${routes.length}`}>
+        {routes.map((r, i) => (
+          <li key={i} className="branch__route">
+            <p className="branch__head">
+              <span className="branch__condition">{r.conditionJa}</span>
+              <span className="formation__op" aria-hidden="true">
+                →
+              </span>
+              <span className="branch__form" lang="ko">
+                {r.form}
+              </span>
+            </p>
+            <ul className="branch__examples">
+              {r.examples.map((e, j) => (
+                <li key={j} className="branch__example">
+                  <span className="branch__example-text">
+                    {e.base !== undefined && (
+                      <>
+                        <span lang="ko">{e.base}</span>
+                        <span className="formation__op" aria-hidden="true">
+                          {' → '}
+                        </span>
+                      </>
+                    )}
+                    <span lang="ko" className="branch__example-korean">
+                      {e.korean}
+                    </span>
+                    {e.pronunciation !== undefined && <span className="muted small branch__example-reading">{e.pronunciation}</span>}
+                  </span>
+                  <SpeakButton text={e.korean} />
+                </li>
+              ))}
+            </ul>
+            {r.noteJa !== undefined && <p className="branch__note">{r.noteJa}</p>}
+          </li>
+        ))}
+      </ul>
+      {noteJa !== undefined && <p className="figure__caption">{noteJa}</p>}
+    </div>
+  )
+}
+
+/** mark の文字（最初に出てくる所）に色を付ける */
+function Marked({ korean, mark }: { korean: string; mark?: string }) {
+  const at = mark === undefined || mark === '' ? -1 : korean.indexOf(mark)
+  if (mark === undefined || at < 0) return <>{korean}</>
+  return (
+    <>
+      {korean.slice(0, at)}
+      <mark className="change__mark">{mark}</mark>
+      {korean.slice(at + mark.length)}
+    </>
+  )
+}
+
+/** 変化の段階（部品 → 途中の形 → 最後の形）。矢印の下に、その段階に入るときのひとこと */
+function ChangeFigure({ stages, resultPronunciation }: { stages: readonly ChangeStage[]; resultPronunciation?: string }) {
+  const last = stages[stages.length - 1]
+  const result = last !== undefined && 'korean' in last ? last.korean : undefined
+  return (
+    <div className="figure figure--change">
+      <ol className="change">
+        {stages.map((st, i) => (
+          <li key={i} className={`change__step${i === stages.length - 1 ? ' change__step--last' : ''}`}>
+            {i > 0 && (
+              <span className="change__arrow">
+                <span className="change__arrow-mark" aria-hidden="true">
+                  →
+                </span>
+                {st.noteJa !== undefined && <span className="change__note">{st.noteJa}</span>}
+              </span>
+            )}
+            {'parts' in st ? (
+              <span className="formation__group">
+                {st.parts.map((p, j) => (
+                  <span key={j} className="formation__group">
+                    {j > 0 && (
+                      <span className="formation__op" aria-hidden="true">
+                        ＋
+                      </span>
+                    )}
+                    <span className="formation__part" lang="ko">
+                      {p}
+                    </span>
+                  </span>
+                ))}
+              </span>
+            ) : (
+              <span className="change__form-line">
+                <span className={i === stages.length - 1 ? 'formation__result' : 'formation__part'} lang="ko">
+                  <Marked korean={st.korean} {...(st.mark === undefined ? {} : { mark: st.mark })} />
+                </span>
+                {i === stages.length - 1 && <SpeakButton text={st.korean} />}
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
+      {resultPronunciation !== undefined && result !== undefined && <p className="muted small formation__reading">{resultPronunciation}</p>}
+    </div>
+  )
+}
+
 /** 図や絵（GAME_SPEC 4-11）。文字・矢印・ハングルは画面の作りで描く */
 export function Figure({ figure }: { figure: FigureData }) {
   switch (figure.type) {
@@ -224,6 +334,17 @@ export function Figure({ figure }: { figure: FigureData }) {
           {...(figure.noteJa === undefined ? {} : { noteJa: figure.noteJa })}
         />
       )
+    case 'branch':
+      return (
+        <BranchFigure
+          questionJa={figure.questionJa}
+          routes={figure.routes}
+          {...(figure.kind === undefined ? {} : { kind: figure.kind })}
+          {...(figure.noteJa === undefined ? {} : { noteJa: figure.noteJa })}
+        />
+      )
+    case 'change':
+      return <ChangeFigure stages={figure.stages} {...(figure.resultPronunciation === undefined ? {} : { resultPronunciation: figure.resultPronunciation })} />
   }
 }
 
