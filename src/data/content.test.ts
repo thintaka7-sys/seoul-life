@@ -61,9 +61,7 @@ describe('data/ の実データ', () => {
     )
     const friend = lines.filter(({ line }) => line.speaker === 'friend')
     expect(friend.length).toBeGreaterThan(0)
-    // 例外：第12章の3つ（考える・聞き返す調子の台詞。表情なしで届いた。区切り2 の報告で教材担当に確かめる）
-    const exceptions = new Set(['음... 가격은 거의 비슷해!', '차가워? 아, 음료 말이야?', '정말? 거기는 진짜 조용해!'])
-    for (const { where, line } of friend) if (!exceptions.has(line.korean)) expect(line.expression, `${where}：${line.korean}`).toBe('smile')
+    for (const { where, line } of friend) expect(line.expression, `${where}：${line.korean}`).toBe('smile')
   })
 
   it('すべての会話は、どこかのイベントで使われている', () => {

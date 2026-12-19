@@ -410,6 +410,7 @@
                 "korean": "음... 가격은 거의 비슷해!",
                 "pronunciation": "ウム カギョグン ゴイ ビスッテ",
                 "japanese": "うーん……値段はほとんど同じくらいだよ！",
+                "expression": "smile",
                 "glosses": [
                   {
                     "text": "가격은",
@@ -1230,6 +1231,7 @@
                 "korean": "차가워? 아, 음료 말이야?",
                 "pronunciation": "チャガウォ ア ウムニョ マリヤ",
                 "japanese": "冷たい？あ、飲み物のこと？",
+                "expression": "smile",
                 "glosses": [
                   {
                     "text": "차가워",
@@ -1339,6 +1341,7 @@
                 "korean": "정말? 거기는 진짜 조용해!",
                 "pronunciation": "チョンマル コギヌン ジンッチャ ジョヨンヘ",
                 "japanese": "本当？あそこはすごく静かだよ！",
+                "expression": "smile",
                 "glosses": [
                   {
                     "text": "정말",
