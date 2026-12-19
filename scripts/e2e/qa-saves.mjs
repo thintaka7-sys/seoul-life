@@ -196,7 +196,12 @@ const ITEMS = [
     await view('P5-B10-ch10-before-pocha')
   }],
   ['P5-B11 全部を終えたときの HUD', 'all-clear', async () => {
-    check('P5-B11：HUD が全部を終えたときの言葉', (await hud()) === ALL_DONE_TEXT, String(await hud()))
+    // all-clear は、そのセーブデータを作ったときのイベントをすべて終えた所。あとから章が入ったら（Phase 6 の qa/phase6-saves は第10章まで。Phase 8 で第11章が入った）、
+    // HUD は全部を終えたときの言葉ではなく、まだのイベントのうちファイルで最初のものの目標になる
+    const done = JSON.parse(readFileSync(resolve(SAVES_DIR, 'all-clear.json'), 'utf8')).save.progress.completedEvents
+    const next = events.find((e) => !done.includes(e.id))
+    if (next === undefined) check('P5-B11：HUD が全部を終えたときの言葉', (await hud()) === ALL_DONE_TEXT, String(await hud()))
+    else check(`P5-B11：HUD が、このセーブデータのあとに入った章の最初のイベント（${next.id}）の目標`, String(await hud()).startsWith(next.objectiveJa), String(await hud()))
     await view('P5-B11-all-clear')
   }],
   ['P5-B12 家具（花びん・コートハンガー）', extraFile ?? 'all-clear', async () => {

@@ -531,7 +531,7 @@ export type EventStep =
 export const EVENT_STEP_TYPES = ['message', 'learn', 'conversation', 'column', 'dictionary', 'dayEnd', 'background', 'story', 'reading', 'order', 'listening', 'chapterEnd', 'hangulIntro', 'book'] as const
 
 /** 施設のほかに使える、場面の背景のID（画像は docs/ART_GUIDE.md の手順で作る。画像がなければ施設の背景のまま） */
-export const SCENE_BACKGROUNDS = ['entrance', 'airport', 'taxi', 'street', 'home_moving', 'subway', 'downtown'] as const
+export const SCENE_BACKGROUNDS = ['entrance', 'airport', 'taxi', 'street', 'home_moving', 'subway', 'downtown', 'clothes_shop'] as const
 
 /** イベント：どの施設で、何を、どの順に行うか */
 export interface GameEvent {
@@ -575,7 +575,7 @@ export const FIGURE_ARROWS = ['up', 'down', 'left', 'right'] as const
  * 図の絵のキー（docs/CONTENT_FORMAT.md 10-15）。口の形・息の出方は Gemini の絵（fig_mouth_sheet・fig_breath_sheet のマス）、
  * パッチムで止める位置（final_…）は画面の作りで描く図（components/figures/finalDiagram.ts）
  */
-export const FIGURE_IMAGES = ['mouth_eo', 'mouth_o', 'mouth_eu', 'mouth_u', 'breath_weak', 'breath_strong', 'final_back', 'final_tip', 'final_lips', 'body', 'face'] as const
+export const FIGURE_IMAGES = ['mouth_eo', 'mouth_o', 'mouth_eu', 'mouth_u', 'breath_weak', 'breath_strong', 'final_back', 'final_tip', 'final_lips', 'body', 'face', 'position', 'colors', 'clothes'] as const
 
 /** 比べる図の1つ */
 export interface CompareItem {
@@ -765,7 +765,7 @@ export interface Book extends ContentBase {
 
 // ---------- メニューと注文（GAME_SPEC 4-4） ----------
 
-/** メニューの絵のキー（menu_cafe_1・menu_cafe_2 のマス。並びは docs/ART_GUIDE.md 4-2。コンビニの menu_store_1・menu_store_2 は 4-7。市場の屋台の menu_market_1 は第7章） */
+/** メニューの絵のキー（menu_cafe_1・menu_cafe_2 のマス。並びは docs/ART_GUIDE.md 4-2。コンビニの menu_store_1・menu_store_2 は 4-7。市場の屋台の menu_market_1 は第7章。服屋の menu_clothes_1 は 4-12） */
 export const MENU_IMAGES = [
   'americano',
   'cafe_latte',
@@ -797,6 +797,10 @@ export const MENU_IMAGES = [
   'gimbap',
   'twigim',
   'hotteok',
+  'long_padding',
+  'muffler',
+  'gloves',
+  'beanie',
 ] as const
 
 /**
@@ -890,6 +894,11 @@ export interface Order extends ContentBase {
   unclear: ConversationLine[]
   /** 数え方の単位が品物と合わないとき（例：아메리카노 한 개）に出す注意。日本語（ハングルを入れてよい） */
   counterNoteJa?: string
+  /**
+   * true なら、この注文はイベントの中だけで使い、施設の画面に「もう一度注文する」を出さない（Phase 8 区切り1。第11章の服屋）。
+   * 書けるのは true だけ。練習は、イベントの「遊び直し」でできる
+   */
+  eventOnly?: true
 }
 
 // ---------- 章（GAME_SPEC 5章） ----------

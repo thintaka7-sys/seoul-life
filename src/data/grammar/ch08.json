@@ -113,6 +113,58 @@
     ],
     "figures": [
       {
+        "type": "branch",
+        "kind": "batchim",
+        "questionJa": "語幹の最後にパッチムは？",
+        "routes": [
+          {
+            "conditionJa": "パッチムなし",
+            "form": "ㄹ까요?",
+            "examples": [
+              {
+                "korean": "볼까요?",
+                "base": "보다",
+                "pronunciation": "ポルッカヨ"
+              },
+              {
+                "korean": "만날까요?",
+                "base": "만나다",
+                "pronunciation": "マンナルッカヨ"
+              }
+            ],
+            "noteJa": "ㄹ が前の文字のパッチムになる"
+          },
+          {
+            "conditionJa": "ㄹ 以外のパッチム",
+            "form": "을까요?",
+            "examples": [
+              {
+                "korean": "먹을까요?",
+                "base": "먹다",
+                "pronunciation": "モグルッカヨ"
+              }
+            ]
+          },
+          {
+            "conditionJa": "パッチム ㄹ",
+            "form": "까요?",
+            "examples": [
+              {
+                "korean": "놀까요?",
+                "base": "놀다",
+                "pronunciation": "ノルッカヨ"
+              },
+              {
+                "korean": "만들까요?",
+                "base": "만들다",
+                "pronunciation": "マンドゥルッカヨ"
+              }
+            ],
+            "noteJa": "ㄹ は残して 까요? だけ"
+          }
+        ]
+      },
+      {
         "type": "formation",
         "parts": [
           "보",
@@ -121,26 +173,6 @@
         "result": "볼까요?",
         "resultPronunciation": "ポルッカヨ",
         "noteJa": "パッチムがないので ㄹ까요"
-      },
-      {
-        "type": "formation",
-        "parts": [
-          "먹",
-          "을까요?"
-        ],
-        "result": "먹을까요?",
-        "resultPronunciation": "モグルッカヨ",
-        "noteJa": "パッチムがあるので 을까요"
-      },
-      {
-        "type": "formation",
-        "parts": [
-          "만나",
-          "ㄹ까?"
-        ],
-        "result": "만날까?",
-        "resultPronunciation": "マンナルッカ",
-        "noteJa": "タメ口は 요 を付けない"
       }
     ],
     "reviewed": true,

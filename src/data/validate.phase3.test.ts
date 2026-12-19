@@ -634,6 +634,19 @@ describe('イベントの新しい項目（19章）', () => {
     expect(full([event('event_001', { steps: [{ type: 'order', id: 'order_001' }] })]).events).toEqual([])
   })
 
+  it('注文の eventOnly（Phase 8 区切り1）：書けるのは true だけ。どのイベントにもない eventOnly の注文は知らせる', () => {
+    const steps = [{ type: 'order', id: 'order_001' }]
+    const used = full([event('event_001', { location: 'cafe', unlocks: undefined, steps })], { orders: { 'o.json': [{ ...validOrder, eventOnly: true }] }, balance: { 'balance.json': { ...balance, initialLocations: ['home', 'cafe'] } } })
+    expect(messages(used)).toEqual([])
+    expect(used.orders[0]?.eventOnly).toBe(true)
+    expect(full([], { orders: { 'o.json': [{ ...validOrder, eventOnly: false }] } }).orders).toEqual([])
+    const unused = full([], { orders: { 'o.json': [{ ...validOrder, eventOnly: true }] } })
+    expect(unused.orders.map((o) => o.id)).toEqual(['order_001'])
+    expect(messages(unused)).toEqual(['eventOnly: eventOnly: true の注文ですが、order の段階で order_001 を使うイベントがありません（施設の画面にも出ないので、遊べません）'])
+    // 書かなければ、今までどおり（イベントにない注文も知らせない）
+    expect(messages(full([]))).toEqual([])
+  })
+
   it('同じおはなしを2つのイベントで使うと、後のイベントと、それを前提にするイベントを除外する', () => {
     const steps = [{ type: 'story', id: 'story_001' }]
     const r = full([event('event_001', { steps }), event('event_002', { steps }), event('event_003', { requires: ['event_002'] })])

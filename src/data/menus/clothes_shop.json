@@ -1,0 +1,124 @@
+[
+  {
+    "id": "menu_004",
+    "location": "station",
+    "titleJa": "服屋の品物",
+    "currency": {
+      "korean": "원",
+      "pronunciation": "ウォン"
+    },
+    "items": [
+      {
+        "key": "long_padding",
+        "display": "showcase",
+        "vocab": "vocab_265",
+        "price": 50000,
+        "pricePronunciation": "オマヌォン",
+        "image": "long_padding",
+        "counter": "개",
+        "reply": [
+          {
+            "speaker": "clothes_clerk",
+            "korean": "네! 이거 정말 따뜻해요.",
+            "pronunciation": "ネ イゴ ジョンマル ッタットゥテヨ",
+            "japanese": "はい！これ、本当に暖かいですよ。",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "따뜻해요",
+                "pronunciation": "ッタットゥテヨ",
+                "japanese": "暖かいです",
+                "noteJa": "따뜻하다（暖かい）の 해요 の形"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "muffler",
+        "display": "showcase",
+        "vocab": "vocab_275",
+        "price": 15000,
+        "pricePronunciation": "マノチョヌォン",
+        "image": "muffler",
+        "counter": "개",
+        "reply": [
+          {
+            "speaker": "clothes_clerk",
+            "korean": "목도리는 선물로도 인기 많아요.",
+            "pronunciation": "モクトリヌン ソンムルロド インッキ マナヨ",
+            "japanese": "マフラーは、プレゼントにも人気なんです。",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "선물로도",
+                "vocab": "vocab_250",
+                "noteJa": "선물（プレゼント）＋로도（〜としても）"
+              },
+              {
+                "text": "인기 많아요",
+                "pronunciation": "インッキ マナヨ",
+                "japanese": "人気があります",
+                "noteJa": "인기（人気）＋많아요（多いです）"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "gloves",
+        "display": "showcase",
+        "vocab": "vocab_276",
+        "price": 10000,
+        "pricePronunciation": "マヌォン",
+        "image": "gloves",
+        "counter": "개",
+        "reply": [
+          {
+            "speaker": "clothes_clerk",
+            "korean": "이 장갑, 정말 따뜻해요!",
+            "pronunciation": "イ ジャンガプ チョンマル ッタットゥテヨ",
+            "japanese": "この手袋、本当に暖かいですよ！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "따뜻해요",
+                "pronunciation": "ッタットゥテヨ",
+                "japanese": "暖かいです",
+                "noteJa": "따뜻하다（暖かい）の 해요 の形"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "beanie",
+        "display": "showcase",
+        "vocab": "vocab_277",
+        "price": 12000,
+        "pricePronunciation": "マニチョヌォン",
+        "image": "beanie",
+        "counter": "개",
+        "reply": [
+          {
+            "speaker": "clothes_clerk",
+            "korean": "모자도 한번 써 보세요!",
+            "pronunciation": "モジャド ハンボン ッソ ボセヨ",
+            "japanese": "帽子も一度かぶってみてください！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "써 보세요",
+                "pronunciation": "ッソ ボセヨ",
+                "japanese": "かぶってみてください",
+                "noteJa": "쓰다（かぶる）＋어 보세요（〜してみてください。grammar_022）。쓰다 は ㅡ が消えて 써"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。駅の地下街の服屋の品物（showcase。絵は menu_clothes_1 のマス：上の段 long_padding・muffler・gloves、下の段 beanie・（ニット）・（靴下）。下の段の右2つは注文に使わず、基本ドリル「色と服」の図 fig_clothes で使う）。品名は単語の名詞（注文は1回に1品）。値段は 2026年のソウルの地下街の目安（ロングダウン 5万ウォン前後、小物 1〜2万ウォン）。地下街の安い店という設定。施設は駅（服屋は施設にしない。イベントの背景を clothes_shop にする）／確認：ChatGPT（2026-12-18）"
+  }
+]

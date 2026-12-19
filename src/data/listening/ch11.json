@@ -1,0 +1,86 @@
+[
+  {
+    "id": "listen_048",
+    "afterEvent": "event_044",
+    "korean": "한번 입어 보세요.",
+    "pronunciation": "ハンボン イボ ボセヨ",
+    "japanese": "一度着てみてください。",
+    "distractors": [
+      {
+        "korean": "한번 먹어 보세요.",
+        "pronunciation": "ハンボン モゴ ボセヨ",
+        "japanese": "一度食べてみてください。"
+      },
+      {
+        "korean": "한번 가 보세요.",
+        "pronunciation": "ハンボン ガ ボセヨ",
+        "japanese": "一度行ってみてください。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。〜아/어 보세요 の前の動詞（입어・먹어・가）の聞き分け／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "listen_049",
+    "afterEvent": "event_046",
+    "korean": "사이즈가 조금 커요.",
+    "pronunciation": "サイジュガ ジョグム コヨ",
+    "japanese": "サイズが少し大きいです。",
+    "distractors": [
+      {
+        "korean": "사이즈가 조금 작아요.",
+        "pronunciation": "サイジュガ ジョグム ジャガヨ",
+        "japanese": "サイズが少し小さいです。"
+      },
+      {
+        "korean": "오늘은 조금 추워요.",
+        "pronunciation": "オヌルン ジョグム チュウォヨ",
+        "japanese": "今日は少し寒いです。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。커요・작아요・추워요 の聞き分け／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "listen_050",
+    "afterEvent": "event_047",
+    "korean": "오만 원이에요.",
+    "pronunciation": "オマ ヌォニエヨ",
+    "japanese": "5万ウォンです。",
+    "distractors": [
+      {
+        "korean": "오천 원이에요.",
+        "pronunciation": "オチョ ヌォニエヨ",
+        "japanese": "5千ウォンです。"
+      },
+      {
+        "korean": "만 오천 원이에요.",
+        "pronunciation": "マ ノチョ ヌォニエヨ",
+        "japanese": "1万5千ウォンです。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。値段の聞き分け（오만・오천・만 오천）。만（1万）の位置で値段が変わる／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "listen_051",
+    "afterEvent": "event_047",
+    "korean": "검은색 목도리 주세요.",
+    "pronunciation": "コムンセク モクトリ ジュセヨ",
+    "japanese": "黒いマフラーください。",
+    "distractors": [
+      {
+        "korean": "흰색 목도리 주세요.",
+        "pronunciation": "ヒンセク モクトリ ジュセヨ",
+        "japanese": "白いマフラーください。"
+      },
+      {
+        "korean": "검은색 모자 주세요.",
+        "pronunciation": "コムンセク モジャ ジュセヨ",
+        "japanese": "黒い帽子ください。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。色（검은색・흰색）と品物（목도리・모자）の聞き分け／確認：ChatGPT（2026-12-18）"
+  }
+]

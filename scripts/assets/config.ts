@@ -98,7 +98,8 @@ export interface CellSheetConfig {
   file: string
   rows: number
   cols: number
-  keys: string[]
+  /** null のマスは切り出さない（第11章の menu_clothes_1 の下の段の真ん中と右。ドリルの図だけで使う） */
+  keys: (string | null)[]
   /** 枠線から内側へ、切り落とす幅（元の画像の画素） */
   inset: number
 }
@@ -251,12 +252,12 @@ export function parseAssetConfig(raw: unknown): AssetConfig {
     const rows = posInt(s, 'rows')
     const cols = posInt(s, 'cols')
     const keys = s['keys']
-    if (!Array.isArray(keys) || !keys.every((k) => typeof k === 'string' && /^[a-z][a-z0-9_]*$/.test(k))) throw new Error(`${where}.keys は英小文字のキーの配列にしてください`)
+    if (!Array.isArray(keys) || !keys.every((k) => k === null || (typeof k === 'string' && /^[a-z][a-z0-9_]*$/.test(k)))) throw new Error(`${where}.keys は英小文字のキー（使わないマスは null）の配列にしてください`)
     if (keys.length !== rows * cols) throw new Error(`${where}.keys の数を、マスの数（${rows * cols}）に合わせてください`)
     return { kind, file: str(s, 'file', where), rows, cols, keys, inset: posInt(s, 'inset') }
   })
   const figures = raw['figures'] === undefined ? [] : list(raw, 'figures').map((b, i) => ({ id: str(b, 'id', `figures[${i}]`), file: str(b, 'file', `figures[${i}]`) }))
-  const allKeys = [...cellSheets.flatMap((s) => s.keys.map((k) => `${s.kind}:${k}`)), ...figures.map((f) => `figure:${f.id}`)]
+  const allKeys = [...cellSheets.flatMap((s) => s.keys.flatMap((k) => (k === null ? [] : [`${s.kind}:${k}`]))), ...figures.map((f) => `figure:${f.id}`)]
   if (new Set(allKeys).size !== allKeys.length) throw new Error('cellSheets の keys と figures の id に、同じキーが重複しています')
   const rawMaps = raw['maps'] ?? []
   if (!Array.isArray(rawMaps)) throw new Error('maps は配列にしてください')

@@ -177,17 +177,17 @@ async function bgmRequested(track, ms = 10000) {
 }
 
 /**
- * all-clear のレベル・コインで、コートハンガー（furniture_034。第10章で足した中で、レベル・値段がいちばん高い家具）をカタログで買えるか。
+ * all-clear のレベル・コインで、電気ストーブ（furniture_036。第11章で足した。カタログでレベル・値段がいちばん高い家具）をカタログで買えるか。
  * 買えなければ、レベル（経験値）とコインだけを足したデータを別に書く（ゲームの中に裏口は作らない。ファイルを作るのはこの e2e）。
  * 足す量は、まだ持っていないカタログの家具をすべて買えるだけ（いちばん高いレベルの経験値・値段の合計のコイン）
  */
 async function dumpFurnitureExtra(save) {
   const thresholds = readJson('game/balance.json').levels.thresholds
   const levelOf = (xp) => thresholds.filter((t) => xp >= t).length
-  const coatRack = furniture.find((f) => f.id === 'furniture_034')
+  const heater = furniture.find((f) => f.id === 'furniture_036')
   const level = levelOf(save.stats.xp)
-  const canBuy = level >= coatRack.level && save.stats.coins >= coatRack.price
-  console.log(`all-clear：Lv.${level}（経験値 ${save.stats.xp}）・コイン ${save.stats.coins}。コートハンガー（Lv.${coatRack.level}・${coatRack.price}コイン）を${canBuy ? '買える' : '買えない'}`)
+  const canBuy = level >= heater.level && save.stats.coins >= heater.price
+  console.log(`all-clear：Lv.${level}（経験値 ${save.stats.xp}）・コイン ${save.stats.coins}。電気ストーブ（Lv.${heater.level}・${heater.price}コイン）を${canBuy ? '買える' : '買えない'}`)
   if (canBuy) return
   const catalog = furniture.filter((f) => f.price !== null && f.level !== null && save.home.owned[f.id] === undefined)
   const extra = structuredClone(save)
@@ -665,13 +665,20 @@ async function checkStoryFurniture(ev, P) {
   await click('戻る')
 }
 
-/** 注文：メニューの最初の品物を、1つ分の数え方と「〜주세요」で書いて注文する */
+/**
+ * 注文：メニューの最初の品物を、1つ分の数え方と「〜주세요」で書いて注文する。
+ * 前に付ける言葉（modifiers）のある注文（第11章の服屋の色）は、最初の言葉を付け、数は単位のない言い方（하나）にする（「검은색 롱패딩 하나 주세요」）
+ */
 async function playOrder(id, P) {
   const order = orders.get(id)
   const item = menus.get(order.menu).items[0]
-  const count = order.counts.find((c) => c.counter === item.counter && c.number === 1) ?? order.counts[0]
+  const modifier = order.modifiers?.[0]
+  const count =
+    (modifier !== undefined ? order.counts.find((c) => c.counter === undefined && c.number === 1) : undefined) ??
+    order.counts.find((c) => c.counter === item.counter && c.number === 1) ??
+    order.counts[0]
   const ending = order.endings.find((e) => !e.attached) ?? order.endings[0]
-  const answer = `${vocab.get(item.vocab).korean} ${count.korean} ${ending.korean}`
+  const answer = `${modifier === undefined ? '' : `${modifier.korean} `}${vocab.get(item.vocab).korean} ${count.korean} ${ending.korean}`
   await waitFor(`!!document.querySelector('.order-step .answer-input__field')`)
   await fillInput('.answer-input__field', answer)
   await click('答える')
@@ -898,6 +905,8 @@ async function playEvent(ev, W) {
   const voiceOnlyRoles = [...characters.values()].filter((c) => c.voiceOnly === true).map((c) => c.roleJa)
   let draft = false
   let idle = 0
+  // イベントを始める前の部屋の置き場所（もらう家具は、その場所が空いていたときだけ部屋に置かれる。src/game/home/home.ts の acquireFurniture）
+  const placementBefore = { ...(await saved()).home.placement }
   for (let guard = 0; guard < 3000; guard++) {
     const s = await saved()
     const a = s.progress.activeEvent
@@ -988,6 +997,14 @@ async function playEvent(ev, W) {
   const nextAuto = after.progress.activeEvent !== null && eventsById.get(after.progress.activeEvent.id)?.start === 'auto'
   check(`${P}：終えたイベントとして記録し、施設の画面に戻る（次が自動で始まるイベントなら、それが始まる）`, after.progress.completedEvents.includes(ev.id) && (nextAuto || (after.progress.activeEvent === null && (await evaluate(atLocationScreen)))), JSON.stringify(after.progress.activeEvent))
   check(`${P}：仮データの印（reviewed: false）を出さない`, !draft || DRAFT_EVENTS.has(ev.id), DRAFT_EVENTS.has(ev.id) ? 'ChatGPT の確認待ちのおはなしがあるイベント' : '')
+  // イベントの中だけの注文（eventOnly。第11章の服屋）は、終えたあとも施設の画面に「買う」「注文する」を出さない。ほかの注文は出す（GAME_SPEC 4-4）
+  for (const step of ev.steps.filter((x) => x.type === 'order')) {
+    const order = orders.get(step.id)
+    if (!(await evaluate(atLocationScreen))) continue
+    const label = order.kind === 'shop' ? '買う（品物を見る）' : '注文する（メニューを見る）'
+    const shown = await evaluate(`[...document.querySelectorAll('main button')].some((b) => b.textContent.trim() === ${JSON.stringify(label)})`)
+    check(`${P}：注文 ${step.id} の「${label}」を、施設の画面に${order.eventOnly === true ? '出さない（eventOnly）' : '出す'}`, shown === (order.eventOnly !== true))
+  }
   const expectedBg = sceneBackgroundsOf(ev)
   if (expectedBg.length > 0) {
     const inOrder = expectedBg.reduce((at, k) => (at < 0 ? at : bgSeen.indexOf(k, at) < 0 ? -1 : bgSeen.indexOf(k, at) + 1), 0) >= 0
@@ -1016,11 +1033,17 @@ async function playEvent(ev, W) {
     const shown = await waitFor(`[...document.querySelectorAll('.toast')].some((t) => t.textContent.includes(${JSON.stringify(`${name}に行けるようになりました`)}))`, 4000)
     check(`${P}：「${name}に行けるようになりました」と知らせる`, shown, await toast())
   }
-  // 物語の中でもらう家具（giftEvent。GAME_SPEC 6-3）：知らせが出て、持ち物に入り、空いていれば部屋に置く（自宅なら、背景の部屋にも出る）
+  // 物語の中でもらう家具（giftEvent。GAME_SPEC 6-3）：知らせが出て、持ち物に入り、空いていれば部屋に置く（自宅なら、背景の部屋にも出る）。
+  // 場所がふさがっていれば、置いてある家具はそのまま（第11章のスノードームは、第10章でもらった花びんと同じ窓のそば）
   for (const item of furniture.filter((f) => f.giftEvent === ev.id)) {
     check(`${P}：「🎁 家具「${item.nameJa}」をもらいました」と知らせる`, (await toast()).includes(`🎁 家具「${item.nameJa}」をもらいました`), await toast())
+    const empty = placementBefore[item.slot] === undefined
     const placed = after.home.placement[item.slot] === item.id
-    check(`${P}：もらった家具（${item.id}）が持ち物に入り、部屋（${item.slot}）に置かれる`, after.home.owned[item.id] !== undefined && placed, JSON.stringify(after.home))
+    check(
+      `${P}：もらった家具（${item.id}）が持ち物に入り、${empty ? `部屋（${item.slot}）に置かれる` : `部屋（${item.slot}）に置いてある ${placementBefore[item.slot]} はそのまま`}`,
+      after.home.owned[item.id] !== undefined && (empty ? placed : after.home.placement[item.slot] === placementBefore[item.slot]),
+      JSON.stringify(after.home),
+    )
     if (ev.location === 'home' && placed) {
       check(`${P}：自宅の背景の部屋に、もらった家具（${item.id}）が出る`, await waitFor(`!!document.querySelector('.backdrop [data-furniture="${item.id}"]')`), '')
     }

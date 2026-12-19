@@ -1,9 +1,11 @@
-// Phase 8 区切り0.5（新しい図の種類：分かれ道の図 branch・変化の段階の図 change）を、画面で確かめて写真を撮る。
-// - 教材のデータから、新しい図を使っている文法カードを探す。そのカードを習うイベントの段階から始めて（セーブデータを入れて「つづきから」）、
-//   カードまでめくる
+// Phase 8 区切り0.5（新しい図の種類：分かれ道の図 branch・変化の段階の図 change）と、区切り1（第1部の文法カード・ドリルに足した図）を、
+// 画面で確かめて写真を撮る。
+// - 教材のデータから、新しい図か、札を重ねた絵の図を使っている文法カードを探す。そのカードを習うイベントの段階から始めて
+//   （セーブデータを入れて「つづきから」）、カードまでめくる
 // - 図の数（教材の figures の数）、分かれ道の道の数・種類の札、変化の段階の数・色を付けた文字、横にはみ出さないこと・44px を確かめる
-// - 写真：幅375・1280（カードごと）
-// 新しい図を使う教材がまだないときは、そう知らせて終わる（NG にはしない）。
+// - 札を重ねた絵の図（文法カードと基礎ドリル）：絵が出て、札の数が教材と同じ、札どうしが重ならない、札が絵からはみ出さない
+// - 写真：幅375・1280（カード・ドリルの図ごと。figures-<ID>-<幅>-<図の番号>）
+// 対象の教材がまだないときは、そう知らせて終わる（NG にはしない）。
 // 使い方: node scripts/e2e/figures.mjs <URL>
 
 import { readdirSync, readFileSync } from 'node:fs'
@@ -14,14 +16,17 @@ const dataDir = new URL('../../src/data/', import.meta.url)
 const readDir = (d) => readdirSync(new URL(`${d}/`, dataDir)).filter((f) => f.endsWith('.json')).sort().flatMap((f) => JSON.parse(readFileSync(new URL(`${d}/${f}`, dataDir), 'utf8')))
 const events = readDir('events')
 const grammars = readDir('grammar')
+const drills = readDir('drills')
+/** 札を重ねた絵の図 */
+const labeledImage = (f) => f.type === 'image' && (f.labels ?? []).length > 0
 const BRANCH_LABELS = { batchim: 'パッチムで分かれる', vowel: '母音で分かれる' }
 // 横に並べる図の幅（src/styles/global.css の @container と同じ値）。道の数ごと・変化の段階
 const BRANCH_ROW_WIDTH = { 2: 400, 3: 560, 4: 720 }
 const CHANGE_ROW_WIDTH = 640
 
-// 新しい図を使っている文法カードと、それを習うイベントの段階
+// 新しい図か、札を重ねた絵の図を使っている文法カードと、それを習うイベントの段階
 const targets = grammars
-  .filter((g) => (g.figures ?? []).some((f) => NEW_TYPES.includes(f.type)))
+  .filter((g) => (g.figures ?? []).some((f) => NEW_TYPES.includes(f.type) || labeledImage(f)))
   .flatMap((g) => {
     for (const e of events) {
       const step = e.steps.findIndex((s) => s.type === 'learn' && (s.grammar ?? []).includes(g.id))
@@ -30,8 +35,9 @@ const targets = grammars
     console.log(`（${g.id} を習うイベントの段階が見つからないので、飛ばす）`)
     return []
   })
-if (targets.length === 0) {
-  console.log('新しい図（branch・change）を使っている文法カードは、まだありません')
+const drillTargets = drills.filter((d) => (d.figures ?? []).some(labeledImage))
+if (targets.length === 0 && drillTargets.length === 0) {
+  console.log('新しい図（branch・change）や札を重ねた絵の図を使っている文法カード・ドリルは、まだありません')
   process.exit(0)
 }
 
@@ -44,6 +50,51 @@ const waitFor = async (cond, ms = 5000) => {
     await sleep(100)
   }
   return false
+}
+
+/** 札を重ねた絵の図の様子（root の中の .figure--image ごと）。札どうしの重なり・絵からのはみ出しを測る */
+const imageFigures = (root) =>
+  evaluate(`(() => {
+    const root = document.querySelector(${JSON.stringify(root)})
+    if (!root) return null
+    return [...root.querySelectorAll('.figure--image')].map((f) => {
+      const img = f.querySelector('.figure__img')
+      const art = f.querySelector('.figure__art')?.getBoundingClientRect()
+      const labels = [...f.querySelectorAll('.figure__label')].map((l) => { const r = l.getBoundingClientRect(); return { text: l.textContent, left: r.left, right: r.right, top: r.top, bottom: r.bottom } })
+      const overlaps = []
+      for (let i = 0; i < labels.length; i++)
+        for (let j = i + 1; j < labels.length; j++) {
+          const a = labels[i], b = labels[j]
+          if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) overlaps.push(a.text + '／' + b.text + '（横 ' + Math.round(Math.min(a.right, b.right) - Math.max(a.left, b.left)) + 'px・縦 ' + Math.round(Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)) + 'px）')
+        }
+      const outside = art === undefined ? [] : labels.filter((l) => l.left < art.left - 1 || l.right > art.right + 1 || l.top < art.top - 1 || l.bottom > art.bottom + 1).map((l) => l.text)
+      return { loaded: !!img && img.complete && img.naturalWidth > 0, width: Math.round(art?.width ?? 0), labels: labels.length, overlaps, outside }
+    })
+  })()`)
+
+/** 札を重ねた絵の図を確かめる（want は教材の figures、root は図を探す所） */
+async function checkImageFigures(P, id, want, root) {
+  const got = (await imageFigures(root)) ?? []
+  want
+    .filter((f) => f.type === 'image')
+    .forEach((f, i) => {
+      const x = got[i]
+      const n = (f.labels ?? []).length
+      check(`${P} ${id}：絵の図${i + 1}（${f.image}）の絵が出て、札が${n}個`, x !== undefined && x.loaded && x.labels === n, JSON.stringify(x))
+      if (x === undefined || n === 0) return
+      check(`${P} ${id}：絵の図${i + 1}（${f.image}。絵の幅 ${x.width}px）の札どうしが重ならない`, x.overlaps.length === 0, x.overlaps.join('、'))
+      check(`${P} ${id}：絵の図${i + 1}（${f.image}）の札が絵からはみ出さない`, x.outside.length === 0, x.outside.join('、'))
+    })
+}
+
+/** root の中の図を1つずつ画面の上に出して撮る */
+async function shotFigures(root, name) {
+  const n = await evaluate(`document.querySelectorAll(${JSON.stringify(`${root} .figure`)}).length`)
+  for (let i = 0; i < n; i++) {
+    await evaluate(`document.querySelectorAll(${JSON.stringify(`${root} .figure`)})[${i}]?.scrollIntoView({ block: 'start' })`)
+    await sleep(150)
+    await shot(`${name}-${i + 1}`)
+  }
 }
 
 /** いま出ている文法カードの図の様子 */
@@ -139,9 +190,26 @@ for (const W of [375, 1280]) {
         }
       })
     check(`${P} ${g.id}：図の中身が枠からはみ出さない`, !got.overflow)
+    await checkImageFigures(P, g.id, want, '.learn-card')
     await layoutCheck(`${P} ${g.id}`)
-    await evaluate(`document.querySelector('.learn-card .figure--branch, .learn-card .figure--change')?.scrollIntoView({ block: 'start' })`)
-    await shot(`figures-${g.id}-${W}`)
+    await shotFigures('.learn-card', `figures-${g.id}-${W}`)
+  }
+
+  // 基礎ドリルの図（ドリルを開いたときの説明に出る）
+  for (const d of drillTargets) {
+    await freshStart({ save: saveAtHome({ progress: { currentLocationId: 'home' } }) })
+    await click('つづきから')
+    await waitFor(`[...document.querySelectorAll('main button')].some((b) => b.textContent.includes('勉強する'))`)
+    await click('勉強する（復習・練習・ハングル）')
+    await sleep(300)
+    await click('ドリル・テスト')
+    await sleep(300)
+    await click(d.titleJa, { exact: false, within: '.lesson-list' })
+    const shown = await waitFor(`document.querySelectorAll('main .figure').length > 0 && [...document.querySelectorAll('main .figure__img')].every((i) => i.complete)`)
+    check(`${P} ${d.id}（${d.titleJa}）：ドリルを開くと図が${d.figures.length}個出る`, shown && (await evaluate(`document.querySelectorAll('main .figure').length`)) === d.figures.length)
+    await checkImageFigures(P, d.id, d.figures, 'main')
+    await layoutCheck(`${P} ${d.id}`)
+    await shotFigures('main', `figures-${d.id}-${W}`)
   }
 }
 

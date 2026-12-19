@@ -1,0 +1,553 @@
+[
+  {
+    "id": "vocab_260",
+    "korean": "겨울",
+    "pronunciation": "キョウル",
+    "japanese": "冬",
+    "partOfSpeech": "noun",
+    "genre": "time",
+    "level": 1,
+    "example": "한국 겨울은 정말 추워요.",
+    "examplePronunciation": "ハングク キョウルン ジョンマル チュウォヨ",
+    "exampleJapanese": "韓国の冬は本当に寒いです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。季節は 봄（春）・여름（夏）・가을（秋）・겨울（冬）／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "vocab_261",
+    "korean": "추워요",
+    "pronunciation": "チュウォヨ",
+    "japanese": "寒いです",
+    "partOfSpeech": "adjective",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "오늘은 정말 추워요.",
+    "examplePronunciation": "オヌルン ジョンマル チュウォヨ",
+    "exampleJapanese": "今日は本当に寒いです。",
+    "base": {
+      "korean": "춥다",
+      "pronunciation": "チュプタ",
+      "japanese": "寒い"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "추워요",
+        "pronunciation": "チュウォヨ",
+        "parts": [
+          "춥",
+          "어요"
+        ],
+        "wrong": [
+          "춥어요",
+          "춥아요"
+        ],
+        "noteJa": "語幹の最後の ㅂ が 우 に変わり、우＋어요 が縮んで 워요（ㅂ 不規則活用。매워요 と同じ。つまずきリスト V03）"
+      },
+      {
+        "kind": "past",
+        "korean": "추웠어요",
+        "pronunciation": "チュウォッソヨ",
+        "parts": [
+          "춥",
+          "었어요"
+        ],
+        "wrong": [
+          "춥었어요"
+        ],
+        "noteJa": "過去の形も ㅂ が 우 に変わる（추우＋었어요 → 추웠어요）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。天気や気温が「寒い」。反対は 더워요（暑いです。base 덥다。同じ ㅂ 不規則活用）。タメ口は 추워／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "vocab_262",
+    "korean": "옷",
+    "pronunciation": "オッ",
+    "japanese": "服",
+    "partOfSpeech": "noun",
+    "genre": "shopping",
+    "level": 1,
+    "example": "옷을 사요.",
+    "examplePronunciation": "オスル サヨ",
+    "exampleJapanese": "服を買います。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。パッチム ㅅ は、後ろに 을・이 が付くと ㅅ の音で続く（옷을［오슬］・옷이［오시］）。服を着るのは 입다（입어요）／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "vocab_263",
+    "korean": "사요",
+    "pronunciation": "サヨ",
+    "japanese": "買います",
+    "partOfSpeech": "verb",
+    "genre": "shopping",
+    "level": 1,
+    "example": "편의점에서 우유를 사요.",
+    "examplePronunciation": "ピョニジョメソ ウユルル サヨ",
+    "exampleJapanese": "コンビニで牛乳を買います。",
+    "base": {
+      "korean": "사다",
+      "pronunciation": "サダ",
+      "japanese": "買う"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "사요",
+        "pronunciation": "サヨ",
+        "parts": [
+          "사",
+          "아요"
+        ],
+        "wrong": [
+          "사아요"
+        ],
+        "noteJa": "ㅏ＋아요 は 아 が1つになる（つまずきリスト V01）"
+      },
+      {
+        "kind": "past",
+        "korean": "샀어요",
+        "pronunciation": "サッソヨ",
+        "parts": [
+          "사",
+          "았어요"
+        ],
+        "wrong": [
+          "사았어요"
+        ],
+        "noteJa": "過去の形（grammar_021）。ㅏ＋았어요 も 아 が1つになる"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。「〜を買う」は 을／를 사요。第10章の 샀어（買った）は、この過去の形のタメ口。タメ口は 사／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "vocab_264",
+    "korean": "입어요",
+    "pronunciation": "イボヨ",
+    "japanese": "着ます",
+    "partOfSpeech": "verb",
+    "genre": "shopping",
+    "level": 1,
+    "example": "따뜻한 옷을 입어요.",
+    "examplePronunciation": "ッタットゥタン オスル イボヨ",
+    "exampleJapanese": "暖かい服を着ます。",
+    "base": {
+      "korean": "입다",
+      "pronunciation": "イプタ",
+      "japanese": "着る"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "입어요",
+        "pronunciation": "イボヨ",
+        "parts": [
+          "입",
+          "어요"
+        ],
+        "wrong": [
+          "입아요"
+        ],
+        "noteJa": "ㅣ は ㅏ・ㅗ ではないので 어요。ㅂ が次につながって「イボヨ」"
+      },
+      {
+        "kind": "past",
+        "korean": "입었어요",
+        "pronunciation": "イボッソヨ",
+        "parts": [
+          "입",
+          "었어요"
+        ],
+        "wrong": [
+          "입았어요"
+        ],
+        "noteJa": "過去の形（grammar_021）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。服やコートを「着る」。帽子は 쓰다（かぶる。모자를 써요）、手袋は 끼다（はめる。장갑을 껴요）と、身につけるものによって言葉が変わる。タメ口は 입어／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "vocab_265",
+    "korean": "롱패딩",
+    "pronunciation": "ロンペディン",
+    "japanese": "ロングダウンコート（ロンペディン）",
+    "partOfSpeech": "noun",
+    "genre": "shopping",
+    "level": 1,
+    "example": "겨울에는 롱패딩을 입어요.",
+    "examplePronunciation": "キョウレヌン ロンペディンウル イボヨ",
+    "exampleJapanese": "冬はロングダウンコートを着ます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。롱（ロング＝長い）＋패딩（パディング＝ダウンや中綿の上着）。ひざ下まである長いダウンコート。第10章で先生が話した言葉。短いダウンは 패딩（ペディン）。服を数えるときは 벌（〜着）も使う（롱패딩 한 벌＝ロングダウン1着）。このゲームの注文では、하나・한 개 で数える／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "vocab_266",
+    "korean": "지하상가",
+    "pronunciation": "チハサンガ",
+    "japanese": "地下街",
+    "partOfSpeech": "noun",
+    "genre": "place",
+    "level": 1,
+    "example": "역 지하상가에서 옷을 사요.",
+    "examplePronunciation": "ヨク チハサンガエソ オスル サヨ",
+    "exampleJapanese": "駅の地下街で服を買います。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。漢字語で「地下商街」。지하（地下。지하철＝地下鉄 の 지하）＋상가（商店街）。駅の地下に、服・くつ・小物などの小さな店が並ぶ（column_011）／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "vocab_267",
+    "korean": "가게",
+    "pronunciation": "カゲ",
+    "japanese": "店",
+    "partOfSpeech": "noun",
+    "genre": "shopping",
+    "level": 1,
+    "example": "이 가게 옷이 예뻐요.",
+    "examplePronunciation": "イ ガゲ オシ イェッポヨ",
+    "exampleJapanese": "この店の服、かわいいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。小さな店や、個人でやっている店によく使う。대형마트（大型スーパー）・백화점（デパート）のような大きな店は、ふつうはその名前で呼ぶ（가게 と言えないわけではない）／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "vocab_268",
+    "korean": "구경",
+    "pronunciation": "クギョン",
+    "japanese": "見物・見て回ること",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "같이 구경해요!",
+    "examplePronunciation": "カチ グギョンヘヨ",
+    "exampleJapanese": "一緒に見て回りましょう！",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。구경하다（見物する・見て回る）。店で品物を見て回るのも、町を見物するのも 구경。店の人は 천천히 구경하세요（ゆっくりご覧ください）とよく言う／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "vocab_269",
+    "korean": "예뻐요",
+    "pronunciation": "イェッポヨ",
+    "japanese": "きれいです・かわいいです",
+    "partOfSpeech": "adjective",
+    "genre": "feelings",
+    "level": 1,
+    "example": "이 옷 정말 예뻐요.",
+    "examplePronunciation": "イ オッ チョンマル イェッポヨ",
+    "exampleJapanese": "この服、本当にかわいいです。",
+    "base": {
+      "korean": "예쁘다",
+      "pronunciation": "イェップダ",
+      "japanese": "きれいだ・かわいい"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "예뻐요",
+        "pronunciation": "イェッポヨ",
+        "parts": [
+          "예쁘",
+          "어요"
+        ],
+        "wrong": [
+          "예쁘어요",
+          "예빠요"
+        ],
+        "noteJa": "語幹 예쁘 の最後の ㅡ が消え、その前の 예 の母音 ㅖ は ㅏ・ㅗ ではないので 어요 が付く（ㅡ が消える活用。아파요 と同じ。つまずきリスト V03）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。人にも物にも使う。タメ口は 예뻐。ひとりごとのように「かわいい！」と言うときは 예쁘다! とも言う／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "vocab_270",
+    "korean": "탈의실",
+    "pronunciation": "タリシル",
+    "japanese": "試着室",
+    "partOfSpeech": "noun",
+    "genre": "shopping",
+    "level": 1,
+    "example": "탈의실은 저기예요.",
+    "examplePronunciation": "タリシルン ジョギエヨ",
+    "exampleJapanese": "試着室はあそこです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。漢字語で「脱衣室」。服屋の試着室も、プールなどの更衣室も 탈의실。［타리실］と読む／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "vocab_271",
+    "korean": "사이즈",
+    "pronunciation": "サイジュ",
+    "japanese": "サイズ",
+    "partOfSpeech": "noun",
+    "genre": "shopping",
+    "level": 1,
+    "example": "사이즈가 어때요?",
+    "examplePronunciation": "サイジュガ オッテヨ",
+    "exampleJapanese": "サイズはどうですか？",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。英語の size。韓国語では ズ の音がないので 즈（ジュ）と書く／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "vocab_272",
+    "korean": "커요",
+    "pronunciation": "コヨ",
+    "japanese": "大きいです",
+    "partOfSpeech": "adjective",
+    "genre": "shopping",
+    "level": 1,
+    "example": "이 옷은 조금 커요.",
+    "examplePronunciation": "イ オスン ジョグム コヨ",
+    "exampleJapanese": "この服は少し大きいです。",
+    "base": {
+      "korean": "크다",
+      "pronunciation": "クダ",
+      "japanese": "大きい"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "커요",
+        "pronunciation": "コヨ",
+        "parts": [
+          "크",
+          "어요"
+        ],
+        "wrong": [
+          "크어요",
+          "카요"
+        ],
+        "noteJa": "語幹 크 の最後の ㅡ が消えて、어요 が付く（ㅡ が消える活用。語幹が1文字なので 어요。つまずきリスト V03）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。反対は 작아요（小さいです）。タメ口は 커。「大きい〜」と名詞の前に付ける形（큰）は第12章で習う／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "vocab_273",
+    "korean": "작아요",
+    "pronunciation": "チャガヨ",
+    "japanese": "小さいです",
+    "partOfSpeech": "adjective",
+    "genre": "shopping",
+    "level": 1,
+    "example": "사이즈가 조금 작아요.",
+    "examplePronunciation": "サイジュガ ジョグム ジャガヨ",
+    "exampleJapanese": "サイズが少し小さいです。",
+    "base": {
+      "korean": "작다",
+      "pronunciation": "チャクタ",
+      "japanese": "小さい"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "작아요",
+        "pronunciation": "チャガヨ",
+        "parts": [
+          "작",
+          "아요"
+        ],
+        "wrong": [
+          "작어요"
+        ],
+        "noteJa": "ㅏ なので 아요。ㄱ が次につながって「チャガヨ」"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。反対は 커요（大きいです）。タメ口は 작아／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "vocab_274",
+    "korean": "어울려요",
+    "pronunciation": "オウルリョヨ",
+    "japanese": "似合います",
+    "partOfSpeech": "verb",
+    "genre": "shopping",
+    "level": 1,
+    "example": "정말 잘 어울려요!",
+    "examplePronunciation": "チョンマル ジャル オウルリョヨ",
+    "exampleJapanese": "本当によく似合います！",
+    "base": {
+      "korean": "어울리다",
+      "pronunciation": "オウルリダ",
+      "japanese": "似合う"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "어울려요",
+        "pronunciation": "オウルリョヨ",
+        "parts": [
+          "어울리",
+          "어요"
+        ],
+        "wrong": [
+          "어울리어요"
+        ],
+        "noteJa": "ㅣ＋어요 は 여요 に縮む（마셔요 と同じ。つまずきリスト V01）"
+      },
+      {
+        "kind": "past",
+        "korean": "어울렸어요",
+        "pronunciation": "オウルリョッソヨ",
+        "parts": [
+          "어울리",
+          "었어요"
+        ],
+        "wrong": [
+          "어울리었어요"
+        ],
+        "noteJa": "過去の形（grammar_021）。ㅣ＋었어요 も 였어요 に縮む"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。잘（よく）を付けた 잘 어울려요（よく似合います）を、店でよく聞く。タメ口は 어울려／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "vocab_275",
+    "korean": "목도리",
+    "pronunciation": "モクトリ",
+    "japanese": "マフラー",
+    "partOfSpeech": "noun",
+    "genre": "shopping",
+    "level": 1,
+    "example": "겨울에는 목도리를 해요.",
+    "examplePronunciation": "キョウレヌン モクトリルル ヘヨ",
+    "exampleJapanese": "冬はマフラーをします。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。목（首。第9章のドリル）に巻くもの、と覚えると覚えやすい。머플러（マフラー）とも言う。「マフラーをする」は 목도리를 하다／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "vocab_276",
+    "korean": "장갑",
+    "pronunciation": "チャンガプ",
+    "japanese": "手袋",
+    "partOfSpeech": "noun",
+    "genre": "shopping",
+    "level": 1,
+    "example": "장갑을 사요.",
+    "examplePronunciation": "チャンガブル サヨ",
+    "exampleJapanese": "手袋を買います。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。漢字語で「掌匣」。「手袋をはめる」は 장갑을 끼다（장갑을 껴요）／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "vocab_277",
+    "korean": "모자",
+    "pronunciation": "モジャ",
+    "japanese": "帽子",
+    "partOfSpeech": "noun",
+    "genre": "shopping",
+    "level": 1,
+    "example": "이 모자 예뻐요.",
+    "examplePronunciation": "イ モジャ イェッポヨ",
+    "exampleJapanese": "この帽子、かわいいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。漢字語で「帽子」。「帽子をかぶる」は 모자를 쓰다（모자를 써요）。ニット帽は 니트 모자、毛糸の帽子は 털모자／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "vocab_278",
+    "korean": "색",
+    "pronunciation": "セク",
+    "japanese": "色",
+    "partOfSpeech": "noun",
+    "genre": "shopping",
+    "level": 1,
+    "example": "이 색 예뻐요.",
+    "examplePronunciation": "イ セク イェッポヨ",
+    "exampleJapanese": "この色、きれいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。漢字語で「色」。색깔 とも言う。色の名前は「〜색」：검은색（黒）・흰색（白）・빨간색（赤）・파란색（青）・노란색（黄色）・회색（灰色）・분홍색（ピンク）（基本ドリル「色と服」）／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "vocab_279",
+    "korean": "검은색",
+    "pronunciation": "コムンセク",
+    "japanese": "黒・黒色",
+    "partOfSpeech": "noun",
+    "genre": "shopping",
+    "level": 1,
+    "example": "검은색 롱패딩 주세요.",
+    "examplePronunciation": "コムンセク ロンペディン ジュセヨ",
+    "exampleJapanese": "黒いロングダウンコートください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。검은（黒い）＋색（色）。［거믄색］と読む。名詞なので、そのまま服の名前の前に置ける（검은색 롱패딩＝黒のロングダウン）。까만색（真っ黒な色）という言い方もある／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "vocab_280",
+    "korean": "흰색",
+    "pronunciation": "ヒンセク",
+    "japanese": "白・白色",
+    "partOfSpeech": "noun",
+    "genre": "shopping",
+    "level": 1,
+    "example": "흰색 모자 있어요?",
+    "examplePronunciation": "ヒンセク モジャ イッソヨ",
+    "exampleJapanese": "白い帽子はありますか？",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。흰（白い）＋색（色）。ㅢ は、ㅎ などの子音の後では ㅣ と発音するので［힌색］。하얀색（白い色）という言い方もある／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "vocab_281",
+    "korean": "만",
+    "pronunciation": "マン",
+    "japanese": "1万",
+    "partOfSpeech": "numeral",
+    "genre": "number_money",
+    "level": 1,
+    "example": "목도리는 만 오천 원이에요.",
+    "examplePronunciation": "モクトリヌン マ ノチョ ヌォニエヨ",
+    "exampleJapanese": "マフラーは1万5千ウォンです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。10,000は 일만 ではなく 만。50,000원 は 오만 원（오＋만）、15,000원 は 만 오천 원。基本ドリル「数と値段」で出てきた数を、単語として覚える。数と 원 の読みは、これまでどおり音をつなげて書く（오만 원＝オマ ヌォン）／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "vocab_282",
+    "korean": "계산",
+    "pronunciation": "ケサン",
+    "japanese": "会計・お会計",
+    "partOfSpeech": "noun",
+    "genre": "shopping",
+    "level": 1,
+    "example": "계산해 주세요.",
+    "examplePronunciation": "ケサネ ジュセヨ",
+    "exampleJapanese": "お会計お願いします。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。漢字語で「計算」。店では「お会計」の意味でよく使う。계산하다（会計する・払う）。계산해 주세요 は 〜아/어 주세요（grammar_020）の形／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "vocab_283",
+    "korean": "따뜻해요",
+    "pronunciation": "ッタットゥテヨ",
+    "japanese": "暖かいです・温かいです",
+    "partOfSpeech": "adjective",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "롱패딩은 정말 따뜻해요.",
+    "examplePronunciation": "ロンペディンウン ジョンマル ッタットゥテヨ",
+    "exampleJapanese": "ロングダウンコートは本当に暖かいです。",
+    "base": {
+      "korean": "따뜻하다",
+      "pronunciation": "ッタットゥタダ",
+      "japanese": "暖かい・温かい"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "따뜻해요",
+        "pronunciation": "ッタットゥテヨ",
+        "parts": [
+          "따뜻하",
+          "여요"
+        ],
+        "wrong": [
+          "따뜻하요"
+        ],
+        "noteJa": "하다 で終わる言葉は、하다 が 해요 になる（つまずきリスト V01）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。第3章の 따뜻한（温かい〜。따뜻한 아메리카노）は、この言葉の名詞の前の形（第12章でくわしく）。反対は 추워요（寒いです）。［따뜨태요］と読む。タメ口は 따뜻해／確認：ChatGPT（2026-12-18）"
+  }
+]

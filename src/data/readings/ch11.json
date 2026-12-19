@@ -1,0 +1,233 @@
+[
+  {
+    "id": "reading_009",
+    "chapter": 11,
+    "titleJa": "ハナからのメッセージ（買い物のあと）",
+    "style": "message",
+    "lines": [
+      {
+        "korean": "오늘 쇼핑 진짜 재미있었어!",
+        "pronunciation": "オヌル ショピン ジンッチャ ジェミイッソッソ",
+        "japanese": "今日のショッピング、本当に楽しかった！",
+        "glosses": [
+          {
+            "text": "오늘",
+            "vocab": "vocab_045"
+          },
+          {
+            "text": "쇼핑",
+            "vocab": "vocab_207"
+          },
+          {
+            "text": "진짜",
+            "pronunciation": "チンッチャ",
+            "japanese": "本当に",
+            "noteJa": "정말（本当に。第10章）と同じ意味の話し言葉"
+          },
+          {
+            "text": "재미있었어",
+            "vocab": "vocab_244",
+            "noteJa": "재미있어요 の過去の形のタメ口"
+          }
+        ]
+      },
+      {
+        "korean": "지하상가는 옷이 진짜 싸!",
+        "pronunciation": "チハサンガヌン オシ ジンッチャ ッサ",
+        "japanese": "地下街は、服が本当に安い！",
+        "glosses": [
+          {
+            "text": "지하상가는",
+            "vocab": "vocab_266",
+            "noteJa": "지하상가（地下街）＋는"
+          },
+          {
+            "text": "옷이",
+            "vocab": "vocab_262",
+            "noteJa": "옷（服）＋이。［오시］"
+          },
+          {
+            "text": "진짜",
+            "pronunciation": "チンッチャ",
+            "japanese": "本当に",
+            "noteJa": "정말（本当に。第10章）と同じ意味の話し言葉"
+          },
+          {
+            "text": "싸",
+            "vocab": "vocab_095",
+            "noteJa": "싸요（安いです）のタメ口"
+          }
+        ]
+      },
+      {
+        "korean": "롱패딩 진짜 잘 어울렸어.",
+        "pronunciation": "ロンペディン ジンッチャ ジャル オウルリョッソ",
+        "japanese": "ロンペディン、すごく似合ってた。",
+        "glosses": [
+          {
+            "text": "롱패딩",
+            "vocab": "vocab_265"
+          },
+          {
+            "text": "진짜",
+            "pronunciation": "チンッチャ",
+            "japanese": "本当に",
+            "noteJa": "정말（本当に。第10章）と同じ意味の話し言葉"
+          },
+          {
+            "text": "잘",
+            "pronunciation": "チャル",
+            "japanese": "よく"
+          },
+          {
+            "text": "어울렸어",
+            "vocab": "vocab_274",
+            "noteJa": "어울려요（似合います）の過去の形のタメ口"
+          }
+        ]
+      },
+      {
+        "korean": "이제 안 추워?",
+        "pronunciation": "イジェ アン チュウォ",
+        "japanese": "もう寒くない？",
+        "glosses": [
+          {
+            "text": "이제",
+            "pronunciation": "イジェ",
+            "japanese": "もう・今は"
+          },
+          {
+            "text": "안 추워",
+            "vocab": "vocab_261",
+            "noteJa": "안（〜ない。第9章）＋추워（寒い。추워요 のタメ口）"
+          }
+        ]
+      },
+      {
+        "korean": "다음 주에는 같이 카페 가자!",
+        "pronunciation": "タウム ッチュエヌン ガチ カペ ガジャ",
+        "japanese": "来週は、一緒にカフェに行こう！",
+        "glosses": [
+          {
+            "text": "다음 주에는",
+            "pronunciation": "タウム ッチュエヌン",
+            "japanese": "来週は",
+            "noteJa": "다음（次の）＋주（週）＋에는（〜には）。［다음 쭈에는］"
+          },
+          {
+            "text": "같이",
+            "vocab": "vocab_112"
+          },
+          {
+            "text": "카페",
+            "vocab": "vocab_023"
+          },
+          {
+            "text": "가자",
+            "pronunciation": "カジャ",
+            "japanese": "行こう",
+            "noteJa": "가다（行く）のタメ口の誘い"
+          }
+        ]
+      },
+      {
+        "korean": "시내에 큰 카페가 생겼어!",
+        "pronunciation": "シネエ クン カペガ センギョッソ",
+        "japanese": "繁華街に、大きなカフェができたの！",
+        "glosses": [
+          {
+            "text": "시내에",
+            "pronunciation": "シネエ",
+            "japanese": "繁華街に・街なかに",
+            "noteJa": "시내（市内・街なか）＋에"
+          },
+          {
+            "text": "큰",
+            "pronunciation": "クン",
+            "japanese": "大きい〜",
+            "noteJa": "크다（大きい）の、名詞の前の形。커요（大きいです）と同じ言葉。第12章で習う"
+          },
+          {
+            "text": "카페가",
+            "vocab": "vocab_023",
+            "noteJa": "카페＋가"
+          },
+          {
+            "text": "생겼어",
+            "pronunciation": "センギョッソ",
+            "japanese": "できた",
+            "noteJa": "생기다（できる）の過去の形のタメ口"
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "type": "choice",
+        "questionJa": "ハナは、今日のショッピングをどう思っている？",
+        "choices": [
+          {
+            "textJa": "本当に楽しかった",
+            "correct": true
+          },
+          {
+            "textJa": "ちょっと疲れた",
+            "correct": false
+          },
+          {
+            "textJa": "少し高かった",
+            "correct": false
+          }
+        ],
+        "explanationJa": "진짜 재미있었어（チンッチャ チェミイッソッソ）は「本当に楽しかった」です。재미있어요 の過去の形のタメ口です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "地下街は、どんなところだと言っている？",
+        "choices": [
+          {
+            "textJa": "服が安い",
+            "correct": true
+          },
+          {
+            "textJa": "服が高い",
+            "correct": false
+          },
+          {
+            "textJa": "服が少ない",
+            "correct": false
+          }
+        ],
+        "explanationJa": "옷이 진짜 싸（オシ チンッチャ ッサ）は「服が本当に安い」です。싸 は 싸요（安いです）のタメ口です。"
+      },
+      {
+        "type": "find",
+        "findIn": "lines",
+        "questionJa": "「似合ってた」はどれ？本文から探して押そう",
+        "answer": "어울렸어",
+        "explanationJa": "어울렸어（オウルリョッソ）は「似合ってた」です。어울려요（似合います）の過去の形のタメ口です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "来週、ハナは何をしようと言っている？",
+        "choices": [
+          {
+            "textJa": "一緒にカフェに行く",
+            "correct": true
+          },
+          {
+            "textJa": "一緒に服を買う",
+            "correct": false
+          },
+          {
+            "textJa": "一緒に市場に行く",
+            "correct": false
+          }
+        ],
+        "explanationJa": "같이 카페 가자!（一緒にカフェに行こう！）です。가자 は「行こう」のタメ口です。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。買い物のあとのハナからのメッセージ（style: message。タメ口）。何を買っても合うように、「ロンペディンが似合ってた（試着した）」と書いた。最後の 큰 카페（大きなカフェ）は第12章へのつなぎ／確認：ChatGPT（2026-12-18）"
+  }
+]

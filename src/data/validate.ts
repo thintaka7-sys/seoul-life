@@ -2045,7 +2045,7 @@ function parseMenu(o: Obj, ctx: ReferenceContext, errs: FieldError[]): Menu | un
 
 // ---------- 注文（GAME_SPEC 4-4） ----------
 
-const ORDER_KEYS = ['id', 'chapter', 'kind', 'location', 'character', 'menu', 'task', 'lines', 'counts', 'endings', 'modifiers', 'closing', 'notOnMenu', 'unclear', 'counterNoteJa', 'reviewed', 'notes'] as const
+const ORDER_KEYS = ['id', 'chapter', 'kind', 'location', 'character', 'menu', 'task', 'lines', 'counts', 'endings', 'modifiers', 'closing', 'notOnMenu', 'unclear', 'counterNoteJa', 'eventOnly', 'reviewed', 'notes'] as const
 const ORDER_COUNT_KEYS = ['korean', 'pronunciation', 'number', 'counter', 'confirm'] as const
 const ORDER_ENDING_KEYS = ['korean', 'pronunciation', 'attached'] as const
 const ORDER_MODIFIER_KEYS = ['korean', 'pronunciation', 'counter'] as const
@@ -2132,6 +2132,9 @@ function parseOrder(o: Obj, ctx: ReferenceContext, errs: FieldError[]): Order | 
   const notOnMenu = parseLines(o, 'notOnMenu', '', ctx, errs, 1)
   const unclear = parseLines(o, 'unclear', '', ctx, errs, 1)
   const counterNoteJa = optionalText(o, 'counterNoteJa', '', errs)
+  if (o['eventOnly'] !== undefined && o['eventOnly'] !== true) {
+    errs.push({ path: 'eventOnly', message: 'eventOnly に書けるのは true だけです（施設の画面から注文し直せるようにするなら、項目ごと書かないでください）' })
+  }
   const reviewed = bool(o, 'reviewed', '', errs)
   const notes = optionalText(o, 'notes', '', errs)
   if (
@@ -2154,6 +2157,7 @@ function parseOrder(o: Obj, ctx: ReferenceContext, errs: FieldError[]): Order | 
   if (kind !== undefined) order.kind = kind
   if (modifiers !== undefined) order.modifiers = modifiers
   if (counterNoteJa !== undefined) order.counterNoteJa = counterNoteJa
+  if (o['eventOnly'] === true) order.eventOnly = true
   if (notes !== undefined) order.notes = notes
   return order
 }
@@ -3379,6 +3383,12 @@ export function loadContent(input: ContentInput): LoadedContent {
   for (const e of events) {
     if (e.steps.some((s) => s.type === 'listening') && !listening.some((l) => l.afterEvent === e.id)) {
       issues.push({ file: eventFiles.get(e.id) ?? '', index: null, id: e.id, path: 'steps', message: `listening の段階がありますが、afterEvent が ${e.id} のリスニングの文がありません` })
+    }
+  }
+  // イベントの中だけで使う注文（eventOnly）は、どのイベントにもなければ遊べないので知らせる
+  for (const o of orders) {
+    if (o.eventOnly === true && !events.some((e) => e.steps.some((s) => s.type === 'order' && s.id === o.id))) {
+      issues.push({ file: contentIds.get(o.id) ?? '', index: null, id: o.id, path: 'eventOnly', message: `eventOnly: true の注文ですが、order の段階で ${o.id} を使うイベントがありません（施設の画面にも出ないので、遊べません）` })
     }
   }
   const drills = checkDrillItemIds(validateKind('drills', input.drills, ctx, contentIds, issues), contentIds, issues)

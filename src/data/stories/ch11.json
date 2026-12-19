@@ -1,0 +1,804 @@
+[
+  {
+    "id": "story_033",
+    "chapter": 11,
+    "titleJa": "冬が来た",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "朝、窓を開けると、冷たい風が入ってきた。ソウルに、冬が来た。"
+      },
+      {
+        "type": "sfx",
+        "id": "call"
+      },
+      {
+        "type": "scene",
+        "call": "teacher"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "요즘 정말 춥죠?",
+        "pronunciation": "ヨジュム ジョンマル チュプチョ",
+        "japanese": "最近、本当に寒いでしょう？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "요즘",
+            "vocab": "vocab_242"
+          },
+          {
+            "text": "정말",
+            "vocab": "vocab_243"
+          },
+          {
+            "text": "춥죠",
+            "pronunciation": "チュプチョ",
+            "japanese": "寒いでしょう",
+            "noteJa": "춥다（寒い）＋죠（〜でしょう）。［춥쬬］"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "네, 정말 추워요!",
+            "pronunciation": "ネ チョンマル チュウォヨ",
+            "japanese": "はい、本当に寒いです！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 서울 겨울은 정말 추워요.",
+                "pronunciation": "ハハ ソウル ギョウルン ジョンマル チュウォヨ",
+                "japanese": "ははは、ソウルの冬は本当に寒いですよ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "서울",
+                    "pronunciation": "ソウル",
+                    "japanese": "ソウル"
+                  },
+                  {
+                    "text": "겨울은",
+                    "pronunciation": "キョウルン",
+                    "japanese": "冬は",
+                    "noteJa": "겨울（冬）＋은"
+                  },
+                  {
+                    "text": "추워요",
+                    "pronunciation": "チュウォヨ",
+                    "japanese": "寒いです",
+                    "noteJa": "춥다（寒い）の 해요 の形"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네, 조금 추워요.",
+            "pronunciation": "ネ チョグム チュウォヨ",
+            "japanese": "はい、少し寒いです。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 이제 시작이에요!",
+                "pronunciation": "ハハ イジェ シジャギエヨ",
+                "japanese": "ははは、まだ始まったばかりですよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "이제",
+                    "pronunciation": "イジェ",
+                    "japanese": "今・これから"
+                  },
+                  {
+                    "text": "시작이에요",
+                    "pronunciation": "シジャギエヨ",
+                    "japanese": "始まりです",
+                    "noteJa": "시작（始まり）＋이에요"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「ソウルでは、1月には、一日中気温が0度を下回る日もあります。この前お話しした、ひざまである長いダウン、ロンペディンを着る人が多いですよ」"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "롱패딩 샀어요?",
+        "pronunciation": "ロンペディン サッソヨ",
+        "japanese": "ロンペディン、買いましたか？",
+        "glosses": [
+          {
+            "text": "롱패딩",
+            "pronunciation": "ロンペディン",
+            "japanese": "ロングダウンコート",
+            "noteJa": "롱（ロング）＋패딩（ダウンの上着）。第10章で先生が話した言葉"
+          },
+          {
+            "text": "샀어요",
+            "pronunciation": "サッソヨ",
+            "japanese": "買いましたか",
+            "noteJa": "사요（買います）の過去の形"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "아니요, 아직이요.",
+            "pronunciation": "アニヨ アジギヨ",
+            "japanese": "いいえ、まだです。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "그럼 꼭 사 보세요!",
+                "pronunciation": "クロム ッコク サ ボセヨ",
+                "japanese": "じゃあ、ぜひ買ってみてください！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "꼭",
+                    "pronunciation": "ッコク",
+                    "japanese": "ぜひ・必ず"
+                  },
+                  {
+                    "text": "사 보세요",
+                    "pronunciation": "サ ボセヨ",
+                    "japanese": "買ってみてください",
+                    "noteJa": "사요（買います）の 요 を取って 보세요（このあと習う形）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "아니요, 없어요.",
+            "pronunciation": "アニヨ オプソヨ",
+            "japanese": "いいえ、持っていません。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "그럼 꼭 입어 보세요! 정말 따뜻해요.",
+                "pronunciation": "クロム ッコク イボ ボセヨ チョンマル ッタットゥテヨ",
+                "japanese": "じゃあ、ぜひ着てみてください！本当に暖かいですよ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "꼭",
+                    "pronunciation": "ッコク",
+                    "japanese": "ぜひ・必ず"
+                  },
+                  {
+                    "text": "입어 보세요",
+                    "pronunciation": "イボ ボセヨ",
+                    "japanese": "着てみてください",
+                    "noteJa": "입어요（着ます）の 요 を取って 보세요（grammar_022）"
+                  },
+                  {
+                    "text": "정말",
+                    "vocab": "vocab_243"
+                  },
+                  {
+                    "text": "따뜻해요",
+                    "pronunciation": "ッタットゥテヨ",
+                    "japanese": "暖かいです",
+                    "noteJa": "따뜻한（温かい〜。第3章）のもとの形 따뜻하다 の 해요 の形"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「今日は、\"〜してみる\" という言い方を勉強しましょう。お店では、こんなふうに言われますよ」"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "이 옷 한번 입어 보세요!",
+        "pronunciation": "イ オッ ハンボン イボ ボセヨ",
+        "japanese": "この服、一度着てみてください！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "이",
+            "vocab": "vocab_124"
+          },
+          {
+            "text": "옷",
+            "pronunciation": "オッ",
+            "japanese": "服"
+          },
+          {
+            "text": "한번",
+            "vocab": "vocab_218"
+          },
+          {
+            "text": "입어 보세요",
+            "pronunciation": "イボ ボセヨ",
+            "japanese": "着てみてください",
+            "noteJa": "입어요（着ます）の 요 を取って 보세요（grammar_022）"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「服は、オッ。いい服を見つけると、思わず『オッ！』と言いますよね。……なんてね」"
+      },
+      {
+        "type": "narration",
+        "textJa": "先生は小さく咳ばらいをした。「冬の服と、\"〜してみる\" の形。覚えたら、ぜひ買い物に行ってみてください」"
+      },
+      {
+        "type": "scene",
+        "call": null
+      },
+      {
+        "type": "narration",
+        "textJa": "通話を切った。……冬の服、どこで買おうかな。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章のはじめ。ソウルに冬が来た → 先生が 롱패딩 を買ったか聞く（第10章の終わりの話の続き）→ 〜아/어 보다（grammar_022）を紹介。先生の親父ギャグ：옷（オッ）を「オッ！」。ソウルの1月は、日中も0℃を下回る日がある（1月の平均気温 約−2℃）。추워요・옷・사 보세요 などは、このおはなしのあとで覚えるので注釈だけ／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "story_034",
+    "chapter": 11,
+    "titleJa": "駅の地下街",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "station"
+      },
+      {
+        "type": "narration",
+        "textJa": "土曜日。駅の改札の前で、ハナが手をふっている。マフラーをぐるぐる巻いて、鼻の頭が少し赤い。"
+      },
+      {
+        "type": "scene",
+        "character": "friend"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "왔어? 우리 지하상가에 가자!",
+        "pronunciation": "ワッソ ウリ ジハサンガエ ガジャ",
+        "japanese": "来た？地下街に行こう！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "왔어",
+            "pronunciation": "ワッソ",
+            "japanese": "来た？",
+            "noteJa": "와요（来ます）の過去の形のタメ口"
+          },
+          {
+            "text": "우리",
+            "vocab": "vocab_125"
+          },
+          {
+            "text": "지하상가에",
+            "pronunciation": "チハサンガエ",
+            "japanese": "地下街に",
+            "noteJa": "지하상가（地下街）＋에"
+          },
+          {
+            "text": "가자",
+            "pronunciation": "カジャ",
+            "japanese": "行こう",
+            "noteJa": "가다（行く）のタメ口の誘い"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "지하상가? 거기가 어디야?",
+            "pronunciation": "チハサンガ コギガ オディヤ",
+            "japanese": "地下街？それ、どこ？",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "바로 여기! 역 아래에 있어!",
+                "pronunciation": "パロ ヨギ ヨク アレエ イッソ",
+                "japanese": "すぐここ！駅の下にあるの！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "바로",
+                    "pronunciation": "パロ",
+                    "japanese": "すぐ・まさに"
+                  },
+                  {
+                    "text": "여기",
+                    "vocab": "vocab_044"
+                  },
+                  {
+                    "text": "역",
+                    "vocab": "vocab_138"
+                  },
+                  {
+                    "text": "아래에",
+                    "vocab": "vocab_154",
+                    "noteJa": "아래（下）＋에"
+                  },
+                  {
+                    "text": "있어",
+                    "vocab": "vocab_087",
+                    "noteJa": "있어요 のタメ口"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응, 가자!",
+            "pronunciation": "ウン カジャ",
+            "japanese": "うん、行こう！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "역 아래에 가게가 진짜 많아!",
+                "pronunciation": "ヨク アレエ ガゲガ ジンッチャ マナ",
+                "japanese": "駅の下に、お店が本当にたくさんあるの！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "역",
+                    "vocab": "vocab_138"
+                  },
+                  {
+                    "text": "아래에",
+                    "vocab": "vocab_154",
+                    "noteJa": "아래（下）＋에"
+                  },
+                  {
+                    "text": "가게가",
+                    "pronunciation": "カゲガ",
+                    "japanese": "お店が",
+                    "noteJa": "가게（店）＋가"
+                  },
+                  {
+                    "text": "진짜",
+                    "pronunciation": "チンッチャ",
+                    "japanese": "本当に",
+                    "noteJa": "정말（本当に。第10章）と同じ意味の話し言葉"
+                  },
+                  {
+                    "text": "많아",
+                    "pronunciation": "マナ",
+                    "japanese": "多い・たくさんある",
+                    "noteJa": "많다（多い）のタメ口。많이（たくさん。第7章）の仲間"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "階段を下りると、明るい通路がずっと続いていた。服、くつ、アクセサリー、雑貨……小さな店がぎっしり並んでいる。駅の地下の商店街、チハサンガだ。"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "여기 옷 진짜 싸!",
+        "pronunciation": "ヨギ オッ チンッチャ ッサ",
+        "japanese": "ここ、服が本当に安いの！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "여기",
+            "vocab": "vocab_044"
+          },
+          {
+            "text": "옷",
+            "pronunciation": "オッ",
+            "japanese": "服"
+          },
+          {
+            "text": "진짜",
+            "pronunciation": "チンッチャ",
+            "japanese": "本当に",
+            "noteJa": "정말（本当に。第10章）と同じ意味の話し言葉"
+          },
+          {
+            "text": "싸",
+            "vocab": "vocab_095",
+            "noteJa": "싸요（安いです）のタメ口"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "ハナは、もう楽しそうに店をのぞいている。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。土曜日、駅でハナと待ち合わせ（タメ口）→ 駅の地下街（지하상가）へ。지하상가・가게 などは、このおはなしのあとで覚えるので注釈だけ。背景は駅（station）のふだんの背景／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "story_035",
+    "chapter": 11,
+    "titleJa": "黒と白",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "clothes_shop"
+      },
+      {
+        "type": "narration",
+        "textJa": "白いロンペディンも着てみた。鏡の前で、ハナが腕を組んで考えている。"
+      },
+      {
+        "type": "scene",
+        "character": "friend"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "음... 흰색도 예뻐. 근데 검은색이 진짜 잘 어울려!",
+        "pronunciation": "ウム ヒンセクト イェッポ クンデ ゴムンセギ ジンッチャ ジャル オウルリョ",
+        "japanese": "うーん……白もかわいい。でも、黒がすごく似合ってる！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "흰색도",
+            "vocab": "vocab_280",
+            "noteJa": "흰색（白）＋도（〜も）。［힌색또］"
+          },
+          {
+            "text": "예뻐",
+            "vocab": "vocab_269",
+            "noteJa": "예뻐요 のタメ口"
+          },
+          {
+            "text": "근데",
+            "pronunciation": "クンデ",
+            "japanese": "でも",
+            "noteJa": "그런데 を縮めた話し言葉"
+          },
+          {
+            "text": "검은색이",
+            "vocab": "vocab_279",
+            "noteJa": "검은색（黒）＋이"
+          },
+          {
+            "text": "진짜",
+            "pronunciation": "チンッチャ",
+            "japanese": "本当に",
+            "noteJa": "정말（本当に。第10章）と同じ意味の話し言葉"
+          },
+          {
+            "text": "잘 어울려",
+            "vocab": "vocab_274",
+            "noteJa": "잘 어울려요 のタメ口"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "그래? 그럼 검은색!",
+            "pronunciation": "クレ クロム ゴムンセク",
+            "japanese": "そう？じゃあ黒！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "응! 검은색 롱패딩, 진짜 멋있어!",
+                "pronunciation": "ウン コムンセク ロンペディン チンッチャ モシッソ",
+                "japanese": "うん！黒いロンペディン、すごくかっこいい！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "검은색",
+                    "vocab": "vocab_279"
+                  },
+                  {
+                    "text": "롱패딩",
+                    "vocab": "vocab_265"
+                  },
+                  {
+                    "text": "진짜",
+                    "pronunciation": "チンッチャ",
+                    "japanese": "本当に",
+                    "noteJa": "정말（本当に。第10章）と同じ意味の話し言葉"
+                  },
+                  {
+                    "text": "멋있어",
+                    "pronunciation": "モシッソ",
+                    "japanese": "かっこいい",
+                    "noteJa": "멋있어요（すてきです。第2章の会話）のタメ口"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "흰색도 잘 어울려?",
+            "pronunciation": "ヒンセクト ジャル オウルリョ",
+            "japanese": "白も似合う？",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "응, 근데 검은색이 더 좋아!",
+                "pronunciation": "ウン クンデ ゴムンセギ ド ジョア",
+                "japanese": "うん、でも黒の方がいい！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "근데",
+                    "pronunciation": "クンデ",
+                    "japanese": "でも",
+                    "noteJa": "그런데 を縮めた話し言葉"
+                  },
+                  {
+                    "text": "검은색이",
+                    "vocab": "vocab_279",
+                    "noteJa": "검은색（黒）＋이"
+                  },
+                  {
+                    "text": "더",
+                    "pronunciation": "ト",
+                    "japanese": "もっと・〜の方が"
+                  },
+                  {
+                    "text": "좋아",
+                    "vocab": "vocab_113",
+                    "noteJa": "좋아요 のタメ口"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "ハナの言うとおり、黒にしよう。マフラーや手袋も、いい色がそろっている。店員さんに伝えよう。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。服屋で、黒と白のどちらにするか（ハナ。タメ口）。会話は人物が1人なので、ハナの言葉はおはなしにした。このあと注文（order_004）。멋있어요 は第2章・第5章の会話に出た言葉（単語ではない）／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "story_036",
+    "chapter": 11,
+    "titleJa": "似合っていますね",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "家に帰った。たくさん歩いたけれど、楽しい一日だった。"
+      },
+      {
+        "type": "sfx",
+        "id": "call"
+      },
+      {
+        "type": "scene",
+        "call": "teacher"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "오늘 쇼핑 어땠어요?",
+        "pronunciation": "オヌル ショピン オッテッソヨ",
+        "japanese": "今日のショッピング、どうでしたか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "오늘",
+            "vocab": "vocab_045"
+          },
+          {
+            "text": "쇼핑",
+            "vocab": "vocab_207"
+          },
+          {
+            "text": "어땠어요",
+            "pronunciation": "オッテッソヨ",
+            "japanese": "どうでしたか",
+            "noteJa": "어때요（どうですか）の過去の形"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "정말 재미있었어요!",
+            "pronunciation": "チョンマル ジェミイッソッソヨ",
+            "japanese": "本当に楽しかったです！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 좋네요!",
+                "pronunciation": "ハハ チョンネヨ",
+                "japanese": "ははは、いいですね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋네요",
+                    "pronunciation": "チョンネヨ",
+                    "japanese": "いいですね",
+                    "noteJa": "좋다（いい）＋네요（〜ですね。見たり聞いたりして感心したときの言い方）。［존네요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "롱패딩을 입어 봤어요!",
+            "pronunciation": "ロンペディンウル イボ ボァッソヨ",
+            "japanese": "ロンペディンを着てみました！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "오, 좋네요!",
+                "pronunciation": "オ チョンネヨ",
+                "japanese": "お、いいですね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋네요",
+                    "pronunciation": "チョンネヨ",
+                    "japanese": "いいですね",
+                    "noteJa": "좋다（いい）＋네요（〜ですね。見たり聞いたりして感心したときの言い方）。［존네요］"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "와, 새 옷이에요? 화면으로 봐도 잘 어울려요!",
+        "pronunciation": "ワ セ オシエヨ ファミョヌロ ボァド ジャル オウルリョヨ",
+        "japanese": "わあ、新しい服ですか？画面で見ても、よく似合っていますよ！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "새 옷이에요",
+            "pronunciation": "セ オシエヨ",
+            "japanese": "新しい服ですか",
+            "noteJa": "새（新しい〜）＋옷（服）＋이에요"
+          },
+          {
+            "text": "화면으로",
+            "pronunciation": "ファミョヌロ",
+            "japanese": "画面で",
+            "noteJa": "화면（画面）＋으로（〜で）"
+          },
+          {
+            "text": "봐도",
+            "pronunciation": "ポァド",
+            "japanese": "見ても",
+            "noteJa": "봐요（見ます）の 요 を取って 도（grammar_023 の 〜아도/어도 の形）"
+          },
+          {
+            "text": "잘 어울려요",
+            "vocab": "vocab_274",
+            "noteJa": "잘（よく）＋어울려요（似合います）"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "정말요? 감사합니다!",
+            "pronunciation": "チョンマルリョ カムサハムニダ",
+            "japanese": "本当ですか？ありがとうございます！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 정말이에요!",
+                "pronunciation": "ハハ チョンマリエヨ",
+                "japanese": "ははは、本当ですよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "정말이에요",
+                    "vocab": "vocab_243",
+                    "noteJa": "정말（本当）＋이에요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네, 지하상가에서 샀어요!",
+            "pronunciation": "ネ チハサンガエソ サッソヨ",
+            "japanese": "はい、地下街で買いました！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "와, 지하상가는 옷이 싸죠!",
+                "pronunciation": "ワ チハサンガヌン オシ ッサジョ",
+                "japanese": "わあ、地下街は服が安いですよね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "지하상가는",
+                    "vocab": "vocab_266",
+                    "noteJa": "지하상가（地下街）＋는"
+                  },
+                  {
+                    "text": "옷이",
+                    "vocab": "vocab_262",
+                    "noteJa": "옷（服）＋이"
+                  },
+                  {
+                    "text": "싸죠",
+                    "vocab": "vocab_095",
+                    "noteJa": "싸다（安い）＋죠（〜ですよね）"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「そういえば、\"似合う\" は オウルリョヨ でしたね。……『おう、売れよ』。よく似合う服は、よく売れる。だから店員さんは、いつも『オウルリョヨ！』と言うんですね。……なんてね」"
+      },
+      {
+        "type": "narration",
+        "textJa": "先生は、自分で笑っている。"
+      },
+      {
+        "type": "narration",
+        "textJa": "「来週は、ハナさんとカフェに行くんですか？いいですね。次は、\"大きい〜\" \"暖かい〜\" のように、名詞の前に付ける形を勉強しましょう。カフェで、きっと役に立ちますよ」"
+      },
+      {
+        "type": "scene",
+        "call": null
+      },
+      {
+        "type": "narration",
+        "textJa": "通話を切った。窓の外は、もう真っ暗だ。……部屋が少し寒い。小さなストーブがあったら、もっと暖かくなりそうだ。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章の終わり。ショッピングのふり返り（何を買っても合うように、「新しい服」と言う）→ 先生がビデオ通話の画面で服をほめる（봐도 は grammar_023 の 〜아도/어도 の形）→ 先生の親父ギャグ：어울려요（オウルリョヨ）を「おう、売れよ」→ 第12章（大きなカフェ・名詞の前の形）へのつなぎ → 家具の電気ストーブ（furniture_036）へのつなぎ／確認：ChatGPT（2026-12-18）"
+  }
+]

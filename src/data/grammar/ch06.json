@@ -36,6 +36,58 @@
     ],
     "figures": [
       {
+        "type": "image",
+        "image": "position",
+        "captionJa": "箱と子猫：위（上）・아래（下）・앞（前）・뒤（後ろ）・옆（横）・안（中）・밖（外）・왼쪽（左）・오른쪽（右）",
+        "labels": [
+          {
+            "x": 14.1,
+            "y": 45.5,
+            "textJa": "위"
+          },
+          {
+            "x": 38.0,
+            "y": 45.5,
+            "textJa": "아래"
+          },
+          {
+            "x": 62.0,
+            "y": 45.5,
+            "textJa": "앞"
+          },
+          {
+            "x": 85.9,
+            "y": 45.5,
+            "textJa": "뒤"
+          },
+          {
+            "x": 14.1,
+            "y": 91.5,
+            "textJa": "옆"
+          },
+          {
+            "x": 38.0,
+            "y": 91.5,
+            "textJa": "안"
+          },
+          {
+            "x": 62.0,
+            "y": 91.5,
+            "textJa": "밖"
+          },
+          {
+            "x": 79.6,
+            "y": 91.5,
+            "textJa": "왼쪽"
+          },
+          {
+            "x": 92.3,
+            "y": 91.5,
+            "textJa": "오른쪽"
+          }
+        ]
+      },
+      {
         "type": "compare",
         "captionJa": "位置の言葉（1）",
         "items": [
@@ -145,34 +197,42 @@
     ],
     "figures": [
       {
-        "type": "formation",
-        "parts": [
-          "오른쪽",
-          "으로"
-        ],
-        "result": "오른쪽으로",
-        "resultPronunciation": "オルンッチョグロ",
-        "noteJa": "パッチム（ㄱ）があるので 으로"
-      },
-      {
-        "type": "formation",
-        "parts": [
-          "저기",
-          "로"
-        ],
-        "result": "저기로",
-        "resultPronunciation": "チョギロ",
-        "noteJa": "パッチムがないので 로"
-      },
-      {
-        "type": "formation",
-        "parts": [
-          "길",
-          "로"
-        ],
-        "result": "길로",
-        "resultPronunciation": "キルロ",
-        "noteJa": "パッチム ㄹ には 로（으로 にしない）"
+        "type": "branch",
+        "kind": "batchim",
+        "questionJa": "言葉の最後にパッチムは？",
+        "routes": [
+          {
+            "conditionJa": "パッチムなし",
+            "form": "로",
+            "examples": [
+              {
+                "korean": "저기로",
+                "pronunciation": "チョギロ"
+              }
+            ]
+          },
+          {
+            "conditionJa": "パッチム ㄹ",
+            "form": "로",
+            "examples": [
+              {
+                "korean": "길로",
+                "pronunciation": "キルロ"
+              }
+            ],
+            "noteJa": "ㄹ のときは、パッチムなしと同じ 로"
+          },
+          {
+            "conditionJa": "ㄹ 以外のパッチム",
+            "form": "으로",
+            "examples": [
+              {
+                "korean": "오른쪽으로",
+                "pronunciation": "オルンッチョグロ"
+              }
+            ]
+          }
+        ]
       }
     ],
     "reviewed": true,

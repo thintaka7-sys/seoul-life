@@ -337,14 +337,14 @@ for (const b of config.books) {
 }
 
 for (const s of config.cellSheets) {
-  console.log(`${s.kind === 'menu' ? 'メニューの絵' : '説明の図の絵'}：${s.keys.join('・')}（${s.file}）`)
+  console.log(`${s.kind === 'menu' ? 'メニューの絵' : '説明の図の絵'}：${s.keys.map((k) => k ?? '（使わない）').join('・')}（${s.file}）`)
   const file = inputPath(s.file)
   if (file === null) continue
   const sheet = await readRgba(file)
   const boxes = findCellFrames(sheet, s.rows, s.cols, s.inset)
   for (const [i, key] of s.keys.entries()) {
     const box = boxes[i]
-    if (box === undefined) continue
+    if (box === undefined || key === null) continue
     const area = { left: box.x0, top: box.y0, width: box.x1 - box.x0, height: box.y1 - box.y0 }
     if (s.kind === 'menu') {
       // メニューの品物は正方形のカードとして使う（短いほうの辺に合わせて、真ん中を切り出す）

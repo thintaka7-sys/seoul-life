@@ -1,0 +1,213 @@
+[
+  {
+    "id": "drill_013",
+    "titleJa": "色と服",
+    "introJa": "色の名前は「〜색（セク。色）」と言います。검은색（黒）・흰색（白）のほかに、빨간색（赤）・파란색（青）・노란색（黄色）・회색（灰色）・분홍색（ピンク）。服の名前の前に置くと、검은색 롱패딩（黒いロンペディン）のように言えます。",
+    "questionCount": 10,
+    "items": [
+      {
+        "id": "dq_214",
+        "korean": "검은색",
+        "pronunciation": "コムンセク",
+        "japanese": "黒",
+        "alternatives": [
+          "까만색"
+        ]
+      },
+      {
+        "id": "dq_215",
+        "korean": "흰색",
+        "pronunciation": "ヒンセク",
+        "japanese": "白",
+        "alternatives": [
+          "하얀색"
+        ]
+      },
+      {
+        "id": "dq_216",
+        "korean": "빨간색",
+        "pronunciation": "ッパルガンセク",
+        "japanese": "赤"
+      },
+      {
+        "id": "dq_217",
+        "korean": "파란색",
+        "pronunciation": "パランセク",
+        "japanese": "青"
+      },
+      {
+        "id": "dq_218",
+        "korean": "노란색",
+        "pronunciation": "ノランセク",
+        "japanese": "黄色"
+      },
+      {
+        "id": "dq_219",
+        "korean": "회색",
+        "pronunciation": "フェセク",
+        "japanese": "灰色"
+      },
+      {
+        "id": "dq_220",
+        "korean": "분홍색",
+        "pronunciation": "プノンセク",
+        "japanese": "ピンク"
+      },
+      {
+        "id": "dq_221",
+        "korean": "롱패딩",
+        "pronunciation": "ロンペディン",
+        "japanese": "ロングダウンコート"
+      },
+      {
+        "id": "dq_222",
+        "korean": "목도리",
+        "pronunciation": "モクトリ",
+        "japanese": "マフラー",
+        "alternatives": [
+          "머플러"
+        ]
+      },
+      {
+        "id": "dq_223",
+        "korean": "장갑",
+        "pronunciation": "チャンガプ",
+        "japanese": "手袋"
+      },
+      {
+        "id": "dq_224",
+        "korean": "모자",
+        "pronunciation": "モジャ",
+        "japanese": "帽子"
+      },
+      {
+        "id": "dq_225",
+        "korean": "니트",
+        "pronunciation": "ニトゥ",
+        "japanese": "ニット・セーター",
+        "alternatives": [
+          "스웨터"
+        ]
+      },
+      {
+        "id": "dq_226",
+        "korean": "양말",
+        "pronunciation": "ヤンマル",
+        "japanese": "靴下"
+      },
+      {
+        "id": "dq_227",
+        "korean": "바지",
+        "pronunciation": "パジ",
+        "japanese": "ズボン"
+      },
+      {
+        "id": "dq_228",
+        "korean": "치마",
+        "pronunciation": "チマ",
+        "japanese": "スカート"
+      },
+      {
+        "id": "dq_229",
+        "korean": "검은색 롱패딩",
+        "pronunciation": "コムンセク ロンペディン",
+        "japanese": "黒いロングダウンコート"
+      },
+      {
+        "id": "dq_230",
+        "korean": "흰색 모자",
+        "pronunciation": "ヒンセク モジャ",
+        "japanese": "白い帽子"
+      },
+      {
+        "id": "dq_231",
+        "korean": "빨간색 목도리",
+        "pronunciation": "ッパルガンセク モクトリ",
+        "japanese": "赤いマフラー"
+      }
+    ],
+    "figures": [
+      {
+        "type": "image",
+        "image": "colors",
+        "captionJa": "色：검은색（黒）・흰색（白）・빨간색（赤）・파란색（青）・노란색（黄色）・회색（灰色）・분홍색（ピンク）",
+        "labels": [
+          {
+            "x": 16.2,
+            "y": 45.5,
+            "textJa": "검은색"
+          },
+          {
+            "x": 38.8,
+            "y": 45.5,
+            "textJa": "흰색"
+          },
+          {
+            "x": 61.3,
+            "y": 45.5,
+            "textJa": "빨간색"
+          },
+          {
+            "x": 83.8,
+            "y": 45.5,
+            "textJa": "파란색"
+          },
+          {
+            "x": 27.5,
+            "y": 86.5,
+            "textJa": "노란색"
+          },
+          {
+            "x": 50.0,
+            "y": 86.5,
+            "textJa": "회색"
+          },
+          {
+            "x": 72.5,
+            "y": 86.5,
+            "textJa": "분홍색"
+          }
+        ]
+      },
+      {
+        "type": "image",
+        "image": "clothes",
+        "captionJa": "服と小物：롱패딩（ロングダウンコート）・목도리（マフラー）・장갑（手袋）・모자（帽子）・니트（ニット）・양말（靴下）",
+        "labels": [
+          {
+            "x": 18.2,
+            "y": 43.5,
+            "textJa": "롱패딩"
+          },
+          {
+            "x": 49.8,
+            "y": 43.5,
+            "textJa": "목도리"
+          },
+          {
+            "x": 81.5,
+            "y": 43.5,
+            "textJa": "장갑"
+          },
+          {
+            "x": 18.2,
+            "y": 91.0,
+            "textJa": "모자"
+          },
+          {
+            "x": 49.8,
+            "y": 91.0,
+            "textJa": "니트"
+          },
+          {
+            "x": 81.5,
+            "y": 91.0,
+            "textJa": "양말"
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章で足すテーマ（計画 5-0：服と色の絵に札）。event_047 を終えたら遊べるようにする（第9章の「体の部分」と同じ出し方）。色は 〜색 の名詞で覚える（까만・하얀 のような「〜い〜」の形は第12章で習うので、別表記にだけ入れた）。図は fig_colors（色の見本。プログラムで描いた）と fig_clothes（menu_clothes_1 と同じ絵）。服の絵の色は、黒・赤・灰色・白・黄色・青で、色の名前の練習にも使える。니트・양말・바지・치마 は単語にしない（ドリルだけ）。분홍색［부농색］はカタカナで プノンセク／確認：ChatGPT（2026-12-18）"
+  }
+]

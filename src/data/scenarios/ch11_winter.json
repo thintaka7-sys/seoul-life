@@ -1,0 +1,1428 @@
+[
+  {
+    "id": "station_003",
+    "chapter": 11,
+    "location": "station",
+    "character": "friend",
+    "turns": [
+      {
+        "task": "一緒に見て回ってみようと答えよう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "우리 천천히 구경해 보자!",
+            "pronunciation": "ウリ チョンチョニ グギョンヘ ボジャ",
+            "japanese": "ゆっくり見て回ってみよう！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "우리",
+                "vocab": "vocab_125"
+              },
+              {
+                "text": "천천히",
+                "vocab": "vocab_219"
+              },
+              {
+                "text": "구경해 보자",
+                "vocab": "vocab_268",
+                "noteJa": "구경（見て回ること）＋해 보자（〜してみよう。grammar_022 のタメ口の誘い）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "좋아! 같이 구경해 보자!",
+            "pronunciation": "チョア カチ グギョンヘ ボジャ",
+            "japanese": "いいよ！一緒に見て回ってみよう！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "응! 가자~",
+                "pronunciation": "ウン カジャ",
+                "japanese": "うん！行こう～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "응",
+                    "vocab": "vocab_130"
+                  },
+                  {
+                    "text": "가자",
+                    "pronunciation": "カジャ",
+                    "japanese": "行こう",
+                    "noteJa": "가다（行く）のタメ口の誘い"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "좋아! 같이 먹어 보자!",
+            "pronunciation": "チョア カチ モゴ ボジャ",
+            "japanese": "いいよ！一緒に食べてみよう！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "응? 옷은 못 먹어! 하하.",
+                "pronunciation": "ウン オスン モン モゴ ハハ",
+                "japanese": "え？服は食べられないよ！ははは。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "옷은",
+                    "vocab": "vocab_262",
+                    "noteJa": "옷（服）＋은。［오슨］"
+                  },
+                  {
+                    "text": "못 먹어",
+                    "pronunciation": "モン モゴ",
+                    "japanese": "食べられない",
+                    "noteJa": "못（〜できない。第9章）＋먹어（食べる）。［몬 머거］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "좋아! 같이 마셔 보자!",
+            "pronunciation": "チョア カチ マショ ボジャ",
+            "japanese": "いいよ！一緒に飲んでみよう！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 뭘 마셔? 오늘은 옷 구경이야!",
+                "pronunciation": "ハハ ムォル マショ オヌルン オッ クギョンイヤ",
+                "japanese": "ははは、何を飲むの？今日は服を見に来たんだよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "뭘",
+                    "pronunciation": "ムォル",
+                    "japanese": "何を",
+                    "noteJa": "뭐를 を縮めた形"
+                  },
+                  {
+                    "text": "마셔",
+                    "vocab": "vocab_166",
+                    "noteJa": "마셔요 のタメ口"
+                  },
+                  {
+                    "text": "오늘은",
+                    "vocab": "vocab_045",
+                    "noteJa": "오늘（今日）＋은"
+                  },
+                  {
+                    "text": "옷 구경이야",
+                    "pronunciation": "オッ クギョンイヤ",
+                    "japanese": "服を見て回るんだよ",
+                    "noteJa": "옷（服）＋구경（見て回ること）＋이야（〜だよ）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "いいよ！一緒に見て回ってみよう！",
+          "answers": [
+            "좋아! 같이 구경해 보자!",
+            "좋아, 같이 구경해 보자.",
+            "좋아! 구경해 보자!",
+            "응, 같이 구경해 보자!",
+            "응! 같이 구경해 보자!",
+            "응, 구경해 보자!",
+            "좋아요! 같이 구경해 봐요!",
+            "네, 같이 구경해 봐요."
+          ]
+        }
+      },
+      {
+        "task": "この店の服がかわいいと言おう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "저 가게 봐! 롱패딩 있어!",
+            "pronunciation": "チョ ガゲ ボァ ロンペディン イッソ",
+            "japanese": "あの店見て！ロンペディンがある！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "저",
+                "pronunciation": "チョ",
+                "japanese": "あの",
+                "noteJa": "저거（あれ。第4章）の 저"
+              },
+              {
+                "text": "가게",
+                "vocab": "vocab_267"
+              },
+              {
+                "text": "봐",
+                "vocab": "vocab_196",
+                "noteJa": "봐요（見ます）のタメ口"
+              },
+              {
+                "text": "롱패딩",
+                "vocab": "vocab_265"
+              },
+              {
+                "text": "있어",
+                "vocab": "vocab_087",
+                "noteJa": "있어요 のタメ口"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "와, 옷이 진짜 예뻐!",
+            "pronunciation": "ワ オシ ジンッチャ イェッポ",
+            "japanese": "わあ、服がすごくかわいい！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "그치? 들어가 보자!",
+                "pronunciation": "クチ トゥロガ ボジャ",
+                "japanese": "でしょ？入ってみよう！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그치",
+                    "pronunciation": "クチ",
+                    "japanese": "でしょ？",
+                    "noteJa": "그렇지 を縮めた話し言葉"
+                  },
+                  {
+                    "text": "들어가 보자",
+                    "pronunciation": "トゥロガ ボジャ",
+                    "japanese": "入ってみよう",
+                    "noteJa": "들어가다（入る）＋아 보자（〜してみよう）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "와, 옷이 진짜 매워!",
+            "pronunciation": "ワ オシ ジンッチャ メウォ",
+            "japanese": "わあ、服がすごく辛い！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "매워? 하하, 떡볶이 아니야!",
+                "pronunciation": "メウォ ハハ ットクポッキ アニヤ",
+                "japanese": "辛い？ははは、トッポッキじゃないよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "매워",
+                    "vocab": "vocab_178",
+                    "noteJa": "매워요（辛いです）のタメ口"
+                  },
+                  {
+                    "text": "떡볶이",
+                    "vocab": "vocab_168"
+                  },
+                  {
+                    "text": "아니야",
+                    "pronunciation": "アニヤ",
+                    "japanese": "〜じゃないよ"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "와, 옷이 진짜 추워!",
+            "pronunciation": "ワ オシ ジンッチャ チュウォ",
+            "japanese": "わあ、服がすごく寒い！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "옷이 추워? 하하, 우리가 추워!",
+                "pronunciation": "オシ チュウォ ハハ ウリガ チュウォ",
+                "japanese": "服が寒い？ははは、寒いのは私たちだよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "옷이",
+                    "vocab": "vocab_262",
+                    "noteJa": "옷（服）＋이。［오시］"
+                  },
+                  {
+                    "text": "추워",
+                    "vocab": "vocab_261",
+                    "noteJa": "추워요 のタメ口"
+                  },
+                  {
+                    "text": "우리가",
+                    "vocab": "vocab_125",
+                    "noteJa": "우리（私たち）＋가"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "わあ、服がすごくかわいい！",
+          "answers": [
+            "와, 옷이 진짜 예뻐!",
+            "옷이 진짜 예뻐!",
+            "와, 옷 진짜 예뻐!",
+            "옷 진짜 예뻐!",
+            "와, 진짜 예뻐!",
+            "진짜 예뻐!",
+            "와, 옷이 정말 예뻐!",
+            "옷이 정말 예뻐!",
+            "정말 예뻐!",
+            "와, 예쁘다!",
+            "예쁘다!",
+            "와, 옷이 진짜 예뻐요!",
+            "옷이 정말 예뻐요."
+          ]
+        }
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。駅の地下街でハナと（タメ口）。見て回ってみよう（구경해 보자。grammar_022 のタメ口の誘い）→ 服がかわいい（예뻐。ㅡ が消える活用のタメ口）→ 店に入る。このあと、イベントで背景を服屋（clothes_shop）にする。ほかの人物は出さない（会話の人物は1人）／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "clothes_shop_001",
+    "chapter": 11,
+    "location": "station",
+    "character": "clothes_clerk",
+    "turns": [
+      {
+        "task": "ロンペディンを探していると答えよう",
+        "lines": [
+          {
+            "speaker": "clothes_clerk",
+            "korean": "어서 오세요! 천천히 구경하세요.",
+            "pronunciation": "オソ オセヨ チョンチョニ グギョンハセヨ",
+            "japanese": "いらっしゃいませ！ゆっくりご覧ください。",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "어서 오세요",
+                "vocab": "vocab_010"
+              },
+              {
+                "text": "천천히",
+                "vocab": "vocab_219"
+              },
+              {
+                "text": "구경하세요",
+                "vocab": "vocab_268",
+                "noteJa": "구경（見て回ること）＋하세요（〜してください）。お店の人がよく言う"
+              }
+            ]
+          },
+          {
+            "speaker": "clothes_clerk",
+            "korean": "롱패딩 찾으세요?",
+            "pronunciation": "ロンペディン チャジュセヨ",
+            "japanese": "ロンペディンをお探しですか？",
+            "glosses": [
+              {
+                "text": "롱패딩",
+                "vocab": "vocab_265"
+              },
+              {
+                "text": "찾으세요",
+                "vocab": "vocab_149",
+                "noteJa": "찾아요（探します。第6章）の、お客に使うていねいな形"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "네, 롱패딩 찾아요.",
+            "pronunciation": "ネ ロンペディン チャジャヨ",
+            "japanese": "はい、ロンペディンを探しています。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "clothes_clerk",
+                "korean": "이거 어때요? 요즘 인기 많아요.",
+                "pronunciation": "イゴ オッテヨ ヨジュム インッキ マナヨ",
+                "japanese": "これはどうですか？最近、人気なんです。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "이거",
+                    "vocab": "vocab_019"
+                  },
+                  {
+                    "text": "어때요",
+                    "vocab": "vocab_204"
+                  },
+                  {
+                    "text": "요즘",
+                    "vocab": "vocab_242"
+                  },
+                  {
+                    "text": "인기 많아요",
+                    "pronunciation": "インッキ マナヨ",
+                    "japanese": "人気があります",
+                    "noteJa": "인기（人気）＋많아요（多いです）。［인끼 마나요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네, 롱패딩 입어요.",
+            "pronunciation": "ネ ロンペディン イボヨ",
+            "japanese": "はい、ロンペディンを着ます。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "clothes_clerk",
+                "korean": "네? 하하, 지금은 안 입었어요~",
+                "pronunciation": "ネ ハハ チグムン アン イボッソヨ",
+                "japanese": "えっ？ははは、今は着ていませんよ～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "지금은",
+                    "vocab": "vocab_086",
+                    "noteJa": "지금（今）＋은"
+                  },
+                  {
+                    "text": "안 입었어요",
+                    "pronunciation": "アン イボッソヨ",
+                    "japanese": "着ていません",
+                    "noteJa": "안（〜ない。第9章）＋입었어요（着ました。過去の形）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네, 롱패딩 만나요.",
+            "pronunciation": "ネ ロンペディン マンナヨ",
+            "japanese": "はい、ロンペディンに会います。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "clothes_clerk",
+                "korean": "하하, 롱패딩을 만나요?",
+                "pronunciation": "ハハ ロンペディンウル マンナヨ",
+                "japanese": "ははは、ロンペディンに会うんですか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "롱패딩을",
+                    "vocab": "vocab_265",
+                    "noteJa": "롱패딩＋을"
+                  },
+                  {
+                    "text": "만나요",
+                    "vocab": "vocab_195"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "はい、ロンペディンを探しています。",
+          "answers": [
+            "네, 롱패딩 찾아요.",
+            "롱패딩 찾아요.",
+            "네, 롱패딩을 찾아요.",
+            "롱패딩을 찾아요.",
+            "네, 롱패딩이요.",
+            "롱패딩이요.",
+            "네, 롱패딩 찾고 있어요.",
+            "롱패딩 찾고 있어요.",
+            "네, 롱패딩 찾는데요."
+          ]
+        }
+      },
+      {
+        "task": "着てみてもいいか聞こう",
+        "lines": [
+          {
+            "speaker": "clothes_clerk",
+            "korean": "정말 따뜻해요!",
+            "pronunciation": "チョンマル ッタットゥテヨ",
+            "japanese": "本当に暖かいですよ！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "정말",
+                "vocab": "vocab_243"
+              },
+              {
+                "text": "따뜻해요",
+                "pronunciation": "ッタットゥテヨ",
+                "japanese": "暖かいです",
+                "noteJa": "따뜻한（温かい〜。第3章）のもとの形 따뜻하다 の 해요 の形"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "이거 입어 봐도 돼요?",
+            "pronunciation": "イゴ イボ ボァド ドェヨ",
+            "japanese": "これ、着てみてもいいですか？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "clothes_clerk",
+                "korean": "그럼요! 탈의실은 저기예요.",
+                "pronunciation": "クロムニョ タリシルン ジョギエヨ",
+                "japanese": "もちろんです！試着室はあそこです。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그럼요",
+                    "pronunciation": "クロムニョ",
+                    "japanese": "もちろんです",
+                    "noteJa": "그럼（じゃあ。第8章）と形は同じだが、요 を付けて「もちろんです」。［그럼뇨］と読む"
+                  },
+                  {
+                    "text": "탈의실은",
+                    "vocab": "vocab_270",
+                    "noteJa": "탈의실（試着室）＋은"
+                  },
+                  {
+                    "text": "저기예요",
+                    "vocab": "vocab_085",
+                    "noteJa": "저기（あそこ）＋예요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "이거 먹어 봐도 돼요?",
+            "pronunciation": "イゴ モゴ ボァド ドェヨ",
+            "japanese": "これ、食べてみてもいいですか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "clothes_clerk",
+                "korean": "네? 하하, 옷은 못 먹어요!",
+                "pronunciation": "ネ ハハ オスン モン モゴヨ",
+                "japanese": "えっ？ははは、服は食べられませんよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "옷은",
+                    "vocab": "vocab_262",
+                    "noteJa": "옷（服）＋은"
+                  },
+                  {
+                    "text": "못 먹어요",
+                    "pronunciation": "モン モゴヨ",
+                    "japanese": "食べられません",
+                    "noteJa": "못（〜できない。第9章）＋먹어요。［몬 머거요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "이거 입어 보세요?",
+            "pronunciation": "イゴ イボ ボセヨ",
+            "japanese": "これ、着てみてください？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "clothes_clerk",
+                "korean": "제가요? 하하, 손님이 입어 보세요!",
+                "pronunciation": "チェガヨ ハハ ソンニミ イボ ボセヨ",
+                "japanese": "僕がですか？ははは、お客様が着てみてください！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "제가요",
+                    "pronunciation": "チェガヨ",
+                    "japanese": "私がですか",
+                    "noteJa": "저（私）＋가 は 제가 になる"
+                  },
+                  {
+                    "text": "손님이",
+                    "pronunciation": "ソンニミ",
+                    "japanese": "お客様が",
+                    "noteJa": "손님（お客さん）＋이"
+                  },
+                  {
+                    "text": "입어 보세요",
+                    "pronunciation": "イボ ボセヨ",
+                    "japanese": "着てみてください",
+                    "noteJa": "입어요（着ます）の 요 を取って 보세요（grammar_022）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "これ、着てみてもいいですか？",
+          "answers": [
+            "이거 입어 봐도 돼요?",
+            "입어 봐도 돼요?",
+            "이거 입어 봐도 되나요?",
+            "이거 한번 입어 봐도 돼요?",
+            "한번 입어 봐도 돼요?",
+            "이거 입어 봐도 될까요?",
+            "저 이거 입어 봐도 돼요?",
+            "이거 좀 입어 봐도 돼요?"
+          ]
+        }
+      },
+      {
+        "task": "サイズが少し大きいと伝えよう",
+        "lines": [
+          {
+            "speaker": "clothes_clerk",
+            "korean": "어때요? 사이즈 괜찮아요?",
+            "pronunciation": "オッテヨ サイジュ ゲンチャナヨ",
+            "japanese": "どうですか？サイズは大丈夫ですか？",
+            "glosses": [
+              {
+                "text": "어때요",
+                "vocab": "vocab_204"
+              },
+              {
+                "text": "사이즈",
+                "vocab": "vocab_271"
+              },
+              {
+                "text": "괜찮아요",
+                "vocab": "vocab_026"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "음, 조금 커요.",
+            "pronunciation": "ウム チョグム コヨ",
+            "japanese": "うーん、少し大きいです。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "clothes_clerk",
+                "korean": "그럼 이거 입어 보세요. 한 사이즈 작은 거예요.",
+                "pronunciation": "クロム イゴ イボ ボセヨ ハン サイジュ ジャグン ゴエヨ",
+                "japanese": "では、こちらを着てみてください。ワンサイズ小さいものです。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "이거",
+                    "vocab": "vocab_019"
+                  },
+                  {
+                    "text": "입어 보세요",
+                    "pronunciation": "イボ ボセヨ",
+                    "japanese": "着てみてください",
+                    "noteJa": "입어요（着ます）の 요 を取って 보세요（grammar_022）"
+                  },
+                  {
+                    "text": "한 사이즈",
+                    "pronunciation": "ハン サイジュ",
+                    "japanese": "ワンサイズ",
+                    "noteJa": "한（1つの）＋사이즈（サイズ）"
+                  },
+                  {
+                    "text": "작은 거예요",
+                    "pronunciation": "チャグン ゴエヨ",
+                    "japanese": "小さいものです",
+                    "noteJa": "작다（小さい）＋은（名詞の前の形。第12章で習う）＋거（もの）＋예요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "음, 조금 작아요.",
+            "pronunciation": "ウム チョグム ジャガヨ",
+            "japanese": "うーん、少し小さいです。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "clothes_clerk",
+                "korean": "작아요? 음... 저는 좀 커 보이는데요!",
+                "pronunciation": "チャガヨ ウム チョヌン ジョム コ ボイヌンデヨ",
+                "japanese": "小さいですか？うーん……僕には、少し大きく見えますけど！",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "작아요",
+                    "vocab": "vocab_273"
+                  },
+                  {
+                    "text": "저는",
+                    "vocab": "vocab_031",
+                    "noteJa": "저（私）＋는。ここでは「私には」"
+                  },
+                  {
+                    "text": "좀",
+                    "pronunciation": "チョム",
+                    "japanese": "少し",
+                    "noteJa": "조금（少し。第7章）を縮めた話し言葉"
+                  },
+                  {
+                    "text": "커 보이는데요",
+                    "pronunciation": "コ ボイヌンデヨ",
+                    "japanese": "大きく見えますけど",
+                    "noteJa": "크다（大きい）＋어 보이다（〜く見える）＋는데요（〜ですけど）。〜아/어 보다（〜してみる）とは別の言い方"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "음, 조금 추워요.",
+            "pronunciation": "ウム チョグム チュウォヨ",
+            "japanese": "うーん、少し寒いです。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "clothes_clerk",
+                "korean": "하하, 그래서 롱패딩이에요!",
+                "pronunciation": "ハハ クレソ ロンペディンイエヨ",
+                "japanese": "ははは、だからロンペディンなんですよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그래서",
+                    "pronunciation": "クレソ",
+                    "japanese": "だから"
+                  },
+                  {
+                    "text": "롱패딩이에요",
+                    "vocab": "vocab_265",
+                    "noteJa": "롱패딩＋이에요"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "うーん、少し大きいです。",
+          "answers": [
+            "음, 조금 커요.",
+            "조금 커요.",
+            "좀 커요.",
+            "음, 좀 커요.",
+            "조금 커요!",
+            "사이즈가 조금 커요.",
+            "사이즈가 좀 커요.",
+            "이거 조금 커요.",
+            "이거 좀 커요.",
+            "좀 크네요.",
+            "조금 크네요.",
+            "음... 조금 커요."
+          ]
+        }
+      },
+      {
+        "task": "似合うと言われたら、お礼を言おう",
+        "lines": [
+          {
+            "speaker": "clothes_clerk",
+            "korean": "와, 잘 어울려요!",
+            "pronunciation": "ワ チャル オウルリョヨ",
+            "japanese": "わあ、よく似合っています！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "잘 어울려요",
+                "vocab": "vocab_274",
+                "noteJa": "잘（よく）＋어울려요（似合います）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "정말요? 감사합니다!",
+            "pronunciation": "チョンマルリョ カムサハムニダ",
+            "japanese": "本当ですか？ありがとうございます！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "clothes_clerk",
+                "korean": "거울 한번 보세요!",
+                "pronunciation": "コウル ハンボン ボセヨ",
+                "japanese": "鏡で一度ご覧ください！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "거울",
+                    "vocab": "vocab_069"
+                  },
+                  {
+                    "text": "한번",
+                    "vocab": "vocab_218"
+                  },
+                  {
+                    "text": "보세요",
+                    "pronunciation": "ポセヨ",
+                    "japanese": "ご覧ください",
+                    "noteJa": "봐요（見ます）の、お客に使うていねいな頼み方"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "정말요? 미안해요!",
+            "pronunciation": "チョンマルリョ ミアネヨ",
+            "japanese": "本当ですか？ごめんなさい！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "clothes_clerk",
+                "korean": "하하, 왜 미안해요? 정말 잘 어울려요!",
+                "pronunciation": "ハハ ウェ ミアネヨ チョンマル ジャル オウルリョヨ",
+                "japanese": "ははは、どうしてあやまるんですか？本当によく似合っていますよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "왜",
+                    "pronunciation": "ウェ",
+                    "japanese": "どうして"
+                  },
+                  {
+                    "text": "미안해요",
+                    "vocab": "vocab_223"
+                  },
+                  {
+                    "text": "잘 어울려요",
+                    "vocab": "vocab_274",
+                    "noteJa": "잘（よく）＋어울려요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "정말요? 축하해요!",
+            "pronunciation": "チョンマルリョ チュカヘヨ",
+            "japanese": "本当ですか？おめでとうございます！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "clothes_clerk",
+                "korean": "네? 하하, 제 생일 아니에요~",
+                "pronunciation": "ネ ハハ チェ センイル アニエヨ",
+                "japanese": "えっ？ははは、僕の誕生日じゃないですよ～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "제",
+                    "pronunciation": "チェ",
+                    "japanese": "私の・僕の",
+                    "noteJa": "저（私）の「〜の」の形"
+                  },
+                  {
+                    "text": "생일",
+                    "pronunciation": "センイル",
+                    "japanese": "誕生日"
+                  },
+                  {
+                    "text": "아니에요",
+                    "pronunciation": "アニエヨ",
+                    "japanese": "〜ではありません"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "本当ですか？ありがとうございます！",
+          "answers": [
+            "정말요? 감사합니다!",
+            "정말요? 감사합니다.",
+            "감사합니다!",
+            "정말요? 고맙습니다!",
+            "고맙습니다!",
+            "진짜요? 감사합니다!",
+            "정말요? 고마워요!",
+            "와, 감사합니다!",
+            "네, 감사합니다!"
+          ]
+        }
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。地下街の服屋（背景 clothes_shop。イベントは駅）。新しい人物、服屋の店員（clothes_clerk）。店員はお客に、ていねいな頼み方（구경하세요・찾으세요・입어 보세요・보세요）を使う。探している物 → 着てみてもいいか（grammar_022＋023 の 입어 봐도 돼요?）→ サイズ（커요・작아요）→ 似合う（어울려요）。店員は正直で、大きいと言われると、ひとつ小さいサイズをすすめる（人物の設定）。選択肢には 좀 を使わず、習った 조금 にした（書く問題の正解には 좀 も入れた）／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "clothes_shop_002",
+    "chapter": 11,
+    "location": "station",
+    "character": "clothes_clerk",
+    "turns": [
+      {
+        "task": "白もあるか聞こう",
+        "lines": [
+          {
+            "speaker": "clothes_clerk",
+            "korean": "이 롱패딩은 오만 원이에요.",
+            "pronunciation": "イ ロンペディンウン オマ ヌォニエヨ",
+            "japanese": "このロンペディンは5万ウォンです。",
+            "glosses": [
+              {
+                "text": "이",
+                "vocab": "vocab_124"
+              },
+              {
+                "text": "롱패딩은",
+                "vocab": "vocab_265",
+                "noteJa": "롱패딩＋은"
+              },
+              {
+                "text": "오만 원이에요",
+                "vocab": "vocab_281",
+                "noteJa": "오（5）＋만（1万）＋원（ウォン）＋이에요。［오마 눠니에요］"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "이거 흰색도 있어요?",
+            "pronunciation": "イゴ ヒンセクト イッソヨ",
+            "japanese": "これ、白もありますか？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "clothes_clerk",
+                "korean": "네, 검은색하고 흰색 있어요.",
+                "pronunciation": "ネ コムンセカゴ ヒンセク イッソヨ",
+                "japanese": "はい、黒と白があります。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "검은색하고",
+                    "vocab": "vocab_279",
+                    "noteJa": "검은색（黒）＋하고（〜と）。［거믄새카고］"
+                  },
+                  {
+                    "text": "흰색",
+                    "vocab": "vocab_280"
+                  },
+                  {
+                    "text": "있어요",
+                    "vocab": "vocab_087"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "이거 흰색도 입어요?",
+            "pronunciation": "イゴ ヒンセクト イボヨ",
+            "japanese": "これ、白も着ますか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "clothes_clerk",
+                "korean": "저요? 하하, 저는 검은색을 좋아해요~",
+                "pronunciation": "チョヨ ハハ チョヌン ゴムンセグル ジョアヘヨ",
+                "japanese": "僕ですか？ははは、僕は黒が好きですよ～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "저요",
+                    "pronunciation": "チョヨ",
+                    "japanese": "私ですか"
+                  },
+                  {
+                    "text": "저는",
+                    "vocab": "vocab_031",
+                    "noteJa": "저（私）＋는"
+                  },
+                  {
+                    "text": "검은색을",
+                    "vocab": "vocab_279",
+                    "noteJa": "검은색＋을"
+                  },
+                  {
+                    "text": "좋아해요",
+                    "vocab": "vocab_181"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "이거 흰색도 없어요?",
+            "pronunciation": "イゴ ヒンセクト オプソヨ",
+            "japanese": "これ、白もないんですか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "clothes_clerk",
+                "korean": "아니요, 흰색 있어요!",
+                "pronunciation": "アニヨ ヒンセク イッソヨ",
+                "japanese": "いいえ、白ありますよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "아니요",
+                    "vocab": "vocab_006"
+                  },
+                  {
+                    "text": "흰색",
+                    "vocab": "vocab_280"
+                  },
+                  {
+                    "text": "있어요",
+                    "vocab": "vocab_087"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "これ、白もありますか？",
+          "answers": [
+            "이거 흰색도 있어요?",
+            "흰색도 있어요?",
+            "이거 흰색도 있나요?",
+            "흰색도 있나요?",
+            "이 롱패딩 흰색도 있어요?",
+            "혹시 흰색도 있어요?"
+          ]
+        }
+      },
+      {
+        "task": "マフラーの値段を聞こう",
+        "lines": [
+          {
+            "speaker": "clothes_clerk",
+            "korean": "목도리하고 장갑도 있어요.",
+            "pronunciation": "モクトリハゴ ジャンガプト イッソヨ",
+            "japanese": "マフラーと手袋もありますよ。",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "목도리하고",
+                "vocab": "vocab_275",
+                "noteJa": "목도리（マフラー）＋하고（〜と）"
+              },
+              {
+                "text": "장갑도",
+                "vocab": "vocab_276",
+                "noteJa": "장갑（手袋）＋도（〜も）。［장갑또］"
+              },
+              {
+                "text": "있어요",
+                "vocab": "vocab_087"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "목도리는 얼마예요?",
+            "pronunciation": "モクトリヌン オルマエヨ",
+            "japanese": "マフラーはいくらですか？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "clothes_clerk",
+                "korean": "만 오천 원이에요.",
+                "pronunciation": "マ ノチョ ヌォニエヨ",
+                "japanese": "1万5千ウォンです。",
+                "glosses": [
+                  {
+                    "text": "만 오천 원이에요",
+                    "vocab": "vocab_281",
+                    "noteJa": "만（1万）＋오천（5千）＋원＋이에요。［마 노처 눠니에요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "목도리는 몇 시예요?",
+            "pronunciation": "モクトリヌン ミョッ シエヨ",
+            "japanese": "マフラーは何時ですか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "clothes_clerk",
+                "korean": "네? 하하, 시간이요?",
+                "pronunciation": "ネ ハハ シガニヨ",
+                "japanese": "えっ？ははは、時間ですか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "시간이요",
+                    "vocab": "vocab_192",
+                    "noteJa": "시간（時間）＋이요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "목도리는 누구예요?",
+            "pronunciation": "モクトリヌン ヌグエヨ",
+            "japanese": "マフラーは誰ですか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "clothes_clerk",
+                "korean": "하하, 목도리는 사람이 아니에요~",
+                "pronunciation": "ハハ モクトリヌン サラミ アニエヨ",
+                "japanese": "ははは、マフラーは人じゃないですよ～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "목도리는",
+                    "vocab": "vocab_275",
+                    "noteJa": "목도리＋는"
+                  },
+                  {
+                    "text": "사람이",
+                    "vocab": "vocab_033",
+                    "noteJa": "사람（人）＋이"
+                  },
+                  {
+                    "text": "아니에요",
+                    "pronunciation": "アニエヨ",
+                    "japanese": "〜ではありません"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "マフラーはいくらですか？",
+          "answers": [
+            "목도리는 얼마예요?",
+            "목도리 얼마예요?",
+            "이 목도리는 얼마예요?",
+            "이 목도리 얼마예요?",
+            "목도리 가격이 얼마예요?",
+            "저 목도리는 얼마예요?"
+          ]
+        }
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。服屋で色と値段を聞く。値段は 만（1万）を使う（오만 원・만 오천 원）。白もあるか（흰색도 있어요?）→ マフラーの値段（얼마예요?。第4章）。このあと、ハナが色を選ぶおはなし（story_035）、注文（order_004）、会計（clothes_shop_003）と続く／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "clothes_shop_003",
+    "chapter": 11,
+    "location": "station",
+    "character": "clothes_clerk",
+    "turns": [
+      {
+        "task": "カードで払ってもいいか聞こう",
+        "lines": [
+          {
+            "speaker": "clothes_clerk",
+            "korean": "계산은 이쪽이에요.",
+            "pronunciation": "ケサヌン イッチョギエヨ",
+            "japanese": "お会計はこちらです。",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "계산은",
+                "vocab": "vocab_282",
+                "noteJa": "계산（会計）＋은"
+              },
+              {
+                "text": "이쪽이에요",
+                "pronunciation": "イッチョギエヨ",
+                "japanese": "こちらです",
+                "noteJa": "이쪽（こちら）＋이에요"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "카드로 계산해도 돼요?",
+            "pronunciation": "カドゥロ ゲサネド ドェヨ",
+            "japanese": "カードで払ってもいいですか？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "clothes_clerk",
+                "korean": "네, 카드 돼요!",
+                "pronunciation": "ネ カドゥ ドェヨ",
+                "japanese": "はい、カード使えます！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "카드 돼요",
+                    "pronunciation": "カドゥ ドェヨ",
+                    "japanese": "カードが使えます",
+                    "noteJa": "카드（カード）＋돼요（できます・使えます。grammar_023 の 돼요 と同じ言葉）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "카드로 입어도 돼요?",
+            "pronunciation": "カドゥロ イボド ドェヨ",
+            "japanese": "カードで着てもいいですか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "clothes_clerk",
+                "korean": "네? 하하, 계산 말씀이죠?",
+                "pronunciation": "ネ ハハ ケサン マルッスミジョ",
+                "japanese": "えっ？ははは、お会計のことですよね？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "계산",
+                    "vocab": "vocab_282"
+                  },
+                  {
+                    "text": "말씀이죠",
+                    "pronunciation": "マルッスミジョ",
+                    "japanese": "（〜の）ことですよね",
+                    "noteJa": "말씀（お話。말＝言葉 のていねいな言い方）＋이죠（〜ですよね）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "카드로 구경해도 돼요?",
+            "pronunciation": "カドゥロ グギョンヘド ドェヨ",
+            "japanese": "カードで見て回ってもいいですか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "clothes_clerk",
+                "korean": "하하, 구경은 편하게 하세요~",
+                "pronunciation": "ハハ クギョンウン ピョナゲ ハセヨ",
+                "japanese": "ははは、見るのは、どうぞお気軽に～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "구경은",
+                    "vocab": "vocab_268",
+                    "noteJa": "구경（見て回ること）＋은"
+                  },
+                  {
+                    "text": "편하게",
+                    "pronunciation": "ピョナゲ",
+                    "japanese": "気楽に",
+                    "noteJa": "편하다（楽だ）＋게（〜に）"
+                  },
+                  {
+                    "text": "하세요",
+                    "pronunciation": "ハセヨ",
+                    "japanese": "してください"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "カードで払ってもいいですか？",
+          "answers": [
+            "카드로 계산해도 돼요?",
+            "카드로 계산해도 되나요?",
+            "카드로 해도 돼요?",
+            "카드 계산해도 돼요?",
+            "카드로 결제해도 돼요?",
+            "카드로 계산해도 될까요?"
+          ]
+        }
+      },
+      {
+        "task": "おまけをもらったら、お礼を言おう",
+        "lines": [
+          {
+            "speaker": "clothes_clerk",
+            "korean": "감사합니다. 그리고 이 양말은 서비스예요!",
+            "pronunciation": "カムサハムニダ クリゴ イ ヤンマルン ソビスエヨ",
+            "japanese": "ありがとうございます。それと、この靴下はサービスです！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "감사합니다",
+                "vocab": "vocab_002"
+              },
+              {
+                "text": "그리고",
+                "pronunciation": "クリゴ",
+                "japanese": "それと・そして"
+              },
+              {
+                "text": "이",
+                "vocab": "vocab_124"
+              },
+              {
+                "text": "양말은",
+                "pronunciation": "ヤンマルン",
+                "japanese": "靴下は",
+                "noteJa": "양말（靴下）＋은"
+              },
+              {
+                "text": "서비스예요",
+                "vocab": "vocab_187",
+                "noteJa": "서비스（サービス・おまけ。第7章）＋예요"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "와, 감사합니다!",
+            "pronunciation": "ワ カムサハムニダ",
+            "japanese": "わあ、ありがとうございます！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "clothes_clerk",
+                "korean": "따뜻하게 입으세요!",
+                "pronunciation": "ッタットゥタゲ イブセヨ",
+                "japanese": "暖かく着てくださいね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "따뜻하게",
+                    "pronunciation": "ッタットゥタゲ",
+                    "japanese": "暖かく",
+                    "noteJa": "따뜻하다（暖かい）＋게（〜く）"
+                  },
+                  {
+                    "text": "입으세요",
+                    "pronunciation": "イブセヨ",
+                    "japanese": "着てください",
+                    "noteJa": "입다（着る）の、ていねいな頼み方"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "와, 미안해요!",
+            "pronunciation": "ワ ミアネヨ",
+            "japanese": "わあ、ごめんなさい！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "clothes_clerk",
+                "korean": "하하, 괜찮아요! 선물이에요.",
+                "pronunciation": "ハハ ケンチャナヨ ソンムリエヨ",
+                "japanese": "ははは、いいんですよ！プレゼントです。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "괜찮아요",
+                    "vocab": "vocab_026"
+                  },
+                  {
+                    "text": "선물이에요",
+                    "vocab": "vocab_250",
+                    "noteJa": "선물（プレゼント）＋이에요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "와, 어서 오세요!",
+            "pronunciation": "ワ オソ オセヨ",
+            "japanese": "わあ、いらっしゃいませ！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "clothes_clerk",
+                "korean": "하하, 그건 제 말이에요!",
+                "pronunciation": "ハハ クゴン ジェ マリエヨ",
+                "japanese": "ははは、それは僕のセリフですよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그건",
+                    "vocab": "vocab_089",
+                    "noteJa": "그거（それ）＋는 を縮めた形"
+                  },
+                  {
+                    "text": "제 말이에요",
+                    "pronunciation": "チェ マリエヨ",
+                    "japanese": "私の言葉です",
+                    "noteJa": "제（私の）＋말（言葉）＋이에요"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "わあ、ありがとうございます！",
+          "answers": [
+            "와, 감사합니다!",
+            "감사합니다!",
+            "고맙습니다!",
+            "와, 고맙습니다!",
+            "정말 감사합니다!",
+            "와, 정말 감사합니다!",
+            "감사합니다.",
+            "고마워요!"
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "speaker": "clothes_clerk",
+            "korean": "다음에 또 오세요~",
+            "pronunciation": "タウメ ット オセヨ",
+            "japanese": "またいらしてくださいね～",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "다음에",
+                "vocab": "vocab_246"
+              },
+              {
+                "text": "또",
+                "vocab": "vocab_245"
+              },
+              {
+                "text": "오세요",
+                "pronunciation": "オセヨ",
+                "japanese": "来てください"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-18）。第11章。注文（order_004）のあとの会計。何を買っても合うように、金額は言わない。カードで払ってもいいか（계산해도 돼요?。grammar_023）→ おまけの靴下（양말 は注釈だけ。基本ドリル「色と服」で覚える）→ また来てください／確認：ChatGPT（2026-12-18）"
+  }
+]

@@ -45,6 +45,41 @@
     ],
     "figures": [
       {
+        "type": "branch",
+        "kind": "batchim",
+        "questionJa": "名詞の最後にパッチムは？",
+        "routes": [
+          {
+            "conditionJa": "パッチムあり",
+            "form": "이에요",
+            "examples": [
+              {
+                "korean": "학생이에요",
+                "pronunciation": "ハクセンイエヨ"
+              },
+              {
+                "korean": "회사원이에요",
+                "pronunciation": "フェサウォニエヨ"
+              }
+            ]
+          },
+          {
+            "conditionJa": "パッチムなし",
+            "form": "예요",
+            "examples": [
+              {
+                "korean": "주부예요",
+                "pronunciation": "チュブエヨ"
+              },
+              {
+                "korean": "프리랜서예요",
+                "pronunciation": "プリレンソエヨ"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "type": "formation",
         "parts": [
           "학생",
@@ -99,14 +134,35 @@
     ],
     "figures": [
       {
-        "type": "formation",
-        "parts": [
-          "저",
-          "는"
-        ],
-        "result": "저는",
-        "resultPronunciation": "チョヌン",
-        "noteJa": "저 にパッチムがないので 는"
+        "type": "branch",
+        "kind": "batchim",
+        "questionJa": "名詞の最後にパッチムは？",
+        "routes": [
+          {
+            "conditionJa": "パッチムあり",
+            "form": "은",
+            "examples": [
+              {
+                "korean": "선생님은",
+                "pronunciation": "ソンセンニムン"
+              }
+            ]
+          },
+          {
+            "conditionJa": "パッチムなし",
+            "form": "는",
+            "examples": [
+              {
+                "korean": "저는",
+                "pronunciation": "チョヌン"
+              },
+              {
+                "korean": "친구는",
+                "pronunciation": "チングヌン"
+              }
+            ]
+          }
+        ]
       },
       {
         "type": "formation",
@@ -119,14 +175,25 @@
         "noteJa": "님 にパッチム ㅁ があるので 은"
       },
       {
-        "type": "formation",
-        "parts": [
-          "저",
-          "는"
+        "type": "change",
+        "stages": [
+          {
+            "parts": [
+              "저",
+              "는"
+            ]
+          },
+          {
+            "korean": "저는",
+            "noteJa": "저 にパッチムがないので 는"
+          },
+          {
+            "korean": "전",
+            "mark": "전",
+            "noteJa": "会話では 전 と縮めることが多い"
+          }
         ],
-        "result": "전",
-        "resultPronunciation": "チョン",
-        "noteJa": "話し言葉では、저는 が縮んで 전 になる"
+        "resultPronunciation": "チョン"
       }
     ],
     "reviewed": true,

@@ -285,6 +285,13 @@ describe('設定（assets.config.json）', () => {
     expect(() => parseAssetConfig({ ...valid, cellSheets: [{ kind: 'menu', file: 'm.png', rows: 1, cols: 2, inset: 4, keys: ['a', 'a'] }] })).toThrow(/重複/)
     expect(() => parseAssetConfig({ ...valid, cellSheets: [{ kind: 'poster', file: 'm.png', rows: 1, cols: 1, inset: 4, keys: ['a'] }] })).toThrow(/menu か figure/)
   })
+
+  it('使わないマスは keys に null と書ける（第11章の menu_clothes_1）。null は数に入るが、重複には数えない', () => {
+    const sheet = { kind: 'menu', file: 'm.png', rows: 1, cols: 3, inset: 4, keys: ['a', null, null] }
+    expect(parseAssetConfig({ ...valid, cellSheets: [sheet] }).cellSheets[0]?.keys).toEqual(['a', null, null])
+    expect(() => parseAssetConfig({ ...valid, cellSheets: [{ ...sheet, keys: ['a', null] }] })).toThrow(/マスの数/)
+    expect(() => parseAssetConfig({ ...valid, cellSheets: [{ ...sheet, keys: ['a', null, 'A'] }] })).toThrow(/null/)
+  })
 })
 
 describe('枠線で囲んだマスを切り分ける（メニュー・説明の図）', () => {

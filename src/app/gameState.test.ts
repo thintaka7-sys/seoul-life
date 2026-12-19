@@ -191,7 +191,8 @@ describe('第10章：好きな順に訪ねる（GAME_SPEC v2.20）', () => {
     expect(run(s, { type: 'backToMap', now: T1 }, { type: 'goToLocation', locationId: 'pocha', now: T1 }).scene).toEqual({ name: 'location', locationId: 'pocha' })
     s = playWholeEvent(goTo(s, 'home'), 'event_043')
     expect(s.save?.progress.completedEvents).toEqual(expect.arrayContaining([...visits, 'event_042', 'event_043']))
-    expect(content.events.every((e) => s.save?.progress.completedEvents.includes(e.id))).toBe(true)
+    // 第10章までのイベントはすべて終えた（第11章からは第2部。Phase 8）
+    expect(content.events.filter((e) => e.chapter <= 10).every((e) => s.save?.progress.completedEvents.includes(e.id))).toBe(true)
   })
 
   it('訪問を途中でやめたら、それを終えるまでほかの訪問は始まらない', () => {

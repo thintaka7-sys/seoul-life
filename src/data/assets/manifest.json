@@ -135,6 +135,23 @@
         "width": 619,
         "height": 1200
       }
+    },
+    "clothes_clerk": {
+      "normal": {
+        "src": "assets/char/clothes_clerk/normal.webp?v=a73ba880d2",
+        "width": 641,
+        "height": 1200
+      },
+      "smile": {
+        "src": "assets/char/clothes_clerk/smile.webp?v=3a0ea07677",
+        "width": 641,
+        "height": 1200
+      },
+      "troubled": {
+        "src": "assets/char/clothes_clerk/troubled.webp?v=c7ba897293",
+        "width": 641,
+        "height": 1200
+      }
     }
   },
   "backgrounds": {
@@ -217,6 +234,11 @@
       "src": "assets/bg/downtown.webp?v=438d5850ee",
       "width": 1080,
       "height": 1935
+    },
+    "clothes_shop": {
+      "src": "assets/bg/clothes_shop.webp?v=a2f6ecff19",
+      "width": 1080,
+      "height": 1920
     }
   },
   "maps": {
@@ -460,6 +482,26 @@
       "src": "assets/menu/hotteok.webp?v=33759e175b",
       "width": 400,
       "height": 400
+    },
+    "long_padding": {
+      "src": "assets/menu/long_padding.webp?v=e5dee0ae12",
+      "width": 400,
+      "height": 400
+    },
+    "muffler": {
+      "src": "assets/menu/muffler.webp?v=0cd2267fcb",
+      "width": 400,
+      "height": 400
+    },
+    "gloves": {
+      "src": "assets/menu/gloves.webp?v=29d25f3e82",
+      "width": 400,
+      "height": 400
+    },
+    "beanie": {
+      "src": "assets/menu/beanie.webp?v=32532118dd",
+      "width": 400,
+      "height": 400
     }
   },
   "figures": {
@@ -502,6 +544,21 @@
       "src": "assets/fig/face.webp?v=1ee1fbf00e",
       "width": 720,
       "height": 540
+    },
+    "position": {
+      "src": "assets/fig/position.webp?v=cf8d50493d",
+      "width": 720,
+      "height": 405
+    },
+    "colors": {
+      "src": "assets/fig/colors.webp?v=2570b4bfa6",
+      "width": 720,
+      "height": 450
+    },
+    "clothes": {
+      "src": "assets/fig/clothes.webp?v=b7eb3890b1",
+      "width": 720,
+      "height": 480
     }
   },
   "furniture": {
@@ -673,6 +730,16 @@
     "coat_rack": {
       "src": "assets/fur/coat_rack.webp?v=04c933f0d3",
       "width": 97,
+      "height": 256
+    },
+    "snow_globe": {
+      "src": "assets/fur/snow_globe.webp?v=d9abb5ed9a",
+      "width": 217,
+      "height": 256
+    },
+    "heater": {
+      "src": "assets/fur/heater.webp?v=6d5dc72a23",
+      "width": 215,
       "height": 256
     }
   },
@@ -1618,6 +1685,56 @@
         "width": 405,
         "height": 990
       }
+    },
+    "snow_globe": {
+      "box": {
+        "x": 70.8333,
+        "y": 46.5116,
+        "w": 16.6667,
+        "h": 16.2791
+      },
+      "itemBox": {
+        "x": 71.224,
+        "y": 47.8561,
+        "w": 13.5417,
+        "h": 12.1366
+      },
+      "item": {
+        "src": "assets/room/snow_globe.webp?v=75f2efaf3b",
+        "width": 180,
+        "height": 315
+      },
+      "shadow": {
+        "src": "assets/room/snow_globe_shadow.webp?v=9bd634a5b3",
+        "width": 180,
+        "height": 315
+      },
+      "glow": null
+    },
+    "heater": {
+      "box": {
+        "x": 70.8333,
+        "y": 72.093,
+        "w": 29.1667,
+        "h": 20.9302
+      },
+      "itemBox": {
+        "x": 72.526,
+        "y": 73.5828,
+        "w": 21.9401,
+        "h": 14.4985
+      },
+      "item": {
+        "src": "assets/room/heater.webp?v=13a9558306",
+        "width": 315,
+        "height": 405
+      },
+      "shadow": {
+        "src": "assets/room/heater_shadow.webp?v=7a1e40a21c",
+        "width": 315,
+        "height": 405
+      },
+      "glow": null
     }
   }
 }

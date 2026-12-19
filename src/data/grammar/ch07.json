@@ -36,14 +36,97 @@
     ],
     "figures": [
       {
-        "type": "formation",
-        "parts": [
-          "먹",
-          "어요"
+        "type": "branch",
+        "kind": "vowel",
+        "questionJa": "語幹の最後の母音は？",
+        "routes": [
+          {
+            "conditionJa": "ㅏ・ㅗ",
+            "form": "아요",
+            "examples": [
+              {
+                "korean": "가요",
+                "base": "가다",
+                "pronunciation": "カヨ"
+              },
+              {
+                "korean": "봐요",
+                "base": "보다",
+                "pronunciation": "プァヨ"
+              }
+            ]
+          },
+          {
+            "conditionJa": "それ以外",
+            "form": "어요",
+            "examples": [
+              {
+                "korean": "먹어요",
+                "base": "먹다",
+                "pronunciation": "モゴヨ"
+              },
+              {
+                "korean": "마셔요",
+                "base": "마시다",
+                "pronunciation": "マショヨ"
+              }
+            ]
+          },
+          {
+            "conditionJa": "하다",
+            "form": "해요",
+            "examples": [
+              {
+                "korean": "공부해요",
+                "base": "공부하다",
+                "pronunciation": "コンブヘヨ"
+              }
+            ],
+            "noteJa": "하다 は特別な形"
+          }
+        ]
+      },
+      {
+        "type": "change",
+        "stages": [
+          {
+            "parts": [
+              "마시",
+              "어요"
+            ]
+          },
+          {
+            "korean": "마시어요",
+            "mark": "시어"
+          },
+          {
+            "korean": "마셔요",
+            "mark": "셔",
+            "noteJa": "ㅣ と ㅓ がくっついて ㅕ になる"
+          }
         ],
-        "result": "먹어요",
-        "resultPronunciation": "モゴヨ",
-        "noteJa": "ㅓ（ㅏ・ㅗ 以外）なので 어요"
+        "resultPronunciation": "マショヨ"
+      },
+      {
+        "type": "change",
+        "stages": [
+          {
+            "parts": [
+              "보",
+              "아요"
+            ]
+          },
+          {
+            "korean": "보아요",
+            "mark": "보아"
+          },
+          {
+            "korean": "봐요",
+            "mark": "봐",
+            "noteJa": "ㅗ と ㅏ がくっついて ㅘ になる"
+          }
+        ],
+        "resultPronunciation": "プァヨ"
       },
       {
         "type": "formation",
@@ -54,26 +137,6 @@
         "result": "가요",
         "resultPronunciation": "カヨ",
         "noteJa": "ㅏ＋아요 は 아 が1つになる"
-      },
-      {
-        "type": "formation",
-        "parts": [
-          "마시",
-          "어요"
-        ],
-        "result": "마셔요",
-        "resultPronunciation": "マショヨ",
-        "noteJa": "ㅣ＋어 は 여 に縮む"
-      },
-      {
-        "type": "formation",
-        "parts": [
-          "하",
-          "여요"
-        ],
-        "result": "해요",
-        "resultPronunciation": "ヘヨ",
-        "noteJa": "하다 は 해요"
       }
     ],
     "reviewed": true,
@@ -188,29 +251,36 @@
           {
             "korean": "떡볶이가 좋아해요",
             "pronunciation": "ットクポッキガ ジョアヘヨ",
-            "noteJa": "× 助詞が合わない"
+            "noteJa": "× 「〜が好き」の意味では、助詞が合わない"
           }
         ]
       },
       {
-        "type": "formation",
-        "parts": [
-          "김밥",
-          "을"
-        ],
-        "result": "김밥을",
-        "resultPronunciation": "キムバブル",
-        "noteJa": "パッチムがあるので 을"
-      },
-      {
-        "type": "formation",
-        "parts": [
-          "떡볶이",
-          "를"
-        ],
-        "result": "떡볶이를",
-        "resultPronunciation": "ットクポッキルル",
-        "noteJa": "パッチムがないので 를"
+        "type": "branch",
+        "kind": "batchim",
+        "questionJa": "名詞の最後にパッチムは？",
+        "routes": [
+          {
+            "conditionJa": "パッチムあり",
+            "form": "을",
+            "examples": [
+              {
+                "korean": "김밥을",
+                "pronunciation": "キムバブル"
+              }
+            ]
+          },
+          {
+            "conditionJa": "パッチムなし",
+            "form": "를",
+            "examples": [
+              {
+                "korean": "떡볶이를",
+                "pronunciation": "ットクポッキルル"
+              }
+            ]
+          }
+        ]
       }
     ],
     "reviewed": true,

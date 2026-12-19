@@ -1,4 +1,4 @@
-// 本物の教材の注文（カフェ・コンビニ・市場）で、注文の判定の分かれ方を確かめる（BUG-011）
+// 本物の教材の注文（カフェ・コンビニ・市場・服屋）で、注文の判定の分かれ方を確かめる（BUG-011）
 import { describe, expect, it } from 'vitest'
 import { content, findVocab } from '../../data'
 import type { Order } from '../../data/types'
@@ -20,8 +20,8 @@ const orderById = (id: string) => {
 }
 
 describe('本物の教材の注文の判定（BUG-011）', () => {
-  it('3つの注文がある（カフェ・コンビニ・市場）', () => {
-    expect(content.orders.map((o) => o.id).sort()).toEqual(['order_001', 'order_002', 'order_003'])
+  it('4つの注文がある（カフェ・コンビニ・市場・服屋）', () => {
+    expect(content.orders.map((o) => o.id).sort()).toEqual(['order_001', 'order_002', 'order_003', 'order_004'])
   })
 
   for (const order of content.orders) {
@@ -55,7 +55,21 @@ describe('本物の教材の注文の判定（BUG-011）', () => {
     })
   }
 
-  it('市場（order_003）：依頼の分かれ方', () => {
+  it('服屋（order_004。第11章）：色（검은색・흰색）を品名の前に付けて買える。数は 하나・둘 でも 한 개・두 개 でもよい', () => {
+    const ctx = contextOf(orderById('order_004'))
+    const ok = (say: string, key: string, number: number | null) =>
+      expect([say, judgeOrder(say, ctx)]).toMatchObject([say, { kind: 'ok', item: { key }, counterMismatch: false, ...(number === null ? { count: null } : { count: { number } }) }])
+    ok('검은색 롱패딩 하나 주세요', 'long_padding', 1)
+    ok('검은색 롱패딩 하나 주세요.', 'long_padding', 1)
+    ok('흰색 목도리 두 개 주세요', 'muffler', 2)
+    ok('검은색 장갑 둘이요', 'gloves', 2)
+    ok('흰색 모자 한 개요', 'beanie', 1)
+    ok('롱패딩 주세요', 'long_padding', null)
+    // 教材の modifiers にない色は、品物が分からないので注文にならない
+    expect(kindOf('빨간색 목도리 주세요', ctx)).not.toBe('ok')
+  })
+
+    it('市場（order_003）：依頼の分かれ方', () => {
     const ctx = contextOf(orderById('order_003'))
     const table = Object.fromEntries(
       ['커피 주세요', '커피요', '떡볶이요', '떡볶이 주세요', '모르겠어요', '맛있어요', '감사해요', '안녕하세요', '네'].map((s) => [s, kindOf(s, ctx)]),

@@ -20,12 +20,13 @@ export function LocationPage({ locationId }: { locationId: string }) {
   const next = save === null ? undefined : nextEventAt(content.events, save.progress, locationId)
   const resuming = next !== undefined && save?.progress.activeEvent?.id === next.id
   const replays = save === null ? [] : completedEventsAt(content.events, save.progress, locationId)
-  // 注文の段階のあるイベントを終えたら（一度注文できたら）、ここから何度でも注文し直せる（GAME_SPEC 4-4）
+  // 注文の段階のあるイベントを終えたら（一度注文できたら）、ここから何度でも注文し直せる（GAME_SPEC 4-4）。
+  // eventOnly の注文（第11章の服屋など）は、イベントの中だけで使うので出さない
   const orders =
     save === null
       ? []
       : content.orders.filter((o) => {
-          if (o.location !== locationId) return false
+          if (o.location !== locationId || o.eventOnly === true) return false
           const event = content.events.find((e) => e.steps.some((s) => s.type === 'order' && s.id === o.id))
           return save.learning.orders[o.id] !== undefined || (event !== undefined && save.progress.completedEvents.includes(event.id))
         })

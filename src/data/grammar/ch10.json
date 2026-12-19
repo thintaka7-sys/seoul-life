@@ -39,44 +39,97 @@
     ],
     "figures": [
       {
-        "type": "formation",
-        "parts": [
-          "가",
-          "았어요"
+        "type": "branch",
+        "kind": "vowel",
+        "questionJa": "語幹の最後の母音は？",
+        "routes": [
+          {
+            "conditionJa": "ㅏ・ㅗ",
+            "form": "았어요",
+            "examples": [
+              {
+                "korean": "갔어요",
+                "base": "가다",
+                "pronunciation": "カッソヨ"
+              },
+              {
+                "korean": "봤어요",
+                "base": "보다",
+                "pronunciation": "プァッソヨ"
+              }
+            ]
+          },
+          {
+            "conditionJa": "それ以外",
+            "form": "었어요",
+            "examples": [
+              {
+                "korean": "먹었어요",
+                "base": "먹다",
+                "pronunciation": "モゴッソヨ"
+              },
+              {
+                "korean": "마셨어요",
+                "base": "마시다",
+                "pronunciation": "マショッソヨ"
+              }
+            ]
+          },
+          {
+            "conditionJa": "하다",
+            "form": "했어요",
+            "examples": [
+              {
+                "korean": "공부했어요",
+                "base": "공부하다",
+                "pronunciation": "コンブヘッソヨ"
+              }
+            ]
+          }
         ],
-        "result": "갔어요",
-        "resultPronunciation": "カッソヨ",
-        "noteJa": "ㅏ＋았어요 は 아 が1つになる（가요 と同じ）"
+        "noteJa": "해요 の形（第7章）と同じ分かれ方"
       },
       {
-        "type": "formation",
-        "parts": [
-          "먹",
-          "었어요"
+        "type": "change",
+        "stages": [
+          {
+            "parts": [
+              "가",
+              "았어요"
+            ]
+          },
+          {
+            "korean": "가았어요",
+            "mark": "가았"
+          },
+          {
+            "korean": "갔어요",
+            "mark": "갔",
+            "noteJa": "ㅏ と ㅏ が重なって、ㅏ が1つになる"
+          }
         ],
-        "result": "먹었어요",
-        "resultPronunciation": "モゴッソヨ",
-        "noteJa": "ㅓ（ㅏ・ㅗ 以外）なので 었어요"
+        "resultPronunciation": "カッソヨ"
       },
       {
-        "type": "formation",
-        "parts": [
-          "마시",
-          "었어요"
+        "type": "change",
+        "stages": [
+          {
+            "parts": [
+              "마시",
+              "었어요"
+            ]
+          },
+          {
+            "korean": "마시었어요",
+            "mark": "시었"
+          },
+          {
+            "korean": "마셨어요",
+            "mark": "셨",
+            "noteJa": "ㅣ と ㅓ がくっついて ㅕ になる"
+          }
         ],
-        "result": "마셨어요",
-        "resultPronunciation": "マショッソヨ",
-        "noteJa": "ㅣ＋어 は 여 に縮む（마시었어요 → 마셨어요。마셔요 と同じ）"
-      },
-      {
-        "type": "formation",
-        "parts": [
-          "하",
-          "였어요"
-        ],
-        "result": "했어요",
-        "resultPronunciation": "ヘッソヨ",
-        "noteJa": "하다 は 했어요（해요 と同じ）"
+        "resultPronunciation": "マショッソヨ"
       }
     ],
     "reviewed": true,

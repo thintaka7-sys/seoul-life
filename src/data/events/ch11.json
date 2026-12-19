@@ -1,0 +1,234 @@
+[
+  {
+    "id": "event_044",
+    "chapter": 11,
+    "location": "home",
+    "requires": [
+      "event_043"
+    ],
+    "objectiveJa": "先生と、冬の服の話をしよう",
+    "actionJa": "授業を受ける",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "ソウルに、冬がやって来ました。第11章のはじまりです。"
+      },
+      {
+        "type": "story",
+        "id": "story_033"
+      },
+      {
+        "type": "message",
+        "textJa": "冬と服の言葉と、「〜してみる」の言い方を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_260",
+          "vocab_261",
+          "vocab_262",
+          "vocab_263",
+          "vocab_264",
+          "vocab_265"
+        ],
+        "grammar": [
+          "grammar_022"
+        ]
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "ハナからメッセージが届きました。「土曜日、一緒に冬の服を買いに行こう！駅で待ってるね」"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-18）。第11章のはじめ。先生の授業（おはなし）→ 冬と服の言葉・〜아/어 보다（grammar_022）→ 聞き取り → ハナからの誘い（駅へ）"
+  },
+  {
+    "id": "event_045",
+    "chapter": 11,
+    "location": "station",
+    "requires": [
+      "event_044"
+    ],
+    "objectiveJa": "駅でハナと待ち合わせよう",
+    "actionJa": "ハナに会う",
+    "steps": [
+      {
+        "type": "story",
+        "id": "story_034"
+      },
+      {
+        "type": "message",
+        "textJa": "地下街で、お店を見て回るときの言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_266",
+          "vocab_267",
+          "vocab_268",
+          "vocab_269"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "station_003"
+      },
+      {
+        "type": "background",
+        "id": "clothes_shop"
+      },
+      {
+        "type": "message",
+        "textJa": "ハナと、地下街の小さな服屋に入りました。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-18）。第11章。駅でハナと待ち合わせ（おはなし）→ 地下街の言葉 → ハナと会話（station_003）→ 背景を服屋（clothes_shop。新しい場面の背景）にする"
+  },
+  {
+    "id": "event_046",
+    "chapter": 11,
+    "location": "station",
+    "requires": [
+      "event_045"
+    ],
+    "objectiveJa": "服屋で、ロンペディンを試着しよう",
+    "actionJa": "服屋に入る",
+    "steps": [
+      {
+        "type": "background",
+        "id": "clothes_shop"
+      },
+      {
+        "type": "message",
+        "textJa": "服屋の店員さんが、声をかけてくれました。試着するときの言葉と、「〜してもいいですか」の言い方を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_270",
+          "vocab_271",
+          "vocab_272",
+          "vocab_273",
+          "vocab_274"
+        ],
+        "grammar": [
+          "grammar_023"
+        ]
+      },
+      {
+        "type": "conversation",
+        "id": "clothes_shop_001"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "サイズの合うロンペディンが見つかりました。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-18）。第11章。服屋の店員（clothes_clerk）と試着。〜아도/어도 돼요（grammar_023）。駅のイベントなので、はじめに背景を服屋にする"
+  },
+  {
+    "id": "event_047",
+    "chapter": 11,
+    "location": "station",
+    "requires": [
+      "event_046"
+    ],
+    "objectiveJa": "色と値段を聞いて、冬の服を買おう",
+    "actionJa": "服を買う",
+    "steps": [
+      {
+        "type": "background",
+        "id": "clothes_shop"
+      },
+      {
+        "type": "message",
+        "textJa": "ロンペディンのほかにも、マフラーや手袋が並んでいます。色と値段の言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_275",
+          "vocab_276",
+          "vocab_277",
+          "vocab_278",
+          "vocab_279",
+          "vocab_280",
+          "vocab_281",
+          "vocab_282"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "clothes_shop_002"
+      },
+      {
+        "type": "story",
+        "id": "story_035"
+      },
+      {
+        "type": "order",
+        "id": "order_004"
+      },
+      {
+        "type": "conversation",
+        "id": "clothes_shop_003"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "冬の服が買えました！帰りぎわ、ハナが小さな紙袋をくれました。中には、雪が舞うスノードーム。「冬の思い出に！」"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-18）。第11章。色と値段（clothes_shop_002）→ ハナと色を選ぶ（story_035）→ 買う（order_004。kind: shop。施設の画面から注文し直さない）→ 会計（clothes_shop_003）→ 聞き取り → ハナからスノードーム（家具 furniture_035 をもらう。giftEvent）。終えたら基礎ドリル「色と服」（drill_013）が遊べる"
+  },
+  {
+    "id": "event_048",
+    "chapter": 11,
+    "location": "home",
+    "requires": [
+      "event_047"
+    ],
+    "objectiveJa": "家で、今日の買い物をふり返ろう",
+    "actionJa": "授業を受ける",
+    "steps": [
+      {
+        "type": "reading",
+        "id": "reading_009"
+      },
+      {
+        "type": "message",
+        "textJa": "「暖かい」の言葉を覚えましょう。第3章の「温かい〜」の、もとの形です。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_283"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "column",
+        "id": "column_011"
+      },
+      {
+        "type": "story",
+        "id": "story_036"
+      },
+      {
+        "type": "chapterEnd",
+        "textJa": "第11章「冬の服を買う」、クリアです！服を試着して、色・サイズ・値段を聞いて買えるようになりました。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-18）。第11章の終わり。ハナからのメッセージ（読み物）→ 따뜻해요 → コラム（롱패딩と지하상가）→ 先生とふり返り（第12章へのつなぎ。家具の電気ストーブ furniture_036 へのつなぎ）"
+  }
+]
