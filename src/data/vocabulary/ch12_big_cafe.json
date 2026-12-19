@@ -1,0 +1,527 @@
+[
+  {
+    "id": "vocab_286",
+    "korean": "거",
+    "pronunciation": "コ",
+    "japanese": "もの・の",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "따뜻한 거 주세요.",
+    "examplePronunciation": "ッタットゥタン ゴ ジュセヨ",
+    "exampleJapanese": "温かいのください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。것（もの）の話し言葉。名詞の前の形と一緒に、큰 거（大きいの）・작은 거（小さいの）・따뜻한 거（温かいの）のように使う。이거・그거・저거（第3・4章）の 거 も同じ言葉。거＋로（〜で・〜に）は 걸로 と縮めることが多い（이걸로 할게요＝これにします）／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "vocab_287",
+    "korean": "차가워요",
+    "pronunciation": "チャガウォヨ",
+    "japanese": "冷たいです",
+    "partOfSpeech": "adjective",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "물이 정말 차가워요.",
+    "examplePronunciation": "ムリ ジョンマル チャガウォヨ",
+    "exampleJapanese": "水が本当に冷たいです。",
+    "base": {
+      "korean": "차갑다",
+      "pronunciation": "チャガプタ",
+      "japanese": "冷たい"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "차가워요",
+        "pronunciation": "チャガウォヨ",
+        "parts": [
+          "차갑",
+          "어요"
+        ],
+        "wrong": [
+          "차갑어요",
+          "차가와요"
+        ],
+        "noteJa": "語幹の最後の ㅂ が 우 に変わり、우＋어요 が縮んで 워요（ㅂ 不規則活用。추워요・매워요 と同じ。つまずきリスト V03）"
+      },
+      {
+        "kind": "past",
+        "korean": "차가웠어요",
+        "pronunciation": "チャガウォッソヨ",
+        "parts": [
+          "차갑",
+          "었어요"
+        ],
+        "wrong": [
+          "차갑었어요"
+        ],
+        "noteJa": "過去の形も ㅂ が 우 に変わる（차가우＋었어요 → 차가웠어요）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。飲み物・水・風などが「冷たい」。名詞の前の形は 차가운（차가운 커피＝冷たいコーヒー。grammar_024）。反対は 뜨거워요（熱いです）。注文では、飲み物の名前に 아이스（第3章）を付けることが多い。タメ口は 차가워／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "vocab_288",
+    "korean": "뜨거워요",
+    "pronunciation": "ットゥゴウォヨ",
+    "japanese": "熱いです",
+    "partOfSpeech": "adjective",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "커피가 조금 뜨거워요.",
+    "examplePronunciation": "コピガ ジョグム ットゥゴウォヨ",
+    "exampleJapanese": "コーヒーが少し熱いです。",
+    "base": {
+      "korean": "뜨겁다",
+      "pronunciation": "ットゥゴプタ",
+      "japanese": "熱い"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "뜨거워요",
+        "pronunciation": "ットゥゴウォヨ",
+        "parts": [
+          "뜨겁",
+          "어요"
+        ],
+        "wrong": [
+          "뜨겁어요"
+        ],
+        "noteJa": "語幹の最後の ㅂ が 우 に変わる（ㅂ 不規則活用。차가워요 と同じ）"
+      },
+      {
+        "kind": "past",
+        "korean": "뜨거웠어요",
+        "pronunciation": "ットゥゴウォッソヨ",
+        "parts": [
+          "뜨겁",
+          "었어요"
+        ],
+        "wrong": [
+          "뜨겁었어요"
+        ],
+        "noteJa": "過去の形も ㅂ が 우 に変わる"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。物の温度が「熱い」。따뜻해요（温かいです）より熱い。名詞の前の形は 뜨거운（뜨거운 커피＝熱いコーヒー）。天気や部屋が「暑い」は 더워요（덥다）で、別の言葉。タメ口は 뜨거워／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "vocab_289",
+    "korean": "많아요",
+    "pronunciation": "マナヨ",
+    "japanese": "多いです",
+    "partOfSpeech": "adjective",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "사람이 정말 많아요.",
+    "examplePronunciation": "サラミ ジョンマル マナヨ",
+    "exampleJapanese": "人が本当に多いです。",
+    "base": {
+      "korean": "많다",
+      "pronunciation": "マンタ",
+      "japanese": "多い"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "많아요",
+        "pronunciation": "マナヨ",
+        "parts": [
+          "많",
+          "아요"
+        ],
+        "wrong": [
+          "많어요"
+        ],
+        "noteJa": "ㅏ なので 아요。パッチム ㄶ の ㅎ は読まず、ㄴ が次につながって［마나요］"
+      },
+      {
+        "kind": "past",
+        "korean": "많았어요",
+        "pronunciation": "マナッソヨ",
+        "parts": [
+          "많",
+          "았어요"
+        ],
+        "wrong": [
+          "많었어요"
+        ],
+        "noteJa": "過去の形（grammar_021）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。数や量が「多い」。名詞の前の形は 많은（많은 사람＝多くの人）。反対は 적어요（少ないです。基本ドリル「反対の意味の言葉」）。많이（たくさん。第7章）の仲間。第11章の 인기 많아요（人気があります）の 많아요 もこの言葉。タメ口は 많아／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "vocab_290",
+    "korean": "넓어요",
+    "pronunciation": "ノルボヨ",
+    "japanese": "広いです",
+    "partOfSpeech": "adjective",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "이 카페는 정말 넓어요.",
+    "examplePronunciation": "イ カペヌン ジョンマル ノルボヨ",
+    "exampleJapanese": "このカフェは本当に広いです。",
+    "base": {
+      "korean": "넓다",
+      "pronunciation": "ノルタ",
+      "japanese": "広い"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "넓어요",
+        "pronunciation": "ノルボヨ",
+        "parts": [
+          "넓",
+          "어요"
+        ],
+        "wrong": [
+          "넓아요"
+        ],
+        "noteJa": "ㅓ なので 어요。パッチム ㄼ の ㅂ が次につながって［널버요］"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。場所や部屋が「広い」。名詞の前の形は 넓은（넓은 카페＝広いカフェ）。反対は 좁아요（狭いです。基本ドリル）。もとの形 넓다 は［널따］と読む。タメ口は 넓어／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "vocab_291",
+    "korean": "시내",
+    "pronunciation": "シネ",
+    "japanese": "繁華街・街なか",
+    "partOfSpeech": "noun",
+    "genre": "place",
+    "level": 1,
+    "example": "주말에 시내에 가요.",
+    "examplePronunciation": "チュマレ シネエ ガヨ",
+    "exampleJapanese": "週末に繁華街へ行きます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。漢字語で「市内」。町の中心の、店が集まったにぎやかな所。このゲームの「繁華街」の地区。第11章のハナのメッセージ（시내에 큰 카페가 생겼어!）で出た言葉／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "vocab_292",
+    "korean": "자리",
+    "pronunciation": "チャリ",
+    "japanese": "席",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "창가 자리가 좋아요.",
+    "examplePronunciation": "チャンッカ ジャリガ ジョアヨ",
+    "exampleJapanese": "窓ぎわの席がいいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。カフェや電車の「席」。「場所」の意味でも使う。자리 있어요?（席はありますか・この席は空いていますか）／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "vocab_293",
+    "korean": "창가",
+    "pronunciation": "チャンッカ",
+    "japanese": "窓ぎわ",
+    "partOfSpeech": "noun",
+    "genre": "place",
+    "level": 1,
+    "example": "창가 자리 있어요?",
+    "examplePronunciation": "チャンッカ ジャリ イッソヨ",
+    "exampleJapanese": "窓ぎわの席はありますか？",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。창（窓）＋가（〜のそば・〜のふち）。［창까］と読む。第11章のスノードームの単語の例文（창가에 스노볼이 있어요）にも出た／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "vocab_294",
+    "korean": "더",
+    "pronunciation": "ト",
+    "japanese": "もっと・〜の方が",
+    "partOfSpeech": "adverb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "카페라테가 더 비싸요.",
+    "examplePronunciation": "カペラテガ ド ビッサヨ",
+    "exampleJapanese": "カフェラテの方が高いです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。くらべて「〜の方が」と言うときは、形容詞の前に 더 を置く。くらべる相手には 보다（〜より）を付ける：아메리카노보다 카페라테가 더 비싸요（アメリカーノより、カフェラテの方が高いです）。보다 は、パッチムがあってもなくても 보다。「もっと」の意味でも使う：더 주세요（もっとください）／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "vocab_295",
+    "korean": "제일",
+    "pronunciation": "チェイル",
+    "japanese": "いちばん",
+    "partOfSpeech": "adverb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "이 카페가 제일 좋아요.",
+    "examplePronunciation": "イ カペガ ジェイル ジョアヨ",
+    "exampleJapanese": "このカフェがいちばん好きです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。漢字語で「第一」。3つ以上の中で「いちばん」。가장（いちばん）も同じ意味で使う／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "vocab_296",
+    "korean": "핫초코",
+    "pronunciation": "ハッチョコ",
+    "japanese": "ホットチョコレート",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "alternatives": [
+      "핫 초코",
+      "핫초콜릿"
+    ],
+    "example": "따뜻한 핫초코 주세요.",
+    "examplePronunciation": "ッタットゥタン ハッチョコ ジュセヨ",
+    "exampleJapanese": "温かいホットチョコレートください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。핫（ホット）＋초코（チョコ）。韓国のカフェでは、ココアのような温かいチョコレートの飲み物をこう呼ぶことが多い。アイスもある（아이스 초코）。大きなカフェのメニュー（menu_005）の品物／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "vocab_297",
+    "korean": "아이스티",
+    "pronunciation": "アイスティ",
+    "japanese": "アイスティー",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "alternatives": [
+      "아이스 티"
+    ],
+    "example": "아이스티 한 잔 주세요.",
+    "examplePronunciation": "アイスティ ハン ジャン ジュセヨ",
+    "exampleJapanese": "アイスティーを1杯ください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。韓国のカフェでは、桃の味のアイスティー（복숭아 아이스티）がよく売られている（すべてが桃の味ではない）。大きなカフェのメニュー（menu_005）の品物／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "vocab_298",
+    "korean": "딸기 스무디",
+    "pronunciation": "ッタルギ スムディ",
+    "japanese": "いちごスムージー",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "alternatives": [
+      "딸기스무디"
+    ],
+    "example": "딸기 스무디 하나 주세요.",
+    "examplePronunciation": "ッタルギ スムディ ハナ ジュセヨ",
+    "exampleJapanese": "いちごスムージーを1つください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。딸기（いちご）＋스무디（スムージー）。딸기 라테（いちごラテ。第3章）の 딸기 と同じ。大きなカフェのメニュー（menu_005）の品物／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "vocab_299",
+    "korean": "초코케이크",
+    "pronunciation": "チョコケイク",
+    "japanese": "チョコレートケーキ",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "alternatives": [
+      "초코 케이크",
+      "초콜릿 케이크",
+      "초콜릿케이크"
+    ],
+    "example": "초코케이크가 맛있어요.",
+    "examplePronunciation": "チョコケイクガ マシッソヨ",
+    "exampleJapanese": "チョコレートケーキがおいしいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。초코（チョコ）＋케이크（ケーキ。第3章）。치즈케이크（チーズケーキ）と同じ作り。大きなカフェのメニュー（menu_005）の品物／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "vocab_300",
+    "korean": "베이글",
+    "pronunciation": "ペイグル",
+    "japanese": "ベーグル",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "베이글 하나 주세요.",
+    "examplePronunciation": "ペイグル ハナ ジュセヨ",
+    "exampleJapanese": "ベーグルを1つください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。英語の bagel。韓国のカフェでは、クリームチーズ（크림치즈）を添えて出すことが多い。大きなカフェのメニュー（menu_005）の品物／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "vocab_301",
+    "korean": "샌드위치",
+    "pronunciation": "センドゥウィチ",
+    "japanese": "サンドイッチ",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "샌드위치 두 개 주세요.",
+    "examplePronunciation": "センドゥウィチ ドゥ ゲ ジュセヨ",
+    "exampleJapanese": "サンドイッチを2つください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。英語の sandwich。大きなカフェのメニュー（menu_005）の品物／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "vocab_302",
+    "korean": "주문",
+    "pronunciation": "チュムン",
+    "japanese": "注文",
+    "partOfSpeech": "noun",
+    "genre": "shopping",
+    "level": 1,
+    "example": "여기서 주문해요.",
+    "examplePronunciation": "ヨギソ ジュムネヨ",
+    "exampleJapanese": "ここで注文します。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。漢字語で「注文」。주문하다（注文する）。第3章で店員が言った 주문하시겠어요?（ご注文はお決まりですか）の 주문。주문해요 は［주무내요］、주문할게요 は［주무날께요］と読む／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "vocab_303",
+    "korean": "매장",
+    "pronunciation": "メジャン",
+    "japanese": "店内・お店",
+    "partOfSpeech": "noun",
+    "genre": "shopping",
+    "level": 1,
+    "example": "매장에서 마셔요.",
+    "examplePronunciation": "メジャンエソ マショヨ",
+    "exampleJapanese": "店内で飲みます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。漢字語で「売場」。お店の中のこと。カフェでは、店内で飲むか持ち帰るかを 매장에서 드시고 가세요?（店内でお召し上がりですか）と聞かれる／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "vocab_304",
+    "korean": "포장",
+    "pronunciation": "ポジャン",
+    "japanese": "持ち帰り・包装",
+    "partOfSpeech": "noun",
+    "genre": "shopping",
+    "level": 1,
+    "example": "포장해 주세요.",
+    "examplePronunciation": "ポジャンヘ ジュセヨ",
+    "exampleJapanese": "持ち帰りでお願いします。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。漢字語で「包装」。カフェや食堂では「持ち帰り（テイクアウト）」の意味。테이크아웃（テイクアウト）とも言う。第10章の 포장마차（屋台）の 포장 は「布の屋根」の意味で、別の漢字の言葉／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "vocab_305",
+    "korean": "진동벨",
+    "pronunciation": "チンドンベル",
+    "japanese": "呼び出しベル",
+    "partOfSpeech": "noun",
+    "genre": "shopping",
+    "level": 1,
+    "example": "진동벨이 울려요.",
+    "examplePronunciation": "チンドンベリ ウルリョヨ",
+    "exampleJapanese": "呼び出しベルが鳴ります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。진동（振動）＋벨（ベル）。注文すると渡され、飲み物ができるとブルブル震えて光る。울리다（鳴る）。진동벨이 울리면 가지러 오세요（ベルが鳴ったら取りに来てください）／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "vocab_306",
+    "korean": "앱",
+    "pronunciation": "エプ",
+    "japanese": "アプリ",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "앱으로 주문해요.",
+    "examplePronunciation": "エブロ ジュムネヨ",
+    "exampleJapanese": "アプリで注文します。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。英語の app。話し言葉では 어플（オプル）とも言う。앱으로（アプリで）は［애브로］／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "vocab_307",
+    "korean": "포인트",
+    "pronunciation": "ポイントゥ",
+    "japanese": "ポイント",
+    "partOfSpeech": "noun",
+    "genre": "shopping",
+    "level": 1,
+    "example": "포인트 적립해 주세요.",
+    "examplePronunciation": "ポイントゥ ジョンニペ ジュセヨ",
+    "exampleJapanese": "ポイントをためてください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。英語の point。店でためるポイント。「ポイントをためる」は 포인트를 적립하다（적립＝積み立て。［정닙］と読む）／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "vocab_308",
+    "korean": "컵",
+    "pronunciation": "コプ",
+    "japanese": "カップ・コップ",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "컵이 정말 커요!",
+    "examplePronunciation": "コビ ジョンマル コヨ",
+    "exampleJapanese": "カップが本当に大きいです！",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。英語の cup から。紙コップは 종이컵、マグカップは 머그컵。컵이 は［커비］／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "vocab_309",
+    "korean": "시끄러워요",
+    "pronunciation": "シックロウォヨ",
+    "japanese": "うるさいです・騒がしいです",
+    "partOfSpeech": "adjective",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "여기는 좀 시끄러워요.",
+    "examplePronunciation": "ヨギヌン ジョム シックロウォヨ",
+    "exampleJapanese": "ここは少しうるさいです。",
+    "base": {
+      "korean": "시끄럽다",
+      "pronunciation": "シックロプタ",
+      "japanese": "うるさい・やかましい"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "시끄러워요",
+        "pronunciation": "シックロウォヨ",
+        "parts": [
+          "시끄럽",
+          "어요"
+        ],
+        "wrong": [
+          "시끄럽어요"
+        ],
+        "noteJa": "語幹の最後の ㅂ が 우 に変わる（ㅂ 不規則活用。차가워요 と同じ）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。音や声が大きくて「うるさい」。人が多くて話し声が大きい店にも使う。反対は 조용해요（静かです）。名詞の前の形は 시끄러운。タメ口は 시끄러워／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "vocab_310",
+    "korean": "조용해요",
+    "pronunciation": "チョヨンヘヨ",
+    "japanese": "静かです",
+    "partOfSpeech": "adjective",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "이 카페는 조용해요.",
+    "examplePronunciation": "イ カペヌン ジョヨンヘヨ",
+    "exampleJapanese": "このカフェは静かです。",
+    "base": {
+      "korean": "조용하다",
+      "pronunciation": "チョヨンハダ",
+      "japanese": "静かだ"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "조용해요",
+        "pronunciation": "チョヨンヘヨ",
+        "parts": [
+          "조용하",
+          "여요"
+        ],
+        "wrong": [
+          "조용하요"
+        ],
+        "noteJa": "하다 で終わる言葉は、하다 が 해요 になる（つまずきリスト V01）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。反対は 시끄러워요（うるさいです）。名詞の前の形は 조용한（조용한 카페＝静かなカフェ）。タメ口は 조용해／確認：ChatGPT（2026-12-19）"
+  }
+]

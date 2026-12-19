@@ -1,0 +1,2039 @@
+[
+  {
+    "id": "big_cafe_001",
+    "chapter": 12,
+    "location": "station",
+    "character": "friend",
+    "turns": [
+      {
+        "task": "人もすごく多いと言おう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "와, 여기 진짜 넓다!",
+            "pronunciation": "ワ ヨギ ジンッチャ ノルタ",
+            "japanese": "わあ、ここ本当に広い！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "여기",
+                "vocab": "vocab_044"
+              },
+              {
+                "text": "진짜",
+                "pronunciation": "チンッチャ",
+                "japanese": "本当に",
+                "noteJa": "정말（本当に。第10章）と同じ意味の話し言葉"
+              },
+              {
+                "text": "넓다",
+                "vocab": "vocab_290",
+                "noteJa": "넓어요（広いです）のもとの形。タメ口で「わあ、〜！」と感心するときは、もとの形をそのまま言うことがある（第11章の 예쁘다! と同じ）。［널따］"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "응, 사람도 진짜 많아!",
+            "pronunciation": "ウン サラムド ジンッチャ マナ",
+            "japanese": "うん、人もすごく多い！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "그치? 요즘 여기 인기 많아!",
+                "pronunciation": "クチ ヨジュム ヨギ インッキ マナ",
+                "japanese": "でしょ？最近ここ、人気なの！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그치",
+                    "pronunciation": "クチ",
+                    "japanese": "でしょ？",
+                    "noteJa": "그렇지 を縮めた話し言葉"
+                  },
+                  {
+                    "text": "요즘",
+                    "vocab": "vocab_242"
+                  },
+                  {
+                    "text": "여기",
+                    "vocab": "vocab_044"
+                  },
+                  {
+                    "text": "인기 많아",
+                    "pronunciation": "インッキ マナ",
+                    "japanese": "人気がある",
+                    "noteJa": "인기（人気）＋많아（多い。많아요 のタメ口）。［인끼 마나］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응, 사람도 진짜 작아!",
+            "pronunciation": "ウン サラムド ジンッチャ ジャガ",
+            "japanese": "うん、人もすごく小さい！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "작아? 하하, 사람은 보통 크기야!",
+                "pronunciation": "チャガ ハハ サラムン ボトン クギヤ",
+                "japanese": "小さい？ははは、人はふつうの大きさだよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "작아",
+                    "vocab": "vocab_273",
+                    "noteJa": "작아요（小さいです）のタメ口"
+                  },
+                  {
+                    "text": "사람은",
+                    "vocab": "vocab_033",
+                    "noteJa": "사람（人）＋은"
+                  },
+                  {
+                    "text": "보통 크기야",
+                    "pronunciation": "ポトン クギヤ",
+                    "japanese": "ふつうの大きさだよ",
+                    "noteJa": "보통（ふつう）＋크기（大きさ）＋야（〜だよ）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응, 사람도 진짜 차가워!",
+            "pronunciation": "ウン サラムド ジンッチャ チャガウォ",
+            "japanese": "うん、人もすごく冷たい！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "차가워? 하하, 다들 친절해!",
+                "pronunciation": "チャガウォ ハハ タドゥル チンジョレ",
+                "japanese": "冷たい？ははは、みんな親切だよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "차가워",
+                    "vocab": "vocab_287",
+                    "noteJa": "차가워요（冷たいです）のタメ口"
+                  },
+                  {
+                    "text": "다들",
+                    "pronunciation": "タドゥル",
+                    "japanese": "みんな"
+                  },
+                  {
+                    "text": "친절해",
+                    "pronunciation": "チンジョレ",
+                    "japanese": "親切だよ",
+                    "noteJa": "친절하다（親切だ）のタメ口"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "うん、人もすごく多い！",
+          "answers": [
+            "응, 사람도 진짜 많아!",
+            "사람도 진짜 많아!",
+            "응, 사람도 정말 많아!",
+            "사람도 정말 많아!",
+            "응, 사람이 진짜 많아!",
+            "사람이 진짜 많아!",
+            "사람이 정말 많아!",
+            "응, 진짜 많아!",
+            "응, 사람도 많아!"
+          ]
+        }
+      },
+      {
+        "task": "窓ぎわの席がいいと言おう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "우리 어디 앉을까?",
+            "pronunciation": "ウリ オディ アンジュルッカ",
+            "japanese": "どこに座ろうか？",
+            "glosses": [
+              {
+                "text": "우리",
+                "vocab": "vocab_125"
+              },
+              {
+                "text": "어디",
+                "pronunciation": "オディ",
+                "japanese": "どこ"
+              },
+              {
+                "text": "앉을까",
+                "pronunciation": "アンジュルッカ",
+                "japanese": "座ろうか",
+                "noteJa": "앉다（座る）＋을까（〜しようか。第8章の 〜(으)ㄹ까요? のタメ口）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "창가 자리가 좋아!",
+            "pronunciation": "チャンッカ ジャリガ ジョア",
+            "japanese": "窓ぎわの席がいい！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "좋아! 2층 창가 자리로 가자!",
+                "pronunciation": "チョア イチュン チャンッカ ジャリロ ガジャ",
+                "japanese": "いいね！2階の窓ぎわの席に行こう！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋아",
+                    "vocab": "vocab_113",
+                    "noteJa": "좋아요 のタメ口"
+                  },
+                  {
+                    "text": "2층",
+                    "vocab": "vocab_151",
+                    "noteJa": "이（2）＋층（階）。［이층］"
+                  },
+                  {
+                    "text": "창가 자리로",
+                    "vocab": "vocab_293",
+                    "noteJa": "창가（窓ぎわ）＋자리（席）＋로（〜へ）"
+                  },
+                  {
+                    "text": "가자",
+                    "pronunciation": "カジャ",
+                    "japanese": "行こう",
+                    "noteJa": "가다（行く）のタメ口の誘い"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "창가 자리가 맛있어!",
+            "pronunciation": "チャンッカ ジャリガ マシッソ",
+            "japanese": "窓ぎわの席がおいしい！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 자리는 못 먹어!",
+                "pronunciation": "ハハ チャリヌン モン モゴ",
+                "japanese": "ははは、席は食べられないよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "자리는",
+                    "vocab": "vocab_292",
+                    "noteJa": "자리（席）＋는"
+                  },
+                  {
+                    "text": "못 먹어",
+                    "pronunciation": "モン モゴ",
+                    "japanese": "食べられない",
+                    "noteJa": "못（〜できない。第9章）＋먹어（食べる）。［몬 머거］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "창가 자리가 비싸!",
+            "pronunciation": "チャンッカ ジャリガ ビッサ",
+            "japanese": "窓ぎわの席が高い！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 자리는 돈 안 내도 돼!",
+                "pronunciation": "ハハ チャリヌン ドン アン ネド ドェ",
+                "japanese": "ははは、席はお金を払わなくていいんだよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "자리는",
+                    "vocab": "vocab_292",
+                    "noteJa": "자리（席）＋는"
+                  },
+                  {
+                    "text": "돈",
+                    "pronunciation": "トン",
+                    "japanese": "お金"
+                  },
+                  {
+                    "text": "안 내도 돼",
+                    "pronunciation": "アン ネド ドェ",
+                    "japanese": "払わなくていい",
+                    "noteJa": "안（〜ない）＋내다（払う）＋도 돼（〜してもいい。第11章の grammar_023 のタメ口）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "窓ぎわの席がいい！",
+          "answers": [
+            "창가 자리가 좋아!",
+            "창가 자리 좋아!",
+            "창가가 좋아!",
+            "나는 창가 자리가 좋아!",
+            "창가 자리가 좋아.",
+            "창가 자리가 제일 좋아!"
+          ]
+        }
+      },
+      {
+        "task": "ここの方が広いと言おう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "지훈 씨 카페보다 진짜 크지?",
+            "pronunciation": "チフン ッシ カペボダ ジンッチャ クジ",
+            "japanese": "ジフンさんのカフェより、すごく大きいでしょ？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "지훈 씨 카페보다",
+                "pronunciation": "チフン ッシ カペボダ",
+                "japanese": "ジフンさんのカフェより",
+                "noteJa": "지훈 씨 카페（ジフンさんのカフェ。第3章）＋보다（〜より。더 の単語の説明）"
+              },
+              {
+                "text": "진짜",
+                "pronunciation": "チンッチャ",
+                "japanese": "本当に",
+                "noteJa": "정말（本当に。第10章）と同じ意味の話し言葉"
+              },
+              {
+                "text": "크지",
+                "vocab": "vocab_272",
+                "noteJa": "크다（大きい）＋지（〜でしょ？）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "응, 여기가 더 넓어!",
+            "pronunciation": "ウン ヨギガ ド ノルボ",
+            "japanese": "うん、ここの方が広い！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "근데 커피는 지훈 씨 커피가 제일 맛있어!",
+                "pronunciation": "クンデ コピヌン ジフン ッシ コピガ ジェイル マシッソ",
+                "japanese": "でも、コーヒーはジフンさんのコーヒーがいちばんおいしい！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "근데",
+                    "pronunciation": "クンデ",
+                    "japanese": "でも・ところで",
+                    "noteJa": "그런데 を縮めた話し言葉"
+                  },
+                  {
+                    "text": "커피는",
+                    "vocab": "vocab_012",
+                    "noteJa": "커피（コーヒー）＋는"
+                  },
+                  {
+                    "text": "지훈 씨 커피가",
+                    "pronunciation": "チフン ッシ コピガ",
+                    "japanese": "ジフンさんのコーヒーが"
+                  },
+                  {
+                    "text": "제일",
+                    "vocab": "vocab_295"
+                  },
+                  {
+                    "text": "맛있어",
+                    "vocab": "vocab_063",
+                    "noteJa": "맛있어요 のタメ口"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응, 여기가 더 작아!",
+            "pronunciation": "ウン ヨギガ ド ジャガ",
+            "japanese": "うん、ここの方が小さい！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "작아? 하하, 여기가 훨씬 커!",
+                "pronunciation": "チャガ ハハ ヨギガ フォルッシン コ",
+                "japanese": "小さい？ははは、ここの方がずっと大きいよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "작아",
+                    "vocab": "vocab_273",
+                    "noteJa": "작아요 のタメ口"
+                  },
+                  {
+                    "text": "훨씬",
+                    "pronunciation": "フォルッシン",
+                    "japanese": "ずっと・はるかに",
+                    "noteJa": "더（もっと）を強めた言い方"
+                  },
+                  {
+                    "text": "커",
+                    "vocab": "vocab_272",
+                    "noteJa": "커요 のタメ口"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응, 여기가 더 싸!",
+            "pronunciation": "ウン ヨギガ ド ッサ",
+            "japanese": "うん、ここの方が安い！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "음... 가격은 거의 비슷해!",
+                "pronunciation": "ウム カギョグン ゴイ ビスッテ",
+                "japanese": "うーん……値段はほとんど同じくらいだよ！",
+                "glosses": [
+                  {
+                    "text": "가격은",
+                    "pronunciation": "カギョグン",
+                    "japanese": "値段は",
+                    "noteJa": "가격（値段）＋은"
+                  },
+                  {
+                    "text": "거의",
+                    "pronunciation": "コイ",
+                    "japanese": "ほとんど"
+                  },
+                  {
+                    "text": "비슷해",
+                    "pronunciation": "ピスッテ",
+                    "japanese": "似ている・同じくらい",
+                    "noteJa": "비슷하다（似ている）のタメ口"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "うん、ここの方が広い！",
+          "answers": [
+            "응, 여기가 더 넓어!",
+            "여기가 더 넓어!",
+            "응, 더 넓어!",
+            "더 넓어!",
+            "응, 여기가 훨씬 더 넓어!",
+            "여기가 더 넓네!"
+          ]
+        }
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。繁華街の大きなカフェに入ったところで、ハナと（タメ口）。イベントは駅（event_050。このイベントのあとに施設 big_cafe が開く）で、背景を big_cafe にしてから話す。人が多い（많아。ハナは 넓다! と感心する）→ 窓ぎわの席（창가 자리）→ くらべる（더。ジフンのカフェ보다）。더・보다 は単語の説明で教える小さな決まり／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "big_cafe_002",
+    "chapter": 12,
+    "location": "big_cafe",
+    "character": "big_cafe_staff",
+    "turns": [
+      {
+        "task": "注文しますと伝えよう",
+        "lines": [
+          {
+            "speaker": "big_cafe_staff",
+            "korean": "어서 오세요! 주문 도와드릴게요.",
+            "pronunciation": "オソ オセヨ チュムン ドワドゥリルッケヨ",
+            "japanese": "いらっしゃいませ！ご注文、おうかがいします。",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "어서 오세요",
+                "vocab": "vocab_010"
+              },
+              {
+                "text": "주문",
+                "vocab": "vocab_302"
+              },
+              {
+                "text": "도와드릴게요",
+                "pronunciation": "トワドゥリルッケヨ",
+                "japanese": "お手伝いします",
+                "noteJa": "돕다（手伝う）＋드리다（さしあげる）＋ㄹ게요（〜します。grammar_025）。お店の人がよく使う"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "네, 주문할게요.",
+            "pronunciation": "ネ チュムナルッケヨ",
+            "japanese": "はい、注文します。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "big_cafe_staff",
+                "korean": "네, 말씀하세요!",
+                "pronunciation": "ネ マルッスマセヨ",
+                "japanese": "はい、どうぞ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "말씀하세요",
+                    "pronunciation": "マルッスマセヨ",
+                    "japanese": "おっしゃってください",
+                    "noteJa": "말하다（言う）のていねいな言い方 말씀하다＋세요。하 の ㅎ は弱く読まれやすい"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네, 주문할까요?",
+            "pronunciation": "ネ チュムナルッカヨ",
+            "japanese": "はい、注文しましょうか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "big_cafe_staff",
+                "korean": "하하, 네! 주문하세요~",
+                "pronunciation": "ハハ ネ チュムナセヨ",
+                "japanese": "ははは、はい！ご注文どうぞ～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "주문하세요",
+                    "vocab": "vocab_302",
+                    "noteJa": "주문（注文）＋하세요（してください）。〜(으)ㄹ까요? は相手にたずねる形なので、ここでは 주문할게요（注文します）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네, 주문했어요.",
+            "pronunciation": "ネ チュムネッソヨ",
+            "japanese": "はい、注文しました。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "big_cafe_staff",
+                "korean": "네? 아직 안 하셨어요~",
+                "pronunciation": "ネ アジク アン ハショッソヨ",
+                "japanese": "えっ？まだされていませんよ～",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "아직",
+                    "pronunciation": "アジク",
+                    "japanese": "まだ"
+                  },
+                  {
+                    "text": "안 하셨어요",
+                    "pronunciation": "アン ハショッソヨ",
+                    "japanese": "されていません",
+                    "noteJa": "안（〜ない）＋하셨어요（しました のていねいな形）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "はい、注文します。",
+          "answers": [
+            "네, 주문할게요.",
+            "주문할게요.",
+            "네, 주문할게요!",
+            "주문할게요!",
+            "네, 지금 주문할게요.",
+            "저 주문할게요."
+          ]
+        }
+      },
+      {
+        "task": "店内で飲むと答えよう",
+        "lines": [
+          {
+            "speaker": "big_cafe_staff",
+            "korean": "매장에서 드시고 가세요?",
+            "pronunciation": "メジャンエソ ドゥシゴ ガセヨ",
+            "japanese": "店内でお召し上がりですか？",
+            "glosses": [
+              {
+                "text": "매장에서",
+                "vocab": "vocab_303",
+                "noteJa": "매장（店内）＋에서（〜で）"
+              },
+              {
+                "text": "드시고 가세요",
+                "pronunciation": "トゥシゴ ガセヨ",
+                "japanese": "召し上がっていかれますか",
+                "noteJa": "드시다（召し上がる。먹다・마시다 のていねいな言い方。第9章の 드세요 と同じ言葉）＋고（〜して。第13章で習う）＋가세요（行かれますか）。店内で飲むか、持ち帰るかを聞く言い方"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "네, 여기서 마실게요.",
+            "pronunciation": "ネ ヨギソ マシルッケヨ",
+            "japanese": "はい、ここで飲みます。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "big_cafe_staff",
+                "korean": "네! 그럼 머그컵에 드릴게요.",
+                "pronunciation": "ネ クロム モグコベ ドゥリルッケヨ",
+                "japanese": "はい！では、マグカップでお出ししますね。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "머그컵에",
+                    "pronunciation": "モグコベ",
+                    "japanese": "マグカップで",
+                    "noteJa": "머그컵（マグカップ）＋에（〜に）。머그（マグ）＋컵（カップ）"
+                  },
+                  {
+                    "text": "드릴게요",
+                    "pronunciation": "トゥリルッケヨ",
+                    "japanese": "さしあげます・お渡しします",
+                    "noteJa": "드리다（さしあげる。주다 のていねいな言い方）＋ㄹ게요（〜します。grammar_025）。お店の人がよく使う"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네, 여기서 마셨어요.",
+            "pronunciation": "ネ ヨギソ マショッソヨ",
+            "japanese": "はい、ここで飲みました。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "big_cafe_staff",
+                "korean": "네? 하하, 아직 주문 전이에요~",
+                "pronunciation": "ネ ハハ アジク チュムン ジョニエヨ",
+                "japanese": "えっ？ははは、まだ注文の前ですよ～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "아직",
+                    "pronunciation": "アジク",
+                    "japanese": "まだ"
+                  },
+                  {
+                    "text": "주문 전이에요",
+                    "vocab": "vocab_302",
+                    "noteJa": "주문（注文）＋전（前）＋이에요。［주문 저니에요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네, 여기서 마실까요?",
+            "pronunciation": "ネ ヨギソ マシルッカヨ",
+            "japanese": "はい、ここで飲みましょうか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "big_cafe_staff",
+                "korean": "하하, 손님 마음이에요~",
+                "pronunciation": "ハハ ソンニム マウミエヨ",
+                "japanese": "ははは、お客様のお好きなように～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "손님",
+                    "pronunciation": "ソンニム",
+                    "japanese": "お客様",
+                    "noteJa": "お店の人が、お客を呼ぶ言い方"
+                  },
+                  {
+                    "text": "마음이에요",
+                    "pronunciation": "マウミエヨ",
+                    "japanese": "気持ちしだいです",
+                    "noteJa": "마음（心・気持ち）＋이에요"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "はい、ここで飲みます。",
+          "answers": [
+            "네, 여기서 마실게요.",
+            "여기서 마실게요.",
+            "네, 매장에서 마실게요.",
+            "매장에서 마실게요.",
+            "네, 마시고 갈게요.",
+            "마시고 갈게요."
+          ]
+        }
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。大きなカフェの店員（big_cafe_staff。新しい人物）と、注文の前。店員はお客に、ていねいな言い方（도와드릴게요・드세요・드릴게요）を使う。〜(으)ㄹ게요（grammar_025）で答える：주문할게요 → 여기서 마실게요。不正解の選択肢に 〜(으)ㄹ까요?（第8章）を入れて、たずねる形との違いに気づけるようにした。このあと注文（order_005）。店員の 드시고 가세요?（召し上がっていかれますか）の -고 は第13章で習うので注釈だけ。書く問題の正解は、飲む場面に合わせて 마실게요 の形にしぼった（ChatGPT の確認で 먹을게요・먹고 갈게요 は外した）／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "big_cafe_003",
+    "chapter": 12,
+    "location": "big_cafe",
+    "character": "big_cafe_staff",
+    "turns": [
+      {
+        "task": "大きいのにすると言おう",
+        "lines": [
+          {
+            "speaker": "big_cafe_staff",
+            "korean": "사이즈는 어떻게 해 드릴까요? 큰 거, 작은 거 있어요.",
+            "pronunciation": "サイジュヌン オットケ ヘ ドゥリルッカヨ クン ゴ チャグン ゴ イッソヨ",
+            "japanese": "サイズはどうなさいますか？大きいのと小さいのがあります。",
+            "glosses": [
+              {
+                "text": "사이즈는",
+                "vocab": "vocab_271",
+                "noteJa": "사이즈（サイズ）＋는"
+              },
+              {
+                "text": "어떻게 해 드릴까요",
+                "pronunciation": "オットケ ヘ ドゥリルッカヨ",
+                "japanese": "どうなさいますか",
+                "noteJa": "어떻게（どのように）＋해 드릴까요（してさしあげましょうか）。お店の人がよく使う"
+              },
+              {
+                "text": "큰 거",
+                "vocab": "vocab_286",
+                "noteJa": "큰（大きい〜。크다 の名詞の前の形）＋거（の）"
+              },
+              {
+                "text": "작은 거",
+                "vocab": "vocab_286",
+                "noteJa": "작은（小さい〜。작다 の名詞の前の形）＋거（の）"
+              },
+              {
+                "text": "있어요",
+                "vocab": "vocab_087"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "큰 걸로 할게요.",
+            "pronunciation": "クン ゴルロ ハルッケヨ",
+            "japanese": "大きいのにします。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "big_cafe_staff",
+                "korean": "네, 큰 사이즈요!",
+                "pronunciation": "ネ クン サイジュヨ",
+                "japanese": "はい、大きいサイズですね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "큰",
+                    "pronunciation": "クン",
+                    "japanese": "大きい〜",
+                    "noteJa": "크다（大きい）の名詞の前の形"
+                  },
+                  {
+                    "text": "사이즈요",
+                    "vocab": "vocab_271",
+                    "noteJa": "사이즈＋요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "큰 걸로 드릴게요.",
+            "pronunciation": "クン ゴルロ ドゥリルッケヨ",
+            "japanese": "大きいのをさしあげます。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "big_cafe_staff",
+                "korean": "하하, 그건 제 말이에요~",
+                "pronunciation": "ハハ クゴン ジェ マリエヨ",
+                "japanese": "ははは、それは私のセリフですよ～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그건",
+                    "vocab": "vocab_089",
+                    "noteJa": "그거（それ）＋는 を縮めた形"
+                  },
+                  {
+                    "text": "제 말이에요",
+                    "pronunciation": "チェ マリエヨ",
+                    "japanese": "私の言葉です",
+                    "noteJa": "제（私の）＋말（言葉）＋이에요。드릴게요（さしあげます）はお店の人の言い方。お客は 할게요（〜にします）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "뜨거운 걸로 할게요.",
+            "pronunciation": "ットゥゴウン ゴルロ ハルッケヨ",
+            "japanese": "熱いのにします。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "big_cafe_staff",
+                "korean": "하하, 사이즈 말씀이에요!",
+                "pronunciation": "ハハ サイジュ マルッスミエヨ",
+                "japanese": "ははは、サイズのことですよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "사이즈",
+                    "vocab": "vocab_271"
+                  },
+                  {
+                    "text": "말씀이에요",
+                    "pronunciation": "マルッスミエヨ",
+                    "japanese": "（〜の）ことです",
+                    "noteJa": "말씀（お話。말＝言葉 のていねいな言い方）＋이에요"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "大きいのにします。",
+          "answers": [
+            "큰 걸로 할게요.",
+            "큰 거로 할게요.",
+            "큰 걸로 할게요!",
+            "저는 큰 걸로 할게요.",
+            "큰 사이즈로 할게요.",
+            "큰 거 할게요."
+          ]
+        }
+      },
+      {
+        "task": "アプリを持っていないと答えよう",
+        "lines": [
+          {
+            "speaker": "big_cafe_staff",
+            "korean": "앱 있으세요? 포인트 적립해 드릴게요.",
+            "pronunciation": "エプ イッスセヨ ポイントゥ ジョンニペ ドゥリルッケヨ",
+            "japanese": "アプリはお持ちですか？ポイントをおためしますよ。",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "앱",
+                "vocab": "vocab_306"
+              },
+              {
+                "text": "있으세요",
+                "pronunciation": "イッスセヨ",
+                "japanese": "お持ちですか",
+                "noteJa": "있어요（あります）の、お客に使うていねいな形"
+              },
+              {
+                "text": "포인트",
+                "vocab": "vocab_307"
+              },
+              {
+                "text": "적립해 드릴게요",
+                "pronunciation": "チョンニペ ドゥリルッケヨ",
+                "japanese": "おためします",
+                "noteJa": "적립（ためること）＋해 드릴게요（してさしあげます）。［정니패］"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "아니요, 앱이 없어요.",
+            "pronunciation": "アニヨ エビ オプソヨ",
+            "japanese": "いいえ、アプリがありません。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "big_cafe_staff",
+                "korean": "괜찮아요! 다음에 꼭 깔아 보세요~",
+                "pronunciation": "ケンチャナヨ タウメ ッコク ッカラ ボセヨ",
+                "japanese": "大丈夫です！今度ぜひ入れてみてくださいね～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "괜찮아요",
+                    "vocab": "vocab_026"
+                  },
+                  {
+                    "text": "다음에",
+                    "vocab": "vocab_246"
+                  },
+                  {
+                    "text": "꼭",
+                    "pronunciation": "ッコク",
+                    "japanese": "ぜひ"
+                  },
+                  {
+                    "text": "깔아 보세요",
+                    "pronunciation": "ッカラ ボセヨ",
+                    "japanese": "入れてみてください",
+                    "noteJa": "깔다（アプリを入れる）＋아 보세요（〜してみてください。第11章の grammar_022）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "아니요, 앱이 커요.",
+            "pronunciation": "アニヨ エビ コヨ",
+            "japanese": "いいえ、アプリが大きいです。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "big_cafe_staff",
+                "korean": "네? 앱이 커요? 하하.",
+                "pronunciation": "ネ エビ コヨ ハハ",
+                "japanese": "えっ？アプリが大きいんですか？ははは。",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "앱이",
+                    "vocab": "vocab_306",
+                    "noteJa": "앱（アプリ）＋이。［애비］"
+                  },
+                  {
+                    "text": "커요",
+                    "vocab": "vocab_272"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "아니요, 앱을 마셔요.",
+            "pronunciation": "アニヨ エブル マショヨ",
+            "japanese": "いいえ、アプリを飲みます。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "big_cafe_staff",
+                "korean": "하하, 앱은 못 마셔요~",
+                "pronunciation": "ハハ エブン モン マショヨ",
+                "japanese": "ははは、アプリは飲めませんよ～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "앱은",
+                    "vocab": "vocab_306",
+                    "noteJa": "앱＋은"
+                  },
+                  {
+                    "text": "못 마셔요",
+                    "pronunciation": "モン マショヨ",
+                    "japanese": "飲めません",
+                    "noteJa": "못（〜できない。第9章）＋마셔요"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "いいえ、アプリがありません。",
+          "answers": [
+            "아니요, 앱이 없어요.",
+            "앱이 없어요.",
+            "아니요, 앱 없어요.",
+            "앱 없어요.",
+            "아니요, 없어요.",
+            "아니요, 앱은 없어요.",
+            "죄송해요, 앱이 없어요."
+          ]
+        }
+      },
+      {
+        "task": "呼び出しベルを受け取って、お礼を言おう",
+        "lines": [
+          {
+            "speaker": "big_cafe_staff",
+            "korean": "진동벨 울리면 가지러 오세요!",
+            "pronunciation": "チンドンベル ウルリミョン ガジロ オセヨ",
+            "japanese": "呼び出しベルが鳴ったら、取りに来てください！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "진동벨",
+                "vocab": "vocab_305"
+              },
+              {
+                "text": "울리면",
+                "pronunciation": "ウルリミョン",
+                "japanese": "鳴ったら",
+                "noteJa": "울리다（鳴る）＋면（〜したら。第18章で習う）"
+              },
+              {
+                "text": "가지러 오세요",
+                "pronunciation": "カジロ オセヨ",
+                "japanese": "取りに来てください",
+                "noteJa": "가지다（持つ）＋러（〜しに）＋오세요（来てください）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "네, 감사합니다!",
+            "pronunciation": "ネ カムサハムニダ",
+            "japanese": "はい、ありがとうございます！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "big_cafe_staff",
+                "korean": "맛있게 드세요!",
+                "pronunciation": "マシッケ ドゥセヨ",
+                "japanese": "ごゆっくりどうぞ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "맛있게",
+                    "pronunciation": "マシッケ",
+                    "japanese": "おいしく",
+                    "noteJa": "맛있다（おいしい）＋게（〜く）"
+                  },
+                  {
+                    "text": "드세요",
+                    "vocab": "vocab_233"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네, 잘 먹었습니다!",
+            "pronunciation": "ネ チャル モゴッスムニダ",
+            "japanese": "はい、ごちそうさまでした！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "big_cafe_staff",
+                "korean": "하하, 아직 안 드셨어요~",
+                "pronunciation": "ハハ アジク アン ドゥショッソヨ",
+                "japanese": "ははは、まだ召し上がっていませんよ～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "아직",
+                    "pronunciation": "アジク",
+                    "japanese": "まだ"
+                  },
+                  {
+                    "text": "안 드셨어요",
+                    "pronunciation": "アン ドゥショッソヨ",
+                    "japanese": "召し上がっていません",
+                    "noteJa": "안（〜ない）＋드셨어요（召し上がりました）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네, 안녕히 계세요!",
+            "pronunciation": "ネ アンニョンヒ ゲセヨ",
+            "japanese": "はい、さようなら！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "big_cafe_staff",
+                "korean": "하하, 아직이에요! 진동벨이 울릴 때까지 기다려 주세요~",
+                "pronunciation": "ハハ アジギエヨ チンドンベリ ウルリル ッテッカジ ギダリョ ジュセヨ",
+                "japanese": "ははは、まだですよ！ベルが鳴るまで待っていてくださいね～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "아직이에요",
+                    "pronunciation": "アジギエヨ",
+                    "japanese": "まだです"
+                  },
+                  {
+                    "text": "진동벨이",
+                    "vocab": "vocab_305",
+                    "noteJa": "진동벨＋이"
+                  },
+                  {
+                    "text": "울릴 때까지",
+                    "pronunciation": "ウルリル ッテッカジ",
+                    "japanese": "鳴るまで",
+                    "noteJa": "울리다（鳴る）＋ㄹ 때（〜するとき）＋까지（〜まで）"
+                  },
+                  {
+                    "text": "기다려 주세요",
+                    "pronunciation": "キダリョ ジュセヨ",
+                    "japanese": "待ってください",
+                    "noteJa": "기다리다（待つ）＋어 주세요（〜してください。第9章）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "はい、ありがとうございます！",
+          "answers": [
+            "네, 감사합니다!",
+            "감사합니다!",
+            "네, 고맙습니다!",
+            "고맙습니다!",
+            "네, 알겠습니다!",
+            "네, 알겠어요!",
+            "네, 감사합니다."
+          ]
+        }
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。注文（order_005）のあと。何を注文しても合うように、品名と金額は言わない（第11章の会計と同じ考え）。サイズは会話で聞く（区切り0 の承認 Q2 A：큰 거・작은 거。実在の店のサイズ名は使わない）→ 큰 걸로 할게요（grammar_024＋025。不正解に、お店の人の言い方 드릴게요 を入れた。ChatGPT の確認で、큰 걸로 할까요? はお客が言っても自然なので不正解から外した）→ アプリとポイント（앱이 없어요）→ 呼び出しベル（진동벨 울리면 가지러 오세요。울리면 の -면 は第18章なので注釈だけ）／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "big_cafe_004",
+    "chapter": 12,
+    "location": "big_cafe",
+    "character": "friend",
+    "turns": [
+      {
+        "task": "少しうるさいと答えよう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "근데 여기 좀 시끄럽지?",
+            "pronunciation": "クンデ ヨギ ジョム シックロプチ",
+            "japanese": "でも、ここちょっとうるさいでしょ？",
+            "glosses": [
+              {
+                "text": "근데",
+                "pronunciation": "クンデ",
+                "japanese": "でも・ところで",
+                "noteJa": "그런데 を縮めた話し言葉"
+              },
+              {
+                "text": "여기",
+                "vocab": "vocab_044"
+              },
+              {
+                "text": "좀",
+                "pronunciation": "チョム",
+                "japanese": "ちょっと",
+                "noteJa": "조금（少し。第7章）を縮めた話し言葉"
+              },
+              {
+                "text": "시끄럽지",
+                "vocab": "vocab_309",
+                "noteJa": "시끄럽다（うるさい）＋지（〜でしょ？）。［시끄럽찌］"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "응, 조금 시끄러워.",
+            "pronunciation": "ウン チョグム シックロウォ",
+            "japanese": "うん、少しうるさい。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "그치? 사람이 많아서 그래.",
+                "pronunciation": "クチ サラミ マナソ グレ",
+                "japanese": "でしょ？人が多いからだね。",
+                "glosses": [
+                  {
+                    "text": "그치",
+                    "pronunciation": "クチ",
+                    "japanese": "でしょ？",
+                    "noteJa": "그렇지 を縮めた話し言葉"
+                  },
+                  {
+                    "text": "사람이",
+                    "vocab": "vocab_033",
+                    "noteJa": "사람（人）＋이"
+                  },
+                  {
+                    "text": "많아서 그래",
+                    "pronunciation": "マナソ グレ",
+                    "japanese": "多いからだね",
+                    "noteJa": "많다（多い）＋아서（〜ので。第13章で習う）＋그래（そうなんだ）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응, 조금 조용해.",
+            "pronunciation": "ウン チョグム ジョヨンヘ",
+            "japanese": "うん、少し静か。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "조용해? 하하, 진짜?",
+                "pronunciation": "チョヨンヘ ハハ チンッチャ",
+                "japanese": "静か？ははは、本当に？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "조용해",
+                    "vocab": "vocab_310",
+                    "noteJa": "조용해요（静かです）のタメ口"
+                  },
+                  {
+                    "text": "진짜",
+                    "pronunciation": "チンッチャ",
+                    "japanese": "本当に？"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응, 조금 차가워.",
+            "pronunciation": "ウン チョグム チャガウォ",
+            "japanese": "うん、少し冷たい。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "차가워? 아, 음료 말이야?",
+                "pronunciation": "チャガウォ ア ウムニョ マリヤ",
+                "japanese": "冷たい？あ、飲み物のこと？",
+                "glosses": [
+                  {
+                    "text": "차가워",
+                    "vocab": "vocab_287",
+                    "noteJa": "차가워요 のタメ口"
+                  },
+                  {
+                    "text": "음료",
+                    "pronunciation": "ウムニョ",
+                    "japanese": "飲み物",
+                    "noteJa": "漢字語で「飲料」。［음뇨］と読む"
+                  },
+                  {
+                    "text": "말이야",
+                    "pronunciation": "マリヤ",
+                    "japanese": "〜のこと？",
+                    "noteJa": "말（言葉・話）＋이야"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "うん、少しうるさい。",
+          "answers": [
+            "응, 조금 시끄러워.",
+            "조금 시끄러워.",
+            "응, 좀 시끄러워.",
+            "좀 시끄러워.",
+            "응, 시끄러워.",
+            "응, 조금 시끄러워!",
+            "응, 사람이 많아서 시끄러워.",
+            "응, 진짜 시끄러워!"
+          ]
+        }
+      },
+      {
+        "task": "ジフンさんのカフェの方が静かだと言おう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "지훈 씨 카페는 어때?",
+            "pronunciation": "チフン ッシ カペヌン オッテ",
+            "japanese": "ジフンさんのカフェはどう？",
+            "glosses": [
+              {
+                "text": "지훈 씨 카페는",
+                "pronunciation": "チフン ッシ カペヌン",
+                "japanese": "ジフンさんのカフェは"
+              },
+              {
+                "text": "어때",
+                "vocab": "vocab_204",
+                "noteJa": "어때요（どうですか）のタメ口"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "지훈 씨 카페가 더 조용해.",
+            "pronunciation": "チフン ッシ カペガ ド ジョヨンヘ",
+            "japanese": "ジフンさんのカフェの方が静か。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "맞아! 거기는 조용하고 따뜻해.",
+                "pronunciation": "マジャ コギヌン ジョヨンハゴ ッタットゥテ",
+                "japanese": "そうそう！あそこは静かで、あったかい。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "맞아",
+                    "pronunciation": "マジャ",
+                    "japanese": "そうそう・そのとおり",
+                    "noteJa": "맞다（合っている）のタメ口"
+                  },
+                  {
+                    "text": "거기는",
+                    "vocab": "vocab_146",
+                    "noteJa": "거기（そこ・あそこ）＋는"
+                  },
+                  {
+                    "text": "조용하고",
+                    "vocab": "vocab_310",
+                    "noteJa": "조용하다（静かだ）＋고（〜で。第13章で習う）"
+                  },
+                  {
+                    "text": "따뜻해",
+                    "vocab": "vocab_283",
+                    "noteJa": "따뜻해요 のタメ口"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "지훈 씨 카페가 더 시끄러워.",
+            "pronunciation": "チフン ッシ カペガ ド シックロウォ",
+            "japanese": "ジフンさんのカフェの方がうるさい。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "정말? 거기는 진짜 조용해!",
+                "pronunciation": "チョンマル コギヌン ジンッチャ ジョヨンヘ",
+                "japanese": "本当？あそこはすごく静かだよ！",
+                "glosses": [
+                  {
+                    "text": "정말",
+                    "vocab": "vocab_243"
+                  },
+                  {
+                    "text": "거기는",
+                    "vocab": "vocab_146",
+                    "noteJa": "거기＋는"
+                  },
+                  {
+                    "text": "진짜",
+                    "pronunciation": "チンッチャ",
+                    "japanese": "本当に",
+                    "noteJa": "정말（本当に。第10章）と同じ意味の話し言葉"
+                  },
+                  {
+                    "text": "조용해",
+                    "vocab": "vocab_310",
+                    "noteJa": "조용해요 のタメ口"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "지훈 씨 카페가 더 넓어.",
+            "pronunciation": "チフン ッシ カペガ ド ノルボ",
+            "japanese": "ジフンさんのカフェの方が広い。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 아니야! 여기가 훨씬 넓어!",
+                "pronunciation": "ハハ アニヤ ヨギガ フォルッシン ノルボ",
+                "japanese": "ははは、ちがうよ！ここの方がずっと広い！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "아니야",
+                    "pronunciation": "アニヤ",
+                    "japanese": "ちがうよ"
+                  },
+                  {
+                    "text": "훨씬",
+                    "pronunciation": "フォルッシン",
+                    "japanese": "ずっと・はるかに"
+                  },
+                  {
+                    "text": "넓어",
+                    "vocab": "vocab_290",
+                    "noteJa": "넓어요 のタメ口"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "ジフンさんのカフェの方が静か。",
+          "answers": [
+            "지훈 씨 카페가 더 조용해.",
+            "지훈 씨 카페가 더 조용해!",
+            "응, 지훈 씨 카페가 더 조용해.",
+            "거기가 더 조용해.",
+            "응, 거기가 더 조용해.",
+            "지훈 씨 카페는 더 조용해.",
+            "지훈 씨네 카페가 더 조용해."
+          ]
+        }
+      },
+      {
+        "task": "ジフンさんのカフェがいちばん好きだと言おう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "너는 어느 카페가 제일 좋아?",
+            "pronunciation": "ノヌン オヌ カペガ ジェイル ジョア",
+            "japanese": "あなたは、どのカフェがいちばん好き？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "너는",
+                "pronunciation": "ノヌン",
+                "japanese": "あなたは・君は",
+                "noteJa": "너（あなた。タメ口）＋는"
+              },
+              {
+                "text": "어느",
+                "pronunciation": "オヌ",
+                "japanese": "どの"
+              },
+              {
+                "text": "카페가",
+                "vocab": "vocab_023",
+                "noteJa": "카페＋가"
+              },
+              {
+                "text": "제일",
+                "vocab": "vocab_295"
+              },
+              {
+                "text": "좋아",
+                "vocab": "vocab_113",
+                "noteJa": "좋아요 のタメ口"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "나는 지훈 씨 카페가 제일 좋아!",
+            "pronunciation": "ナヌン ジフン ッシ カペガ ジェイル ジョア",
+            "japanese": "私は、ジフンさんのカフェがいちばん好き！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 나도! 다음에 같이 가자!",
+                "pronunciation": "ハハ ナド タウメ ガチ ガジャ",
+                "japanese": "ははは、私も！今度一緒に行こう！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "나도",
+                    "vocab": "vocab_129",
+                    "noteJa": "나（私。タメ口）＋도（〜も）"
+                  },
+                  {
+                    "text": "다음에",
+                    "vocab": "vocab_246"
+                  },
+                  {
+                    "text": "같이",
+                    "vocab": "vocab_112"
+                  },
+                  {
+                    "text": "가자",
+                    "pronunciation": "カジャ",
+                    "japanese": "行こう",
+                    "noteJa": "가다（行く）のタメ口の誘い"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "나는 지훈 씨 카페가 제일 커!",
+            "pronunciation": "ナヌン ジフン ッシ カペガ ジェイル コ",
+            "japanese": "私は、ジフンさんのカフェがいちばん大きい！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 거기는 작아!",
+                "pronunciation": "ハハ コギヌン ジャガ",
+                "japanese": "ははは、あそこは小さいよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "거기는",
+                    "vocab": "vocab_146",
+                    "noteJa": "거기＋는"
+                  },
+                  {
+                    "text": "작아",
+                    "vocab": "vocab_273",
+                    "noteJa": "작아요 のタメ口"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "나는 지훈 씨 카페가 제일 시끄러워!",
+            "pronunciation": "ナヌン ジフン ッシ カペガ ジェイル シックロウォ",
+            "japanese": "私は、ジフンさんのカフェがいちばんうるさい！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 아니야. 거기는 제일 조용해!",
+                "pronunciation": "ハハ アニヤ コギヌン ジェイル ジョヨンヘ",
+                "japanese": "ははは、ちがうよ。あそこはいちばん静かだよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "아니야",
+                    "pronunciation": "アニヤ",
+                    "japanese": "ちがうよ"
+                  },
+                  {
+                    "text": "거기는",
+                    "vocab": "vocab_146",
+                    "noteJa": "거기＋는"
+                  },
+                  {
+                    "text": "제일",
+                    "vocab": "vocab_295"
+                  },
+                  {
+                    "text": "조용해",
+                    "vocab": "vocab_310",
+                    "noteJa": "조용해요 のタメ口"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "私は、ジフンさんのカフェがいちばん好き！",
+          "answers": [
+            "나는 지훈 씨 카페가 제일 좋아!",
+            "지훈 씨 카페가 제일 좋아!",
+            "나는 지훈 씨 카페가 제일 좋아.",
+            "지훈 씨 카페가 제일 좋아.",
+            "난 지훈 씨 카페가 제일 좋아!",
+            "나는 지훈 씨네 카페가 제일 좋아!",
+            "나는 지훈 씨 카페를 제일 좋아해!",
+            "지훈 씨 카페를 제일 좋아해!"
+          ]
+        }
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。飲み物を受け取ったあと、2階の窓ぎわの席でハナと（タメ口）。うるさい（시끄러워）→ ジフンのカフェとくらべる（더 조용해）→ いちばん好きなカフェ（제일 좋아）。ハナの返事の 많아서・조용하고 は第13章の文法なので注釈だけ。このあと、ジフンのカフェ（cafe_015）へのつなぎ／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "cafe_015",
+    "chapter": 12,
+    "location": "cafe",
+    "character": "cafe_staff",
+    "turns": [
+      {
+        "task": "繁華街の大きなカフェに行ったと話そう",
+        "lines": [
+          {
+            "speaker": "cafe_staff",
+            "korean": "어서 오세요! 주말에 뭐 했어요?",
+            "pronunciation": "オソ オセヨ チュマレ ムォ ヘッソヨ",
+            "japanese": "いらっしゃいませ！週末は何をしましたか？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "어서 오세요",
+                "vocab": "vocab_010"
+              },
+              {
+                "text": "주말에",
+                "vocab": "vocab_190",
+                "noteJa": "주말（週末）＋에"
+              },
+              {
+                "text": "뭐",
+                "vocab": "vocab_041"
+              },
+              {
+                "text": "했어요",
+                "pronunciation": "ヘッソヨ",
+                "japanese": "しましたか",
+                "noteJa": "해요（します）の過去の形"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "시내에 있는 큰 카페에 갔어요.",
+            "pronunciation": "シネエ インヌン クン カペエ ガッソヨ",
+            "japanese": "繁華街にある大きいカフェに行きました。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "아, 거기요? 요즘 인기 많죠.",
+                "pronunciation": "ア コギヨ ヨジュム インッキ マンチョ",
+                "japanese": "あ、あそこですか？最近、人気ですよね。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "거기요",
+                    "vocab": "vocab_146",
+                    "noteJa": "거기（そこ）＋요"
+                  },
+                  {
+                    "text": "요즘",
+                    "vocab": "vocab_242"
+                  },
+                  {
+                    "text": "인기 많죠",
+                    "pronunciation": "インッキ マンチョ",
+                    "japanese": "人気ですよね",
+                    "noteJa": "인기（人気）＋많다（多い）＋죠（〜ですよね）。［인끼 만쵸］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "시내에 있는 큰 카페에 있어요.",
+            "pronunciation": "シネエ インヌン クン カペエ イッソヨ",
+            "japanese": "繁華街にある大きいカフェにいます。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "네? 지금 여기 계시잖아요~",
+                "pronunciation": "ネ チグム ヨギ ゲシジャナヨ",
+                "japanese": "えっ？今、ここにいらっしゃるじゃないですか～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "지금",
+                    "vocab": "vocab_086"
+                  },
+                  {
+                    "text": "여기",
+                    "vocab": "vocab_044"
+                  },
+                  {
+                    "text": "계시잖아요",
+                    "pronunciation": "ケシジャナヨ",
+                    "japanese": "いらっしゃるじゃないですか",
+                    "noteJa": "계시다（いらっしゃる）＋잖아요（〜じゃないですか）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "시내에 있는 큰 카페에 갈게요.",
+            "pronunciation": "シネエ インヌン クン カペエ ガルッケヨ",
+            "japanese": "繁華街にある大きいカフェに行きます。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "아, 다음 주말에요? 하하, 지난 주말 얘기예요~",
+                "pronunciation": "ア タウム ジュマレヨ ハハ チナン ジュマル イェギエヨ",
+                "japanese": "あ、次の週末ですか？ははは、この前の週末の話ですよ～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "다음 주말에요",
+                    "vocab": "vocab_190",
+                    "noteJa": "다음（次の）＋주말（週末）＋에요"
+                  },
+                  {
+                    "text": "지난 주말",
+                    "pronunciation": "チナン ジュマル",
+                    "japanese": "この前の週末",
+                    "noteJa": "지난（この前の・過ぎた）＋주말"
+                  },
+                  {
+                    "text": "얘기예요",
+                    "pronunciation": "イェギエヨ",
+                    "japanese": "話です",
+                    "noteJa": "얘기（話。이야기 の話し言葉）＋예요"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "繁華街にある大きいカフェに行きました。",
+          "answers": [
+            "시내에 있는 큰 카페에 갔어요.",
+            "시내에 있는 큰 카페에 갔어요!",
+            "시내 큰 카페에 갔어요.",
+            "큰 카페에 갔어요.",
+            "친구하고 시내에 있는 큰 카페에 갔어요.",
+            "하나 씨하고 큰 카페에 갔어요.",
+            "시내에 있는 큰 카페에 다녀왔어요."
+          ]
+        }
+      },
+      {
+        "task": "カップが大きかったと言おう",
+        "lines": [
+          {
+            "speaker": "cafe_staff",
+            "korean": "어땠어요?",
+            "pronunciation": "オッテッソヨ",
+            "japanese": "どうでしたか？",
+            "glosses": [
+              {
+                "text": "어땠어요",
+                "vocab": "vocab_204",
+                "noteJa": "어때요（どうですか）の過去の形"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "컵이 정말 컸어요!",
+            "pronunciation": "コビ ジョンマル コッソヨ",
+            "japanese": "カップが本当に大きかったです！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "하하, 거기 컵 진짜 크죠!",
+                "pronunciation": "ハハ コギ コプ チンッチャ クジョ",
+                "japanese": "ははは、あそこのカップ、本当に大きいですよね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "거기",
+                    "vocab": "vocab_146"
+                  },
+                  {
+                    "text": "컵",
+                    "vocab": "vocab_308"
+                  },
+                  {
+                    "text": "진짜",
+                    "pronunciation": "チンッチャ",
+                    "japanese": "本当に",
+                    "noteJa": "정말（本当に。第10章）と同じ意味の話し言葉"
+                  },
+                  {
+                    "text": "크죠",
+                    "vocab": "vocab_272",
+                    "noteJa": "크다（大きい）＋죠（〜ですよね）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "컵이 정말 시끄러웠어요!",
+            "pronunciation": "コビ ジョンマル シックロウォッソヨ",
+            "japanese": "カップが本当にうるさかったです！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "하하, 컵이요? 사람이 많았죠?",
+                "pronunciation": "ハハ コビヨ サラミ マナッチョ",
+                "japanese": "ははは、カップがですか？人が多かったんでしょう？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "컵이요",
+                    "vocab": "vocab_308",
+                    "noteJa": "컵＋이요"
+                  },
+                  {
+                    "text": "사람이",
+                    "vocab": "vocab_033",
+                    "noteJa": "사람＋이"
+                  },
+                  {
+                    "text": "많았죠",
+                    "vocab": "vocab_289",
+                    "noteJa": "많았어요（多かったです）＋죠（〜でしょう）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "컵이 정말 작았어요!",
+            "pronunciation": "コビ ジョンマル ジャガッソヨ",
+            "japanese": "カップが本当に小さかったです！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "작았어요? 저는 크다고 들었어요~",
+                "pronunciation": "チャガッソヨ チョヌン クダゴ ドゥロッソヨ",
+                "japanese": "小さかったんですか？大きいと聞きましたけど～",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "작았어요",
+                    "vocab": "vocab_273",
+                    "noteJa": "작아요（小さいです）の過去の形"
+                  },
+                  {
+                    "text": "저는",
+                    "vocab": "vocab_031",
+                    "noteJa": "저（私）＋는"
+                  },
+                  {
+                    "text": "크다고 들었어요",
+                    "pronunciation": "クダゴ ドゥロッソヨ",
+                    "japanese": "大きいと聞きました",
+                    "noteJa": "크다（大きい）＋고 들었어요（〜と聞きました）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "カップが本当に大きかったです！",
+          "answers": [
+            "컵이 정말 컸어요!",
+            "컵이 진짜 컸어요!",
+            "컵이 정말 컸어요.",
+            "컵이 컸어요.",
+            "컵이 아주 컸어요!",
+            "컵이 너무 컸어요!"
+          ]
+        }
+      },
+      {
+        "task": "でも、ここがいちばん好きだと言おう",
+        "lines": [
+          {
+            "speaker": "cafe_staff",
+            "korean": "저희 가게보다 훨씬 넓죠?",
+            "pronunciation": "チョイ ガゲボダ フォルッシン ノルチョ",
+            "japanese": "うちの店より、ずっと広いでしょう？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "저희",
+                "pronunciation": "チョイ",
+                "japanese": "私どもの・うちの",
+                "noteJa": "우리（私たち・うちの）のていねいな言い方。もとの発音は［저히］で、話すときは ㅎ が弱くなりやすい（第3章のカフェの 저희 と同じ読み）"
+              },
+              {
+                "text": "가게보다",
+                "vocab": "vocab_267",
+                "noteJa": "가게（店。第11章）＋보다（〜より）"
+              },
+              {
+                "text": "훨씬",
+                "pronunciation": "フォルッシン",
+                "japanese": "ずっと・はるかに"
+              },
+              {
+                "text": "넓죠",
+                "vocab": "vocab_290",
+                "noteJa": "넓다（広い）＋죠（〜でしょう）。［널쪼］"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "네. 근데 저는 여기가 제일 좋아요!",
+            "pronunciation": "ネ クンデ ジョヌン ヨギガ ジェイル ジョアヨ",
+            "japanese": "はい。でも、私はここがいちばん好きです！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "정말요? 하하... 감사합니다. 오늘은 제가 선물 하나 드릴게요!",
+                "pronunciation": "チョンマルリョ ハハ カムサハムニダ オヌルン ジェガ ソンムル ハナ ドゥリルッケヨ",
+                "japanese": "本当ですか？ははは……ありがとうございます。今日は、僕からプレゼントを1つさしあげます！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "정말요",
+                    "pronunciation": "チョンマルリョ",
+                    "japanese": "本当ですか",
+                    "noteJa": "정말（本当）＋요。［정말료］"
+                  },
+                  {
+                    "text": "오늘은",
+                    "vocab": "vocab_045",
+                    "noteJa": "오늘（今日）＋은"
+                  },
+                  {
+                    "text": "제가",
+                    "pronunciation": "チェガ",
+                    "japanese": "私が・僕が",
+                    "noteJa": "저（私）＋가 は 제가 になる"
+                  },
+                  {
+                    "text": "선물",
+                    "vocab": "vocab_250"
+                  },
+                  {
+                    "text": "하나",
+                    "vocab": "vocab_020"
+                  },
+                  {
+                    "text": "드릴게요",
+                    "pronunciation": "トゥリルッケヨ",
+                    "japanese": "さしあげます・お渡しします",
+                    "noteJa": "드리다（さしあげる。주다 のていねいな言い方）＋ㄹ게요（〜します。grammar_025）。お店の人がよく使う"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네. 근데 저는 여기가 제일 커요!",
+            "pronunciation": "ネ クンデ ジョヌン ヨギガ ジェイル コヨ",
+            "japanese": "はい。でも、私はここがいちばん大きいです！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "하하, 여기는 작아요~",
+                "pronunciation": "ハハ ヨギヌン ジャガヨ",
+                "japanese": "ははは、ここは小さいですよ～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "여기는",
+                    "vocab": "vocab_044",
+                    "noteJa": "여기＋는"
+                  },
+                  {
+                    "text": "작아요",
+                    "vocab": "vocab_273"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네. 근데 저는 여기가 제일 시끄러워요!",
+            "pronunciation": "ネ クンデ ジョヌン ヨギガ ジェイル シックロウォヨ",
+            "japanese": "はい。でも、私はここがいちばんうるさいです！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "네? 하하, 여기는 조용한데요~",
+                "pronunciation": "ネ ハハ ヨギヌン ジョヨンハンデヨ",
+                "japanese": "えっ？ははは、ここは静かですけど～",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "여기는",
+                    "vocab": "vocab_044",
+                    "noteJa": "여기＋는"
+                  },
+                  {
+                    "text": "조용한데요",
+                    "vocab": "vocab_310",
+                    "noteJa": "조용하다（静かだ）＋ㄴ데요（〜ですけど）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "はい。でも、私はここがいちばん好きです！",
+          "answers": [
+            "네. 근데 저는 여기가 제일 좋아요!",
+            "근데 저는 여기가 제일 좋아요!",
+            "저는 여기가 제일 좋아요!",
+            "네, 그래도 여기가 제일 좋아요!",
+            "그래도 저는 여기가 제일 좋아요!",
+            "여기가 제일 좋아요!",
+            "네, 하지만 여기가 제일 좋아요.",
+            "저는 이 카페가 제일 좋아요!"
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "speaker": "cafe_staff",
+            "korean": "집에서도 맛있는 커피 드세요.",
+            "pronunciation": "チベソド マシンヌン コピ ドゥセヨ",
+            "japanese": "おうちでも、おいしいコーヒーを飲んでくださいね。",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "집에서도",
+                "pronunciation": "チベソド",
+                "japanese": "家でも",
+                "noteJa": "집（家）＋에서（〜で）＋도（〜も）"
+              },
+              {
+                "text": "맛있는",
+                "vocab": "vocab_063",
+                "noteJa": "맛있다（おいしい）の名詞の前の形（grammar_024。있다 で終わるので 는）"
+              },
+              {
+                "text": "커피",
+                "vocab": "vocab_012"
+              },
+              {
+                "text": "드세요",
+                "vocab": "vocab_233"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。ジフンの小さなカフェ（cafe_staff。タメ口ではなく、ていねいな言い方のまま）。週末にしたこと（시내에 있는 큰 카페。있다 → 있는 は grammar_024）→ カップが大きかった（컸어요。크다 の過去の形）→ ここがいちばん好き（제일 좋아요）。ジフンが照れて、プレゼント（家具 furniture_037 コーヒーミルと豆のびん。event_053 の giftEvent）を渡す。最後の 맛있는 커피 は grammar_024 の 는 の形／確認：ChatGPT（2026-12-19）"
+  }
+]

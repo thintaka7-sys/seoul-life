@@ -1,0 +1,86 @@
+[
+  {
+    "id": "listen_052",
+    "afterEvent": "event_049",
+    "korean": "따뜻한 거 주세요.",
+    "pronunciation": "ッタットゥタン ゴ ジュセヨ",
+    "japanese": "温かいのください。",
+    "distractors": [
+      {
+        "korean": "차가운 거 주세요.",
+        "pronunciation": "チャガウン ゴ ジュセヨ",
+        "japanese": "冷たいのください。"
+      },
+      {
+        "korean": "큰 거 주세요.",
+        "pronunciation": "クン ゴ ジュセヨ",
+        "japanese": "大きいのください。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。名詞の前の形（따뜻한・차가운・큰）の聞き分け／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "listen_053",
+    "afterEvent": "event_051",
+    "korean": "여기서 마실게요.",
+    "pronunciation": "ヨギソ マシルッケヨ",
+    "japanese": "ここで飲みます。",
+    "distractors": [
+      {
+        "korean": "여기서 마실까요?",
+        "pronunciation": "ヨギソ マシルッカヨ",
+        "japanese": "ここで飲みましょうか？"
+      },
+      {
+        "korean": "여기서 마셨어요.",
+        "pronunciation": "ヨギソ マショッソヨ",
+        "japanese": "ここで飲みました。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。〜(으)ㄹ게요・〜(으)ㄹ까요?・過去の形の聞き分け／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "listen_054",
+    "afterEvent": "event_051",
+    "korean": "큰 걸로 할게요.",
+    "pronunciation": "クン ゴルロ ハルッケヨ",
+    "japanese": "大きいのにします。",
+    "distractors": [
+      {
+        "korean": "작은 걸로 할게요.",
+        "pronunciation": "チャグン ゴルロ ハルッケヨ",
+        "japanese": "小さいのにします。"
+      },
+      {
+        "korean": "이걸로 할게요.",
+        "pronunciation": "イゴルロ ハルッケヨ",
+        "japanese": "これにします。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。큰 걸로・작은 걸로・이걸로 の聞き分け／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "listen_055",
+    "afterEvent": "event_052",
+    "korean": "여기가 더 넓어요.",
+    "pronunciation": "ヨギガ ド ノルボヨ",
+    "japanese": "ここの方が広いです。",
+    "distractors": [
+      {
+        "korean": "여기가 제일 넓어요.",
+        "pronunciation": "ヨギガ ジェイル ノルボヨ",
+        "japanese": "ここがいちばん広いです。"
+      },
+      {
+        "korean": "여기가 더 시끄러워요.",
+        "pronunciation": "ヨギガ ド シックロウォヨ",
+        "japanese": "ここの方がうるさいです。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。더・제일 と、넓어요・시끄러워요 の聞き分け／確認：ChatGPT（2026-12-19）"
+  }
+]

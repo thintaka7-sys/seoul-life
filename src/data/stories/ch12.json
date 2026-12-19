@@ -1,0 +1,776 @@
+[
+  {
+    "id": "story_037",
+    "chapter": 12,
+    "titleJa": "大きいの、温かいの",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "冬の服を買ってから数日。黒いロンペディンのおかげで、寒い朝も平気になった。"
+      },
+      {
+        "type": "sfx",
+        "id": "call"
+      },
+      {
+        "type": "scene",
+        "call": "teacher"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "롱패딩 어때요? 따뜻해요?",
+        "pronunciation": "ロンペディン オッテヨ ッタットゥテヨ",
+        "japanese": "ロンペディン、どうですか？暖かいですか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "롱패딩",
+            "vocab": "vocab_265"
+          },
+          {
+            "text": "어때요",
+            "vocab": "vocab_204"
+          },
+          {
+            "text": "따뜻해요",
+            "vocab": "vocab_283"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "네, 정말 따뜻해요!",
+            "pronunciation": "ネ チョンマル ッタットゥテヨ",
+            "japanese": "はい、本当に暖かいです！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 다행이에요!",
+                "pronunciation": "ハハ タヘンイエヨ",
+                "japanese": "ははは、よかったです！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "다행이에요",
+                    "pronunciation": "タヘンイエヨ",
+                    "japanese": "よかったです",
+                    "noteJa": "다행（幸い）＋이에요。ほっとしたときの言い方"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네, 진짜 따뜻해요!",
+            "pronunciation": "ネ チンッチャ ッタットゥテヨ",
+            "japanese": "はい、すごく暖かいです！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 좋네요!",
+                "pronunciation": "ハハ チョンネヨ",
+                "japanese": "ははは、いいですね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋네요",
+                    "pronunciation": "チョンネヨ",
+                    "japanese": "いいですね",
+                    "noteJa": "좋다（いい）＋네요（〜ですね。見たり聞いたりして感心したときの言い方）。［존네요］"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「今日は、\"大きい〜\" \"温かい〜\" のように、名詞の前に付ける形を勉強しましょう。実は、もう知っている形がありますよ。第3章のカフェで、こう注文しましたね」"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "따뜻한 아메리카노 주세요.",
+        "pronunciation": "ッタットゥタン アメリカノ ジュセヨ",
+        "japanese": "温かいアメリカーノください。",
+        "glosses": [
+          {
+            "text": "따뜻한",
+            "vocab": "vocab_062"
+          },
+          {
+            "text": "아메리카노",
+            "vocab": "vocab_013"
+          },
+          {
+            "text": "주세요",
+            "pronunciation": "チュセヨ",
+            "japanese": "ください"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「ッタットゥタン は、ッタットゥテヨ（暖かいです）が、名詞の前に付くときの形です。同じように、コヨ（大きいです）は クン になります。お店では、こう言えますね」"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "큰 거 주세요!",
+        "pronunciation": "クン ゴ ジュセヨ",
+        "japanese": "大きいのください！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "큰",
+            "pronunciation": "クン",
+            "japanese": "大きい〜",
+            "noteJa": "크다（大きい）の、名詞の前の形。커요（大きいです）と同じ言葉"
+          },
+          {
+            "text": "거",
+            "pronunciation": "コ",
+            "japanese": "もの・の",
+            "noteJa": "것（もの）の話し言葉。このあと覚える"
+          },
+          {
+            "text": "주세요",
+            "pronunciation": "チュセヨ",
+            "japanese": "ください"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "저는 겨울에도 차가운 커피를 마셔요.",
+        "pronunciation": "チョヌン ギョウレド チャガウン コピルル マショヨ",
+        "japanese": "私は、冬でも冷たいコーヒーを飲むんですよ。",
+        "glosses": [
+          {
+            "text": "저는",
+            "vocab": "vocab_031",
+            "noteJa": "저（私）＋는"
+          },
+          {
+            "text": "겨울에도",
+            "vocab": "vocab_260",
+            "noteJa": "겨울（冬）＋에도（〜にも）"
+          },
+          {
+            "text": "차가운",
+            "pronunciation": "チャガウン",
+            "japanese": "冷たい〜",
+            "noteJa": "차갑다（冷たい）の名詞の前の形。ㅂ が 우 に変わる"
+          },
+          {
+            "text": "커피를",
+            "vocab": "vocab_012",
+            "noteJa": "커피＋를"
+          },
+          {
+            "text": "마셔요",
+            "vocab": "vocab_166"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "저는 뜨거운 커피를 마셔요!",
+            "pronunciation": "チョヌン ットゥゴウン コピルル マショヨ",
+            "japanese": "私は熱いコーヒーを飲みます！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 겨울에는 그게 좋죠!",
+                "pronunciation": "ハハ キョウレヌン グゲ ジョチョ",
+                "japanese": "ははは、冬はそれがいいですよね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "겨울에는",
+                    "vocab": "vocab_260",
+                    "noteJa": "겨울（冬）＋에는（〜には）"
+                  },
+                  {
+                    "text": "그게",
+                    "pronunciation": "クゲ",
+                    "japanese": "それが",
+                    "noteJa": "그거（それ）＋가 が縮んだ形"
+                  },
+                  {
+                    "text": "좋죠",
+                    "pronunciation": "チョチョ",
+                    "japanese": "いいですよね",
+                    "noteJa": "좋다（いい）＋죠（〜ですよね）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "저도 차가운 커피를 마셔요!",
+            "pronunciation": "チョド チャガウン コピルル マショヨ",
+            "japanese": "私も冷たいコーヒーを飲みます！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "오, 우리 같네요!",
+                "pronunciation": "オ ウリ ガンネヨ",
+                "japanese": "お、私たち、同じですね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "우리",
+                    "vocab": "vocab_125"
+                  },
+                  {
+                    "text": "같네요",
+                    "pronunciation": "カンネヨ",
+                    "japanese": "同じですね",
+                    "noteJa": "같다（同じだ）＋네요（〜ですね）。［간네요］"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「ットゥゴウン（熱い〜）、チャガウン（冷たい〜）。それから、\"多いです\" は マナヨ。……人が多い所では、マナーよ！……なんてね」"
+      },
+      {
+        "type": "narration",
+        "textJa": "先生は小さく咳ばらいをした。「土曜日は、ハナさんと繁華街の大きなカフェに行くんでしたね。今日の形を、ぜひ使ってみてください」"
+      },
+      {
+        "type": "scene",
+        "call": null
+      },
+      {
+        "type": "narration",
+        "textJa": "通話を切った。……大きなカフェって、どんな所だろう。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章のはじめ。ロンペディンは暖かいか（第11章の続き）→ 따뜻한 아메리카노（第3章）を手がかりに、名詞の前の形（grammar_024）を紹介 → 큰 거・차가운 커피 → 先生の親父ギャグ：많아요（マナヨ）を「マナーよ」→ 土曜日の大きなカフェ（第11章のハナのメッセージ）へのつなぎ。거・차가운 などは、このおはなしのあとで覚えるので注釈だけ／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "story_038",
+    "chapter": 12,
+    "titleJa": "繁華街の大きなカフェ",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "station"
+      },
+      {
+        "type": "narration",
+        "textJa": "土曜日。駅の改札の前で、ハナが手をふっている。今日は、地下鉄で繁華街へ行く。"
+      },
+      {
+        "type": "scene",
+        "character": "friend"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "시내에 새 카페가 생겼어! 진짜 커!",
+        "pronunciation": "シネエ セ カペガ センギョッソ チンッチャ コ",
+        "japanese": "繁華街に新しいカフェができたの！すごく大きいよ！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "시내에",
+            "pronunciation": "シネエ",
+            "japanese": "繁華街に",
+            "noteJa": "시내（繁華街）＋에。このあと覚える"
+          },
+          {
+            "text": "새",
+            "pronunciation": "セ",
+            "japanese": "新しい〜"
+          },
+          {
+            "text": "카페가",
+            "vocab": "vocab_023",
+            "noteJa": "카페＋가"
+          },
+          {
+            "text": "생겼어",
+            "pronunciation": "センギョッソ",
+            "japanese": "できた",
+            "noteJa": "생기다（できる）の過去の形のタメ口"
+          },
+          {
+            "text": "진짜",
+            "pronunciation": "チンッチャ",
+            "japanese": "本当に",
+            "noteJa": "정말（本当に。第10章）と同じ意味の話し言葉"
+          },
+          {
+            "text": "커",
+            "vocab": "vocab_272",
+            "noteJa": "커요（大きいです）のタメ口"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "와, 같이 가 보자!",
+            "pronunciation": "ワ カチ ガ ボジャ",
+            "japanese": "わあ、一緒に行ってみよう！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "응! 지하철 타고 가자!",
+                "pronunciation": "ウン チハチョル タゴ ガジャ",
+                "japanese": "うん！地下鉄に乗って行こう！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "지하철",
+                    "vocab": "vocab_210"
+                  },
+                  {
+                    "text": "타고",
+                    "vocab": "vocab_212",
+                    "noteJa": "타다（乗る）＋고（〜して。第13章で習う）"
+                  },
+                  {
+                    "text": "가자",
+                    "pronunciation": "カジャ",
+                    "japanese": "行こう"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "큰 카페? 좋아!",
+            "pronunciation": "クン カペ チョア",
+            "japanese": "大きいカフェ？いいね！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "응! 빨리 가자!",
+                "pronunciation": "ウン ッパルリ ガジャ",
+                "japanese": "うん！早く行こう！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "빨리",
+                    "pronunciation": "ッパルリ",
+                    "japanese": "早く"
+                  },
+                  {
+                    "text": "가자",
+                    "pronunciation": "カジャ",
+                    "japanese": "行こう"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "sfx",
+        "id": "subway"
+      },
+      {
+        "type": "narration",
+        "textJa": "地下鉄を降りて、出口の階段を上がると、ガラス張りの2階建ての建物が見えた。2階のテラスには、白いパラソルが並んでいる。"
+      },
+      {
+        "type": "scene",
+        "background": "big_cafe"
+      },
+      {
+        "type": "narration",
+        "textJa": "中に入ると、天井が高くて、席がずらりと並んでいた。カウンターの前には、注文を待つ人の列。ジフンさんの小さなカフェとは、まるでちがう。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。土曜日、駅でハナと待ち合わせ（タメ口）→ 地下鉄で繁華街へ → 大きなカフェ（背景 big_cafe。施設のふだんの背景）。マップの絵の「ガラス張りの2階建て・2階のテラスに白いパラソル」（ART_GUIDE の繁華街のマップ）に合わせた。시내・새 などは注釈だけ／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "story_039",
+    "chapter": 12,
+    "titleJa": "ブルブル鳴るベル",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "big_cafe"
+      },
+      {
+        "type": "narration",
+        "textJa": "ハナと2階の窓ぎわの席で待っていると、テーブルの上の呼び出しベルが、急にブルブルと震えて光りだした。"
+      },
+      {
+        "type": "sfx",
+        "id": "buzzer"
+      },
+      {
+        "type": "scene",
+        "character": "friend"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "진동벨 울렸어! 가지러 가자!",
+        "pronunciation": "チンドンベル ウルリョッソ カジロ ガジャ",
+        "japanese": "ベルが鳴った！取りに行こう！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "진동벨",
+            "vocab": "vocab_305"
+          },
+          {
+            "text": "울렸어",
+            "pronunciation": "ウルリョッソ",
+            "japanese": "鳴った",
+            "noteJa": "울리다（鳴る）の過去の形のタメ口"
+          },
+          {
+            "text": "가지러 가자",
+            "pronunciation": "カジロ ガジャ",
+            "japanese": "取りに行こう",
+            "noteJa": "가지다（持つ）＋러（〜しに）＋가자（行こう）"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "カウンターで飲み物を受け取った。……大きい。両手で持たないと、こぼしそうだ。"
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう言う？",
+        "choices": [
+          {
+            "korean": "와, 컵이 정말 커!",
+            "pronunciation": "ワ コビ ジョンマル コ",
+            "japanese": "わあ、カップが本当に大きい！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 우리 얼굴보다 커!",
+                "pronunciation": "ハハ ウリ オルグルボダ コ",
+                "japanese": "ははは、私たちの顔より大きいよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "우리",
+                    "vocab": "vocab_125"
+                  },
+                  {
+                    "text": "얼굴보다",
+                    "pronunciation": "オルグルボダ",
+                    "japanese": "顔より",
+                    "noteJa": "얼굴（顔）＋보다（〜より）"
+                  },
+                  {
+                    "text": "커",
+                    "vocab": "vocab_272",
+                    "noteJa": "커요 のタメ口"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "와, 진짜 크다!",
+            "pronunciation": "ワ チンッチャ クダ",
+            "japanese": "わあ、すごく大きい！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "그치? 여기는 컵이 다 커!",
+                "pronunciation": "クチ ヨギヌン コビ ダ コ",
+                "japanese": "でしょ？ここは、カップがみんな大きいの！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그치",
+                    "pronunciation": "クチ",
+                    "japanese": "でしょ？",
+                    "noteJa": "그렇지 を縮めた話し言葉"
+                  },
+                  {
+                    "text": "여기는",
+                    "vocab": "vocab_044",
+                    "noteJa": "여기（ここ）＋는"
+                  },
+                  {
+                    "text": "컵이",
+                    "vocab": "vocab_308",
+                    "noteJa": "컵（カップ）＋이。［커비］"
+                  },
+                  {
+                    "text": "다",
+                    "pronunciation": "タ",
+                    "japanese": "みんな・全部"
+                  },
+                  {
+                    "text": "커",
+                    "vocab": "vocab_272",
+                    "noteJa": "커요 のタメ口"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "2階の窓ぎわにもどって、ひと口飲んだ。窓の外では、たくさんの人が行き交っている。店の中は、話し声と、ベルの音でいっぱいだ。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。呼び出しベル（진동벨）が鳴って飲み物を受け取る（効果音 buzzer）→ カップが大きい。何を注文しても合うように、飲み物の名前は言わない。このあと、窓ぎわでハナと会話（big_cafe_004）／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "story_040",
+    "chapter": 12,
+    "titleJa": "チンドンベル",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "家に帰って、ジフンさんにもらったコーヒーミルで、さっそく豆をひいてみた。ゴリゴリという音と一緒に、部屋にいい香りが広がる。"
+      },
+      {
+        "type": "sfx",
+        "id": "call"
+      },
+      {
+        "type": "scene",
+        "call": "teacher"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "큰 카페는 어땠어요?",
+        "pronunciation": "クン カペヌン オッテッソヨ",
+        "japanese": "大きなカフェは、どうでしたか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "큰",
+            "pronunciation": "クン",
+            "japanese": "大きい〜",
+            "noteJa": "크다（大きい）の、名詞の前の形。커요（大きいです）と同じ言葉"
+          },
+          {
+            "text": "카페는",
+            "vocab": "vocab_023",
+            "noteJa": "카페＋는"
+          },
+          {
+            "text": "어땠어요",
+            "vocab": "vocab_204",
+            "noteJa": "어때요（どうですか）の過去の形"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "정말 넓었어요!",
+            "pronunciation": "チョンマル ノルボッソヨ",
+            "japanese": "本当に広かったです！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 시내 카페는 정말 크죠!",
+                "pronunciation": "ハハ シネ カペヌン ジョンマル クジョ",
+                "japanese": "ははは、繁華街のカフェは本当に大きいですよね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "시내",
+                    "vocab": "vocab_291"
+                  },
+                  {
+                    "text": "카페는",
+                    "vocab": "vocab_023",
+                    "noteJa": "카페＋는"
+                  },
+                  {
+                    "text": "크죠",
+                    "vocab": "vocab_272",
+                    "noteJa": "크다（大きい）＋죠（〜ですよね）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "사람이 정말 많았어요!",
+            "pronunciation": "サラミ ジョンマル マナッソヨ",
+            "japanese": "人が本当に多かったです！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 주말에는 사람이 많죠!",
+                "pronunciation": "ハハ チュマレヌン サラミ マンチョ",
+                "japanese": "ははは、週末は人が多いですよね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "주말에는",
+                    "vocab": "vocab_190",
+                    "noteJa": "주말（週末）＋에는"
+                  },
+                  {
+                    "text": "사람이",
+                    "vocab": "vocab_033",
+                    "noteJa": "사람＋이"
+                  },
+                  {
+                    "text": "많죠",
+                    "vocab": "vocab_289",
+                    "noteJa": "많다（多い）＋죠（〜ですよね）。［만쵸］"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "뭐 마셨어요?",
+        "pronunciation": "ムォ マショッソヨ",
+        "japanese": "何を飲みましたか？",
+        "glosses": [
+          {
+            "text": "뭐",
+            "vocab": "vocab_041"
+          },
+          {
+            "text": "마셨어요",
+            "vocab": "vocab_166",
+            "noteJa": "마셔요（飲みます）の過去の形"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "따뜻한 거 마셨어요!",
+            "pronunciation": "ッタットゥタン ゴ マショッソヨ",
+            "japanese": "温かいのを飲みました！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 추운 날에는 따뜻한 게 최고예요!",
+                "pronunciation": "ハハ チュウン ナレヌン ッタットゥタン ゲ チェゴエヨ",
+                "japanese": "ははは、寒い日には温かいのがいちばんです！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "추운",
+                    "vocab": "vocab_261",
+                    "noteJa": "춥다（寒い）の名詞の前の形。ㅂ が 우 に変わる"
+                  },
+                  {
+                    "text": "날에는",
+                    "pronunciation": "ナレヌン",
+                    "japanese": "日には"
+                  },
+                  {
+                    "text": "따뜻한 게",
+                    "vocab": "vocab_286",
+                    "noteJa": "따뜻한（温かい〜）＋게（のが。거＋가 が縮んだ形）"
+                  },
+                  {
+                    "text": "최고예요",
+                    "pronunciation": "チェゴエヨ",
+                    "japanese": "最高です"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "차가운 거 마셨어요!",
+            "pronunciation": "チャガウン ゴ マショッソヨ",
+            "japanese": "冷たいのを飲みました！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "오, 저랑 같네요!",
+                "pronunciation": "オ チョラン ガンネヨ",
+                "japanese": "お、私と同じですね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "저랑",
+                    "vocab": "vocab_031",
+                    "noteJa": "저（私）＋랑（〜と。話し言葉）"
+                  },
+                  {
+                    "text": "같네요",
+                    "pronunciation": "カンネヨ",
+                    "japanese": "同じですね",
+                    "noteJa": "같다（同じだ）＋네요。［간네요］"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「そういえば、注文すると渡される、ブルブル鳴るベル。チンドンベル でしたね。……ちんどん屋さんのベル、ではありませんよ。……なんてね」"
+      },
+      {
+        "type": "narration",
+        "textJa": "先生は、自分で笑っている。「名詞の前の形と、\"〜します\" の言い方。どちらも、もう使えますね。来週は、寒いので風邪に気をつけてくださいね」"
+      },
+      {
+        "type": "narration",
+        "textJa": "……くしゅん！　くしゃみが出た。「おや、大丈夫ですか？　暖かくして、早めに寝てくださいね」"
+      },
+      {
+        "type": "scene",
+        "call": null
+      },
+      {
+        "type": "narration",
+        "textJa": "通話を切った。のどが少しいがいがする。……壁を見ながら、ふと思った。カフェにあったような小さな黒板を、部屋にも飾ってみたいな。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章の終わり。ジフンにもらったコーヒーミル（furniture_037）で豆をひく → 大きなカフェのふり返り（何を注文しても合うように「温かいの・冷たいの」で答える）→ 先生の親父ギャグ：진동벨（チンドンベル）を「ちんどん屋さんのベル」→ くしゃみ（第13章「風邪をひいた」へのつなぎ）→ 家具のカフェの黒板（furniture_038）へのつなぎ／確認：ChatGPT（2026-12-19）"
+  }
+]

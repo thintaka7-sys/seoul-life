@@ -1,0 +1,231 @@
+[
+  {
+    "id": "order_005",
+    "chapter": 12,
+    "location": "big_cafe",
+    "character": "big_cafe_staff",
+    "menu": "menu_005",
+    "task": "メニューから好きなものを1つ注文しよう（飲み物には「温かい」「アイス」を付けてもいい）",
+    "lines": [
+      {
+        "speaker": "big_cafe_staff",
+        "korean": "어떤 걸로 드릴까요?",
+        "pronunciation": "オットン ゴルロ ドゥリルッカヨ",
+        "japanese": "どれになさいますか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "어떤 걸로",
+            "vocab": "vocab_286",
+            "noteJa": "어떤（どんな）＋걸로（のに。거＋로 が縮んだ形）"
+          },
+          {
+            "text": "드릴까요",
+            "pronunciation": "トゥリルッカヨ",
+            "japanese": "さしあげましょうか",
+            "noteJa": "드리다（さしあげる）＋ㄹ까요（〜しましょうか）。店の人がよく使う"
+          }
+        ]
+      }
+    ],
+    "counts": [
+      {
+        "korean": "한 잔",
+        "pronunciation": "ハン ジャン",
+        "number": 1,
+        "counter": "잔",
+        "confirm": [
+          {
+            "speaker": "big_cafe_staff",
+            "korean": "네, 한 잔이요!",
+            "pronunciation": "ネ ハン ジャニヨ",
+            "japanese": "はい、1杯ですね！"
+          }
+        ]
+      },
+      {
+        "korean": "두 잔",
+        "pronunciation": "ドゥ ジャン",
+        "number": 2,
+        "counter": "잔",
+        "confirm": [
+          {
+            "speaker": "big_cafe_staff",
+            "korean": "네, 두 잔이요!",
+            "pronunciation": "ネ トゥ ジャニヨ",
+            "japanese": "はい、2杯ですね！"
+          }
+        ]
+      },
+      {
+        "korean": "한 개",
+        "pronunciation": "ハン ゲ",
+        "number": 1,
+        "counter": "개",
+        "confirm": [
+          {
+            "speaker": "big_cafe_staff",
+            "korean": "네, 한 개요!",
+            "pronunciation": "ネ ハン ゲヨ",
+            "japanese": "はい、1つですね！"
+          }
+        ]
+      },
+      {
+        "korean": "두 개",
+        "pronunciation": "ドゥ ゲ",
+        "number": 2,
+        "counter": "개",
+        "confirm": [
+          {
+            "speaker": "big_cafe_staff",
+            "korean": "네, 두 개요!",
+            "pronunciation": "ネ トゥ ゲヨ",
+            "japanese": "はい、2つですね！"
+          }
+        ]
+      },
+      {
+        "korean": "하나",
+        "pronunciation": "ハナ",
+        "number": 1,
+        "confirm": [
+          {
+            "speaker": "big_cafe_staff",
+            "korean": "네, 하나요!",
+            "pronunciation": "ネ ハナヨ",
+            "japanese": "はい、1つですね！"
+          }
+        ]
+      },
+      {
+        "korean": "둘",
+        "pronunciation": "ドゥル",
+        "number": 2,
+        "confirm": [
+          {
+            "speaker": "big_cafe_staff",
+            "korean": "네, 두 개요!",
+            "pronunciation": "ネ トゥ ゲヨ",
+            "japanese": "はい、2つですね！"
+          }
+        ]
+      }
+    ],
+    "endings": [
+      {
+        "korean": "주세요",
+        "pronunciation": "ジュセヨ"
+      },
+      {
+        "korean": "요",
+        "attached": true
+      },
+      {
+        "korean": "이요",
+        "attached": true
+      },
+      {
+        "korean": "로 할게요",
+        "attached": true
+      },
+      {
+        "korean": "으로 할게요",
+        "attached": true
+      },
+      {
+        "korean": "할게요",
+        "pronunciation": "ハルッケヨ"
+      }
+    ],
+    "modifiers": [
+      {
+        "korean": "아이스",
+        "pronunciation": "アイス",
+        "counter": "잔"
+      },
+      {
+        "korean": "따뜻한",
+        "pronunciation": "ッタットゥタン",
+        "counter": "잔"
+      }
+    ],
+    "closing": [
+      {
+        "speaker": "big_cafe_staff",
+        "korean": "네, 금방 준비해 드릴게요!",
+        "pronunciation": "ネ クムバン ジュンビヘ ドゥリルッケヨ",
+        "japanese": "はい、すぐにご用意しますね！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "금방",
+            "pronunciation": "クムバン",
+            "japanese": "すぐに"
+          },
+          {
+            "text": "준비해 드릴게요",
+            "pronunciation": "チュンビヘ ドゥリルッケヨ",
+            "japanese": "ご用意します",
+            "noteJa": "준비하다（用意する）＋해 드릴게요（してさしあげます。grammar_025）"
+          }
+        ]
+      }
+    ],
+    "notOnMenu": [
+      {
+        "speaker": "big_cafe_staff",
+        "korean": "죄송해요, 그건 없어요.",
+        "pronunciation": "チェソンヘヨ クゴン オプソヨ",
+        "japanese": "すみません、それはないんです。",
+        "expression": "troubled",
+        "glosses": [
+          {
+            "text": "죄송해요",
+            "pronunciation": "チェソンヘヨ",
+            "japanese": "すみません",
+            "noteJa": "죄송합니다（第1章）の 해요 の形"
+          },
+          {
+            "text": "그건",
+            "vocab": "vocab_089",
+            "noteJa": "그거（それ）＋는 を縮めた形"
+          },
+          {
+            "text": "없어요",
+            "vocab": "vocab_088"
+          }
+        ]
+      }
+    ],
+    "unclear": [
+      {
+        "speaker": "big_cafe_staff",
+        "korean": "네? 다시 한번 말씀해 주세요.",
+        "pronunciation": "ネ タシ ハンボン マルッスメ ジュセヨ",
+        "japanese": "えっ？もう一度おっしゃってください。",
+        "expression": "troubled",
+        "glosses": [
+          {
+            "text": "다시",
+            "pronunciation": "タシ",
+            "japanese": "もう一度・また"
+          },
+          {
+            "text": "한번",
+            "vocab": "vocab_218"
+          },
+          {
+            "text": "말씀해 주세요",
+            "pronunciation": "マルッスメ ジュセヨ",
+            "japanese": "おっしゃってください",
+            "noteJa": "말해 주세요（言ってください。第9章）のていねいな言い方"
+          }
+        ]
+      }
+    ],
+    "counterNoteJa": "飲み物は 잔、食べ物は 개 で数えるのが自然です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。大きなカフェでの注文（kind は省略＝カフェの注文）。第3章（order_001）と同じ形で、終わりの言い方に「로 할게요」「으로 할게요」（くっつける言い方）を足した：아메리카노로 할게요（アメリカーノにします）・아이스 아메리카노 한 잔으로 할게요。品名はすべて母音か ㄹ で終わるので 로、数（잔・개）のあとは 잔 が 으로・개 が 로。〜(으)로 할게요 は grammar_025 と 第6章の (으)로 の組み合わせ（区切り2 の計画で、今の判定のまま通ると確かめた）。話し言葉でよく言う、로 を付けない「아메리카노 할게요」も通るように、くっつけない 할게요 も足した（区切り2 の計画のお知らせ。2026-12-20）。로・으로 の選び間違い（아메리카노으로）は、요・이요 と同じく通す（区切り2 の Q1 A。注文は通じたかを見る場面）。サイズは注文のあとの会話（big_cafe_003）で聞く。둘 の確かめは、둘이요 が「2人です」とも取れるので 두 개요 にした（order_003・004 と同じ考え）。closing は、施設の画面から注文し直したときにも合うように、呼び出しベルの話を入れない／確認：ChatGPT（2026-12-19）"
+  }
+]

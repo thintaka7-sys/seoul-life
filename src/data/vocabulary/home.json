@@ -449,5 +449,37 @@
     "exampleJapanese": "電気ストーブの前は暖かいです。",
     "reviewed": true,
     "notes": "教材側で作成（2026-12-18）。第11章の家具の名前（furniture_036 電気ストーブ）。전기（電気）＋난로（暖炉・ストーブ）。난로 は ㄴ の後に ㄹ が来るので ㄴ が ㄹ の音になり［날로］と読む（전기난로［전기날로］）／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "vocab_311",
+    "korean": "핸드밀",
+    "pronunciation": "ヘンドゥミル",
+    "japanese": "コーヒーミル（手回し）",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "alternatives": [
+      "커피 그라인더",
+      "커피그라인더"
+    ],
+    "example": "창가에 핸드밀이 있어요.",
+    "examplePronunciation": "チャンッカエ ヘンドゥミリ イッソヨ",
+    "exampleJapanese": "窓ぎわにコーヒーミルがあります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章の家具の名前（furniture_037 コーヒーミルと豆のびん）。英語の hand mill から。手で回して、コーヒー豆をひく道具。コーヒー豆は 원두（ウォンドゥ）／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "vocab_312",
+    "korean": "칠판",
+    "pronunciation": "チルパン",
+    "japanese": "黒板",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "작은 칠판이 있어요.",
+    "examplePronunciation": "チャグン チルパニ イッソヨ",
+    "exampleJapanese": "小さい黒板があります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章の家具の名前（furniture_038 カフェの黒板）。漢字語で「漆板」。学校の黒板も 칠판。カフェでは、黒板にその日のメニューを書く店もある／確認：ChatGPT（2026-12-19）"
   }
 ]

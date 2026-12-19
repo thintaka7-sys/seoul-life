@@ -11,7 +11,7 @@
     "steps": [
       {
         "type": "message",
-        "textJa": "韓国に来て、もうすぐ1か月。最後の章のはじまりです。"
+        "textJa": "韓国に来て、もうすぐ1か月。第10章のはじまりです。"
       },
       {
         "type": "story",
@@ -263,7 +263,7 @@
     "requires": [
       "event_042"
     ],
-    "objectiveJa": "先生と、最後のふり返りをしよう",
+    "objectiveJa": "先生と、1か月のまとめをしよう",
     "actionJa": "授業を受ける",
     "steps": [
       {

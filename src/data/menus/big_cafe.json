@@ -1,0 +1,302 @@
+[
+  {
+    "id": "menu_005",
+    "location": "big_cafe",
+    "titleJa": "大きなカフェのメニュー",
+    "currency": {
+      "korean": "원",
+      "pronunciation": "ウォン"
+    },
+    "items": [
+      {
+        "key": "americano",
+        "display": "board",
+        "vocab": "vocab_013",
+        "price": 4700,
+        "pricePronunciation": "サチョンチルベグォン",
+        "counter": "잔",
+        "reply": [
+          {
+            "speaker": "big_cafe_staff",
+            "korean": "아메리카노는 큰 사이즈도 인기 많아요!",
+            "pronunciation": "アメリカノヌン クン サイジュド インッキ マナヨ",
+            "japanese": "アメリカーノは、大きいサイズも人気なんですよ！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "큰 사이즈도",
+                "vocab": "vocab_271",
+                "noteJa": "큰（大きい〜）＋사이즈（サイズ）＋도（〜も）"
+              },
+              {
+                "text": "인기 많아요",
+                "pronunciation": "インッキ マナヨ",
+                "japanese": "人気があります"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "cafe_latte",
+        "display": "board",
+        "vocab": "vocab_014",
+        "price": 5200,
+        "pricePronunciation": "オチョニベグォン",
+        "counter": "잔",
+        "reply": [
+          {
+            "speaker": "big_cafe_staff",
+            "korean": "카페라테, 오늘 제일 많이 나가요!",
+            "pronunciation": "カペラテ オヌル ジェイル マニ ナガヨ",
+            "japanese": "カフェラテ、今日いちばんよく出ています！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "제일",
+                "vocab": "vocab_295"
+              },
+              {
+                "text": "많이",
+                "vocab": "vocab_179"
+              },
+              {
+                "text": "나가요",
+                "pronunciation": "ナガヨ",
+                "japanese": "出ます・売れます",
+                "noteJa": "나가다（出ていく）。店で「よく売れる」の意味でも使う"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "vanilla_latte",
+        "display": "board",
+        "vocab": "vocab_051",
+        "price": 5700,
+        "pricePronunciation": "オチョンチルベグォン",
+        "counter": "잔",
+        "reply": [
+          {
+            "speaker": "big_cafe_staff",
+            "korean": "바닐라 라테, 달고 맛있어요!",
+            "pronunciation": "パニルラ ラテ タルゴ マシッソヨ",
+            "japanese": "バニララテ、甘くておいしいですよ！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "달고",
+                "vocab": "vocab_183",
+                "noteJa": "달다（甘い）＋고（〜くて。第13章で習う）"
+              },
+              {
+                "text": "맛있어요",
+                "vocab": "vocab_063"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "hot_chocolate",
+        "display": "board",
+        "vocab": "vocab_296",
+        "price": 5500,
+        "pricePronunciation": "オチョノベグォン",
+        "counter": "잔",
+        "reply": [
+          {
+            "speaker": "big_cafe_staff",
+            "korean": "추운 날에는 핫초코가 최고예요!",
+            "pronunciation": "チュウン ナレヌン ハッチョコガ チェゴエヨ",
+            "japanese": "寒い日には、ホットチョコレートがいちばんです！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "추운",
+                "vocab": "vocab_261",
+                "noteJa": "춥다（寒い）の名詞の前の形。ㅂ が 우 に変わる（grammar_024）"
+              },
+              {
+                "text": "날에는",
+                "pronunciation": "ナレヌン",
+                "japanese": "日には",
+                "noteJa": "날（日）＋에는"
+              },
+              {
+                "text": "최고예요",
+                "pronunciation": "チェゴエヨ",
+                "japanese": "最高です",
+                "noteJa": "최고（最高）＋예요"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "iced_tea",
+        "display": "board",
+        "vocab": "vocab_297",
+        "price": 4800,
+        "pricePronunciation": "サチョンパルベグォン",
+        "counter": "잔",
+        "reply": [
+          {
+            "speaker": "big_cafe_staff",
+            "korean": "아이스티는 복숭아 맛이에요!",
+            "pronunciation": "アイスティヌン ボクスンア マシエヨ",
+            "japanese": "アイスティーは、桃の味なんです！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "복숭아",
+                "pronunciation": "ポクスンア",
+                "japanese": "桃"
+              },
+              {
+                "text": "맛이에요",
+                "pronunciation": "マシエヨ",
+                "japanese": "味です",
+                "noteJa": "맛（味）＋이에요"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "strawberry_smoothie",
+        "display": "board",
+        "vocab": "vocab_298",
+        "price": 6300,
+        "pricePronunciation": "ユクチョンサムベグォン",
+        "counter": "잔",
+        "reply": [
+          {
+            "speaker": "big_cafe_staff",
+            "korean": "딸기가 정말 많이 들어가요!",
+            "pronunciation": "ッタルギガ ジョンマル マニ ドゥロガヨ",
+            "japanese": "いちごが本当にたっぷり入っていますよ！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "딸기가",
+                "pronunciation": "ッタルギガ",
+                "japanese": "いちごが"
+              },
+              {
+                "text": "많이",
+                "vocab": "vocab_179"
+              },
+              {
+                "text": "들어가요",
+                "pronunciation": "トゥロガヨ",
+                "japanese": "入ります",
+                "noteJa": "들어가다（入る）"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "chocolate_cake",
+        "display": "showcase",
+        "vocab": "vocab_299",
+        "price": 6500,
+        "pricePronunciation": "ユクチョノベグォン",
+        "image": "chocolate_cake",
+        "counter": "개",
+        "reply": [
+          {
+            "speaker": "big_cafe_staff",
+            "korean": "진한 초코케이크예요!",
+            "pronunciation": "チナン チョコケイクエヨ",
+            "japanese": "濃厚なチョコレートケーキですよ！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "진한",
+                "pronunciation": "チナン",
+                "japanese": "濃い〜・濃厚な",
+                "noteJa": "진하다（濃い）の名詞の前の形（grammar_024）"
+              },
+              {
+                "text": "초코케이크예요",
+                "vocab": "vocab_299",
+                "noteJa": "초코케이크＋예요"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "bagel",
+        "display": "showcase",
+        "vocab": "vocab_300",
+        "price": 4000,
+        "pricePronunciation": "サチョヌォン",
+        "image": "bagel",
+        "counter": "개",
+        "reply": [
+          {
+            "speaker": "big_cafe_staff",
+            "korean": "크림치즈도 같이 드릴게요!",
+            "pronunciation": "クリムチジュド ガチ ドゥリルッケヨ",
+            "japanese": "クリームチーズも一緒にお付けしますね！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "크림치즈도",
+                "pronunciation": "クリムチジュド",
+                "japanese": "クリームチーズも"
+              },
+              {
+                "text": "같이",
+                "vocab": "vocab_112"
+              },
+              {
+                "text": "드릴게요",
+                "pronunciation": "トゥリルッケヨ",
+                "japanese": "さしあげます・お渡しします",
+                "noteJa": "드리다（さしあげる。주다 のていねいな言い方）＋ㄹ게요（〜します。grammar_025）。お店の人がよく使う"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "sandwich",
+        "display": "showcase",
+        "vocab": "vocab_301",
+        "price": 6800,
+        "pricePronunciation": "ユクチョンパルベグォン",
+        "image": "sandwich",
+        "counter": "개",
+        "reply": [
+          {
+            "speaker": "big_cafe_staff",
+            "korean": "샌드위치는 아침에 만들었어요!",
+            "pronunciation": "センドゥウィチヌン アチメ マンドゥロッソヨ",
+            "japanese": "サンドイッチは、今朝作ったんですよ！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "아침에",
+                "pronunciation": "アチメ",
+                "japanese": "朝に"
+              },
+              {
+                "text": "만들었어요",
+                "pronunciation": "マンドゥロッソヨ",
+                "japanese": "作りました",
+                "noteJa": "만들다（作る）の過去の形"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。繁華街の大きなカフェ（施設 big_cafe）の品物。飲み物は文字だけのメニュー（board。絵なし）、食べ物はショーケース（showcase。絵あり）。第3章のカフェ（menu_001）と同じ分け方。品名は単語の名詞（注文は1回に1品）。아메리카노・카페라테・바닐라 라테 は第3章の単語をそのまま使う。新しい6品は、絵 menu_big_cafe_1（上の段：핫초코・아이스티・딸기 스무디、下の段：초코케이크・베이글・샌드위치）。飲み物3つの絵は、注文では使わない（文字のメニューのため）。値段は 2025〜26年ごろのソウルの大きなチェーンのカフェの目安（アメリカーノ 4,700ウォン・カフェラテ 5,200ウォン。2025年1月のスターバックス コリアの値上げ後の値段など）。ジフンの店（4,500ウォン）より少し高い／確認：ChatGPT（2026-12-19）"
+  }
+]

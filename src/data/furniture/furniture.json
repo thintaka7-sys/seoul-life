@@ -445,5 +445,31 @@
     "vocab": "vocab_285",
     "reviewed": true,
     "notes": "教材側で作成（2026-12-18）。第11章で足す家具（開発者に相談中）。韓国語の名前は vocab_285（전기난로）。絵は fur_heater・room_heater（ART_GUIDE に足す。白と木目の、小さな丸みのある電気ストーブ。オレンジ色にほんのり光る。部屋の手前の右）。出るタイミング：event_048（先生の話のあと「部屋が少し寒い」）を終えてから。値段・レベルは第10章の家具（220、Lv.8）の少し上／確認：ChatGPT（2026-12-18）"
+  },
+  {
+    "id": "furniture_037",
+    "nameJa": "コーヒーミルと豆のびん",
+    "slot": "window",
+    "price": null,
+    "level": null,
+    "milestone": null,
+    "giftEvent": "event_053",
+    "image": "coffee_mill",
+    "vocab": "vocab_311",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章で足す家具（開発者が選んだ：「コーヒーミルと豆のびん」）。韓国語の名前は vocab_311（핸드밀）。絵は fur_coffee_mill・room_coffee_mill（低い木のスツールの上に、手回しのコーヒーミルと、コーヒー豆のびん。窓のそば）。買わずにもらう家具：ジフンが「家でも、ひいてみてください」とくれる（event_053 の最後のメッセージ）。event_053 を終えたときにもらう（giftEvent）／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "furniture_038",
+    "nameJa": "カフェの黒板",
+    "slot": "wall_left",
+    "price": 260,
+    "level": 9,
+    "milestone": null,
+    "afterEvent": "event_054",
+    "image": "chalkboard",
+    "vocab": "vocab_312",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章で足す家具（開発者が選んだ：「カフェ風の黒板」）。韓国語の名前は vocab_312（칠판）。絵は fur_chalkboard・room_chalkboard（木の枠の小さな黒板に、チョークのコーヒーカップと葉っぱの飾り。文字はなし。左のカーテンの左の細い壁）。出るタイミング：event_054（先生の話のあと「カフェにあったような黒板を飾りたい」）を終えてから。値段は第11章の電気ストーブ（240）の少し上。レベルは同じ Lv.9（第12章までに届くレベルにするため）／確認：ChatGPT（2026-12-19）"
   }
 ]

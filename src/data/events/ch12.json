@@ -1,0 +1,255 @@
+[
+  {
+    "id": "event_049",
+    "chapter": 12,
+    "location": "home",
+    "requires": [
+      "event_048"
+    ],
+    "objectiveJa": "先生と、\"大きい〜\" の形を勉強しよう",
+    "actionJa": "授業を受ける",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "ハナと約束した土曜日が近づいてきました。第12章のはじまりです。"
+      },
+      {
+        "type": "story",
+        "id": "story_037"
+      },
+      {
+        "type": "message",
+        "textJa": "「大きい〜」「温かい〜」のように、名詞の前に付ける形と、くらべるときに使う言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_286",
+          "vocab_287",
+          "vocab_288",
+          "vocab_289",
+          "vocab_290"
+        ],
+        "grammar": [
+          "grammar_024"
+        ]
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "ハナからメッセージが届きました。「土曜日、繁華街の大きなカフェに行こう！駅で待ってるね」"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-19）。第12章のはじめ。先生の授業（おはなし）→ 名詞の前の形（grammar_024）と形容詞 → 聞き取り → ハナからの誘い（駅へ）"
+  },
+  {
+    "id": "event_050",
+    "chapter": 12,
+    "location": "station",
+    "requires": [
+      "event_049"
+    ],
+    "unlocks": [
+      "big_cafe"
+    ],
+    "objectiveJa": "駅でハナと待ち合わせて、繁華街へ行こう",
+    "actionJa": "ハナに会う",
+    "steps": [
+      {
+        "type": "story",
+        "id": "story_038"
+      },
+      {
+        "type": "background",
+        "id": "big_cafe"
+      },
+      {
+        "type": "message",
+        "textJa": "大きなカフェに着きました。席を探すときの言葉と、くらべる言い方を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_291",
+          "vocab_292",
+          "vocab_293",
+          "vocab_294",
+          "vocab_295"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "big_cafe_001"
+      },
+      {
+        "type": "message",
+        "textJa": "繁華街の大きなカフェに行けるようになりました。さっそく、カウンターで注文してみましょう。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-19）。第12章。駅でハナと待ち合わせ → 地下鉄で繁華街の大きなカフェへ（おはなし）→ 背景 big_cafe → 席とくらべる言葉 → ハナと会話（big_cafe_001）。施設 big_cafe（繁華街）が開く（unlocks。第7章の市場と同じく、駅のイベントで開く）"
+  },
+  {
+    "id": "event_051",
+    "chapter": 12,
+    "location": "big_cafe",
+    "requires": [
+      "event_050"
+    ],
+    "objectiveJa": "大きなカフェで、飲み物を注文しよう",
+    "actionJa": "注文する",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "カウンターの前に並びました。メニューの言葉と、「〜します」の言い方を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_296",
+          "vocab_297",
+          "vocab_298",
+          "vocab_299",
+          "vocab_300",
+          "vocab_301",
+          "vocab_302",
+          "vocab_303",
+          "vocab_304"
+        ],
+        "grammar": [
+          "grammar_025"
+        ]
+      },
+      {
+        "type": "conversation",
+        "id": "big_cafe_002"
+      },
+      {
+        "type": "order",
+        "id": "order_005"
+      },
+      {
+        "type": "message",
+        "textJa": "店員さんが、まだ何か聞いています。サイズやアプリの言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_305",
+          "vocab_306",
+          "vocab_307"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "big_cafe_003"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "注文できました！店員さんから、小さな黒い呼び出しベルを受け取りました。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-19）。第12章。大きなカフェの店員（big_cafe_staff）と。メニューの言葉・〜(으)ㄹ게요（grammar_025）→ 注文の前の会話（big_cafe_002：주문할게요・여기서 마실게요）→ 注文（order_005）→ サイズ・アプリ・ベル（big_cafe_003：큰 걸로 할게요）→ 聞き取り"
+  },
+  {
+    "id": "event_052",
+    "chapter": 12,
+    "location": "big_cafe",
+    "requires": [
+      "event_051"
+    ],
+    "objectiveJa": "窓ぎわの席で、ハナとカフェをくらべよう",
+    "actionJa": "ハナと話す",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "2階の窓ぎわの席で、ベルが鳴るのを待っています。お店のようすを話す言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_308",
+          "vocab_309",
+          "vocab_310"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "story",
+        "id": "story_039"
+      },
+      {
+        "type": "conversation",
+        "id": "big_cafe_004"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "帰りに、ジフンさんのカフェにも寄ってみましょう。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-19）。第12章。カップ・うるさい・静か → 呼び出しベルが鳴って飲み物を受け取る（おはなし）→ ハナとくらべる（big_cafe_004：더・제일）→ 聞き取り → ジフンのカフェへのつなぎ"
+  },
+  {
+    "id": "event_053",
+    "chapter": 12,
+    "location": "cafe",
+    "requires": [
+      "event_052"
+    ],
+    "objectiveJa": "ジフンさんに、大きなカフェの話をしよう",
+    "actionJa": "ジフンと話す",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "いつもの小さなカフェ。ジフンさんが、カウンターの向こうで笑っています。"
+      },
+      {
+        "type": "conversation",
+        "id": "cafe_015"
+      },
+      {
+        "type": "message",
+        "textJa": "ジフンさんが、小さな紙袋をくれました。中には、手回しのコーヒーミルと、コーヒー豆のびん。「家でも、ひいてみてください」"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-19）。第12章。ジフンの小さなカフェ（cafe_015）：大きなカフェの話 → 「ここがいちばん好き」→ ジフンからコーヒーミルと豆のびん（家具 furniture_037 をもらう。giftEvent）。新しい単語はない"
+  },
+  {
+    "id": "event_054",
+    "chapter": 12,
+    "location": "home",
+    "requires": [
+      "event_053"
+    ],
+    "objectiveJa": "家で、今日のカフェをふり返ろう",
+    "actionJa": "授業を受ける",
+    "steps": [
+      {
+        "type": "reading",
+        "id": "reading_010"
+      },
+      {
+        "type": "column",
+        "id": "column_012"
+      },
+      {
+        "type": "story",
+        "id": "story_040"
+      },
+      {
+        "type": "chapterEnd",
+        "textJa": "第12章「大きなカフェ」、クリアです！「大きいの」「温かいの」と選んで、「〜にします」と注文できるようになりました。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-19）。第12章の終わり。ハナからのメッセージ（読み物）→ コラム（韓国のカフェ）→ 先生とふり返り（第13章「風邪をひいた」へのつなぎ。家具のカフェの黒板 furniture_038 へのつなぎ）"
+  }
+]

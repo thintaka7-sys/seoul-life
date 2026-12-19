@@ -152,6 +152,23 @@
         "width": 641,
         "height": 1200
       }
+    },
+    "big_cafe_staff": {
+      "normal": {
+        "src": "assets/char/big_cafe_staff/normal.webp?v=f90a5d458c",
+        "width": 540,
+        "height": 1200
+      },
+      "smile": {
+        "src": "assets/char/big_cafe_staff/smile.webp?v=788149c3ed",
+        "width": 540,
+        "height": 1200
+      },
+      "troubled": {
+        "src": "assets/char/big_cafe_staff/troubled.webp?v=772ecc4537",
+        "width": 540,
+        "height": 1200
+      }
     }
   },
   "backgrounds": {
@@ -237,6 +254,11 @@
     },
     "clothes_shop": {
       "src": "assets/bg/clothes_shop.webp?v=a2f6ecff19",
+      "width": 1080,
+      "height": 1920
+    },
+    "big_cafe": {
+      "src": "assets/bg/big_cafe.webp?v=8e1f51d32f",
       "width": 1080,
       "height": 1920
     }
@@ -502,6 +524,36 @@
       "src": "assets/menu/beanie.webp?v=32532118dd",
       "width": 400,
       "height": 400
+    },
+    "hot_chocolate": {
+      "src": "assets/menu/hot_chocolate.webp?v=69d9d9de5a",
+      "width": 400,
+      "height": 400
+    },
+    "iced_tea": {
+      "src": "assets/menu/iced_tea.webp?v=667509a0d2",
+      "width": 400,
+      "height": 400
+    },
+    "strawberry_smoothie": {
+      "src": "assets/menu/strawberry_smoothie.webp?v=f21f45a05d",
+      "width": 400,
+      "height": 400
+    },
+    "chocolate_cake": {
+      "src": "assets/menu/chocolate_cake.webp?v=c73f8a5804",
+      "width": 400,
+      "height": 400
+    },
+    "bagel": {
+      "src": "assets/menu/bagel.webp?v=649921f8cd",
+      "width": 400,
+      "height": 400
+    },
+    "sandwich": {
+      "src": "assets/menu/sandwich.webp?v=63cb3b55be",
+      "width": 400,
+      "height": 400
     }
   },
   "figures": {
@@ -559,6 +611,11 @@
       "src": "assets/fig/clothes.webp?v=b7eb3890b1",
       "width": 720,
       "height": 480
+    },
+    "opposites": {
+      "src": "assets/fig/opposites.webp?v=a501384823",
+      "width": 720,
+      "height": 405
     }
   },
   "furniture": {
@@ -740,6 +797,16 @@
     "heater": {
       "src": "assets/fur/heater.webp?v=6d5dc72a23",
       "width": 215,
+      "height": 256
+    },
+    "coffee_mill": {
+      "src": "assets/fur/coffee_mill.webp?v=d318c48acb",
+      "width": 210,
+      "height": 256
+    },
+    "chalkboard": {
+      "src": "assets/fur/chalkboard.webp?v=3d38a557a0",
+      "width": 165,
       "height": 256
     }
   },
@@ -1733,6 +1800,56 @@
         "src": "assets/room/heater_shadow.webp?v=7a1e40a21c",
         "width": 315,
         "height": 405
+      },
+      "glow": null
+    },
+    "coffee_mill": {
+      "box": {
+        "x": 70.8333,
+        "y": 48.8372,
+        "w": 16.6667,
+        "h": 16.2791
+      },
+      "itemBox": {
+        "x": 71.1589,
+        "y": 49.3459,
+        "w": 13.5417,
+        "h": 12.3547
+      },
+      "item": {
+        "src": "assets/room/coffee_mill.webp?v=ad6504986d",
+        "width": 180,
+        "height": 315
+      },
+      "shadow": {
+        "src": "assets/room/coffee_mill_shadow.webp?v=f556b59f9a",
+        "width": 180,
+        "height": 315
+      },
+      "glow": null
+    },
+    "chalkboard": {
+      "box": {
+        "x": 4.1667,
+        "y": 23.2558,
+        "w": 12.5,
+        "h": 13.9535
+      },
+      "itemBox": {
+        "x": 6.3802,
+        "y": 24.5276,
+        "w": 8.7891,
+        "h": 12.0276
+      },
+      "item": {
+        "src": "assets/room/chalkboard.webp?v=c0df1f5767",
+        "width": 135,
+        "height": 270
+      },
+      "shadow": {
+        "src": "assets/room/chalkboard_shadow.webp?v=ec347fc9f3",
+        "width": 135,
+        "height": 270
       },
       "glow": null
     }

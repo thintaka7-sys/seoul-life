@@ -103,7 +103,8 @@ describe('第1章〜第3章を通して遊ぶ', () => {
     expect(s.scene).toEqual({ name: 'event', locationId: 'home' })
     expect(s.run).toEqual({ eventId: ALL_EVENTS[0], step: 0, replay: false })
 
-    for (let i = 0; i < 100; i++) {
+    // イベント1つに2回まわる（施設へ行って始める・終える）。イベントが増えても足りるように多めにする
+    for (let i = 0; i < 200; i++) {
       if (s.run !== null) {
         s = finishRun(s)
         continue

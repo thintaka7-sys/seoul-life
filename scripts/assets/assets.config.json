@@ -137,6 +137,15 @@
         "smile",
         "troubled"
       ]
+    },
+    {
+      "id": "big_cafe_staff",
+      "sheet": "char_big_cafe_staff_sheet",
+      "expressions": [
+        "normal",
+        "smile",
+        "troubled"
+      ]
     }
   ],
   "backgrounds": [
@@ -193,7 +202,8 @@
     { "id": "pocha", "file": "bg_pocha" },
     { "id": "subway", "file": "bg_subway" },
     { "id": "downtown", "file": "bg_downtown" },
-    { "id": "clothes_shop", "file": "bg_clothes_shop" }
+    { "id": "clothes_shop", "file": "bg_clothes_shop" },
+    { "id": "big_cafe", "file": "bg_big_cafe" }
   ],
   "cg": [
     { "id": "croffle", "file": "cg_croffle" },
@@ -305,6 +315,21 @@
       ]
     },
     {
+      "kind": "menu",
+      "file": "menu_big_cafe_1",
+      "rows": 2,
+      "cols": 3,
+      "inset": 14,
+      "keys": [
+        "hot_chocolate",
+        "iced_tea",
+        "strawberry_smoothie",
+        "chocolate_cake",
+        "bagel",
+        "sandwich"
+      ]
+    },
+    {
       "kind": "figure",
       "file": "fig_mouth_sheet",
       "rows": 2,
@@ -334,7 +359,8 @@
     { "id": "face", "file": "fig_face" },
     { "id": "position", "file": "fig_position" },
     { "id": "colors", "file": "fig_colors" },
-    { "id": "clothes", "file": "fig_clothes" }
+    { "id": "clothes", "file": "fig_clothes" },
+    { "id": "opposites", "file": "fig_opposites" }
   ],
   "maps": [
     { "id": "town", "file": "map_town.png" },

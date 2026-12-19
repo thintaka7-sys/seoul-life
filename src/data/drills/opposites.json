@@ -1,0 +1,181 @@
+[
+  {
+    "id": "drill_014",
+    "titleJa": "反対の意味の言葉",
+    "introJa": "形容詞は、反対の意味の組で覚えると覚えやすくなります。커요（大きいです）↔ 작아요（小さいです）、뜨거워요（熱いです）↔ 차가워요（冷たいです）など。名詞の前に付けるときは、큰 컵（大きいカップ）・차가운 커피（冷たいコーヒー）のように形が変わります（第12章の文法）。",
+    "questionCount": 10,
+    "items": [
+      {
+        "id": "dq_232",
+        "korean": "커요",
+        "pronunciation": "コヨ",
+        "japanese": "大きいです"
+      },
+      {
+        "id": "dq_233",
+        "korean": "작아요",
+        "pronunciation": "チャガヨ",
+        "japanese": "小さいです"
+      },
+      {
+        "id": "dq_234",
+        "korean": "뜨거워요",
+        "pronunciation": "ットゥゴウォヨ",
+        "japanese": "熱いです"
+      },
+      {
+        "id": "dq_235",
+        "korean": "차가워요",
+        "pronunciation": "チャガウォヨ",
+        "japanese": "冷たいです"
+      },
+      {
+        "id": "dq_236",
+        "korean": "많아요",
+        "pronunciation": "マナヨ",
+        "japanese": "多いです"
+      },
+      {
+        "id": "dq_237",
+        "korean": "적어요",
+        "pronunciation": "チョゴヨ",
+        "japanese": "少ないです"
+      },
+      {
+        "id": "dq_238",
+        "korean": "길어요",
+        "pronunciation": "キロヨ",
+        "japanese": "長いです"
+      },
+      {
+        "id": "dq_239",
+        "korean": "짧아요",
+        "pronunciation": "ッチャルバヨ",
+        "japanese": "短いです"
+      },
+      {
+        "id": "dq_240",
+        "korean": "넓어요",
+        "pronunciation": "ノルボヨ",
+        "japanese": "広いです"
+      },
+      {
+        "id": "dq_241",
+        "korean": "좁아요",
+        "pronunciation": "チョバヨ",
+        "japanese": "狭いです"
+      },
+      {
+        "id": "dq_242",
+        "korean": "시끄러워요",
+        "pronunciation": "シックロウォヨ",
+        "japanese": "うるさいです"
+      },
+      {
+        "id": "dq_243",
+        "korean": "조용해요",
+        "pronunciation": "チョヨンヘヨ",
+        "japanese": "静かです"
+      },
+      {
+        "id": "dq_244",
+        "korean": "비싸요",
+        "pronunciation": "ピッサヨ",
+        "japanese": "高いです（値段が）"
+      },
+      {
+        "id": "dq_245",
+        "korean": "싸요",
+        "pronunciation": "ッサヨ",
+        "japanese": "安いです"
+      },
+      {
+        "id": "dq_246",
+        "korean": "큰 컵",
+        "pronunciation": "クン コプ",
+        "japanese": "大きいカップ"
+      },
+      {
+        "id": "dq_247",
+        "korean": "작은 컵",
+        "pronunciation": "チャグン コプ",
+        "japanese": "小さいカップ"
+      },
+      {
+        "id": "dq_248",
+        "korean": "뜨거운 커피",
+        "pronunciation": "ットゥゴウン コピ",
+        "japanese": "熱いコーヒー"
+      },
+      {
+        "id": "dq_249",
+        "korean": "차가운 커피",
+        "pronunciation": "チャガウン コピ",
+        "japanese": "冷たいコーヒー"
+      },
+      {
+        "id": "dq_250",
+        "korean": "긴 목도리",
+        "pronunciation": "キン モクトリ",
+        "japanese": "長いマフラー"
+      },
+      {
+        "id": "dq_251",
+        "korean": "짧은 목도리",
+        "pronunciation": "ッチャルブン モクトリ",
+        "japanese": "短いマフラー"
+      }
+    ],
+    "figures": [
+      {
+        "type": "image",
+        "image": "opposites",
+        "captionJa": "上と下が反対の組：큰／작은（大きい／小さい）・뜨거운／차가운（熱い／冷たい）・많은／적은（多い／少ない）・긴／짧은（長い／短い）。どれも名詞の前の形で、큰 컵（大きいカップ）・차가운 커피（冷たいコーヒー）・긴 목도리（長いマフラー）のように使う",
+        "labels": [
+          {
+            "x": 14.4,
+            "y": 45.5,
+            "textJa": "큰"
+          },
+          {
+            "x": 38.2,
+            "y": 45.5,
+            "textJa": "뜨거운"
+          },
+          {
+            "x": 61.9,
+            "y": 45.5,
+            "textJa": "많은"
+          },
+          {
+            "x": 85.6,
+            "y": 45.5,
+            "textJa": "긴"
+          },
+          {
+            "x": 14.4,
+            "y": 91.5,
+            "textJa": "작은"
+          },
+          {
+            "x": 38.2,
+            "y": 91.5,
+            "textJa": "차가운"
+          },
+          {
+            "x": 61.9,
+            "y": 91.5,
+            "textJa": "적은"
+          },
+          {
+            "x": 85.6,
+            "y": 91.5,
+            "textJa": "짧은"
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章で足すテーマ（計画 5-0：反対の言葉の絵に札）。ほかの基本ドリルと同じく、初めから一覧に出る（Phase 8 区切り1 の Q3 A）。図は fig_opposites（4列×2段。上と下が反対の組。マスの位置は fig_position と同じくらい）。札は、名詞の前の形だけ（큰・작은 など）にした（4列の札が幅375で重ならないよう、短くした。第6章の位置の絵で、札が重なったため）。적어요・길어요・짧아요・좁아요 は単語にしない（ドリルだけ）。길다 の名詞の前の形 긴 は ㄹ が消える（grammar_024 の図）／確認：ChatGPT（2026-12-19）"
+  }
+]

@@ -1,0 +1,225 @@
+[
+  {
+    "id": "reading_010",
+    "chapter": 12,
+    "titleJa": "ハナからのメッセージ（大きなカフェのあと）",
+    "style": "message",
+    "lines": [
+      {
+        "korean": "오늘 카페 진짜 좋았어!",
+        "pronunciation": "オヌル カペ ジンッチャ ジョアッソ",
+        "japanese": "今日のカフェ、すごくよかった！",
+        "glosses": [
+          {
+            "text": "오늘",
+            "vocab": "vocab_045"
+          },
+          {
+            "text": "카페",
+            "vocab": "vocab_023"
+          },
+          {
+            "text": "진짜",
+            "pronunciation": "チンッチャ",
+            "japanese": "本当に",
+            "noteJa": "정말（本当に。第10章）と同じ意味の話し言葉"
+          },
+          {
+            "text": "좋았어",
+            "vocab": "vocab_113",
+            "noteJa": "좋아요 の過去の形のタメ口"
+          }
+        ]
+      },
+      {
+        "korean": "컵이 진짜 컸어. 하하.",
+        "pronunciation": "コビ ジンッチャ コッソ ハハ",
+        "japanese": "カップ、すごく大きかったね。はは。",
+        "glosses": [
+          {
+            "text": "컵이",
+            "vocab": "vocab_308",
+            "noteJa": "컵（カップ）＋이。［커비］"
+          },
+          {
+            "text": "진짜",
+            "pronunciation": "チンッチャ",
+            "japanese": "本当に",
+            "noteJa": "정말（本当に。第10章）と同じ意味の話し言葉"
+          },
+          {
+            "text": "컸어",
+            "vocab": "vocab_272",
+            "noteJa": "커요（大きいです）の過去の形のタメ口"
+          }
+        ]
+      },
+      {
+        "korean": "나는 딸기 스무디가 제일 맛있었어.",
+        "pronunciation": "ナヌン ッタルギ スムディガ ジェイル マシッソッソ",
+        "japanese": "私は、いちごスムージーがいちばんおいしかった。",
+        "glosses": [
+          {
+            "text": "나는",
+            "vocab": "vocab_129",
+            "noteJa": "나（私。タメ口）＋는"
+          },
+          {
+            "text": "딸기 스무디가",
+            "vocab": "vocab_298",
+            "noteJa": "딸기 스무디（いちごスムージー）＋가"
+          },
+          {
+            "text": "제일",
+            "vocab": "vocab_295"
+          },
+          {
+            "text": "맛있었어",
+            "vocab": "vocab_063",
+            "noteJa": "맛있어요 の過去の形のタメ口"
+          }
+        ]
+      },
+      {
+        "korean": "근데 사람이 너무 많았어.",
+        "pronunciation": "クンデ サラミ ノム マナッソ",
+        "japanese": "でも、人がすごく多かったね。",
+        "glosses": [
+          {
+            "text": "근데",
+            "pronunciation": "クンデ",
+            "japanese": "でも・ところで",
+            "noteJa": "그런데 を縮めた話し言葉"
+          },
+          {
+            "text": "사람이",
+            "vocab": "vocab_033",
+            "noteJa": "사람（人）＋이"
+          },
+          {
+            "text": "너무",
+            "pronunciation": "ノム",
+            "japanese": "すごく・〜すぎる"
+          },
+          {
+            "text": "많았어",
+            "vocab": "vocab_289",
+            "noteJa": "많아요（多いです）の過去の形のタメ口"
+          }
+        ]
+      },
+      {
+        "korean": "다음에는 지훈 씨 카페에 가자!",
+        "pronunciation": "タウメヌン ジフン ッシ カペエ ガジャ",
+        "japanese": "今度は、ジフンさんのカフェに行こう！",
+        "glosses": [
+          {
+            "text": "다음에는",
+            "vocab": "vocab_246",
+            "noteJa": "다음에（今度）＋는"
+          },
+          {
+            "text": "지훈 씨 카페에",
+            "pronunciation": "チフン ッシ カペエ",
+            "japanese": "ジフンさんのカフェに"
+          },
+          {
+            "text": "가자",
+            "pronunciation": "カジャ",
+            "japanese": "行こう",
+            "noteJa": "가다（行く）のタメ口の誘い"
+          }
+        ]
+      },
+      {
+        "korean": "거기가 더 조용해!",
+        "pronunciation": "コギガ ド ジョヨンヘ",
+        "japanese": "あそこの方が静かだもん！",
+        "glosses": [
+          {
+            "text": "거기가",
+            "vocab": "vocab_146",
+            "noteJa": "거기（そこ・あそこ）＋가"
+          },
+          {
+            "text": "더",
+            "vocab": "vocab_294"
+          },
+          {
+            "text": "조용해",
+            "vocab": "vocab_310",
+            "noteJa": "조용해요（静かです）のタメ口"
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "type": "choice",
+        "questionJa": "ハナは、今日のカフェをどう思っている？",
+        "choices": [
+          {
+            "textJa": "すごくよかった",
+            "correct": true
+          },
+          {
+            "textJa": "ちょっと寒かった",
+            "correct": false
+          },
+          {
+            "textJa": "少し高かった",
+            "correct": false
+          }
+        ],
+        "explanationJa": "진짜 좋았어（チンッチャ チョアッソ）は「すごくよかった」です。좋아요 の過去の形のタメ口です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "ハナが、いちばんおいしかったのは？",
+        "choices": [
+          {
+            "textJa": "いちごスムージー",
+            "correct": true
+          },
+          {
+            "textJa": "ホットチョコレート",
+            "correct": false
+          },
+          {
+            "textJa": "チョコレートケーキ",
+            "correct": false
+          }
+        ],
+        "explanationJa": "딸기 스무디가 제일 맛있었어（いちごスムージーがいちばんおいしかった）です。제일 は「いちばん」です。"
+      },
+      {
+        "type": "find",
+        "findIn": "lines",
+        "questionJa": "「多かった」はどれ？本文から探して押そう",
+        "answer": "많았어",
+        "explanationJa": "많았어（マナッソ）は「多かった」です。많아요（多いです）の過去の形のタメ口です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "ジフンさんのカフェは、どんなところだと言っている？",
+        "choices": [
+          {
+            "textJa": "大きなカフェより静か",
+            "correct": true
+          },
+          {
+            "textJa": "大きなカフェより広い",
+            "correct": false
+          },
+          {
+            "textJa": "大きなカフェよりにぎやか",
+            "correct": false
+          }
+        ],
+        "explanationJa": "거기가 더 조용해（あそこの方が静か）です。더 は「〜の方が」、조용해 は 조용해요（静かです）のタメ口です。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-19）。第12章。大きなカフェのあとのハナからのメッセージ（style: message。タメ口）。いちばんおいしかったのはハナのいちごスムージー（プレイヤーが何を注文しても合うように、ハナの注文にした）。제일・더 の読み取り／確認：ChatGPT（2026-12-19）"
+  }
+]

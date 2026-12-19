@@ -177,17 +177,17 @@ async function bgmRequested(track, ms = 10000) {
 }
 
 /**
- * all-clear のレベル・コインで、電気ストーブ（furniture_036。第11章で足した。カタログでレベル・値段がいちばん高い家具）をカタログで買えるか。
+ * all-clear のレベル・コインで、カフェの黒板（furniture_038。第12章で足した。カタログでレベル・値段がいちばん高い家具）をカタログで買えるか。
  * 買えなければ、レベル（経験値）とコインだけを足したデータを別に書く（ゲームの中に裏口は作らない。ファイルを作るのはこの e2e）。
  * 足す量は、まだ持っていないカタログの家具をすべて買えるだけ（いちばん高いレベルの経験値・値段の合計のコイン）
  */
 async function dumpFurnitureExtra(save) {
   const thresholds = readJson('game/balance.json').levels.thresholds
   const levelOf = (xp) => thresholds.filter((t) => xp >= t).length
-  const heater = furniture.find((f) => f.id === 'furniture_036')
+  const top = furniture.find((f) => f.id === 'furniture_038')
   const level = levelOf(save.stats.xp)
-  const canBuy = level >= heater.level && save.stats.coins >= heater.price
-  console.log(`all-clear：Lv.${level}（経験値 ${save.stats.xp}）・コイン ${save.stats.coins}。電気ストーブ（Lv.${heater.level}・${heater.price}コイン）を${canBuy ? '買える' : '買えない'}`)
+  const canBuy = level >= top.level && save.stats.coins >= top.price
+  console.log(`all-clear：Lv.${level}（経験値 ${save.stats.xp}）・コイン ${save.stats.coins}。カフェの黒板（Lv.${top.level}・${top.price}コイン）を${canBuy ? '買える' : '買えない'}`)
   if (canBuy) return
   const catalog = furniture.filter((f) => f.price !== null && f.level !== null && save.home.owned[f.id] === undefined)
   const extra = structuredClone(save)
@@ -668,17 +668,28 @@ async function checkStoryFurniture(ev, P) {
 /**
  * 注文：メニューの最初の品物を、1つ分の数え方と「〜주세요」で書いて注文する。
  * 前に付ける言葉（modifiers）のある注文（第11章の服屋の色）は、最初の言葉を付け、数は単位のない言い方（하나）にする（「검은색 롱패딩 하나 주세요」）
+ * 「(으)로 할게요」のある注文（第12章の大きなカフェ）は、その単位の数に、パッチムで選んだ 로／으로 を付ける（「아이스 아메리카노 한 잔으로 할게요」）
  */
 async function playOrder(id, P) {
   const order = orders.get(id)
   const item = menus.get(order.menu).items[0]
   const modifier = order.modifiers?.[0]
+  const particleEndings = order.endings.filter((e) => e.attached && /^으?로 /.test(e.korean))
   const count =
-    (modifier !== undefined ? order.counts.find((c) => c.counter === undefined && c.number === 1) : undefined) ??
+    (modifier !== undefined && particleEndings.length === 0 ? order.counts.find((c) => c.counter === undefined && c.number === 1) : undefined) ??
     order.counts.find((c) => c.counter === item.counter && c.number === 1) ??
     order.counts[0]
-  const ending = order.endings.find((e) => !e.attached) ?? order.endings[0]
-  const answer = `${modifier === undefined ? '' : `${modifier.korean} `}${vocab.get(item.vocab).korean} ${count.korean} ${ending.korean}`
+  const name = `${modifier === undefined ? '' : `${modifier.korean} `}${vocab.get(item.vocab).korean} ${count.korean}`
+  let answer
+  if (particleEndings.length > 0) {
+    // 最後の文字にパッチム（ㄹ 以外）があれば 으로、なければ 로
+    const code = count.korean.charCodeAt(count.korean.length - 1) - 0xac00
+    const final = code >= 0 && code < 11172 ? code % 28 : 0
+    const want = final !== 0 && final !== 8 ? '으로 ' : '로 '
+    answer = `${name}${(particleEndings.find((e) => e.korean.startsWith(want)) ?? particleEndings[0]).korean}`
+  } else {
+    answer = `${name} ${(order.endings.find((e) => !e.attached) ?? order.endings[0]).korean}`
+  }
   await waitFor(`!!document.querySelector('.order-step .answer-input__field')`)
   await fillInput('.answer-input__field', answer)
   await click('答える')

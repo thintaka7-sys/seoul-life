@@ -1,4 +1,4 @@
-// 本物の教材の注文（カフェ・コンビニ・市場・服屋）で、注文の判定の分かれ方を確かめる（BUG-011）
+// 本物の教材の注文（カフェ・コンビニ・市場・服屋・大きなカフェ）で、注文の判定の分かれ方を確かめる（BUG-011）
 import { describe, expect, it } from 'vitest'
 import { content, findVocab } from '../../data'
 import type { Order } from '../../data/types'
@@ -20,8 +20,8 @@ const orderById = (id: string) => {
 }
 
 describe('本物の教材の注文の判定（BUG-011）', () => {
-  it('4つの注文がある（カフェ・コンビニ・市場・服屋）', () => {
-    expect(content.orders.map((o) => o.id).sort()).toEqual(['order_001', 'order_002', 'order_003', 'order_004'])
+  it('5つの注文がある（カフェ・コンビニ・市場・服屋・大きなカフェ）', () => {
+    expect(content.orders.map((o) => o.id).sort()).toEqual(['order_001', 'order_002', 'order_003', 'order_004', 'order_005'])
   })
 
   for (const order of content.orders) {
@@ -67,6 +67,35 @@ describe('本物の教材の注文の判定（BUG-011）', () => {
     ok('롱패딩 주세요', 'long_padding', null)
     // 教材の modifiers にない色は、品物が分からないので注文にならない
     expect(kindOf('빨간색 목도리 주세요', ctx)).not.toBe('ok')
+  })
+
+  it('大きなカフェ（order_005。第12章）：〜(으)로 할게요・할게요 でも注文できる。주세요・요・이요 も今までどおり', () => {
+    const ctx = contextOf(orderById('order_005'))
+    const ok = (say: string, key: string, number: number | null) =>
+      expect([say, judgeOrder(say, ctx)]).toMatchObject([say, { kind: 'ok', item: { key }, counterMismatch: false, ...(number === null ? { count: null } : { count: { number } }) }])
+    // 届いた依頼の言い方
+    ok('아메리카노로 할게요', 'americano', null)
+    ok('핫초코로 할게요', 'hot_chocolate', null)
+    ok('아이스 아메리카노 한 잔으로 할게요', 'americano', 1)
+    ok('베이글 두 개로 할게요', 'bagel', 2)
+    ok('딸기 스무디로 할게요', 'strawberry_smoothie', null)
+    // 로 を付けない話し言葉（くっつけない 할게요。区切り2 の計画のあとに教材に足した）
+    ok('아메리카노 할게요', 'americano', null)
+    ok('아이스 아메리카노 한 잔 할게요', 'americano', 1)
+    // 今までの言い方
+    ok('아메리카노 주세요', 'americano', null)
+    ok('아메리카노요', 'americano', null)
+    ok('베이글이요', 'bagel', null)
+    ok('따뜻한 카페라테 두 잔이요', 'cafe_latte', 2)
+    ok('초코케이크 한 개 주세요', 'chocolate_cake', 1)
+    // 로・으로 の選び間違いも、요・이요 と同じく通す（区切り2 の Q1 A。注文は通じたかを見る場面）
+    ok('아메리카노으로 할게요', 'americano', null)
+    // メニューにない品物・品物を言っていない言い方
+    expect(kindOf('김밥으로 할게요', ctx)).toBe('notOnMenu')
+    expect(kindOf('떡볶이로 할게요', ctx)).toBe('notOnMenu')
+    for (const say of ['할게요', '한 잔으로 할게요', '한 잔 할게요', '모르겠어요']) expect([say, kindOf(say, ctx)]).toEqual([say, 'unclear'])
+    // 「로 할게요」だけは、くっつけない 할게요 の前のハングル（로）を品名として読むので「メニューにない」（〇〇 주세요 と同じ決まり。BUG-011）
+    expect(kindOf('로 할게요', ctx)).toBe('notOnMenu')
   })
 
     it('市場（order_003）：依頼の分かれ方', () => {
