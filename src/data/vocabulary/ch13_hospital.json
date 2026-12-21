@@ -1,0 +1,517 @@
+[
+  {
+    "id": "vocab_313",
+    "korean": "걸려요",
+    "pronunciation": "コルリョヨ",
+    "japanese": "（病気に）かかります",
+    "partOfSpeech": "verb",
+    "genre": "body_health",
+    "level": 1,
+    "example": "감기에 걸렸어요.",
+    "examplePronunciation": "カムギエ ゴルリョッソヨ",
+    "exampleJapanese": "風邪をひきました。",
+    "base": {
+      "korean": "걸리다",
+      "pronunciation": "コルリダ",
+      "japanese": "（病気に）かかる"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "걸려요",
+        "pronunciation": "コルリョヨ",
+        "parts": [
+          "걸리",
+          "어요"
+        ],
+        "wrong": [
+          "걸리아요"
+        ],
+        "noteJa": "ㅣ と ㅓ がくっついて ㅕ になる（마셔요 と同じ）"
+      },
+      {
+        "kind": "past",
+        "korean": "걸렸어요",
+        "pronunciation": "コルリョッソヨ",
+        "parts": [
+          "걸리",
+          "었어요"
+        ],
+        "wrong": [
+          "걸리았어요"
+        ],
+        "noteJa": "過去の形（grammar_021）。風邪は、ひいた結果を言うので、ふつう過去の形で言う"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章。「風邪をひく」は 감기에 걸리다（風邪に かかる）。助詞は 에（×감기를）。風邪をひいている今のことも、감기에 걸렸어요（風邪をひきました）と過去の形で言う。「時間がかかる」も 걸리다（第3部で）／確認：ChatGPT（2026-12-20）"
+  },
+  {
+    "id": "vocab_314",
+    "korean": "기침",
+    "pronunciation": "キチム",
+    "japanese": "せき",
+    "partOfSpeech": "noun",
+    "genre": "body_health",
+    "level": 1,
+    "example": "기침이 나요.",
+    "examplePronunciation": "キチミ ナヨ",
+    "exampleJapanese": "せきが出ます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章。「せきが出ます」は 기침이 나요、または 기침해요（せきをします）。「せきは出るけれど」は 기침은 하지만（grammar_027）／確認：ChatGPT（2026-12-20）"
+  },
+  {
+    "id": "vocab_315",
+    "korean": "콧물",
+    "pronunciation": "コンムル",
+    "japanese": "鼻水",
+    "partOfSpeech": "noun",
+    "genre": "body_health",
+    "level": 1,
+    "example": "콧물이 나요.",
+    "examplePronunciation": "コンムリ ナヨ",
+    "exampleJapanese": "鼻水が出ます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章。코（鼻）＋물（水。第3章）。間に ㅅ が入り、読みは［콘물］。「鼻水が出ます」は 콧물이 나요／確認：ChatGPT（2026-12-20）"
+  },
+  {
+    "id": "vocab_316",
+    "korean": "열이 나요",
+    "pronunciation": "ヨリ ナヨ",
+    "japanese": "熱が出ます・熱があります",
+    "partOfSpeech": "expression",
+    "genre": "body_health",
+    "level": 1,
+    "example": "어제부터 열이 나요.",
+    "examplePronunciation": "オジェブト ヨリ ナヨ",
+    "exampleJapanese": "昨日から熱があります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章。열（熱。第9章）＋이＋나요（나다＝出る）。열이 있어요（熱があります。第9章）とほぼ同じ意味。나요 は 콧물이 나요（鼻水が出ます）・기침이 나요（せきが出ます）にも使う。〜부터（〜から）は第15章で習うので、ここでは言い方として覚える／確認：ChatGPT（2026-12-20）"
+  },
+  {
+    "id": "vocab_317",
+    "korean": "피곤해요",
+    "pronunciation": "ピゴネヨ",
+    "japanese": "疲れています",
+    "partOfSpeech": "adjective",
+    "genre": "body_health",
+    "level": 1,
+    "example": "오늘은 조금 피곤해요.",
+    "examplePronunciation": "オヌルン ジョグム ピゴネヨ",
+    "exampleJapanese": "今日は少し疲れています。",
+    "base": {
+      "korean": "피곤하다",
+      "pronunciation": "ピゴナダ",
+      "japanese": "疲れている"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "피곤해요",
+        "pronunciation": "ピゴネヨ",
+        "parts": [
+          "피곤하",
+          "여요"
+        ],
+        "wrong": [
+          "피곤하요"
+        ],
+        "noteJa": "하다 で終わる言葉は、하다 が 해요 になる（つまずきリスト V01）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章。漢字語「疲困」＋하다。日本語の「疲れた」に近いが、韓国語では今の状態として 피곤해요 と言う。ㄴ のあとの ㅎ は弱くなり、［피고내요］／確認：ChatGPT（2026-12-20）"
+  },
+  {
+    "id": "vocab_318",
+    "korean": "병원",
+    "pronunciation": "ピョンウォン",
+    "japanese": "病院",
+    "partOfSpeech": "noun",
+    "genre": "place",
+    "level": 1,
+    "example": "병원에 가요.",
+    "examplePronunciation": "ピョンウォネ ガヨ",
+    "exampleJapanese": "病院に行きます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章。漢字語で「病院」。大きな病院だけでなく、町の小さな医院（의원）も、ふだんは 병원 と言う／確認：ChatGPT（2026-12-20）"
+  },
+  {
+    "id": "vocab_319",
+    "korean": "내과",
+    "pronunciation": "ネックァ",
+    "japanese": "内科",
+    "partOfSpeech": "noun",
+    "genre": "place",
+    "level": 1,
+    "example": "내과에 가 보세요.",
+    "examplePronunciation": "ネックァエ ガ ボセヨ",
+    "exampleJapanese": "内科に行ってみてください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章。漢字語で「内科」。読みは［내꽈］。風邪のときは、近所の 내과 か、耳鼻咽喉科（이비인후과）に行く人が多い（column_013）／確認：ChatGPT（2026-12-20）"
+  },
+  {
+    "id": "vocab_320",
+    "korean": "왜",
+    "pronunciation": "ウェ",
+    "japanese": "なぜ・どうして",
+    "partOfSpeech": "adverb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "왜 병원에 가요?",
+    "examplePronunciation": "ウェ ビョンウォネ ガヨ",
+    "exampleJapanese": "どうして病院に行くんですか？",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章。理由をたずねる言葉。왜요?（どうしてですか）だけでも使う。答えるときは 〜아서/어서（〜なので。grammar_026）を使うと言いやすい：감기에 걸려서요（風邪をひいたので）／確認：ChatGPT（2026-12-20）"
+  },
+  {
+    "id": "vocab_321",
+    "korean": "접수",
+    "pronunciation": "チョプス",
+    "japanese": "受付",
+    "partOfSpeech": "noun",
+    "genre": "place",
+    "level": 1,
+    "example": "접수는 어디예요?",
+    "examplePronunciation": "チョプスヌン オディエヨ",
+    "exampleJapanese": "受付はどこですか？",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章。漢字語で「接受」。病院・役所などの「受付」。読みは［접쑤］。「受付します」は 접수할게요／確認：ChatGPT（2026-12-20）"
+  },
+  {
+    "id": "vocab_322",
+    "korean": "신분증",
+    "pronunciation": "シンブンッチュン",
+    "japanese": "身分証",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "신분증 있으세요?",
+    "examplePronunciation": "シンブンッチュン イッスセヨ",
+    "exampleJapanese": "身分証はお持ちですか？",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章。漢字語で「身分証」。読みは［신분쯩］。外国人登録証（외국인등록증）なども 신분증。韓国では2024年5月20日から、病院や医院で健康保険を使うとき、原則として身分証で本人を確かめる決まりになった（column_013）／確認：ChatGPT（2026-12-20）"
+  },
+  {
+    "id": "vocab_323",
+    "korean": "기다려요",
+    "pronunciation": "キダリョヨ",
+    "japanese": "待ちます",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "여기서 기다려요.",
+    "examplePronunciation": "ヨギソ ギダリョヨ",
+    "exampleJapanese": "ここで待ちます。",
+    "base": {
+      "korean": "기다리다",
+      "pronunciation": "キダリダ",
+      "japanese": "待つ"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "기다려요",
+        "pronunciation": "キダリョヨ",
+        "parts": [
+          "기다리",
+          "어요"
+        ],
+        "wrong": [
+          "기다리아요"
+        ],
+        "noteJa": "ㅣ と ㅓ がくっついて ㅕ になる（마셔요 と同じ）"
+      },
+      {
+        "kind": "past",
+        "korean": "기다렸어요",
+        "pronunciation": "キダリョッソヨ",
+        "parts": [
+          "기다리",
+          "었어요"
+        ],
+        "wrong": [
+          "기다리았어요"
+        ],
+        "noteJa": "過去の形"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章。잠시만 기다려 주세요（少々お待ちください。第9章の薬局）の 기다려 もこの言葉。病院では、앉아서 기다리세요（座ってお待ちください）とよく言われる／確認：ChatGPT（2026-12-20）"
+  },
+  {
+    "id": "vocab_324",
+    "korean": "의사",
+    "pronunciation": "ウィサ",
+    "japanese": "医師・医者",
+    "partOfSpeech": "noun",
+    "genre": "people",
+    "level": 1,
+    "example": "저는 의사예요.",
+    "examplePronunciation": "チョヌン ウィサエヨ",
+    "exampleJapanese": "私は医者です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章。漢字語で「医師」。医師に呼びかけるときは 선생님（先生。第2章）や 의사 선생님 と言う。의사 の 의 は［의］のまま読む／確認：ChatGPT（2026-12-20）"
+  },
+  {
+    "id": "vocab_325",
+    "korean": "아직",
+    "pronunciation": "アジク",
+    "japanese": "まだ",
+    "partOfSpeech": "adverb",
+    "genre": "time",
+    "level": 1,
+    "example": "아직 아파요.",
+    "examplePronunciation": "アジク アパヨ",
+    "exampleJapanese": "まだ痛いです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章。「まだ（〜している）」。아직 안 먹었어요（まだ食べていません）のように、안 と一緒に「まだ〜していない」にも使う／確認：ChatGPT（2026-12-20）"
+  },
+  {
+    "id": "vocab_326",
+    "korean": "처방전",
+    "pronunciation": "チョバンジョン",
+    "japanese": "処方せん",
+    "partOfSpeech": "noun",
+    "genre": "body_health",
+    "level": 1,
+    "example": "처방전 여기 있어요.",
+    "examplePronunciation": "チョバンジョン ヨギ イッソヨ",
+    "exampleJapanese": "処方せんです（ここにあります）。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章。漢字語で「処方箋」。韓国では、医師が処方せんを出し、薬局で薬をもらう（医薬分業。column_013）。처방해 드릴게요（処方します）は医師の言い方／確認：ChatGPT（2026-12-20）"
+  },
+  {
+    "id": "vocab_327",
+    "korean": "동안",
+    "pronunciation": "トンアン",
+    "japanese": "〜の間",
+    "partOfSpeech": "noun",
+    "genre": "time",
+    "level": 1,
+    "example": "3일 동안 드세요.",
+    "examplePronunciation": "サミル ットンアン ドゥセヨ",
+    "exampleJapanese": "3日間お飲みください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章。時間の長さのあとに付けて「〜の間」。3일 동안（3日間）・한 시간 동안（1時間）。3일 は 삼 일 と読む（漢数詞）。3일 동안 の 동안 は、［사밀 똥안］と強く読むことが多い／確認：ChatGPT（2026-12-20）"
+  },
+  {
+    "id": "vocab_328",
+    "korean": "푹",
+    "pronunciation": "プク",
+    "japanese": "ぐっすり・ゆっくり",
+    "partOfSpeech": "adverb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "오늘은 푹 쉬세요.",
+    "examplePronunciation": "オヌルン プク シュィセヨ",
+    "exampleJapanese": "今日はゆっくり休んでください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章。푹 쉬다（ゆっくり休む）・푹 자다（ぐっすり眠る）のように使う。第9章の薬剤師の 푹 쉬세요 もこの言葉／確認：ChatGPT（2026-12-20）"
+  },
+  {
+    "id": "vocab_329",
+    "korean": "쉬어요",
+    "pronunciation": "シュィオヨ",
+    "japanese": "休みます",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "주말에는 집에서 쉬어요.",
+    "examplePronunciation": "チュマレヌン ジベソ シュィオヨ",
+    "exampleJapanese": "週末は家で休みます。",
+    "base": {
+      "korean": "쉬다",
+      "pronunciation": "シュィダ",
+      "japanese": "休む"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "쉬어요",
+        "pronunciation": "シュィオヨ",
+        "parts": [
+          "쉬",
+          "어요"
+        ],
+        "wrong": [
+          "쉬아요"
+        ],
+        "noteJa": "ㅜ でも ㅗ でもないので 어요。縮まずに 쉬어요 のまま"
+      },
+      {
+        "kind": "seyo",
+        "korean": "쉬세요",
+        "pronunciation": "シュィセヨ",
+        "parts": [
+          "쉬",
+          "세요"
+        ],
+        "wrong": [
+          "쉬으세요"
+        ],
+        "noteJa": "パッチムがないので 세요（〜してください。第3章の 주세요 と同じ形）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章。「休む」。푹 쉬세요（ゆっくり休んでください）は、具合の悪い人によく言う／確認：ChatGPT（2026-12-20）"
+  },
+  {
+    "id": "vocab_330",
+    "korean": "아침",
+    "pronunciation": "アチム",
+    "japanese": "朝・朝ご飯",
+    "partOfSpeech": "noun",
+    "genre": "time",
+    "level": 1,
+    "example": "아침에 약을 먹어요.",
+    "examplePronunciation": "アチメ ヤグル モゴヨ",
+    "exampleJapanese": "朝、薬を飲みます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章。「朝」と「朝ご飯」の両方の意味がある（아침 먹었어요?＝朝ご飯食べましたか）。薬の袋には 아침・점심・저녁 と書いてあることが多い（reading_011）／確認：ChatGPT（2026-12-20）"
+  },
+  {
+    "id": "vocab_331",
+    "korean": "점심",
+    "pronunciation": "チョムシム",
+    "japanese": "昼・昼ご飯",
+    "partOfSpeech": "noun",
+    "genre": "time",
+    "level": 1,
+    "example": "점심 먹었어요?",
+    "examplePronunciation": "チョムシム モゴッソヨ",
+    "exampleJapanese": "お昼、食べましたか？",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章。漢字語で「点心」。「昼」と「昼ご飯」。점심시간（お昼休み）／確認：ChatGPT（2026-12-20）"
+  },
+  {
+    "id": "vocab_332",
+    "korean": "저녁",
+    "pronunciation": "チョニョク",
+    "japanese": "夕方・晩ご飯",
+    "partOfSpeech": "noun",
+    "genre": "time",
+    "level": 1,
+    "example": "저녁에 만나요.",
+    "examplePronunciation": "チョニョゲ マンナヨ",
+    "exampleJapanese": "夕方に会いましょう。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章。「夕方・夜のはじめ」と「晩ご飯」。夜おそくは 밤／確認：ChatGPT（2026-12-20）"
+  },
+  {
+    "id": "vocab_333",
+    "korean": "졸려요",
+    "pronunciation": "チョルリョヨ",
+    "japanese": "眠いです",
+    "partOfSpeech": "verb",
+    "genre": "body_health",
+    "level": 1,
+    "example": "지금 조금 졸려요.",
+    "examplePronunciation": "チグム ジョグム ジョルリョヨ",
+    "exampleJapanese": "今、少し眠いです。",
+    "base": {
+      "korean": "졸리다",
+      "pronunciation": "チョルリダ",
+      "japanese": "眠い"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "졸려요",
+        "pronunciation": "チョルリョヨ",
+        "parts": [
+          "졸리",
+          "어요"
+        ],
+        "wrong": [
+          "졸리아요"
+        ],
+        "noteJa": "ㅣ と ㅓ がくっついて ㅕ になる"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章。日本語では形容詞（眠い）だが、韓国語の辞書では動詞。風邪薬を飲むと 졸려요 になることがある／確認：ChatGPT（2026-12-20）"
+  },
+  {
+    "id": "vocab_334",
+    "korean": "나았어요",
+    "pronunciation": "ナアッソヨ",
+    "japanese": "治りました",
+    "partOfSpeech": "verb",
+    "genre": "body_health",
+    "level": 1,
+    "example": "감기가 다 나았어요.",
+    "examplePronunciation": "カムギガ ダ ナアッソヨ",
+    "exampleJapanese": "風邪がすっかり治りました。",
+    "base": {
+      "korean": "낫다",
+      "pronunciation": "ナッタ",
+      "japanese": "治る"
+    },
+    "forms": [
+      {
+        "kind": "past",
+        "korean": "나았어요",
+        "pronunciation": "ナアッソヨ",
+        "parts": [
+          "낫",
+          "았어요"
+        ],
+        "wrong": [
+          "낫았어요",
+          "났어요"
+        ],
+        "noteJa": "語幹の最後の ㅅ が消えて、나＋았어요。消えたあとも 나았어요 のまま縮めない（ㅅ 不規則活用）"
+      },
+      {
+        "kind": "present",
+        "korean": "나아요",
+        "pronunciation": "ナアヨ",
+        "parts": [
+          "낫",
+          "아요"
+        ],
+        "wrong": [
+          "낫아요"
+        ],
+        "noteJa": "ㅅ が消える"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章。病気やけがが「治る」。ㅅ が消える言葉（ㅅ 不規則活用）。다 나았어요（すっかり治りました）。나았어요 は 나＋았어요 のままで、갔어요 のようには縮まない／確認：ChatGPT（2026-12-20）"
+  },
+  {
+    "id": "vocab_335",
+    "korean": "고마워요",
+    "pronunciation": "コマウォヨ",
+    "japanese": "ありがとう",
+    "partOfSpeech": "expression",
+    "genre": "greeting",
+    "level": 1,
+    "example": "선물 고마워요.",
+    "examplePronunciation": "ソンムル ゴマウォヨ",
+    "exampleJapanese": "プレゼント、ありがとう。",
+    "base": {
+      "korean": "고맙다",
+      "pronunciation": "コマプタ",
+      "japanese": "ありがたい"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "고마워요",
+        "pronunciation": "コマウォヨ",
+        "parts": [
+          "고맙",
+          "어요"
+        ],
+        "wrong": [
+          "고맙어요"
+        ],
+        "noteJa": "語幹の最後の ㅂ が 우 に変わり、우＋어요 が縮んで 워요（추워요・차가워요 と同じ）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章。감사합니다（ありがとうございます。第1章）より親しい言い方。友だちや年下の人によく使う。タメ口は 고마워／確認：ChatGPT（2026-12-20）"
+  }
+]

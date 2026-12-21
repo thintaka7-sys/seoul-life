@@ -1,0 +1,258 @@
+[
+  {
+    "id": "event_055",
+    "chapter": 13,
+    "location": "home",
+    "requires": [
+      "event_054"
+    ],
+    "objectiveJa": "先生と、体の具合の言い方を勉強しよう",
+    "actionJa": "授業を受ける",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "大きなカフェに行った次の週。第13章のはじまりです。"
+      },
+      {
+        "type": "story",
+        "id": "story_041"
+      },
+      {
+        "type": "message",
+        "textJa": "体の具合の言い方と、「〜なので」の言い方を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_313",
+          "vocab_314",
+          "vocab_315",
+          "vocab_316",
+          "vocab_317",
+          "vocab_318",
+          "vocab_319",
+          "vocab_320"
+        ],
+        "grammar": [
+          "grammar_026"
+        ]
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "マスクをして、繁華街の病院へ行きましょう。駅から地下鉄に乗ります。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-20）。第13章のはじめ。熱っぽい朝、先生の授業（おはなし）→ 症状の言葉と 〜아서/어서（grammar_026）→ 聞き取り → 駅へ"
+  },
+  {
+    "id": "event_056",
+    "chapter": 13,
+    "location": "station",
+    "requires": [
+      "event_055"
+    ],
+    "unlocks": [
+      "hospital"
+    ],
+    "objectiveJa": "繁華街の病院へ行って、受付をしよう",
+    "actionJa": "病院へ行く",
+    "steps": [
+      {
+        "type": "story",
+        "id": "story_042"
+      },
+      {
+        "type": "background",
+        "id": "hospital_lobby"
+      },
+      {
+        "type": "message",
+        "textJa": "病院の受付で使う言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_321",
+          "vocab_322",
+          "vocab_323"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "hospital_001"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "繁華街の病院に行けるようになりました。名前を呼ばれたら、診察室に入りましょう。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-20）。第13章。地下鉄で繁華街の内科へ（おはなし）→ 背景 hospital_lobby（待合室と受付。新しい場面の背景）→ 受付の言葉 → 受付と会話（hospital_001）→ 聞き取り。施設 hospital（繁華街）が開く（unlocks。第12章の大きなカフェと同じく、駅のイベントで開く）"
+  },
+  {
+    "id": "event_057",
+    "chapter": 13,
+    "location": "hospital",
+    "requires": [
+      "event_056"
+    ],
+    "objectiveJa": "診察室で、先生に具合を伝えよう",
+    "actionJa": "診察を受ける",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "名前を呼ばれて、診察室に入りました。白衣の先生が、カルテのボードを手に立っています。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_324",
+          "vocab_325"
+        ],
+        "grammar": [
+          "grammar_027"
+        ]
+      },
+      {
+        "type": "conversation",
+        "id": "hospital_002"
+      },
+      {
+        "type": "message",
+        "textJa": "診察が終わりました。薬と休み方の言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_326",
+          "vocab_327",
+          "vocab_328",
+          "vocab_329"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "hospital_003"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "処方せんをもらいました。ユンジェさんの薬局へ行きましょう。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-20）。第13章。病院の医師（doctor。최은정）と。〜고・〜지만（grammar_027）→ 症状を伝える（hospital_002）→ 薬と休み方の言葉 → 薬の飲み方と、してはいけないこと（hospital_003。-지 마세요）→ 聞き取り → 薬局へ"
+  },
+  {
+    "id": "event_058",
+    "chapter": 13,
+    "location": "pharmacy",
+    "requires": [
+      "event_057"
+    ],
+    "objectiveJa": "薬局で、処方せんの薬をもらおう",
+    "actionJa": "薬をもらう",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "薬局に入ると、ユンジェさんがすぐに気づきました。薬の時間の言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_330",
+          "vocab_331",
+          "vocab_332",
+          "vocab_333"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "pharmacy_003"
+      },
+      {
+        "type": "reading",
+        "id": "reading_011"
+      },
+      {
+        "type": "story",
+        "id": "story_043"
+      },
+      {
+        "type": "message",
+        "textJa": "ハナから、ゆず茶のびんとマグカップをもらいました。部屋の窓のそばに飾れます。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-20）。第13章。薬剤師 오윤재（pharmacy_003）に処方せんを渡す → 薬の袋を読む（reading_011）→ 家でハナのビデオ通話とゆず茶（おはなし）→ 家具のゆず茶（furniture_039 をもらう。giftEvent）"
+  },
+  {
+    "id": "event_059",
+    "chapter": 13,
+    "location": "cafe",
+    "requires": [
+      "event_058"
+    ],
+    "objectiveJa": "元気になって、ハナにお礼を言おう",
+    "actionJa": "ハナと話す",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "数日後。すっかり元気になって、ジフンさんのカフェでハナと会いました。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_334",
+          "vocab_335"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "cafe_016"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "ジフンさんが「もう大丈夫ですか？」と、温かいゆず茶をサービスしてくれました。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-20）。第13章。治ってジフンのカフェでハナと（cafe_016。タメ口）：다 나았어・기침은 조금 하지만 괜찮아（〜지만）→ ゆず茶のお礼（고마워）→ 추워서 걸렸어（〜아서）→ 聞き取り"
+  },
+  {
+    "id": "event_060",
+    "chapter": 13,
+    "location": "home",
+    "requires": [
+      "event_059"
+    ],
+    "objectiveJa": "家で、先生と今週をふり返ろう",
+    "actionJa": "授業を受ける",
+    "steps": [
+      {
+        "type": "column",
+        "id": "column_013"
+      },
+      {
+        "type": "story",
+        "id": "story_044"
+      },
+      {
+        "type": "chapterEnd",
+        "textJa": "第13章「風邪をひいた」、クリアです！「〜なので」「〜して」「〜けれど」を使って、病院で具合を伝えられるようになりました。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-20）。第13章の終わり。コラム（韓国の病院のかかり方）→ 先生とふり返り（初雪。第14章「初雪とハナの誕生日」へのつなぎ。家具の温水マット furniture_040 へのつなぎ）"
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "listen_056",
+    "afterEvent": "event_055",
+    "korean": "콧물이 나요.",
+    "pronunciation": "コンムリ ナヨ",
+    "japanese": "鼻水が出ます。",
+    "distractors": [
+      {
+        "korean": "기침이 나요.",
+        "pronunciation": "キチミ ナヨ",
+        "japanese": "せきが出ます。"
+      },
+      {
+        "korean": "열이 나요.",
+        "pronunciation": "ヨリ ナヨ",
+        "japanese": "熱が出ます。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章。症状（콧물・기침・열）の聞き分け／確認：ChatGPT（2026-12-20）"
+  },
+  {
+    "id": "listen_057",
+    "afterEvent": "event_056",
+    "korean": "감기에 걸려서 왔어요.",
+    "pronunciation": "カムギエ ゴルリョソ ワッソヨ",
+    "japanese": "風邪をひいたので来ました。",
+    "distractors": [
+      {
+        "korean": "감기에 걸렸어요.",
+        "pronunciation": "カムギエ ゴルリョッソヨ",
+        "japanese": "風邪をひきました。"
+      },
+      {
+        "korean": "지하철로 왔어요.",
+        "pronunciation": "チハチョルロ ワッソヨ",
+        "japanese": "地下鉄で来ました。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章。〜아서/어서（理由）と過去の形の聞き分け／確認：ChatGPT（2026-12-20）"
+  },
+  {
+    "id": "listen_058",
+    "afterEvent": "event_057",
+    "korean": "약을 먹었지만 아직 아파요.",
+    "pronunciation": "ヤグル モゴッチマン アジク アパヨ",
+    "japanese": "薬を飲んだけれど、まだ痛いです。",
+    "distractors": [
+      {
+        "korean": "약을 먹어서 아파요.",
+        "pronunciation": "ヤグル モゴソ アパヨ",
+        "japanese": "薬を飲んだので、痛いです。"
+      },
+      {
+        "korean": "약을 안 먹었어요.",
+        "pronunciation": "ヤグル アン モゴッソヨ",
+        "japanese": "薬を飲んでいません。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章。〜지만・〜아서/어서・안 の聞き分け／確認：ChatGPT（2026-12-20）"
+  },
+  {
+    "id": "listen_059",
+    "afterEvent": "event_059",
+    "korean": "추워서 감기에 걸렸어요.",
+    "pronunciation": "チュウォソ ガムギエ ゴルリョッソヨ",
+    "japanese": "寒かったので、風邪をひきました。",
+    "distractors": [
+      {
+        "korean": "추웠지만 괜찮아요.",
+        "pronunciation": "チュウォッチマン ゲンチャナヨ",
+        "japanese": "寒かったけれど、大丈夫です。"
+      },
+      {
+        "korean": "더워서 감기에 걸렸어요.",
+        "pronunciation": "トウォソ ガムギエ ゴルリョッソヨ",
+        "japanese": "暑かったので、風邪をひきました。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章。〜아서/어서 と 〜지만、추워서 と 더워서 の聞き分け／確認：ChatGPT（2026-12-20）"
+  }
+]

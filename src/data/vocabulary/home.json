@@ -481,5 +481,22 @@
     "exampleJapanese": "小さい黒板があります。",
     "reviewed": true,
     "notes": "教材側で作成（2026-12-19）。第12章の家具の名前（furniture_038 カフェの黒板）。漢字語で「漆板」。学校の黒板も 칠판。カフェでは、黒板にその日のメニューを書く店もある／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "vocab_336",
+    "korean": "온수매트",
+    "pronunciation": "オンスメトゥ",
+    "japanese": "温水マット",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "alternatives": [
+      "온수 매트"
+    ],
+    "example": "온수매트가 정말 따뜻해요.",
+    "examplePronunciation": "オンスメトゥガ ジョンマル ッタットゥテヨ",
+    "exampleJapanese": "温水マットが本当に暖かいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章の家具の名前（furniture_040 温水マット）。온수（温水）＋매트（マット）。中を温かいお湯が回る、電気のしき物。冬の韓国の家でよく使う。ゆず茶（furniture_039）の名前は、第3章の 유자차（vocab_054）／確認：ChatGPT（2026-12-20）"
   }
 ]

@@ -1,0 +1,673 @@
+[
+  {
+    "id": "story_041",
+    "chapter": 13,
+    "titleJa": "熱っぽい朝",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "大きなカフェに行った次の週の朝。目が覚めると、頭が重い。のどもひりひりする。……熱があるのかもしれない。"
+      },
+      {
+        "type": "sfx",
+        "id": "call"
+      },
+      {
+        "type": "scene",
+        "call": "teacher"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "안녕하세요! 어? 목소리가 좀 이상해요.",
+        "pronunciation": "アンニョンハセヨ オ モクソリガ ジョム イサンヘヨ",
+        "japanese": "こんにちは！あれ？声がちょっと変ですね。",
+        "expression": "troubled",
+        "glosses": [
+          {
+            "text": "목소리가",
+            "pronunciation": "モクソリガ",
+            "japanese": "声が",
+            "noteJa": "목（のど）＋소리（音）＝声。＋가"
+          },
+          {
+            "text": "좀",
+            "pronunciation": "チョム",
+            "japanese": "ちょっと",
+            "noteJa": "조금（少し。第7章）を縮めた話し言葉"
+          },
+          {
+            "text": "이상해요",
+            "pronunciation": "イサンヘヨ",
+            "japanese": "変です",
+            "noteJa": "이상하다（変だ・おかしい）"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "네... 목이 아파요.",
+            "pronunciation": "ネ モギ アパヨ",
+            "japanese": "はい……のどが痛いです。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "아이고, 괜찮아요?",
+                "pronunciation": "アイゴ ケンチャナヨ",
+                "japanese": "あらら、大丈夫ですか？",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "아이고",
+                    "pronunciation": "アイゴ",
+                    "japanese": "あらら・まあ",
+                    "noteJa": "驚いたり心配したりするときの言葉"
+                  },
+                  {
+                    "text": "괜찮아요",
+                    "vocab": "vocab_026"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네... 열이 있어요.",
+            "pronunciation": "ネ ヨリ イッソヨ",
+            "japanese": "はい……熱があります。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "아이고, 열이요? 괜찮아요?",
+                "pronunciation": "アイゴ ヨリヨ ケンチャナヨ",
+                "japanese": "あらら、熱ですか？大丈夫ですか？",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "아이고",
+                    "pronunciation": "アイゴ",
+                    "japanese": "あらら・まあ",
+                    "noteJa": "驚いたり心配したりするときの言葉"
+                  },
+                  {
+                    "text": "열이요",
+                    "vocab": "vocab_231",
+                    "noteJa": "열（熱）＋이요"
+                  },
+                  {
+                    "text": "괜찮아요",
+                    "vocab": "vocab_026"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「それは大変。今日は、体の具合の言い方を、短く勉強しましょう。\"風邪をひいた\" は、韓国語では \"風邪に かかった\" と言います」"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "감기에 걸렸어요.",
+        "pronunciation": "カムギエ ゴルリョッソヨ",
+        "japanese": "風邪をひきました。",
+        "glosses": [
+          {
+            "text": "감기에",
+            "vocab": "vocab_230",
+            "noteJa": "감기（風邪。第9章）＋에"
+          },
+          {
+            "text": "걸렸어요",
+            "pronunciation": "コルリョッソヨ",
+            "japanese": "かかりました",
+            "noteJa": "걸리다（かかる）の過去の形。このあと覚える"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「それから、\"〜なので\" と理由を言う形です。ヘヨの形から ヨ を取って、ソ を付けます。アパヨ（痛いです）なら、アパソ（痛いので）」"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "목이 아파서 오늘은 쉬어요.",
+        "pronunciation": "モギ アパソ オヌルン シュィオヨ",
+        "japanese": "のどが痛いので、今日は休みます。",
+        "glosses": [
+          {
+            "text": "목이",
+            "vocab": "vocab_227",
+            "noteJa": "목（のど）＋이"
+          },
+          {
+            "text": "아파서",
+            "pronunciation": "アパソ",
+            "japanese": "痛いので",
+            "noteJa": "아파요 の 요 を取って 서。このあと覚える"
+          },
+          {
+            "text": "오늘은",
+            "vocab": "vocab_045",
+            "noteJa": "오늘（今日）＋은"
+          },
+          {
+            "text": "쉬어요",
+            "pronunciation": "シュィオヨ",
+            "japanese": "休みます",
+            "noteJa": "쉬다（休む）。このあと覚える"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「今日のうちに、内科に行ってくださいね。繁華街の、ユンジェさんの薬局の近くにもありましたよ。……ネックァ（内科）って、\"熱か？\" みたいに聞こえませんか？……なんてね」"
+      },
+      {
+        "type": "narration",
+        "textJa": "先生は、心配そうに笑った。「無理しないでくださいね」"
+      },
+      {
+        "type": "scene",
+        "call": null
+      },
+      {
+        "type": "narration",
+        "textJa": "通話を切った。マスクをして、出かける準備をしよう。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章のはじめ。第12章の最後のくしゃみ（story_040）の続き。声がおかしい（목소리가 이상해요）→ 第9章の言葉で答える（목이 아파요・열이 있어요）→ 감기에 걸렸어요・아파서 を紹介（grammar_026。このおはなしのあとで覚えるので注釈だけ）→ 先生の親父ギャグ：내과（ネックァ）を「熱か？」→ 病院へのつなぎ／確認：ChatGPT（2026-12-20）"
+  },
+  {
+    "id": "story_042",
+    "chapter": 13,
+    "titleJa": "繁華街の内科へ",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "subway"
+      },
+      {
+        "type": "narration",
+        "textJa": "マスクをして、地下鉄に乗った。座席に座ると、スマホがふるえた。ハナからだ。"
+      },
+      {
+        "type": "sfx",
+        "id": "phone_message"
+      },
+      {
+        "type": "sign",
+        "korean": "괜찮아? 병원 꼭 가!",
+        "pronunciation": "ケンチャナ ピョンウォン ッコク カ",
+        "japanese": "大丈夫？病院、絶対行ってね！",
+        "glosses": [
+          {
+            "text": "괜찮아",
+            "vocab": "vocab_026",
+            "noteJa": "괜찮아요 のタメ口"
+          },
+          {
+            "text": "병원",
+            "vocab": "vocab_318"
+          },
+          {
+            "text": "꼭",
+            "pronunciation": "ッコク",
+            "japanese": "必ず・絶対"
+          },
+          {
+            "text": "가",
+            "pronunciation": "カ",
+            "japanese": "行ってね",
+            "noteJa": "가다（行く）のタメ口"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「ありがとう。今、行くところ」と返して、スマホをしまった。"
+      },
+      {
+        "type": "scene",
+        "background": "downtown"
+      },
+      {
+        "type": "narration",
+        "textJa": "繁華街の駅を出て、ユンジェさんの薬局の角を曲がる。白いビルの2階に、病院の看板が見えた。"
+      },
+      {
+        "type": "sign",
+        "korean": "내과",
+        "pronunciation": "ネックァ",
+        "japanese": "内科",
+        "glosses": [
+          {
+            "text": "내과",
+            "vocab": "vocab_319"
+          }
+        ]
+      },
+      {
+        "type": "scene",
+        "background": "hospital_lobby"
+      },
+      {
+        "type": "narration",
+        "textJa": "中は暖かくて、静かだった。待合室の長いすに、何人かが座っている。受付の前に立った。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章。マスクをして地下鉄で繁華街へ → ハナからのメッセージ（괜찮아? 병원 꼭 가!）→ 繁華街の駅（downtown）→ 内科の看板 → 待合室（hospital_lobby。新しい場面の背景）。このあと受付の会話（hospital_001）／確認：ChatGPT（2026-12-20）"
+  },
+  {
+    "id": "story_043",
+    "chapter": 13,
+    "titleJa": "ゆず茶",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "家に帰って、薬を飲んで、布団にもぐった。……どれくらい眠っただろう。スマホが鳴っている。"
+      },
+      {
+        "type": "sfx",
+        "id": "call"
+      },
+      {
+        "type": "scene",
+        "call": "friend"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "괜찮아? 병원 갔어?",
+        "pronunciation": "ケンチャナ ピョンウォン ガッソ",
+        "japanese": "大丈夫？病院、行った？",
+        "expression": "troubled",
+        "glosses": [
+          {
+            "text": "괜찮아",
+            "vocab": "vocab_026",
+            "noteJa": "タメ口"
+          },
+          {
+            "text": "병원",
+            "vocab": "vocab_318"
+          },
+          {
+            "text": "갔어",
+            "pronunciation": "カッソ",
+            "japanese": "行った",
+            "noteJa": "갔어요（行きました）のタメ口"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "응, 갔어. 감기야.",
+            "pronunciation": "ウン カッソ カムギヤ",
+            "japanese": "うん、行った。風邪だって。",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "아이고... 푹 쉬어!",
+                "pronunciation": "アイゴ プク シュィオ",
+                "japanese": "あらら……ゆっくり休んでね！",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "아이고",
+                    "pronunciation": "アイゴ",
+                    "japanese": "あらら・まあ",
+                    "noteJa": "驚いたり心配したりするときの言葉"
+                  },
+                  {
+                    "text": "푹",
+                    "vocab": "vocab_328"
+                  },
+                  {
+                    "text": "쉬어",
+                    "vocab": "vocab_329",
+                    "noteJa": "쉬어요 のタメ口"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응, 약도 먹었어.",
+            "pronunciation": "ウン ヤクト モゴッソ",
+            "japanese": "うん、薬も飲んだ。",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "잘했어! 푹 쉬어!",
+                "pronunciation": "チャレッソ プク シュィオ",
+                "japanese": "えらい！ゆっくり休んでね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "잘했어",
+                    "pronunciation": "チャレッソ",
+                    "japanese": "えらい・よくやった",
+                    "noteJa": "잘（よく）＋했어（した。했어요 のタメ口）"
+                  },
+                  {
+                    "text": "푹",
+                    "vocab": "vocab_328"
+                  },
+                  {
+                    "text": "쉬어",
+                    "vocab": "vocab_329",
+                    "noteJa": "쉬어요 のタメ口"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "지금 문 앞에 유자차 두고 갈게!",
+        "pronunciation": "チグム ムン アペ ユジャチャ ドゥゴ ガルッケ",
+        "japanese": "今、ドアの前にゆず茶を置いていくね！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "지금",
+            "vocab": "vocab_086"
+          },
+          {
+            "text": "문 앞에",
+            "pronunciation": "ムン アペ",
+            "japanese": "ドアの前に",
+            "noteJa": "문（ドア）＋앞（前。第6章）＋에"
+          },
+          {
+            "text": "유자차",
+            "vocab": "vocab_054"
+          },
+          {
+            "text": "두고 갈게",
+            "pronunciation": "トゥゴ ガルッケ",
+            "japanese": "置いていくね",
+            "noteJa": "두다（置く）＋고（〜して。grammar_027）＋갈게（行くね。〜(으)ㄹ게요 のタメ口）"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "얼굴은 다음에 보자!",
+        "pronunciation": "オルグルン ダウメ ボジャ",
+        "japanese": "会うのは、また今度ね！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "얼굴은",
+            "pronunciation": "オルグルン",
+            "japanese": "顔は",
+            "noteJa": "얼굴（顔）＋은"
+          },
+          {
+            "text": "다음에",
+            "vocab": "vocab_246"
+          },
+          {
+            "text": "보자",
+            "pronunciation": "ポジャ",
+            "japanese": "会おう",
+            "noteJa": "보다（見る・会う）のタメ口の誘い"
+          }
+        ]
+      },
+      {
+        "type": "scene",
+        "call": null
+      },
+      {
+        "type": "sfx",
+        "id": "door_bell"
+      },
+      {
+        "type": "narration",
+        "textJa": "少しして、チャイムが鳴った。ドアを開けると、もうだれもいない。足もとに、紙袋がひとつ。中には、大きなゆず茶のびんと、白いマグカップが入っていた。"
+      },
+      {
+        "type": "narration",
+        "textJa": "お湯にゆず茶をとかして飲むと、甘くて、少しすっぱくて、体の中から温まった。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章。薬局のあと、家で寝ている → ハナのビデオ通話（タメ口）→ 문 앞에 유자차 두고 갈게（風邪がうつらないよう、顔を合わせずに置いていく）→ チャイム → ゆず茶のびんとマグ（家具 furniture_039 をもらう。event_058 の giftEvent）。두고 갈게 の 고 は grammar_027、갈게 は grammar_025 のタメ口／確認：ChatGPT（2026-12-20）"
+  },
+  {
+    "id": "story_044",
+    "chapter": 13,
+    "titleJa": "初雪",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "数日後。のどの痛みも熱も、すっかりよくなった。"
+      },
+      {
+        "type": "sfx",
+        "id": "call"
+      },
+      {
+        "type": "scene",
+        "call": "teacher"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "감기는 다 나았어요?",
+        "pronunciation": "カムギヌン ダ ナアッソヨ",
+        "japanese": "風邪はすっかり治りましたか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "감기는",
+            "vocab": "vocab_230",
+            "noteJa": "감기＋는"
+          },
+          {
+            "text": "다",
+            "pronunciation": "タ",
+            "japanese": "すっかり・全部"
+          },
+          {
+            "text": "나았어요",
+            "vocab": "vocab_334"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "네, 다 나았어요!",
+            "pronunciation": "ネ タ ナアッソヨ",
+            "japanese": "はい、すっかり治りました！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 다행이에요!",
+                "pronunciation": "ハハ タヘンイエヨ",
+                "japanese": "ははは、よかったです！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "다행이에요",
+                    "pronunciation": "タヘンイエヨ",
+                    "japanese": "よかったです",
+                    "noteJa": "다행（幸い）＋이에요。ほっとしたときの言い方"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네, 기침은 조금 하지만 괜찮아요.",
+            "pronunciation": "ネ キチムン ジョグム ハジマン ゲンチャナヨ",
+            "japanese": "はい、せきは少し出るけれど、大丈夫です。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "그래요? 그래도 무리하지 마세요.",
+                "pronunciation": "クレヨ クレド ムリハジ マセヨ",
+                "japanese": "そうですか。それでも、無理しないでくださいね。",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "그래요",
+                    "pronunciation": "クレヨ",
+                    "japanese": "そうですか",
+                    "noteJa": "相手の話を聞いて「そうですか」と返す言葉"
+                  },
+                  {
+                    "text": "그래도",
+                    "pronunciation": "クレド",
+                    "japanese": "それでも"
+                  },
+                  {
+                    "text": "무리하지 마세요",
+                    "pronunciation": "ムリハジ マセヨ",
+                    "japanese": "無理しないでください",
+                    "noteJa": "무리（無理）＋하지 마세요（〜しないでください。病院で聞いた 마시지 마세요 と同じ形）"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "병원에서 뭐라고 말했어요?",
+        "pronunciation": "ピョンウォネソ ムォラゴ マレッソヨ",
+        "japanese": "病院で、何と言いましたか？",
+        "glosses": [
+          {
+            "text": "병원에서",
+            "vocab": "vocab_318",
+            "noteJa": "병원＋에서"
+          },
+          {
+            "text": "뭐라고",
+            "pronunciation": "ムォラゴ",
+            "japanese": "何と"
+          },
+          {
+            "text": "말했어요",
+            "pronunciation": "マレッソヨ",
+            "japanese": "言いましたか",
+            "noteJa": "말하다（言う）の過去の形"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "감기에 걸려서 왔어요.",
+            "pronunciation": "カムギエ ゴルリョソ ワッソヨ",
+            "japanese": "風邪をひいたので来ました。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "좋아요! 완벽해요!",
+                "pronunciation": "チョアヨ ワンビョケヨ",
+                "japanese": "いいですね！完ぺきです！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  },
+                  {
+                    "text": "완벽해요",
+                    "pronunciation": "ワンビョケヨ",
+                    "japanese": "完ぺきです",
+                    "noteJa": "완벽（完璧）＋해요。［완벼캐요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "열이 나고 목도 아파요.",
+            "pronunciation": "ヨリ ナゴ モクト アパヨ",
+            "japanese": "熱が出て、のども痛いです。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "와, 잘했어요!",
+                "pronunciation": "ワ チャレッソヨ",
+                "japanese": "わあ、よくできました！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "잘했어요",
+                    "pronunciation": "チャレッソヨ",
+                    "japanese": "よくできました",
+                    "noteJa": "잘（よく）＋했어요（しました）"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「\"〜なので\" \"〜して\" \"〜けれど\"。今週の形で、言えることがぐっと増えましたね。……そういえば、ソウルは今週、雪が降るかもしれないそうですよ」"
+      },
+      {
+        "type": "narration",
+        "textJa": "窓の外を見ると、灰色の空から、白いものがひらひらと落ちてきた。"
+      },
+      {
+        "type": "narration",
+        "textJa": "「あ、先生、雪です！」……画面の向こうで、先生も「初雪ですね」と笑った。"
+      },
+      {
+        "type": "scene",
+        "call": null
+      },
+      {
+        "type": "narration",
+        "textJa": "通話を切った。床が冷たい。……韓国の家でよく使う温水マットがあれば、冬の夜も暖かいだろうな。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章の終わり。治ったか（나았어요。〜지만 でも答えられる）→ 病院で言った言葉のふり返り（grammar_026・027）→ 初雪（第14章「初雪とハナの誕生日」へのつなぎ）→ 家具の温水マット（furniture_040）へのつなぎ。무리하지 마세요 は -지 마세요 の練習。뭐라고 の -라고 は注釈だけ／確認：ChatGPT（2026-12-20）"
+  }
+]

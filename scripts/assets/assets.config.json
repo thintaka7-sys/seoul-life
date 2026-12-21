@@ -146,6 +146,15 @@
         "smile",
         "troubled"
       ]
+    },
+    {
+      "id": "doctor",
+      "sheet": "char_doctor_sheet",
+      "expressions": [
+        "normal",
+        "smile",
+        "troubled"
+      ]
     }
   ],
   "backgrounds": [
@@ -203,7 +212,9 @@
     { "id": "subway", "file": "bg_subway" },
     { "id": "downtown", "file": "bg_downtown" },
     { "id": "clothes_shop", "file": "bg_clothes_shop" },
-    { "id": "big_cafe", "file": "bg_big_cafe" }
+    { "id": "big_cafe", "file": "bg_big_cafe" },
+    { "id": "hospital", "file": "bg_hospital" },
+    { "id": "hospital_lobby", "file": "bg_hospital_lobby" }
   ],
   "cg": [
     { "id": "croffle", "file": "cg_croffle" },
@@ -360,7 +371,8 @@
     { "id": "position", "file": "fig_position" },
     { "id": "colors", "file": "fig_colors" },
     { "id": "clothes", "file": "fig_clothes" },
-    { "id": "opposites", "file": "fig_opposites" }
+    { "id": "opposites", "file": "fig_opposites" },
+    { "id": "symptoms", "file": "fig_symptoms" }
   ],
   "maps": [
     { "id": "town", "file": "map_town.png" },

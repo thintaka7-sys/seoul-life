@@ -177,17 +177,17 @@ async function bgmRequested(track, ms = 10000) {
 }
 
 /**
- * all-clear のレベル・コインで、カフェの黒板（furniture_038。第12章で足した。カタログでレベル・値段がいちばん高い家具）をカタログで買えるか。
+ * all-clear のレベル・コインで、温水マット（furniture_040。第13章で足した。カタログでレベル・値段がいちばん高い家具）をカタログで買えるか。
  * 買えなければ、レベル（経験値）とコインだけを足したデータを別に書く（ゲームの中に裏口は作らない。ファイルを作るのはこの e2e）。
  * 足す量は、まだ持っていないカタログの家具をすべて買えるだけ（いちばん高いレベルの経験値・値段の合計のコイン）
  */
 async function dumpFurnitureExtra(save) {
   const thresholds = readJson('game/balance.json').levels.thresholds
   const levelOf = (xp) => thresholds.filter((t) => xp >= t).length
-  const top = furniture.find((f) => f.id === 'furniture_038')
+  const top = furniture.find((f) => f.id === 'furniture_040')
   const level = levelOf(save.stats.xp)
   const canBuy = level >= top.level && save.stats.coins >= top.price
-  console.log(`all-clear：Lv.${level}（経験値 ${save.stats.xp}）・コイン ${save.stats.coins}。カフェの黒板（Lv.${top.level}・${top.price}コイン）を${canBuy ? '買える' : '買えない'}`)
+  console.log(`all-clear：Lv.${level}（経験値 ${save.stats.xp}）・コイン ${save.stats.coins}。温水マット（Lv.${top.level}・${top.price}コイン）を${canBuy ? '買える' : '買えない'}`)
   if (canBuy) return
   const catalog = furniture.filter((f) => f.price !== null && f.level !== null && save.home.owned[f.id] === undefined)
   const extra = structuredClone(save)

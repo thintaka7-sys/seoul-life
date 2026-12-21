@@ -24,9 +24,12 @@ const BRANCH_LABELS = { batchim: 'パッチムで分かれる', vowel: '母音�
 const BRANCH_ROW_WIDTH = { 2: 400, 3: 560, 4: 720 }
 const CHANGE_ROW_WIDTH = 640
 
+// --grammar grammar_027,… で、ほかの図だけの文法カードも足せる（写真を撮るため。区切り3）
+const extraArg = process.argv.indexOf('--grammar')
+const extraGrammar = new Set(extraArg >= 0 ? (process.argv[extraArg + 1] ?? '').split(',').filter((x) => x !== '') : [])
 // 新しい図か、札を重ねた絵の図を使っている文法カードと、それを習うイベントの段階
 const targets = grammars
-  .filter((g) => (g.figures ?? []).some((f) => NEW_TYPES.includes(f.type) || labeledImage(f)))
+  .filter((g) => extraGrammar.has(g.id) || (g.figures ?? []).some((f) => NEW_TYPES.includes(f.type) || labeledImage(f)))
   .flatMap((g) => {
     for (const e of events) {
       const step = e.steps.findIndex((s) => s.type === 'learn' && (s.grammar ?? []).includes(g.id))

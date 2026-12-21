@@ -1,0 +1,169 @@
+[
+  {
+    "id": "reading_011",
+    "chapter": 13,
+    "titleJa": "薬の袋",
+    "style": "notice",
+    "lines": [
+      {
+        "korean": "하루 3번",
+        "pronunciation": "ハル セボン",
+        "japanese": "1日3回",
+        "glosses": [
+          {
+            "text": "하루",
+            "vocab": "vocab_232"
+          },
+          {
+            "text": "3번",
+            "vocab": "vocab_161",
+            "noteJa": "3（세 と読む。固有数詞）＋번（〜回）"
+          }
+        ]
+      },
+      {
+        "korean": "아침, 점심, 저녁",
+        "pronunciation": "アチム チョムシム チョニョク",
+        "japanese": "朝・昼・晩",
+        "glosses": [
+          {
+            "text": "아침",
+            "vocab": "vocab_330"
+          },
+          {
+            "text": "점심",
+            "vocab": "vocab_331"
+          },
+          {
+            "text": "저녁",
+            "vocab": "vocab_332"
+          }
+        ]
+      },
+      {
+        "korean": "식후 30분",
+        "pronunciation": "シク サムシップン",
+        "japanese": "食後30分",
+        "glosses": [
+          {
+            "text": "식후",
+            "vocab": "vocab_234"
+          },
+          {
+            "text": "30분",
+            "vocab": "vocab_199",
+            "noteJa": "30（삼십 と読む。漢数詞）＋분（〜分）"
+          }
+        ]
+      },
+      {
+        "korean": "3일분",
+        "pronunciation": "サミルップン",
+        "japanese": "3日分",
+        "glosses": [
+          {
+            "text": "3일분",
+            "pronunciation": "サミルップン",
+            "japanese": "3日分",
+            "noteJa": "3일（3日。삼 일）＋분（〜分。量のこと）。［사밀뿐］"
+          }
+        ]
+      },
+      {
+        "korean": "이 약을 드시면 졸릴 수 있어요.",
+        "pronunciation": "イ ヤグル ドゥシミョン ジョルリル ス イッソヨ",
+        "japanese": "この薬を飲むと、眠くなることがあります。",
+        "glosses": [
+          {
+            "text": "이",
+            "vocab": "vocab_124"
+          },
+          {
+            "text": "약을",
+            "vocab": "vocab_228",
+            "noteJa": "약＋을"
+          },
+          {
+            "text": "드시면",
+            "pronunciation": "トゥシミョン",
+            "japanese": "お飲みになると",
+            "noteJa": "드시다（召し上がる）＋면（〜すると。第18章で習う）"
+          },
+          {
+            "text": "졸릴 수 있어요",
+            "vocab": "vocab_333",
+            "noteJa": "졸리다（眠い）＋ㄹ 수 있어요（〜することがある。第15章で習う）"
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "type": "choice",
+        "questionJa": "1日に何回飲む？",
+        "choices": [
+          {
+            "textJa": "3回",
+            "correct": true
+          },
+          {
+            "textJa": "2回",
+            "correct": false
+          },
+          {
+            "textJa": "1回",
+            "correct": false
+          }
+        ],
+        "explanationJa": "하루 3번（ハル セ ボン）は「1日3回」です。번 の前の数は、세（3つの）のように固有数詞で読みます。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "いつ飲む？",
+        "choices": [
+          {
+            "textJa": "食事のあと30分",
+            "correct": true
+          },
+          {
+            "textJa": "食事の前30分",
+            "correct": false
+          },
+          {
+            "textJa": "寝る前",
+            "correct": false
+          }
+        ],
+        "explanationJa": "식후 30분（シク サムシプ プン）は「食後30分」です。식후 は「食後」です（第9章）。"
+      },
+      {
+        "type": "find",
+        "findIn": "lines",
+        "questionJa": "「昼」はどれ？本文から探して押そう",
+        "answer": "점심",
+        "explanationJa": "점심（チョムシム）は「昼・昼ご飯」です。아침（朝）・점심（昼）・저녁（晩）の順に書いてあります。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "何日分の薬？",
+        "choices": [
+          {
+            "textJa": "3日分",
+            "correct": true
+          },
+          {
+            "textJa": "30日分",
+            "correct": false
+          },
+          {
+            "textJa": "1日分",
+            "correct": false
+          }
+        ],
+        "explanationJa": "3일분（サミルップン）は「3日分」です。病院で医師が言った 3일 동안 드세요（3日間お飲みください）と合っています。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章。薬局でもらった薬の袋に書いてある文字（style: notice）。韓国の薬の袋（약 봉투）には、1日の回数・朝昼晩・食後の時間・日数が書いてあることが多い（column_013）。数字の読み方（번 は固有数詞、분・일 は漢数詞）の確かめ／確認：ChatGPT（2026-12-20）"
+  }
+]

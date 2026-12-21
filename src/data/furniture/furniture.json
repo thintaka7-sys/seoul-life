@@ -471,5 +471,31 @@
     "vocab": "vocab_312",
     "reviewed": true,
     "notes": "教材側で作成（2026-12-19）。第12章で足す家具（開発者が選んだ：「カフェ風の黒板」）。韓国語の名前は vocab_312（칠판）。絵は fur_chalkboard・room_chalkboard（木の枠の小さな黒板に、チョークのコーヒーカップと葉っぱの飾り。文字はなし。左のカーテンの左の細い壁）。出るタイミング：event_054（先生の話のあと「カフェにあったような黒板を飾りたい」）を終えてから。値段は第11章の電気ストーブ（240）の少し上。レベルは同じ Lv.9（第12章までに届くレベルにするため）／確認：ChatGPT（2026-12-19）"
+  },
+  {
+    "id": "furniture_039",
+    "nameJa": "ゆず茶のびんとマグ",
+    "slot": "window",
+    "price": null,
+    "level": null,
+    "milestone": null,
+    "giftEvent": "event_058",
+    "image": "yuja_tea",
+    "vocab": "vocab_054",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章で足す家具（開発者が選んだ：「ゆず茶のびんとマグ」）。韓国語の名前は、第3章の 유자차（vocab_054）。絵は fur_yuja_tea・room_yuja_tea（小さな丸い木のサイドテーブルに、チェックの布をかぶせたゆず茶のびんと、白いマグ。窓のそば）。買わずにもらう家具：風邪で寝ているときに、ハナが玄関の前に置いていく（story_043）。event_058 を終えたときにもらう（giftEvent）／確認：ChatGPT（2026-12-20）"
+  },
+  {
+    "id": "furniture_040",
+    "nameJa": "温水マット",
+    "slot": "rug",
+    "price": 280,
+    "level": 9,
+    "milestone": null,
+    "afterEvent": "event_060",
+    "image": "onsu_mat",
+    "vocab": "vocab_336",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章で足す家具（開発者が選んだ：「温水マット」）。韓国語の名前は vocab_336（온수매트）。絵は fur_onsu_mat・room_onsu_mat（クリーム色のキルティングのマットと、お湯を温める小さな白い機械。ラグの所）。出るタイミング：event_060（初雪の日、「温水マットがあれば…」）を終えてから。値段はカフェの黒板（260）の少し上。レベルは同じ Lv.9（第13章までに届くレベルにするため）／確認：ChatGPT（2026-12-20）"
   }
 ]

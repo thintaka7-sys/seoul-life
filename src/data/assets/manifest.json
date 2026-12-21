@@ -169,6 +169,23 @@
         "width": 540,
         "height": 1200
       }
+    },
+    "doctor": {
+      "normal": {
+        "src": "assets/char/doctor/normal.webp?v=935bfc5ca5",
+        "width": 561,
+        "height": 1200
+      },
+      "smile": {
+        "src": "assets/char/doctor/smile.webp?v=1c014e079c",
+        "width": 561,
+        "height": 1200
+      },
+      "troubled": {
+        "src": "assets/char/doctor/troubled.webp?v=94dd12a392",
+        "width": 561,
+        "height": 1200
+      }
     }
   },
   "backgrounds": {
@@ -259,6 +276,16 @@
     },
     "big_cafe": {
       "src": "assets/bg/big_cafe.webp?v=8e1f51d32f",
+      "width": 1080,
+      "height": 1920
+    },
+    "hospital": {
+      "src": "assets/bg/hospital.webp?v=e5c4dedbfe",
+      "width": 1080,
+      "height": 1920
+    },
+    "hospital_lobby": {
+      "src": "assets/bg/hospital_lobby.webp?v=67bb9be165",
       "width": 1080,
       "height": 1920
     }
@@ -616,6 +643,11 @@
       "src": "assets/fig/opposites.webp?v=a501384823",
       "width": 720,
       "height": 405
+    },
+    "symptoms": {
+      "src": "assets/fig/symptoms.webp?v=1fd615bcc5",
+      "width": 720,
+      "height": 405
     }
   },
   "furniture": {
@@ -808,6 +840,16 @@
       "src": "assets/fur/chalkboard.webp?v=3d38a557a0",
       "width": 165,
       "height": 256
+    },
+    "yuja_tea": {
+      "src": "assets/fur/yuja_tea.webp?v=23ce45e0af",
+      "width": 182,
+      "height": 256
+    },
+    "onsu_mat": {
+      "src": "assets/fur/onsu_mat.webp?v=fcde328b7b",
+      "width": 256,
+      "height": 157
     }
   },
   "roomFurniture": {
@@ -1852,6 +1894,60 @@
         "height": 270
       },
       "glow": null
+    },
+    "yuja_tea": {
+      "box": {
+        "x": 70.8333,
+        "y": 46.5116,
+        "w": 16.6667,
+        "h": 16.2791
+      },
+      "itemBox": {
+        "x": 70.8984,
+        "y": 47.8198,
+        "w": 13.8672,
+        "h": 12.6453
+      },
+      "item": {
+        "src": "assets/room/yuja_tea.webp?v=945e864f65",
+        "width": 180,
+        "height": 315
+      },
+      "shadow": {
+        "src": "assets/room/yuja_tea_shadow.webp?v=c53b0d5db1",
+        "width": 180,
+        "height": 315
+      },
+      "glow": null
+    },
+    "onsu_mat": {
+      "box": {
+        "x": 8.3333,
+        "y": 58.1395,
+        "w": 91.6667,
+        "h": 27.907
+      },
+      "itemBox": {
+        "x": 8.7891,
+        "y": 59.375,
+        "w": 89.1276,
+        "h": 25.6541
+      },
+      "item": {
+        "src": "assets/room/onsu_mat.webp?v=699d461e9c",
+        "width": 990,
+        "height": 540
+      },
+      "shadow": {
+        "src": "assets/room/onsu_mat_shadow.webp?v=aa5091195b",
+        "width": 990,
+        "height": 540
+      },
+      "glow": {
+        "src": "assets/room/onsu_mat_glow.webp?v=e766346ba9",
+        "width": 990,
+        "height": 540
+      }
     }
   }
 }

@@ -1,0 +1,153 @@
+[
+  {
+    "id": "drill_015",
+    "titleJa": "体の具合",
+    "introJa": "具合が悪いときの言い方です。「〜が出ます」は 〜이／가 나요（열이 나요＝熱が出ます）、「〜が痛いです」は 〜이／가 아파요（第9章）。「〜なので」は 아파서 のように 서 を付けます（第13章の文法）。",
+    "questionCount": 10,
+    "items": [
+      {
+        "id": "dq_252",
+        "korean": "열이 나요",
+        "pronunciation": "ヨリ ナヨ",
+        "japanese": "熱が出ます",
+        "alternatives": [
+          "열이 있어요"
+        ]
+      },
+      {
+        "id": "dq_253",
+        "korean": "기침이 나요",
+        "pronunciation": "キチミ ナヨ",
+        "japanese": "せきが出ます",
+        "alternatives": [
+          "기침해요"
+        ]
+      },
+      {
+        "id": "dq_254",
+        "korean": "콧물이 나요",
+        "pronunciation": "コンムリ ナヨ",
+        "japanese": "鼻水が出ます"
+      },
+      {
+        "id": "dq_255",
+        "korean": "목이 아파요",
+        "pronunciation": "モギ アパヨ",
+        "japanese": "のどが痛いです"
+      },
+      {
+        "id": "dq_256",
+        "korean": "머리가 아파요",
+        "pronunciation": "モリガ アパヨ",
+        "japanese": "頭が痛いです"
+      },
+      {
+        "id": "dq_257",
+        "korean": "배가 아파요",
+        "pronunciation": "ペガ アパヨ",
+        "japanese": "おなかが痛いです"
+      },
+      {
+        "id": "dq_258",
+        "korean": "피곤해요",
+        "pronunciation": "ピゴネヨ",
+        "japanese": "疲れています"
+      },
+      {
+        "id": "dq_259",
+        "korean": "졸려요",
+        "pronunciation": "チョルリョヨ",
+        "japanese": "眠いです"
+      },
+      {
+        "id": "dq_260",
+        "korean": "감기에 걸렸어요",
+        "pronunciation": "カムギエ ゴルリョッソヨ",
+        "japanese": "風邪をひきました"
+      },
+      {
+        "id": "dq_261",
+        "korean": "다 나았어요",
+        "pronunciation": "タ ナアッソヨ",
+        "japanese": "すっかり治りました"
+      },
+      {
+        "id": "dq_262",
+        "korean": "아파서",
+        "pronunciation": "アパソ",
+        "japanese": "痛いので"
+      },
+      {
+        "id": "dq_263",
+        "korean": "피곤해서",
+        "pronunciation": "ピゴネソ",
+        "japanese": "疲れているので"
+      },
+      {
+        "id": "dq_264",
+        "korean": "추워서",
+        "pronunciation": "チュウォソ",
+        "japanese": "寒いので"
+      },
+      {
+        "id": "dq_265",
+        "korean": "걸려서",
+        "pronunciation": "コルリョソ",
+        "japanese": "（風邪を）ひいたので"
+      },
+      {
+        "id": "dq_266",
+        "korean": "열이 나고",
+        "pronunciation": "ヨリ ナゴ",
+        "japanese": "熱が出て"
+      },
+      {
+        "id": "dq_267",
+        "korean": "먹었지만",
+        "pronunciation": "モゴッチマン",
+        "japanese": "飲んだけれど"
+      }
+    ],
+    "figures": [
+      {
+        "type": "image",
+        "image": "symptoms",
+        "captionJa": "上の段：열이 나요（熱が出ます）・기침이 나요（せきが出ます）・콧물이 나요（鼻水が出ます）。下の段：목이 아파요（のどが痛いです）・머리가 아파요（頭が痛いです）・배가 아파요（おなかが痛いです）",
+        "labels": [
+          {
+            "x": 18.4,
+            "y": 45.5,
+            "textJa": "열"
+          },
+          {
+            "x": 50.0,
+            "y": 45.5,
+            "textJa": "기침"
+          },
+          {
+            "x": 81.6,
+            "y": 45.5,
+            "textJa": "콧물"
+          },
+          {
+            "x": 18.4,
+            "y": 91.5,
+            "textJa": "목"
+          },
+          {
+            "x": 50.0,
+            "y": 91.5,
+            "textJa": "머리"
+          },
+          {
+            "x": 81.6,
+            "y": 91.5,
+            "textJa": "배"
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-20）。第13章で足すテーマ（計画 5-0：症状の絵に札。体の絵は第9章の fig_body と同じ人物）。ほかの基本ドリルと同じく、初めから一覧に出る。図は fig_symptoms（3列×2段。マスの位置は 横 90〜898・940〜1747・1789〜2597、縦 84〜734・777〜1427 画素）。札は名詞だけ（열・기침・콧물・목・머리・배）にして、言い方は captionJa に書いた（幅375で札が重ならないよう短くした）。項目は、症状の言い方と、〜아서/어서・〜고・〜지만 の形／確認：ChatGPT（2026-12-20）"
+  }
+]
