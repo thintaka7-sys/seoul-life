@@ -2466,6 +2466,138 @@ Phase 4 で、部屋に家具を飾れるようにします（docs/PHASE4_HOME_P
 
 **大きさの合わせ方（2026-12-20）**：今回も Gemini は部屋の絵を 1472×2636 で返したので、第11・12章と同じ方法（content-drafts/phase8-ch13/_scripts/align_room.py → clean_room.py）で元の大きさに合わせ、家具と影のかたまりだけを残した。温水マットのホースと機械、ゆず茶のスプーンは消えずに残った（add_region.py は使わなかった）。`room_yuja_tea`・`room_onsu_mat` は、家具と影のまわり以外は `bg_home_room` とまったく同じ。
 
+### 4-15. 第14章の絵（2026-12-21）
+
+第14章「初雪とハナの誕生日」で使う絵です。教材担当が Chrome（Browser 2）で Gemini に頼んで作りました。新しい人物はいません。家具の絵は、この節の最後にあります。
+
+> 2026-12-21：Browser 2 の Gemini では、ふつうに頼むと画像ではなく「画像を作るための指示文」を返すことがあった。入力欄の左の「＋」→「画像を作成」を選んでから頼むと、画像を作ってくれる（縦横の比も、その下のボタンで選べる）。また、1回だけ、2つの答えを並べて「どちらが有用か」を聞かれた。画像のある方を選んだ（理由の欄は空のまま閉じた）。
+
+**雪の公園**（第14章／場面の背景／保存名：`bg_snow_park`）
+
+場面の背景 `snow_park`（新しく足す。第13章の `hospital_lobby` と同じく、イベントの `background` の段階で切り替える）。ふだんの公園の背景 `bg_park` を添付して、同じ構図のまま冬にしてもらいました。
+
+```
+Please edit this image. Keep exactly the same park, the same composition, camera angle, buildings and objects (pavilion, bench, exercise equipment, apartment buildings, trees, path). Change the season to a snowy winter day in Seoul: a soft layer of white snow covers the ground, the path edges, the pavilion roof, the bench, the exercise equipment and the tree branches. Trees are bare or snow-covered. Light snow is gently falling. Bright, soft overcast sky, calm and cozy mood. Same art style as the original (soft anime-style background illustration). No people, no animals, no text, no signs with letters. Keep the same vertical size and aspect ratio as the original image.
+```
+
+→ 1回目でよし（2026-12-21。Gemini は 1472×2636 で返したので、`bg_park` と同じ 1536×2752 に広げた）。あずまや・ベンチ・運動の器具・マンションの位置は `bg_park` と同じ。掲示板は無地で文字なし。雪の上に足あとが少しある。
+
+**図：天気**（第14章／保存名：`fig_weather`）
+
+基本ドリル「天気と予定」（drill_016）の図です。人物・マスの形・背景の色をそろえるため、第13章の `fig_symptoms` を添付しました。
+
+```
+Create a new picture in exactly the same style as this attached image: the same cream background, the same rounded panels with thin light-brown borders, the same clean line art and soft colors, and the SAME girl (same face, same short brown bob hair). Landscape 16:9. Layout: 2 columns x 2 rows = 4 panels of equal size, with the same margins as the attached image. Each panel shows the girl (from the waist up, centered) outdoors with a simple sky behind her, showing one kind of weather:
+Top-left: SNOW - snowflakes falling, she wears a warm winter coat, scarf and mittens, smiling and holding out a hand to catch snowflakes.
+Top-right: RAIN - rain falling, she holds an umbrella, wears a raincoat or jacket.
+Bottom-left: SUNNY - clear blue sky with a bright sun, she wears a light jacket and smiles happily.
+Bottom-right: CLOUDY - gray clouds covering the sky, no sun, she looks up at the sky with a slightly bored face, wearing a jacket.
+Keep the bottom part of each panel simple (plain or soft ground) so small labels can be placed there later. No text, no letters, no numbers anywhere.
+```
+
+→ 1回目は、画像ではなく指示文が返ってきた。同じチャットで「Please generate this image now (an actual image, not a text prompt).」と頼み、2回目でよし（2026-12-21。2688×1512。文字・数字なし）。服は、ピンクのTシャツではなく、天気に合わせた上着になった（顔と髪は同じ子）。
+
+- マスの位置（画素）：横 90〜1322・1365〜2597、縦 83〜735・777〜1428（茶色の細い枠の外側。縦は `fig_symptoms` と同じ）。
+- 札は各マスの下の方（横 26.3・73.7％、縦 45.5・91.5％）。札は短い名詞（上の段：눈・비、下の段：맑음・흐림。天気予報の書き方）。言い方（눈이 와요・맑아요 など）は drill_016 の captionJa に書いた。
+
+**お菓子の花束**（第14章 story_047／一枚絵／保存名：`cg_snack_bouquet`）
+
+スジンと一緒に作った、ハナへの誕生日プレゼント。主人公の目から見た構図で、手と服のそでの描き方をそろえるため、第4章の `cg_hana_snacks` を添付しました。人物は描かず、主人公の両手（白いニットのそで）だけです。
+
+```
+Generate an image (not a text prompt). Use exactly the same art style, colors and first-person point of view as this attached image: the viewer's own two hands with white knit sweater sleeves, seen from the front, in the same soft anime illustration style. Vertical, same size and aspect ratio as the attached image.
+Scene: indoors, in a cozy small Korean studio apartment on a winter evening, warm lamp light. The two hands are holding up a handmade "snack bouquet": small chocolate bars and colorful gummy jelly candy packets attached to sticks and arranged like a bouquet of flowers, with a few small fake flowers between them, wrapped in soft pink and cream wrapping paper and tied with a red satin ribbon bow. The packages have only simple shapes and colors, no letters or logos. In the softly blurred background: a low wooden table with scissors, tape, leftover wrapping paper and ribbon, and a window showing a dark blue evening sky with a little snow. No people other than the hands, no faces, no text, no letters, no numbers.
+```
+
+→ 1回目でよし（2026-12-21。1512×2688。お菓子の包装に文字・ロゴなし）。お菓子の部分は、画面の上から3分の2の中に収まっている（リボンの結び目が、ちょうど3分の2の線のあたり）。
+
+**第14章の家具（2026-12-21）**
+
+雪だるまの置物（場所3 窓のそば）・電球のガーランド（場所2 壁（右）。もらう家具）・小さなクリスマスツリー（場所5 床（右手前））の3点です（開発者が選んだ）。作り方は 4-5（`fur_〜`）と 4-5-2（`room_〜`）のとおり。`fur_〜` は家具用の新しいチャットで、`fur_flower_vase` を添付して「同じ絵柄・同じ線の太さ・同じ背景で」と添えて作りました。
+
+**雪だるまの置物**（第14章／場所3 窓のそば／保存名：`fur_snowman`）
+
+韓国語の名前は 눈사람（vocab_344）。窓のそばの家具は、小さなテーブルにのせた物が多い（花びん・スノードーム・ゆず茶・コーヒーミル）ので、見分けやすいよう、床にじかに置く置物にした。
+
+```
+画像を生成してください。添付した画像と、同じ絵柄・同じ線の太さ・同じ背景（無地のマゼンタ）にしてください（中身はまねしないでください）。
+（共通の絵柄指定）
+ゲームで部屋に飾る家具の絵。1つの家具だけを、画像の中央に大きく描く（画像の8〜9割を占める大きさ）。背景は無地のマゼンタ（#FF00FF）一色にして、床・壁・影・グラデーションは描かない。家具にはピンク・赤紫・紫を使わない。
+向き：正面から、少し上から見下ろす角度。
+床にじかに置く、冬の飾りの、雪だるまの置物（人のひざくらいの高さ）。つやのある白い陶器でできた、2段の雪だるま（下の段が大きな丸、上の段が小さな丸）。頭に、はっきりした赤と白のしまの毛糸の帽子（てっぺんに白いポンポン）、首に、はっきりした赤のマフラー（ピンクにしない）。目と、おなかの3つのボタンは黒い小さな丸、鼻はオレンジ色のにんじんの形、口は黒い点を並べた、にっこりした顔。両手は、細い茶色の木の枝。足もとに、低い丸い木の台。テーブルや台の上にはのせない。
+文字・数字・ロゴは描かない。縦長の画像（縦4：横3）。
+```
+
+→ 1回目は、画像ではなく指示文が返ってきた。「画像を作成」を選び、縦横の比を 3:4 にして、同じ指示文で頼み直して、よし（2026-12-21。1728×2304）。
+
+**小さなクリスマスツリー**（第14章／場所5 床（右手前）／保存名：`fur_christmas_tree`）
+
+韓国語の名前は 크리스마스트리（vocab_359）。雪だるまと同じチャットで作った。
+
+```
+とてもよいです。次の家具も、最初に添付した画像と、同じ絵柄・同じ線の太さ・同じ背景（無地のマゼンタ）で作ってください（中身はまねしないでください）。
+（共通の絵柄指定）
+ゲームで部屋に飾る家具の絵。1つの家具だけを、画像の中央に大きく描く（画像の8〜9割を占める大きさ）。背景は無地のマゼンタ（#FF00FF）一色にして、床・壁・影・グラデーションは描かない。家具にはピンク・赤紫・紫を使わない。
+向き：正面から、少し上から見下ろす角度。
+床にじかに置く、小さなクリスマスツリー（人の腰くらいの高さ）。濃い緑のもみの木の形のツリーを、編んだ明るい茶色のかごの鉢に入れてある。飾りは、はっきりした赤と金色の丸い玉、白いリボンを少し、小さな木の星。てっぺんに金色の星。小さな電球が所々に付いていて、あたたかい黄色の、ふちのはっきりした不透明な色で塗る（光のにじみ・光の輪・ぼかしは描かない）。プレゼントの箱は置かない。
+文字・数字・ロゴは描かない。縦長の画像（縦4：横3）。
+```
+
+→ 1回目は英語の指示文が返ってきた。「この内容で、実際に画像を生成してください」と頼み、2回目でよし（2026-12-21。1728×2304。電球のまわりの光のにじみは、ふちの細い線くらいで、マゼンタは残らない）。
+
+**電球のガーランド**（第14章／場所2 壁（右）／保存名：`fur_garland`）
+
+韓国語の名前は 꼬마전구（vocab_358。꼬마＝ちびっこ、전구＝電球）。場所2（右のカーテンの右の壁）は細いので、縦長の形にした。
+
+```
+添付した画像と、同じ絵柄・同じ線の太さ・同じ背景（無地のマゼンタ）にしてください（中身はまねしないでください）。
+（共通の絵柄指定）
+ゲームで部屋に飾る家具の絵。1つの家具だけを、画像の中央に大きく描く（画像の8〜9割を占める大きさ）。背景は無地のマゼンタ（#FF00FF）一色にして、床・壁・影・グラデーションは描かない。家具にはピンク・赤紫・紫を使わない。
+向き：壁に掛けた物を、正面から見た形。
+細長い壁に飾る、冬の「電球のガーランド」。こげ茶色の細いコードに、しずくの形の小さな電球が等間隔に並んでいる。コードは、上から下へ、左右に3回ゆるくたるませて（Wの字を縦に重ねたようなジグザグ）掛けてあり、全体で縦長の形になる。コードの上の端と、折り返しの所は、小さな木のクリップで留めてある。電球は、あたたかい黄色（はちみつ色）の、ふちのはっきりした不透明な色で塗る。光のにじみ・光の輪・ぼかしは描かない。コードの所々に、小さな緑の松の枝と、金色の小さな星の飾りを付ける。
+文字・数字・ロゴは描かない。縦長の画像（縦4：横3）。
+```
+
+→ 1回目は、電球のまわりに光のにじみ（背景が少し明るいマゼンタになった所。幅30画素ほど）が出た（背景を抜くと、ピンクのふちが残る）。同じチャットで「電球のまわりの光のにじみだけを消して、背景はすみずみまで同じマゼンタ一色に。ほかはまったく変えない」と頼み、2回目でよし（2026-12-21。1728×2304。にじみは、ふつうの線のふちくらいになった）。3回のたるみは、1本のジグザグではなく、3本に分かれた形になったが、そのまま採用した。
+
+**雪だるまの置物（部屋に描き込んだ絵）**（場所3／添付：`bg_home_room`・`fur_snowman`／保存名：`room_snowman`）
+
+```
+1枚目の部屋の絵に、2枚目の家具を1つだけ置いた絵にしてください。
+置く場所：右のカーテンのすそと冷蔵庫の間の床（窓のそば）。冷蔵庫に隠れる所は隠れてよい。
+大きさ：雪だるまの置物は、人のひざくらいの高さの小さなもの。帽子のポンポンの上の端は、右のカーテンを留めている帯よりだいぶ下。木の台は床にじかに置く。
+家具の形・色・模様は2枚目と同じにして、絵柄・線・色合い・光（窓から差す午後の暖かい光）・見下ろす角度は、1枚目の部屋に合わせて描き直してください。床に自然な影を付けてください。
+家具以外の部分（部屋・ほかの家具・光・色・構図）は、まったく変えないでください。画像の大きさと縦横の比も変えないでください。人物・文字・数字・ロゴは描かないでください。
+```
+
+→ 1回目でよし（2026-12-21。横 約72〜85％、縦 約48〜62％。ゆず茶・コーヒーミルとほぼ同じ所）。
+
+**電球のガーランド（部屋に描き込んだ絵）**（場所2／添付：`bg_home_room`・`fur_garland`／保存名：`room_garland`）
+
+```
+1枚目の部屋の絵に、2枚目の家具を1つだけ置いた絵にしてください。
+置く場所：右のカーテンの右の、細い壁の高い所に掛ける（カーテンと、右上の台所の棚の間の壁）。右の角の斜めの壁にかかってもよい。
+大きさ：小さめ。電球のガーランドは、この細い壁の幅に収まるように、2枚目より細長くして、3回のたるみを上から下へ重ねる。上の端はカーテンレールより少し下、下の端は、右のカーテンを留めている帯より上。カーテンと棚には重ねない。
+家具の形・色・模様は2枚目と同じにして、絵柄・線・色合い・光（窓から差す午後の暖かい光）は、1枚目の部屋に合わせて描き直してください。壁にはごくうすい影だけを付けてください。電球のまわりの光は、ごくうすくしてください。
+家具以外の部分（部屋・ほかの家具・光・色・構図）は、まったく変えないでください。画像の大きさと縦横の比も変えないでください。人物・文字・数字・ロゴは描かないでください。
+```
+
+→ 1回目は「テキストのAIなので対応できない」と返ってきた。「再試行」で2回目でよし（2026-12-21。横 約78〜95％、縦 約18〜38％）。
+
+**小さなクリスマスツリー（部屋に描き込んだ絵）**（場所5／添付：`bg_home_room`・`fur_christmas_tree`／保存名：`room_christmas_tree`）
+
+```
+1枚目の部屋の絵に、2枚目の家具を1つだけ置いた絵にしてください。
+置く場所：冷蔵庫と台所の手前の床（画面の右下の隅）に置く。
+大きさ：冷蔵庫の幅くらいまでの、小さめの大きさ。かごの鉢の底は、画面の下の端より少し上の床にじかに置き、てっぺんの星は、冷蔵庫の下の端より少し下までにする。画面の右の端で少し切れてもよい。
+家具の形・色・模様は2枚目と同じにして、絵柄・線・色合い・光（窓から差す午後の暖かい光）・見下ろす角度は、1枚目の部屋に合わせて描き直してください。床に自然な影を付けてください。電球のまわりの光は、ごくうすくしてください。
+家具以外の部分（部屋・ほかの家具・光・色・構図）は、まったく変えないでください。画像の大きさと縦横の比も変えないでください。人物・文字・数字・ロゴは描かないでください。
+```
+
+→ 1回目でよし（2026-12-21）。ただし、ツリーは場所5の表の範囲（縦 76〜100％）より上まで伸びた（横 約71〜100％、縦 約66〜100％。てっぺんの星が冷蔵庫の下の扉の前にかかる）。窓のそばの家具（縦 60％まで）とも、ほかの場所とも重ならず、部屋の中で自然に見えるので、そのまま採用した（Claude Code に、場所5の範囲をこの家具だけ広げるか、範囲の確かめで止めないように頼む）。
+
+**大きさの合わせ方（2026-12-21）**：今回も Gemini は部屋の絵を 1472×2636 で返したので、第11〜13章と同じ方法（content-drafts/phase8-ch14/_scripts/align_room.py → clean_room.py）で元の大きさに合わせ、家具と影のかたまりだけを残した。ガーランドは、細いコードが clean_room.py で消えたので、add_region.py でガーランドの範囲の差をそのまま足した。そのとき、位置合わせの1画素ほどのずれで、壁の縦の線（右のカーテンの右と、部屋の角）も差に入ったので、新しく作った fix_lines.py で取り除いた（元の絵を左右に少しずらすと合う画素は、ずれた線とみなして家具から外す）。`room_snowman`・`room_garland`・`room_christmas_tree` は、家具と影のまわり以外は `bg_home_room` とまったく同じ。
+
 ---
 
 ## 5. 保存と受け渡し
@@ -2602,6 +2734,15 @@ Phase 4 で、部屋に家具を飾れるようにします（docs/PHASE4_HOME_P
 | 家具：ゆず茶のびんとマグを部屋に描き込んだ絵（第13章） | `room_yuja_tea`（.jpg・.jpeg・.jpe のどれか） |
 | 家具：温水マット（第13章） | `fur_onsu_mat`（.jpg・.jpeg・.jpe のどれか） |
 | 家具：温水マットを部屋に描き込んだ絵（第13章） | `room_onsu_mat`（.jpg・.jpeg・.jpe のどれか） |
+| 背景：雪の公園（第14章。場面の背景 snow_park） | `bg_snow_park`（.jpg・.jpeg・.jpe のどれか） |
+| 図：天気（第14章） | `fig_weather`（.jpg・.jpeg・.jpe のどれか） |
+| おはなしの一枚絵：お菓子の花束（第14章） | `cg_snack_bouquet`（.jpg・.jpeg・.jpe のどれか） |
+| 家具：雪だるまの置物（第14章） | `fur_snowman`（.jpg・.jpeg・.jpe のどれか） |
+| 家具：雪だるまの置物を部屋に描き込んだ絵（第14章） | `room_snowman`（.jpg・.jpeg・.jpe のどれか） |
+| 家具：電球のガーランド（第14章） | `fur_garland`（.jpg・.jpeg・.jpe のどれか） |
+| 家具：電球のガーランドを部屋に描き込んだ絵（第14章） | `room_garland`（.jpg・.jpeg・.jpe のどれか） |
+| 家具：小さなクリスマスツリー（第14章） | `fur_christmas_tree`（.jpg・.jpeg・.jpe のどれか） |
+| 家具：小さなクリスマスツリーを部屋に描き込んだ絵（第14章） | `room_christmas_tree`（.jpg・.jpeg・.jpe のどれか） |
 - JPEG のまま受け取って加工できるようにする作業は、Claude Code に頼みます（`.jpg`・`.jpeg`・`.jpe`・`.png` のどれでも読めるようにする）。
 - 立ち絵を JPEG で作ると、緑の背景との境目が少しにじむことがあります。透明にした後の縁を、確認用の画像で確かめます。
 - 置き場所は、プロジェクトの `assets-inbox/` フォルダです。背景を透明にする処理、表情ごとの切り分け、縮小、軽い形式（WebP）への変換は、Claude Codeが行います。
