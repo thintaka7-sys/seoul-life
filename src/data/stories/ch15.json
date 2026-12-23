@@ -1,0 +1,729 @@
+[
+  {
+    "id": "story_049",
+    "chapter": 15,
+    "titleJa": "新しい年",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "1月1日の朝。窓の外は、きりっと冷たく晴れている。スマホには、新年のあいさつのメッセージが、いくつも届いていた。"
+      },
+      {
+        "type": "sfx",
+        "id": "call"
+      },
+      {
+        "type": "scene",
+        "call": "teacher"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "새해 복 많이 받으세요!",
+        "pronunciation": "セヘ ボン マニ バドゥセヨ",
+        "japanese": "新年おめでとうございます！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "새해 복 많이 받으세요",
+            "pronunciation": "セヘ ボン マニ バドゥセヨ",
+            "japanese": "新年おめでとうございます",
+            "noteJa": "新年のあいさつ。そのままの意味は「新年、福をたくさん受け取ってください」。このあと覚える"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "선생님도 새해 복 많이 받으세요!",
+            "pronunciation": "ソンセンニムド セヘ ボン マニ バドゥセヨ",
+            "japanese": "先生も、新年おめでとうございます！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "고마워요! 올해도 잘 부탁해요.",
+                "pronunciation": "コマウォヨ オレド ジャル ブタケヨ",
+                "japanese": "ありがとうございます！今年もよろしくお願いします。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "고마워요",
+                    "vocab": "vocab_335"
+                  },
+                  {
+                    "text": "올해도",
+                    "pronunciation": "オレド",
+                    "japanese": "今年も",
+                    "noteJa": "올해（今年）＋도。このあと覚える"
+                  },
+                  {
+                    "text": "잘 부탁해요",
+                    "pronunciation": "チャル ブタケヨ",
+                    "japanese": "よろしくお願いします",
+                    "noteJa": "잘（よく）＋부탁해요（お願いします）。［잘 부타캐요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "감사합니다!",
+            "pronunciation": "カムサハムニダ",
+            "japanese": "ありがとうございます！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 올해도 잘 부탁해요!",
+                "pronunciation": "ハハ オレド ジャル ブタケヨ",
+                "japanese": "ははは、今年もよろしくお願いしますね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "올해도",
+                    "pronunciation": "オレド",
+                    "japanese": "今年も",
+                    "noteJa": "올해（今年）＋도。このあと覚える"
+                  },
+                  {
+                    "text": "잘 부탁해요",
+                    "pronunciation": "チャル ブタケヨ",
+                    "japanese": "よろしくお願いします",
+                    "noteJa": "잘（よく）＋부탁해요（お願いします）。［잘 부타캐요］"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「新年のあいさつには、\"先生も\" と、同じあいさつを返すのがいいですよ。韓国では、陽暦の1月1日も祝いますが、いちばん大きなお正月は、旧暦のお正月、ソルラルです。今年のソルラルは2月で、連休になります」"
+      },
+      {
+        "type": "narration",
+        "textJa": "「さて、今日は \"〜できます\" の言い方です。たとえば、去年と今年をくらべると……」"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "작년에는 한국어를 못 했어요. 올해는 한국어로 주문할 수 있어요!",
+        "pronunciation": "チャンニョネヌン ハングゴルル モッ ヘッソヨ オレヌン ハングゴロ ジュムナル ッス イッソヨ",
+        "japanese": "去年は、韓国語ができませんでした。今年は、韓国語で注文できます！",
+        "glosses": [
+          {
+            "text": "작년에는",
+            "pronunciation": "チャンニョネヌン",
+            "japanese": "去年は",
+            "noteJa": "작년（去年）＋에는。このあと覚える"
+          },
+          {
+            "text": "한국어를",
+            "vocab": "vocab_047",
+            "noteJa": "한국어＋를"
+          },
+          {
+            "text": "못 했어요",
+            "pronunciation": "モッ ヘッソヨ",
+            "japanese": "できませんでした",
+            "noteJa": "못（〜できない。第9章）＋했어요。［모태써요］"
+          },
+          {
+            "text": "올해는",
+            "pronunciation": "オレヌン",
+            "japanese": "今年は",
+            "noteJa": "올해（今年）＋는。このあと覚える"
+          },
+          {
+            "text": "한국어로",
+            "vocab": "vocab_047",
+            "noteJa": "한국어＋로（〜で）"
+          },
+          {
+            "text": "주문할 수 있어요",
+            "vocab": "vocab_302",
+            "noteJa": "주문（注文）＋하다＋ㄹ 수 있어요（〜できます）。このあと覚える"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「\"〜できます\" は、\"〜ル ッス イッソヨ\"。\"〜できません\" は、\"〜ル ッス オプソヨ\" です。……ところで、\"今年\" は オレ と言いますが、\"俺\" じゃありませんよ。……なんてね」先生は、自分で言って、自分で笑った。"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "올해는 뭘 하고 싶어요?",
+        "pronunciation": "オレヌン ムォル ハゴ シポヨ",
+        "japanese": "今年は、何がしたいですか？",
+        "glosses": [
+          {
+            "text": "올해는",
+            "pronunciation": "オレヌン",
+            "japanese": "今年は",
+            "noteJa": "올해（今年）＋는。このあと覚える"
+          },
+          {
+            "text": "뭘",
+            "pronunciation": "ムォル",
+            "japanese": "何を",
+            "noteJa": "뭐를 が縮んだ形"
+          },
+          {
+            "text": "하고 싶어요",
+            "pronunciation": "ハゴ シポヨ",
+            "japanese": "したいですか",
+            "noteJa": "하다＋고 싶어요（〜したいです）"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "한국 여행을 하고 싶어요!",
+            "pronunciation": "ハングク ヨヘンウル ハゴ シポヨ",
+            "japanese": "韓国を旅行したいです！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "좋아요! 설날 연휴에 여행할 수 있어요.",
+                "pronunciation": "チョアヨ ソルラル ヨニュエ ヨヘンハル ッス イッソヨ",
+                "japanese": "いいですね！ソルラルの連休に、旅行できますよ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  },
+                  {
+                    "text": "설날",
+                    "pronunciation": "ソルラル",
+                    "japanese": "旧正月・お正月",
+                    "noteJa": "このあと覚える"
+                  },
+                  {
+                    "text": "연휴에",
+                    "pronunciation": "ヨニュエ",
+                    "japanese": "連休に",
+                    "noteJa": "연휴（連休）＋에。このあと覚える"
+                  },
+                  {
+                    "text": "여행할 수 있어요",
+                    "vocab": "vocab_121",
+                    "noteJa": "여행（旅行）＋하다＋ㄹ 수 있어요（〜できます）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "한국어를 더 잘하고 싶어요!",
+            "pronunciation": "ハングゴルル ド ジャラゴ シポヨ",
+            "japanese": "韓国語が、もっと上手になりたいです！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "좋아요! 같이 열심히 해요.",
+                "pronunciation": "チョアヨ カチ ヨルッシミ ヘヨ",
+                "japanese": "いいですね！一緒にがんばりましょう。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  },
+                  {
+                    "text": "같이",
+                    "vocab": "vocab_112"
+                  },
+                  {
+                    "text": "열심히",
+                    "pronunciation": "ヨルッシミ",
+                    "japanese": "一生けんめい",
+                    "noteJa": "［열씨미］"
+                  },
+                  {
+                    "text": "해요",
+                    "pronunciation": "ヘヨ",
+                    "japanese": "しましょう"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "scene",
+        "call": null
+      },
+      {
+        "type": "sfx",
+        "id": "phone_message"
+      },
+      {
+        "type": "sign",
+        "korean": "새해 복 많이 받아! 내일 지훈 씨 카페에서 만날 수 있어?",
+        "pronunciation": "セヘ ボン マニ バダ ネイル ジフン ッシ カペエソ マンナル ッス イッソ",
+        "japanese": "あけましておめでとう！明日、ジフンさんのカフェで会える？",
+        "glosses": [
+          {
+            "text": "새해 복 많이 받아",
+            "pronunciation": "セヘ ボン マニ バダ",
+            "japanese": "あけましておめでとう",
+            "noteJa": "새해 복 많이 받으세요 のタメ口"
+          },
+          {
+            "text": "내일",
+            "vocab": "vocab_194"
+          },
+          {
+            "text": "지훈 씨",
+            "pronunciation": "チフン ッシ",
+            "japanese": "ジフンさん"
+          },
+          {
+            "text": "카페에서",
+            "vocab": "vocab_023",
+            "noteJa": "카페＋에서"
+          },
+          {
+            "text": "만날 수 있어",
+            "vocab": "vocab_195",
+            "noteJa": "만나다（会う）＋ㄹ 수 있어?（会える？〜(으)ㄹ 수 있어요 のタメ口。このあと覚える）"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "ハナからだ。「もちろん！」と返した。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-23）。第15章のはじめ。1月1日、先生とビデオ通話：새해 복 많이 받으세요 → 선생님도 새해 복 많이 받으세요（同じあいさつを返す）→ 설날（旧正月）の話（ナレーション）→ 작년에는 못 했어요／올해는 주문할 수 있어요（grammar_030 はこのおはなしのあとで覚えるので注釈だけ）→ 先生の親父ギャグ：올해（オレ）は「俺」ではない → ハナのメッセージ（만날 수 있어?）／確認：ChatGPT（2026-12-23）"
+  },
+  {
+    "id": "story_050",
+    "chapter": 15,
+    "titleJa": "ソウル駅",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "seoul_station"
+      },
+      {
+        "type": "narration",
+        "textJa": "次の日。地下鉄を乗りついで、ソウル駅に来た。天井の高い、大きな駅だ。大きなかばんを引いた人たちが、あちこちを行き来している。"
+      },
+      {
+        "type": "narration",
+        "textJa": "電光掲示板には、行き先と出発の時刻が、ずらりと並んでいる。切符売り場の窓口に向かった。"
+      },
+      {
+        "type": "scene",
+        "character": "station_staff"
+      },
+      {
+        "type": "narration",
+        "textJa": "窓口の前にいたのは、ティール色の制服を着た駅員さんだった。胸の名札には「キム・ドンヒョン」。腕時計をちらりと見てから、にこっと笑った。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-23）。第15章。ソウル駅（seoul_station。新しい場面の背景）に着いて、切符売り場へ。駅員（station_staff。김동현）が初めて出る。このあと会話 station_004・station_005／確認：ChatGPT（2026-12-23）"
+  },
+  {
+    "id": "story_051",
+    "chapter": 15,
+    "titleJa": "先生とふり返り",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "出発の前の夜。スジンさんにもらったオレンジ色のスーツケースに、服をつめた。おばあさんへのおみやげの、果物の箱も用意した。"
+      },
+      {
+        "type": "sfx",
+        "id": "call"
+      },
+      {
+        "type": "scene",
+        "call": "teacher"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "내일 부산에 가요? 몇 시에 출발해요?",
+        "pronunciation": "ネイル ブサネ ガヨ ミョッ シエ チュルバレヨ",
+        "japanese": "明日、釜山に行くんですか？何時に出発しますか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "내일",
+            "vocab": "vocab_194"
+          },
+          {
+            "text": "부산에",
+            "pronunciation": "プサネ",
+            "japanese": "釜山に",
+            "noteJa": "부산（釜山）＋에"
+          },
+          {
+            "text": "가요",
+            "pronunciation": "カヨ",
+            "japanese": "行きますか"
+          },
+          {
+            "text": "몇 시에",
+            "vocab": "vocab_203",
+            "noteJa": "몇（何）＋시（〜時）＋에"
+          },
+          {
+            "text": "출발해요",
+            "vocab": "vocab_376",
+            "noteJa": "출발＋해요。［출바래요］"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "아침 일곱 시에 출발해요.",
+            "pronunciation": "アチム イルゴプ シエ チュルバレヨ",
+            "japanese": "朝7時に出発します。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "와, 일찍 일어나야 해요!",
+                "pronunciation": "ワ イルッチク イロナヤ ヘヨ",
+                "japanese": "わあ、早く起きなきゃいけませんね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "일찍",
+                    "vocab": "vocab_378"
+                  },
+                  {
+                    "text": "일어나야 해요",
+                    "pronunciation": "イロナヤ ヘヨ",
+                    "japanese": "起きなければなりません",
+                    "noteJa": "일어나다（起きる）＋아야 해요（grammar_031）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "일곱 시 기차예요.",
+            "pronunciation": "イルゴプ シ ギチャエヨ",
+            "japanese": "7時の列車です。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "와, 일찍 일어나야 해요!",
+                "pronunciation": "ワ イルッチク イロナヤ ヘヨ",
+                "japanese": "わあ、早く起きなきゃいけませんね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "일찍",
+                    "vocab": "vocab_378"
+                  },
+                  {
+                    "text": "일어나야 해요",
+                    "pronunciation": "イロナヤ ヘヨ",
+                    "japanese": "起きなければなりません",
+                    "noteJa": "일어나다（起きる）＋아야 해요（grammar_031）"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "부산에서 뭐 할 수 있어요?",
+        "pronunciation": "プサネソ ムォ ハル ッス イッソヨ",
+        "japanese": "釜山では、何ができますか？",
+        "glosses": [
+          {
+            "text": "부산에서",
+            "pronunciation": "プサネソ",
+            "japanese": "釜山で",
+            "noteJa": "부산（釜山）＋에서（〜で）"
+          },
+          {
+            "text": "뭐",
+            "vocab": "vocab_041"
+          },
+          {
+            "text": "할 수 있어요",
+            "pronunciation": "ハル ッス イッソヨ",
+            "japanese": "できますか",
+            "noteJa": "grammar_030"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "할머니한테 한국어로 인사할 수 있어요!",
+            "pronunciation": "ハルモニハンテ ハングゴロ インサハル ッス イッソヨ",
+            "japanese": "おばあさんに、韓国語であいさつできます！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "와, 할머니가 정말 좋아하실 거예요!",
+                "pronunciation": "ワ ハルモニガ ジョンマル ジョアハシル ッコエヨ",
+                "japanese": "わあ、おばあさん、きっととても喜びますよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "할머니가",
+                    "vocab": "vocab_366",
+                    "noteJa": "할머니＋가"
+                  },
+                  {
+                    "text": "정말",
+                    "vocab": "vocab_243"
+                  },
+                  {
+                    "text": "좋아하실 거예요",
+                    "vocab": "vocab_181",
+                    "noteJa": "좋아하다＋시（尊敬）＋ㄹ 거예요（〜でしょう）。尊敬の 시 は第16章で習う"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "부산 음식을 먹을 수 있어요!",
+            "pronunciation": "プサン ウムシグル モグル ッス イッソヨ",
+            "japanese": "釜山の料理が食べられます！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "좋아요! 부산 음식은 정말 맛있어요.",
+                "pronunciation": "チョアヨ プサン ウムシグン ジョンマル マシッソヨ",
+                "japanese": "いいですね！釜山の料理は、本当においしいですよ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  },
+                  {
+                    "text": "부산",
+                    "pronunciation": "プサン",
+                    "japanese": "釜山"
+                  },
+                  {
+                    "text": "음식은",
+                    "vocab": "vocab_167",
+                    "noteJa": "음식＋은"
+                  },
+                  {
+                    "text": "정말",
+                    "vocab": "vocab_243"
+                  },
+                  {
+                    "text": "맛있어요",
+                    "vocab": "vocab_063"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「あ、それから……おばあさんと話すときは、ていねいな言葉を使いましょう。韓国語には、目上の人のすることを言う、特別な言い方もあるんですよ。それは、次の授業で」"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "조심히 다녀오세요!",
+        "pronunciation": "チョシミ ダニョオセヨ",
+        "japanese": "気をつけて、行ってらっしゃい！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "조심히",
+            "pronunciation": "チョシミ",
+            "japanese": "気をつけて"
+          },
+          {
+            "text": "다녀오세요",
+            "pronunciation": "タニョオセヨ",
+            "japanese": "行ってらっしゃい",
+            "noteJa": "다녀오다（行ってくる）＋세요"
+          }
+        ]
+      },
+      {
+        "type": "scene",
+        "call": null
+      },
+      {
+        "type": "narration",
+        "textJa": "通話を切って、目覚まし時計を5時半に合わせた。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-23）。第15章。出発の前の夜（スジンにもらったスーツケース・おばあさんへのおみやげの果物）。先生とふり返り：몇 시에 출발해요? → 일찍 일어나야 해요（grammar_031）→ 부산에서 뭐 할 수 있어요?（grammar_030）→ 할머니 には ていねいな言葉で（第16章の尊敬の形へのつなぎ）。ChatGPT は「選択肢が2つとも正解になる」と指摘したが、おはなしの選択は正解・不正解のない「選択」なので、2つとも自然な答えのままにした／確認：ChatGPT（2026-12-23）"
+  },
+  {
+    "id": "story_052",
+    "chapter": 15,
+    "titleJa": "出発の朝",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "seoul_station"
+      },
+      {
+        "type": "narration",
+        "textJa": "2月6日、連休の初日の朝。まだ空がうす暗いうちに、ソウル駅に着いた。駅の中は、大きな荷物やおみやげの箱を持った人で、いっぱいだ。"
+      },
+      {
+        "type": "scene",
+        "character": "friend"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "안녕! 일찍 왔네!",
+        "pronunciation": "アンニョン イルッチク ワンネ",
+        "japanese": "おはよう！早く来たね！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "안녕",
+            "pronunciation": "アンニョン",
+            "japanese": "やあ・おはよう",
+            "noteJa": "タメ口のあいさつ"
+          },
+          {
+            "text": "일찍",
+            "vocab": "vocab_378"
+          },
+          {
+            "text": "왔네",
+            "vocab": "vocab_340",
+            "noteJa": "오다（来る）の過去の形＋네（〜ね）。［완네］"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "응! 기차는 일곱 시야!",
+            "pronunciation": "ウン キチャヌン イルゴプ シヤ",
+            "japanese": "うん！列車は7時だよ！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "맞아! 빨리 타는 곳에 가자!",
+                "pronunciation": "マジャ ッパルリ タヌン ゴセ ガジャ",
+                "japanese": "そうだね！早くホームに行こう！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "맞아",
+                    "pronunciation": "マジャ",
+                    "japanese": "そうだね",
+                    "noteJa": "맞다（合っている）のタメ口"
+                  },
+                  {
+                    "text": "빨리",
+                    "pronunciation": "ッパルリ",
+                    "japanese": "早く・急いで"
+                  },
+                  {
+                    "text": "타는 곳에",
+                    "vocab": "vocab_212",
+                    "noteJa": "타다（乗る）＋는 곳（〜する所）＋에。「乗る所」＝ホーム"
+                  },
+                  {
+                    "text": "가자",
+                    "pronunciation": "カジャ",
+                    "japanese": "行こう",
+                    "noteJa": "가다＋자（〜しよう）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응! 표 여기 있어!",
+            "pronunciation": "ウン ピョ ヨギ イッソ",
+            "japanese": "うん！切符、ここにあるよ！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "고마워! 그럼 타는 곳에 가자!",
+                "pronunciation": "コマウォ クロム タヌン ゴセ ガジャ",
+                "japanese": "ありがとう！じゃあ、ホームに行こう！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "고마워",
+                    "vocab": "vocab_132"
+                  },
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "타는 곳에",
+                    "vocab": "vocab_212",
+                    "noteJa": "타다（乗る）＋는 곳（〜する所）＋에。「乗る所」＝ホーム"
+                  },
+                  {
+                    "text": "가자",
+                    "pronunciation": "カジャ",
+                    "japanese": "行こう",
+                    "noteJa": "가다＋자（〜しよう）"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "改札はない。切符を持ったまま、エスカレーターでホームへ下りる。白い列車が、静かに待っていた。"
+      },
+      {
+        "type": "scene",
+        "background": "ktx"
+      },
+      {
+        "type": "narration",
+        "textJa": "5号車の、となり同士の席。窓ぎわは、ハナにゆずった。7時ちょうど、列車はすべるように動き出した。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-23）。第15章の最後のはじめ。2月6日（2027年の설날の連休の初日）の朝、ソウル駅でハナと会う（일찍 왔네）→ ホームへ（KTX の駅には改札がない。コラム column_015 と同じ）→ KTX の車内（ktx。新しい場面の背景）。このあと会話 station_006／確認：ChatGPT（2026-12-23）"
+  }
+]

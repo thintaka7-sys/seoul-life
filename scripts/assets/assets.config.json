@@ -155,6 +155,15 @@
         "smile",
         "troubled"
       ]
+    },
+    {
+      "id": "station_staff",
+      "sheet": "char_station_staff_sheet",
+      "expressions": [
+        "normal",
+        "smile",
+        "troubled"
+      ]
     }
   ],
   "backgrounds": [
@@ -215,7 +224,9 @@
     { "id": "big_cafe", "file": "bg_big_cafe" },
     { "id": "hospital", "file": "bg_hospital" },
     { "id": "hospital_lobby", "file": "bg_hospital_lobby" },
-    { "id": "snow_park", "file": "bg_snow_park" }
+    { "id": "snow_park", "file": "bg_snow_park" },
+    { "id": "seoul_station", "file": "bg_seoul_station" },
+    { "id": "ktx", "file": "bg_ktx" }
   ],
   "cg": [
     { "id": "croffle", "file": "cg_croffle" },

@@ -531,7 +531,7 @@ export type EventStep =
 export const EVENT_STEP_TYPES = ['message', 'learn', 'conversation', 'column', 'dictionary', 'dayEnd', 'background', 'story', 'reading', 'order', 'listening', 'chapterEnd', 'hangulIntro', 'book'] as const
 
 /** 施設のほかに使える、場面の背景のID（画像は docs/ART_GUIDE.md の手順で作る。画像がなければ施設の背景のまま） */
-export const SCENE_BACKGROUNDS = ['entrance', 'airport', 'taxi', 'street', 'home_moving', 'subway', 'downtown', 'clothes_shop', 'hospital_lobby', 'snow_park'] as const
+export const SCENE_BACKGROUNDS = ['entrance', 'airport', 'taxi', 'street', 'home_moving', 'subway', 'downtown', 'clothes_shop', 'hospital_lobby', 'snow_park', 'seoul_station', 'ktx'] as const
 
 /** イベント：どの施設で、何を、どの順に行うか */
 export interface GameEvent {

@@ -1,0 +1,262 @@
+[
+  {
+    "id": "event_067",
+    "chapter": 15,
+    "location": "home",
+    "requires": [
+      "event_066"
+    ],
+    "objectiveJa": "先生と、新年のあいさつをしよう",
+    "actionJa": "授業を受ける",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "新しい年が明けました。第15章のはじまりです。"
+      },
+      {
+        "type": "story",
+        "id": "story_049"
+      },
+      {
+        "type": "message",
+        "textJa": "新年のあいさつと、「〜できる」の言い方を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_360",
+          "vocab_361",
+          "vocab_362",
+          "vocab_363",
+          "vocab_364"
+        ],
+        "grammar": [
+          "grammar_030"
+        ]
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "ハナと、ジフンさんのカフェで会いましょう。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-23）。第15章のはじめ。1月1日、先生とビデオ通話（おはなし）→ 新年のあいさつ・설날 の言葉と 〜(으)ㄹ 수 있어요（grammar_030）→ 聞き取り → カフェへ"
+  },
+  {
+    "id": "event_068",
+    "chapter": 15,
+    "location": "cafe",
+    "requires": [
+      "event_067"
+    ],
+    "objectiveJa": "カフェで、ハナの話を聞こう",
+    "actionJa": "ハナと話す",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "ジフンさんのカフェで、ハナと会いました。「〜しなければ」と「〜から〜まで」の言い方を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_365",
+          "vocab_366",
+          "vocab_367",
+          "vocab_368",
+          "vocab_369",
+          "vocab_370",
+          "vocab_371"
+        ],
+        "grammar": [
+          "grammar_031"
+        ]
+      },
+      {
+        "type": "conversation",
+        "id": "cafe_018"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "お正月の連休に、ハナと釜山へ行くことになりました。ソウル駅へ、切符を買いに行きましょう。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-23）。第15章。〜아야/어야 해요（grammar_031）と 부터・까지 → ハナと会話（cafe_018。설날 연휴에 부산에 같이 갈래? → 갈 수 있어 → 6일부터 9일까지 → 미리 사야 해 → 표 사러 갈게）→ 聞き取り"
+  },
+  {
+    "id": "event_069",
+    "chapter": 15,
+    "location": "station",
+    "requires": [
+      "event_068"
+    ],
+    "objectiveJa": "ソウル駅で、KTX の切符を買おう",
+    "actionJa": "切符を買う",
+    "steps": [
+      {
+        "type": "story",
+        "id": "story_050"
+      },
+      {
+        "type": "background",
+        "id": "seoul_station"
+      },
+      {
+        "type": "message",
+        "textJa": "切符を頼む言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_372",
+          "vocab_373",
+          "vocab_374",
+          "vocab_375"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "station_004"
+      },
+      {
+        "type": "message",
+        "textJa": "次は、出発の時間です。時間の言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_376",
+          "vocab_377",
+          "vocab_378"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "station_005"
+      },
+      {
+        "type": "message",
+        "textJa": "帰りは、9日の午後3時の列車にしました。席は、ハナととなり同士です。買った切符（行きの、自分の分）を見てみましょう。"
+      },
+      {
+        "type": "reading",
+        "id": "reading_013"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "ハナの分と合わせて、往復の切符を4枚買いました。駅の売店には、列車の模型も売っていました。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-23）。第15章。ソウル駅へ（おはなし）→ 背景 seoul_station（新しい場面の背景。2つの会話の間も、ソウル駅のまま）→ 切符の言葉 → 駅員と会話（station_004。行き先・片道／往復・枚数）→ 時間の言葉 → 駅員と会話（station_005。出発の時間・売り切れ・カード）→ 切符を読む（reading_013）→ 聞き取り。終えると、家具の列車の模型（furniture_044）が出る（afterEvent）"
+  },
+  {
+    "id": "event_070",
+    "chapter": 15,
+    "location": "home",
+    "requires": [
+      "event_069"
+    ],
+    "objectiveJa": "スジンさんに、旅行の話をしよう",
+    "actionJa": "スジンさんと話す",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "家に帰ると、となりのスジンさんに会いました。旅行の準備の言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_379",
+          "vocab_380"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "home_012"
+      },
+      {
+        "type": "message",
+        "textJa": "スジンさんから、オレンジ色のスーツケースをもらいました。部屋の右手前に置けます。次の日、市場で、おばあさんへのおみやげに、果物の箱を買いました。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-23）。第15章。スジンと会話（home_012。부산에 갈 거예요 → 가방을 사야 해요 → 캐리어를 줄게요 → 과일은 시장에서 살 수 있어요?）→ 家具のスーツケース（furniture_045 をもらう。giftEvent）"
+  },
+  {
+    "id": "event_071",
+    "chapter": 15,
+    "location": "home",
+    "requires": [
+      "event_070"
+    ],
+    "objectiveJa": "出発の前の夜、先生とふり返ろう",
+    "actionJa": "授業を受ける",
+    "steps": [
+      {
+        "type": "column",
+        "id": "column_015"
+      },
+      {
+        "type": "story",
+        "id": "story_051"
+      },
+      {
+        "type": "message",
+        "textJa": "あしたの朝は、いよいよ出発です。ソウル駅へ行きましょう。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-23）。第15章。コラム（KTX に乗ろう）→ 出発の前の夜、先生とふり返り（일찍 일어나야 해요・할 수 있어요）"
+  },
+  {
+    "id": "event_072",
+    "chapter": 15,
+    "location": "station",
+    "requires": [
+      "event_071"
+    ],
+    "objectiveJa": "KTX に乗って、釜山へ出発しよう",
+    "actionJa": "KTX に乗る",
+    "steps": [
+      {
+        "type": "story",
+        "id": "story_052"
+      },
+      {
+        "type": "background",
+        "id": "ktx"
+      },
+      {
+        "type": "message",
+        "textJa": "釜山の言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_381"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "station_006"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "chapterEnd",
+        "textJa": "第15章「ソウル駅でKTXの切符」、クリアです！行き先・時間・片道／往復を伝えて、切符を買えるようになりました。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-23）。第15章の終わり。出発の朝、ソウル駅でハナと（おはなし）→ 背景 ktx（新しい場面の背景）→ 海の言葉 → KTX の車内でハナと会話（station_006。몇 시간 걸려? → 바다를 볼 수 있어? → 할머니へのあいさつの練習）→ 聞き取り"
+  }
+]

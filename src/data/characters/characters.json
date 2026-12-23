@@ -140,5 +140,16 @@
   {
     "id": "receptionist",
     "roleJa": "病院の受付"
+  },
+  {
+    "id": "station_staff",
+    "roleJa": "ソウル駅の駅員",
+    "name": {
+      "korean": "김동현",
+      "pronunciation": "キムドンヒョン",
+      "reviewed": true
+    },
+    "profileJa": "30代半ば。ソウル駅の切符売り場の駅員。ていねいで、ゆっくりはっきり話してくれる。時間にきっちりしていて、よく腕時計を見る。大の鉄道好きで、休みの日は列車の写真をとりに行く。",
+    "themeColor": "#2E6F7E"
   }
 ]

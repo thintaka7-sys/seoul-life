@@ -186,6 +186,23 @@
         "width": 561,
         "height": 1200
       }
+    },
+    "station_staff": {
+      "normal": {
+        "src": "assets/char/station_staff/normal.webp?v=4595a50300",
+        "width": 596,
+        "height": 1200
+      },
+      "smile": {
+        "src": "assets/char/station_staff/smile.webp?v=6e9a57a121",
+        "width": 596,
+        "height": 1200
+      },
+      "troubled": {
+        "src": "assets/char/station_staff/troubled.webp?v=ff5801462a",
+        "width": 596,
+        "height": 1200
+      }
     }
   },
   "backgrounds": {
@@ -293,6 +310,16 @@
       "src": "assets/bg/snow_park.webp?v=c18b5c12ea",
       "width": 1080,
       "height": 1935
+    },
+    "seoul_station": {
+      "src": "assets/bg/seoul_station.webp?v=a118fefab6",
+      "width": 1080,
+      "height": 1920
+    },
+    "ktx": {
+      "src": "assets/bg/ktx.webp?v=801b58b97a",
+      "width": 1080,
+      "height": 1920
     }
   },
   "maps": {
@@ -879,6 +906,16 @@
     "christmas_tree": {
       "src": "assets/fur/christmas_tree.webp?v=da29cdea27",
       "width": 149,
+      "height": 256
+    },
+    "train_model": {
+      "src": "assets/fur/train_model.webp?v=e765492360",
+      "width": 256,
+      "height": 63
+    },
+    "suitcase": {
+      "src": "assets/fur/suitcase.webp?v=826a9a05de",
+      "width": 134,
       "height": 256
     }
   },
@@ -2053,6 +2090,60 @@
         "height": 675
       },
       "glow": null
+    },
+    "train_model": {
+      "box": {
+        "x": 0,
+        "y": 76.7442,
+        "w": 50,
+        "h": 11.6279
+      },
+      "itemBox": {
+        "x": 3.776,
+        "y": 78.0523,
+        "w": 42.2526,
+        "h": 6.7951
+      },
+      "item": {
+        "src": "assets/room/train_model.webp?v=020352c3c1",
+        "width": 540,
+        "height": 225
+      },
+      "shadow": {
+        "src": "assets/room/train_model_shadow.webp?v=0eac1ca079",
+        "width": 540,
+        "height": 225
+      },
+      "glow": null
+    },
+    "suitcase": {
+      "box": {
+        "x": 70.8333,
+        "y": 72.093,
+        "w": 29.1667,
+        "h": 27.907
+      },
+      "itemBox": {
+        "x": 74.7396,
+        "y": 74.0916,
+        "w": 25.2604,
+        "h": 25.9084
+      },
+      "item": {
+        "src": "assets/room/suitcase.webp?v=938900d792",
+        "width": 315,
+        "height": 540
+      },
+      "shadow": {
+        "src": "assets/room/suitcase_shadow.webp?v=4147329162",
+        "width": 315,
+        "height": 540
+      },
+      "glow": {
+        "src": "assets/room/suitcase_glow.webp?v=141f4d483b",
+        "width": 315,
+        "height": 540
+      }
     }
   }
 }

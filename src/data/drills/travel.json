@@ -1,0 +1,126 @@
+[
+  {
+    "id": "drill_017",
+    "titleJa": "できる・しなければ・から〜まで",
+    "introJa": "できること（갈 수 있어요）、しなければならないこと（가야 해요）、「〜から〜まで」の言い方です（第15章の文法）。時間の「〜から」は 부터、場所の「〜から」は 에서、「〜まで」は 까지 です。切符は 장（〜枚）で数えます。",
+    "questionCount": 10,
+    "items": [
+      {
+        "id": "dq_284",
+        "korean": "갈 수 있어요",
+        "pronunciation": "カル ッス イッソヨ",
+        "japanese": "行けます"
+      },
+      {
+        "id": "dq_285",
+        "korean": "갈 수 없어요",
+        "pronunciation": "カル ッス オプソヨ",
+        "japanese": "行けません"
+      },
+      {
+        "id": "dq_286",
+        "korean": "먹을 수 있어요",
+        "pronunciation": "モグル ッス イッソヨ",
+        "japanese": "食べられます"
+      },
+      {
+        "id": "dq_287",
+        "korean": "만들 수 있어요",
+        "pronunciation": "マンドゥル ッス イッソヨ",
+        "japanese": "作れます"
+      },
+      {
+        "id": "dq_288",
+        "korean": "한국어를 할 수 있어요",
+        "pronunciation": "ハングゴルル ハル ッス イッソヨ",
+        "japanese": "韓国語ができます"
+      },
+      {
+        "id": "dq_289",
+        "korean": "카드로 계산할 수 있어요",
+        "pronunciation": "カドゥロ ゲサナル ッス イッソヨ",
+        "japanese": "カードで払えます"
+      },
+      {
+        "id": "dq_290",
+        "korean": "가야 해요",
+        "pronunciation": "カヤ ヘヨ",
+        "japanese": "行かなければなりません",
+        "alternatives": [
+          "가야 돼요"
+        ]
+      },
+      {
+        "id": "dq_291",
+        "korean": "먹어야 해요",
+        "pronunciation": "モゴヤ ヘヨ",
+        "japanese": "食べなければなりません",
+        "alternatives": [
+          "먹어야 돼요"
+        ]
+      },
+      {
+        "id": "dq_292",
+        "korean": "공부해야 해요",
+        "pronunciation": "コンブヘヤ ヘヨ",
+        "japanese": "勉強しなければなりません",
+        "alternatives": [
+          "공부해야 돼요"
+        ]
+      },
+      {
+        "id": "dq_293",
+        "korean": "표를 미리 사야 해요",
+        "pronunciation": "ピョルル ミリ サヤ ヘヨ",
+        "japanese": "切符を前もって買わなければなりません",
+        "alternatives": [
+          "표를 미리 사야 돼요"
+        ]
+      },
+      {
+        "id": "dq_294",
+        "korean": "일찍 와야 해요",
+        "pronunciation": "イルッチク ワヤ ヘヨ",
+        "japanese": "早く来なければなりません",
+        "alternatives": [
+          "일찍 와야 돼요"
+        ]
+      },
+      {
+        "id": "dq_295",
+        "korean": "서울에서 부산까지",
+        "pronunciation": "ソウレソ ブサンッカジ",
+        "japanese": "ソウルから釜山まで"
+      },
+      {
+        "id": "dq_296",
+        "korean": "아홉 시부터 여섯 시까지",
+        "pronunciation": "アホプ シブト ヨソッ シッカジ",
+        "japanese": "9時から6時まで",
+        "alternatives": [
+          "9시부터 6시까지"
+        ]
+      },
+      {
+        "id": "dq_297",
+        "korean": "편도로 주세요",
+        "pronunciation": "ピョンドロ ジュセヨ",
+        "japanese": "片道でお願いします"
+      },
+      {
+        "id": "dq_298",
+        "korean": "왕복으로 주세요",
+        "pronunciation": "ワンボグロ ジュセヨ",
+        "japanese": "往復でお願いします"
+      },
+      {
+        "id": "dq_299",
+        "korean": "두 장 주세요",
+        "pronunciation": "トゥ ジャン ジュセヨ",
+        "japanese": "2枚ください"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-23）。第15章で足すテーマ。ほかの基本ドリルと同じく、初めから一覧に出る。図はなし（計画 5-0 に第15章の図はない）。項目は、〜(으)ㄹ 수 있어요/없어요・〜아야/어야 해요（話し言葉の 돼요 も正解にした）・부터／까지／에서・切符の頼み方／確認：ChatGPT（2026-12-23）"
+  }
+]

@@ -1,0 +1,234 @@
+[
+  {
+    "id": "reading_013",
+    "chapter": 15,
+    "titleJa": "KTX の切符",
+    "style": "notice",
+    "lines": [
+      {
+        "korean": "승차권",
+        "pronunciation": "スンチャックォン",
+        "japanese": "乗車券",
+        "glosses": [
+          {
+            "text": "승차권",
+            "pronunciation": "スンチャックォン",
+            "japanese": "乗車券",
+            "noteJa": "切符の正式な言い方。ふだんは 표（切符）と言う。［승차꿘］"
+          }
+        ]
+      },
+      {
+        "korean": "서울에서 부산까지",
+        "pronunciation": "ソウレソ ブサンッカジ",
+        "japanese": "ソウルから釜山まで",
+        "glosses": [
+          {
+            "text": "서울에서",
+            "pronunciation": "ソウレソ",
+            "japanese": "ソウルから",
+            "noteJa": "서울（ソウル）＋에서。場所の「〜から」は 에서"
+          },
+          {
+            "text": "부산까지",
+            "vocab": "vocab_368",
+            "noteJa": "부산（釜山）＋까지（〜まで）"
+          }
+        ]
+      },
+      {
+        "korean": "2월 6일 토요일",
+        "pronunciation": "イウォル ユギル トヨイル",
+        "japanese": "2月6日 土曜日",
+        "glosses": [
+          {
+            "text": "2월",
+            "pronunciation": "イウォル",
+            "japanese": "2月"
+          },
+          {
+            "text": "6일",
+            "pronunciation": "ユギル",
+            "japanese": "6日",
+            "noteJa": "［유길］"
+          },
+          {
+            "text": "토요일",
+            "pronunciation": "トヨイル",
+            "japanese": "土曜日"
+          }
+        ]
+      },
+      {
+        "korean": "출발 오전 7시",
+        "pronunciation": "チュルバル オジョン イルゴプシ",
+        "japanese": "出発　午前7時",
+        "glosses": [
+          {
+            "text": "출발",
+            "vocab": "vocab_376"
+          },
+          {
+            "text": "오전",
+            "vocab": "vocab_201"
+          },
+          {
+            "text": "7시",
+            "pronunciation": "イルゴプシ",
+            "japanese": "7時",
+            "noteJa": "일곱 시 と読む"
+          }
+        ]
+      },
+      {
+        "korean": "도착 오전 9시 30분",
+        "pronunciation": "トチャク オジョン アホプシ サムシップン",
+        "japanese": "到着　午前9時30分",
+        "glosses": [
+          {
+            "text": "도착",
+            "vocab": "vocab_377"
+          },
+          {
+            "text": "오전",
+            "vocab": "vocab_201"
+          },
+          {
+            "text": "9시",
+            "pronunciation": "アホプシ",
+            "japanese": "9時",
+            "noteJa": "아홉 시 と読む"
+          },
+          {
+            "text": "30분",
+            "pronunciation": "サムシップン",
+            "japanese": "30分",
+            "noteJa": "삼십 분 と読む。［삼십뿐］"
+          }
+        ]
+      },
+      {
+        "korean": "자리 5호차 12번",
+        "pronunciation": "チャリ オホチャ シビボン",
+        "japanese": "席　5号車12番",
+        "glosses": [
+          {
+            "text": "자리",
+            "vocab": "vocab_292"
+          },
+          {
+            "text": "5호차",
+            "pronunciation": "オホチャ",
+            "japanese": "5号車",
+            "noteJa": "호차（〜号車）。列車の何両目か"
+          },
+          {
+            "text": "12번",
+            "vocab": "vocab_161",
+            "noteJa": "12（십이）＋번（〜番）。席の番号"
+          }
+        ]
+      },
+      {
+        "korean": "출발 10분 전까지 타는 곳에 오세요.",
+        "pronunciation": "チュルバル シップン ジョンッカジ タヌン ゴセ オセヨ",
+        "japanese": "出発の10分前までに、乗り場にお越しください。",
+        "glosses": [
+          {
+            "text": "출발",
+            "vocab": "vocab_376"
+          },
+          {
+            "text": "10분",
+            "pronunciation": "シップン",
+            "japanese": "10分",
+            "noteJa": "십 분 と読む。［십뿐］"
+          },
+          {
+            "text": "전까지",
+            "vocab": "vocab_368",
+            "noteJa": "전（前）＋까지（〜まで）"
+          },
+          {
+            "text": "타는 곳에",
+            "vocab": "vocab_212",
+            "noteJa": "타다（乗る）＋는 곳（〜する所）＋에。「乗る所」＝ホーム"
+          },
+          {
+            "text": "오세요",
+            "vocab": "vocab_340",
+            "noteJa": "오다（来る）＋세요（〜してください）"
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "type": "choice",
+        "questionJa": "列車は、何時に出発する？",
+        "choices": [
+          {
+            "textJa": "午前7時",
+            "correct": true
+          },
+          {
+            "textJa": "午前9時",
+            "correct": false
+          },
+          {
+            "textJa": "午前9時30分",
+            "correct": false
+          }
+        ],
+        "explanationJa": "출발 오전 7시（チュルバル オジョン イルゴプシ）は「出発：午前7時」です。오전 9시 30분 は、도착（到着）の時間です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "何号車に乗る？",
+        "choices": [
+          {
+            "textJa": "5号車",
+            "correct": true
+          },
+          {
+            "textJa": "12号車",
+            "correct": false
+          },
+          {
+            "textJa": "10号車",
+            "correct": false
+          }
+        ],
+        "explanationJa": "5호차（オホチャ）は「5号車」です。12번 は、席の番号です。"
+      },
+      {
+        "type": "find",
+        "findIn": "lines",
+        "questionJa": "「到着」はどれ？本文から探して押そう",
+        "answer": "도착",
+        "explanationJa": "도착（トチャク）は「到着」です。출발（チュルバル）は「出発」です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "乗り場には、いつまでに行く？",
+        "choices": [
+          {
+            "textJa": "出発の10分前まで",
+            "correct": true
+          },
+          {
+            "textJa": "出発の30分前まで",
+            "correct": false
+          },
+          {
+            "textJa": "出発の時間ちょうど",
+            "correct": false
+          }
+        ],
+        "explanationJa": "출발 10분 전까지（出発の10分前まで）、타는 곳（乗る所＝乗り場・ホーム）に来てください、と書いてあります。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-23）。第15章。駅の窓口で買った KTX の切符（行きの、主人公の分。ハナの分は 13번。style: notice）。승차권・호차 は単語にせず、注釈で出す。時刻は切符らしく数字で書いた（7시＝일곱 시、9시＝아홉 시）。運賃は書かない（2026年9月の KTX と SRT の統合で変わったばかりで、また変わるかもしれない）。席の番号は、実際の切符では 12A のように英字が付くが、ローマ字を避けて 12번 にした／確認：ChatGPT（2026-12-23）"
+  }
+]

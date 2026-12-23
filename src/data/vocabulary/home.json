@@ -532,5 +532,19 @@
     "exampleJapanese": "クリスマスツリーを飾ります。",
     "reviewed": true,
     "notes": "教材側で作成（2026-12-21）。第14章の家具の名前（furniture_043 小さなクリスマスツリー）。英語の Christmas tree から。韓国でも、クリスマス（12月25日）は祝日／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "vocab_382",
+    "korean": "캐리어",
+    "pronunciation": "ケリオ",
+    "japanese": "スーツケース",
+    "partOfSpeech": "noun",
+    "genre": "transport",
+    "level": 1,
+    "example": "캐리어가 커요.",
+    "examplePronunciation": "ケリオガ コヨ",
+    "exampleJapanese": "スーツケースが大きいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-23）。第15章の家具の名前（furniture_045 スーツケース）。英語の carrier から。韓国では、車輪の付いた旅行かばん（スーツケース）を、ふつう 캐리어 と言う。여행 가방（旅行かばん）とも言う／確認：ChatGPT（2026-12-23）"
   }
 ]

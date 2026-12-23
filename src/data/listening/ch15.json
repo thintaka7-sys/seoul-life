@@ -1,0 +1,86 @@
+[
+  {
+    "id": "listen_064",
+    "afterEvent": "event_067",
+    "korean": "올해는 한국어로 주문할 수 있어요.",
+    "pronunciation": "オレヌン ハングゴロ ジュムナル ッス イッソヨ",
+    "japanese": "今年は、韓国語で注文できます。",
+    "distractors": [
+      {
+        "korean": "작년에는 한국어로 주문할 수 없었어요.",
+        "pronunciation": "チャンニョネヌン ハングゴロ ジュムナル ッス オプソッソヨ",
+        "japanese": "去年は、韓国語で注文できませんでした。"
+      },
+      {
+        "korean": "올해는 한국어로 주문해야 해요.",
+        "pronunciation": "オレヌン ハングゴロ ジュムネヤ ヘヨ",
+        "japanese": "今年は、韓国語で注文しなければなりません。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-23）。第15章。올해 と 작년、할 수 있어요（できる）と 해야 해요（しなければ）の聞き分け／確認：ChatGPT（2026-12-23）"
+  },
+  {
+    "id": "listen_065",
+    "afterEvent": "event_068",
+    "korean": "연휴는 6일부터 9일까지야.",
+    "pronunciation": "ヨニュヌン ユギルブト グイルッカジヤ",
+    "japanese": "連休は、6日から9日までだよ。",
+    "distractors": [
+      {
+        "korean": "연휴는 6일까지야.",
+        "pronunciation": "ヨニュヌン ユギルッカジヤ",
+        "japanese": "連休は、6日までだよ。"
+      },
+      {
+        "korean": "연휴는 9일부터야.",
+        "pronunciation": "ヨニュヌン グイルブトヤ",
+        "japanese": "連休は、9日からだよ。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-23）。第15章。부터（〜から）と 까지（〜まで）、6일 と 9일 の聞き分け／確認：ChatGPT（2026-12-23）"
+  },
+  {
+    "id": "listen_066",
+    "afterEvent": "event_069",
+    "korean": "부산까지 왕복으로 두 장 주세요.",
+    "pronunciation": "プサンッカジ ワンボグロ ドゥ ジャン ジュセヨ",
+    "japanese": "釜山まで、往復で2枚ください。",
+    "distractors": [
+      {
+        "korean": "부산까지 편도로 두 장 주세요.",
+        "pronunciation": "プサンッカジ ピョンドロ ドゥ ジャン ジュセヨ",
+        "japanese": "釜山まで、片道で2枚ください。"
+      },
+      {
+        "korean": "부산까지 왕복으로 세 장 주세요.",
+        "pronunciation": "プサンッカジ ワンボグロ セ ジャン ジュセヨ",
+        "japanese": "釜山まで、往復で3枚ください。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-23）。第15章。왕복 と 편도、두 장 と 세 장 の聞き分け／確認：ChatGPT（2026-12-23）"
+  },
+  {
+    "id": "listen_067",
+    "afterEvent": "event_072",
+    "korean": "부산에서 바다를 볼 수 있어.",
+    "pronunciation": "プサネソ バダルル ボル ッス イッソ",
+    "japanese": "釜山で、海が見られるよ。",
+    "distractors": [
+      {
+        "korean": "부산에서 바다를 봐야 해.",
+        "pronunciation": "プサネソ バダルル ブァヤ ヘ",
+        "japanese": "釜山で、海を見なきゃ。"
+      },
+      {
+        "korean": "부산에서 바다를 봤어.",
+        "pronunciation": "プサネソ バダルル ブァッソ",
+        "japanese": "釜山で、海を見たよ。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-23）。第15章。볼 수 있어（できる）・봐야 해（しなければ）・봤어（過去）の聞き分け／確認：ChatGPT（2026-12-23）"
+  }
+]

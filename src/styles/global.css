@@ -3418,11 +3418,13 @@ h2.step-heading {
   border-radius: 8px;
   background: var(--branch-tint);
 }
+/* 道の形（ㄹ 수 있어요 など、空白を含む形）は途中で折らない。入りきらなければ形ごと次の行に回す（区切り5） */
 .branch__form {
   font-family: var(--font-ko);
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--color-primary);
+  white-space: nowrap;
 }
 .branch__examples {
   display: grid;

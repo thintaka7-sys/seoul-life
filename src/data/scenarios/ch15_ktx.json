@@ -1,0 +1,2389 @@
+[
+  {
+    "id": "cafe_018",
+    "chapter": 15,
+    "location": "cafe",
+    "character": "friend",
+    "turns": [
+      {
+        "task": "一緒に行けると、タメ口で答えよう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "설날 연휴에 부산에 같이 갈래? 부산은 내 고향이야!",
+            "pronunciation": "ソルラル ヨニュエ ブサネ ガチ ガルレ プサヌン ネ ゴヒャンイヤ",
+            "japanese": "お正月の連休に、一緒に釜山に行かない？釜山は私のふるさとなの！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "설날",
+                "vocab": "vocab_363"
+              },
+              {
+                "text": "연휴에",
+                "vocab": "vocab_364",
+                "noteJa": "연휴＋에"
+              },
+              {
+                "text": "부산에",
+                "pronunciation": "プサネ",
+                "japanese": "釜山に",
+                "noteJa": "부산（釜山）＋에"
+              },
+              {
+                "text": "같이",
+                "vocab": "vocab_112"
+              },
+              {
+                "text": "갈래",
+                "pronunciation": "カルレ",
+                "japanese": "行かない？",
+                "noteJa": "가다（行く）＋ㄹ래?（〜する？と、相手の気持ちを聞く言い方。タメ口）"
+              },
+              {
+                "text": "부산은",
+                "pronunciation": "プサヌン",
+                "japanese": "釜山は"
+              },
+              {
+                "text": "내",
+                "pronunciation": "ネ",
+                "japanese": "私の",
+                "noteJa": "나（私。タメ口）＋의 が縮んだ形"
+              },
+              {
+                "text": "고향이야",
+                "vocab": "vocab_365",
+                "noteJa": "고향＋이야（이에요 のタメ口）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "정말? 응, 갈 수 있어!",
+            "pronunciation": "チョンマル ウン カル ッス イッソ",
+            "japanese": "本当？うん、行ける！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "와, 신난다! 할머니도 좋아하실 거야!",
+                "pronunciation": "ワ シンナンダ ハルモニド ジョアハシル ッコヤ",
+                "japanese": "わあ、やった！おばあちゃんも喜ぶよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "신난다",
+                    "pronunciation": "シンナンダ",
+                    "japanese": "やった！",
+                    "noteJa": "신나다（わくわくする）。うれしいときに言う"
+                  },
+                  {
+                    "text": "할머니도",
+                    "vocab": "vocab_366",
+                    "noteJa": "할머니＋도（〜も）"
+                  },
+                  {
+                    "text": "좋아하실 거야",
+                    "vocab": "vocab_181",
+                    "noteJa": "좋아하다＋시（尊敬）＋ㄹ 거야（〜だろう）。おばあさんのことなので、尊敬の 시 が入る（第16章で習う）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "정말? 응, 갈 수 없어!",
+            "pronunciation": "チョンマル ウン カル ッス オプソ",
+            "japanese": "本当？うん、行けない！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "응? 하하, 갈 수 있어, 맞지?",
+                "pronunciation": "ウン ハハ カル ッス イッソ マッチ",
+                "japanese": "え？ははは、「行ける」でしょ？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "갈 수 있어",
+                    "pronunciation": "カル ッス イッソ",
+                    "japanese": "行ける",
+                    "noteJa": "가다＋ㄹ 수 있어（grammar_030 のタメ口）。行けないは 갈 수 없어"
+                  },
+                  {
+                    "text": "맞지",
+                    "pronunciation": "マッチ",
+                    "japanese": "でしょ？",
+                    "noteJa": "맞다（合っている）＋지?（〜でしょ？と確かめる言い方）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "정말? 응, 가야 해!",
+            "pronunciation": "チョンマル ウン カヤ ヘ",
+            "japanese": "本当？うん、行かなきゃ！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 가야 해? 갈 수 있어?",
+                "pronunciation": "ハハ カヤ ヘ カル ッス イッソ",
+                "japanese": "ははは、行かなきゃ？行けるの？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "가야 해",
+                    "pronunciation": "カヤ ヘ",
+                    "japanese": "行かなきゃ",
+                    "noteJa": "가다＋야 해（〜しなきゃ。grammar_031 のタメ口）"
+                  },
+                  {
+                    "text": "갈 수 있어",
+                    "pronunciation": "カル ッス イッソ",
+                    "japanese": "行ける？",
+                    "noteJa": "가다＋ㄹ 수 있어（grammar_030 のタメ口）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "本当？うん、行ける！（タメ口で）",
+          "answers": [
+            "정말? 응, 갈 수 있어!",
+            "응, 갈 수 있어!",
+            "갈 수 있어!",
+            "진짜? 응, 갈 수 있어!",
+            "정말? 갈 수 있어!"
+          ]
+        }
+      },
+      {
+        "task": "連休がいつからいつまでか聞こう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "이번 연휴는 길어!",
+            "pronunciation": "イボン ヨニュヌン ギロ",
+            "japanese": "今度の連休は長いの！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "이번",
+                "vocab": "vocab_343"
+              },
+              {
+                "text": "연휴는",
+                "vocab": "vocab_364",
+                "noteJa": "연휴＋는"
+              },
+              {
+                "text": "길어",
+                "pronunciation": "キロ",
+                "japanese": "長い",
+                "noteJa": "길다（長い）のタメ口"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "연휴는 언제부터 언제까지야?",
+            "pronunciation": "ヨニュヌン オンジェブト オンジェッカジヤ",
+            "japanese": "連休は、いつからいつまで？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "6일부터 9일까지야!",
+                "pronunciation": "ユギルブト グイルッカジヤ",
+                "japanese": "6日から9日までだよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "6일부터",
+                    "vocab": "vocab_367",
+                    "noteJa": "6일（6日）＋부터（〜から）。［유길부터］"
+                  },
+                  {
+                    "text": "9일까지야",
+                    "vocab": "vocab_368",
+                    "noteJa": "9일（9日）＋까지（〜まで）＋야"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "연휴는 언제까지부터야?",
+            "pronunciation": "ヨニュヌン オンジェッカジブトヤ",
+            "japanese": "（連休は、いつからいつまで？のつもり）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 언제부터 언제까지? 6일부터 9일까지야!",
+                "pronunciation": "ハハ オンジェブト オンジェッカジ ユギルブト グイルッカジヤ",
+                "japanese": "ははは、いつからいつまで？6日から9日までだよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "언제부터",
+                    "vocab": "vocab_367",
+                    "noteJa": "언제（いつ）＋부터（〜から）。「〜から」が先、「〜まで」があと"
+                  },
+                  {
+                    "text": "언제까지",
+                    "vocab": "vocab_368",
+                    "noteJa": "언제＋까지（〜まで）"
+                  },
+                  {
+                    "text": "6일부터",
+                    "vocab": "vocab_367",
+                    "noteJa": "6일（6日）＋부터（〜から）。［유길부터］"
+                  },
+                  {
+                    "text": "9일까지야",
+                    "vocab": "vocab_368",
+                    "noteJa": "9일（9日）＋까지（〜まで）＋야"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "연휴는 어디부터 어디까지야?",
+            "pronunciation": "ヨニュヌン オディブト オディッカジヤ",
+            "japanese": "連休は、どこからどこまで？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 어디? 언제! 6일부터 9일까지야.",
+                "pronunciation": "ハハ オディ オンジェ ユギルブト グイルッカジヤ",
+                "japanese": "ははは、どこ？「いつ」でしょ！6日から9日までだよ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "어디",
+                    "vocab": "vocab_123"
+                  },
+                  {
+                    "text": "언제",
+                    "vocab": "vocab_193"
+                  },
+                  {
+                    "text": "6일부터",
+                    "vocab": "vocab_367",
+                    "noteJa": "6일（6日）＋부터（〜から）。［유길부터］"
+                  },
+                  {
+                    "text": "9일까지야",
+                    "vocab": "vocab_368",
+                    "noteJa": "9일（9日）＋까지（〜まで）＋야"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "連休は、いつからいつまで？",
+          "answers": [
+            "연휴는 언제부터 언제까지야?",
+            "언제부터 언제까지야?",
+            "연휴가 언제부터 언제까지야?"
+          ]
+        }
+      },
+      {
+        "task": "明日、ソウル駅に切符を買いに行くと言おう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "기차표는 미리 사야 해. 연휴에는 표가 금방 매진돼!",
+            "pronunciation": "キチャピョヌン ミリ サヤ ヘ ヨニュエヌン ピョガ グムバン メジンドェ",
+            "japanese": "列車の切符は、前もって買わなきゃ。連休は、切符がすぐ売り切れるの！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "기차표는",
+                "vocab": "vocab_369",
+                "noteJa": "기차（列車。このあと覚える）＋표（切符）＋는"
+              },
+              {
+                "text": "미리",
+                "vocab": "vocab_370"
+              },
+              {
+                "text": "사야 해",
+                "vocab": "vocab_263",
+                "noteJa": "사다（買う）＋야 해（〜しなきゃ。grammar_031 のタメ口）"
+              },
+              {
+                "text": "연휴에는",
+                "vocab": "vocab_364",
+                "noteJa": "연휴＋에는（〜には）"
+              },
+              {
+                "text": "표가",
+                "vocab": "vocab_369",
+                "noteJa": "표＋가"
+              },
+              {
+                "text": "금방",
+                "pronunciation": "クムバン",
+                "japanese": "すぐに"
+              },
+              {
+                "text": "매진돼",
+                "vocab": "vocab_371",
+                "noteJa": "매진（売り切れ）＋돼（되다＝なる のタメ口）。「売り切れになる」"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "그럼 내일 서울역에 표 사러 갈게!",
+            "pronunciation": "クロム ネイル ソウルリョゲ ピョ サロ ガルッケ",
+            "japanese": "じゃあ、明日ソウル駅に切符を買いに行くね！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "고마워! 내 표도 같이 부탁해!",
+                "pronunciation": "コマウォ ネ ピョド ガチ ブタケ",
+                "japanese": "ありがとう！私の切符も一緒にお願い！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "고마워",
+                    "vocab": "vocab_132"
+                  },
+                  {
+                    "text": "내",
+                    "pronunciation": "ネ",
+                    "japanese": "私の"
+                  },
+                  {
+                    "text": "표도",
+                    "vocab": "vocab_369",
+                    "noteJa": "표＋도（〜も）"
+                  },
+                  {
+                    "text": "같이",
+                    "vocab": "vocab_112"
+                  },
+                  {
+                    "text": "부탁해",
+                    "pronunciation": "プタケ",
+                    "japanese": "お願い",
+                    "noteJa": "부탁（お願い）＋해。［부타캐］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "그럼 내일 서울역에 표 사러 갔어!",
+            "pronunciation": "クロム ネイル ソウルリョゲ ピョ サロ ガッソ",
+            "japanese": "じゃあ、明日ソウル駅に切符を買いに行った！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 내일이야~ 사러 갈 거지?",
+                "pronunciation": "ハハ ネイリヤ サロ ガル ッコジ",
+                "japanese": "ははは、明日だよ～　買いに行くんでしょ？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "내일이야",
+                    "vocab": "vocab_194",
+                    "noteJa": "내일＋이야"
+                  },
+                  {
+                    "text": "사러",
+                    "vocab": "vocab_263",
+                    "noteJa": "사다＋러（〜しに。第14章）"
+                  },
+                  {
+                    "text": "갈 거지",
+                    "pronunciation": "カル ッコジ",
+                    "japanese": "行くんでしょ？",
+                    "noteJa": "가다＋ㄹ 거지?（〜するよね？と確かめる言い方）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "그럼 표는 연휴에 살 수 있어!",
+            "pronunciation": "クロム ピョヌン ヨニュエ サル ッス イッソ",
+            "japanese": "じゃあ、切符は連休に買えるね！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "아니~ 연휴에는 표가 없어. 미리 사야 해!",
+                "pronunciation": "アニ ヨニュエヌン ピョガ オプソ ミリ サヤ ヘ",
+                "japanese": "ううん～　連休は切符がないよ。前もって買わなきゃ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "아니",
+                    "vocab": "vocab_131"
+                  },
+                  {
+                    "text": "연휴에는",
+                    "vocab": "vocab_364",
+                    "noteJa": "연휴＋에는"
+                  },
+                  {
+                    "text": "표가",
+                    "vocab": "vocab_369",
+                    "noteJa": "표＋가"
+                  },
+                  {
+                    "text": "없어",
+                    "vocab": "vocab_088",
+                    "noteJa": "없어요 のタメ口"
+                  },
+                  {
+                    "text": "미리",
+                    "vocab": "vocab_370"
+                  },
+                  {
+                    "text": "사야 해",
+                    "vocab": "vocab_263",
+                    "noteJa": "사다＋야 해（grammar_031 のタメ口）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "じゃあ、明日ソウル駅に切符を買いに行くね！",
+          "answers": [
+            "그럼 내일 서울역에 표 사러 갈게!",
+            "내일 서울역에 표 사러 갈게!",
+            "그럼 내일 표 사러 갈게!",
+            "내일 표 사러 갈게!",
+            "그럼 내일 서울역에 표를 사러 갈게!"
+          ]
+        }
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-23）。第15章。ジフンのカフェでハナと（タメ口）。설날 연휴에 부산에 같이 갈래? → 갈 수 있어（grammar_030 のタメ口）→ 언제부터 언제까지야? → 6일부터 9일까지야（부터・까지。2027年の설날の連休は2月6日〜9日）→ 기차표는 미리 사야 해（grammar_031）→ 표 사러 갈게（第14章の 〜(으)러 と第12章の 〜(으)ㄹ게）→ 내 표도 부탁해（駅で切符を2枚買う理由）。不正解に、갈 수 없어／가야 해（できる・しなければの取り違え）、까지부터（順番）、어디부터（時間に場所の言葉）、갔어（過去）、연휴에 살 수 있어（意味の取り違え）を入れた。ハナの不正解への返事は、決まり（CONTENT_FORMAT 10-4）のとおり、すべて smile。ChatGPT は 가야 해 を「誘いを受けているとも取れる」として 못 가 などへの変更も示したが、課題（行けると答える）に合わず、〜(으)ㄹ 수 있어 と 〜아야 해 の取り違えを練習する選択肢なので残した／確認：ChatGPT（2026-12-23）"
+  },
+  {
+    "id": "station_004",
+    "chapter": 15,
+    "location": "station",
+    "character": "station_staff",
+    "turns": [
+      {
+        "task": "釜山まで行くと、行き先を伝えよう",
+        "lines": [
+          {
+            "speaker": "station_staff",
+            "korean": "안녕하세요. 어디까지 가세요?",
+            "pronunciation": "アンニョンハセヨ オディッカジ ガセヨ",
+            "japanese": "こんにちは。どちらまで行かれますか？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "안녕하세요",
+                "vocab": "vocab_001"
+              },
+              {
+                "text": "어디까지",
+                "vocab": "vocab_368",
+                "noteJa": "어디（どこ）＋까지（〜まで）"
+              },
+              {
+                "text": "가세요",
+                "vocab": "vocab_147",
+                "noteJa": "가다（行く）＋세요（尊敬）。ここでは「行かれますか」とたずねている"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "부산까지 가요.",
+            "pronunciation": "プサンッカジ ガヨ",
+            "japanese": "釜山まで行きます。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "station_staff",
+                "korean": "네, 부산까지요.",
+                "pronunciation": "ネ プサンッカジヨ",
+                "japanese": "はい、釜山までですね。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "부산까지요",
+                    "vocab": "vocab_368",
+                    "noteJa": "부산（釜山）＋까지（〜まで）＋요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "부산부터 가요.",
+            "pronunciation": "プサンブト ガヨ",
+            "japanese": "（釜山まで行きます、のつもり）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "station_staff",
+                "korean": "네? 아, 부산까지 가세요?",
+                "pronunciation": "ネ ア プサンッカジ ガセヨ",
+                "japanese": "えっ？あ、釜山まで行かれますか？",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "부산까지",
+                    "vocab": "vocab_368",
+                    "noteJa": "行き先の「〜まで」は 까지。부터 は時間の「〜から」"
+                  },
+                  {
+                    "text": "가세요",
+                    "vocab": "vocab_147",
+                    "noteJa": "가다＋세요（尊敬）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "서울까지 가요.",
+            "pronunciation": "ソウルッカジ ガヨ",
+            "japanese": "ソウルまで行きます。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "station_staff",
+                "korean": "하하, 여기가 서울역이에요~",
+                "pronunciation": "ハハ ヨギガ ソウルリョギエヨ",
+                "japanese": "ははは、ここがソウル駅ですよ～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "여기가",
+                    "vocab": "vocab_044",
+                    "noteJa": "여기＋가"
+                  },
+                  {
+                    "text": "서울역이에요",
+                    "vocab": "vocab_138",
+                    "noteJa": "서울（ソウル）＋역（駅）＋이에요。서울역 は［서울력］と読む"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "釜山まで行きます。",
+          "answers": [
+            "부산까지 가요.",
+            "부산까지요.",
+            "부산까지 가요",
+            "부산까지 갑니다."
+          ]
+        }
+      },
+      {
+        "task": "往復の切符を頼もう",
+        "lines": [
+          {
+            "speaker": "station_staff",
+            "korean": "편도로 드릴까요, 왕복으로 드릴까요?",
+            "pronunciation": "ピョンドロ ドゥリルッカヨ ワンボグロ ドゥリルッカヨ",
+            "japanese": "片道になさいますか、往復になさいますか？",
+            "glosses": [
+              {
+                "text": "편도로",
+                "vocab": "vocab_373",
+                "noteJa": "편도（片道）＋로（〜で）"
+              },
+              {
+                "text": "드릴까요",
+                "pronunciation": "トゥリルッカヨ",
+                "japanese": "お渡ししましょうか",
+                "noteJa": "드리다（さしあげる。주다 のていねいな言い方）＋ㄹ까요（〜しましょうか。第8章）"
+              },
+              {
+                "text": "왕복으로",
+                "vocab": "vocab_374",
+                "noteJa": "왕복（往復）＋으로（〜で）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "왕복으로 주세요.",
+            "pronunciation": "ワンボグロ ジュセヨ",
+            "japanese": "往復でお願いします。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "station_staff",
+                "korean": "네, 왕복이요.",
+                "pronunciation": "ネ ワンボギヨ",
+                "japanese": "はい、往復ですね。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "왕복이요",
+                    "vocab": "vocab_374",
+                    "noteJa": "왕복＋이요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "편도로 주세요.",
+            "pronunciation": "ピョンドロ ジュセヨ",
+            "japanese": "片道でお願いします。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "station_staff",
+                "korean": "편도는 가는 표만이에요. 왕복으로 드릴까요?",
+                "pronunciation": "ピョンドヌン ガヌン ピョマニエヨ ワンボグロ ドゥリルッカヨ",
+                "japanese": "片道は、行きの切符だけです。往復になさいますか？",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "편도는",
+                    "vocab": "vocab_373",
+                    "noteJa": "편도＋는"
+                  },
+                  {
+                    "text": "가는",
+                    "pronunciation": "カヌン",
+                    "japanese": "行く〜（行きの）",
+                    "noteJa": "가다（行く）＋는（〜する〜）"
+                  },
+                  {
+                    "text": "표만이에요",
+                    "vocab": "vocab_369",
+                    "noteJa": "표（切符）＋만（〜だけ）＋이에요"
+                  },
+                  {
+                    "text": "왕복으로",
+                    "vocab": "vocab_374",
+                    "noteJa": "왕복＋으로"
+                  },
+                  {
+                    "text": "드릴까요",
+                    "pronunciation": "トゥリルッカヨ",
+                    "japanese": "お渡ししましょうか",
+                    "noteJa": "드리다（さしあげる。주다 のていねいな言い方）＋ㄹ까요（〜しましょうか。第8章）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "왕복이 주세요.",
+            "pronunciation": "ワンボギ ジュセヨ",
+            "japanese": "（往復でお願いします、のつもり）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "station_staff",
+                "korean": "네? 아, 왕복으로요?",
+                "pronunciation": "ネ ア ワンボグロヨ",
+                "japanese": "えっ？あ、往復で、ですね？",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "왕복으로요",
+                    "vocab": "vocab_374",
+                    "noteJa": "「〜で（ください）」は (으)로。パッチムがあるので 으로"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "往復でお願いします。",
+          "answers": [
+            "왕복으로 주세요.",
+            "왕복으로요.",
+            "왕복이요.",
+            "왕복으로 해 주세요."
+          ]
+        }
+      },
+      {
+        "task": "2枚ほしいと伝えよう",
+        "lines": [
+          {
+            "speaker": "station_staff",
+            "korean": "몇 장 드릴까요?",
+            "pronunciation": "ミョッ チャン ドゥリルッカヨ",
+            "japanese": "何枚になさいますか？",
+            "glosses": [
+              {
+                "text": "몇",
+                "vocab": "vocab_203"
+              },
+              {
+                "text": "장",
+                "vocab": "vocab_375",
+                "noteJa": "〜枚"
+              },
+              {
+                "text": "드릴까요",
+                "pronunciation": "トゥリルッカヨ",
+                "japanese": "お渡ししましょうか",
+                "noteJa": "드리다（さしあげる。주다 のていねいな言い方）＋ㄹ까요（〜しましょうか。第8章）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "두 장 주세요.",
+            "pronunciation": "トゥ ジャン ジュセヨ",
+            "japanese": "2枚ください。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "station_staff",
+                "korean": "네, 두 장이요.",
+                "pronunciation": "ネ トゥ ジャンイヨ",
+                "japanese": "はい、2枚ですね。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "두",
+                    "pronunciation": "トゥ",
+                    "japanese": "2つの",
+                    "noteJa": "둘（2つ）が、数える言葉の前で 두 になる"
+                  },
+                  {
+                    "text": "장이요",
+                    "vocab": "vocab_375",
+                    "noteJa": "장＋이요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "두 개 주세요.",
+            "pronunciation": "トゥ ゲ ジュセヨ",
+            "japanese": "（2枚ください、のつもり）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "station_staff",
+                "korean": "아, 표 두 장이요?",
+                "pronunciation": "ア ピョ ドゥ ジャンイヨ",
+                "japanese": "あ、切符2枚ですね？",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "표",
+                    "vocab": "vocab_369"
+                  },
+                  {
+                    "text": "두",
+                    "pronunciation": "トゥ",
+                    "japanese": "2つの",
+                    "noteJa": "둘（2つ）が、数える言葉の前で 두 になる"
+                  },
+                  {
+                    "text": "장이요",
+                    "vocab": "vocab_375",
+                    "noteJa": "切符や紙は 개（〜個）ではなく 장（〜枚）で数える"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "이 장 주세요.",
+            "pronunciation": "イ ジャン ジュセヨ",
+            "japanese": "（2枚ください、のつもり）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "station_staff",
+                "korean": "네? 아, 두 장이요?",
+                "pronunciation": "ネ ア トゥ ジャンイヨ",
+                "japanese": "えっ？あ、2枚ですね？",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "두",
+                    "pronunciation": "トゥ",
+                    "japanese": "2つの",
+                    "noteJa": "장 の前は 하나・둘 の数え方：한 장・두 장・세 장。이（2。漢字語の数）は使わない"
+                  },
+                  {
+                    "text": "장이요",
+                    "vocab": "vocab_375",
+                    "noteJa": "장＋이요"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "2枚ください。",
+          "answers": [
+            "두 장 주세요.",
+            "두 장이요.",
+            "표 두 장 주세요."
+          ]
+        }
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-23）。第15章。ソウル駅の切符売り場で、駅員（station_staff。김동현）と。イベントは駅（event_069）で、背景を seoul_station（新しい場面の背景）にしてから話す。어디까지 가세요? → 부산까지 가요（까지）→ 편도로 드릴까요, 왕복으로 드릴까요? → 왕복으로 주세요 → 몇 장 드릴까요? → 두 장 주세요（장 は固有語の数）。不正解に、부산부터（까지 との取り違え）、서울까지（行き先の間違い）、편도（課題と違う）、왕복이（(으)로 の間違い）、두 개（数える言葉の間違い）、이 장（漢字語の数）を入れた。駅員の 드릴까요 は、注釈だけで出す。ChatGPT は 편도는 가는 표만 드려요. 왕복으로 하시겠어요? を勧めたが、今の文も自然で、往復2の駅員の 드릴까요 とそろえる方が初心者に分かりやすいので、変えなかった／確認：ChatGPT（2026-12-23）"
+  },
+  {
+    "id": "station_005",
+    "chapter": 15,
+    "location": "station",
+    "character": "station_staff",
+    "turns": [
+      {
+        "task": "2月6日の朝9時に出発したいと伝えよう",
+        "lines": [
+          {
+            "speaker": "station_staff",
+            "korean": "언제 출발하세요?",
+            "pronunciation": "オンジェ チュルバラセヨ",
+            "japanese": "いつ出発されますか？",
+            "glosses": [
+              {
+                "text": "언제",
+                "vocab": "vocab_193"
+              },
+              {
+                "text": "출발하세요",
+                "vocab": "vocab_376",
+                "noteJa": "출발（出発）＋하세요（尊敬）。［출바라세요］"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "2월 6일 아침 아홉 시에 출발해요.",
+            "pronunciation": "イウォル ユギル アチム アホプ シエ チュルバレヨ",
+            "japanese": "2月6日の朝9時に出発します。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "station_staff",
+                "korean": "죄송합니다. 아홉 시 기차는 매진이에요.",
+                "pronunciation": "チェソンハムニダ アホプ シ ギチャヌン メジニエヨ",
+                "japanese": "申し訳ありません。9時の列車は売り切れです。",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "죄송합니다",
+                    "vocab": "vocab_004"
+                  },
+                  {
+                    "text": "아홉 시",
+                    "pronunciation": "アホプ シ",
+                    "japanese": "9時"
+                  },
+                  {
+                    "text": "기차는",
+                    "vocab": "vocab_372",
+                    "noteJa": "기차＋는"
+                  },
+                  {
+                    "text": "매진이에요",
+                    "vocab": "vocab_371",
+                    "noteJa": "매진＋이에요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "2월 6일 아침 아홉 시까지 출발해요.",
+            "pronunciation": "イウォル ユギル アチム アホプ シッカジ チュルバレヨ",
+            "japanese": "（2月6日の朝9時に出発します、のつもり）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "station_staff",
+                "korean": "네? 아홉 시에 출발하세요?",
+                "pronunciation": "ネ アホプ シエ チュルバラセヨ",
+                "japanese": "えっ？9時に出発されるんですか？",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "아홉 시에",
+                    "pronunciation": "アホプ シエ",
+                    "japanese": "9時に",
+                    "noteJa": "「〜時に」は 에。까지 は「〜まで」"
+                  },
+                  {
+                    "text": "출발하세요",
+                    "vocab": "vocab_376",
+                    "noteJa": "출발＋하세요（尊敬）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "2월 6일 아침 아홉 시에 도착해요.",
+            "pronunciation": "イウォル ユギル アチム アホプ シエ ドチャケヨ",
+            "japanese": "2月6日の朝9時に到着します。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "station_staff",
+                "korean": "아, 도착 말고 출발 시간이요.",
+                "pronunciation": "ア トチャク マルゴ チュルバル シガニヨ",
+                "japanese": "あ、到着ではなく、出発の時間です。",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "도착",
+                    "vocab": "vocab_377"
+                  },
+                  {
+                    "text": "말고",
+                    "pronunciation": "マルゴ",
+                    "japanese": "〜ではなく"
+                  },
+                  {
+                    "text": "출발",
+                    "vocab": "vocab_376"
+                  },
+                  {
+                    "text": "시간이요",
+                    "vocab": "vocab_192",
+                    "noteJa": "시간（時間）＋이요"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "2月6日の朝9時に出発します。",
+          "answers": [
+            "2월 6일 아침 아홉 시에 출발해요.",
+            "6일 아침 아홉 시에 출발해요.",
+            "2월 6일 오전 아홉 시에 출발해요.",
+            "2월 6일 아침 9시에 출발해요.",
+            "6일 아침 9시에 출발해요."
+          ]
+        }
+      },
+      {
+        "task": "じゃあ、7時の列車にしよう",
+        "lines": [
+          {
+            "speaker": "station_staff",
+            "korean": "일곱 시 기차는 자리가 있어요. 일곱 시는 어떠세요?",
+            "pronunciation": "イルゴプ シ ギチャヌン ジャリガ イッソヨ イルゴプ シヌン オットセヨ",
+            "japanese": "7時の列車なら、席があります。7時はいかがですか？",
+            "glosses": [
+              {
+                "text": "일곱 시",
+                "pronunciation": "イルゴプ シ",
+                "japanese": "7時"
+              },
+              {
+                "text": "기차는",
+                "vocab": "vocab_372",
+                "noteJa": "기차＋는"
+              },
+              {
+                "text": "자리가",
+                "vocab": "vocab_292",
+                "noteJa": "자리（席）＋가"
+              },
+              {
+                "text": "있어요",
+                "vocab": "vocab_087"
+              },
+              {
+                "text": "일곱 시는",
+                "pronunciation": "イルゴプ シヌン",
+                "japanese": "7時は"
+              },
+              {
+                "text": "어떠세요",
+                "vocab": "vocab_204",
+                "noteJa": "어때요 の尊敬の言い方"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "그럼 일곱 시 기차로 주세요.",
+            "pronunciation": "クロム イルゴプ シ ギチャロ ジュセヨ",
+            "japanese": "じゃあ、7時の列車でお願いします。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "station_staff",
+                "korean": "네. 아침 일찍 오셔야 해요.",
+                "pronunciation": "ネ アチム イルッチク オショヤ ヘヨ",
+                "japanese": "はい。朝早く来ないといけませんね。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "아침",
+                    "vocab": "vocab_330"
+                  },
+                  {
+                    "text": "일찍",
+                    "vocab": "vocab_378"
+                  },
+                  {
+                    "text": "오셔야 해요",
+                    "vocab": "vocab_340",
+                    "noteJa": "오다（来る）＋시（尊敬）＋어야 해요（〜しなければなりません。grammar_031）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "그럼 아홉 시 기차로 주세요.",
+            "pronunciation": "クロム アホプ シ ギチャロ ジュセヨ",
+            "japanese": "じゃあ、9時の列車でお願いします。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "station_staff",
+                "korean": "죄송합니다. 아홉 시 기차는 매진이에요.",
+                "pronunciation": "チェソンハムニダ アホプ シ ギチャヌン メジニエヨ",
+                "japanese": "申し訳ありません。9時の列車は売り切れです。",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "죄송합니다",
+                    "vocab": "vocab_004"
+                  },
+                  {
+                    "text": "아홉 시",
+                    "pronunciation": "アホプ シ",
+                    "japanese": "9時"
+                  },
+                  {
+                    "text": "기차는",
+                    "vocab": "vocab_372",
+                    "noteJa": "기차＋는"
+                  },
+                  {
+                    "text": "매진이에요",
+                    "vocab": "vocab_371",
+                    "noteJa": "매진＋이에요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "일곱 시 기차도 매진이에요?",
+            "pronunciation": "イルゴプ シ ギチャド メジニエヨ",
+            "japanese": "7時の列車も売り切れですか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "station_staff",
+                "korean": "아니요, 일곱 시 기차는 자리가 있어요.",
+                "pronunciation": "アニヨ イルゴプ シ ギチャヌン ジャリガ イッソヨ",
+                "japanese": "いいえ、7時の列車は席がありますよ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "아니요",
+                    "vocab": "vocab_006"
+                  },
+                  {
+                    "text": "일곱 시",
+                    "pronunciation": "イルゴプ シ",
+                    "japanese": "7時"
+                  },
+                  {
+                    "text": "기차는",
+                    "vocab": "vocab_372",
+                    "noteJa": "기차＋는"
+                  },
+                  {
+                    "text": "자리가",
+                    "vocab": "vocab_292",
+                    "noteJa": "자리＋가"
+                  },
+                  {
+                    "text": "있어요",
+                    "vocab": "vocab_087"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "じゃあ、7時の列車でお願いします。",
+          "answers": [
+            "그럼 일곱 시 기차로 주세요.",
+            "일곱 시 기차로 주세요.",
+            "그럼 7시 기차로 주세요.",
+            "7시 기차로 주세요.",
+            "그럼 일곱 시로 주세요.",
+            "일곱 시로 주세요."
+          ]
+        }
+      },
+      {
+        "task": "カードで払えるか聞こう",
+        "lines": [
+          {
+            "speaker": "station_staff",
+            "korean": "가는 표 두 장, 오는 표 두 장이에요.",
+            "pronunciation": "カヌン ピョ ドゥ ジャン オヌン ピョ ドゥ ジャンイエヨ",
+            "japanese": "行きの切符2枚、帰りの切符2枚です。",
+            "glosses": [
+              {
+                "text": "가는",
+                "pronunciation": "カヌン",
+                "japanese": "行く〜（行きの）",
+                "noteJa": "가다（行く）＋는（〜する〜）"
+              },
+              {
+                "text": "표",
+                "vocab": "vocab_369"
+              },
+              {
+                "text": "두",
+                "pronunciation": "トゥ",
+                "japanese": "2つの",
+                "noteJa": "둘（2つ）が、数える言葉の前で 두 になる"
+              },
+              {
+                "text": "장",
+                "vocab": "vocab_375"
+              },
+              {
+                "text": "오는",
+                "pronunciation": "オヌン",
+                "japanese": "来る〜（帰りの）",
+                "noteJa": "오다（来る）＋는。ソウルに戻ってくる「帰り」"
+              },
+              {
+                "text": "장이에요",
+                "vocab": "vocab_375",
+                "noteJa": "장＋이에요"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "카드로 계산할 수 있어요?",
+            "pronunciation": "カドゥロ ゲサナル ッス イッソヨ",
+            "japanese": "カードで払えますか？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "station_staff",
+                "korean": "네, 카드로 하실 수 있어요. 카드를 여기에 넣어 주세요.",
+                "pronunciation": "ネ カドゥロ ハシル ッス イッソヨ カドゥルル ヨギエ ノオ ジュセヨ",
+                "japanese": "はい、カードでお支払いいただけます。カードをこちらに差し込んでください。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "카드로",
+                    "vocab": "vocab_106",
+                    "noteJa": "카드＋로（〜で）"
+                  },
+                  {
+                    "text": "하실 수 있어요",
+                    "pronunciation": "ハシル ッス イッソヨ",
+                    "japanese": "なさることができます",
+                    "noteJa": "하다＋시（尊敬）＋ㄹ 수 있어요（grammar_030）"
+                  },
+                  {
+                    "text": "카드를",
+                    "vocab": "vocab_106",
+                    "noteJa": "카드＋를"
+                  },
+                  {
+                    "text": "여기에",
+                    "vocab": "vocab_044",
+                    "noteJa": "여기＋에"
+                  },
+                  {
+                    "text": "넣어 주세요",
+                    "pronunciation": "ノオ ジュセヨ",
+                    "japanese": "入れてください",
+                    "noteJa": "넣다（入れる）＋어 주세요（第9章）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "카드로 계산해야 해요?",
+            "pronunciation": "カドゥロ ゲサネヤ ヘヨ",
+            "japanese": "カードで払わなければなりませんか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "station_staff",
+                "korean": "아니요, 카드도 현금도 괜찮아요.",
+                "pronunciation": "アニヨ カドゥド ヒョングムド ゲンチャナヨ",
+                "japanese": "いいえ、カードでも現金でも大丈夫ですよ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "카드도",
+                    "vocab": "vocab_106",
+                    "noteJa": "카드＋도（〜も）"
+                  },
+                  {
+                    "text": "현금도",
+                    "pronunciation": "ヒョングムド",
+                    "japanese": "現金も"
+                  },
+                  {
+                    "text": "괜찮아요",
+                    "vocab": "vocab_026"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "카드로 계산을 수 있어요?",
+            "pronunciation": "カドゥロ ゲサヌル ッス イッソヨ",
+            "japanese": "（カードで払えますか、のつもり）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "station_staff",
+                "korean": "아, 계산할 수 있어요? 네, 하실 수 있어요.",
+                "pronunciation": "ア ケサナル ッス イッソヨ ネ ハシル ッス イッソヨ",
+                "japanese": "あ、「払えますか」ですね？はい、お支払いいただけます。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "계산할 수 있어요",
+                    "vocab": "vocab_282",
+                    "noteJa": "계산（会計）のあとに 하다 を入れて、계산하다＋ㄹ 수 있어요（grammar_030）"
+                  },
+                  {
+                    "text": "하실 수 있어요",
+                    "pronunciation": "ハシル ッス イッソヨ",
+                    "japanese": "なさることができます",
+                    "noteJa": "하다＋시（尊敬）＋ㄹ 수 있어요"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "カードで払えますか？",
+          "answers": [
+            "카드로 계산할 수 있어요?",
+            "카드로 할 수 있어요?",
+            "카드로 결제할 수 있어요?"
+          ]
+        }
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-23）。第15章。station_004 の続き（駅員と。背景 seoul_station）。언제 출발하세요? → 2월 6일 아침 아홉 시에 출발해요 → 매진이에요（駅員は troubled）→ 일곱 시 기차로 주세요 → 일찍 오셔야 해요（grammar_031 の尊敬の形。注釈だけ）→ 가는 표 두 장, 오는 표 두 장 → 카드로 계산할 수 있어요?（grammar_030。第11章の 계산해도 돼요? と同じ場面）。帰りの日時（9日の午後）は、イベントのメッセージで伝える。不正解に、아홉 시까지（에 との取り違え）、도착해요（出発と到着の取り違え）、9時の列車をもう一度頼む、계산해야 해요?（しなければとの取り違え）、계산을 수（名詞に付けた形）を入れた。時刻は、ほかの章と同じく 아홉 시・일곱 시 とハングルで書いた（自由入力の正解には 9시 も入れた）。運賃は書かない（2026年9月に変わったばかりで、また変わるかもしれない）／確認：ChatGPT（2026-12-23）"
+  },
+  {
+    "id": "home_012",
+    "chapter": 15,
+    "location": "home",
+    "character": "neighbor",
+    "turns": [
+      {
+        "task": "友だちと釜山に行くつもりだと言おう",
+        "lines": [
+          {
+            "speaker": "neighbor",
+            "korean": "설날 연휴에 뭐 할 거예요?",
+            "pronunciation": "ソルラル ヨニュエ ムォ ハル ッコエヨ",
+            "japanese": "お正月の連休は、何をするんですか？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "설날",
+                "vocab": "vocab_363"
+              },
+              {
+                "text": "연휴에",
+                "vocab": "vocab_364",
+                "noteJa": "연휴＋에"
+              },
+              {
+                "text": "뭐",
+                "vocab": "vocab_041"
+              },
+              {
+                "text": "할 거예요",
+                "pronunciation": "ハル ッコエヨ",
+                "japanese": "するつもりですか",
+                "noteJa": "grammar_028"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "친구하고 부산에 갈 거예요.",
+            "pronunciation": "チングハゴ ブサネ ガル ッコエヨ",
+            "japanese": "友だちと釜山に行くつもりです。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "와, 부산이요? 좋겠다!",
+                "pronunciation": "ワ プサニヨ チョケッタ",
+                "japanese": "わあ、釜山ですか？いいなあ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "부산이요",
+                    "pronunciation": "プサニヨ",
+                    "japanese": "釜山ですか"
+                  },
+                  {
+                    "text": "좋겠다",
+                    "pronunciation": "チョケッタ",
+                    "japanese": "いいなあ",
+                    "noteJa": "좋다（いい）＋겠다。うらやましいときに言う。［조켇따］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "친구하고 부산에 갔어요.",
+            "pronunciation": "チングハゴ ブサネ ガッソヨ",
+            "japanese": "友だちと釜山に行きました。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "네? 벌써요? 연휴는 다음 달이에요~",
+                "pronunciation": "ネ ポルッソヨ ヨニュヌン ダウム ッタリエヨ",
+                "japanese": "えっ？もうですか？連休は来月ですよ～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "벌써요",
+                    "pronunciation": "ポルッソヨ",
+                    "japanese": "もうですか"
+                  },
+                  {
+                    "text": "연휴는",
+                    "vocab": "vocab_364",
+                    "noteJa": "연휴＋는"
+                  },
+                  {
+                    "text": "다음 달이에요",
+                    "pronunciation": "タウム ッタリエヨ",
+                    "japanese": "来月です",
+                    "noteJa": "다음（次の）＋달（月）＋이에요。［다음 따리에요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "친구하고 부산을 갈 거예요.",
+            "pronunciation": "チングハゴ ブサヌル ガル ッコエヨ",
+            "japanese": "（友だちと釜山に行くつもりです、のつもり）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "네? 아, 부산에 가요?",
+                "pronunciation": "ネ ア プサネ ガヨ",
+                "japanese": "えっ？あ、釜山に行くんですか？",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "부산에",
+                    "pronunciation": "プサネ",
+                    "japanese": "釜山に",
+                    "noteJa": "行き先の「〜に」は 에（을／를 ではない）"
+                  },
+                  {
+                    "text": "가요",
+                    "pronunciation": "カヨ",
+                    "japanese": "行きますか"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "友だちと釜山に行くつもりです。",
+          "answers": [
+            "친구하고 부산에 갈 거예요.",
+            "친구하고 같이 부산에 갈 거예요.",
+            "친구랑 부산에 갈 거예요.",
+            "친구랑 같이 부산에 갈 거예요."
+          ]
+        }
+      },
+      {
+        "task": "かばんを買わなければならないと言おう",
+        "lines": [
+          {
+            "speaker": "neighbor",
+            "korean": "그런데 짐이 많아요? 여행 가방은 있어요?",
+            "pronunciation": "クロンデ ジミ マナヨ ヨヘン ガバンウン イッソヨ",
+            "japanese": "ところで、荷物は多いですか？旅行かばんはありますか？",
+            "glosses": [
+              {
+                "text": "그런데",
+                "pronunciation": "クロンデ",
+                "japanese": "ところで"
+              },
+              {
+                "text": "짐이",
+                "vocab": "vocab_379",
+                "noteJa": "짐＋이"
+              },
+              {
+                "text": "많아요",
+                "vocab": "vocab_289"
+              },
+              {
+                "text": "여행",
+                "vocab": "vocab_121"
+              },
+              {
+                "text": "가방은",
+                "pronunciation": "カバンウン",
+                "japanese": "かばんは",
+                "noteJa": "가방（かばん）＋은"
+              },
+              {
+                "text": "있어요",
+                "vocab": "vocab_087"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "아니요, 없어요. 가방을 사야 해요.",
+            "pronunciation": "アニヨ オプソヨ カバンウル サヤ ヘヨ",
+            "japanese": "いいえ、ありません。かばんを買わなければなりません。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "아, 그럼 제 캐리어를 줄게요! 저는 새 캐리어를 샀어요.",
+                "pronunciation": "ア クロム ジェ ケリオルル ジュルッケヨ チョヌン セ ケリオルル サッソヨ",
+                "japanese": "あ、じゃあ、私のスーツケースをあげますよ！私は新しいスーツケースを買ったんです。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "제",
+                    "vocab": "vocab_031",
+                    "noteJa": "저＋의 が縮んだ形（私の）"
+                  },
+                  {
+                    "text": "캐리어를",
+                    "pronunciation": "ケリオルル",
+                    "japanese": "スーツケースを",
+                    "noteJa": "캐리어（スーツケース）＋를"
+                  },
+                  {
+                    "text": "줄게요",
+                    "vocab": "vocab_354",
+                    "noteJa": "주다（あげる）＋ㄹ게요（〜しますね。第12章）"
+                  },
+                  {
+                    "text": "저는",
+                    "vocab": "vocab_031",
+                    "noteJa": "저＋는"
+                  },
+                  {
+                    "text": "새",
+                    "pronunciation": "セ",
+                    "japanese": "新しい"
+                  },
+                  {
+                    "text": "샀어요",
+                    "vocab": "vocab_263",
+                    "noteJa": "사다 の過去の形"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "아니요, 없어요. 가방을 살 수 있어요.",
+            "pronunciation": "アニヨ オプソヨ カバンウル サル ッス イッソヨ",
+            "japanese": "いいえ、ありません。かばんを買えます。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "네? 아, 가방을 사야 해요?",
+                "pronunciation": "ネ ア カバンウル サヤ ヘヨ",
+                "japanese": "えっ？あ、かばんを買わなきゃいけないんですか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "가방을",
+                    "pronunciation": "カバンウル",
+                    "japanese": "かばんを"
+                  },
+                  {
+                    "text": "사야 해요",
+                    "vocab": "vocab_263",
+                    "noteJa": "사다＋야 해요（〜しなければなりません。grammar_031）。살 수 있어요 は「買えます」"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "아니요, 없어요. 가방을 사아야 해요.",
+            "pronunciation": "アニヨ オプソヨ カバンウル サアヤ ヘヨ",
+            "japanese": "（いいえ、ありません。かばんを買わなければなりません、のつもり）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "하하, 사야 해요?",
+                "pronunciation": "ハハ サヤ ヘヨ",
+                "japanese": "ははは、「サヤ ヘヨ」ですね？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "사야 해요",
+                    "vocab": "vocab_263",
+                    "noteJa": "사다＋아야 해요 → 사야 해요（ㅏ と 아 が重なるので、아 が1つになる）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "いいえ、ありません。かばんを買わなければなりません。",
+          "answers": [
+            "아니요, 없어요. 가방을 사야 해요.",
+            "가방을 사야 해요.",
+            "아니요, 가방을 사야 해요.",
+            "가방 사야 해요.",
+            "아니요, 없어요. 가방을 사야 돼요.",
+            "가방을 사야 돼요."
+          ]
+        }
+      },
+      {
+        "task": "果物は市場で買えるか聞こう",
+        "lines": [
+          {
+            "speaker": "neighbor",
+            "korean": "아, 그리고 할머니 선물은 샀어요?",
+            "pronunciation": "ア クリゴ ハルモニ ソンムルン サッソヨ",
+            "japanese": "あ、それから、おばあさんへのおみやげは買いましたか？",
+            "glosses": [
+              {
+                "text": "그리고",
+                "pronunciation": "クリゴ",
+                "japanese": "それから"
+              },
+              {
+                "text": "할머니",
+                "vocab": "vocab_366"
+              },
+              {
+                "text": "선물은",
+                "vocab": "vocab_250",
+                "noteJa": "선물＋은。ここでは「おみやげ」"
+              },
+              {
+                "text": "샀어요",
+                "vocab": "vocab_263",
+                "noteJa": "사다 の過去の形"
+              }
+            ]
+          },
+          {
+            "speaker": "neighbor",
+            "korean": "설날에는 과일 세트를 많이 선물해요.",
+            "pronunciation": "ソルラレヌン グァイル セトゥルル マニ ソンムレヨ",
+            "japanese": "お正月には、果物の詰め合わせをよく贈るんですよ。",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "설날에는",
+                "vocab": "vocab_363",
+                "noteJa": "설날＋에는（〜には）"
+              },
+              {
+                "text": "과일",
+                "vocab": "vocab_380"
+              },
+              {
+                "text": "세트를",
+                "pronunciation": "セトゥルル",
+                "japanese": "セットを・詰め合わせを",
+                "noteJa": "세트（セット）＋를"
+              },
+              {
+                "text": "많이",
+                "vocab": "vocab_179"
+              },
+              {
+                "text": "선물해요",
+                "vocab": "vocab_250",
+                "noteJa": "선물（プレゼント）＋해요（〜します）＝贈ります。［선무래요］"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "과일은 시장에서 살 수 있어요?",
+            "pronunciation": "クァイルン シジャンエソ サル ッス イッソヨ",
+            "japanese": "果物は、市場で買えますか？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "네, 시장에서 살 수 있어요. 시장 과일이 싸고 맛있어요!",
+                "pronunciation": "ネ シジャンエソ サル ッス イッソヨ シジャン グァイリ ッサゴ マシッソヨ",
+                "japanese": "はい、市場で買えますよ。市場の果物は、安くておいしいです！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "시장에서",
+                    "vocab": "vocab_169",
+                    "noteJa": "시장＋에서"
+                  },
+                  {
+                    "text": "살 수 있어요",
+                    "vocab": "vocab_263",
+                    "noteJa": "사다（買う）＋ㄹ 수 있어요（〜できます。grammar_030）"
+                  },
+                  {
+                    "text": "시장",
+                    "vocab": "vocab_169"
+                  },
+                  {
+                    "text": "과일이",
+                    "vocab": "vocab_380",
+                    "noteJa": "과일＋이"
+                  },
+                  {
+                    "text": "싸고",
+                    "vocab": "vocab_095",
+                    "noteJa": "싸다（安い）＋고（〜くて。第13章）"
+                  },
+                  {
+                    "text": "맛있어요",
+                    "vocab": "vocab_063"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "과일은 시장에서 사야 해요?",
+            "pronunciation": "クァイルン シジャンエソ サヤ ヘヨ",
+            "japanese": "果物は、市場で買わなければなりませんか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "아니요, 편의점에서도 살 수 있어요. 그래도 시장이 싸요!",
+                "pronunciation": "アニヨ ピョニジョメソド サル ッス イッソヨ クレド シジャンイ ッサヨ",
+                "japanese": "いいえ、コンビニでも買えますよ。でも、市場が安いです！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "편의점에서도",
+                    "vocab": "vocab_081",
+                    "noteJa": "편의점（コンビニ）＋에서（〜で）＋도（〜も）"
+                  },
+                  {
+                    "text": "살 수 있어요",
+                    "vocab": "vocab_263",
+                    "noteJa": "사다＋ㄹ 수 있어요（〜できます）。사야 해요 は「買わなければなりません」"
+                  },
+                  {
+                    "text": "그래도",
+                    "pronunciation": "クレド",
+                    "japanese": "でも・それでも"
+                  },
+                  {
+                    "text": "시장이",
+                    "vocab": "vocab_169",
+                    "noteJa": "시장＋이"
+                  },
+                  {
+                    "text": "싸요",
+                    "vocab": "vocab_095"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "과일은 시장에서 사을 수 있어요?",
+            "pronunciation": "クァイルン シジャンエソ サウル ッス イッソヨ",
+            "japanese": "（果物は、市場で買えますか、のつもり）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "하하, 살 수 있어요? 네, 살 수 있어요!",
+                "pronunciation": "ハハ サル ッス イッソヨ ネ サル ッス イッソヨ",
+                "japanese": "ははは、「サル ッス イッソヨ」ですね？はい、買えますよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "살 수 있어요",
+                    "vocab": "vocab_263",
+                    "noteJa": "사다 は、パッチムがないので ㄹ 수 있어요（grammar_030）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "果物は、市場で買えますか？",
+          "answers": [
+            "과일은 시장에서 살 수 있어요?",
+            "시장에서 살 수 있어요?",
+            "시장에서 과일을 살 수 있어요?",
+            "과일을 시장에서 살 수 있어요?"
+          ]
+        }
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-23）。第15章。家の前でスジンと（해요体）。설날 연휴에 뭐 할 거예요?（grammar_028）→ 부산에 갈 거예요 → 짐이 많아요? 여행 가방은 있어요? → 가방을 사야 해요（grammar_031）→ 제 캐리어를 줄게요（家具のスーツケース furniture_045 をもらう。event_070 の giftEvent）→ 설날에는 과일 선물을 많이 해요 → 과일은 시장에서 살 수 있어요?（grammar_030）。설날 に果物のセットを贈る習わしは、単語 과일 の説明と同じ（ChatGPT の指摘で 과일 세트를 많이 선물해요 にした）。다음 달이에요 の読み〔ダウム ッタリエヨ〕は、第14章の 다음 주〔タウム ッチュ〕と同じ書き方のまま。不正解に、過去の形（갔어요）、부산을（行き先に 을 を使う間違い。ChatGPT の指摘で、はじめの 부산부터 から変えた）、살 수 있어요／사야 해요 の取り違え、사아야・사을（縮め忘れ・으 の付け間違い）を入れた。가방（かばん）は単語にせず注釈だけ／確認：ChatGPT（2026-12-23）"
+  },
+  {
+    "id": "station_006",
+    "chapter": 15,
+    "location": "station",
+    "character": "friend",
+    "turns": [
+      {
+        "task": "釜山まで何時間かかるか聞こう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "와, 출발했다! 창가 자리 좋다~",
+            "pronunciation": "ワ チュルバレッタ チャンッカ ジャリ ジョタ",
+            "japanese": "わあ、出発した！窓ぎわの席、いいね～",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "출발했다",
+                "vocab": "vocab_376",
+                "noteJa": "출발했어（出発した）と同じ。ひとりごとのように言う形。［출바랟따］"
+              },
+              {
+                "text": "창가",
+                "vocab": "vocab_293"
+              },
+              {
+                "text": "자리",
+                "vocab": "vocab_292"
+              },
+              {
+                "text": "좋다",
+                "vocab": "vocab_113",
+                "noteJa": "좋아요 のもとの形。ひとりごとのように「いいなあ」と言う"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "부산까지 몇 시간 걸려?",
+            "pronunciation": "プサンッカジ ミョッ シガン ゴルリョ",
+            "japanese": "釜山まで何時間かかるの？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "두 시간 반쯤 걸려. 아홉 시 반에 도착할 거야!",
+                "pronunciation": "トゥ シガン バンッチュム ゴルリョ アホプ シ バネ ドチャカル ッコヤ",
+                "japanese": "2時間半くらいかかるよ。9時半に着くよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "두 시간",
+                    "pronunciation": "トゥ シガン",
+                    "japanese": "2時間",
+                    "noteJa": "두（2つの）＋시간（時間）"
+                  },
+                  {
+                    "text": "반쯤",
+                    "vocab": "vocab_200",
+                    "noteJa": "반（半）＋쯤（〜くらい）"
+                  },
+                  {
+                    "text": "걸려",
+                    "vocab": "vocab_313",
+                    "noteJa": "걸리다（かかる）のタメ口。第13章の 감기에 걸리다（風邪をひく）と同じ言葉で、時間が「かかる」にも使う"
+                  },
+                  {
+                    "text": "아홉 시",
+                    "pronunciation": "アホプ シ",
+                    "japanese": "9時"
+                  },
+                  {
+                    "text": "반에",
+                    "vocab": "vocab_200",
+                    "noteJa": "반＋에"
+                  },
+                  {
+                    "text": "도착할 거야",
+                    "vocab": "vocab_377",
+                    "noteJa": "도착하다（到着する）＋ㄹ 거야（grammar_028 のタメ口）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "부산부터 몇 시간 걸려?",
+            "pronunciation": "プサンブト ミョッ シガン ゴルリョ",
+            "japanese": "（釜山まで何時間かかるの、のつもり）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 서울에서 부산까지? 두 시간 반쯤 걸려!",
+                "pronunciation": "ハハ ソウレソ ブサンッカジ トゥ シガン バンッチュム ゴルリョ",
+                "japanese": "ははは、ソウルから釜山まで？2時間半くらいかかるよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "서울에서",
+                    "pronunciation": "ソウレソ",
+                    "japanese": "ソウルから",
+                    "noteJa": "場所の「〜から」は 에서（부터 は時間の「〜から」）"
+                  },
+                  {
+                    "text": "부산까지",
+                    "vocab": "vocab_368",
+                    "noteJa": "부산＋까지（〜まで）"
+                  },
+                  {
+                    "text": "두 시간",
+                    "pronunciation": "トゥ シガン",
+                    "japanese": "2時間",
+                    "noteJa": "두（2つの）＋시간（時間）"
+                  },
+                  {
+                    "text": "반쯤",
+                    "vocab": "vocab_200",
+                    "noteJa": "반（半）＋쯤（〜くらい）"
+                  },
+                  {
+                    "text": "걸려",
+                    "vocab": "vocab_313",
+                    "noteJa": "걸리다（かかる）のタメ口。第13章の 감기에 걸리다（風邪をひく）と同じ言葉で、時間が「かかる」にも使う"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "부산까지 몇 시에 걸려?",
+            "pronunciation": "プサンッカジ ミョッ シエ ゴルリョ",
+            "japanese": "（釜山まで何時間かかるの、のつもり）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "몇 시간? 두 시간 반쯤! 도착은 아홉 시 반이야.",
+                "pronunciation": "ミョッ シガン トゥ シガン バンッチュム トチャグン アホプ シ バニヤ",
+                "japanese": "何時間？2時間半くらい！着くのは9時半だよ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "몇 시간",
+                    "pronunciation": "ミョッ シガン",
+                    "japanese": "何時間",
+                    "noteJa": "몇 시 は「何時」、몇 시간 は「何時間」"
+                  },
+                  {
+                    "text": "두 시간",
+                    "pronunciation": "トゥ シガン",
+                    "japanese": "2時間",
+                    "noteJa": "두（2つの）＋시간（時間）"
+                  },
+                  {
+                    "text": "반쯤",
+                    "vocab": "vocab_200",
+                    "noteJa": "반（半）＋쯤（〜くらい）"
+                  },
+                  {
+                    "text": "도착은",
+                    "vocab": "vocab_377",
+                    "noteJa": "도착＋은"
+                  },
+                  {
+                    "text": "아홉 시",
+                    "pronunciation": "アホプ シ",
+                    "japanese": "9時"
+                  },
+                  {
+                    "text": "반이야",
+                    "vocab": "vocab_200",
+                    "noteJa": "반＋이야"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "釜山まで何時間かかるの？",
+          "answers": [
+            "부산까지 몇 시간 걸려?",
+            "서울에서 부산까지 몇 시간 걸려?",
+            "여기서 부산까지 몇 시간 걸려?"
+          ]
+        }
+      },
+      {
+        "task": "釜山で海が見られるか聞こう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "부산에 가면 뭐 하고 싶어?",
+            "pronunciation": "プサネ ガミョン ムォ ハゴ シポ",
+            "japanese": "釜山に行ったら、何がしたい？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "부산에",
+                "pronunciation": "プサネ",
+                "japanese": "釜山に",
+                "noteJa": "부산（釜山）＋에"
+              },
+              {
+                "text": "가면",
+                "pronunciation": "カミョン",
+                "japanese": "行ったら",
+                "noteJa": "가다＋면（〜したら）"
+              },
+              {
+                "text": "뭐",
+                "vocab": "vocab_041"
+              },
+              {
+                "text": "하고 싶어",
+                "pronunciation": "ハゴ シポ",
+                "japanese": "したい？",
+                "noteJa": "하다＋고 싶어（〜したい。〜고 싶어요 のタメ口）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "부산에서 바다를 볼 수 있어?",
+            "pronunciation": "プサネソ バダルル ボル ッス イッソ",
+            "japanese": "釜山で海を見られる？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "응! 우리 할머니 집 앞이 바다야!",
+                "pronunciation": "ウン ウリ ハルモニ ジプ アピ バダヤ",
+                "japanese": "うん！うちのおばあちゃんの家の前が海なの！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "응",
+                    "vocab": "vocab_130"
+                  },
+                  {
+                    "text": "우리",
+                    "vocab": "vocab_125"
+                  },
+                  {
+                    "text": "할머니",
+                    "vocab": "vocab_366"
+                  },
+                  {
+                    "text": "집",
+                    "vocab": "vocab_009"
+                  },
+                  {
+                    "text": "앞이",
+                    "vocab": "vocab_139",
+                    "noteJa": "앞（前）＋이"
+                  },
+                  {
+                    "text": "바다야",
+                    "vocab": "vocab_381",
+                    "noteJa": "바다＋야（이에요 のタメ口）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "부산에서 바다를 봐야 해?",
+            "pronunciation": "プサネソ バダルル ブァヤ ヘ",
+            "japanese": "釜山で海を見なきゃいけない？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 봐야 해? 아니~ 볼 수 있어! 할머니 집 앞이 바다야.",
+                "pronunciation": "ハハ プァヤ ヘ アニ ボル ッス イッソ ハルモニ ジプ アピ バダヤ",
+                "japanese": "ははは、見なきゃいけない？ううん、見られるよ！おばあちゃんの家の前が海なの。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "봐야 해",
+                    "vocab": "vocab_196",
+                    "noteJa": "보다（見る）＋아야 해（〜しなきゃ。grammar_031）"
+                  },
+                  {
+                    "text": "아니",
+                    "vocab": "vocab_131"
+                  },
+                  {
+                    "text": "볼 수 있어",
+                    "pronunciation": "ポル ッス イッソ",
+                    "japanese": "見られる",
+                    "noteJa": "보다＋ㄹ 수 있어（grammar_030 のタメ口）"
+                  },
+                  {
+                    "text": "할머니",
+                    "vocab": "vocab_366"
+                  },
+                  {
+                    "text": "집",
+                    "vocab": "vocab_009"
+                  },
+                  {
+                    "text": "앞이",
+                    "vocab": "vocab_139",
+                    "noteJa": "앞（前）＋이"
+                  },
+                  {
+                    "text": "바다야",
+                    "vocab": "vocab_381",
+                    "noteJa": "바다＋야（이에요 のタメ口）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "부산에서 바다를 보을 수 있어?",
+            "pronunciation": "プサネソ バダルル ボウル ッス イッソ",
+            "japanese": "（釜山で海を見られる、のつもり）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 볼 수 있어? 응! 할머니 집 앞이 바다야!",
+                "pronunciation": "ハハ ポル ッス イッソ ウン ハルモニ ジプ アピ バダヤ",
+                "japanese": "ははは、「ポル ッス イッソ」ね？うん！おばあちゃんの家の前が海なの！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "볼 수 있어",
+                    "pronunciation": "ポル ッス イッソ",
+                    "japanese": "見られる？",
+                    "noteJa": "보다（見る）は、パッチムがないので ㄹ 수 있어（grammar_030）"
+                  },
+                  {
+                    "text": "응",
+                    "vocab": "vocab_130"
+                  },
+                  {
+                    "text": "할머니",
+                    "vocab": "vocab_366"
+                  },
+                  {
+                    "text": "집",
+                    "vocab": "vocab_009"
+                  },
+                  {
+                    "text": "앞이",
+                    "vocab": "vocab_139",
+                    "noteJa": "앞（前）＋이"
+                  },
+                  {
+                    "text": "바다야",
+                    "vocab": "vocab_381",
+                    "noteJa": "바다＋야（이에요 のタメ口）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "釜山で海を見られる？",
+          "answers": [
+            "부산에서 바다를 볼 수 있어?",
+            "바다를 볼 수 있어?",
+            "부산에서 바다 볼 수 있어?",
+            "바다 볼 수 있어?"
+          ]
+        }
+      },
+      {
+        "task": "おばあさんへの新年のあいさつを練習しよう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "아, 우리 할머니는 일본어를 못 하셔. 한국어로 인사해야 해!",
+            "pronunciation": "ア ウリ ハルモニヌン イルボノルル モッ ハショ ハングゴロ インサヘヤ ヘ",
+            "japanese": "あ、うちのおばあちゃんは、日本語ができないの。韓国語であいさつしなきゃ！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "우리",
+                "vocab": "vocab_125"
+              },
+              {
+                "text": "할머니는",
+                "vocab": "vocab_366",
+                "noteJa": "할머니＋는"
+              },
+              {
+                "text": "일본어를",
+                "pronunciation": "イルボノルル",
+                "japanese": "日本語を"
+              },
+              {
+                "text": "못 하셔",
+                "pronunciation": "モッ ハショ",
+                "japanese": "できないの",
+                "noteJa": "못（〜できない。第9章）＋하시다（なさる。하다 の尊敬の形）のタメ口。［모타셔］。尊敬の形は第16章で習う"
+              },
+              {
+                "text": "한국어로",
+                "vocab": "vocab_047",
+                "noteJa": "한국어＋로（〜で）"
+              },
+              {
+                "text": "인사해야 해",
+                "pronunciation": "インサヘヤ ヘ",
+                "japanese": "あいさつしなきゃ",
+                "noteJa": "인사（あいさつ）＋하다＋야 해（grammar_031 のタメ口）"
+              }
+            ]
+          },
+          {
+            "speaker": "friend",
+            "korean": "자, 연습! 할머니한테 새해 인사!",
+            "pronunciation": "チャ ヨンスプ ハルモニハンテ セヘ インサ",
+            "japanese": "さあ、練習！おばあちゃんに、新年のあいさつ！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "자",
+                "pronunciation": "チャ",
+                "japanese": "さあ",
+                "noteJa": "何かを始めるときの言葉"
+              },
+              {
+                "text": "연습",
+                "pronunciation": "ヨンスプ",
+                "japanese": "練習"
+              },
+              {
+                "text": "할머니한테",
+                "vocab": "vocab_366",
+                "noteJa": "할머니＋한테（〜に。第14章）"
+              },
+              {
+                "text": "새해",
+                "pronunciation": "セヘ",
+                "japanese": "新年"
+              },
+              {
+                "text": "인사",
+                "pronunciation": "インサ",
+                "japanese": "あいさつ"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "새해 복 많이 받으세요!",
+            "pronunciation": "セヘ ボン マニ バドゥセヨ",
+            "japanese": "新年おめでとうございます！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "완벽해! 할머니가 정말 좋아하실 거야!",
+                "pronunciation": "ワンビョケ ハルモニガ ジョンマル ジョアハシル ッコヤ",
+                "japanese": "完ぺき！おばあちゃん、きっとすごく喜ぶよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "완벽해",
+                    "pronunciation": "ワンビョケ",
+                    "japanese": "完ぺき",
+                    "noteJa": "완벽（完璧）＋해。［완벼캐］"
+                  },
+                  {
+                    "text": "할머니가",
+                    "vocab": "vocab_366",
+                    "noteJa": "할머니＋가"
+                  },
+                  {
+                    "text": "정말",
+                    "vocab": "vocab_243"
+                  },
+                  {
+                    "text": "좋아하실 거야",
+                    "vocab": "vocab_181",
+                    "noteJa": "좋아하다＋시（尊敬）＋ㄹ 거야（〜だろう）。尊敬の 시 は第16章で習う"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "새해 복 많이 받아!",
+            "pronunciation": "セヘ ボン マニ バダ",
+            "japanese": "新年おめでとう！（タメ口）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 할머니한테는 반말 안 돼! 받으세요!",
+                "pronunciation": "ハハ ハルモニハンテヌン バンマル アン ドェ パドゥセヨ",
+                "japanese": "ははは、おばあちゃんにタメ口はだめ！「パドゥセヨ」！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "할머니한테는",
+                    "vocab": "vocab_366",
+                    "noteJa": "할머니＋한테（〜に）＋는"
+                  },
+                  {
+                    "text": "반말",
+                    "vocab": "vocab_128"
+                  },
+                  {
+                    "text": "안 돼",
+                    "pronunciation": "アン ドェ",
+                    "japanese": "だめ",
+                    "noteJa": "안 되다（だめだ）のタメ口"
+                  },
+                  {
+                    "text": "받으세요",
+                    "pronunciation": "パドゥセヨ",
+                    "japanese": "受け取ってください",
+                    "noteJa": "받다＋으세요（ていねいな言い方）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "생일 축하해요!",
+            "pronunciation": "センイル チュカヘヨ",
+            "japanese": "誕生日おめでとうございます！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 그건 생일이야~ 새해 인사!",
+                "pronunciation": "ハハ クゴン センイリヤ セヘ インサ",
+                "japanese": "ははは、それは誕生日だよ～　新年のあいさつ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그건",
+                    "pronunciation": "クゴン",
+                    "japanese": "それは",
+                    "noteJa": "그거（それ）＋는 が縮んだ形"
+                  },
+                  {
+                    "text": "생일이야",
+                    "vocab": "vocab_345",
+                    "noteJa": "생일＋이야"
+                  },
+                  {
+                    "text": "새해",
+                    "pronunciation": "セヘ",
+                    "japanese": "新年"
+                  },
+                  {
+                    "text": "인사",
+                    "pronunciation": "インサ",
+                    "japanese": "あいさつ"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "新年おめでとうございます！（おばあさんに）",
+          "answers": [
+            "새해 복 많이 받으세요!",
+            "할머니, 새해 복 많이 받으세요!"
+          ]
+        }
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-23）。第15章の最後。KTX の車内でハナと（タメ口）。イベントは駅（event_072）で、背景を ktx（新しい場面の背景）にしてから話す。出発した → 부산까지 몇 시간 걸려?（까지。걸리다 は注釈で「時間がかかる」）→ 바다를 볼 수 있어?（grammar_030）→ 한국어로 인사해야 해（grammar_031）→ 새해 복 많이 받으세요（event_067 で覚えたあいさつ。おばあさんにはタメ口を使わない。第16章の尊敬の形へのつなぎ）。所要時間はソウル駅〜釜山駅の約2時間半（2026-12-23 に確かめた）。不正解に、부산부터（에서 との取り違え）、몇 시（몇 시간 との取り違え）、봐야 해（しなければとの取り違え）、보을（으 の付け間違い）、받아（タメ口）、생일 축하해요（場面違い）を入れた。ハナの不正解への返事は、すべて smile／確認：ChatGPT（2026-12-23）"
+  }
+]
