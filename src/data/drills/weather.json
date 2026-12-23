@@ -1,0 +1,143 @@
+[
+  {
+    "id": "drill_016",
+    "titleJa": "天気と予定",
+    "introJa": "天気と、これからの予定の言い方です。「雪・雨が降ります」は 눈이 와요・비가 와요（오다＝来る）。「〜するつもりです・〜でしょう」は 할 거예요・올 거예요、「〜しに行きます」は 사러 가요 のように言います（第14章の文法）。",
+    "questionCount": 10,
+    "items": [
+      {
+        "id": "dq_268",
+        "korean": "눈이 와요",
+        "pronunciation": "ヌニ ワヨ",
+        "japanese": "雪が降ります",
+        "alternatives": [
+          "눈 와요"
+        ]
+      },
+      {
+        "id": "dq_269",
+        "korean": "비가 와요",
+        "pronunciation": "ピガ ワヨ",
+        "japanese": "雨が降ります",
+        "alternatives": [
+          "비 와요"
+        ]
+      },
+      {
+        "id": "dq_270",
+        "korean": "맑아요",
+        "pronunciation": "マルガヨ",
+        "japanese": "晴れています"
+      },
+      {
+        "id": "dq_271",
+        "korean": "흐려요",
+        "pronunciation": "フリョヨ",
+        "japanese": "くもっています"
+      },
+      {
+        "id": "dq_272",
+        "korean": "날씨가 좋아요",
+        "pronunciation": "ナルッシガ ジョアヨ",
+        "japanese": "天気がいいです"
+      },
+      {
+        "id": "dq_273",
+        "korean": "눈이 올 거예요",
+        "pronunciation": "ヌニ オル ッコエヨ",
+        "japanese": "雪が降るでしょう"
+      },
+      {
+        "id": "dq_274",
+        "korean": "비가 올 거예요",
+        "pronunciation": "ピガ オル ッコエヨ",
+        "japanese": "雨が降るでしょう"
+      },
+      {
+        "id": "dq_275",
+        "korean": "뭐 할 거예요",
+        "pronunciation": "ムォ ハル ッコエヨ",
+        "japanese": "何をするつもりですか"
+      },
+      {
+        "id": "dq_276",
+        "korean": "집에서 쉴 거예요",
+        "pronunciation": "チベソ シュィル ッコエヨ",
+        "japanese": "家で休むつもりです"
+      },
+      {
+        "id": "dq_277",
+        "korean": "만들 거예요",
+        "pronunciation": "マンドゥル ッコエヨ",
+        "japanese": "作るつもりです"
+      },
+      {
+        "id": "dq_278",
+        "korean": "먹을 거예요",
+        "pronunciation": "モグル ッコエヨ",
+        "japanese": "食べるつもりです"
+      },
+      {
+        "id": "dq_279",
+        "korean": "놀 거예요",
+        "pronunciation": "ノル ッコエヨ",
+        "japanese": "遊ぶつもりです"
+      },
+      {
+        "id": "dq_280",
+        "korean": "사러 가요",
+        "pronunciation": "サロ ガヨ",
+        "japanese": "買いに行きます"
+      },
+      {
+        "id": "dq_281",
+        "korean": "먹으러 가요",
+        "pronunciation": "モグロ ガヨ",
+        "japanese": "食べに行きます"
+      },
+      {
+        "id": "dq_282",
+        "korean": "놀러 가요",
+        "pronunciation": "ノルロ ガヨ",
+        "japanese": "遊びに行きます"
+      },
+      {
+        "id": "dq_283",
+        "korean": "보러 왔어요",
+        "pronunciation": "ポロ ワッソヨ",
+        "japanese": "見に来ました"
+      }
+    ],
+    "figures": [
+      {
+        "type": "image",
+        "image": "weather",
+        "captionJa": "上の段：눈이 와요（雪が降ります）・비가 와요（雨が降ります）。下の段：맑아요（晴れています）・흐려요（くもっています）。札は、天気予報の書き方（맑음＝晴れ・흐림＝くもり）",
+        "labels": [
+          {
+            "x": 26.3,
+            "y": 45.5,
+            "textJa": "눈"
+          },
+          {
+            "x": 73.7,
+            "y": 45.5,
+            "textJa": "비"
+          },
+          {
+            "x": 26.3,
+            "y": 91.5,
+            "textJa": "맑음"
+          },
+          {
+            "x": 73.7,
+            "y": 91.5,
+            "textJa": "흐림"
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章で足すテーマ（計画 5-0：天気の絵に札。人物は第9章の fig_body・第13章の fig_symptoms と同じ子）。ほかの基本ドリルと同じく、初めから一覧に出る。図は fig_weather（2列×2段。マスの位置は 横 90〜1322・1365〜2597、縦 83〜735・777〜1428 画素。縦は fig_symptoms と同じ）。札は短い名詞（눈・비・맑음・흐림。reading_012 の天気予報の書き方）にして、言い方は captionJa に書いた。項目は、天気の言い方と、〜(으)ㄹ 거예요・〜(으)러 の形／確認：ChatGPT（2026-12-21）"
+  }
+]

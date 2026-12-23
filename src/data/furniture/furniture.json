@@ -497,5 +497,44 @@
     "vocab": "vocab_336",
     "reviewed": true,
     "notes": "教材側で作成（2026-12-20）。第13章で足す家具（開発者が選んだ：「温水マット」）。韓国語の名前は vocab_336（온수매트）。絵は fur_onsu_mat・room_onsu_mat（クリーム色のキルティングのマットと、お湯を温める小さな白い機械。ラグの所）。出るタイミング：event_060（初雪の日、「温水マットがあれば…」）を終えてから。値段はカフェの黒板（260）の少し上。レベルは同じ Lv.9（第13章までに届くレベルにするため）／確認：ChatGPT（2026-12-20）"
+  },
+  {
+    "id": "furniture_041",
+    "nameJa": "雪だるまの置物",
+    "slot": "window",
+    "price": 150,
+    "level": 9,
+    "milestone": null,
+    "afterEvent": "event_062",
+    "image": "snowman",
+    "vocab": "vocab_344",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章で足す家具（開発者が選んだ：「雪だるまの置物」）。韓国語の名前は vocab_344（눈사람）。絵は fur_snowman・room_snowman（つやのある白い陶器の2段の雪だるま。赤と白のしまの毛糸の帽子と赤いマフラー。低い丸い木の台にのせて、床にじかに置く。窓のそば）。出るタイミング：event_062（雪の公園でハナと雪だるまを作る）を終えてから。値段は観葉植物・加湿器と同じ 150。レベルは第13章の家具と同じ Lv.9／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "furniture_042",
+    "nameJa": "電球のガーランド",
+    "slot": "wall_right",
+    "price": null,
+    "level": null,
+    "milestone": null,
+    "giftEvent": "event_064",
+    "image": "garland",
+    "vocab": "vocab_358",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章で足す家具（開発者が選んだ：「電球のガーランド」）。韓国語の名前は vocab_358（꼬마전구）。絵は fur_garland・room_garland（こげ茶色のコードに、しずく形の小さな電球と、松の枝・金色の星。右の細い壁に3段にたるませて掛ける）。買わずにもらう家具：お菓子の花束を作ったあと、スジンが「うちにもう1つあるので」とくれる（story_047）。event_064 を終えたときにもらう（giftEvent）／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "furniture_043",
+    "nameJa": "小さなクリスマスツリー",
+    "slot": "floor_right",
+    "price": 300,
+    "level": 9,
+    "milestone": null,
+    "afterEvent": "event_066",
+    "image": "christmas_tree",
+    "vocab": "vocab_359",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章で足す家具（開発者が選んだ：「小さなクリスマスツリー」）。韓国語の名前は vocab_359（크리스마스트리）。絵は fur_christmas_tree・room_christmas_tree（編んだかごの鉢に入れた、腰くらいの高さのもみの木。赤と金の玉、白いリボン、木の星、てっぺんに金の星、小さな電球。部屋の右手前）。出るタイミング：event_066（先生の「部屋に小さなツリーを飾るのもいい」）を終えてから。値段は灯ろう・細長い本棚と同じ 300。レベルは Lv.9／確認：ChatGPT（2026-12-21）"
   }
 ]

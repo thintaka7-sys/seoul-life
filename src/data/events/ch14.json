@@ -1,0 +1,243 @@
+[
+  {
+    "id": "event_061",
+    "chapter": 14,
+    "location": "home",
+    "requires": [
+      "event_060"
+    ],
+    "objectiveJa": "先生と、天気の言い方を勉強しよう",
+    "actionJa": "授業を受ける",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "初雪の次の朝。第14章のはじまりです。"
+      },
+      {
+        "type": "story",
+        "id": "story_045"
+      },
+      {
+        "type": "message",
+        "textJa": "天気の言葉と、「〜するつもり・〜でしょう」の言い方を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_337",
+          "vocab_338",
+          "vocab_339",
+          "vocab_340",
+          "vocab_341",
+          "vocab_342",
+          "vocab_343"
+        ],
+        "grammar": [
+          "grammar_028"
+        ]
+      },
+      {
+        "type": "message",
+        "textJa": "スマホの天気予報を見てみましょう。"
+      },
+      {
+        "type": "reading",
+        "id": "reading_012"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "ハナと、雪の公園へ行きましょう。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-21）。第14章のはじめ。初雪の次の朝、先生の授業（おはなし）→ 天気の言葉と 〜(으)ㄹ 거예요（grammar_028）→ 天気予報のアプリを読む（reading_012）→ 聞き取り → 公園へ"
+  },
+  {
+    "id": "event_062",
+    "chapter": 14,
+    "location": "park",
+    "requires": [
+      "event_061"
+    ],
+    "objectiveJa": "雪の公園で、ハナと遊ぼう",
+    "actionJa": "ハナと会う",
+    "steps": [
+      {
+        "type": "story",
+        "id": "story_046"
+      },
+      {
+        "type": "background",
+        "id": "snow_park"
+      },
+      {
+        "type": "message",
+        "textJa": "雪遊びと、誕生日の言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_344",
+          "vocab_345",
+          "vocab_346",
+          "vocab_347",
+          "vocab_348"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "park_004"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "ハナと一緒に、ベンチの横に小さな雪だるまを作りました。来週はハナの誕生日。プレゼントを買いに、コンビニへ行きましょう。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-21）。第14章。雪の公園（おはなし）→ 背景 snow_park（新しい場面の背景。会話の間も雪の公園にする）→ 雪遊びと誕生日の言葉 → ハナと会話（park_004。タメ口の 거야）→ 聞き取り。終えると、家具の雪だるまの置物（furniture_041）が出る（afterEvent）"
+  },
+  {
+    "id": "event_063",
+    "chapter": 14,
+    "location": "convenience_store",
+    "requires": [
+      "event_062"
+    ],
+    "objectiveJa": "コンビニで、ハナの誕生日プレゼントを選ぼう",
+    "actionJa": "買い物をする",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "ハナの誕生日プレゼントを買いに、コンビニに来ました。「〜しに来ました」の言い方を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_349",
+          "vocab_350",
+          "vocab_351",
+          "vocab_352"
+        ],
+        "grammar": [
+          "grammar_029"
+        ]
+      },
+      {
+        "type": "conversation",
+        "id": "convenience_store_005"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "チョコレートとグミと、包装紙を買いました。家に帰りましょう。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-21）。第14章。〜(으)러 가요・와요（grammar_029）→ ソヨンと会話（convenience_store_005。뭐 사러 오셨어요? → 선물 사러 왔어요 → 과자 꽃다발 → 집에서 만들 거예요）→ 聞き取り"
+  },
+  {
+    "id": "event_064",
+    "chapter": 14,
+    "location": "home",
+    "requires": [
+      "event_063"
+    ],
+    "objectiveJa": "スジンさんと、お菓子の花束を作ろう",
+    "actionJa": "スジンさんと話す",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "家に帰ると、となりのスジンさんに会いました。誕生日とプレゼントの言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_353",
+          "vocab_354",
+          "vocab_355",
+          "vocab_356"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "home_011"
+      },
+      {
+        "type": "story",
+        "id": "story_047"
+      },
+      {
+        "type": "message",
+        "textJa": "スジンさんから、電球のガーランドをもらいました。部屋の右の壁に飾れます。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-21）。第14章。スジンと会話（home_011。과자 꽃다발을 만들 거예요 → 다음 주예요 → 미역국 → 리본은 없어요 → 줄게요）→ 一緒に花束を作る（おはなし。一枚絵）→ 家具の電球のガーランド（furniture_042 をもらう。giftEvent）"
+  },
+  {
+    "id": "event_065",
+    "chapter": 14,
+    "location": "cafe",
+    "requires": [
+      "event_064"
+    ],
+    "objectiveJa": "ハナの誕生日を、カフェでお祝いしよう",
+    "actionJa": "ハナと話す",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "ハナの誕生日。ジフンさんのカフェで、小さなパーティーです。「もらう」の言い方を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_357"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "cafe_017"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "ジフンさんが、ろうそくを立てた小さなケーキを運んできてくれました。みんなで、ハナの誕生日をお祝いしました。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-21）。第14章。ジフンのカフェでハナの誕生日（cafe_017。タメ口）：생일 축하해! 이거 선물이야 → 수진 씨하고 같이 만들었어 → 뭐 받았어?（받다）→ 聞き取り"
+  },
+  {
+    "id": "event_066",
+    "chapter": 14,
+    "location": "home",
+    "requires": [
+      "event_065"
+    ],
+    "objectiveJa": "家で、先生と今週をふり返ろう",
+    "actionJa": "授業を受ける",
+    "steps": [
+      {
+        "type": "column",
+        "id": "column_014"
+      },
+      {
+        "type": "story",
+        "id": "story_048"
+      },
+      {
+        "type": "chapterEnd",
+        "textJa": "第14章「初雪とハナの誕生日」、クリアです！「〜するつもり」と予定を言い、「〜しに行く」と目的を言って、友だちの誕生日を祝えるようになりました。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-21）。第14章の終わり。コラム（誕生日とわかめスープ）→ 先生とふり返り（クリスマスの予定。家具の小さなクリスマスツリー furniture_043 へのつなぎ。afterEvent）"
+  }
+]

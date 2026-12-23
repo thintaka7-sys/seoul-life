@@ -3316,12 +3316,20 @@ h2.step-heading {
 
 .compare__word {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: 4px;
   margin: 0;
   font-family: var(--font-ko);
   font-size: 1.25rem;
   font-weight: 700;
+}
+
+/* 比べる図の短い項目（空白を含めて6文字まで。갈 거예요・사러 왔어요 など）は、空白で折らない。入りきらなければ、読み上げのボタンが下の行に回る。
+   長い項目（걸렸어서 왔어요 など）は、折らないと枠からはみ出すので、今までどおり空白で折る（Phase 8 区切り4） */
+.compare__word--short > span[lang='ko'] {
+  white-space: nowrap;
 }
 
 .compare__word p,

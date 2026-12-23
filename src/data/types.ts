@@ -531,7 +531,7 @@ export type EventStep =
 export const EVENT_STEP_TYPES = ['message', 'learn', 'conversation', 'column', 'dictionary', 'dayEnd', 'background', 'story', 'reading', 'order', 'listening', 'chapterEnd', 'hangulIntro', 'book'] as const
 
 /** 施設のほかに使える、場面の背景のID（画像は docs/ART_GUIDE.md の手順で作る。画像がなければ施設の背景のまま） */
-export const SCENE_BACKGROUNDS = ['entrance', 'airport', 'taxi', 'street', 'home_moving', 'subway', 'downtown', 'clothes_shop', 'hospital_lobby'] as const
+export const SCENE_BACKGROUNDS = ['entrance', 'airport', 'taxi', 'street', 'home_moving', 'subway', 'downtown', 'clothes_shop', 'hospital_lobby', 'snow_park'] as const
 
 /** イベント：どの施設で、何を、どの順に行うか */
 export interface GameEvent {
@@ -575,7 +575,7 @@ export const FIGURE_ARROWS = ['up', 'down', 'left', 'right'] as const
  * 図の絵のキー（docs/CONTENT_FORMAT.md 10-15）。口の形・息の出方は Gemini の絵（fig_mouth_sheet・fig_breath_sheet のマス）、
  * パッチムで止める位置（final_…）は画面の作りで描く図（components/figures/finalDiagram.ts）
  */
-export const FIGURE_IMAGES = ['mouth_eo', 'mouth_o', 'mouth_eu', 'mouth_u', 'breath_weak', 'breath_strong', 'final_back', 'final_tip', 'final_lips', 'body', 'face', 'position', 'colors', 'clothes', 'opposites', 'symptoms'] as const
+export const FIGURE_IMAGES = ['mouth_eo', 'mouth_o', 'mouth_eu', 'mouth_u', 'breath_weak', 'breath_strong', 'final_back', 'final_tip', 'final_lips', 'body', 'face', 'position', 'colors', 'clothes', 'opposites', 'symptoms', 'weather'] as const
 
 /** 比べる図の1つ */
 export interface CompareItem {

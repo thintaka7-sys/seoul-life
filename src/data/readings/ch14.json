@@ -1,0 +1,200 @@
+[
+  {
+    "id": "reading_012",
+    "chapter": 14,
+    "titleJa": "天気予報のアプリ",
+    "style": "notice",
+    "lines": [
+      {
+        "korean": "오늘 날씨",
+        "pronunciation": "オヌル ナルッシ",
+        "japanese": "今日の天気",
+        "glosses": [
+          {
+            "text": "오늘",
+            "vocab": "vocab_045"
+          },
+          {
+            "text": "날씨",
+            "vocab": "vocab_337"
+          }
+        ]
+      },
+      {
+        "korean": "오전: 흐림",
+        "pronunciation": "オジョン フリム",
+        "japanese": "午前：くもり",
+        "glosses": [
+          {
+            "text": "오전",
+            "vocab": "vocab_201"
+          },
+          {
+            "text": "흐림",
+            "pronunciation": "フリム",
+            "japanese": "くもり",
+            "noteJa": "흐리다（くもっている）の名詞の形。天気予報でよく使う"
+          }
+        ]
+      },
+      {
+        "korean": "오후: 눈",
+        "pronunciation": "オフ ヌン",
+        "japanese": "午後：雪",
+        "glosses": [
+          {
+            "text": "오후",
+            "vocab": "vocab_202"
+          },
+          {
+            "text": "눈",
+            "vocab": "vocab_338"
+          }
+        ]
+      },
+      {
+        "korean": "내일: 맑음",
+        "pronunciation": "ネイル マルグム",
+        "japanese": "明日：晴れ",
+        "glosses": [
+          {
+            "text": "내일",
+            "vocab": "vocab_194"
+          },
+          {
+            "text": "맑음",
+            "pronunciation": "マルグム",
+            "japanese": "晴れ",
+            "noteJa": "맑다（晴れている）の名詞の形。［말금］"
+          }
+        ]
+      },
+      {
+        "korean": "이번 주말: 비",
+        "pronunciation": "イボン ッチュマル ピ",
+        "japanese": "今週末：雨",
+        "glosses": [
+          {
+            "text": "이번 주말",
+            "vocab": "vocab_343",
+            "noteJa": "이번（今度の）＋주말（週末。第8章）。［이번 쭈말］"
+          },
+          {
+            "text": "비",
+            "vocab": "vocab_339"
+          }
+        ]
+      },
+      {
+        "korean": "내일 아침은 많이 추울 거예요.",
+        "pronunciation": "ネイル アチムン マニ チュウル ッコエヨ",
+        "japanese": "明日の朝は、とても寒いでしょう。",
+        "glosses": [
+          {
+            "text": "내일",
+            "vocab": "vocab_194"
+          },
+          {
+            "text": "아침은",
+            "vocab": "vocab_330",
+            "noteJa": "아침＋은"
+          },
+          {
+            "text": "많이",
+            "vocab": "vocab_179"
+          },
+          {
+            "text": "추울 거예요",
+            "vocab": "vocab_261",
+            "noteJa": "춥다（寒い）＋을 거예요。ㅂ が 우 に変わって 추울 거예요（grammar_028）"
+          }
+        ]
+      },
+      {
+        "korean": "따뜻하게 입으세요!",
+        "pronunciation": "ッタットゥタゲ イブセヨ",
+        "japanese": "暖かい服を着てください！",
+        "glosses": [
+          {
+            "text": "따뜻하게",
+            "vocab": "vocab_283",
+            "noteJa": "따뜻하다（暖かい）＋게（〜く）"
+          },
+          {
+            "text": "입으세요",
+            "vocab": "vocab_264",
+            "noteJa": "입다（着る）＋으세요"
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "type": "choice",
+        "questionJa": "今日の午後の天気は？",
+        "choices": [
+          {
+            "textJa": "雪",
+            "correct": true
+          },
+          {
+            "textJa": "雨",
+            "correct": false
+          },
+          {
+            "textJa": "晴れ",
+            "correct": false
+          }
+        ],
+        "explanationJa": "오후: 눈（オフ ヌン）は「午後：雪」です。오전（午前）は 흐림（くもり）です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "明日の天気は？",
+        "choices": [
+          {
+            "textJa": "晴れ",
+            "correct": true
+          },
+          {
+            "textJa": "くもり",
+            "correct": false
+          },
+          {
+            "textJa": "雨",
+            "correct": false
+          }
+        ],
+        "explanationJa": "내일: 맑음（ネイル マルグム）は「明日：晴れ」です。맑음 は、맑아요（晴れています）の名詞の形です。"
+      },
+      {
+        "type": "find",
+        "findIn": "lines",
+        "questionJa": "「雨」はどれ？本文から探して押そう",
+        "answer": "비",
+        "explanationJa": "비（ピ）は「雨」です。今週末（이번 주말）は、雨の予報です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "明日の朝は、どうするといい？",
+        "choices": [
+          {
+            "textJa": "暖かい服を着る",
+            "correct": true
+          },
+          {
+            "textJa": "傘を持って行く",
+            "correct": false
+          },
+          {
+            "textJa": "家で休む",
+            "correct": false
+          }
+        ],
+        "explanationJa": "추울 거예요（寒いでしょう）、따뜻하게 입으세요（暖かい服を着てください）と書いてあります。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章。スマホの天気予報のアプリの画面（style: notice）。韓国の天気予報では、맑음（晴れ）・흐림（くもり）・눈・비 のように、短い名詞の形で書くことが多い。맑음・흐림 は単語にせず、注釈で出す（基本ドリル drill_016 の図の札にも使う）。추울 거예요 は、ㅂ が 우 に変わる形（추워요 と同じ）／確認：ChatGPT（2026-12-21）"
+  }
+]

@@ -1,0 +1,1772 @@
+[
+  {
+    "id": "park_004",
+    "chapter": 14,
+    "location": "park",
+    "character": "friend",
+    "turns": [
+      {
+        "task": "雪だるまを作るつもりだと、タメ口で言おう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "나는 눈 사진 찍을 거야! 너는 뭐 할 거야?",
+            "pronunciation": "ナヌン ヌン サジン ッチグル ッコヤ ノヌン ムォ ハル ッコヤ",
+            "japanese": "私は雪の写真を撮るつもり！あなたは何するの？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "나는",
+                "vocab": "vocab_129",
+                "noteJa": "나（私。タメ口）＋는"
+              },
+              {
+                "text": "눈",
+                "vocab": "vocab_338"
+              },
+              {
+                "text": "사진",
+                "vocab": "vocab_120"
+              },
+              {
+                "text": "찍을 거야",
+                "pronunciation": "ッチグル ッコヤ",
+                "japanese": "撮るつもり",
+                "noteJa": "찍다（撮る）＋을 거야（〜するつもり。grammar_028 のタメ口）"
+              },
+              {
+                "text": "너는",
+                "pronunciation": "ノヌン",
+                "japanese": "あなたは・君は",
+                "noteJa": "너（あなた。タメ口）＋는"
+              },
+              {
+                "text": "뭐",
+                "vocab": "vocab_041"
+              },
+              {
+                "text": "할 거야",
+                "pronunciation": "ハル ッコヤ",
+                "japanese": "するつもり？",
+                "noteJa": "하다＋ㄹ 거야（grammar_028 のタメ口）。たずねるときは 할 거야?"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "나는 눈사람 만들 거야!",
+            "pronunciation": "ナヌン ヌンッサラム マンドゥル ッコヤ",
+            "japanese": "私は雪だるまを作るつもり！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "좋아! 그럼 나도 같이 만들 거야!",
+                "pronunciation": "チョア クロム ナド ガチ マンドゥル ッコヤ",
+                "japanese": "いいね！じゃあ、私も一緒に作る！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋아",
+                    "vocab": "vocab_113",
+                    "noteJa": "좋아요 のタメ口"
+                  },
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "나도",
+                    "vocab": "vocab_129",
+                    "noteJa": "나＋도（〜も）"
+                  },
+                  {
+                    "text": "같이",
+                    "vocab": "vocab_112"
+                  },
+                  {
+                    "text": "만들 거야",
+                    "pronunciation": "マンドゥル ッコヤ",
+                    "japanese": "作るつもり",
+                    "noteJa": "만들다（作る）＋거야。パッチムが ㄹ なので 거야 だけ（grammar_028）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "나는 눈사람 만들었어!",
+            "pronunciation": "ナヌン ヌンッサラム マンドゥロッソ",
+            "japanese": "私は雪だるまを作った！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "어? 벌써? 어디 있어?",
+                "pronunciation": "オ ポルッソ オディ イッソ",
+                "japanese": "え？もう？どこにあるの？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "벌써",
+                    "pronunciation": "ポルッソ",
+                    "japanese": "もう"
+                  },
+                  {
+                    "text": "어디",
+                    "vocab": "vocab_123"
+                  },
+                  {
+                    "text": "있어",
+                    "vocab": "vocab_087",
+                    "noteJa": "있어요 のタメ口"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "나는 눈사람 만들 거예요!",
+            "pronunciation": "ナヌン ヌンッサラム マンドゥル ッコエヨ",
+            "japanese": "私は雪だるまを作るつもりです！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 왜 존댓말이야? 우리는 반말!",
+                "pronunciation": "ハハ ウェ ジョンデンマリヤ ウリヌン バンマル",
+                "japanese": "ははは、なんで敬語なの？私たちはタメ口！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "왜",
+                    "vocab": "vocab_320"
+                  },
+                  {
+                    "text": "존댓말이야",
+                    "pronunciation": "チョンデンマリヤ",
+                    "japanese": "敬語なの",
+                    "noteJa": "존댓말（ていねいな言葉）＋이야"
+                  },
+                  {
+                    "text": "우리는",
+                    "vocab": "vocab_125",
+                    "noteJa": "우리＋는"
+                  },
+                  {
+                    "text": "반말",
+                    "vocab": "vocab_128"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "私は雪だるまを作るつもり！（タメ口で）",
+          "answers": [
+            "나는 눈사람 만들 거야!",
+            "눈사람 만들 거야!",
+            "난 눈사람 만들 거야!",
+            "나는 눈사람을 만들 거야!",
+            "눈사람을 만들 거야!",
+            "나는 눈사람 만들 거야.",
+            "눈사람 만들 거야."
+          ]
+        }
+      },
+      {
+        "task": "誕生日に何をするのか聞こう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "아, 맞다! 다음 주가 내 생일이야!",
+            "pronunciation": "ア マッタ タウム ッチュガ ネ センイリヤ",
+            "japanese": "あ、そうだ！来週が私の誕生日なの！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "맞다",
+                "pronunciation": "マッタ",
+                "japanese": "そうだ",
+                "noteJa": "何かを思い出したときに言う言葉"
+              },
+              {
+                "text": "다음 주가",
+                "vocab": "vocab_346",
+                "noteJa": "다음 주＋가"
+              },
+              {
+                "text": "내",
+                "pronunciation": "ネ",
+                "japanese": "私の",
+                "noteJa": "나（私。タメ口）＋의 が縮んだ形"
+              },
+              {
+                "text": "생일이야",
+                "vocab": "vocab_345",
+                "noteJa": "생일＋이야（이에요 のタメ口）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "정말? 생일에 뭐 할 거야?",
+            "pronunciation": "チョンマル センイレ ムォ ハル ッコヤ",
+            "japanese": "本当？誕生日に何するの？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "친구들하고 파티할 거야!",
+                "pronunciation": "チングドゥラゴ パティハル ッコヤ",
+                "japanese": "友だちとパーティーをするつもり！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "친구들하고",
+                    "vocab": "vocab_049",
+                    "noteJa": "친구（友だち）＋들（〜たち）＋하고（〜と）"
+                  },
+                  {
+                    "text": "파티할 거야",
+                    "vocab": "vocab_348",
+                    "noteJa": "파티＋하다＋ㄹ 거야（grammar_028 のタメ口）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "정말? 생일 축하해!",
+            "pronunciation": "チョンマル センイル チュカヘ",
+            "japanese": "本当？誕生日おめでとう！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 고마워! 근데 아직이야. 다음 주!",
+                "pronunciation": "ハハ コマウォ クンデ アジギヤ タウム ッチュ",
+                "japanese": "ははは、ありがとう！でも、まだだよ～　来週！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "고마워",
+                    "vocab": "vocab_132"
+                  },
+                  {
+                    "text": "근데",
+                    "pronunciation": "クンデ",
+                    "japanese": "でも",
+                    "noteJa": "그런데 を縮めた話し言葉"
+                  },
+                  {
+                    "text": "아직이야",
+                    "vocab": "vocab_325",
+                    "noteJa": "아직（まだ）＋이야"
+                  },
+                  {
+                    "text": "다음 주",
+                    "vocab": "vocab_346"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "정말? 생일에 뭐 했어?",
+            "pronunciation": "チョンマル センイレ ムォ ヘッソ",
+            "japanese": "本当？誕生日に何したの？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "응? 아직 안 했어. 다음 주야!",
+                "pronunciation": "ウン アジク アン ヘッソ タウム ッチュヤ",
+                "japanese": "え？まだしてないよ～　来週だよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "아직",
+                    "vocab": "vocab_325"
+                  },
+                  {
+                    "text": "안 했어",
+                    "pronunciation": "アン ヘッソ",
+                    "japanese": "していない",
+                    "noteJa": "안（〜ない）＋했어（した。タメ口）"
+                  },
+                  {
+                    "text": "다음 주야",
+                    "vocab": "vocab_346",
+                    "noteJa": "다음 주＋야（이에요 のタメ口。パッチムがないので 야）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "本当？誕生日に何するの？",
+          "answers": [
+            "정말? 생일에 뭐 할 거야?",
+            "생일에 뭐 할 거야?",
+            "진짜? 생일에 뭐 할 거야?"
+          ]
+        }
+      },
+      {
+        "task": "絶対行くと約束しよう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "지훈 씨 카페에서 할 거야. 너도 올 거지?",
+            "pronunciation": "チフン ッシ カペエソ ハル ッコヤ ノド オル ッコジ",
+            "japanese": "ジフンさんのカフェでするの。あなたも来るよね？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "지훈 씨",
+                "pronunciation": "チフン ッシ",
+                "japanese": "ジフンさん",
+                "noteJa": "カフェの店員さん（第3章）"
+              },
+              {
+                "text": "카페에서",
+                "vocab": "vocab_023",
+                "noteJa": "카페＋에서"
+              },
+              {
+                "text": "할 거야",
+                "pronunciation": "ハル ッコヤ",
+                "japanese": "するつもり",
+                "noteJa": "grammar_028 のタメ口"
+              },
+              {
+                "text": "너도",
+                "pronunciation": "ノド",
+                "japanese": "あなたも",
+                "noteJa": "너（あなた。タメ口）＋도"
+              },
+              {
+                "text": "올 거지",
+                "vocab": "vocab_340",
+                "noteJa": "오다（来る）＋ㄹ 거지?（〜するよね？と確かめる言い方）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "응, 꼭 갈게!",
+            "pronunciation": "ウン ッコク カルッケ",
+            "japanese": "うん、絶対行くね！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "좋아! 기다릴게!",
+                "pronunciation": "チョア キダリルッケ",
+                "japanese": "やった！待ってるね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋아",
+                    "vocab": "vocab_113",
+                    "noteJa": "좋아요 のタメ口"
+                  },
+                  {
+                    "text": "기다릴게",
+                    "vocab": "vocab_323",
+                    "noteJa": "기다리다（待つ）＋ㄹ게（〜するね。grammar_025 のタメ口）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응, 꼭 올게!",
+            "pronunciation": "ウン ッコク オルッケ",
+            "japanese": "（うん、絶対行くね、のつもり）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 그럴 때는 갈게!",
+                "pronunciation": "ハハ クロル ッテヌン ガルッケ",
+                "japanese": "ははは、そういうときは 갈게（行くね）！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그럴 때는",
+                    "pronunciation": "クロル ッテヌン",
+                    "japanese": "そういうときは"
+                  },
+                  {
+                    "text": "갈게",
+                    "pronunciation": "カルッケ",
+                    "japanese": "行くね",
+                    "noteJa": "가다（行く）＋ㄹ게。相手のいる所へ行くときは、日本語と同じく 가다（行く）を使う。올게 は「（ここへ）来るね」"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응, 꼭 갔어!",
+            "pronunciation": "ウン ッコク カッソ",
+            "japanese": "うん、絶対行った！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "응? 다음 주야~ 하하!",
+                "pronunciation": "ウン タウム ッチュヤ ハハ",
+                "japanese": "え？来週だよ～　ははは！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "다음 주야",
+                    "vocab": "vocab_346",
+                    "noteJa": "다음 주＋야（이에요 のタメ口）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "うん、絶対行くね！",
+          "answers": [
+            "응, 꼭 갈게!",
+            "꼭 갈게!",
+            "응, 갈게!",
+            "갈게!",
+            "응, 꼭 갈게.",
+            "꼭 갈게."
+          ]
+        }
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章。雪の公園でハナと（タメ口）。イベントは公園（event_062）で、背景を snow_park（雪の公園。新しい場面の背景）にしてから話す。뭐 할 거야?（grammar_028 のタメ口）→ 눈사람 만들 거야（ㄹ の言葉は 거야 だけ）→ 다음 주가 내 생일이야 → 생일에 뭐 할 거야? → 올 거지? → 꼭 갈게（grammar_025 の約束。grammar_028 の比べる図の 갈게요・갈 거예요 とつながる）。不正解に、敬語を使った 만들 거예요、過去の形（만들었어・갔어）、相手の所へ行くのに 올게 を使った形を入れた。ハナの不正解への返事は、決まり（CONTENT_FORMAT 10-4）のとおり、すべて smile（区切り4 の計画 Q2 A で直した。2026-12-23）／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "convenience_store_005",
+    "chapter": 14,
+    "location": "convenience_store",
+    "character": "store_clerk",
+    "turns": [
+      {
+        "task": "友だちの誕生日プレゼントを買いに来たと言おう",
+        "lines": [
+          {
+            "speaker": "store_clerk",
+            "korean": "어서 오세요! 오늘은 뭐 사러 오셨어요?",
+            "pronunciation": "オソ オセヨ オヌルン ムォ サロ オショッソヨ",
+            "japanese": "いらっしゃいませ！今日は、何を買いにいらっしゃいましたか？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "어서 오세요",
+                "vocab": "vocab_010"
+              },
+              {
+                "text": "오늘은",
+                "vocab": "vocab_045",
+                "noteJa": "오늘＋은"
+              },
+              {
+                "text": "뭐",
+                "vocab": "vocab_041"
+              },
+              {
+                "text": "사러",
+                "vocab": "vocab_263",
+                "noteJa": "사다（買う）＋러（〜しに。grammar_029）"
+              },
+              {
+                "text": "오셨어요",
+                "vocab": "vocab_340",
+                "noteJa": "오다（来る）の尊敬の過去の形。第13章の 어떻게 오셨어요? と同じ"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "친구 생일 선물 사러 왔어요.",
+            "pronunciation": "チング センイル ソンムル サロ ワッソヨ",
+            "japanese": "友だちの誕生日プレゼントを買いに来ました。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "와, 생일 선물이요? 좋아요!",
+                "pronunciation": "ワ センイル ソンムリヨ チョアヨ",
+                "japanese": "わあ、誕生日プレゼントですか？いいですね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "생일",
+                    "vocab": "vocab_345"
+                  },
+                  {
+                    "text": "선물이요",
+                    "vocab": "vocab_250",
+                    "noteJa": "선물＋이요"
+                  },
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "친구 생일 선물 사서 왔어요.",
+            "pronunciation": "チング センイル ソンムル サソ ワッソヨ",
+            "japanese": "友だちの誕生日プレゼントを買ってから来ました。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "네? 벌써 사셨어요?",
+                "pronunciation": "ネ ポルッソ サショッソヨ",
+                "japanese": "えっ？もう買われたんですか？",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "벌써",
+                    "pronunciation": "ポルッソ",
+                    "japanese": "もう"
+                  },
+                  {
+                    "text": "사셨어요",
+                    "vocab": "vocab_263",
+                    "noteJa": "사다（買う）の尊敬の過去の形"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "친구 생일 선물 사러 갔어요.",
+            "pronunciation": "チング センイル ソンムル サロ ガッソヨ",
+            "japanese": "友だちの誕生日プレゼントを買いに行きました。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "하하, 여기 오셨잖아요~",
+                "pronunciation": "ハハ ヨギ オショッチャナヨ",
+                "japanese": "ははは、ここに来られたじゃないですか～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "여기",
+                    "vocab": "vocab_044"
+                  },
+                  {
+                    "text": "오셨잖아요",
+                    "vocab": "vocab_340",
+                    "noteJa": "오셨어요（いらっしゃいました）＋잖아요（〜じゃないですか）。今いる所に「来た」ので、가다（行く）ではなく 오다（来る）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "友だちの誕生日プレゼントを買いに来ました。",
+          "answers": [
+            "친구 생일 선물 사러 왔어요.",
+            "생일 선물 사러 왔어요.",
+            "친구 생일 선물을 사러 왔어요.",
+            "선물 사러 왔어요.",
+            "친구 선물 사러 왔어요."
+          ]
+        }
+      },
+      {
+        "task": "友だちはチョコレートとグミが好きだと答えよう",
+        "lines": [
+          {
+            "speaker": "store_clerk",
+            "korean": "친구가 뭘 좋아해요?",
+            "pronunciation": "チングガ ムォル ジョアヘヨ",
+            "japanese": "お友だちは、何が好きですか？",
+            "glosses": [
+              {
+                "text": "친구가",
+                "vocab": "vocab_049",
+                "noteJa": "친구＋가"
+              },
+              {
+                "text": "뭘",
+                "pronunciation": "ムォル",
+                "japanese": "何を",
+                "noteJa": "뭐를 が縮んだ形。「何が好き」は 뭘 좋아해요"
+              },
+              {
+                "text": "좋아해요",
+                "vocab": "vocab_181"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "초콜릿하고 젤리를 좋아해요.",
+            "pronunciation": "チョコルリタゴ ジェルリルル ジョアヘヨ",
+            "japanese": "チョコレートとグミが好きです。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "그럼 과자 꽃다발 어때요? 요즘 인기예요!",
+                "pronunciation": "クロム グァジャ ッコッタバル オッテヨ ヨジュム インッキエヨ",
+                "japanese": "では、お菓子の花束はどうですか？最近、人気なんです！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "과자",
+                    "vocab": "vocab_093"
+                  },
+                  {
+                    "text": "꽃다발",
+                    "vocab": "vocab_349"
+                  },
+                  {
+                    "text": "어때요",
+                    "vocab": "vocab_204"
+                  },
+                  {
+                    "text": "요즘",
+                    "vocab": "vocab_242"
+                  },
+                  {
+                    "text": "인기예요",
+                    "vocab": "vocab_351",
+                    "noteJa": "인기＋예요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "초콜릿하고 젤리를 만들어요.",
+            "pronunciation": "チョコルリタゴ ジェルリルル マンドゥロヨ",
+            "japanese": "チョコレートとグミを作ります。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "네? 친구가 직접 만들어요?",
+                "pronunciation": "ネ チングガ ジクチョプ マンドゥロヨ",
+                "japanese": "えっ？お友だちが自分で作るんですか？",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "친구가",
+                    "vocab": "vocab_049",
+                    "noteJa": "친구＋가"
+                  },
+                  {
+                    "text": "직접",
+                    "pronunciation": "チクチョプ",
+                    "japanese": "自分で",
+                    "noteJa": "［직쩝］"
+                  },
+                  {
+                    "text": "만들어요",
+                    "vocab": "vocab_350"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "초콜릿하고 젤리를 좋아했어요.",
+            "pronunciation": "チョコルリタゴ ジェルリルル ジョアヘッソヨ",
+            "japanese": "チョコレートとグミが好きでした。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "네? 지금은 안 좋아해요?",
+                "pronunciation": "ネ チグムン アン ジョアヘヨ",
+                "japanese": "えっ？今は好きじゃないんですか？",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "지금은",
+                    "vocab": "vocab_086",
+                    "noteJa": "지금（今）＋은"
+                  },
+                  {
+                    "text": "안",
+                    "pronunciation": "アン",
+                    "japanese": "〜ない"
+                  },
+                  {
+                    "text": "좋아해요",
+                    "vocab": "vocab_181"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "チョコレートとグミが好きです。",
+          "answers": [
+            "초콜릿하고 젤리를 좋아해요.",
+            "초콜릿하고 젤리 좋아해요.",
+            "초콜릿이랑 젤리를 좋아해요.",
+            "초콜릿하고 젤리요."
+          ]
+        }
+      },
+      {
+        "task": "家で作るつもりだと言おう",
+        "lines": [
+          {
+            "speaker": "store_clerk",
+            "korean": "포장지도 새로 나왔어요. 꽃다발은 어디서 만들 거예요?",
+            "pronunciation": "ポジャンジド セロ ナワッソヨ ッコッタバルン オディソ マンドゥル ッコエヨ",
+            "japanese": "包装紙も、新しく出ましたよ。花束は、どこで作るつもりですか？",
+            "glosses": [
+              {
+                "text": "포장지도",
+                "pronunciation": "ポジャンジド",
+                "japanese": "包装紙も",
+                "noteJa": "포장（包装。第12章）＋지（紙）＋도（〜も）"
+              },
+              {
+                "text": "새로",
+                "vocab": "vocab_352"
+              },
+              {
+                "text": "나왔어요",
+                "pronunciation": "ナワッソヨ",
+                "japanese": "出ました",
+                "noteJa": "나오다（出る）の過去の形"
+              },
+              {
+                "text": "꽃다발은",
+                "vocab": "vocab_349",
+                "noteJa": "꽃다발＋은"
+              },
+              {
+                "text": "어디서",
+                "vocab": "vocab_123",
+                "noteJa": "어디（どこ）＋서（에서 の縮んだ形）"
+              },
+              {
+                "text": "만들 거예요",
+                "vocab": "vocab_350",
+                "noteJa": "만들다＋거예요。パッチムが ㄹ なので 거예요 だけ（grammar_028）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "집에서 만들 거예요.",
+            "pronunciation": "チベソ マンドゥル ッコエヨ",
+            "japanese": "家で作るつもりです。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "와, 좋아요! 친구가 정말 좋아할 거예요!",
+                "pronunciation": "ワ チョアヨ チングガ ジョンマル ジョアハル ッコエヨ",
+                "japanese": "わあ、いいですね！お友だち、きっと喜びますよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  },
+                  {
+                    "text": "친구가",
+                    "vocab": "vocab_049",
+                    "noteJa": "친구＋가"
+                  },
+                  {
+                    "text": "정말",
+                    "vocab": "vocab_243"
+                  },
+                  {
+                    "text": "좋아할 거예요",
+                    "vocab": "vocab_181",
+                    "noteJa": "좋아하다（好きだ）＋ㄹ 거예요（〜でしょう。予想。grammar_028）。ここでは、相手が「喜ぶ」の意味"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "집에서 만들을 거예요.",
+            "pronunciation": "チベソ マンドゥルル ッコエヨ",
+            "japanese": "（家で作るつもりです、のつもり）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "네? 아, 만들 거예요?",
+                "pronunciation": "ネ ア マンドゥル ッコエヨ",
+                "japanese": "えっ？あ、「作るつもり」ですか？",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "만들 거예요",
+                    "vocab": "vocab_350",
+                    "noteJa": "パッチムが ㄹ の言葉には、을 ではなく 거예요 だけを付ける（grammar_028）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "집에서 만들었어요.",
+            "pronunciation": "チベソ マンドゥロッソヨ",
+            "japanese": "家で作りました。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "네? 벌써 만들었어요?",
+                "pronunciation": "ネ ポルッソ マンドゥロッソヨ",
+                "japanese": "えっ？もう作ったんですか？",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "벌써",
+                    "pronunciation": "ポルッソ",
+                    "japanese": "もう"
+                  },
+                  {
+                    "text": "만들었어요",
+                    "vocab": "vocab_350",
+                    "noteJa": "만들다 の過去の形"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "家で作るつもりです。",
+          "answers": [
+            "집에서 만들 거예요.",
+            "집에서 만들 거예요!",
+            "제가 집에서 만들 거예요."
+          ]
+        }
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章。コンビニの店員 장서연（ていねいな言葉）。뭐 사러 오셨어요?（grammar_029）→ 친구 생일 선물 사러 왔어요 → 好きな物（초콜릿・젤리。第4章）→ 과자 꽃다발（요즘 인기）→ 어디서 만들 거예요? → 집에서 만들 거예요（grammar_028。ㄹ の言葉）。不正解に、〜아서（사서 왔어요。grammar_029 の比べる図）、今いる所なのに 갔어요、ㄹ の言葉に 을 を付けた 만들을 거예요 を入れた／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "home_011",
+    "chapter": 14,
+    "location": "home",
+    "character": "neighbor",
+    "turns": [
+      {
+        "task": "お菓子の花束を作るつもりだと言おう",
+        "lines": [
+          {
+            "speaker": "neighbor",
+            "korean": "어머, 안녕하세요! 그거 다 뭐예요?",
+            "pronunciation": "オモ アンニョンハセヨ クゴ ダ ムォエヨ",
+            "japanese": "あら、こんにちは！それ、全部何ですか？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "어머",
+                "pronunciation": "オモ",
+                "japanese": "あら",
+                "noteJa": "驚いたときの言葉"
+              },
+              {
+                "text": "안녕하세요",
+                "vocab": "vocab_001"
+              },
+              {
+                "text": "그거",
+                "vocab": "vocab_089"
+              },
+              {
+                "text": "다",
+                "pronunciation": "タ",
+                "japanese": "全部"
+              },
+              {
+                "text": "뭐예요",
+                "vocab": "vocab_041",
+                "noteJa": "뭐＋예요"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "친구 생일 선물이에요. 과자 꽃다발을 만들 거예요.",
+            "pronunciation": "チング センイル ソンムリエヨ クァジャ ッコッタバルル マンドゥル ッコエヨ",
+            "japanese": "友だちの誕生日プレゼントです。お菓子の花束を作るつもりです。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "어머, 예쁘겠어요!",
+                "pronunciation": "オモ イェップゲッソヨ",
+                "japanese": "あら、かわいくなりそうですね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "어머",
+                    "pronunciation": "オモ",
+                    "japanese": "あら",
+                    "noteJa": "驚いたときの言葉"
+                  },
+                  {
+                    "text": "예쁘겠어요",
+                    "vocab": "vocab_269",
+                    "noteJa": "예쁘다（かわいい・きれいだ）＋겠어요（〜そうですね）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "친구 생일 선물이에요. 과자 꽃다발을 먹을 거예요.",
+            "pronunciation": "チング センイル ソンムリエヨ クァジャ ッコッタバルル モグル ッコエヨ",
+            "japanese": "友だちの誕生日プレゼントです。お菓子の花束を食べるつもりです。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "하하, 선물인데 먹어요?",
+                "pronunciation": "ハハ ソンムリンデ モゴヨ",
+                "japanese": "ははは、プレゼントなのに食べるんですか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "선물인데",
+                    "vocab": "vocab_250",
+                    "noteJa": "선물＋인데（〜なのに）"
+                  },
+                  {
+                    "text": "먹어요",
+                    "vocab": "vocab_165"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "친구 생일 선물이에요. 과자 꽃다발을 만들었어요.",
+            "pronunciation": "チング センイル ソンムリエヨ クァジャ ッコッタバルル マンドゥロッソヨ",
+            "japanese": "友だちの誕生日プレゼントです。お菓子の花束を作りました。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "네? 아직 과자만 있는데요?",
+                "pronunciation": "ネ アジク クァジャマン インヌンデヨ",
+                "japanese": "えっ？まだお菓子だけみたいですけど？",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "아직",
+                    "vocab": "vocab_325"
+                  },
+                  {
+                    "text": "과자만",
+                    "vocab": "vocab_093",
+                    "noteJa": "과자＋만（〜だけ）"
+                  },
+                  {
+                    "text": "있는데요",
+                    "pronunciation": "インヌンデヨ",
+                    "japanese": "ありますけど",
+                    "noteJa": "있다＋는데요（〜ですけど）。［인는데요］"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "お菓子の花束を作るつもりです。",
+          "answers": [
+            "과자 꽃다발을 만들 거예요.",
+            "과자 꽃다발 만들 거예요.",
+            "친구 생일 선물이에요. 과자 꽃다발을 만들 거예요.",
+            "꽃다발을 만들 거예요."
+          ]
+        }
+      },
+      {
+        "task": "来週だと答えよう",
+        "lines": [
+          {
+            "speaker": "neighbor",
+            "korean": "친구 생일이 언제예요?",
+            "pronunciation": "チング センイリ オンジェエヨ",
+            "japanese": "お友だちの誕生日は、いつですか？",
+            "glosses": [
+              {
+                "text": "친구",
+                "vocab": "vocab_049"
+              },
+              {
+                "text": "생일이",
+                "vocab": "vocab_345",
+                "noteJa": "생일＋이"
+              },
+              {
+                "text": "언제예요",
+                "vocab": "vocab_193",
+                "noteJa": "언제（いつ）＋예요"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "다음 주예요.",
+            "pronunciation": "タウム ッチュエヨ",
+            "japanese": "来週です。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "아, 한국에서는 생일에 미역국을 먹어요.",
+                "pronunciation": "ア ハングゲソヌン センイレ ミヨククグル モゴヨ",
+                "japanese": "あ、韓国では、誕生日にわかめスープを食べるんですよ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "한국에서는",
+                    "vocab": "vocab_029",
+                    "noteJa": "한국（韓国）＋에서는（〜では）"
+                  },
+                  {
+                    "text": "생일에",
+                    "vocab": "vocab_345",
+                    "noteJa": "생일＋에"
+                  },
+                  {
+                    "text": "미역국을",
+                    "vocab": "vocab_353",
+                    "noteJa": "미역국＋을。［미역꾸글］"
+                  },
+                  {
+                    "text": "먹어요",
+                    "vocab": "vocab_165"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "지난주예요.",
+            "pronunciation": "チナンジュエヨ",
+            "japanese": "先週です。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "어머, 벌써 지났어요?",
+                "pronunciation": "オモ ポルッソ ジナッソヨ",
+                "japanese": "あら、もう過ぎたんですか？",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "어머",
+                    "pronunciation": "オモ",
+                    "japanese": "あら",
+                    "noteJa": "驚いたときの言葉"
+                  },
+                  {
+                    "text": "벌써",
+                    "pronunciation": "ポルッソ",
+                    "japanese": "もう"
+                  },
+                  {
+                    "text": "지났어요",
+                    "pronunciation": "チナッソヨ",
+                    "japanese": "過ぎました",
+                    "noteJa": "지나다（過ぎる）の過去の形。지난주（先週）の 지난 も、この言葉から"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "생일이에요.",
+            "pronunciation": "センイリエヨ",
+            "japanese": "誕生日です。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "네, 생일이요... 언제요?",
+                "pronunciation": "ネ センイリヨ オンジェヨ",
+                "japanese": "はい、誕生日は……いつですか？",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "생일이요",
+                    "vocab": "vocab_345",
+                    "noteJa": "생일＋이요"
+                  },
+                  {
+                    "text": "언제요",
+                    "vocab": "vocab_193",
+                    "noteJa": "언제＋요"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "来週です。",
+          "answers": [
+            "다음 주예요.",
+            "다음 주요.",
+            "다음 주예요!"
+          ]
+        }
+      },
+      {
+        "task": "包装紙はあるけれど、リボンはないと言おう",
+        "lines": [
+          {
+            "speaker": "neighbor",
+            "korean": "포장지하고 리본은 있어요?",
+            "pronunciation": "ポジャンジハゴ リボヌン イッソヨ",
+            "japanese": "包装紙とリボンは、ありますか？",
+            "glosses": [
+              {
+                "text": "포장지하고",
+                "pronunciation": "ポジャンジハゴ",
+                "japanese": "包装紙と",
+                "noteJa": "포장지（包装紙）＋하고（〜と）"
+              },
+              {
+                "text": "리본은",
+                "vocab": "vocab_355",
+                "noteJa": "리본＋은"
+              },
+              {
+                "text": "있어요",
+                "vocab": "vocab_087"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "포장지는 있지만 리본은 없어요.",
+            "pronunciation": "ポジャンジヌン イッチマン リボヌン オプソヨ",
+            "japanese": "包装紙はあるけれど、リボンはありません。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "어머, 저한테 예쁜 리본이 있어요. 줄게요!",
+                "pronunciation": "オモ チョハンテ イェップン リボニ イッソヨ チュルッケヨ",
+                "japanese": "あら、私のところに、かわいいリボンがありますよ。あげますね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "어머",
+                    "pronunciation": "オモ",
+                    "japanese": "あら",
+                    "noteJa": "驚いたときの言葉"
+                  },
+                  {
+                    "text": "저한테",
+                    "vocab": "vocab_031",
+                    "noteJa": "저（私）＋한테（〜に・〜のところに）。「私のところにある」は 저한테 있어요"
+                  },
+                  {
+                    "text": "예쁜",
+                    "vocab": "vocab_269",
+                    "noteJa": "예쁘다（かわいい）＋ㄴ（名詞の前の形）"
+                  },
+                  {
+                    "text": "리본이",
+                    "vocab": "vocab_355",
+                    "noteJa": "리본＋이"
+                  },
+                  {
+                    "text": "있어요",
+                    "vocab": "vocab_087"
+                  },
+                  {
+                    "text": "줄게요",
+                    "vocab": "vocab_354",
+                    "noteJa": "주다（あげる）＋ㄹ게요（〜しますね。grammar_025）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "포장지는 있지만 리본도 있어요.",
+            "pronunciation": "ポジャンジヌン イッチマン リボンド イッソヨ",
+            "japanese": "（包装紙はあるけれど、リボンもあります）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "네? 둘 다 있어요? 그럼 괜찮네요!",
+                "pronunciation": "ネ トゥル ダ イッソヨ クロム ゲンチャンネヨ",
+                "japanese": "えっ？両方あるんですか？それなら大丈夫ですね！",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "둘 다",
+                    "vocab": "vocab_021",
+                    "noteJa": "둘（2つ。第3章）＋다（全部）＝両方"
+                  },
+                  {
+                    "text": "있어요",
+                    "vocab": "vocab_087"
+                  },
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "괜찮네요",
+                    "vocab": "vocab_026",
+                    "noteJa": "괜찮다＋네요（〜ですね）。［괜찬네요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "포장지는 없지만 리본은 있어요.",
+            "pronunciation": "ポジャンジヌン オプチマン リボヌン イッソヨ",
+            "japanese": "包装紙はないけれど、リボンはあります。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "네? 그 봉투, 포장지 아니에요?",
+                "pronunciation": "ネ ク ボントゥ ポジャンジ アニエヨ",
+                "japanese": "えっ？その袋、包装紙じゃないんですか？",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "그",
+                    "pronunciation": "ク",
+                    "japanese": "その"
+                  },
+                  {
+                    "text": "봉투",
+                    "vocab": "vocab_105"
+                  },
+                  {
+                    "text": "포장지",
+                    "pronunciation": "ポジャンジ",
+                    "japanese": "包装紙"
+                  },
+                  {
+                    "text": "아니에요",
+                    "pronunciation": "アニエヨ",
+                    "japanese": "ではありません"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "包装紙はあるけれど、リボンはありません。",
+          "answers": [
+            "포장지는 있지만 리본은 없어요.",
+            "포장지는 있는데 리본은 없어요.",
+            "포장지는 있지만 리본이 없어요."
+          ]
+        }
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章。家の前で、となりの 이수진（ていねいな言葉）と。그거 다 뭐예요? → 과자 꽃다발을 만들 거예요（grammar_028）→ 생일이 언제예요? 다음 주예요 → 韓国では誕生日に 미역국（column_014 へ）→ 포장지는 있지만 리본은 없어요（第13章の 〜지만 のふり返り）→ 저한테 리본 있어요. 줄게요（한테・주다）。このあと、一緒に花束を作るおはなし（story_047）。不正解の 있지만 리본도 있어요 は、〜지만（反対のこと）の使い方の間違い／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "cafe_017",
+    "chapter": 14,
+    "location": "cafe",
+    "character": "friend",
+    "turns": [
+      {
+        "task": "誕生日おめでとうと言って、プレゼントを渡そう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "와, 왔어? 고마워!",
+            "pronunciation": "ワ ワッソ コマウォ",
+            "japanese": "わあ、来てくれたの？ありがとう！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "왔어",
+                "vocab": "vocab_340",
+                "noteJa": "오다（来る）の過去の形のタメ口"
+              },
+              {
+                "text": "고마워",
+                "vocab": "vocab_132"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "생일 축하해! 이거 선물이야.",
+            "pronunciation": "センイル チュカヘ イゴ ソンムリヤ",
+            "japanese": "誕生日おめでとう！これ、プレゼント。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "와! 과자 꽃다발이다! 정말 예뻐!",
+                "pronunciation": "ワ クァジャ ッコッタバリダ チョンマル イェッポ",
+                "japanese": "わあ！お菓子の花束だ！すごくかわいい！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "과자",
+                    "vocab": "vocab_093"
+                  },
+                  {
+                    "text": "꽃다발이다",
+                    "vocab": "vocab_349",
+                    "noteJa": "꽃다발＋이다（〜だ。見て驚いたときの言い方）"
+                  },
+                  {
+                    "text": "정말",
+                    "vocab": "vocab_243"
+                  },
+                  {
+                    "text": "예뻐",
+                    "vocab": "vocab_269",
+                    "noteJa": "예뻐요 のタメ口"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "생일 축하해요! 이거 선물이에요.",
+            "pronunciation": "センイル チュカヘヨ イゴ ソンムリエヨ",
+            "japanese": "誕生日おめでとうございます！これ、プレゼントです。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 왜 존댓말이야? 고마워!",
+                "pronunciation": "ハハ ウェ ジョンデンマリヤ コマウォ",
+                "japanese": "ははは、なんで敬語なの？ありがとう！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "왜",
+                    "vocab": "vocab_320"
+                  },
+                  {
+                    "text": "존댓말이야",
+                    "pronunciation": "チョンデンマリヤ",
+                    "japanese": "敬語なの",
+                    "noteJa": "존댓말（ていねいな言葉）＋이야"
+                  },
+                  {
+                    "text": "고마워",
+                    "vocab": "vocab_132"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "생일 축하해! 이거 선물 줘.",
+            "pronunciation": "センイル チュカヘ イゴ ソンムル ジュォ",
+            "japanese": "誕生日おめでとう！これ、プレゼントちょうだい。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 내가 줘? 오늘은 내 생일이야~",
+                "pronunciation": "ハハ ネガ ジュォ オヌルン ネ センイリヤ",
+                "japanese": "ははは、私があげるの？今日は私の誕生日だよ～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "내가",
+                    "pronunciation": "ネガ",
+                    "japanese": "私が",
+                    "noteJa": "나（私。タメ口）＋가 は 내가 になる"
+                  },
+                  {
+                    "text": "줘",
+                    "vocab": "vocab_354",
+                    "noteJa": "줘요 のタメ口"
+                  },
+                  {
+                    "text": "오늘은",
+                    "vocab": "vocab_045",
+                    "noteJa": "오늘＋은"
+                  },
+                  {
+                    "text": "내",
+                    "pronunciation": "ネ",
+                    "japanese": "私の",
+                    "noteJa": "나（私。タメ口）＋의 が縮んだ形"
+                  },
+                  {
+                    "text": "생일이야",
+                    "vocab": "vocab_345",
+                    "noteJa": "생일＋이야"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "誕生日おめでとう！これ、プレゼント。",
+          "answers": [
+            "생일 축하해! 이거 선물이야.",
+            "생일 축하해! 선물이야.",
+            "생일 축하해. 이거 선물이야."
+          ]
+        }
+      },
+      {
+        "task": "となりのスジンさんと一緒に作ったと言おう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "이거 네가 만들었어?",
+            "pronunciation": "イゴ ネガ マンドゥロッソ",
+            "japanese": "これ、あなたが作ったの？",
+            "glosses": [
+              {
+                "text": "이거",
+                "vocab": "vocab_019"
+              },
+              {
+                "text": "네가",
+                "pronunciation": "ネガ",
+                "japanese": "あなたが",
+                "noteJa": "너（あなた。タメ口）＋가 は 네가 になる。내가（私が）と聞き分けやすいように、話し言葉では［니가］と言う人も多い"
+              },
+              {
+                "text": "만들었어",
+                "vocab": "vocab_350",
+                "noteJa": "만들다 の過去の形のタメ口"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "응, 옆집 수진 씨하고 같이 만들었어!",
+            "pronunciation": "ウン ヨプチプ スジン ッシハゴ ガチ マンドゥロッソ",
+            "japanese": "うん、となりのスジンさんと一緒に作った！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "와, 진짜 대단해! 정말 고마워!",
+                "pronunciation": "ワ チンッチャ デダネ チョンマル ゴマウォ",
+                "japanese": "わあ、ほんとにすごい！本当にありがとう！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "진짜",
+                    "pronunciation": "チンッチャ",
+                    "japanese": "ほんとに",
+                    "noteJa": "정말（本当に）の話し言葉"
+                  },
+                  {
+                    "text": "대단해",
+                    "pronunciation": "テダネ",
+                    "japanese": "すごい",
+                    "noteJa": "대단하다（すごい）のタメ口"
+                  },
+                  {
+                    "text": "정말",
+                    "vocab": "vocab_243"
+                  },
+                  {
+                    "text": "고마워",
+                    "vocab": "vocab_132"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응, 같이 만들 거야!",
+            "pronunciation": "ウン カチ マンドゥル ッコヤ",
+            "japanese": "うん、一緒に作るつもり！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "응? 벌써 다 만들었잖아~",
+                "pronunciation": "ウン ポルッソ ダ マンドゥロッチャナ",
+                "japanese": "え？もう全部できてるじゃない～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "벌써",
+                    "pronunciation": "ポルッソ",
+                    "japanese": "もう"
+                  },
+                  {
+                    "text": "다",
+                    "pronunciation": "タ",
+                    "japanese": "全部"
+                  },
+                  {
+                    "text": "만들었잖아",
+                    "vocab": "vocab_350",
+                    "noteJa": "만들었어（作った）＋잖아（〜じゃない）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응, 편의점에서 샀어!",
+            "pronunciation": "ウン ピョニジョメソ サッソ",
+            "japanese": "うん、コンビニで買った！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "어? 편의점에서? 이것도 팔아?",
+                "pronunciation": "オ ピョニジョメソ イゴット パラ",
+                "japanese": "え？コンビニで？これも売ってるの？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "편의점에서",
+                    "vocab": "vocab_081",
+                    "noteJa": "편의점＋에서"
+                  },
+                  {
+                    "text": "이것도",
+                    "pronunciation": "イゴット",
+                    "japanese": "これも",
+                    "noteJa": "이것（これ）＋도。［이걷또］"
+                  },
+                  {
+                    "text": "팔아",
+                    "pronunciation": "パラ",
+                    "japanese": "売ってるの",
+                    "noteJa": "팔다（売る）のタメ口"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "うん、となりのスジンさんと一緒に作った！",
+          "answers": [
+            "응, 옆집 수진 씨하고 같이 만들었어!",
+            "응, 수진 씨하고 같이 만들었어!",
+            "수진 씨하고 같이 만들었어!",
+            "응, 같이 만들었어!"
+          ]
+        }
+      },
+      {
+        "task": "何をもらったのか聞こう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "오늘 선물 많이 받았어!",
+            "pronunciation": "オヌル ソンムル マニ バダッソ",
+            "japanese": "今日、プレゼントをたくさんもらったの！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "오늘",
+                "vocab": "vocab_045"
+              },
+              {
+                "text": "선물",
+                "vocab": "vocab_250"
+              },
+              {
+                "text": "많이",
+                "vocab": "vocab_179"
+              },
+              {
+                "text": "받았어",
+                "vocab": "vocab_357",
+                "noteJa": "받다（もらう）の過去の形のタメ口"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "와, 뭐 받았어?",
+            "pronunciation": "ワ ムォ バダッソ",
+            "japanese": "わあ、何をもらったの？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "엄마한테 목도리 받았어! 아침에는 미역국도 먹었어!",
+                "pronunciation": "オンマハンテ モクトリ バダッソ アチメヌン ミヨククト モゴッソ",
+                "japanese": "ママにマフラーをもらった！朝は、わかめスープも食べたよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "엄마한테",
+                    "pronunciation": "オンマハンテ",
+                    "japanese": "ママに",
+                    "noteJa": "엄마（ママ・お母さん）＋한테（〜に）。「〜にもらう」も 한테"
+                  },
+                  {
+                    "text": "목도리",
+                    "vocab": "vocab_275"
+                  },
+                  {
+                    "text": "받았어",
+                    "vocab": "vocab_357",
+                    "noteJa": "過去の形のタメ口"
+                  },
+                  {
+                    "text": "아침에는",
+                    "vocab": "vocab_330",
+                    "noteJa": "아침（朝）＋에는"
+                  },
+                  {
+                    "text": "미역국도",
+                    "vocab": "vocab_353",
+                    "noteJa": "미역국＋도（〜も）。［미역꾹또］"
+                  },
+                  {
+                    "text": "먹었어",
+                    "vocab": "vocab_165",
+                    "noteJa": "먹어요 の過去の形のタメ口"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "와, 뭐 줬어?",
+            "pronunciation": "ワ ムォ ジュォッソ",
+            "japanese": "わあ、何をあげたの？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "아니, 내가 받았어~ 오늘은 내 생일이야!",
+                "pronunciation": "アニ ネガ バダッソ オヌルン ネ センイリヤ",
+                "japanese": "ちがうよ、私がもらったの～　今日は私の誕生日だよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "아니",
+                    "vocab": "vocab_131"
+                  },
+                  {
+                    "text": "내가",
+                    "pronunciation": "ネガ",
+                    "japanese": "私が"
+                  },
+                  {
+                    "text": "받았어",
+                    "vocab": "vocab_357"
+                  },
+                  {
+                    "text": "오늘은",
+                    "vocab": "vocab_045",
+                    "noteJa": "오늘＋은"
+                  },
+                  {
+                    "text": "내",
+                    "pronunciation": "ネ",
+                    "japanese": "私の",
+                    "noteJa": "나（私。タメ口）＋의 が縮んだ形"
+                  },
+                  {
+                    "text": "생일이야",
+                    "vocab": "vocab_345",
+                    "noteJa": "생일＋이야"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "와, 뭐 받을 거야?",
+            "pronunciation": "ワ ムォ バドゥル ッコヤ",
+            "japanese": "わあ、何をもらうつもり？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "응? 벌써 받았어~",
+                "pronunciation": "ウン ポルッソ バダッソ",
+                "japanese": "え？もうもらったよ～",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "벌써",
+                    "pronunciation": "ポルッソ",
+                    "japanese": "もう"
+                  },
+                  {
+                    "text": "받았어",
+                    "vocab": "vocab_357",
+                    "noteJa": "過去の形のタメ口"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "わあ、何をもらったの？",
+          "answers": [
+            "와, 뭐 받았어?",
+            "뭐 받았어?",
+            "무슨 선물 받았어?",
+            "와, 무슨 선물 받았어?"
+          ]
+        }
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章。ジフンのカフェで、ハナの誕生日（タメ口）。생일 축하해! 이거 선물이야 → 네가 만들었어? → 수진 씨하고 같이 만들었어 → 선물 많이 받았어 → 뭐 받았어?（받다）→ 엄마한테 목도리 받았어（한테）・아침에는 미역국도 먹었어（column_014 へ）。不正解に、友だちへの敬語、「あげる」と「もらう」の取り違え（줘・줬어）、予定の形（받을 거야）を入れた。ハナの不正解への返事は、決まり（CONTENT_FORMAT 10-4）のとおり、すべて smile（区切り4 の計画 Q2 A で直した。2026-12-23）／確認：ChatGPT（2026-12-21）"
+  }
+]

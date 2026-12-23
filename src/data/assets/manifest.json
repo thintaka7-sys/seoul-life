@@ -288,6 +288,11 @@
       "src": "assets/bg/hospital_lobby.webp?v=67bb9be165",
       "width": 1080,
       "height": 1920
+    },
+    "snow_park": {
+      "src": "assets/bg/snow_park.webp?v=c18b5c12ea",
+      "width": 1080,
+      "height": 1935
     }
   },
   "maps": {
@@ -337,6 +342,11 @@
       "src": "assets/cg/tteokbokki.webp?v=81c158aabd",
       "width": 1080,
       "height": 1935
+    },
+    "snack_bouquet": {
+      "src": "assets/cg/snack_bouquet.webp?v=085b806fbc",
+      "width": 1080,
+      "height": 1920
     }
   },
   "books": {
@@ -648,6 +658,11 @@
       "src": "assets/fig/symptoms.webp?v=1fd615bcc5",
       "width": 720,
       "height": 405
+    },
+    "weather": {
+      "src": "assets/fig/weather.webp?v=da2da6b384",
+      "width": 720,
+      "height": 405
     }
   },
   "furniture": {
@@ -850,6 +865,21 @@
       "src": "assets/fur/onsu_mat.webp?v=fcde328b7b",
       "width": 256,
       "height": 157
+    },
+    "snowman": {
+      "src": "assets/fur/snowman.webp?v=1caa496ba8",
+      "width": 177,
+      "height": 256
+    },
+    "garland": {
+      "src": "assets/fur/garland.webp?v=8f977c94a0",
+      "width": 173,
+      "height": 256
+    },
+    "christmas_tree": {
+      "src": "assets/fur/christmas_tree.webp?v=da29cdea27",
+      "width": 149,
+      "height": 256
     }
   },
   "roomFurniture": {
@@ -1948,6 +1978,81 @@
         "width": 990,
         "height": 540
       }
+    },
+    "snowman": {
+      "box": {
+        "x": 70.8333,
+        "y": 46.5116,
+        "w": 16.6667,
+        "h": 16.2791
+      },
+      "itemBox": {
+        "x": 71.6146,
+        "y": 48.3648,
+        "w": 12.9557,
+        "h": 12.2456
+      },
+      "item": {
+        "src": "assets/room/snowman.webp?v=5ff4818229",
+        "width": 180,
+        "height": 315
+      },
+      "shadow": {
+        "src": "assets/room/snowman_shadow.webp?v=89bf5b5c14",
+        "width": 180,
+        "height": 315
+      },
+      "glow": null
+    },
+    "garland": {
+      "box": {
+        "x": 75,
+        "y": 16.2791,
+        "w": 20.8333,
+        "h": 23.2558
+      },
+      "itemBox": {
+        "x": 77.7344,
+        "y": 18.4956,
+        "w": 17.1224,
+        "h": 19.5131
+      },
+      "item": {
+        "src": "assets/room/garland.webp?v=c4fe7f1f62",
+        "width": 225,
+        "height": 450
+      },
+      "shadow": null,
+      "glow": {
+        "src": "assets/room/garland_glow.webp?v=305a61b96f",
+        "width": 225,
+        "height": 450
+      }
+    },
+    "christmas_tree": {
+      "box": {
+        "x": 66.6667,
+        "y": 65.1163,
+        "w": 33.3333,
+        "h": 34.8837
+      },
+      "itemBox": {
+        "x": 70.638,
+        "y": 66.1701,
+        "w": 29.362,
+        "h": 32.0131
+      },
+      "item": {
+        "src": "assets/room/christmas_tree.webp?v=617ec91cd6",
+        "width": 360,
+        "height": 675
+      },
+      "shadow": {
+        "src": "assets/room/christmas_tree_shadow.webp?v=d136aab92b",
+        "width": 360,
+        "height": 675
+      },
+      "glow": null
     }
   }
 }

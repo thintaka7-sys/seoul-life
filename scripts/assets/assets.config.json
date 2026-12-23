@@ -214,14 +214,16 @@
     { "id": "clothes_shop", "file": "bg_clothes_shop" },
     { "id": "big_cafe", "file": "bg_big_cafe" },
     { "id": "hospital", "file": "bg_hospital" },
-    { "id": "hospital_lobby", "file": "bg_hospital_lobby" }
+    { "id": "hospital_lobby", "file": "bg_hospital_lobby" },
+    { "id": "snow_park", "file": "bg_snow_park" }
   ],
   "cg": [
     { "id": "croffle", "file": "cg_croffle" },
     { "id": "hana_snacks", "file": "cg_hana_snacks" },
     { "id": "kong", "file": "cg_kong" },
     { "id": "picture_book_corner", "file": "cg_picture_book_corner" },
-    { "id": "tteokbokki", "file": "cg_tteokbokki" }
+    { "id": "tteokbokki", "file": "cg_tteokbokki" },
+    { "id": "snack_bouquet", "file": "cg_snack_bouquet" }
   ],
   "bookWidth": 1200,
   "books": [
@@ -372,7 +374,8 @@
     { "id": "colors", "file": "fig_colors" },
     { "id": "clothes", "file": "fig_clothes" },
     { "id": "opposites", "file": "fig_opposites" },
-    { "id": "symptoms", "file": "fig_symptoms" }
+    { "id": "symptoms", "file": "fig_symptoms" },
+    { "id": "weather", "file": "fig_weather" }
   ],
   "maps": [
     { "id": "town", "file": "map_town.png" },

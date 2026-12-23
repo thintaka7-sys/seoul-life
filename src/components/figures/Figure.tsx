@@ -140,6 +140,9 @@ function SyllableFigure({ korean, noteJa }: { korean: string; noteJa?: string })
   )
 }
 
+/** 比べる図で、空白で折らない短い項目の長さ（空白を含めた文字数。global.css の .compare__word--short） */
+const COMPARE_SHORT = 6
+
 function CompareFigure({ items, captionJa }: { items: readonly CompareItem[]; captionJa?: string }) {
   return (
     <div className="figure figure--compare">
@@ -147,7 +150,7 @@ function CompareFigure({ items, captionJa }: { items: readonly CompareItem[]; ca
         {items.map((item, i) => (
           <li key={i} className={`compare__item${item.image === undefined ? '' : ' compare__item--art'}`}>
             {item.image !== undefined && <FigureArt image={item.image} />}
-            <p className="compare__word">
+            <p className={`compare__word${item.korean.length <= COMPARE_SHORT ? ' compare__word--short' : ''}`}>
               <span lang="ko">{item.korean}</span>
               <SpeakButton text={item.korean} />
             </p>

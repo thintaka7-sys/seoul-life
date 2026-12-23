@@ -1,0 +1,488 @@
+[
+  {
+    "id": "vocab_337",
+    "korean": "날씨",
+    "pronunciation": "ナルッシ",
+    "japanese": "天気",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "오늘 날씨가 좋아요.",
+    "examplePronunciation": "オヌル ナルッシガ ジョアヨ",
+    "exampleJapanese": "今日は天気がいいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章。読みは［날씨］。날씨가 좋아요（天気がいいです）・날씨가 추워요（〔天気が〕寒いです）／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "vocab_338",
+    "korean": "눈",
+    "pronunciation": "ヌン",
+    "japanese": "雪",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "눈이 와요.",
+    "examplePronunciation": "ヌニ ワヨ",
+    "exampleJapanese": "雪が降ります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章。「雪が降る」は 눈이 오다（雪が来る）と言う。눈이 내리다 とも言う。「目」の 눈 と同じつづり・同じ読み（もとは雪の 눈 を長く読んだが、今はほとんど区別しない）。눈사람（雪だるま）／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "vocab_339",
+    "korean": "비",
+    "pronunciation": "ピ",
+    "japanese": "雨",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "비가 와요.",
+    "examplePronunciation": "ピガ ワヨ",
+    "exampleJapanese": "雨が降ります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章。「雨が降る」も 눈 と同じく 오다 を使って、비가 와요 と言う／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "vocab_340",
+    "korean": "와요",
+    "pronunciation": "ワヨ",
+    "japanese": "来ます・（雪や雨が）降ります",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "내일 친구가 와요.",
+    "examplePronunciation": "ネイル チングガ ワヨ",
+    "exampleJapanese": "明日、友だちが来ます。",
+    "base": {
+      "korean": "오다",
+      "pronunciation": "オダ",
+      "japanese": "来る"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "와요",
+        "pronunciation": "ワヨ",
+        "parts": [
+          "오",
+          "아요"
+        ],
+        "wrong": [
+          "오아요"
+        ],
+        "noteJa": "ㅗ と ㅏ がくっついて ㅘ になる（봐요 と同じ）"
+      },
+      {
+        "kind": "past",
+        "korean": "왔어요",
+        "pronunciation": "ワッソヨ",
+        "parts": [
+          "오",
+          "았어요"
+        ],
+        "wrong": [
+          "오았어요"
+        ],
+        "noteJa": "過去の形も縮んで 왔어요"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章。「来る」。雪や雨が「降る」も 오다 を使う：눈이 와요・비가 와요。第13章の 감기에 걸려서 왔어요（風邪をひいたので来ました）の 왔어요 は、この言葉の過去の形。〜(으)ㄹ 거예요 を付けると 올 거예요（来るでしょう・降るでしょう。grammar_028）／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "vocab_341",
+    "korean": "맑아요",
+    "pronunciation": "マルガヨ",
+    "japanese": "晴れています",
+    "partOfSpeech": "adjective",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "오늘은 날씨가 맑아요.",
+    "examplePronunciation": "オヌルン ナルッシガ マルガヨ",
+    "exampleJapanese": "今日は晴れています。",
+    "base": {
+      "korean": "맑다",
+      "pronunciation": "マクタ",
+      "japanese": "晴れている・澄んでいる"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "맑아요",
+        "pronunciation": "マルガヨ",
+        "parts": [
+          "맑",
+          "아요"
+        ],
+        "wrong": [
+          "맑어요"
+        ],
+        "noteJa": "最後の母音が ㅏ なので 아요"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章。空が「晴れている」。読みは［말가요］（パッチム ㄺ のうち、ㄹ を前に、ㄱ を次の音に続けて読む）。もとの形 맑다 は［막따］。天気予報では 맑음（晴れ）と書く（reading_012）。「晴れるでしょう」は 맑을 거예요（grammar_028）／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "vocab_342",
+    "korean": "흐려요",
+    "pronunciation": "フリョヨ",
+    "japanese": "くもっています",
+    "partOfSpeech": "adjective",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "오늘은 날씨가 흐려요.",
+    "examplePronunciation": "オヌルン ナルッシガ フリョヨ",
+    "exampleJapanese": "今日はくもっています。",
+    "base": {
+      "korean": "흐리다",
+      "pronunciation": "フリダ",
+      "japanese": "くもっている"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "흐려요",
+        "pronunciation": "フリョヨ",
+        "parts": [
+          "흐리",
+          "어요"
+        ],
+        "wrong": [
+          "흐리아요"
+        ],
+        "noteJa": "ㅣ と ㅓ がくっついて ㅕ になる（걸려요 と同じ）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章。空が「くもっている」。天気予報では 흐림（くもり）と書く（reading_012）。先生の親父ギャグ：フリョヨ は「不良よ」ではない（story_045）／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "vocab_343",
+    "korean": "이번",
+    "pronunciation": "イボン",
+    "japanese": "今度の・今回の",
+    "partOfSpeech": "noun",
+    "genre": "time",
+    "level": 1,
+    "example": "이번 주말에 뭐 할 거예요?",
+    "examplePronunciation": "イボン ッチュマレ ムォ ハル ッコエヨ",
+    "exampleJapanese": "今週末、何をするつもりですか？",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章。「今度の・今回の」。이번 주（今週）・이번 주말（今週末）。주 は［쭈］と強く読む。다음 주（来週。このあと）・지난주（先週。第10章）と並べて覚える／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "vocab_344",
+    "korean": "눈사람",
+    "pronunciation": "ヌンッサラム",
+    "japanese": "雪だるま",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "같이 눈사람을 만들어요.",
+    "examplePronunciation": "カチ ヌンッサラムル マンドゥロヨ",
+    "exampleJapanese": "一緒に雪だるまを作りましょう。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章。눈（雪）＋사람（人）。読みは［눈싸람］。家具の「雪だるまの置物」（furniture_041）の名前にもなる／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "vocab_345",
+    "korean": "생일",
+    "pronunciation": "センイル",
+    "japanese": "誕生日",
+    "partOfSpeech": "noun",
+    "genre": "time",
+    "level": 1,
+    "example": "생일 축하해요!",
+    "examplePronunciation": "センイル チュカヘヨ",
+    "exampleJapanese": "誕生日おめでとうございます！",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章。漢字語で「生日」。생일 축하해요（誕生日おめでとうございます。축하해요 は第10章）。韓国では、誕生日に 미역국（わかめスープ）を食べる（column_014）／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "vocab_346",
+    "korean": "다음 주",
+    "pronunciation": "タウム ッチュ",
+    "japanese": "来週",
+    "partOfSpeech": "noun",
+    "genre": "time",
+    "level": 1,
+    "example": "다음 주에 만나요.",
+    "examplePronunciation": "タウム ッチュエ マンナヨ",
+    "exampleJapanese": "来週会いましょう。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章。다음（次の）＋주（週）。読みは［다음 쭈］。다음에（今度。第10章）の 다음 と同じ。다음 주・이번 주 は2つに分けて書くが、지난주（先週）は1語で続けて書く／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "vocab_347",
+    "korean": "놀아요",
+    "pronunciation": "ノラヨ",
+    "japanese": "遊びます",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "주말에 친구하고 놀아요.",
+    "examplePronunciation": "チュマレ チングハゴ ノラヨ",
+    "exampleJapanese": "週末、友だちと遊びます。",
+    "base": {
+      "korean": "놀다",
+      "pronunciation": "ノルダ",
+      "japanese": "遊ぶ"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "놀아요",
+        "pronunciation": "ノラヨ",
+        "parts": [
+          "놀",
+          "아요"
+        ],
+        "wrong": [
+          "놀어요"
+        ],
+        "noteJa": "最後の母音が ㅗ なので 아요"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章。「遊ぶ」。大人が友だちと会って楽しく過ごすときにも使う。パッチムが ㄹ の言葉なので、놀 거예요（遊ぶつもりです）・놀러（遊びに）のように、으 が入らない（grammar_028・029）。第4章の 놀러 가 보세요（遊びに行ってみてください）も、この言葉／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "vocab_348",
+    "korean": "파티",
+    "pronunciation": "パティ",
+    "japanese": "パーティー",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "생일 파티를 해요.",
+    "examplePronunciation": "センイル パティルル ヘヨ",
+    "exampleJapanese": "誕生日パーティーをします。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章。英語の party から。파티를 해요・파티해요（パーティーをします）／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "vocab_349",
+    "korean": "꽃다발",
+    "pronunciation": "ッコッタバル",
+    "japanese": "花束",
+    "partOfSpeech": "noun",
+    "genre": "shopping",
+    "level": 1,
+    "example": "꽃다발을 선물해요.",
+    "examplePronunciation": "ッコッタバルル ソンムレヨ",
+    "exampleJapanese": "花束をプレゼントします。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章。꽃（花。第10章）＋다발（束）。読みは［꼳따발］。お菓子で作った花束は 과자 꽃다발 と言い、韓国では誕生日や卒業式のプレゼントに人気がある／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "vocab_350",
+    "korean": "만들어요",
+    "pronunciation": "マンドゥロヨ",
+    "japanese": "作ります",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "집에서 케이크를 만들어요.",
+    "examplePronunciation": "チベソ ケイクルル マンドゥロヨ",
+    "exampleJapanese": "家でケーキを作ります。",
+    "base": {
+      "korean": "만들다",
+      "pronunciation": "マンドゥルダ",
+      "japanese": "作る"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "만들어요",
+        "pronunciation": "マンドゥロヨ",
+        "parts": [
+          "만들",
+          "어요"
+        ],
+        "wrong": [
+          "만들아요"
+        ],
+        "noteJa": "最後の母音が ㅡ なので 어요"
+      },
+      {
+        "kind": "past",
+        "korean": "만들었어요",
+        "pronunciation": "マンドゥロッソヨ",
+        "parts": [
+          "만들",
+          "었어요"
+        ],
+        "wrong": [
+          "만들았어요"
+        ],
+        "noteJa": "過去の形"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章。「作る」。第12章の 제가 만들게요（私が作ります）の 만들게요 も、この言葉。パッチムが ㄹ の言葉なので、만들 거예요（作るつもりです）・만들러（作りに）のように、으 が入らない（grammar_028・029）／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "vocab_351",
+    "korean": "인기",
+    "pronunciation": "インッキ",
+    "japanese": "人気",
+    "partOfSpeech": "noun",
+    "genre": "shopping",
+    "level": 1,
+    "example": "이 과자는 인기가 많아요.",
+    "examplePronunciation": "イ グァジャヌン インッキガ マナヨ",
+    "exampleJapanese": "このお菓子は人気があります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章。漢字語で「人気」。読みは［인끼］。인기가 많아요（人気があります）・요즘 인기예요（最近、人気です）／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "vocab_352",
+    "korean": "새로",
+    "pronunciation": "セロ",
+    "japanese": "新しく",
+    "partOfSpeech": "adverb",
+    "genre": "shopping",
+    "level": 1,
+    "example": "이 젤리는 새로 나왔어요.",
+    "examplePronunciation": "イ ジェルリヌン セロ ナワッソヨ",
+    "exampleJapanese": "このグミは、新しく出ました。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章。「新しく」。새로 나왔어요（新しく出ました）は、お店でよく聞く。第10章の 신상품（新商品）と同じような意味／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "vocab_353",
+    "korean": "미역국",
+    "pronunciation": "ミヨククク",
+    "japanese": "わかめスープ",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "생일에 미역국을 먹어요.",
+    "examplePronunciation": "センイレ ミヨククグル モゴヨ",
+    "exampleJapanese": "誕生日に、わかめスープを食べます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章。미역（わかめ）＋국（スープ）。読みは［미역꾹］。韓国では、誕生日の朝に 미역국 を食べる習わしがある（column_014）。スープも「食べる」（먹다）と言う／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "vocab_354",
+    "korean": "줘요",
+    "pronunciation": "チュォヨ",
+    "japanese": "あげます・くれます",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "친구한테 선물을 줘요.",
+    "examplePronunciation": "チングハンテ ソンムルル ジュォヨ",
+    "exampleJapanese": "友だちにプレゼントをあげます。",
+    "base": {
+      "korean": "주다",
+      "pronunciation": "チュダ",
+      "japanese": "あげる・くれる"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "줘요",
+        "pronunciation": "チュォヨ",
+        "parts": [
+          "주",
+          "어요"
+        ],
+        "wrong": [
+          "주아요"
+        ],
+        "noteJa": "ㅜ と ㅓ がくっついて ㅝ になる"
+      },
+      {
+        "kind": "past",
+        "korean": "줬어요",
+        "pronunciation": "チュォッソヨ",
+        "parts": [
+          "주",
+          "었어요"
+        ],
+        "wrong": [
+          "주았어요"
+        ],
+        "noteJa": "過去の形も縮んで 줬어요"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章。「あげる」も「くれる」も 주다。〜 주세요（〜ください。第3章）の 주 も、この言葉。人を相手に「〜に」あげるときは、에 ではなく 한테 を使う：친구한테 줘요（友だちにあげます）。에 は、場所や行き先などに使う（話し言葉は 한테、書き言葉では 에게）。もらうのは 받다（第14章のこのあと）／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "vocab_355",
+    "korean": "리본",
+    "pronunciation": "リボン",
+    "japanese": "リボン",
+    "partOfSpeech": "noun",
+    "genre": "shopping",
+    "level": 1,
+    "example": "리본이 예뻐요.",
+    "examplePronunciation": "リボニ イェッポヨ",
+    "exampleJapanese": "リボンがかわいいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章。英語の ribbon から／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "vocab_356",
+    "korean": "장식",
+    "pronunciation": "チャンシク",
+    "japanese": "飾り",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "크리스마스 장식을 해요.",
+    "examplePronunciation": "クリスマス ジャンシグル ヘヨ",
+    "exampleJapanese": "クリスマスの飾り付けをします。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章。漢字語で「装飾」。「飾り・飾り付け」。장식해요（飾ります）／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "vocab_357",
+    "korean": "받아요",
+    "pronunciation": "パダヨ",
+    "japanese": "もらいます・受け取ります",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "생일 선물을 받았어요.",
+    "examplePronunciation": "センイル ソンムルル バダッソヨ",
+    "exampleJapanese": "誕生日プレゼントをもらいました。",
+    "base": {
+      "korean": "받다",
+      "pronunciation": "パッタ",
+      "japanese": "もらう・受け取る"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "받아요",
+        "pronunciation": "パダヨ",
+        "parts": [
+          "받",
+          "아요"
+        ],
+        "wrong": [
+          "받어요"
+        ],
+        "noteJa": "最後の母音が ㅏ なので 아요"
+      },
+      {
+        "kind": "past",
+        "korean": "받았어요",
+        "pronunciation": "パダッソヨ",
+        "parts": [
+          "받",
+          "았어요"
+        ],
+        "wrong": [
+          "받었어요"
+        ],
+        "noteJa": "過去の形"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章。「もらう・受け取る」。だれに（から）もらうかは 한테 で言う：엄마한테 받았어요（母にもらいました）。あげるのは 주다（줘요）。電話に「出る」も 받다（전화를 받아요）／確認：ChatGPT（2026-12-21）"
+  }
+]

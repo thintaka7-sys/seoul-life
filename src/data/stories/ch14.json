@@ -1,0 +1,960 @@
+[
+  {
+    "id": "story_045",
+    "chapter": 14,
+    "titleJa": "初雪の次の朝",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "初雪の次の朝。カーテンを開けると、外は一面の白だった。屋根も道も、雪をかぶっている。"
+      },
+      {
+        "type": "sfx",
+        "id": "call"
+      },
+      {
+        "type": "scene",
+        "call": "teacher"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "안녕하세요! 밖에 눈이 많이 왔어요!",
+        "pronunciation": "アンニョンハセヨ パッケ ヌニ マニ ワッソヨ",
+        "japanese": "こんにちは！外は、雪がたくさん降りましたね！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "안녕하세요",
+            "vocab": "vocab_001"
+          },
+          {
+            "text": "밖에",
+            "pronunciation": "パッケ",
+            "japanese": "外に",
+            "noteJa": "밖（外）＋에。［바께］"
+          },
+          {
+            "text": "눈이",
+            "pronunciation": "ヌニ",
+            "japanese": "雪が",
+            "noteJa": "눈（雪）＋이。このあと覚える"
+          },
+          {
+            "text": "많이",
+            "vocab": "vocab_179"
+          },
+          {
+            "text": "왔어요",
+            "pronunciation": "ワッソヨ",
+            "japanese": "降りました",
+            "noteJa": "오다（来る・降る）の過去の形。このあと覚える"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "네, 정말 예뻐요!",
+            "pronunciation": "ネ チョンマル イェッポヨ",
+            "japanese": "はい、本当にきれいです！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "그렇죠? 저도 아침에 사진을 찍었어요.",
+                "pronunciation": "クロチョ チョド アチメ サジヌル ッチゴッソヨ",
+                "japanese": "でしょう？私も朝、写真を撮りました。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그렇죠",
+                    "pronunciation": "クロチョ",
+                    "japanese": "そうでしょう？",
+                    "noteJa": "［그러쵸］"
+                  },
+                  {
+                    "text": "저도",
+                    "vocab": "vocab_031",
+                    "noteJa": "저（私）＋도"
+                  },
+                  {
+                    "text": "아침에",
+                    "vocab": "vocab_330",
+                    "noteJa": "아침＋에"
+                  },
+                  {
+                    "text": "사진을",
+                    "vocab": "vocab_120",
+                    "noteJa": "사진＋을"
+                  },
+                  {
+                    "text": "찍었어요",
+                    "pronunciation": "ッチゴッソヨ",
+                    "japanese": "撮りました",
+                    "noteJa": "찍다（撮る）の過去の形"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네, 정말 추워요!",
+            "pronunciation": "ネ チョンマル チュウォヨ",
+            "japanese": "はい、本当に寒いです！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 따뜻하게 입으세요!",
+                "pronunciation": "ハハ ッタットゥタゲ イブセヨ",
+                "japanese": "ははは、暖かくしてくださいね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "따뜻하게",
+                    "vocab": "vocab_283",
+                    "noteJa": "따뜻하다（暖かい）＋게（〜く）"
+                  },
+                  {
+                    "text": "입으세요",
+                    "vocab": "vocab_264",
+                    "noteJa": "입다（着る）＋으세요。「暖かく着てください」＝暖かくしてね"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「今日は、天気の言葉と、\"〜するつもりです・〜でしょう\" の言い方です。たとえば、明日の天気なら、こう言います」"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "내일도 눈이 올 거예요.",
+        "pronunciation": "ネイルド ヌニ オル ッコエヨ",
+        "japanese": "明日も雪が降るでしょう。",
+        "glosses": [
+          {
+            "text": "내일도",
+            "vocab": "vocab_194",
+            "noteJa": "내일（明日）＋도（〜も）"
+          },
+          {
+            "text": "눈이",
+            "pronunciation": "ヌニ",
+            "japanese": "雪が",
+            "noteJa": "このあと覚える"
+          },
+          {
+            "text": "올 거예요",
+            "pronunciation": "オル ッコエヨ",
+            "japanese": "降るでしょう",
+            "noteJa": "오다（降る）＋ㄹ 거예요（〜でしょう）。このあと覚える"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「予定にも使えます。\"明日、何をするつもりですか\" は、こうです」"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "내일 뭐 할 거예요?",
+        "pronunciation": "ネイル ムォ ハル ッコエヨ",
+        "japanese": "明日、何をするつもりですか？",
+        "glosses": [
+          {
+            "text": "내일",
+            "vocab": "vocab_194"
+          },
+          {
+            "text": "뭐",
+            "vocab": "vocab_041"
+          },
+          {
+            "text": "할 거예요",
+            "pronunciation": "ハル ッコエヨ",
+            "japanese": "するつもりですか",
+            "noteJa": "하다＋ㄹ 거예요。このあと覚える"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「それから、天気の言葉。晴れは マルガヨ、くもりは フリョヨ。今日のソウルは……」"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "오늘은 조금 흐려요.",
+        "pronunciation": "オヌルン ジョグム フリョヨ",
+        "japanese": "今日は少しくもっています。",
+        "glosses": [
+          {
+            "text": "오늘은",
+            "vocab": "vocab_045",
+            "noteJa": "오늘＋은"
+          },
+          {
+            "text": "조금",
+            "vocab": "vocab_180"
+          },
+          {
+            "text": "흐려요",
+            "pronunciation": "フリョヨ",
+            "japanese": "くもっています",
+            "noteJa": "このあと覚える"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「……フリョヨ は \"不良よ\" じゃありませんよ。空がくもっているだけです。……なんてね」先生は、自分で言って、自分で笑った。"
+      },
+      {
+        "type": "scene",
+        "call": null
+      },
+      {
+        "type": "sfx",
+        "id": "phone_message"
+      },
+      {
+        "type": "sign",
+        "korean": "눈 많이 왔어! 공원에 눈 보러 가자!",
+        "pronunciation": "ヌン マニ ワッソ コンウォネ ヌン ボロ ガジャ",
+        "japanese": "雪、たくさん降ったね！公園に雪を見に行こう！",
+        "glosses": [
+          {
+            "text": "눈",
+            "pronunciation": "ヌン",
+            "japanese": "雪",
+            "noteJa": "このあと覚える"
+          },
+          {
+            "text": "많이",
+            "vocab": "vocab_179"
+          },
+          {
+            "text": "왔어",
+            "pronunciation": "ワッソ",
+            "japanese": "降った",
+            "noteJa": "오다 の過去の形のタメ口"
+          },
+          {
+            "text": "공원에",
+            "vocab": "vocab_109",
+            "noteJa": "공원＋에"
+          },
+          {
+            "text": "보러 가자",
+            "pronunciation": "ポロ ガジャ",
+            "japanese": "見に行こう",
+            "noteJa": "보다（見る）＋러（〜しに）＋가자（行こう）。〜(으)러 は第14章のこのあとで習う"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "ハナからだ。「いいね！授業のあとで行くね」と返した。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章のはじめ。第13章の最後の初雪（story_044）の次の朝。先生の授業：눈이 많이 왔어요 → 내일도 눈이 올 거예요（予想）・내일 뭐 할 거예요?（予定。grammar_028 はこのおはなしのあとで覚えるので注釈だけ）→ 先生の親父ギャグ：흐려요（フリョヨ）を「不良よ」→ ハナのメッセージ（눈 보러 가자! grammar_029 の先取り。注釈だけ）／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "story_046",
+    "chapter": 14,
+    "titleJa": "雪の公園",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "snow_park"
+      },
+      {
+        "type": "narration",
+        "textJa": "公園は、真っ白だった。ベンチにも、運動の器具にも、あずまやの屋根にも、雪がこんもり積もっている。"
+      },
+      {
+        "type": "scene",
+        "character": "friend"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "와! 눈 정말 많이 왔어!",
+        "pronunciation": "ワ ヌン ジョンマル マニ ワッソ",
+        "japanese": "わあ！雪、本当にたくさん降ったね！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "눈",
+            "vocab": "vocab_338"
+          },
+          {
+            "text": "정말",
+            "vocab": "vocab_243"
+          },
+          {
+            "text": "많이",
+            "vocab": "vocab_179"
+          },
+          {
+            "text": "왔어",
+            "vocab": "vocab_340",
+            "noteJa": "오다 の過去の形のタメ口"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "응, 정말 예뻐!",
+            "pronunciation": "ウン チョンマル イェッポ",
+            "japanese": "うん、本当にきれい！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "그치? 오늘도 눈이 와!",
+                "pronunciation": "クチ オヌルド ヌニ ワ",
+                "japanese": "でしょ？今日も雪が降ってる！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그치",
+                    "pronunciation": "クチ",
+                    "japanese": "でしょ？",
+                    "noteJa": "그렇지? を縮めた話し言葉"
+                  },
+                  {
+                    "text": "오늘도",
+                    "vocab": "vocab_045",
+                    "noteJa": "오늘＋도"
+                  },
+                  {
+                    "text": "눈이",
+                    "vocab": "vocab_338",
+                    "noteJa": "눈＋이"
+                  },
+                  {
+                    "text": "와",
+                    "vocab": "vocab_340",
+                    "noteJa": "와요 のタメ口"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응, 정말 추워!",
+            "pronunciation": "ウン チョンマル チュウォ",
+            "japanese": "うん、本当に寒い！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 장갑 있어?",
+                "pronunciation": "ハハ チャンガプ イッソ",
+                "japanese": "ははは、手袋ある？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "장갑",
+                    "vocab": "vocab_276"
+                  },
+                  {
+                    "text": "있어",
+                    "vocab": "vocab_087",
+                    "noteJa": "있어요 のタメ口"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "우리 같이 놀자!",
+        "pronunciation": "ウリ ガチ ノルジャ",
+        "japanese": "一緒に遊ぼう！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "우리",
+            "vocab": "vocab_125"
+          },
+          {
+            "text": "같이",
+            "vocab": "vocab_112"
+          },
+          {
+            "text": "놀자",
+            "pronunciation": "ノルジャ",
+            "japanese": "遊ぼう",
+            "noteJa": "놀다（遊ぶ）のタメ口の誘い。このあと覚える"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "雪を手ですくうと、さらさらして冷たい。ハナが雪玉をひとつ作って、にやっと笑った。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章。雪の公園（snow_park。新しい場面の背景。ふだんの公園 bg_park と同じ構図の雪の絵）でハナと。눈 정말 많이 왔어（event_061 の 눈・와요）→ 오늘도 눈이 와 → 같이 놀자（놀다 の先取り。注釈だけ）。このあと会話 park_004（雪だるまと、来週の誕生日）／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "story_047",
+    "chapter": 14,
+    "titleJa": "お菓子の花束",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "その夜。スジンさんが、赤いリボンを持って、部屋に来てくれた。テーブルの上に、チョコレートとグミと、包装紙を広げる。"
+      },
+      {
+        "type": "scene",
+        "character": "neighbor"
+      },
+      {
+        "type": "line",
+        "speaker": "neighbor",
+        "korean": "자, 초콜릿은 여기, 젤리는 저기!",
+        "pronunciation": "チャ チョコルリスン ヨギ チェルリヌン ジョギ",
+        "japanese": "さあ、チョコレートはここ、グミはあっち！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "자",
+            "pronunciation": "チャ",
+            "japanese": "さあ",
+            "noteJa": "何かを始めるときの言葉"
+          },
+          {
+            "text": "초콜릿은",
+            "vocab": "vocab_099",
+            "noteJa": "초콜릿＋은。［초콜리슨］"
+          },
+          {
+            "text": "여기",
+            "vocab": "vocab_044"
+          },
+          {
+            "text": "젤리는",
+            "vocab": "vocab_100",
+            "noteJa": "젤리＋는"
+          },
+          {
+            "text": "저기",
+            "vocab": "vocab_085"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "お菓子に細い棒を付けて、花のように並べていく。すき間に、小さな造花を差した。包装紙で包んで、最後に、スジンさんのリボンを結ぶ。"
+      },
+      {
+        "type": "scene",
+        "image": "snack_bouquet"
+      },
+      {
+        "type": "line",
+        "speaker": "neighbor",
+        "korean": "와, 정말 예뻐요! 친구가 좋아할 거예요!",
+        "pronunciation": "ワ チョンマル イェッポヨ チングガ ジョアハル ッコエヨ",
+        "japanese": "わあ、本当にかわいい！お友だち、きっと喜びますよ！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "정말",
+            "vocab": "vocab_243"
+          },
+          {
+            "text": "예뻐요",
+            "vocab": "vocab_269"
+          },
+          {
+            "text": "친구가",
+            "vocab": "vocab_049",
+            "noteJa": "친구＋가"
+          },
+          {
+            "text": "좋아할 거예요",
+            "vocab": "vocab_181",
+            "noteJa": "좋아하다（好きだ）＋ㄹ 거예요（〜でしょう。grammar_028）。ここでは、相手が「喜ぶ」の意味"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "도와줘서 고마워요!",
+            "pronunciation": "トワジュォソ ゴマウォヨ",
+            "japanese": "手伝ってくれて、ありがとうございます！",
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "아니에요. 저도 재미있었어요!",
+                "pronunciation": "アニエヨ チョド ジェミイッソッソヨ",
+                "japanese": "いいえ。私も楽しかったです！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "아니에요",
+                    "pronunciation": "アニエヨ",
+                    "japanese": "いいえ",
+                    "noteJa": "お礼を言われたときの「いいえ」"
+                  },
+                  {
+                    "text": "저도",
+                    "vocab": "vocab_031",
+                    "noteJa": "저＋도"
+                  },
+                  {
+                    "text": "재미있었어요",
+                    "vocab": "vocab_244",
+                    "noteJa": "재미있어요 の過去の形"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "리본, 고마워요!",
+            "pronunciation": "リボン コマウォヨ",
+            "japanese": "リボン、ありがとうございます！",
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "천만에요! 리본은 선물이에요.",
+                "pronunciation": "チョンマネヨ リボヌン ソンムリエヨ",
+                "japanese": "どういたしまして！リボンはプレゼントです。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "천만에요",
+                    "pronunciation": "チョンマネヨ",
+                    "japanese": "どういたしまして"
+                  },
+                  {
+                    "text": "리본은",
+                    "vocab": "vocab_355",
+                    "noteJa": "리본＋은"
+                  },
+                  {
+                    "text": "선물이에요",
+                    "vocab": "vocab_250",
+                    "noteJa": "선물＋이에요"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "scene",
+        "image": null
+      },
+      {
+        "type": "line",
+        "speaker": "neighbor",
+        "korean": "아, 그리고 이거... 우리 집에 하나 더 있어서요. 받으세요!",
+        "pronunciation": "ア クリゴ イゴ ウリ ジベ ハナ ド イッソソヨ パドゥセヨ",
+        "japanese": "あ、それから、これ……うちに、もう1つあるので。どうぞ！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "그리고",
+            "pronunciation": "クリゴ",
+            "japanese": "それから",
+            "noteJa": "文の頭で「そして・それから」"
+          },
+          {
+            "text": "이거",
+            "vocab": "vocab_019"
+          },
+          {
+            "text": "우리 집에",
+            "vocab": "vocab_125",
+            "noteJa": "우리（うちの）＋집（家）＋에。「うちに」"
+          },
+          {
+            "text": "하나",
+            "vocab": "vocab_020"
+          },
+          {
+            "text": "더",
+            "vocab": "vocab_294"
+          },
+          {
+            "text": "있어서요",
+            "vocab": "vocab_087",
+            "noteJa": "있다＋어서요（〜なので。grammar_026）"
+          },
+          {
+            "text": "받으세요",
+            "pronunciation": "パドゥセヨ",
+            "japanese": "受け取ってください",
+            "noteJa": "받다（受け取る）＋으세요。第14章のこのあとで覚える"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "紙袋の中には、小さな電球がずらりと並んだ、ガーランドが入っていた。"
+      },
+      {
+        "type": "line",
+        "speaker": "neighbor",
+        "korean": "꼬마전구예요. 방에 장식하세요!",
+        "pronunciation": "ッコマジョングエヨ パンエ ジャンシカセヨ",
+        "japanese": "小さな電球の飾りです。部屋に飾ってくださいね！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "꼬마전구예요",
+            "pronunciation": "ッコマジョングエヨ",
+            "japanese": "小さな電球の飾りです",
+            "noteJa": "꼬마（ちびっこ）＋전구（電球）＋예요"
+          },
+          {
+            "text": "방에",
+            "pronunciation": "パンエ",
+            "japanese": "部屋に",
+            "noteJa": "방（部屋）＋에"
+          },
+          {
+            "text": "장식하세요",
+            "vocab": "vocab_356",
+            "noteJa": "장식（飾り）＋하세요（〜してください）。［장시카세요］"
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章。スジンと、ハナへのお菓子の花束を作る（一枚絵 cg_snack_bouquet。物だけで、人物は描かない。主人公の両手と白いセーターのそでだけ）→ 좋아할 거예요（予想。grammar_028）→ 電球のガーランドをもらう（家具 furniture_042。event_064 の giftEvent）。도와줘서 の 줘서 は、주다＋어서（grammar_026）／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "story_048",
+    "chapter": 14,
+    "titleJa": "先生とふり返り",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "ハナの誕生日の次の日。先生から、ビデオ通話がかかってきた。"
+      },
+      {
+        "type": "sfx",
+        "id": "call"
+      },
+      {
+        "type": "scene",
+        "call": "teacher"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "하나 씨 생일 파티는 어땠어요?",
+        "pronunciation": "ハナ ッシ センイル パティヌン オッテッソヨ",
+        "japanese": "ハナさんの誕生日パーティーは、どうでしたか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "하나 씨",
+            "pronunciation": "ハナ ッシ",
+            "japanese": "ハナさん"
+          },
+          {
+            "text": "생일",
+            "vocab": "vocab_345"
+          },
+          {
+            "text": "파티는",
+            "vocab": "vocab_348",
+            "noteJa": "파티＋는"
+          },
+          {
+            "text": "어땠어요",
+            "vocab": "vocab_204",
+            "noteJa": "어때요 の過去の形"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "정말 재미있었어요!",
+            "pronunciation": "チョンマル ジェミイッソッソヨ",
+            "japanese": "とても楽しかったです！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "와, 다행이에요!",
+                "pronunciation": "ワ タヘンイエヨ",
+                "japanese": "わあ、よかったです！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "다행이에요",
+                    "pronunciation": "タヘンイエヨ",
+                    "japanese": "よかったです",
+                    "noteJa": "다행（幸い）＋이에요。ほっとしたときの言い方"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "하나 씨가 정말 좋아했어요!",
+            "pronunciation": "ハナ ッシガ ジョンマル ジョアヘッソヨ",
+            "japanese": "ハナさんが、とても喜んでいました！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "와, 잘됐네요!",
+                "pronunciation": "ワ チャルドェンネヨ",
+                "japanese": "わあ、よかったですね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "잘됐네요",
+                    "pronunciation": "チャルドェンネヨ",
+                    "japanese": "よかったですね",
+                    "noteJa": "잘되다（うまくいく）の過去の形＋네요。［잘됀네요］"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "선물은 뭘 줬어요?",
+        "pronunciation": "ソンムルン ムォル ジュォッソヨ",
+        "japanese": "プレゼントは、何をあげたんですか？",
+        "glosses": [
+          {
+            "text": "선물은",
+            "vocab": "vocab_250",
+            "noteJa": "선물＋은"
+          },
+          {
+            "text": "뭘",
+            "pronunciation": "ムォル",
+            "japanese": "何を",
+            "noteJa": "뭐를 が縮んだ形"
+          },
+          {
+            "text": "줬어요",
+            "vocab": "vocab_354",
+            "noteJa": "주다（あげる）の過去の形"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "과자 꽃다발을 줬어요.",
+            "pronunciation": "クァジャ ッコッタバルル ジュォッソヨ",
+            "japanese": "お菓子の花束をあげました。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "와, 정말 좋은 선물이네요!",
+                "pronunciation": "ワ チョンマル ジョウン ソンムリネヨ",
+                "japanese": "わあ、本当にいいプレゼントですね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "정말",
+                    "vocab": "vocab_243"
+                  },
+                  {
+                    "text": "좋은",
+                    "vocab": "vocab_113",
+                    "noteJa": "좋다（いい）＋은（名詞の前の形）"
+                  },
+                  {
+                    "text": "선물이네요",
+                    "vocab": "vocab_250",
+                    "noteJa": "선물＋이네요（〜ですね）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "과자 꽃다발을 받았어요.",
+            "pronunciation": "クァジャ ッコッタバルル バダッソヨ",
+            "japanese": "お菓子の花束をもらいました。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "네? 하나 씨 생일인데요? 하하.",
+                "pronunciation": "ネ ハナ ッシ センイリンデヨ ハハ",
+                "japanese": "えっ？ハナさんの誕生日なのに？ははは。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하나 씨",
+                    "pronunciation": "ハナ ッシ",
+                    "japanese": "ハナさん"
+                  },
+                  {
+                    "text": "생일인데요",
+                    "vocab": "vocab_345",
+                    "noteJa": "생일＋인데요（〜なんですけど）"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "다음 주는 크리스마스예요. 크리스마스에 뭐 할 거예요?",
+        "pronunciation": "タウム ッチュヌン クリスマスエヨ クリスマスエ ムォ ハル ッコエヨ",
+        "japanese": "来週はクリスマスですね。クリスマスに、何をするつもりですか？",
+        "glosses": [
+          {
+            "text": "다음 주는",
+            "vocab": "vocab_346",
+            "noteJa": "다음 주＋는"
+          },
+          {
+            "text": "크리스마스예요",
+            "pronunciation": "クリスマスエヨ",
+            "japanese": "クリスマスです"
+          },
+          {
+            "text": "크리스마스에",
+            "pronunciation": "クリスマスエ",
+            "japanese": "クリスマスに"
+          },
+          {
+            "text": "뭐",
+            "vocab": "vocab_041"
+          },
+          {
+            "text": "할 거예요",
+            "pronunciation": "ハル ッコエヨ",
+            "japanese": "するつもりですか",
+            "noteJa": "grammar_028"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "친구하고 놀 거예요.",
+            "pronunciation": "チングハゴ ノル ッコエヨ",
+            "japanese": "友だちと遊ぶつもりです。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "좋아요! 재미있을 거예요.",
+                "pronunciation": "チョアヨ チェミイッスル ッコエヨ",
+                "japanese": "いいですね！きっと楽しいですよ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  },
+                  {
+                    "text": "재미있을 거예요",
+                    "vocab": "vocab_244",
+                    "noteJa": "재미있다＋을 거예요（〜でしょう。grammar_028）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "집에서 쉴 거예요.",
+            "pronunciation": "チベソ シュィル ッコエヨ",
+            "japanese": "家で休むつもりです。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 그것도 좋아요. 푹 쉬세요!",
+                "pronunciation": "ハハ クゴット ジョアヨ プク シュィセヨ",
+                "japanese": "ははは、それもいいですね。ゆっくり休んでください！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그것도",
+                    "pronunciation": "クゴット",
+                    "japanese": "それも",
+                    "noteJa": "그것（それ）＋도。［그걷또］"
+                  },
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  },
+                  {
+                    "text": "푹",
+                    "vocab": "vocab_328"
+                  },
+                  {
+                    "text": "쉬세요",
+                    "vocab": "vocab_329",
+                    "noteJa": "쉬다＋세요"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「\"〜するつもり\" と予定が言えて、\"〜しに行く\" と目的も言えるようになりましたね。……そうそう、クリスマスなら、部屋に小さなツリーを飾るのもいいですね」"
+      },
+      {
+        "type": "scene",
+        "call": null
+      },
+      {
+        "type": "narration",
+        "textJa": "通話を切った。窓の外では、また雪がちらちらと降り始めた。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章の終わり。ハナの誕生日パーティーのふり返り（어땠어요?）→ 선물은 뭘 줬어요?（줘요。받았어요 との取り違えは先生が笑って直す）→ 크리스마스에 뭐 할 거예요?（grammar_028）→ 家具の小さなクリスマスツリー（furniture_043）へのつなぎ／確認：ChatGPT（2026-12-21）"
+  }
+]

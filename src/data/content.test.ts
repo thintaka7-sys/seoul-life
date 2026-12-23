@@ -95,8 +95,8 @@ describe('data/ の実データ', () => {
   })
 })
 
-describe('教材の件数（第13章まで）', () => {
-  it('単語336・文法27・会話46・イベント59・おはなし44・読み物11・リスニング59・コラム13・ドリル15・章末テスト13・家具40', () => {
+describe('教材の件数（第14章まで）', () => {
+  it('単語359・文法29・会話50・イベント65・おはなし48・読み物12・リスニング63・コラム14・ドリル16・章末テスト14・家具43', () => {
     expect({
       vocabulary: content.vocabulary.length,
       grammar: content.grammar.length,
@@ -109,7 +109,7 @@ describe('教材の件数（第13章まで）', () => {
       drills: content.drills.length,
       chapterTests: content.chapterTests.length,
       furniture: content.furniture.length,
-    }).toEqual({ vocabulary: 336, grammar: 27, conversations: 46, events: 59, stories: 44, readings: 11, listening: 59, columns: 13, drills: 15, chapterTests: 13, furniture: 40 })
+    }).toEqual({ vocabulary: 359, grammar: 29, conversations: 50, events: 65, stories: 48, readings: 12, listening: 63, columns: 14, drills: 16, chapterTests: 14, furniture: 43 })
   })
 
   it('第11章で足したもの（Phase 8 区切り1）：服屋の店員 백준영（立ち絵）、場面の背景 clothes_shop、服屋の品物の絵、色と服・位置の図の絵', () => {
@@ -191,6 +191,24 @@ describe('教材の件数（第13章まで）', () => {
     expect(content.orders.filter((o) => o.location === 'hospital')).toEqual([])
   })
 
+  it('第14章で足したもの（Phase 8 区切り4）：場面の背景 snow_park（event_062 でおはなしのあと切り替えてハナと話す）、一枚絵 snack_bouquet（story_047）、天気の図の絵', () => {
+    expect(backgroundImage('snow_park')).toBeDefined()
+    expect(cgImage('snack_bouquet')).toBeDefined()
+    expect(assets.figures['weather']).toBeDefined()
+    const steps = content.events.find((e) => e.id === 'event_062')?.steps ?? []
+    expect(content.events.find((e) => e.id === 'event_062')?.location).toBe('park')
+    const story = steps.findIndex((s) => s.type === 'story' && s.id === 'story_046')
+    const bg = steps.findIndex((s) => s.type === 'background' && s.id === 'snow_park')
+    const conv = steps.findIndex((s) => s.type === 'conversation' && s.id === 'park_004')
+    expect(story).toBeGreaterThanOrEqual(0)
+    expect(bg).toBeGreaterThan(story)
+    expect(conv).toBeGreaterThan(bg)
+    // 公園のふだんの背景は変えない
+    expect(backgroundImage('park')).not.toBe(backgroundImage('snow_park'))
+    const drill = content.drills.find((d) => d.id === 'drill_016')
+    expect(drill?.figures?.map((f) => (f.type === 'image' ? f.image : f.type))).toEqual(['weather'])
+  })
+
   it('第9章で足したもの：薬局（繁華街）・薬剤師・場面の背景 subway と downtown・効果音 subway・図の絵 body の絵と音がある', () => {
     expect(findLocation('pharmacy')).toMatchObject({ nameJa: '薬局', district: 'downtown', bgm: 'bookstore', staff: 'pharmacist' })
     for (const key of ['pharmacy', 'subway', 'downtown']) expect(assets.backgrounds[key], key).toBeDefined()
@@ -248,10 +266,10 @@ describe('教材の件数（第13章まで）', () => {
 })
 
 describe('家具と部屋（Phase 4 区切り3）', () => {
-  it('家具は40点（カタログ30点・節目専用4点・物語でもらう6点。第4章でお菓子のかご furniture_022、第5章でギター furniture_023・写真の額 furniture_024、第6章で勉強机 furniture_025・地球儀 furniture_026、第7章で灯ろう furniture_027・つぼ furniture_028、第8章でカレンダー furniture_029・ござ furniture_030、第9章でクマのぬいぐるみ furniture_031・薬箱 furniture_032、第10章で花びん furniture_033・コートハンガー furniture_034、第11章でスノードーム furniture_035・電気ストーブ furniture_036、第12章でコーヒーミル furniture_037・黒板 furniture_038、第13章でゆず茶 furniture_039・温水マット furniture_040 を足した）。どの場所にも、カタログで買える家具がある', () => {
-    expect(content.furniture).toHaveLength(40)
-    expect(content.furniture.filter((f) => f.milestone === null && f.giftEvent === undefined)).toHaveLength(30)
-    expect(content.furniture.filter((f) => f.giftEvent !== undefined).map((f) => f.id)).toEqual(['furniture_024', 'furniture_031', 'furniture_033', 'furniture_035', 'furniture_037', 'furniture_039'])
+  it('家具は43点（カタログ32点・節目専用4点・物語でもらう7点。第4章でお菓子のかご furniture_022、第5章でギター furniture_023・写真の額 furniture_024、第6章で勉強机 furniture_025・地球儀 furniture_026、第7章で灯ろう furniture_027・つぼ furniture_028、第8章でカレンダー furniture_029・ござ furniture_030、第9章でクマのぬいぐるみ furniture_031・薬箱 furniture_032、第10章で花びん furniture_033・コートハンガー furniture_034、第11章でスノードーム furniture_035・電気ストーブ furniture_036、第12章でコーヒーミル furniture_037・黒板 furniture_038、第13章でゆず茶 furniture_039・温水マット furniture_040、第14章で雪だるま furniture_041・ガーランド furniture_042・ツリー furniture_043 を足した）。どの場所にも、カタログで買える家具がある', () => {
+    expect(content.furniture).toHaveLength(43)
+    expect(content.furniture.filter((f) => f.milestone === null && f.giftEvent === undefined)).toHaveLength(32)
+    expect(content.furniture.filter((f) => f.giftEvent !== undefined).map((f) => f.id)).toEqual(['furniture_024', 'furniture_031', 'furniture_033', 'furniture_035', 'furniture_037', 'furniture_039', 'furniture_042'])
     for (const slot of content.balance.room.slots) {
       // 物語とつながる家具（afterEvent）・物語でもらう家具（giftEvent）でなく、最初から並ぶ家具
       expect(content.furniture.some((f) => f.slot === slot.id && f.milestone === null && f.afterEvent === undefined && f.giftEvent === undefined), slot.id).toBe(true)
@@ -333,6 +351,17 @@ describe('家具と部屋（Phase 4 区切り3）', () => {
     }
   })
 
+  it('第14章の家具：雪だるまは event_062、ツリーは event_066 のあとでカタログに並ぶ。ガーランドは買わずに event_064（スジンがくれる）を終えたときにもらう。どれも部屋の絵がある', () => {
+    const find = (id: string) => content.furniture.find((f) => f.id === id)
+    expect(find('furniture_041')).toMatchObject({ afterEvent: 'event_062', price: 150, level: 9, slot: 'window', image: 'snowman', vocab: 'vocab_344' })
+    expect(find('furniture_042')).toMatchObject({ giftEvent: 'event_064', price: null, level: null, milestone: null, slot: 'wall_right', image: 'garland', vocab: 'vocab_358' })
+    expect(find('furniture_043')).toMatchObject({ afterEvent: 'event_066', price: 300, level: 9, slot: 'floor_right', image: 'christmas_tree', vocab: 'vocab_359' })
+    for (const key of ['snowman', 'garland', 'christmas_tree']) {
+      expect(assets.furniture[key], key).toBeDefined()
+      expect(assets.roomFurniture[key], key).toBeDefined()
+    }
+  })
+
   it('どの家具にも、韓国語の名前（確認済みの名詞）がある。観葉植物と鉢植え・本棚2つ・ラグ3つは同じ単語', () => {
     for (const f of content.furniture) {
       const v = content.vocabulary.find((x) => x.id === f.vocab)
@@ -343,7 +372,7 @@ describe('家具と部屋（Phase 4 区切り3）', () => {
     expect(shared('vocab_070')).toEqual(['furniture_007', 'furniture_014'])
     expect(shared('vocab_072')).toEqual(['furniture_009', 'furniture_012'])
     expect(shared('vocab_077')).toEqual(['furniture_016', 'furniture_017', 'furniture_020'])
-    expect(new Set(content.furniture.map((f) => f.vocab)).size).toBe(36)
+    expect(new Set(content.furniture.map((f) => f.vocab)).size).toBe(39)
   })
 
   it('節目専用の家具は 7・30・50・100 日（docs/PHASE4_HOME_PLAN.md）', () => {
@@ -540,6 +569,10 @@ describe('施設の画面に立つ人（区切り4 のあとの直し）', () =>
       event_057: 'doctor',
       event_058: 'pharmacist',
       event_059: 'friend',
+      // 第14章：雪の公園（event_062）は、おはなしのあと背景を切り替えてから話すので、公園の画面には立たない。event_064 は部屋に来たスジン
+      event_063: 'store_clerk',
+      event_064: 'neighbor',
+      event_065: 'friend',
     }
     for (const e of content.events) expect(at(e.location, e.id), e.id).toBe(expected[e.id] ?? null)
   })
@@ -563,8 +596,9 @@ describe('施設の画面に立つ人（区切り4 のあとの直し）', () =>
 })
 
 describe('第2部（Phase 8）の準備', () => {
-  it('すべてのイベントを終えたときの言葉は、ゲームに入っているいちばん後ろの章の allDoneJa（Q5。第13章まで入った今は第13章の言葉。第10〜12章の言葉は残す）', () => {
-    expect(allDoneText(content.chapters, content.events)).toBe('第13章までクリアしました！続きの章は準備中です。好きな場所で遊び直せます')
+  it('すべてのイベントを終えたときの言葉は、ゲームに入っているいちばん後ろの章の allDoneJa（Q5。第14章まで入った今は第14章の言葉。第10〜13章の言葉は残す）', () => {
+    expect(allDoneText(content.chapters, content.events)).toBe('第14章までクリアしました！続きの章は準備中です。好きな場所で遊び直せます')
+    expect(content.chapters.find((c) => c.chapter === 13)?.allDoneJa).toBe('第13章までクリアしました！続きの章は準備中です。好きな場所で遊び直せます')
     expect(content.chapters.find((c) => c.chapter === 12)?.allDoneJa).toBe('第12章までクリアしました！続きの章は準備中です。好きな場所で遊び直せます')
     expect(content.chapters.find((c) => c.chapter === 11)?.allDoneJa).toBe('第11章までクリアしました！続きの章は準備中です。好きな場所で遊び直せます')
     expect(content.chapters.find((c) => c.chapter === 10)?.allDoneJa).toBe('ソウルでの1か月をクリアしました！続きの章は準備中です。好きな場所で遊び直せます')

@@ -498,5 +498,39 @@
     "exampleJapanese": "温水マットが本当に暖かいです。",
     "reviewed": true,
     "notes": "教材側で作成（2026-12-20）。第13章の家具の名前（furniture_040 温水マット）。온수（温水）＋매트（マット）。中を温かいお湯が回る、電気のしき物。冬の韓国の家でよく使う。ゆず茶（furniture_039）の名前は、第3章の 유자차（vocab_054）／確認：ChatGPT（2026-12-20）"
+  },
+  {
+    "id": "vocab_358",
+    "korean": "꼬마전구",
+    "pronunciation": "ッコマジョング",
+    "japanese": "小さな電球（の飾り）",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "alternatives": [
+      "꼬마 전구"
+    ],
+    "example": "꼬마전구가 예뻐요.",
+    "examplePronunciation": "ッコマジョングガ イェッポヨ",
+    "exampleJapanese": "小さな電球の飾りがきれいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章の家具の名前（furniture_042 電球のガーランド）。꼬마（ちびっこ）＋전구（電球）＝小さな電球。小さな電球を並べた飾り（ガーランドやイルミネーション）も、こう呼ぶ／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "vocab_359",
+    "korean": "크리스마스트리",
+    "pronunciation": "クリスマストゥリ",
+    "japanese": "クリスマスツリー",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "alternatives": [
+      "크리스마스 트리"
+    ],
+    "example": "크리스마스트리를 장식해요.",
+    "examplePronunciation": "クリスマストゥリルル ジャンシケヨ",
+    "exampleJapanese": "クリスマスツリーを飾ります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章の家具の名前（furniture_043 小さなクリスマスツリー）。英語の Christmas tree から。韓国でも、クリスマス（12月25日）は祝日／確認：ChatGPT（2026-12-21）"
   }
 ]

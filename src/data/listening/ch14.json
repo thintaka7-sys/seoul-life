@@ -1,0 +1,86 @@
+[
+  {
+    "id": "listen_060",
+    "afterEvent": "event_061",
+    "korean": "내일은 눈이 올 거예요.",
+    "pronunciation": "ネイルン ヌニ オル ッコエヨ",
+    "japanese": "明日は雪が降るでしょう。",
+    "distractors": [
+      {
+        "korean": "내일은 비가 올 거예요.",
+        "pronunciation": "ネイルン ビガ オル ッコエヨ",
+        "japanese": "明日は雨が降るでしょう。"
+      },
+      {
+        "korean": "어제는 눈이 왔어요.",
+        "pronunciation": "オジェヌン ヌニ ワッソヨ",
+        "japanese": "昨日は雪が降りました。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章。눈 と 비、予想（올 거예요）と過去（왔어요）の聞き分け／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "listen_061",
+    "afterEvent": "event_062",
+    "korean": "다음 주가 내 생일이야.",
+    "pronunciation": "タウム ッチュガ ネ センイリヤ",
+    "japanese": "来週が私の誕生日なの。",
+    "distractors": [
+      {
+        "korean": "지난주가 내 생일이었어.",
+        "pronunciation": "チナンジュガ ネ センイリオッソ",
+        "japanese": "先週が私の誕生日だった。"
+      },
+      {
+        "korean": "다음 주에 파티할 거야.",
+        "pronunciation": "タウム ッチュエ パティハル ッコヤ",
+        "japanese": "来週パーティーをするつもりだよ。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章。다음 주 と 지난주、생일 と 파티 の聞き分け／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "listen_062",
+    "afterEvent": "event_063",
+    "korean": "친구 생일 선물 사러 왔어요.",
+    "pronunciation": "チング センイル ソンムル サロ ワッソヨ",
+    "japanese": "友だちの誕生日プレゼントを買いに来ました。",
+    "distractors": [
+      {
+        "korean": "친구 생일 선물 사서 왔어요.",
+        "pronunciation": "チング センイル ソンムル サソ ワッソヨ",
+        "japanese": "友だちの誕生日プレゼントを買ってから来ました。"
+      },
+      {
+        "korean": "친구하고 과자 먹으러 왔어요.",
+        "pronunciation": "チングハゴ グァジャ モグロ ワッソヨ",
+        "japanese": "友だちとお菓子を食べに来ました。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章。사러（〜しに）と 사서（〜してから）、목적 の聞き分け／確認：ChatGPT（2026-12-21）"
+  },
+  {
+    "id": "listen_063",
+    "afterEvent": "event_065",
+    "korean": "엄마한테 목도리 받았어.",
+    "pronunciation": "オンマハンテ モクトリ バダッソ",
+    "japanese": "ママにマフラーをもらった。",
+    "distractors": [
+      {
+        "korean": "엄마한테 목도리 줬어.",
+        "pronunciation": "オンマハンテ モクトリ ジュォッソ",
+        "japanese": "ママにマフラーをあげた。"
+      },
+      {
+        "korean": "엄마한테 장갑 받았어.",
+        "pronunciation": "オンマハンテ ジャンガプ パダッソ",
+        "japanese": "ママに手袋をもらった。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-21）。第14章。받았어（もらった）と 줬어（あげた）、목도리 と 장갑 の聞き分け／確認：ChatGPT（2026-12-21）"
+  }
+]
