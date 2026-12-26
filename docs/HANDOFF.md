@@ -3,7 +3,7 @@
 新しいチャットの Claude Code が、これを読めば続きから作業できるようにするためのメモです。
 仕様書（GAME_SPEC.md）・CLAUDE.md・docs/CONTENT_FORMAT.md に書いてあることは繰り返しません。
 
-- 最終更新：2026-12-27（**Phase 8「第2部の前半（第11〜15章）」完了**。人間が承認）。Phase 8 の間の引き継ぎメモの全文（区切り0〜5・検証の準備・検証のあとの直しの記録、e2e の結果の移り変わり）は docs/archive/HANDOFF_phase8-complete.md、Phase 8 で決めたことは docs/DECISIONS.md「Phase 8 で決めたこと」。その前の Phase は docs/archive/HANDOFF_phase7-complete.md・HANDOFF_phase6-complete.md
+- 最終更新：2026-12-27（**Phase 9 の前の見直し：区切り1 を終えた**（単語の選択肢・文法カードの吹き出しの形・もらう家具・最初に読む量を減らす）。その前に Phase 8「第2部の前半（第11〜15章）」完了。人間が承認）。Phase 8 の間の引き継ぎメモの全文（区切り0〜5・検証の準備・検証のあとの直しの記録、e2e の結果の移り変わり）は docs/archive/HANDOFF_phase8-complete.md、Phase 8 で決めたことは docs/DECISIONS.md「Phase 8 で決めたこと」。その前の Phase は docs/archive/HANDOFF_phase7-complete.md・HANDOFF_phase6-complete.md
 - 更新のきまり：Phase が完了したら（人間の承認後）、このファイルを更新してコミットする（CLAUDE.md）。**このファイルには、今の状態・毎回守る決まり・次にやること・先送りの課題だけを書く**。Phase の途中の記録が長くなったら、完了のときに docs/archive/ に移す
 - **新しいチャットで最初に読むところ**：このファイルの全部 → GAME_SPEC.md の冒頭・1章・12章（今の Phase）。ほかは4章の索引から、作業に関わるものだけ読む
 - 文中の「2章「…」」「3章「…」」（移したファイルの中や表の中の古い書き方）は、分ける前の章の番号：2章は docs/DECISIONS.md、3章は docs/PROCEDURES.md、5章・6章は docs/archive/HANDOFF_phase6-complete.md
@@ -15,15 +15,17 @@
 | 項目 | 内容 |
 |---|---|
 | 完了した Phase | Phase 0〜6（6「仕上げ・公開」は 2026-12-16 承認）、7「AI会話」（2026-12-18、見送りで完了。docs/AI_CONVERSATION.md「Phase 7 の結論」）、**8「第2部の前半（第11〜15章）」（2026-12-27 承認。Antigravity の検証（2026-12-26）は合格・不具合なし。そのあと開発者が iPhone で見つけた BUG-018（文法カードの題が Safari ではみ出す）を直し、ベルの効果音を作り直して、開発者が iPhone で確かめた。QA_REPORT「Phase 8 完了の記録」）** |
-| 今の Phase | **Phase 9 の前の見直し（相談）**。GAME_SPEC 12章のとおり、Phase 9「第2部の後半（第16〜20章）」は、開発者が第11〜15章を学習として遊んだ感想で作り方を見直してから始める。見直しで相談することは2章。**Phase 9 の本体は、相談のあと開発者の指示を待つ**（それまで第16章の教材を組み込まない） |
+| 今の Phase | **Phase 9 の前の見直し（相談）の区切り2 待ち**。区切り1（計画の承認：Q1〜Q9。コミット1〜7）は終えた。区切り2 は、教材担当が吹き出しの形で書き直す文法カード11枚（grammar_021〜031）を入れる（2章）。**Phase 9 の本体（第16章からの教材の組み込み）は、見直しのあと開発者の指示を待つ** |
 | 公開URL | https://thintaka7-sys.github.io/seoul-life/ （main に push すると GitHub Actions が検査・ビルド・公開する）。検索サイトには載せない（docs/DECISIONS.md）。いま push を止める約束はない |
 | 最新のコミット | `git log -1` で確認 |
 | 画面に出しているバージョン | タイトル画面に「開発版」の表示はない（Phase 6 の完了のときに消した。e2e phase4 が確かめる）。**版の番号は設定の画面のいちばん下**（「版 2026-12-27・4a9f4dd」の形。最後のコミットの日付と番号。build のときに `vite.config.ts` が git から入れる。手元でコミットしていない変更があると番号に「+」） |
-| 仕様書 | GAME_SPEC.md **v2.29**（2026-12-27。12章の Phase 0〜7 は一覧にし、全文は docs/archive/GAME_SPEC_phase0-7.md）。第15章までの中身はゲームに入っている。第16〜20章は Phase 9。v2.22 からの変更履歴は18章、v2.21 までは docs/archive/GAME_SPEC_CHANGELOG.md |
-| 単体テスト | 75ファイル・1144件（すべて成功。2026-12-27） |
+| 仕様書 | GAME_SPEC.md **v2.31**（2026-12-27。v2.29：12章の Phase 0〜7 は一覧にし、全文は docs/archive/GAME_SPEC_phase0-7.md。v2.30：4-2 のまちがいの選択肢。v2.31：4-3 の文法カードの吹き出し）。第15章までの中身はゲームに入っている。第16〜20章は Phase 9。v2.22 からの変更履歴は18章、v2.21 までは docs/archive/GAME_SPEC_CHANGELOG.md |
+| 単体テスト | 78ファイル・1176件（すべて成功。2026-12-27。見直しの区切り1 のあと） |
 | ブラウザでの確認 | `scripts/e2e/` の16本（docs/PROCEDURES.md「ブラウザでの確認」、使い方と件数は `scripts/e2e/README.md`）。**Phase 8 完了のとき（2026-12-27）の結果は下の「Phase 8 完了のときの e2e」**。Phase 8 の間の結果の移り変わりは docs/archive/HANDOFF_phase8-complete.md の1章 |
 | QA_REPORT.md | Phase 8 まで、すべての不具合（BUG-001〜018）が再検証OK。Phase 8 の記録は docs/archive/QA_REPORT_phase8.md に移した。**次の不具合の番号は BUG-019** |
 | セーブデータ | **v9**（`seoul-life:save`。`src/storage/saveData.ts`）・設定 **v9**（`seoul-life:settings`）。Phase 8 では形を変えていない。形を変えるときは確認を取る（3章） |
+
+**見直しの区切り1 のあとの e2e**（2026-12-27。手元の preview、a49e695 の build。1本ずつ。合わせて約60分）：chapters 301・phase2 91・phase25 253・phase26 100・phase3 124・phase4 196・screens 79・silent-mode 48・old-saves 25・note 133・ux 50・figures 398（`--grammar grammar_027`）・qa-saves 80（qa/phase8-saves）・playthrough --from 10 --to 11 で 574・--from 15 で 314・--from 1 で 3216、すべて成功（NG なし。ゆらぎもなし）。playthrough で、もらった家具が置けなかったとき（第11〜15章の5回）だけ「持ち物に入りました」の知らせが出ることも確かめた。吹き出しの形の文法カードの見た目は、スクラッチの worktree で grammar_028 を見本の形にして e2e figures で確かめた（写真は `e2e-output/review-bubbles/`）
 
 **Phase 8 完了のときの e2e**（2026-12-27。手元の preview、cb036d0。1本ずつ。合わせて約60分）：qa-saves 80（qa/phase8-saves）・chapters 301・phase2 91・phase3 124・phase25 251・phase26 108・phase4 196・screens 79・silent-mode 48・old-saves 25・note 133・ux 50・howto 45（`--commit`）・figures 398（`--grammar grammar_027`）・playthrough --from 10 --to 10 --order reverse 346・--from 15 で 312・--from 1（単独。約27分）3200・pwa-update 18（前の版 4a9f4dd から）、すべて成功。silent-mode は1回目に「ページが勝手に見えなくなった」あと2件 NG（46/48。scripts/e2e/README.md「ゆらぎの記録」の「ページが勝手に見えなくなり」の件）、単独で流し直して 48/48。phase25・phase26 は出る問題の形で件数が少し動く。公開URL（Phase 8 完了の版）でも chapters・howto を流す（公開までの流れ、3章）
 
@@ -37,24 +39,19 @@
 
 ## 2. 次にやること
 
-**Phase 9 の前の見直し（相談）**。開発者が第11〜15章を学習として遊んだ感想から、次の3つを決める。開発者（人間）が「見直しの計画をください」と依頼してきたら、3つをまとめて**計画**（CLAUDE.md の計画の形。Q1, Q2… に選択肢と推奨案）を出し、承認まで実装しない。依頼が来るまでは何も作らない。Phase 9 の本体（第16章からの教材の組み込み）は、見直しのあと開発者の指示を待つ。教材担当が書き直す・作り直すものは、計画の中で「何をいくつ」と伝える（CLAUDE.md）。
+**Phase 9 の前の見直し（相談）**。開発者が第11〜15章を学習として遊んだ感想から、計画（Q1〜Q9）を出して承認をもらい（2026-12-27）、区切り1 を終えた。決めたことと理由は docs/DECISIONS.md「Phase 9 の前の見直しで決めたこと」。
 
-1. **単語の「聞いて選ぶ」のまちがいの選択肢が簡単すぎる**（開発者の感想。2026-12-27）
-   - 何が困るか：流れるのは短い言葉なのに、長い単語が選択肢に並ぶので、長さで答えが分かってしまう（単語の小テストと練習・今日の復習の「聞こえた言葉を選んでください」）。
-   - 考えること：まちがいの選択肢を、文字数や音が近い言葉から選ぶしくみ。必要なら、教材に「まぎらわしい組」を書けるしくみ（教材データの構造の変更なので確認を取る）。
-   - 今の作り：小テストの選び方は `src/learning/practice/wordQuiz.ts`・`wordQuizQuestions.ts`（同じジャンル → ほかのジャンル → 同じ「覚えよう」の単語 → 同じ章、の順。docs/DECISIONS.md「Phase 6 で決めたこと」の区切り1）、練習・今日の復習は `src/learning/practice/questions.ts`。「おたがいを選択肢にしない組」はもうある（`src/data/confusables/`・`src/learning/practice/confusables.ts`。CONTENT_FORMAT 32章）。リスニングは `src/learning/listening/questions.ts`。
-2. **これから物語の中でもらう家具は、床（左手前・ラグを中心に）に置くものにする**（開発者の希望。2026-12-27）
-   - 教材の側で守る（第16章から）。画面の作りは変えない。教材担当の計画 docs/PART2_MATERIALS_PLAN.md の家具の表を、見直しの計画で直す（教材担当に伝える）。
-   - 理由：窓のそばや壁の家具は、すでに置いてある家具があると持ち物に入るだけになる（もらう家具は、置き場所が空いているときだけ置く。docs/DECISIONS.md「成長と自宅」）。家具の置き場所の ID は `src/data/` の家具の一覧（`slot`。CONTENT_FORMAT の家具の章）。
-3. **文法カードの説明を、話題ごとの小さな吹き出しに分ける（開発者が案B に決めた。2026-12-27）**
-   - 何が困るか：1つの吹き出しが長すぎる（第2部の grammar_021〜031 は300〜525字・6〜10文。CONTENT_FORMAT 22章の目安は2〜3文）。図に描いてあることを文でもくり返している。改行や見出しがない。
-   - 決めたこと（案B）：
-     - 説明を、話題ごとの小さな吹き出し（例：意味／書き方と読み方／似た言い方／タメ口）に分けて出す。
-     - 図は、関係する吹き出しのすぐ後ろに出す。
-     - 教材担当が、第2部の文法カード11枚（grammar_021〜031）を、1つの吹き出しが2〜3文になるように書き直す。第16章からは、最初から新しい書き方で作る。
-     - 第1部のカード（今の1つの文の説明）も、今までどおり出せるようにする。
-     - **データの形は、見直しの計画で決める**（教材データの構造の変更なので、選択肢と推奨案を出して確認を取る。今の形は `src/data/types.ts` の `Grammar`（`explanation` は1つの文字列、`figures` はカードの図の配列）。CONTENT_FORMAT 22章（先生が話す説明）・23章（図と絵）も直す）。
-   - 今の作り：文法カードは `src/pages/event/LearnStep.tsx` の `GrammarCard`（題 `MixedKoreanText` → 先生の吹き出し `TeacherSays`（`src/components/TeacherCall.tsx`）の中に説明・つなげ方・図 `Figures`（`src/components/figures/Figure.tsx`）→ 例文）。e2e `scripts/e2e/figures.mjs` が文法カードの図と題を確かめる。
+**区切り1 でしたこと**（コミット1〜7。2026-12-27）
+1. 最初に読む量を減らした：HANDOFF の worktree の手順と Windows の注意 → docs/PROCEDURES.md、e2e のゆらぎ → scripts/e2e/README.md「ゆらぎの記録」、GAME_SPEC 12章の Phase 0〜7 → docs/archive/GAME_SPEC_phase0-7.md（v2.29）。
+2. 単語の選ぶ問題のまちがいの選択肢を、正解に近い言葉（長さ・音）から選ぶ。練習・今日の復習は覚えた単語を先に（v2.30。`src/learning/practice/closeness.ts`）。
+3. 文法カードの説明を吹き出しの形（`bubbles`）で書けるようにし、答えたあとの1文（`answerNoteJa`）を足した（v2.31。CONTENT_FORMAT 7章・22-1）。
+4. もらう家具：第16章からは床（左手前）かラグ（テスト）。持ち物に入ったときは「持ち物に入りました。「部屋を飾る」で置けます」と知らせる（CONTENT_FORMAT 29-2）。
+
+**区切り2（次）**：教材担当から届くものを待つ。届いたら、別の worktree で先に検証し（docs/PROCEDURES.md「教材を別の worktree で先に確かめる」）、短い計画を出して承認を待つ。
+- **文法カード11枚**（grammar_021〜031。`grammar/ch10〜ch15.json`）：`bubbles` と `answerNoteJa` で書き直したもの（`content-inbox/` に届く）。入れるときは、ほかの項目（題・例文・ID）が変わっていないことを確かめて報告する。長さの決まりは `content.test.ts`。画面は e2e figures（吹き出しの数・見出し・吹き出しごとの図）と playthrough で確かめる。入れたら `content.test.ts` に「grammar_021〜031 は吹き出しの形」を足す。
+- **選択肢にしない組**（`src/data/confusables/`）：教材担当が `npm run quiz:list` の一覧（`e2e-output/quiz-list.md`）で、音が近くなったことで「どちらも正解に見える」組を見つけたら、足したものが届く（0〜10組の見込み）。
+- **docs/PART2_MATERIALS_PLAN.md の家具の表**（第16〜20章）：届いたら、そのままコミットする（中身は書き換えない）。
+- 見直しを終えたら HANDOFF を直してコミットし、**Phase 9 の本体は開発者の指示を待つ**。
 
 ---
 
@@ -123,10 +120,10 @@
 | 教材を組み込む・教材の形を変える | docs/CONTENT_FORMAT.md、docs/DECISIONS.md「教材まわり」「章立てと教材の置き方（Phase 3）」「メニューと読み物」、docs/CONTENT_STYLE.md、docs/STUMBLING_POINTS.md |
 | 画面・操作・設定・「戻る」 | docs/DECISIONS.md「画面・遊び方」 |
 | 音（BGM・効果音・読み上げ・マイク・マナーモード） | docs/DECISIONS.md「iPhone のマナーモードとマイク」「BGM と音素材」「「ゆっくり」の読み上げ」、docs/SOUND_GUIDE.md、docs/PROCEDURES.md「音の取り込み」 |
-| 復習・練習・聞き分け・小テスト・ノート | docs/DECISIONS.md「復習と練習」「答えた後の見せ方」「聞き分け」「Phase 6 で決めたこと」 |
-| 自宅・家具・成長・実績 | docs/DECISIONS.md「成長と自宅」、docs/PROCEDURES.md「家具を足すとき」、docs/PHASE4_HOME_PLAN.md（部屋の絵からの家具の切り出し。コードのコメントが指している） |
+| 復習・練習・聞き分け・小テスト・ノート | docs/DECISIONS.md「復習と練習」「答えた後の見せ方」「聞き分け」「Phase 6 で決めたこと」「Phase 9 の前の見直しで決めたこと」（まちがいの選択肢の近さ）、`npm run quiz:list` |
+| 自宅・家具・成長・実績 | docs/DECISIONS.md「成長と自宅」、CONTENT_FORMAT 29-2（第16章からのもらう家具）、docs/PROCEDURES.md「家具を足すとき」、docs/PHASE4_HOME_PLAN.md（部屋の絵からの家具の切り出し。コードのコメントが指している） |
 | 第4〜10章の仕組み（地区・絵本・一枚絵・好きな順に訪ねるイベントなど） | docs/DECISIONS.md「Phase 5 で決めたこと」 |
-| 文法カード・図（分かれ道・変化の段階・比べる図・札つきの絵） | docs/CONTENT_FORMAT.md 22章・23章、docs/DECISIONS.md「Phase 8 で決めたこと」 |
+| 文法カード・図（分かれ道・変化の段階・比べる図・札つきの絵・吹き出しの形） | docs/CONTENT_FORMAT.md 7章・22章（22-1 吹き出しの形）・23章、docs/DECISIONS.md「Phase 8 で決めたこと」「Phase 9 の前の見直しで決めたこと」 |
 | 絵（立ち絵・背景・図・マップ） | docs/ART_GUIDE.md、docs/PROCEDURES.md「画像の取り込み」「人物・施設・図の絵のIDを足すとき」「背景IDの追加のしかた」 |
 | PWA・新しい版の切り替え | docs/DECISIONS.md「PWA：新しい版の切り替えと保存」 |
 | セーブデータ・設定の形を変える | docs/PROCEDURES.md「セーブデータの移行」 |
