@@ -33,8 +33,10 @@ export function buildWordQuiz(input: WordQuizInput, vocabulary: readonly Vocab[]
   const words = lookup(pickQuizWords(input.vocabulary, input.random))
   const forms = quizForms(words.length, input.audio)
   return words.flatMap((v, i) => {
-    const distractors = pickDistractors(v, sources, input.random)
+    const form = forms[i] ?? 'koJa'
+    // 聞いて選ぶは韓国語の選択肢、意味を選ぶは日本語の選択肢なので、近さを比べるものを変える
+    const distractors = pickDistractors(v, sources, input.random, form === 'listen' ? 'korean' : 'japanese')
     if (distractors.length === 0) return []
-    return [wordQuizQuestion(v, forms[i] ?? 'koJa', distractors, { random: input.random, chapter: input.chapter })]
+    return [wordQuizQuestion(v, form, distractors, { random: input.random, chapter: input.chapter })]
   })
 }

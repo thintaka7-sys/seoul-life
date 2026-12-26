@@ -44,6 +44,11 @@ export function learnedKeys(save: SaveData, category: PracticeCategory): string[
   return keys.filter(practiceIndex.exists)
 }
 
+/** 覚えた単語のID（練習・今日の復習・章末テストで、単語のまちがいの選択肢を覚えた単語から先に選ぶため。Phase 9 の前の見直し） */
+export function learnedWordIds(save: SaveData): ReadonlySet<string> {
+  return new Set(Object.keys(save.learning.words))
+}
+
 /** フリガナの表示を決める章：単語・文法・形が変わる言葉は覚えたときの章（会話は会話の章、ドリルは1章） */
 export function chapterOfKey(save: SaveData): (key: string) => number | undefined {
   return (key) => {

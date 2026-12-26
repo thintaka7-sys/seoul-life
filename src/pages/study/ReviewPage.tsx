@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { nowIso, useGame } from '../../app/GameContext'
 import { useSpeechStatus } from '../../app/hooks'
-import { chapterOfKey, practiceIndex, reviewable } from '../../app/practice'
+import { chapterOfKey, learnedWordIds, practiceIndex, reviewable } from '../../app/practice'
 import { Button } from '../../components/Button'
 import { Notice } from '../../components/Notice'
 import { PracticeRunner } from '../../components/practice/PracticeRunner'
@@ -37,7 +37,7 @@ export function ReviewPage() {
 
   function start() {
     if (save === null) return
-    const questions = buildQuestions(practiceIndex, keys, { audio, random: Math.random, chapterOf: chapterOfKey(save) })
+    const questions = buildQuestions(practiceIndex, keys, { audio, random: Math.random, chapterOf: chapterOfKey(save), learnedWords: learnedWordIds(save) })
     setSession((s) => ({ questions, seq: (s?.seq ?? 0) + 1 }))
   }
 

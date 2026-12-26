@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { nowIso, useGame } from '../../app/GameContext'
 import { useSpeechStatus } from '../../app/hooks'
 import { conversationName, conversationPlace } from '../../app/conversationNames'
-import { chapterOfKey, practiceIndex } from '../../app/practice'
+import { chapterOfKey, learnedWordIds, practiceIndex } from '../../app/practice'
 import { Button } from '../../components/Button'
 import { DraftBadge } from '../../components/DraftBadge'
 import { Notice } from '../../components/Notice'
@@ -40,7 +40,7 @@ export function ChapterTestPage({ testId }: { testId: string }) {
   function start() {
     if (test === undefined || save === null) return
     const picked = pickTestKeys(keys, count, Math.random)
-    const questions = buildQuestions(practiceIndex, picked, { audio: speech.state === 'available', random: Math.random, chapterOf: chapterOfKey(save) })
+    const questions = buildQuestions(practiceIndex, picked, { audio: speech.state === 'available', random: Math.random, chapterOf: chapterOfKey(save), learnedWords: learnedWordIds(save) })
     setSession((s) => ({ questions, seq: (s?.seq ?? 0) + 1 }))
   }
 

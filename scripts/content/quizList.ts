@@ -1,5 +1,6 @@
 // 単語の小テスト（GAME_SPEC 4-2）の、教材担当の確かめ用の一覧を書き出す（Phase 6 区切り1）。
-// 第1〜10章のイベントをファイルの順に遊んだとして、「覚えよう」ごとに、出る単語と、まちがいの選択肢になりうる単語（選ぶ順）を書く。
+// すべての章のイベントをファイルの順に遊んだとして、「覚えよう」ごとに、出る単語と、まちがいの選択肢になりうる単語（選ぶ順）を書く。
+// 選ぶ順は、意味を選ぶ（日本語の長さで比べる）と聞いて選ぶ（韓国語の音節の数・音で比べる）で違うので、両方を書く（Phase 9 の前の見直し）。
 // 選び方はゲームと同じ src/learning/practice/wordQuiz.ts を使う。
 // 使い方：
 //   npm run quiz:list                       e2e-output/quiz-list.md に書く（git には入れない）
@@ -9,7 +10,8 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { GENRE_LABELS, type Confusable, type GameEvent, type Vocab } from '../../src/data/types.ts'
 import { avoidPairs, avoids } from '../../src/learning/practice/confusables.ts'
-import { WORD_QUIZ_DISTRACTORS, WORD_QUIZ_MAX, chapterLearnWords, distractorOrder, type DistractorTier } from '../../src/learning/practice/wordQuiz.ts'
+import { isNear, syllableCount } from '../../src/learning/practice/closeness.ts'
+import { WORD_QUIZ_DISTRACTORS, WORD_QUIZ_MAX, chapterLearnWords, distractorOrder, type DistractorCandidate, type DistractorTier } from '../../src/learning/practice/wordQuiz.ts'
 
 const ROOT = join(import.meta.dirname, '..', '..')
 const DATA_DIR = join(ROOT, 'src', 'data')
@@ -38,12 +40,10 @@ export function confusable(a: Vocab, b: Vocab): string | null {
   return null
 }
 
-const TIER_LABELS: Record<DistractorTier, string> = {
-  1: '① 覚えた単語・同じジャンル',
-  2: '② 覚えた単語・ほかのジャンル',
-  3: '③ 同じ「覚えよう」の単語',
-  4: '④ 同じ章の「覚えよう」の単語',
-}
+const TIER_MARKS: Record<DistractorTier, string> = { 1: '①', 2: '②', 3: '③', 4: '④' }
+
+/** 一覧に書く候補の数（選ぶ順の前から） */
+const LISTED = 6
 
 const word = (v: Vocab) => `${v.korean}（${v.japanese}）`
 
@@ -63,6 +63,8 @@ function main() {
   const learned: string[] = []
   const details: string[] = []
   const warnings = new Map<string, string>()
+  /** 聞いて選ぶで、近い候補（①〜③で、空白の違いがなく、音節の差が1以内）が2つに足りない単語 */
+  const shortOfNear: string[] = []
   let learnCount = 0
   let wordCount = 0
   let chapter = 0
@@ -81,38 +83,40 @@ function main() {
         const sources = { learned: lookup(learned), sameLearn: lookup(ids), chapter: lookup(chapterLearnWords(events, event.chapter)), avoid }
         const many = ids.length > WORD_QUIZ_MAX ? `。${WORD_QUIZ_MAX}語より多いので、この中からランダムに${WORD_QUIZ_MAX}語` : ''
         details.push(`### ${event.id}（${event.objectiveJa ?? ''}）の「覚えよう」（${stepIndex + 1}段目）`, '', `単語 ${ids.length}語${many}。このときに覚えている単語：${learned.length}語`, '')
-        details.push('| 出る単語 | まちがいの選択肢になりうる単語（選ぶ順。2つ選ぶ） |', '|---|---|')
+        details.push('| 出る単語 | 意味を選ぶ（日本語の長さ。選ぶ順） | 聞いて選ぶ（音節の数・音。選ぶ順） |', '|---|---|---|')
         for (const v of lookup(ids)) {
-          const order = distractorOrder(v, sources)
           // 選択肢にしない組で外した単語（外さなければ候補だったもの）
           const removed = distractorOrder(v, { ...sources, avoid: undefined }).filter((o) => avoids(avoid, v.id, o.vocab.id))
-          const cells: string[] = []
           for (const { vocab: d } of removed) {
             const pair = pairOf(v.id, d.id)
             const why = confusable(v, d)
             const key = [v.id, d.id].sort().join('|')
             if (why !== null && !warnings.has(key)) warnings.set(key, `- ⚠ ${word(v)} と ${word(d)}：${why}（${event.id}）→ **外した**（${pair?.id ?? ''}：${pair?.reasonJa ?? ''}）`)
           }
-          let before = 0
-          for (const tier of [1, 2, 3, 4] as const) {
-            const items = order.filter((o) => o.tier === tier).map((o) => o.vocab)
-            if (items.length === 0) continue
-            if (before >= WORD_QUIZ_DISTRACTORS) {
-              cells.push(`${TIER_LABELS[tier]}：${items.length}語（使わない）`)
-              continue
-            }
-            const listed = items.map((d) => {
-              const why = confusable(v, d)
-              if (why === null) return word(d)
-              const pair = [v.id, d.id].sort().join('|')
-              if (!warnings.has(pair)) warnings.set(pair, `- ⚠ ${word(v)} と ${word(d)}：${why}（${event.id}）`)
-              return `⚠${word(d)}`
-            })
-            cells.push(`${TIER_LABELS[tier]}：${listed.join('・')}`)
-            before += items.length
+          const label = (d: Vocab) => {
+            const why = confusable(v, d)
+            if (why === null) return ''
+            const pair = [v.id, d.id].sort().join('|')
+            if (!warnings.has(pair)) warnings.set(pair, `- ⚠ ${word(v)} と ${word(d)}：${why}（${event.id}）`)
+            return '⚠'
           }
-          if (removed.length > 0) cells.push(`外した：${removed.map((o) => `~~${word(o.vocab)}~~`).join('・')}（選択肢にしない組）`)
-          details.push(`| ${word(v)}<br>${GENRE_LABELS[v.genre]} | ${cells.length === 0 ? '（候補なし。問題を作れない）' : cells.join('<br>')} |`)
+          const cell = (order: DistractorCandidate[], by: 'korean' | 'japanese') => {
+            if (order.length === 0) return '（候補なし。問題を作れない）'
+            const items = order.slice(0, LISTED).map((o, i) => {
+              const near = isNear(o.closeness) ? '' : '（遠い）'
+              const size = by === 'korean' ? `${syllableCount(o.vocab.korean)}音節${o.closeness.sound > 0 ? `・音${o.closeness.sound}` : ''}` : `${[...o.vocab.japanese].length}字`
+              const text = `${label(o.vocab)}${TIER_MARKS[o.tier]}${word(o.vocab)}［${size}］${near}`
+              return i < WORD_QUIZ_DISTRACTORS ? `**${text}**` : text
+            })
+            const rest = order.length > LISTED ? `ほか${order.length - LISTED}語` : ''
+            return [...items, rest].filter((x) => x !== '').join('<br>')
+          }
+          const listenOrder = distractorOrder(v, sources, undefined, 'korean')
+          const nearCount = new Set(listenOrder.filter((o) => o.tier !== 4 && isNear(o.closeness)).map((o) => o.vocab.korean)).size
+          if (nearCount < WORD_QUIZ_DISTRACTORS) shortOfNear.push(`- 第${event.chapter}章 ${event.id}：${word(v)}［${syllableCount(v.korean)}音節］（近い候補 ${nearCount}語）`)
+          const flag = nearCount < WORD_QUIZ_DISTRACTORS ? '<br>⚑ 近い候補が足りない' : ''
+          const removedCell = removed.length > 0 ? `<br>外した：${removed.map((o) => `~~${word(o.vocab)}~~`).join('・')}（選択肢にしない組）` : ''
+          details.push(`| ${word(v)}<br>${GENRE_LABELS[v.genre]}・${syllableCount(v.korean)}音節・${[...v.japanese].length}字${flag}${removedCell} | ${cell(distractorOrder(v, sources, undefined, 'japanese'), 'japanese')} | ${cell(listenOrder, 'korean')} |`)
         }
         details.push('')
       }
@@ -125,7 +129,12 @@ function main() {
     '',
     `- 作った日時：${new Date().toISOString()}（\`npm run quiz:list\`。教材が変わったら作り直す。git には入れない）`,
     `- 決まり（GAME_SPEC 4-2）：「覚えよう」の単語から${WORD_QUIZ_MAX}語まで、1語1問。意味を選ぶ・聞いて選ぶを交互に出し、選択肢は正解を入れて3つ。`,
-    '- まちがいの選択肢は、①→②→③→④の順に2つ選ぶ（同じ番号の中はランダム）。①②で2つに足りれば、③④は使わない。②も、①で足りれば使わない。',
+    '- まちがいの選択肢の範囲：① 覚えた単語・同じジャンル、② 覚えた単語・ほかのジャンル、③ 同じ「覚えよう」の単語、④ 同じ章の「覚えよう」の単語（まだ見ていない単語を含む）。',
+    '- 選ぶ順（Phase 9 の前の見直し）：①〜③を先に、④は足りないときだけ。その中では正解に近いものから2つ選ぶ（太字が、ゲームが選ぶもの。ゲームでは近さが同じものの中はランダムなので、太字は一例）。',
+    '  - 意味を選ぶ：日本語の字数が近いもの（差が2字以内か1.5倍まで → 2倍まで → それより遠い）。',
+    '  - 聞いて選ぶ：正解に空白がないなら空白のある言い方は後ろ → 音節の差が1以内 → 2 → それより遠い → 音の近さ（「音n」：1音節目の初声・中声、最後の音節が同じ数）。練習・今日の復習の「韓国語で何と言いますか」「（　）に入る言葉」も同じ比べ方。',
+    '  - （遠い）：空白の違いがあるか、長さの差が近い段でないもの。⚑：聞いて選ぶで、近い候補が2つに足りない単語（下に一覧）。',
+    '- 練習・今日の復習・リスニングでは、範囲が「覚えた単語（足りなければ全部の単語）」になる。並べ方は同じ。',
     '- 正解の単語と、日本語の意味か韓国語が同じ単語は、はじめから入れない。',
     '- 第10章の訪問（好きな順）は、ファイルの順に遊んだとして数えている。',
     '- ⚠：意味の片方がもう片方を含む、または韓国語の片方がもう片方を含む（2字以上）組。まぎらわしいかを見てほしい所（機械で探した目安）。',
@@ -143,10 +152,16 @@ function main() {
     '',
     ...(warnings.size === 0 ? ['なし'] : [...warnings.values()]),
     '',
+    `## ⚑ 聞いて選ぶで、近い候補が足りない単語（${shortOfNear.length}語）`,
+    '',
+    '覚えた単語が少ない（第1章など）か、長い言い方のため。遠い候補も使って問題は作る。',
+    '',
+    ...(shortOfNear.length === 0 ? ['なし'] : shortOfNear),
+    '',
   ]
   mkdirSync(dirname(out), { recursive: true })
   writeFileSync(out, [...head, ...details].join('\n'), 'utf8')
-  process.stdout.write(Buffer.from(`書き出しました：${out}（「覚えよう」${learnCount}か所・⚠ ${warnings.size}組・選択肢にしない組 ${pairs.length}組）\n`, 'utf8'))
+  process.stdout.write(Buffer.from(`書き出しました：${out}（「覚えよう」${learnCount}か所・⚠ ${warnings.size}組・選択肢にしない組 ${pairs.length}組・近い候補が足りない単語 ${shortOfNear.length}語）\n`, 'utf8'))
 }
 
 main()

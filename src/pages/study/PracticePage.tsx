@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { nowIso, useGame } from '../../app/GameContext'
 import { useSpeechStatus } from '../../app/hooks'
-import { chapterOfKey, learnedKeys, practiceIndex, reviewable, type PracticeCategory } from '../../app/practice'
+import { chapterOfKey, learnedKeys, learnedWordIds, practiceIndex, reviewable, type PracticeCategory } from '../../app/practice'
 import { Button } from '../../components/Button'
 import { PracticeRunner } from '../../components/practice/PracticeRunner'
 import { ScreenLayout } from '../../components/ScreenLayout'
@@ -28,7 +28,7 @@ export function PracticePage() {
   function start(category: PracticeCategory) {
     if (save === null) return
     const keys = shuffle(learnedKeys(save, category), Math.random).slice(0, content.balance.practiceQuestions)
-    const questions = buildQuestions(practiceIndex, keys, { audio: speech.state === 'available', random: Math.random, chapterOf: chapterOfKey(save) })
+    const questions = buildQuestions(practiceIndex, keys, { audio: speech.state === 'available', random: Math.random, chapterOf: chapterOfKey(save), learnedWords: learnedWordIds(save) })
     setSession((s) => ({ category, questions, seq: (s?.seq ?? 0) + 1 }))
   }
 

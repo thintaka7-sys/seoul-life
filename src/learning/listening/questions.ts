@@ -6,6 +6,7 @@
 import type { Conversation, GameEvent, ListeningSentence, Vocab } from '../../data/types'
 import { shuffle, type Random } from '../hangul/quiz'
 import { avoids, NO_AVOID, type AvoidPairs } from '../practice/confusables'
+import { sortByCloseness } from '../practice/closeness'
 
 export type ListeningKind = 'word' | 'reply' | 'sentence'
 
@@ -60,7 +61,8 @@ function wordQuestions(sources: ListeningSources, progress: ListeningProgress, r
     const sameCategory = learned.filter((o) => usable(o) && o.genre === v.genre)
     const others = learned.filter((o) => usable(o) && o.genre !== v.genre)
     const picked: Vocab[] = []
-    for (const o of [...shuffle(sameCategory, random), ...shuffle(others, random)]) {
+    // 正解に近いもの（空白の有無・音節の数・音。closeness.ts）を先に、近さが同じなら同じジャンルが先（Phase 9 の前の見直し）
+    for (const o of sortByCloseness(v, [...shuffle(sameCategory, random), ...shuffle(others, random)], 'korean')) {
       if (picked.length >= WORD_OPTIONS - 1) break
       if (!picked.some((p) => p.korean === o.korean)) picked.push(o)
     }

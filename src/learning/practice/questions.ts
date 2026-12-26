@@ -8,6 +8,7 @@ import { shuffle, type Random } from '../hangul/quiz'
 import { normalizeAnswer } from '../judge/judgeAnswer'
 import { parseReviewKey } from '../review/review'
 import { avoids, NO_AVOID, type AvoidPairs } from './confusables'
+import { sortByCloseness, type ClosenessBy } from './closeness'
 
 /** 問題に出す韓国語（読みと意味つき） */
 export interface Phrase {
@@ -100,6 +101,11 @@ export interface QuestionOptions {
   random: Random
   /** フリガナの表示を決める章（省略したら教材の章、それもなければ1） */
   chapter?: number
+  /**
+   * 覚えた単語のID（セーブデータの learning.words）。単語のまちがいの選択肢を、覚えた単語から先に選ぶ（足りなければ、ほかの単語からも）。
+   * 省略したら、すべての単語を同じに扱う（Phase 9 の前の見直し）
+   */
+  learnedWords?: ReadonlySet<string>
 }
 
 /** 選択肢の数（正解を含む） */
@@ -201,6 +207,25 @@ function vocabPhrase(v: Vocab): Phrase {
   return { korean: v.korean, pronunciation: v.pronunciation, japanese: v.japanese }
 }
 
+/**
+ * 単語のまちがいの選択肢を、選ぶ順に並べてから重ならないように取る（Phase 9 の前の見直し）。
+ * 覚えた単語が先（learned）。その中では正解に近いもの（closeness.ts：空白の有無・長さ・音）が先、近さが同じなら同じジャンルが先、それも同じならランダム
+ */
+function pickWordDistractors(v: Vocab, others: readonly Vocab[], by: ClosenessBy, learned: ReadonlySet<string> | undefined, random: Random, count = OPTION_COUNT - 1): Vocab[] {
+  const key = by === 'korean' ? (o: Vocab) => o.korean : (o: Vocab) => o.japanese
+  const known = (o: Vocab) => learned === undefined || learned.has(o.id)
+  const mixed = [...shuffle(others.filter((o) => o.genre === v.genre), random), ...shuffle(others.filter((o) => o.genre !== v.genre), random)]
+  const used = new Set([key(v)])
+  const result: Vocab[] = []
+  for (const o of sortByCloseness(v, mixed, by, (o) => (known(o) ? 0 : 1))) {
+    if (result.length >= count) break
+    if (used.has(key(o))) continue
+    used.add(key(o))
+    result.push(o)
+  }
+  return result
+}
+
 /** 単語の問題の候補（使える形すべて） */
 export function wordQuestions(v: Vocab, pool: readonly Vocab[], options: QuestionOptions, avoid: AvoidPairs = NO_AVOID): PracticeQuestion[] {
   const { random, audio } = options
@@ -211,11 +236,10 @@ export function wordQuestions(v: Vocab, pool: readonly Vocab[], options: Questio
   const synonyms = pool.filter((o) => o.id !== v.id && o.japanese === v.japanese)
   // 選択肢にしない組（미안해요 と 죄송합니다 など。src/data/confusables/）は、まちがいの選択肢に使わない
   const others = pool.filter((o) => o.id !== v.id && o.japanese !== v.japanese && !avoids(avoid, v.id, o.id))
-  const sameGenre = others.filter((o) => o.genre === v.genre)
   const base = { key, chapter, model }
   const questions: PracticeQuestion[] = []
 
-  const wrongMeanings = pickDistractors(v, (o) => o.japanese, sameGenre, others, random)
+  const wrongMeanings = pickWordDistractors(v, others, 'japanese', options.learnedWords, random)
   if (wrongMeanings.length > 0) {
     questions.push({
       ...base,
@@ -225,7 +249,7 @@ export function wordQuestions(v: Vocab, pool: readonly Vocab[], options: Questio
       body: { type: 'choose', options: shuffle([v, ...wrongMeanings], random).map((o) => jaOption(o.japanese)), answers: [v.japanese] },
     })
   }
-  const wrongWords = pickDistractors(v, (o) => o.korean, sameGenre, others, random)
+  const wrongWords = pickWordDistractors(v, others, 'korean', options.learnedWords, random)
   if (wrongWords.length > 0) {
     const koOptions = shuffle([v, ...wrongWords], random).map((o) => koOption(o))
     questions.push({ ...base, form: 'jaKo', heading: '韓国語で何と言いますか', prompt: { kind: 'japanese', text: v.japanese, hint: null }, body: { type: 'choose', options: koOptions, answers: [v.korean] } })
@@ -550,7 +574,7 @@ export function buildQuestions(index: PracticeIndex, keys: readonly string[], op
   const candidates = keys
     .map((key) => {
       const chapter = options.chapterOf?.(key)
-      return index.candidates(key, { audio: options.audio, random, ...(chapter === undefined ? {} : { chapter }) })
+      return index.candidates(key, { audio: options.audio, random, ...(chapter === undefined ? {} : { chapter }), ...(options.learnedWords === undefined ? {} : { learnedWords: options.learnedWords }) })
     })
     .filter((c) => c.length > 0)
   const chosen: (PracticeQuestion | undefined)[] = candidates.map(() => undefined)

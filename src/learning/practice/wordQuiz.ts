@@ -5,6 +5,7 @@
 // 拡張子を付けている：scripts/（Node・nodenext）からも型を確かめるため
 import type { GameEvent, Vocab } from '../../data/types.ts'
 import { avoids, NO_AVOID, type AvoidPairs } from './confusables.ts'
+import { closeness, sortByCloseness, type Closeness, type ClosenessBy } from './closeness.ts'
 
 /** 1回の小テストの問題の数の上限 */
 export const WORD_QUIZ_MAX = 5
@@ -48,9 +49,11 @@ export function chapterLearnWords(events: readonly GameEvent[], chapter: number)
 }
 
 /**
- * まちがいの選択肢を選ぶ順。
- * 1：すでに覚えた単語のうち同じジャンル、2：すでに覚えた単語のうちほかのジャンル、
+ * まちがいの選択肢の範囲と、選ぶ順。
+ * 範囲：1：すでに覚えた単語のうち同じジャンル、2：すでに覚えた単語のうちほかのジャンル、
  * 3：同じ「覚えよう」のほかの単語、4：同じ章の「覚えよう」の単語（3・4 は同じジャンルが先）。
+ * 選ぶ順（Phase 9 の前の見直し）：1〜3（覚えた単語と、いま見た単語）を先に、4 は足りないときだけ。
+ * その中では、正解に近いもの（closeness.ts：空白の有無・長さ・音）を先にし、近さが同じなら 1→2→3 の順。
  * 正解の単語と、日本語の意味か韓国語が同じ単語（감사합니다 と 고맙습니다 など）、選択肢にしない組（confusables.ts）は入れない
  */
 export type DistractorTier = 1 | 2 | 3 | 4
@@ -66,8 +69,17 @@ export interface DistractorSources {
   avoid?: AvoidPairs
 }
 
-/** まちがいの選択肢になりうる単語を、選ぶ順に並べる（random を渡さなければ、同じ順の中は教材の順のまま） */
-export function distractorOrder(answer: Vocab, sources: DistractorSources, random?: Random): { vocab: Vocab; tier: DistractorTier }[] {
+export interface DistractorCandidate {
+  vocab: Vocab
+  tier: DistractorTier
+  closeness: Closeness
+}
+
+/**
+ * まちがいの選択肢になりうる単語を、選ぶ順に並べる（random を渡さなければ、同じ順の中は教材の順のまま）。
+ * by：韓国語の選択肢（聞いて選ぶ）なら 'korean'、日本語の選択肢（意味を選ぶ）なら 'japanese'
+ */
+export function distractorOrder(answer: Vocab, sources: DistractorSources, random?: Random, by: ClosenessBy = 'korean'): DistractorCandidate[] {
   const mix = (items: readonly Vocab[]) => (random === undefined ? [...items] : shuffled(items, random))
   const avoid = sources.avoid ?? NO_AVOID
   const usable = (v: Vocab) => v.id !== answer.id && v.japanese !== answer.japanese && v.korean !== answer.korean && !avoids(avoid, answer.id, v.id)
@@ -79,21 +91,21 @@ export function distractorOrder(answer: Vocab, sources: DistractorSources, rando
     [4, sameGenreFirst(sources.chapter)],
   ]
   const seen = new Set<string>()
-  const result: { vocab: Vocab; tier: DistractorTier }[] = []
+  const result: DistractorCandidate[] = []
   for (const [tier, items] of groups) {
     for (const vocab of items) {
       if (!usable(vocab) || seen.has(vocab.id)) continue
       seen.add(vocab.id)
-      result.push({ vocab, tier })
+      result.push({ vocab, tier, closeness: closeness(answer, vocab, by) })
     }
   }
-  return result
+  return sortByCloseness(answer, result.map((c) => ({ ...c, korean: c.vocab.korean, japanese: c.vocab.japanese })), by, (c) => (c.tier === 4 ? 1 : 0)).map(({ vocab, tier, closeness }) => ({ vocab, tier, closeness }))
 }
 
 /** まちがいの選択肢を選ぶ（選択肢どうしも、意味と韓国語が重ならないように） */
-export function pickDistractors(answer: Vocab, sources: DistractorSources, random: Random, count = WORD_QUIZ_DISTRACTORS): Vocab[] {
+export function pickDistractors(answer: Vocab, sources: DistractorSources, random: Random, by: ClosenessBy = 'korean', count = WORD_QUIZ_DISTRACTORS): Vocab[] {
   const chosen: Vocab[] = []
-  for (const { vocab } of distractorOrder(answer, sources, random)) {
+  for (const { vocab } of distractorOrder(answer, sources, random, by)) {
     if (chosen.length >= count) break
     if (chosen.some((c) => c.japanese === vocab.japanese || c.korean === vocab.korean)) continue
     chosen.push(vocab)
