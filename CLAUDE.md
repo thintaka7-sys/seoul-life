@@ -4,7 +4,7 @@
 日本語話者向けの韓国語学習ライフシミュレーションゲーム。
 プレイヤーはソウルで暮らしながら、会話・買い物・移動などを通じて韓国語を身につける。
 
-- 何を作るか：GAME_SPEC.md（最優先の仕様書。Phase 0〜7の内容と完了条件は12章）
+- 何を作るか：GAME_SPEC.md（最優先の仕様書。Phase 0〜9の内容と完了条件は12章）
 - AI会話の仕様：docs/AI_CONVERSATION.md
 - 不具合報告：QA_REPORT.md（検証担当のAntigravityが書く）
 - 引き継ぎメモ：docs/HANDOFF.md（今の状態・毎回守る決まり・次にやること・先送りにした課題・必要なときに読むものの索引。チャットが変わっても作業を続けられるようにする）
@@ -90,7 +90,7 @@ Phaseの完了は、Antigravityの検証で重大度Critical・Highの不具合�
 ## QA_REPORT.mdの扱い
 - 不具合を修正したら、その項目の状態を「修正済み（再検証待ち）」に変える。
 - 項目を削除したり、Antigravityの記述を書き換えたりしない。
-- 終わったPhaseの記録は、Phaseの完了のときに、そのまま docs/archive/ に移す（Phase 0〜6 は docs/archive/QA_REPORT_phase0-6.md）。移すのは削除・書き換えに当たらないが、移した先でも書き換えない。
+- 終わったPhaseの記録は、Phaseの完了のときに、そのまま docs/archive/ に移す（Phase 0〜6 は docs/archive/QA_REPORT_phase0-6.md、Phase 8 は docs/archive/QA_REPORT_phase8.md）。移すのは削除・書き換えに当たらないが、移した先でも書き換えない。
 
 ## 報告の書式
 - 実装した機能

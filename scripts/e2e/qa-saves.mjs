@@ -1,4 +1,4 @@
-// Antigravity の検証（QA_PHASE8.md。Phase 6 は docs/archive/QA_PHASE6.md、Phase 5 は docs/archive/QA_PHASE5.md）の (B) の各項目について、用意したセーブデータ（qa/phase8-saves/）を
+// Antigravity の検証（docs/archive/QA_PHASE8.md。Phase 6 は docs/archive/QA_PHASE6.md、Phase 5 は docs/archive/QA_PHASE5.md）の (B) の各項目について、用意したセーブデータ（qa/phase8-saves/）を
 // 設定の画面の「ファイルから読み込む」で読み込み、その項目の始まりの画面まで行けることを確かめる（Phase 5 区切り8・Phase 6 区切り6・Phase 8 の検証の準備）。
 // Phase 8 の項目（「P8-B1」のように QA_PHASE8 の番号で書く）、Phase 6 で足した項目（小テスト・ノート）と、Phase 5 の項目（「P5-B1」のように Phase 5 の番号で書く）。
 // Antigravity が最初の一歩で詰まらないようにするための確かめ。項目の中身（正解になるか など）は Antigravity が確かめる。
