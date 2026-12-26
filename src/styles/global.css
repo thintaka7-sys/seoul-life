@@ -575,6 +575,8 @@ h2.step-heading {
 
 .learn-card {
   display: grid;
+  /* 列の幅をカードの幅に止める。中の1つが長くて折れなくても、カード全体（説明・図・例文）が右に広がらないようにする（BUG-018） */
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
 }
 
@@ -599,6 +601,8 @@ h2.step-heading {
 
 .learn-card__title {
   font-size: 1.4rem;
+  /* 題は韓国語の部分だけ lang="ko"（語の途中で折らない）。それでも入りきらないときだけ、どこでも折る（BUG-018） */
+  overflow-wrap: anywhere;
 }
 
 .learn-card__example,

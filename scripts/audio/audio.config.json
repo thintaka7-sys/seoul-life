@@ -69,7 +69,7 @@
     },
     {
       "id": "buzzer",
-      "file": "sfx/buzz.ogg"
+      "file": "sfx/buzzer.wav"
     },
     {
       "id": "page",

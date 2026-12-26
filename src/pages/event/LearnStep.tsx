@@ -4,6 +4,7 @@ import { wordAvoid } from '../../app/practice'
 import { useFuriganaDisplay, useSpeechStatus } from '../../app/hooks'
 import { Button } from '../../components/Button'
 import { KoreanText } from '../../components/KoreanText'
+import { MixedKoreanText } from '../../components/MixedKoreanText'
 import { SpeakButton } from '../../components/SpeakButton'
 import { SpeechNotice } from '../../components/SpeechNotice'
 import { Translation } from '../../components/Translation'
@@ -47,8 +48,9 @@ function GrammarCard({ grammar, display }: { grammar: Grammar; display: Furigana
   return (
     <article className="card learn-card">
       <p className="learn-card__kind">文法</p>
-      <h2 className="learn-card__title" lang="ko">
-        {grammar.title}
+      {/* 題は韓国語と日本語がまざるので、韓国語の部分にだけ lang="ko" を付ける（BUG-018） */}
+      <h2 className="learn-card__title">
+        <MixedKoreanText text={grammar.title} />
       </h2>
       <TeacherSays paragraphs={[grammar.explanation]}>
         {grammar.connectionJa !== undefined && (

@@ -6,7 +6,8 @@
 // - 札を重ねた絵の図（文法カードと基礎ドリル）：絵が出て、札の数が教材と同じ、札どうしが重ならない、札が絵からはみ出さない
 // - 写真：幅375・1280（カード・ドリルの図ごと。figures-<ID>-<幅>-<図の番号>）
 // 対象の教材がまだないときは、そう知らせて終わる（NG にはしない）。
-// 使い方: node scripts/e2e/figures.mjs <URL>
+// 使い方: node scripts/e2e/figures.mjs <URL> [--grammar grammar_027,…] [--widths 320,375,1280]
+//   --widths：文法カードを確かめる幅（省略したら 375・1280。BUG-018 の直しで、幅320 も見られるようにした）
 
 import { readdirSync, readFileSync } from 'node:fs'
 import { openBrowser, saveAtHome, sleep } from './browser.mjs'
@@ -134,7 +135,11 @@ const cardFigures = () =>
 
 const earlierEvents = (e) => events.filter((x) => x.chapter < e.chapter).map((x) => x.id)
 
-for (const W of [375, 1280]) {
+// --widths 320,375,1280 で、文法カードを確かめる幅を変えられる（BUG-018）
+const widthArg = process.argv.indexOf('--widths')
+const cardWidths = widthArg >= 0 ? (process.argv[widthArg + 1] ?? '').split(',').map(Number).filter((n) => n > 0) : [375, 1280]
+
+for (const W of cardWidths) {
   const P = `幅${W}`
   await viewport(W, W === 1280 ? 800 : 700, W !== 1280)
   for (const { grammar: g, event: e, step } of targets) {
@@ -173,7 +178,7 @@ for (const W of [375, 1280]) {
       // 図の幅が足りるときだけ横に並べる（375px ではいつも縦）
       if (x !== undefined) {
         const row = x.width >= BRANCH_ROW_WIDTH[f.routes.length]
-        check(`${P} ${g.id}：分かれ道の図${i + 1}の道を${row ? '横' : '縦'}に並べる（図の幅 ${Math.round(x.width)}px）`, x.horizontal === row && (W !== 375 || !row), JSON.stringify(x))
+        check(`${P} ${g.id}：分かれ道の図${i + 1}の道を${row ? '横' : '縦'}に並べる（図の幅 ${Math.round(x.width)}px）`, x.horizontal === row && (W > 375 || !row), JSON.stringify(x))
       }
     })
     want
@@ -193,6 +198,22 @@ for (const W of [375, 1280]) {
         }
       })
     check(`${P} ${g.id}：図の中身が枠からはみ出さない`, !got.overflow)
+    // 題：韓国語の部分だけ lang="ko"（日本語に「語の途中で折らない」が効くと、Safari で折れずにはみ出す。BUG-018）。カードの右からはみ出さない
+    const head = await evaluate(`(() => {
+      const card = document.querySelector('.learn-card')
+      const t = card.querySelector('.learn-card__title')
+      const jp = /[\\u3040-\\u30FF\\u4E00-\\u9FFF\\uFF00-\\uFFEF]/
+      const right = card.getBoundingClientRect().right - parseFloat(getComputedStyle(card).paddingRight) + 1
+      return {
+        lang: t.getAttribute('lang'),
+        koWithJa: [...t.querySelectorAll('[lang="ko"]')].filter((s) => jp.test(s.textContent)).map((s) => s.textContent),
+        jaKeepAll: getComputedStyle(t).wordBreak === 'keep-all',
+        over: [...card.querySelectorAll('*')].filter((el) => el.getBoundingClientRect().right > card.getBoundingClientRect().right + 1).length,
+        titleOver: [...t.querySelectorAll('*'), t].some((el) => el.getBoundingClientRect().right > right) || t.scrollWidth > t.clientWidth + 1,
+      }
+    })()`)
+    check(`${P} ${g.id}：題の日本語に「語の途中で折らない」が効かない（韓国語の部分だけ lang="ko"）`, head.lang === null && head.koWithJa.length === 0 && !head.jaKeepAll, JSON.stringify(head))
+    check(`${P} ${g.id}：題とカードの中身が、カードの右からはみ出さない`, !head.titleOver && head.over === 0, JSON.stringify(head))
     await checkImageFigures(P, g.id, want, '.learn-card')
     await layoutCheck(`${P} ${g.id}`)
     await shotFigures('.learn-card', `figures-${g.id}-${W}`)
