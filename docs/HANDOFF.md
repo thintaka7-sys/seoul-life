@@ -92,12 +92,7 @@
 ### 区切りの進め方（Phase 5・6・8 で使った形）
 1. 教材担当が `content-inbox/phase5-chN/` に、`src/data/` と同じフォルダの形で教材を置く（ChatGPT の確認済み・reviewed: true）。人間が依頼文（ファイルの一覧・件数・新しく要るもの・遊び通して確かめること）を送ってくる。直しは `phase5-chN-fix` のような別のフォルダで届く。
 2. **計画**を出す（作る物・作らない物・変えるファイル・テスト・Q1, Q2…の不明点と推奨案）。承認の返事が来るまで `src/` を変えない。
-3. 計画の前に、**別の worktree で先に検証する**（教材を src に入れて validate・typecheck・test を流し、足りない登録（施設・人物・背景・図・効果音のID など）を洗い出して計画に書くため）。作業ツリーの src は承認まで変えない。手順：
-   - `git worktree add <スクラッチの場所>/wt HEAD`
-   - `node_modules` はつなぐ：`cmd //c mklink /J <wt>\node_modules <本体>\node_modules`
-   - 教材を `<wt>/src/data/` に写して `npx tsc -b`・`npx vitest run` を流す
-   - **片づけるときは、先につなぎを外す**（`cmd //c rmdir <wt>\node_modules`）。そのあと `git worktree remove --force <wt>`。外さずに消すと、本体の node_modules の中身まで消えるおそれがある
-   - **worktree で `npm run assets` を試したときは、本体で取り込む前に `node_modules/.cache/room-cut` を消す**。切り出しの記録（cache）は node_modules の中にあり、つないだ worktree と共有される。消さないと、本体では絵のファイルが古いまま、manifest の `?v=` だけが worktree で作った版になる（区切り7 で起きた。家具の絵と一覧が食い違う）
+3. 計画の前に、**別の worktree で先に検証する**（教材を src に入れて validate・typecheck・test を流し、足りない登録（施設・人物・背景・図・効果音のID など）を洗い出して計画に書くため）。作業ツリーの src は承認まで変えない。手順と注意（worktree の作り方・node_modules のつなぎ方・片づけ・`npm run assets` を試したときの cache）は docs/PROCEDURES.md「教材を別の worktree で先に確かめる」。
 4. 承認後に**実装**：教材をそのまま置き換え・追加する（**中身は変えない**。直したほうがよい点は報告して教材担当に戻す。例外は人間が認めたもの（図の札の x・y など）で、直した値を報告する）。絵・音を取り込み、テストの件数・表を直し、CONTENT_FORMAT など文書を直す。
 5. typecheck・lint・test・build と e2e（chapters・phase2・phase3・phase25・phase26・phase4・screens・silent-mode・old-saves・playthrough）を流し、コミット → push → 公開URLでも playthrough と chapters を流す。
 6. **報告**（日本語。CLAUDE.md の書式）。コミットの番号・変えたファイル・テストの件数（途中の NG と直したことも）・画面写真の場所（`e2e-output/` の下）・人間が iPhone で確かめる手順を入れる。
@@ -111,8 +106,7 @@
 - セーブデータの形を変えるときも確認を取る（Phase 5 では v8 の1回だけ）。
 
 ### Windows での作業の注意
-- 作業ツリーのファイルが CRLF になっていることがある。完全一致で書き換える前に、`sed -i 's/\r$//'` で LF にそろえる。
-- 書き換えの小さなスクリプトは Python で書き、`python -I` で動かす。韓国語を `print` すると cp932 でエラーになるので、出さない（出すなら `sys.stdout.buffer` に UTF-8 で）。
+- 改行（CRLF）とスクリプトの書き方の注意は docs/PROCEDURES.md「Windows での作業の注意」。
 
 ### 公開までの流れ（毎回）
 1. `npm run typecheck` / `npm run lint` / `npm run test` / `npm run build` がすべて通る

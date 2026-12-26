@@ -88,3 +88,19 @@
 - phase2 の「話す：途中の結果を『聞こえた言葉』として出す」は、まれに1件落ちる。流し直せば通る。
 - 教材を変えたら、chapters.mjs の教材に合わせた部分を直す（多くは教材から値を読むようにしてある）。
 - 画面の下に固定して出すもの（`?debug=audio` の欄など）は、e2e のクリックを横取りすることがある。
+
+### 教材を別の worktree で先に確かめる
+2026-12-27（Phase 9 の前の見直し）に、docs/HANDOFF.md 3章「区切りの進め方」の3 から、中身を変えずに移した。
+
+3. 計画の前に、**別の worktree で先に検証する**（教材を src に入れて validate・typecheck・test を流し、足りない登録（施設・人物・背景・図・効果音のID など）を洗い出して計画に書くため）。作業ツリーの src は承認まで変えない。手順：
+   - `git worktree add <スクラッチの場所>/wt HEAD`
+   - `node_modules` はつなぐ：`cmd //c mklink /J <wt>\node_modules <本体>\node_modules`
+   - 教材を `<wt>/src/data/` に写して `npx tsc -b`・`npx vitest run` を流す
+   - **片づけるときは、先につなぎを外す**（`cmd //c rmdir <wt>\node_modules`）。そのあと `git worktree remove --force <wt>`。外さずに消すと、本体の node_modules の中身まで消えるおそれがある
+   - **worktree で `npm run assets` を試したときは、本体で取り込む前に `node_modules/.cache/room-cut` を消す**。切り出しの記録（cache）は node_modules の中にあり、つないだ worktree と共有される。消さないと、本体では絵のファイルが古いまま、manifest の `?v=` だけが worktree で作った版になる（区切り7 で起きた。家具の絵と一覧が食い違う）
+
+### Windows での作業の注意
+2026-12-27（Phase 9 の前の見直し）に、docs/HANDOFF.md 3章から、中身を変えずに移した。
+
+- 作業ツリーのファイルが CRLF になっていることがある。完全一致で書き換える前に、`sed -i 's/\r$//'` で LF にそろえる。
+- 書き換えの小さなスクリプトは Python で書き、`python -I` で動かす。韓国語を `print` すると cp932 でエラーになるので、出さない（出すなら `sys.stdout.buffer` に UTF-8 で）。
