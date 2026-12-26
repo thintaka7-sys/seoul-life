@@ -1100,6 +1100,9 @@ async function playEvent(ev, W) {
       after.home.owned[item.id] !== undefined && (empty ? placed : after.home.placement[item.slot] === placementBefore[item.slot]),
       JSON.stringify(after.home),
     )
+    // 置けなかったときは、知らせに置き方を足す（Phase 9 の前の見直しの Q7 C）
+    const note = (await toast()).includes('持ち物に入りました。「部屋を飾る」で置けます')
+    check(`${P}：${placed ? '部屋に置いたので、知らせに「持ち物に入りました」を出さない' : '置けなかったので、知らせに「持ち物に入りました。「部屋を飾る」で置けます」と出す'}`, note === !placed, await toast())
     if (ev.location === 'home' && placed) {
       check(`${P}：自宅の背景の部屋に、もらった家具（${item.id}）が出る`, await waitFor(`!!document.querySelector('.backdrop [data-furniture="${item.id}"]')`), '')
     }

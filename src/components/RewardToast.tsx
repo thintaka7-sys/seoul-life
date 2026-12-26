@@ -14,6 +14,8 @@ const SHOW_UNLOCK_MS = 4000
 export function RewardToast() {
   const { state, dispatch } = useGame()
   const reward = state.reward
+  /** 部屋に置いてある家具（もらった家具が、置き場所がふさがっていて持ち物に入ったかを見分ける） */
+  const placed = new Set(Object.values(state.save?.home.placement ?? {}))
 
   useEffect(() => {
     if (reward === null) return
@@ -65,6 +67,13 @@ export function RewardToast() {
             <span key={id} className="toast__words toast__furniture">
               <span className="nowrap">🎁 家具「{content.furniture.find((f) => f.id === id)?.nameJa ?? id}」</span>
               <span className="nowrap">をもらいました</span>
+              {/* 置き場所がふさがっていて部屋に置けなかったとき：置き方を知らせる（Phase 9 の前の見直しの Q7 C） */}
+              {!placed.has(id) && (
+                <>
+                  <span className="nowrap">。持ち物に入りました。</span>
+                  <span className="nowrap">「部屋を飾る」で置けます</span>
+                </>
+              )}
             </span>
           ))}
           {(reward.catalog?.length ?? 0) > 0 && (
