@@ -8,6 +8,7 @@
 | HANDOFF_phase6-complete.md | Phase 6 完了のときの引き継ぎメモの全文（Phase 0〜6 の状態・決めたこと・手順・先送りの課題・Phase 5・6 の区切りごとの記録・e2e の結果の移り変わり） | 2026-12-16 | docs/HANDOFF.md |
 | QA_REPORT_phase0-6.md | Phase 6 完了のときの QA_REPORT の全文（Phase 0〜6 のチェックリスト・BUG-001〜017・各 Phase の検証結果と再検証・完了の記録） | 2026-12-16 | QA_REPORT.md |
 | GAME_SPEC_CHANGELOG.md | 仕様書の変更履歴（v2.21 まで） | 2026-12-16 | GAME_SPEC.md 18章 |
+| GAME_SPEC_phase0-7.md | 仕様書 12章の、終わった Phase 0〜7 の説明（作るもの・完了条件）の全文（v2.28 のまま）。12章には短い一覧を残した | 2026-12-27 | GAME_SPEC.md 12章 |
 | PHASE3_MATERIALS_PLAN.md | Phase 3 の教材の計画（章ごとの教材の見取り図） | 2026-12-16 | docs/ |
 | PHASE5_MATERIALS_PLAN.md | Phase 5 の教材の計画（第4〜10章の施設・人物・文法・ドリル・家具の表） | 2026-12-16 | docs/ |
 | PHASE6_PLAN.md | Phase 6 の計画（教材担当と開発者が決めたこと Q1〜Q7） | 2026-12-16 | docs/ |
