@@ -21,7 +21,7 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { mkdirSync } from 'node:fs'
 import { openBrowser, saveAtHome, sleep } from './browser.mjs'
-import { FURNITURE_EXTRA, SAVE_POINTS, writeExport } from './save-points.mjs'
+import { FURNITURE_ALL, FURNITURE_EXTRA, SAVE_POINTS, writeExport } from './save-points.mjs'
 
 const args = process.argv.slice(3)
 const option = (name, fallback) => {
@@ -241,6 +241,50 @@ async function dumpNoteRetry(W) {
   console.log(`セーブデータを書き出した：${path}（${point.ja}）`)
   await click('学習の画面にもどる')
   await sleep(300)
+  await click('戻る', { within: '.screen__footer' })
+  await sleep(300)
+}
+/**
+ * furniture-all（Phase 8 の検証）：all-clear のデータ（final）を読み込み直し、第2部のカタログの家具6点を、部屋を飾る画面のカタログで
+ * 本当に買って書き出す（買うと、その場所に置かれる。前に置いてあった家具は持ち物に残る）。レベル・コインが足りなければ、
+ * ファイルを作る側でレベル（経験値）とコインだけを足してから買う（ゲームの中に裏口は作らない）。書き出したら自宅の画面に戻る
+ */
+async function dumpFurnitureAll(W, final) {
+  if (SAVE_POINTS_DIR === null || savePointsDone.has(FURNITURE_ALL.file) || savePointsWidth !== W) return
+  const thresholds = readJson('game/balance.json').levels.thresholds
+  const levelOf = (xp) => thresholds.filter((t) => xp >= t).length
+  const targets = FURNITURE_ALL.buy.map((id) => furniture.find((f) => f.id === id))
+  const start = structuredClone(final)
+  const needXp = thresholds[Math.max(...targets.map((f) => f.level)) - 1]
+  const needCoins = targets.reduce((sum, f) => sum + f.price, 0)
+  const added = { xp: Math.max(0, needXp - start.stats.xp), coins: Math.max(0, needCoins - start.stats.coins) }
+  start.stats.xp += added.xp
+  start.stats.coins += added.coins
+  await evaluate(`localStorage.setItem('seoul-life:save', ${JSON.stringify(JSON.stringify(start))})`)
+  await reload()
+  await click('つづきから')
+  await waitFor(atLocationScreen)
+  await goTo('home', `${W} furniture-all`, undefined)
+  await click('部屋を飾る（家具）')
+  await sleep(500)
+  await click('カタログ', { within: 'main' })
+  await sleep(400)
+  for (const f of targets) {
+    const ok = await evaluate(`(() => { const li = document.querySelector('.catalog-item[data-id="${f.id}"]'); const b = li && [...li.querySelectorAll('button')].find((x) => x.textContent.trim() === '買う' && !x.disabled); if (!b) return false; b.click(); return true })()`)
+    check(`${W} furniture-all：カタログで「${f.nameJa}」（${f.id}）を買える`, ok)
+    await sleep(400)
+    // 買うと「飾る」の画面に移ることがあるので、カタログに戻る
+    if (!(await has('.catalog-item'))) {
+      await click('カタログ', { within: 'main' })
+      await sleep(400)
+    }
+  }
+  const after = await saved()
+  const missing = FURNITURE_ALL.all.filter((id) => after.home.owned[id] === undefined)
+  check(`${W} furniture-all：第2部の家具11点をすべて持っている`, missing.length === 0, missing.join(','))
+  savePointsDone.add(FURNITURE_ALL.file)
+  const path = writeExport(SAVE_POINTS_DIR, FURNITURE_ALL.file, after)
+  console.log(`セーブデータを書き出した：${path}（${FURNITURE_ALL.ja}。足した分：経験値 +${added.xp}（Lv.${levelOf(final.stats.xp)} → Lv.${levelOf(start.stats.xp)}）・コイン +${added.coins}。買ったあとのコイン ${after.stats.coins}）`)
   await click('戻る', { within: '.screen__footer' })
   await sleep(300)
 }
@@ -1162,6 +1206,7 @@ for (const [W, H, mobile] of WIDTHS) {
     await dumpSavePoint(SAVE_POINTS.find((p) => p.end === true), W, final)
     if (SAVE_POINTS_DIR !== null && savePointsWidth === W) await dumpFurnitureExtra(final)
     await dumpNoteRetry(W)
+    await dumpFurnitureAll(W, final)
     // すべてのイベントを終えたときの HUD の言葉（GAME_SPEC v2.20）
     check(`${W}：すべて終えたら、HUD の目標が「${ALL_DONE_TEXT}」`, (await hudText()) === ALL_DONE_TEXT, (await hudText()) ?? 'なし')
     await shot(`${W}-hud-done`)

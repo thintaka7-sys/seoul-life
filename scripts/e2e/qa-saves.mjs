@@ -1,17 +1,17 @@
-// Antigravity の検証（docs/archive/QA_PHASE6.md。Phase 5 は docs/archive/QA_PHASE5.md）の (B) の各項目について、用意したセーブデータ（qa/phase6-saves/）を
-// 設定の画面の「ファイルから読み込む」で読み込み、その項目の始まりの画面まで行けることを確かめる（Phase 5 区切り8・Phase 6 区切り6）。
-// Phase 6 で足した項目（小テスト・ノート）と、Phase 6 の (B) でも使う Phase 5 の項目（「P5-B1」のように Phase 5 の番号で書く）。
+// Antigravity の検証（QA_PHASE8.md。Phase 6 は docs/archive/QA_PHASE6.md、Phase 5 は docs/archive/QA_PHASE5.md）の (B) の各項目について、用意したセーブデータ（qa/phase8-saves/）を
+// 設定の画面の「ファイルから読み込む」で読み込み、その項目の始まりの画面まで行けることを確かめる（Phase 5 区切り8・Phase 6 区切り6・Phase 8 の検証の準備）。
+// Phase 8 の項目（「P8-B1」のように QA_PHASE8 の番号で書く）、Phase 6 で足した項目（小テスト・ノート）と、Phase 5 の項目（「P5-B1」のように Phase 5 の番号で書く）。
 // Antigravity が最初の一歩で詰まらないようにするための確かめ。項目の中身（正解になるか など）は Antigravity が確かめる。
 // 項目ごとにタイムアウト（ITEM_TIMEOUT_MS）を付け、1つが詰まってもほかの項目は続ける。
-// 使い方: node scripts/e2e/qa-saves.mjs <URL> [--dir qa/phase6-saves]   （写真は e2e-output/qa-saves/）
+// 使い方: node scripts/e2e/qa-saves.mjs <URL> [--dir qa/phase8-saves]   （写真は e2e-output/qa-saves/）
 
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { openBrowser, sleep } from './browser.mjs'
-import { FURNITURE_EXTRA, SAVE_POINTS } from './save-points.mjs'
+import { FURNITURE_ALL, FURNITURE_EXTRA, SAVE_POINTS } from './save-points.mjs'
 
 const dirArg = process.argv.indexOf('--dir')
-const SAVES_DIR = resolve(dirArg > 0 ? process.argv[dirArg + 1] : 'qa/phase6-saves')
+const SAVES_DIR = resolve(dirArg > 0 ? process.argv[dirArg + 1] : 'qa/phase8-saves')
 const ITEM_TIMEOUT_MS = 120_000
 
 const b = await openBrowser('qa-saves')
@@ -38,7 +38,7 @@ async function waitFor(cond, ms = 8000) {
 /** 何もない状態から、設定の画面の「ファイルから読み込む」でセーブデータを読み込み、タイトルの「つづきから」を押す */
 async function importSave(file) {
   const path = resolve(SAVES_DIR, `${file}.json`)
-  if (!existsSync(path)) throw new Error(`セーブデータ ${path} がありません（playthrough.mjs --from 1 --save-points qa/phase6-saves で作る）`)
+  if (!existsSync(path)) throw new Error(`セーブデータ ${path} がありません（playthrough.mjs --from 1 --save-points qa/phase8-saves で作る）`)
   await freshStart()
   await click('設定')
   await sleep(300)
@@ -51,8 +51,13 @@ async function importSave(file) {
   await waitFor(`!!document.querySelector('.hud__objective') || !!document.querySelector('.event-header')`)
   await sleep(400)
 }
+/** 施設の名前から、地区の名前（地区の切り替えがあるときに使う） */
+const districtOf = (name) => {
+  const loc = JSON.parse(readFileSync(resolve('src/data/locations/locations.json'), 'utf8')).find((l) => l.nameJa === name)
+  return JSON.parse(readFileSync(resolve('src/data/districts/districts.json'), 'utf8')).find((d) => d.id === loc?.district)?.nameJa
+}
 /** マップを開いて、施設に行く（地区の切り替えが要れば切り替える） */
-async function goTo(name, districtName) {
+async function goTo(name, districtName = districtOf(name)) {
   if (!(await has('.town-map'))) await click('外に出る（マップへ）')
   await sleep(300)
   if (districtName !== undefined) {
@@ -83,7 +88,113 @@ const ALL_DONE_TEXT = JSON.parse(readFileSync(resolve('src/data/chapters/chapter
 const extraFile = existsSync(resolve(SAVES_DIR, `${FURNITURE_EXTRA.file}.json`)) ? FURNITURE_EXTRA.file : null
 
 // ---------- (B) の各項目：始めるセーブデータと、始まりの画面まで行く手順 ----------
+/** 施設の画面の「もう一度遊ぶ」に、そのイベントの目標のボタンがあるか */
+const replayButton = (id) => evaluate(`[...document.querySelectorAll('.replays button')].some((b) => b.textContent.trim() === ${JSON.stringify(events.find((e) => e.id === id).objectiveJa)} && !b.disabled)`)
+/** 自宅の「勉強する」→「ドリル・テスト」の一覧のボタンの文字 */
+async function drillList() {
+  if ((await title()) !== '自宅') await goTo('自宅')
+  await click('勉強する（復習・練習・ハングル）')
+  await sleep(300)
+  await click('ドリル・テスト')
+  await sleep(400)
+  return evaluate(`[...document.querySelectorAll('.lesson-list button')].map((b) => b.textContent.trim())`)
+}
+/** 第2部で足した基礎ドリル（イベントで出し分けない。区切り1 の Q3） */
+const PART2_DRILLS = ['色と服', '反対の意味の言葉', '体の具合', '天気と予定', 'できる・しなければ・から〜まで']
+
 const ITEMS = [
+  // --- Phase 8 の項目（QA_PHASE8.md の番号） ---
+  ['P8-B1 新しい図（遊び直しで文法カード）', 'all-clear', async () => {
+    if ((await title()) !== '自宅') await goTo('自宅')
+    check('P8-B1：自宅の「もう一度遊ぶ」に、grammar_030 の出る event_067 と grammar_024 の出る event_049 がある', (await replayButton('event_067')) && (await replayButton('event_049')))
+    await view('P8-B1-all-clear-replays')
+  }],
+  ['P8-B2 第1部の文法カードの図（遊び直し）', 'all-clear', async () => {
+    const want = { 自宅: ['event_007', 'event_021', 'event_037'], 駅: ['event_025'], 市場: ['event_027'], カフェ: ['event_029'] }
+    for (const [name, ids] of Object.entries(want)) {
+      if ((await title()) !== name) await goTo(name)
+      for (const id of ids) check(`P8-B2：${name}の「もう一度遊ぶ」に ${id}（${events.find((e) => e.id === id).objectiveJa}）がある`, await replayButton(id))
+    }
+    await view('P8-B2-all-clear-cafe')
+  }],
+  ['P8-B3 基礎ドリルの一覧（第11章の前）', 'ch11-start', async () => {
+    const list = await drillList()
+    const missing = PART2_DRILLS.filter((t) => !list.some((x) => x.includes(t)))
+    check('P8-B3：第11章の前から、第2部の基礎ドリル（色と服〜できる・しなければ・から〜まで）が一覧に出る', missing.length === 0, `出ていない：${missing.join('・')}`)
+    check('P8-B3：ドリル「方向・位置」が一覧にある', list.some((x) => x.includes('方向・位置')))
+    await view('P8-B3-drill-list')
+  }],
+  ['P8-B4a 第11章 服屋に入る前', 'ch11-clothes-shop', async () => {
+    if ((await title()) !== '駅') await goTo('駅')
+    check(`P8-B4a：駅の画面に「${actionOf('event_046')}」がある（event_046）`, await eventButton(actionOf('event_046')))
+    check('P8-B4a：駅の画面に、服を買う（注文する）ボタンがない（eventOnly）', !(await evaluate(`[...document.querySelectorAll('.actions button')].some((b) => b.textContent.includes('注文する') || b.textContent.includes('買う'))`)))
+    await view('P8-B4a-ch11-station')
+  }],
+  ['P8-B4b 第11章 服の買い物', 'ch11-clothes-order', async () => {
+    await resumeEvent()
+    check('P8-B4b：event_047 の、服の買い物（.order-step）から始まる', await waitFor(`!!document.querySelector('.order-step')`), (await mainText()).slice(0, 200))
+    // 注文の画面の立ち絵は .stage__portrait ではないので、人物の印（data-character）で探す
+    check('P8-B4b：服屋の店員（clothes_clerk）の立ち絵が出る', await evaluate(`!!document.querySelector('[data-character="clothes_clerk"]')`))
+    await view('P8-B4b-ch11-order')
+  }],
+  ['P8-B5a 第12章 大きなカフェ（開いた所）', 'ch12-big-cafe', async () => {
+    await goTo('大きなカフェ', '繁華街')
+    check(`P8-B5a：大きなカフェの画面に「${actionOf('event_051')}」があり、店員（big_cafe_staff）が立つ`, (await eventButton(actionOf('event_051'))) && (await person()) === 'big_cafe_staff', String(await person()))
+    await view('P8-B5a-big-cafe')
+  }],
+  ['P8-B5b 第12章 大きなカフェで注文し直す', 'ch13-start', async () => {
+    await goTo('大きなカフェ', '繁華街')
+    await click('注文する（メニューを見る）')
+    check('P8-B5b：大きなカフェの施設の画面から、注文（メニューと答える画面）が開く', await waitFor(`!!document.querySelector('.order-step') || !!document.querySelector('.order')`), (await mainText()).slice(0, 200))
+    await view('P8-B5b-big-cafe-order')
+  }],
+  ['P8-B6a 第13章 病院へ行く前', 'ch13-hospital-lobby', async () => {
+    if ((await title()) !== '駅') await goTo('駅')
+    check(`P8-B6a：駅の画面に「${actionOf('event_056')}」がある（event_056）`, await eventButton(actionOf('event_056')))
+    await view('P8-B6a-ch13-station')
+  }],
+  ['P8-B6b 第13章 病院（診察の前）', 'ch13-hospital', async () => {
+    await goTo('病院', '繁華街')
+    check(`P8-B6b：病院の画面に「${actionOf('event_057')}」があり、医師（doctor）が立つ`, (await eventButton(actionOf('event_057'))) && (await person()) === 'doctor', String(await person()))
+    await view('P8-B6b-hospital')
+  }],
+  ['P8-B6c 第13章のあと 病院に注文はない', 'ch14-start', async () => {
+    await goTo('病院', '繁華街')
+    check('P8-B6c：病院の画面に「注文する」がない', !(await evaluate(`[...document.querySelectorAll('.actions button')].some((b) => b.textContent.includes('注文する'))`)))
+    await view('P8-B6c-hospital-no-order')
+  }],
+  ['P8-B7 第14章 雪の公園の前', 'ch14-snow-park', async () => {
+    await goTo('公園')
+    check(`P8-B7：公園の画面に「${actionOf('event_062')}」がある（event_062）`, await eventButton(actionOf('event_062')))
+    await view('P8-B7-ch14-park')
+  }],
+  ['P8-B8a 第15章の始まり', 'ch15-start', async () => {
+    if ((await title()) !== '自宅') await goTo('自宅')
+    check(`P8-B8a：自宅の画面に「${actionOf('event_067')}」がある（event_067）`, await eventButton(actionOf('event_067')))
+    await view('P8-B8a-ch15-start')
+  }],
+  ['P8-B8b 第15章 ソウル駅の前', 'ch15-seoul-station', async () => {
+    if ((await title()) !== '駅') await goTo('駅')
+    check(`P8-B8b：駅の画面に「${actionOf('event_069')}」がある（event_069）`, await eventButton(actionOf('event_069')))
+    await view('P8-B8b-ch15-station')
+  }],
+  ['P8-B8c 第15章 KTX の前', 'ch15-ktx', async () => {
+    if ((await title()) !== '駅') await goTo('駅')
+    check(`P8-B8c：駅の画面に「${actionOf('event_072')}」がある（event_072）`, await eventButton(actionOf('event_072')))
+    await view('P8-B8c-ch15-ktx')
+  }],
+  ['P8-B9 家具（第2部の11点）', FURNITURE_ALL.file, async () => {
+    if ((await title()) !== '自宅') await goTo('自宅')
+    await click('部屋を飾る（家具）')
+    await sleep(800)
+    await click('持ち物', { within: 'main' })
+    await sleep(500)
+    const t = await mainText()
+    const names = JSON.parse(readFileSync(resolve('src/data/furniture/furniture.json'), 'utf8')).filter((f) => FURNITURE_ALL.all.includes(f.id)).map((f) => f.nameJa)
+    const missing = names.filter((n) => !t.includes(n))
+    check('P8-B9：持ち物に、第2部の家具11点がすべて出る', missing.length === 0, `出ていない：${missing.join('・')}`)
+    await view('P8-B9-items')
+  }],
   // --- Phase 6 で足した項目（docs/archive/QA_PHASE6.md の番号） ---
   ['B1 小テスト（第1章の最初の「覚えよう」）', 'ch01-first-learn', async () => {
     await resumeEvent()
@@ -236,7 +347,7 @@ const ITEMS = [
 ]
 
 await viewport(375, 760, true)
-for (const p of [...SAVE_POINTS.map((x) => x.file), ...(extraFile === null ? [] : [extraFile])]) {
+for (const p of [...SAVE_POINTS.map((x) => x.file), FURNITURE_ALL.file, ...(extraFile === null ? [] : [extraFile])]) {
   check(`セーブデータ ${p}.json がある`, existsSync(resolve(SAVES_DIR, `${p}.json`)))
 }
 for (const [label, file, run] of ITEMS) {
