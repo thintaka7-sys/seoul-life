@@ -25,7 +25,7 @@
 | QA_REPORT.md | Phase 8 まで、すべての不具合（BUG-001〜018）が再検証OK。Phase 8 の記録は docs/archive/QA_REPORT_phase8.md に移した。**次の不具合の番号は BUG-019** |
 | セーブデータ | **v9**（`seoul-life:save`。`src/storage/saveData.ts`）・設定 **v9**（`seoul-life:settings`）。Phase 8 では形を変えていない。形を変えるときは確認を取る（3章） |
 
-**Phase 8 完了のときの e2e**（E2E_RESULTS）
+**Phase 8 完了のときの e2e**（2026-12-27。手元の preview、cb036d0。1本ずつ。合わせて約60分）：qa-saves 80（qa/phase8-saves）・chapters 301・phase2 91・phase3 124・phase25 251・phase26 108・phase4 196・screens 79・silent-mode 48・old-saves 25・note 133・ux 50・howto 45（`--commit`）・figures 398（`--grammar grammar_027`）・playthrough --from 10 --to 10 --order reverse 346・--from 15 で 312・--from 1（単独。約27分）3200・pwa-update 18（前の版 4a9f4dd から）、すべて成功。silent-mode は1回目に「ページが勝手に見えなくなった」あと2件 NG（46/48。5章の「ページが勝手に見えなくなり」の件）、単独で流し直して 48/48。phase25・phase26 は出る問題の形で件数が少し動く。公開URL（Phase 8 完了の版）でも chapters・howto を流す（公開までの流れ、3章）
 
 **中身（第1〜15章）**
 - 章：`src/data/chapters/chapters.json`（第1〜15章）、イベント `src/data/events/`（event_001〜072。event_003 は欠番なので計71件）。章ごとの施設・人物・場面の背景は GAME_SPEC 5章・2-3・6-1、第11〜15章の仕組み（服屋は施設にしない・eventOnly の注文・場面の背景の切り替え・すべて終えたときの言葉 `allDoneJa` など）は docs/DECISIONS.md「Phase 8 で決めたこと」
