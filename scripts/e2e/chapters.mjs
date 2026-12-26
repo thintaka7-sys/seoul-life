@@ -422,7 +422,7 @@ for (const [W, H, mobile] of [
     // 最後のカードは、そのイベントで習う最後の文法。教材の図（部品 → くっついた形）を、先生の説明の中に出す
     const learnStep = events.filter((e) => e.location === 'cafe').flatMap((e) => e.steps).find((s) => s.type === 'learn' && (s.grammar ?? []).length === 2)
     const lastGrammar = grammarById.get(learnStep.grammar.at(-1))
-    const want = (lastGrammar.figures ?? []).length
+    const want = [...(lastGrammar.figures ?? []), ...(lastGrammar.bubbles ?? []).flatMap((b) => b.figures ?? [])].length
     const got = await evaluate(`document.querySelectorAll('.learn-card .teacher-says .figure').length`)
     check(`${P} 文法カードの図（${lastGrammar.id}：${want}個）`, want > 0 && got === want, `${got} / ${want}`)
     if (W === 375) await shot('375-06b-grammar-figure')

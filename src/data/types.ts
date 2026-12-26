@@ -185,16 +185,43 @@ export interface GrammarExample {
   blankWrong?: string[]
 }
 
-/** 文法（GAME_SPEC 11-2） */
+/**
+ * 文法カードの説明の吹き出し1つ（Phase 9 の前の見直し。2026-12-27。docs/CONTENT_FORMAT.md 22章）。
+ * 説明を話題ごとの小さな吹き出しに分け、図はその吹き出しのすぐ後ろに出す
+ */
+export interface GrammarBubble {
+  /** 見出し（任意。例：意味・書き方と読み方・似た言い方・タメ口・つなげ方） */
+  headingJa?: string
+  /** 先生が話す文（2〜3文が目安） */
+  textJa: string
+  /** この吹き出しのすぐ後ろに出す図や絵（GAME_SPEC 4-11） */
+  figures?: Figure[]
+}
+
+/**
+ * 文法（GAME_SPEC 11-2）。説明の書き方は2つ：
+ * - 第1部の形：explanation（1つの文字列）＋ connectionJa（任意）＋ figures（任意。説明のあとにまとめて出す）
+ * - 吹き出しの形（Phase 9 の前の見直し）：bubbles。explanation・connectionJa・figures は書かない（検証でエラー）
+ */
 export interface Grammar extends ContentBase {
   title: string
   level: number
-  explanation: string
-  /** 接続ルールの説明（日本語。説明のためにハングルを入れてよい） */
+  /** 説明（第1部の形）。bubbles を書くときは書かない */
+  explanation?: string
+  /** 接続ルールの説明（日本語。説明のためにハングルを入れてよい。第1部の形だけ） */
   connectionJa?: string
+  /** 説明の吹き出し（吹き出しの形）。explanation を書くときは書かない */
+  bubbles?: GrammarBubble[]
+  /** 練習で答えたあとに添える、決まりの1文（任意。カードには出さない。60字くらいまで） */
+  answerNoteJa?: string
   examples: GrammarExample[]
-  /** 図や絵（GAME_SPEC 4-11） */
+  /** 図や絵（GAME_SPEC 4-11。第1部の形だけ。吹き出しの形では、吹き出しごとの figures） */
   figures?: Figure[]
+}
+
+/** 文法カードのすべての図（カードの figures と、吹き出しごとの figures を、出す順に） */
+export function grammarFigures(g: Pick<Grammar, 'figures' | 'bubbles'>): Figure[] {
+  return [...(g.figures ?? []), ...(g.bubbles ?? []).flatMap((b) => b.figures ?? [])]
 }
 
 export interface ConversationLine {

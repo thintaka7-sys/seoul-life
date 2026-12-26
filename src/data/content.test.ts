@@ -6,6 +6,7 @@ import { assets, audioAssets, backgroundImage, bookImage, cgImage, content, find
 import { figureOf, personAtLocation } from '../game/characters/figure'
 import { contrastRatio, readableTextOn } from '../game/theme/color'
 import { formatIssue } from './validate'
+import { grammarBubbleIssues } from './grammarLimits'
 import { chapterTestKeys, chapterTurnIds, testSettings } from '../game/tests/chapterTest'
 import { formKeysOf } from '../learning/forms/forms'
 import { allDoneText } from '../game/events/objective'
@@ -698,5 +699,20 @@ describe('第2部（Phase 8）の準備', () => {
       const added = findLocation(id)
       if (added !== undefined) expect(added).toMatchObject({ district: 'downtown', mapArea: area })
     }
+  })
+})
+
+describe('Phase 9 の前の見直し（2026-12-27）', () => {
+  it('文法カードの吹き出し（bubbles）と答えたあとの1文（answerNoteJa）は、長さの決まりの中（1つの吹き出しは3文・120字まで、見出しは12字まで、1枚に2〜6個。answerNoteJa は1文・60字まで。docs/CONTENT_FORMAT.md 22章）', () => {
+    expect(content.grammar.flatMap((g) => grammarBubbleIssues(g))).toEqual([])
+  })
+
+  it('第16章からの、物語の中でもらう家具は、床（左手前）かラグに置く。同じ章で2点もらうときは別の場所（docs/CONTENT_FORMAT.md 29-2）', () => {
+    const chapterOf = new Map(content.events.map((e) => [e.id, e.chapter]))
+    const gifts = content.furniture.flatMap((f) => (f.giftEvent === undefined ? [] : [{ f, chapter: chapterOf.get(f.giftEvent) ?? 0 }])).filter((x) => x.chapter >= 16)
+    for (const { f, chapter } of gifts) expect(['floor_left', 'rug'], `${f.id}（第${chapter}章）`).toContain(f.slot)
+    const byChapter = new Map<number, string[]>()
+    for (const { f, chapter } of gifts) byChapter.set(chapter, [...(byChapter.get(chapter) ?? []), f.slot])
+    for (const [chapter, slots] of byChapter) expect(new Set(slots).size, `第${chapter}章のもらう家具の場所`).toBe(slots.length)
   })
 })

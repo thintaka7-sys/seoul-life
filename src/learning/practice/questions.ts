@@ -305,8 +305,10 @@ export function grammarQuestions(g: Grammar, options: QuestionOptions): Practice
   const key = `grammar:${g.id}`
   const hint = g.title
   return g.examples.flatMap((ex): PracticeQuestion[] => {
-    // 答えた後に、文法の名前と接続ルールを添える（GAME_SPEC 4-0）
-    const note = g.connectionJa === undefined ? `文法：${g.title}` : `${g.title}：${g.connectionJa}`
+    // 答えた後に、文法の名前と決まりを添える（GAME_SPEC 4-0）。
+    // 決まりは、答えたあとの1文（answerNoteJa。吹き出しの形のカード）→ 接続ルール（connectionJa。第1部の形）の順。どちらもなければ名前だけ
+    const rule = g.answerNoteJa ?? g.connectionJa
+    const note = rule === undefined ? `文法：${g.title}` : `${g.title}：${rule}`
     const base = { key, chapter, model: examplePhrase(ex), note }
     const result: PracticeQuestion[] = []
     const split = ex.blank === undefined ? null : splitOnce(ex.korean, ex.blank)

@@ -5,6 +5,7 @@
 // - 図の数（教材の figures の数）、分かれ道の道の数・種類の札、変化の段階の数・色を付けた文字、横にはみ出さないこと・44px を確かめる
 // - 札を重ねた絵の図（文法カードと基礎ドリル）：絵が出て、札の数が教材と同じ、札どうしが重ならない、札が絵からはみ出さない
 // - 写真：幅375・1280（カード・ドリルの図ごと。figures-<ID>-<幅>-<図の番号>）
+// - 吹き出しの形の文法カード（bubbles。Phase 9 の前の見直し）：吹き出しの数・見出し、図がその吹き出しの中（すぐ後ろ）にあること
 // 対象の教材がまだないときは、そう知らせて終わる（NG にはしない）。
 // 使い方: node scripts/e2e/figures.mjs <URL> [--grammar grammar_027,…] [--widths 320,375,1280]
 //   --widths：文法カードを確かめる幅（省略したら 375・1280。BUG-018 の直しで、幅320 も見られるようにした）
@@ -17,6 +18,8 @@ const dataDir = new URL('../../src/data/', import.meta.url)
 const readDir = (d) => readdirSync(new URL(`${d}/`, dataDir)).filter((f) => f.endsWith('.json')).sort().flatMap((f) => JSON.parse(readFileSync(new URL(`${d}/${f}`, dataDir), 'utf8')))
 const events = readDir('events')
 const grammars = readDir('grammar')
+/** 文法カードのすべての図（カードの figures と、吹き出しごとの figures。src/data/types.ts の grammarFigures と同じ） */
+const allFigures = (g) => [...(g.figures ?? []), ...(g.bubbles ?? []).flatMap((b) => b.figures ?? [])]
 const drills = readDir('drills')
 /** 札を重ねた絵の図 */
 const labeledImage = (f) => f.type === 'image' && (f.labels ?? []).length > 0
@@ -30,7 +33,7 @@ const extraArg = process.argv.indexOf('--grammar')
 const extraGrammar = new Set(extraArg >= 0 ? (process.argv[extraArg + 1] ?? '').split(',').filter((x) => x !== '') : [])
 // 新しい図か、札を重ねた絵の図を使っている文法カードと、それを習うイベントの段階
 const targets = grammars
-  .filter((g) => extraGrammar.has(g.id) || (g.figures ?? []).some((f) => NEW_TYPES.includes(f.type) || labeledImage(f)))
+  .filter((g) => extraGrammar.has(g.id) || g.bubbles !== undefined || allFigures(g).some((f) => NEW_TYPES.includes(f.type) || labeledImage(f)))
   .flatMap((g) => {
     for (const e of events) {
       const step = e.steps.findIndex((s) => s.type === 'learn' && (s.grammar ?? []).includes(g.id))
@@ -153,7 +156,7 @@ for (const W of cardWidths) {
     // カードをめくって、その文法カードまで進める
     let found = false
     for (let i = 0; i < 30 && !found; i++) {
-      found = await evaluate(`(document.querySelector('.learn-card')?.textContent ?? '').includes(${JSON.stringify(title)}) && !!document.querySelector('.learn-card .figure')`)
+      found = await evaluate(`(document.querySelector('.learn-card')?.textContent ?? '').includes(${JSON.stringify(title)}) && (${allFigures(g).length === 0} || !!document.querySelector('.learn-card .figure'))`)
       if (!found) {
         const ok = await waitFor(`[...document.querySelectorAll('main button')].some((b) => b.textContent.trim() === '次へ' && !b.disabled)`, 2000)
         if (!ok) break
@@ -163,7 +166,13 @@ for (const W of cardWidths) {
     }
     check(`${P} ${g.id}（${e.id} の段階 ${step}）：文法カードまで進める`, found)
     if (!found) continue
-    const want = g.figures
+    const want = allFigures(g)
+    if (g.bubbles !== undefined) {
+      // 吹き出しの形：吹き出しごとに、見出しの札と、その吹き出しのすぐ後ろに出す図の数
+      const shownBubbles = await evaluate(`[...document.querySelectorAll('.learn-card .grammar-bubble')].map((b) => ({ heading: b.querySelector('.grammar-bubble__heading')?.textContent ?? null, figures: b.querySelectorAll('.figure').length }))`)
+      const wantBubbles = g.bubbles.map((b) => ({ heading: b.headingJa ?? null, figures: (b.figures ?? []).length }))
+      check(`${P} ${g.id}：吹き出し${wantBubbles.length}個（見出しと、吹き出しごとの図の数）`, JSON.stringify(shownBubbles) === JSON.stringify(wantBubbles), JSON.stringify(shownBubbles))
+    }
     const got = await cardFigures()
     check(`${P} ${g.id}：図の数（${want.length}個）`, got.count === want.length, JSON.stringify(got))
     const wantBranches = want.filter((f) => f.type === 'branch')

@@ -11,8 +11,7 @@ import { Translation } from '../../components/Translation'
 import { content, findGrammar, findVocab } from '../../data'
 import type { Grammar, Vocab } from '../../data/types'
 import type { FuriganaDisplay } from '../../learning/furigana/furigana'
-import { Figures } from '../../components/figures/Figure'
-import { TeacherSays } from '../../components/TeacherCall'
+import { GrammarExplanation } from '../../components/GrammarExplanation'
 import { VocabForms } from '../../components/VocabForms'
 import { PracticeRunner } from '../../components/practice/PracticeRunner'
 import type { PracticeQuestion } from '../../learning/practice/questions'
@@ -52,15 +51,8 @@ function GrammarCard({ grammar, display }: { grammar: Grammar; display: Furigana
       <h2 className="learn-card__title">
         <MixedKoreanText text={grammar.title} />
       </h2>
-      <TeacherSays paragraphs={[grammar.explanation]}>
-        {grammar.connectionJa !== undefined && (
-          <div className="learn-card__connection teacher-says__bubble">
-            <p className="muted small">つなげ方</p>
-            <p>{grammar.connectionJa}</p>
-          </div>
-        )}
-        <Figures figures={grammar.figures} />
-      </TeacherSays>
+      {/* 第1部の形（1つの説明）と、吹き出しの形（bubbles。Phase 9 の前の見直し）の両方を出す */}
+      <GrammarExplanation grammar={grammar} />
       <ul className="learn-card__examples">
         {grammar.examples.map((ex) => (
           <li key={ex.korean}>

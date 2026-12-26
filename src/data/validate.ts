@@ -83,6 +83,7 @@ import {
   type FreeAnswer,
   type GameEvent,
   type Grammar,
+  type GrammarBubble,
   type GrammarExample,
   type HangulFinal,
   type HangulLesson,
@@ -820,7 +821,8 @@ function parseVocab(o: Obj, _ctx: ReferenceContext, errs: FieldError[]): Vocab |
   return vocab
 }
 
-const GRAMMAR_KEYS = ['id', 'title', 'level', 'explanation', 'connectionJa', 'examples', 'figures', 'reviewed', 'notes'] as const
+const GRAMMAR_KEYS = ['id', 'title', 'level', 'explanation', 'connectionJa', 'bubbles', 'answerNoteJa', 'examples', 'figures', 'reviewed', 'notes'] as const
+const GRAMMAR_BUBBLE_KEYS = ['headingJa', 'textJa', 'figures'] as const
 const GRAMMAR_EXAMPLE_KEYS = ['korean', 'pronunciation', 'japanese', 'alternatives', 'blank', 'blankWrong'] as const
 
 /** 穴埋め問題（blank・blankWrong）。blank は korean の中に1回だけ含まれ、文全体ではないこと */
@@ -859,9 +861,29 @@ function parseGrammar(o: Obj, _ctx: ReferenceContext, errs: FieldError[]): Gramm
   const id = idField(o, ID_PATTERNS.grammar, 'grammar_001', errs)
   const title = text(o, 'title', '', errs)
   const level = integer(o, 'level', '', errs, 1)
-  const explanation = text(o, 'explanation', '', errs)
-  const connectionJa = optionalText(o, 'connectionJa', '', errs)
-  const figures = parseFigures(o, '', errs)
+  // 説明は、第1部の形（explanation）か吹き出しの形（bubbles）のどちらか1つ（docs/CONTENT_FORMAT.md 22章）
+  const hasBubbles = o['bubbles'] !== undefined
+  if (hasBubbles) {
+    for (const key of ['explanation', 'connectionJa', 'figures'] as const) {
+      if (o[key] !== undefined) errs.push({ path: key, message: `bubbles（吹き出しの形）で書くときは ${key} を書かないでください（${key === 'figures' ? '図は、出したい吹き出しの figures に書きます' : key === 'connectionJa' ? 'つなげ方は、見出し「つなげ方」の吹き出しにします' : '説明は bubbles に分けて書きます'}）` })
+    }
+  }
+  const explanation = hasBubbles ? undefined : text(o, 'explanation', '', errs)
+  const connectionJa = hasBubbles ? undefined : optionalText(o, 'connectionJa', '', errs)
+  const figures = hasBubbles ? undefined : parseFigures(o, '', errs)
+  const bubbles: GrammarBubble[] = []
+  for (const { value, path } of hasBubbles ? (objArray(o, 'bubbles', '', errs, 1) ?? []) : []) {
+    checkKnownKeys(value, GRAMMAR_BUBBLE_KEYS, path, errs)
+    const headingJa = optionalText(value, 'headingJa', path, errs)
+    const textJa = text(value, 'textJa', path, errs)
+    const bubbleFigures = parseFigures(value, path, errs)
+    if (textJa === undefined) continue
+    const bubble: GrammarBubble = { textJa }
+    if (headingJa !== undefined) bubble.headingJa = headingJa
+    if (bubbleFigures !== undefined) bubble.figures = bubbleFigures
+    bubbles.push(bubble)
+  }
+  const answerNoteJa = optionalText(o, 'answerNoteJa', '', errs)
   const reviewed = bool(o, 'reviewed', '', errs)
   const notes = optionalText(o, 'notes', '', errs)
 
@@ -886,10 +908,13 @@ function parseGrammar(o: Obj, _ctx: ReferenceContext, errs: FieldError[]): Gramm
     examples.push(ex)
   }
 
-  if (errs.length > 0 || id === undefined || title === undefined || level === undefined || explanation === undefined || reviewed === undefined) {
+  if (errs.length > 0 || id === undefined || title === undefined || level === undefined || (!hasBubbles && explanation === undefined) || reviewed === undefined) {
     return undefined
   }
-  const grammar: Grammar = { id, title, level, explanation, examples, reviewed }
+  const grammar: Grammar = { id, title, level, examples, reviewed }
+  if (explanation !== undefined) grammar.explanation = explanation
+  if (hasBubbles) grammar.bubbles = bubbles
+  if (answerNoteJa !== undefined) grammar.answerNoteJa = answerNoteJa
   if (connectionJa !== undefined) grammar.connectionJa = connectionJa
   if (figures !== undefined) grammar.figures = figures
   if (notes !== undefined) grammar.notes = notes

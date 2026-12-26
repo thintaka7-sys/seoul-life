@@ -597,7 +597,8 @@ async function playConversation(id, P, stepIndex, eventId) {
  * 短い針（分の分だけ進む）・長い針の向き、下の韓国語。続いた時計は横に並ぶ
  */
 async function checkClocks(step, P) {
-  const expected = (step.grammar ?? []).flatMap((id) => (grammars.get(id)?.figures ?? []).filter((f) => f.type === 'clock'))
+  // カードの figures と、吹き出しの形（bubbles）の吹き出しごとの figures
+  const expected = (step.grammar ?? []).flatMap((id) => [...(grammars.get(id)?.figures ?? []), ...(grammars.get(id)?.bubbles ?? []).flatMap((b) => b.figures ?? [])].filter((f) => f.type === 'clock'))
   const shown = await evaluate(`(() => [...document.querySelectorAll('.figure--clock')].map((f) => {
     const angle = (sel) => { const l = f.querySelector(sel); const x = l.x2.baseVal.value - l.x1.baseVal.value; const y = l.y2.baseVal.value - l.y1.baseVal.value; return Math.round(((Math.atan2(x, -y) * 180) / Math.PI + 360) % 360) }
     const r = f.getBoundingClientRect()

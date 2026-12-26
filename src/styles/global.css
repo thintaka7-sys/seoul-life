@@ -2941,6 +2941,30 @@ h2.step-heading {
   overflow-wrap: anywhere;
 }
 
+/* 文法カードの吹き出しの形（bubbles。Phase 9 の前の見直し）：吹き出しごとに見出しの札と文、すぐ後ろに図 */
+.grammar-bubble {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.grammar-bubble__heading {
+  justify-self: start;
+  width: fit-content;
+  margin: 0 0 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #dbe5f4;
+  color: #2c4a78;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.grammar-bubble__text {
+  margin: 0;
+}
+
 /* ---------- Phase 3：単語のタップ（GAME_SPEC 4-8） ---------- */
 
 /* 短い語（내일 など）でも押しやすいように、幅は44px以上にする */

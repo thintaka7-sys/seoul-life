@@ -971,6 +971,55 @@ describe('文法の接続ルールと穴埋め（connectionJa・blank）', () =>
   })
 })
 
+describe('文法の吹き出しの形（bubbles・answerNoteJa。Phase 9 の前の見直し）', () => {
+  const formation = { type: 'formation', parts: ['학생', '이에요'], result: '학생이에요' }
+  const bubbleGrammar = (extra: Record<string, unknown> = {}) => {
+    const { explanation: _explanation, ...rest } = validGrammar
+    return {
+      ...rest,
+      bubbles: [{ headingJa: '意味', textJa: '「〜です」と言う形です。' }, { headingJa: 'つなげ方', textJa: 'パッチムがあれば 이에요 を付けます。', figures: [formation] }, { textJa: 'なければ 예요 です。' }],
+      answerNoteJa: 'パッチムがあれば 이에요、なければ 예요',
+      ...extra,
+    }
+  }
+
+  it('bubbles（見出し・文・図）と answerNoteJa を書ける。explanation は書かない', () => {
+    const result = validateFile('grammar', 'g.json', [bubbleGrammar()], ctx)
+    expect(result.issues).toEqual([])
+    const g = result.items[0]
+    expect(g?.explanation).toBeUndefined()
+    expect(g?.bubbles?.map((b) => b.headingJa ?? null)).toEqual(['意味', 'つなげ方', null])
+    expect(g?.bubbles?.[1]?.figures?.map((f) => f.type)).toEqual(['formation'])
+    expect(g?.answerNoteJa).toBe('パッチムがあれば 이에요、なければ 예요')
+  })
+
+  it('answerNoteJa は、第1部の形のカードにも書ける', () => {
+    const result = validateFile('grammar', 'g.json', [{ ...validGrammar, answerNoteJa: '名詞のあとに付ける' }], ctx)
+    expect(result.issues).toEqual([])
+    expect(result.items[0]?.answerNoteJa).toBe('名詞のあとに付ける')
+  })
+
+  it.each([
+    [{ explanation: '説明' }, 'explanation を書かない'],
+    [{ connectionJa: 'つなげ方' }, '見出し「つなげ方」の吹き出し'],
+    [{ figures: [formation] }, '出したい吹き出しの figures'],
+    [{ bubbles: [] }, '1個以上'],
+    [{ bubbles: [{ headingJa: '意味' }] }, '必須項目'],
+    [{ bubbles: [{ textJa: '文', noteJa: 'x' }] }, '知らない項目'],
+  ])('吹き出しの形の誤り %#', (extra, message) => {
+    expect(
+      issuesOf('grammar', bubbleGrammar(extra))
+        .map((i) => i.message)
+        .join('\n'),
+    ).toContain(message)
+  })
+
+  it('explanation も bubbles もなければエラー', () => {
+    const { explanation: _explanation, ...rest } = validGrammar
+    expect(issuesOf('grammar', rest).map((i) => i.path)).toContain('explanation')
+  })
+})
+
 describe('会話の問題の往復（task あり）', () => {
   const wrongWithReply = { ...wrongChoice, reply: [staffLine('네?', 'ネ')] }
   const question = (choices: unknown[], extra: Record<string, unknown> = {}) => withTurn0({ task: '返事をしよう', lines: turn0.lines, choices, ...extra })

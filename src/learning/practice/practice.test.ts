@@ -141,6 +141,15 @@ describe('文法の問題', () => {
     expect(forms(grammarQuestions(noBlank, { audio: false, random: seeded(1) }))).toEqual(['grammarArrange', 'grammarWrite'])
   })
 
+  it('答えたあとのひとこと：answerNoteJa → connectionJa → 文法の名前だけ、の順（Phase 9 の前の見直し）', () => {
+    const noteOf = (g: Grammar) => grammarQuestions(g, { audio: false, random: seeded(1) })[0]?.note
+    const { connectionJa: _c, ...plain } = grammar
+    expect(noteOf({ ...plain, answerNoteJa: '名詞のあとに 좀 주세요' })).toBe(`${grammar.title}：名詞のあとに 좀 주세요`)
+    expect(noteOf({ ...grammar, connectionJa: 'つなげ方', answerNoteJa: '1文の決まり' })).toBe(`${grammar.title}：1文の決まり`)
+    expect(noteOf({ ...plain, connectionJa: 'つなげ方' })).toBe(`${grammar.title}：つなげ方`)
+    expect(noteOf(plain)).toBe(`文法：${grammar.title}`)
+  })
+
   describe('語の並べ替えの正解（例文の別表記）', () => {
     const meet: Grammar = {
       ...grammar,

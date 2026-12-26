@@ -30,8 +30,10 @@ import {
   STORY_BEAT_TYPES,
   VOCAB_GENRES,
   type Figure,
+  grammarFigures,
 } from './types'
 import { formatIssue, loadContent } from './validate'
+import { grammarBubbleIssues } from './grammarLimits'
 
 const docPath = fileURLToPath(new URL('../../docs/CONTENT_FORMAT.md', import.meta.url))
 const doc = readFileSync(docPath, 'utf8').replace(/\r\n/g, '\n')
@@ -130,6 +132,11 @@ describe('docs/CONTENT_FORMAT.md の見本', () => {
     expect(turns.some((t) => t.kind === 'decision')).toBe(true)
     // 見本の文法は、穴埋め（blank）と接続ルール（connectionJa）を含む
     expect(result.grammar.some((g) => g.connectionJa !== undefined && g.examples.some((e) => e.blank !== undefined))).toBe(true)
+    // 見本の文法は、吹き出しの形（bubbles・吹き出しの図・answerNoteJa）も含み、長さの決まりの中（22-1）
+    const bubbled = result.grammar.find((g) => g.bubbles !== undefined)
+    expect(bubbled?.bubbles?.some((b) => (b.figures?.length ?? 0) > 0)).toBe(true)
+    expect(bubbled?.answerNoteJa).toBeDefined()
+    expect(result.grammar.flatMap((g) => grammarBubbleIssues(g))).toEqual([])
     // 見本のドリルは、数字の問題（digits）とそうでない問題を含む
     const items = result.drills.flatMap((d) => d.items)
     expect(items.some((i) => i.digits !== undefined)).toBe(true)
@@ -145,7 +152,7 @@ describe('docs/CONTENT_FORMAT.md の見本', () => {
     expect(sorted(new Set(result.stories.flatMap((st) => st.beats.map((b) => b.type))))).toEqual(sorted(STORY_BEAT_TYPES))
     expect(sorted(new Set(result.readings.flatMap((r) => r.questions.map((q) => q.type))))).toEqual(sorted(READING_QUESTION_TYPES))
     const figures: Figure[] = [
-      ...result.grammar.flatMap((g) => g.figures ?? []),
+      ...result.grammar.flatMap((g) => grammarFigures(g)),
       ...result.hangulLessons.flatMap((l) => [...(l.figures ?? []), ...l.letters.flatMap((x) => x.figures ?? [])]),
       ...result.earSets.flatMap((e) => e.figures ?? []),
     ]
