@@ -1,9 +1,11 @@
 import type { CSSProperties } from 'react'
 import { assets } from '../../data'
-import type { BranchKind, BranchRoute, ChangeStage, CompareItem, Figure as FigureData, FigureLabel } from '../../data/types'
+import { useSpeak, useSpeechStatus } from '../../app/hooks'
+import type { BranchKind, BranchRoute, ChangeStage, CompareItem, Figure as FigureData, FigureLabel, TableCell } from '../../data/types'
 import { splitSyllable } from '../../learning/hangul/jamo'
 import { assetUrl } from '../scene/assetUrl'
 import { BRANCH_KIND_LABELS } from './branch'
+import { MixedKoreanText } from '../MixedKoreanText'
 import { SpeakButton } from '../SpeakButton'
 import { CLOCK_RADIUS, CLOCK_SIZE, clockLabel, clockNumbers, clockTicks, hourHandAngle, minuteHandAngle, pointAt } from './clock'
 import { FINAL_COLORS as C, FINAL_VIEWBOX as V, finalDiagram, isBuiltInFigure, type BuiltInFigure } from './finalDiagram'
@@ -304,6 +306,71 @@ function ChangeFigure({ stages, resultPronunciation }: { stages: readonly Change
   )
 }
 
+/** 小さな読み上げの印（表の韓国語のマスが押せることを示す。ボタンはマス全体） */
+function SpeakMark() {
+  return (
+    <svg className="table-fig__icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">
+      <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" />
+      <path d="M16 8.5a4.5 4.5 0 0 1 0 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+/**
+ * 表（Phase 9 区切り0）。列の見出しと、韓国語か日本語のマス。韓国語のマスは、マス全体が読み上げのボタン（高さ44px以上）。
+ * 狭い画面でも表のまま出し、長い言葉はマスの中で折る（横にはみ出さない）
+ */
+function TableFigure({ columns, rows, captionJa }: { columns: readonly string[]; rows: readonly (readonly TableCell[])[]; captionJa?: string }) {
+  const status = useSpeechStatus()
+  const speak = useSpeak()
+  const available = status.state === 'available'
+  return (
+    <div className="figure figure--table">
+      <table className="table-fig">
+        <thead>
+          <tr>
+            {columns.map((c, i) => (
+              <th key={i} scope="col">
+                <MixedKoreanText text={c} />
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row, i) => (
+            <tr key={i}>
+              {row.map((cell, j) => (
+                <td key={j}>
+                  {'korean' in cell ? (
+                    <button type="button" className="table-fig__speak" onClick={() => speak(cell.korean)} disabled={!available} aria-label={`読み上げ：${cell.korean}`}>
+                      <span className="table-fig__korean" lang="ko">
+                        <Marked korean={cell.korean} {...(cell.mark === undefined ? {} : { mark: cell.mark })} />
+                      </span>
+                      <span className="table-fig__reading">
+                        <SpeakMark />
+                        {cell.pronunciation !== undefined && <span className="muted small">{cell.pronunciation}</span>}
+                      </span>
+                    </button>
+                  ) : (
+                    <span className="table-fig__text">
+                      <MixedKoreanText text={cell.textJa} />
+                    </span>
+                  )}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {captionJa !== undefined && (
+        <p className="figure__caption">
+          <MixedKoreanText text={captionJa} />
+        </p>
+      )}
+    </div>
+  )
+}
+
 /** 図や絵（GAME_SPEC 4-11）。文字・矢印・ハングルは画面の作りで描く */
 export function Figure({ figure }: { figure: FigureData }) {
   switch (figure.type) {
@@ -348,6 +415,8 @@ export function Figure({ figure }: { figure: FigureData }) {
       )
     case 'change':
       return <ChangeFigure stages={figure.stages} {...(figure.resultPronunciation === undefined ? {} : { resultPronunciation: figure.resultPronunciation })} />
+    case 'table':
+      return <TableFigure columns={figure.columns} rows={figure.rows} {...(figure.captionJa === undefined ? {} : { captionJa: figure.captionJa })} />
   }
 }
 

@@ -13,7 +13,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { openBrowser, saveAtHome, sleep } from './browser.mjs'
 
-const NEW_TYPES = ['branch', 'change']
+const NEW_TYPES = ['branch', 'change', 'table']
 const dataDir = new URL('../../src/data/', import.meta.url)
 const readDir = (d) => readdirSync(new URL(`${d}/`, dataDir)).filter((f) => f.endsWith('.json')).sort().flatMap((f) => JSON.parse(readFileSync(new URL(`${d}/${f}`, dataDir), 'utf8')))
 const events = readDir('events')
@@ -131,6 +131,16 @@ const cardFigures = () =>
         width: inner(f),
         horizontal: sameRow([...f.querySelectorAll('.change__step')]),
       })),
+      tables: [...card.querySelectorAll('.figure--table')].map((f) => ({
+        columns: f.querySelectorAll('th').length,
+        rows: f.querySelectorAll('tbody tr').length,
+        speak: f.querySelectorAll('.table-fig__speak').length,
+        marks: [...f.querySelectorAll('.change__mark')].map((m) => m.textContent),
+        // マスの中身がマスからはみ出していないか・読み上げのマスの高さ（44px 以上）
+        cellOver: [...f.querySelectorAll('th, td, .table-fig__korean')].filter((c) => c.scrollWidth > c.clientWidth + 1).map((c) => c.textContent),
+        lowButtons: [...f.querySelectorAll('.table-fig__speak')].filter((x) => x.getBoundingClientRect().height < 44).length,
+        tableOver: f.querySelector('table').getBoundingClientRect().right > f.getBoundingClientRect().right + 1,
+      })),
       // 図の中身が図の枠からはみ出していないか
       overflow: figs.some((f) => f.scrollWidth > f.clientWidth + 1),
     }
@@ -205,6 +215,19 @@ for (const W of cardWidths) {
           const row = x.width >= CHANGE_ROW_WIDTH
           check(`${P} ${g.id}：変化の段階の図${i + 1}を${row ? '横' : '縦'}に並べる（図の幅 ${Math.round(x.width)}px）`, x.horizontal === row, JSON.stringify(x))
         }
+      })
+    want
+      .filter((f) => f.type === 'table')
+      .forEach((f, i) => {
+        const x = got.tables[i]
+        const speak = f.rows.flat().filter((c) => c.korean !== undefined).length
+        const marks = f.rows.flat().flatMap((c) => (c.mark === undefined ? [] : [c.mark]))
+        check(
+          `${P} ${g.id}：表の図${i + 1}（列${f.columns.length}・行${f.rows.length}・読み上げのマス${speak}・色${marks.length}か所）`,
+          x !== undefined && x.columns === f.columns.length && x.rows === f.rows.length && x.speak === speak && JSON.stringify(x.marks) === JSON.stringify(marks),
+          JSON.stringify(x),
+        )
+        check(`${P} ${g.id}：表の図${i + 1}のマスの中身がはみ出さず、読み上げのマスは高さ44px以上`, x !== undefined && x.cellOver.length === 0 && x.lowButtons === 0 && !x.tableOver, JSON.stringify(x))
       })
     check(`${P} ${g.id}：図の中身が枠からはみ出さない`, !got.overflow)
     // 題：韓国語の部分だけ lang="ko"（日本語に「語の途中で折らない」が効くと、Safari で折れずにはみ出す。BUG-018）。カードの右からはみ出さない

@@ -583,7 +583,7 @@ export interface GameEvent {
 // ---------- 図と絵（GAME_SPEC 4-11） ----------
 
 /** 図の種類。文字・矢印・ハングルは画像に描かず、画面の作りで描く */
-export const FIGURE_TYPES = ['image', 'formation', 'syllable', 'compare', 'clock', 'branch', 'change'] as const
+export const FIGURE_TYPES = ['image', 'formation', 'syllable', 'compare', 'clock', 'branch', 'change', 'table'] as const
 export type FigureType = (typeof FIGURE_TYPES)[number]
 
 /** 絵の上に重ねる札（位置は絵の幅・高さに対する割合。0〜100） */
@@ -635,6 +635,12 @@ export interface BranchRoute {
 /** 変化の段階の1つ。最初の段階だけ parts（部品）で書ける。noteJa はこの段階に入る矢印の下に出す */
 export type ChangeStage = { parts: string[]; noteJa?: string } | { korean: string; mark?: string; noteJa?: string }
 
+/**
+ * 表のマス（Phase 9 区切り0）。韓国語（押すと読み上げる。読みと、色を付ける文字 mark を書ける）か、日本語の文字。
+ * 尊敬の特別な言葉（먹다 → 드시다 など）のように、4つ以上の組を並べるときに使う
+ */
+export type TableCell = { korean: string; pronunciation?: string; mark?: string } | { textJa: string }
+
 export type Figure =
   /** 絵（Gemini で作る。文字は入れない）。札を重ねられる */
   | { type: 'image'; image: string; captionJa?: string; labels?: FigureLabel[] }
@@ -650,6 +656,8 @@ export type Figure =
   | { type: 'branch'; kind?: BranchKind; questionJa: string; routes: BranchRoute[]; noteJa?: string }
   /** 変化の段階（例：마시＋어요 → 마시어요 → 마셔요。mark の文字に色を付ける） */
   | { type: 'change'; stages: ChangeStage[]; resultPronunciation?: string }
+  /** 表（列の見出し 2〜3 個、行 2〜8 本。マスは韓国語か日本語。Phase 9 区切り0） */
+  | { type: 'table'; columns: string[]; rows: TableCell[][]; captionJa?: string }
 
 // ---------- おはなし（GAME_SPEC 3-2） ----------
 

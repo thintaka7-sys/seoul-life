@@ -42,6 +42,7 @@ import {
   type BranchExample,
   type BranchRoute,
   type ChangeStage,
+  type TableCell,
   type CompareItem,
   type Figure,
   type FigureLabel,
@@ -481,6 +482,7 @@ const FIGURE_KEYS: Record<FigureType, readonly string[]> = {
   clock: ['type', 'hour', 'minute', 'korean', 'pronunciation', 'noteJa'],
   branch: ['type', 'kind', 'questionJa', 'routes', 'noteJa'],
   change: ['type', 'stages', 'resultPronunciation'],
+  table: ['type', 'columns', 'rows', 'captionJa'],
 }
 const FIGURE_LABEL_KEYS = ['x', 'y', 'textJa', 'arrow'] as const
 const COMPARE_ITEM_KEYS = ['korean', 'pronunciation', 'image', 'noteJa'] as const
@@ -495,6 +497,11 @@ const BRANCH_EXAMPLES_MAX = 2
 const CHANGE_STAGE_KEYS = ['parts', 'korean', 'mark', 'noteJa'] as const
 const CHANGE_STAGES_MIN = 2
 const CHANGE_STAGES_MAX = 5
+const TABLE_CELL_KEYS = ['korean', 'pronunciation', 'mark', 'textJa'] as const
+const TABLE_COLUMNS_MIN = 2
+const TABLE_COLUMNS_MAX = 3
+const TABLE_ROWS_MIN = 2
+const TABLE_ROWS_MAX = 8
 
 /** 配列の数が多すぎないか（少なすぎるのは objArray が知らせる） */
 function checkMaxLength(o: Obj, key: string, base: string, errs: FieldError[], min: number, max: number, what: string): void {
@@ -558,6 +565,72 @@ function parseChangeStage(st: Obj, stPath: string, index: number, errs: FieldErr
   if (mark !== undefined) stage.mark = mark
   if (noteJa !== undefined) stage.noteJa = noteJa
   return stage
+}
+
+/** 表のマス（韓国語か日本語のどちらか1つ） */
+function parseTableCell(cell: Obj, cellPath: string, errs: FieldError[]): TableCell | undefined {
+  checkKnownKeys(cell, TABLE_CELL_KEYS, cellPath, errs)
+  const hasKorean = cell['korean'] !== undefined
+  const hasText = cell['textJa'] !== undefined
+  if (hasKorean === hasText) {
+    errs.push({ path: cellPath, message: 'マスには korean（韓国語）か textJa（日本語）のどちらか1つを書いてください' })
+    return undefined
+  }
+  if (hasText) {
+    for (const key of ['pronunciation', 'mark'] as const) {
+      if (cell[key] !== undefined) errs.push({ path: joinPath(cellPath, key), message: `${key} は、korean を書いたマスにだけ書けます` })
+    }
+    const textJa = text(cell, 'textJa', cellPath, errs)
+    return textJa === undefined ? undefined : { textJa }
+  }
+  const korean = text(cell, 'korean', cellPath, errs)
+  const pronunciation = cell['pronunciation'] === undefined ? undefined : reading(cell, 'pronunciation', cellPath, errs, korean)
+  const mark = optionalText(cell, 'mark', cellPath, errs)
+  if (korean === undefined) return undefined
+  if (mark !== undefined && !korean.includes(mark)) {
+    errs.push({ path: joinPath(cellPath, 'mark'), message: `mark（色を付ける文字）「${mark}」が、このマスの korean「${korean}」の中にありません` })
+    return undefined
+  }
+  const result: TableCell = { korean }
+  if (pronunciation !== undefined) result.pronunciation = pronunciation
+  if (mark !== undefined) result.mark = mark
+  return result
+}
+
+/** 表の行（配列の配列）。どの行も、列の見出しと同じ数のマス */
+function parseTableRows(value: Obj, path: string, columnCount: number | undefined, errs: FieldError[]): TableCell[][] {
+  const rowsPath = joinPath(path, 'rows')
+  const raw = value['rows']
+  if (raw === undefined) {
+    errs.push({ path: rowsPath, message: '必須項目がありません' })
+    return []
+  }
+  if (!Array.isArray(raw)) {
+    errs.push({ path: rowsPath, message: '配列（[ ]）にしてください。1行は、マスの配列です' })
+    return []
+  }
+  if (raw.length < TABLE_ROWS_MIN || raw.length > TABLE_ROWS_MAX) errs.push({ path: rowsPath, message: `行は ${TABLE_ROWS_MIN}〜${TABLE_ROWS_MAX} 本にしてください` })
+  const rows: TableCell[][] = []
+  raw.forEach((row: unknown, i) => {
+    const rowPath = joinPath(rowsPath, i)
+    if (!Array.isArray(row)) {
+      errs.push({ path: rowPath, message: '1行は、マスの配列（[ ]）にしてください' })
+      return
+    }
+    if (columnCount !== undefined && row.length !== columnCount) errs.push({ path: rowPath, message: `マスの数（${row.length}）を、列の見出しの数（${columnCount}）と同じにしてください` })
+    const cells: TableCell[] = []
+    row.forEach((cell: unknown, j) => {
+      const cellPath = joinPath(rowPath, j)
+      if (!isObj(cell)) {
+        errs.push({ path: cellPath, message: 'オブジェクト（{ }）にしてください' })
+        return
+      }
+      const parsed = parseTableCell(cell, cellPath, errs)
+      if (parsed !== undefined) cells.push(parsed)
+    })
+    rows.push(cells)
+  })
+  return rows
 }
 
 function parseFigure(value: Obj, path: string, errs: FieldError[]): Figure | undefined {
@@ -680,6 +753,16 @@ function parseFigure(value: Obj, path: string, errs: FieldError[]): Figure | und
       const resultPronunciation = value['resultPronunciation'] === undefined ? undefined : reading(value, 'resultPronunciation', path, errs, lastKorean)
       const fig: Figure = { type, stages }
       if (resultPronunciation !== undefined) fig.resultPronunciation = resultPronunciation
+      return fig
+    }
+    case 'table': {
+      const columns = textArray(value, 'columns', path, errs, { optional: false, min: TABLE_COLUMNS_MIN })
+      checkMaxLength(value, 'columns', path, errs, TABLE_COLUMNS_MIN, TABLE_COLUMNS_MAX, '列の見出し')
+      const rows = parseTableRows(value, path, columns?.length, errs)
+      const captionJa = optionalText(value, 'captionJa', path, errs)
+      if (columns === undefined) return undefined
+      const fig: Figure = { type, columns, rows }
+      if (captionJa !== undefined) fig.captionJa = captionJa
       return fig
     }
   }

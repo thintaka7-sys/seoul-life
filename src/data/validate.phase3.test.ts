@@ -365,6 +365,59 @@ describe('figures（23章）', () => {
     })
   })
 
+  describe('表の図（table）。Phase 9 区切り0', () => {
+    const k = (korean: string, extra: Record<string, unknown> = {}) => ({ korean, ...extra })
+    const t = (textJa: string) => ({ textJa })
+    const table = (extra: Record<string, unknown> = {}) => ({
+      type: 'table',
+      columns: ['ふつうの言葉', '尊敬の言葉', '意味'],
+      rows: [
+        [k('먹다', { pronunciation: 'モクタ' }), k('드시다', { pronunciation: 'トゥシダ', mark: '드시' }), t('食べる → 召し上がる')],
+        [k('자다'), k('주무시다'), t('寝る → お休みになる')],
+      ],
+      ...extra,
+    })
+
+    it('正しい形を読み込む（読み・mark・captionJa は任意。列は2〜3、行は2〜8）', () => {
+      const eight = Array.from({ length: 8 }, () => [k('있다'), k('계시다')])
+      const r = grammar([table({ captionJa: '特別な言葉' }), table({ columns: ['もと', '尊敬'], rows: eight })])
+      expect(r.issues).toEqual([])
+      expect(r.grammar[0]?.figures?.[0]).toEqual({
+        type: 'table',
+        columns: ['ふつうの言葉', '尊敬の言葉', '意味'],
+        rows: [
+          [{ korean: '먹다', pronunciation: 'モクタ' }, { korean: '드시다', pronunciation: 'トゥシダ', mark: '드시' }, { textJa: '食べる → 召し上がる' }],
+          [{ korean: '자다' }, { korean: '주무시다' }, { textJa: '寝る → お休みになる' }],
+        ],
+        captionJa: '特別な言葉',
+      })
+    })
+
+    it('表の図の誤りを見つける', () => {
+      const row = [k('먹다'), k('드시다'), t('食べる')]
+      const bads: Record<string, unknown>[] = [
+        // 列は2〜3。行は2〜8。どの行も列と同じ数のマス
+        { columns: ['ひとつ'] },
+        { columns: ['a', 'b', 'c', 'd'], rows: [[k('a'), k('b'), k('c'), k('d')], [k('a'), k('b'), k('c'), k('d')]] },
+        { columns: undefined },
+        { rows: [row] },
+        { rows: Array.from({ length: 9 }, () => row) },
+        { rows: [row, [k('자다'), k('주무시다')]] },
+        { rows: [row, 'x'] },
+        { rows: undefined },
+        // マスは korean か textJa のどちらか1つ。読み・mark は korean のマスだけ。mark は korean の中の文字
+        { rows: [row, [k('자다', { textJa: 'x' }), k('주무시다'), t('寝る')]] },
+        { rows: [row, [{}, k('주무시다'), t('寝る')]] },
+        { rows: [row, [t('寝る'), k('주무시다'), { textJa: '寝る', mark: '寝' }]] },
+        { rows: [row, [k('자다', { mark: '먹' }), k('주무시다'), t('寝る')]] },
+        { rows: [row, [k('자다', { pronunciation: 'chada' }), k('주무시다'), t('寝る')]] },
+        { rows: [row, [k('자다', { color: 'red' }), k('주무시다'), t('寝る')]] },
+        { items: [] },
+      ]
+      for (const bad of bads) expect(grammar([table(bad)]).issues, JSON.stringify(bad)).not.toEqual([])
+    })
+  })
+
   it('ハングルのレッスン・文字・ドリル・聞き分けの組にも付けられる', () => {
     const fig = [{ type: 'syllable', korean: '아' }]
     const r = with_({

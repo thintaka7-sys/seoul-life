@@ -7,6 +7,8 @@ import { BRANCH_KIND_LABELS } from './branch'
 import { Figure } from './Figure'
 
 vi.mock('../SpeakButton', () => ({ SpeakButton: ({ text }: { text: string }) => <button data-speak={text}>読み上げ</button> }))
+// 表の図は、マス全体を読み上げのボタンにするので、読み上げの状態を直接使う
+vi.mock('../../app/hooks', () => ({ useSpeak: () => () => undefined, useSpeechStatus: () => ({ state: 'available' }) }))
 
 const html = (figure: FigureData) => renderToStaticMarkup(<Figure figure={figure} />)
 const count = (s: string, needle: string) => s.split(needle).length - 1
@@ -79,5 +81,37 @@ describe('変化の段階の図（change）', () => {
     const s = html({ type: 'change', stages: [{ korean: '저는' }, { korean: '전' }] })
     expect(s).not.toContain('<mark')
     expect(s).not.toContain('formation__reading')
+  })
+})
+
+describe('表の図（table。Phase 9 区切り0）', () => {
+  const table: FigureData = {
+    type: 'table',
+    columns: ['ふつうの言葉', '尊敬の言葉', '意味'],
+    rows: [
+      [{ korean: '먹다', pronunciation: 'モクタ' }, { korean: '드시다', pronunciation: 'トゥシダ', mark: '드시' }, { textJa: '食べる → 召し上がる' }],
+      [{ korean: '있다' }, { korean: '계시다' }, { textJa: 'いる → いらっしゃる' }],
+    ],
+    captionJa: '먹다 と 마시다 は、どちらも 드시다',
+  }
+
+  it('見出し・行・マスを表で出す。韓国語のマスは、マス全体が読み上げのボタン', () => {
+    const s = html(table)
+    expect(s).toContain('figure--table')
+    expect(count(s, '<th scope="col">')).toBe(3)
+    expect(count(s, '<tr>')).toBe(3)
+    expect(count(s, 'class="table-fig__speak"')).toBe(4)
+    expect(['먹다', '드시다', '있다', '계시다'].map((x) => s.includes(`aria-label="読み上げ：${x}"`))).toEqual([true, true, true, true])
+    // mark の文字に色。読みは書いたときだけ
+    expect(s).toContain('<mark class="change__mark">드시</mark>다')
+    expect(count(s, 'class="muted small"')).toBe(2)
+    expect(count(s, 'class="table-fig__text"')).toBe(2)
+    expect(s).toContain('figure__caption')
+  })
+
+  it('日本語と韓国語がまざる文の全体には lang="ko" を付けない（BUG-018）', () => {
+    const s = html(table)
+    expect(s).not.toMatch(/<p class="figure__caption" lang="ko"/)
+    expect(s).toContain('<span lang="ko">먹다</span>')
   })
 })
