@@ -340,7 +340,7 @@ function TableFigure({ columns, rows, captionJa }: { columns: readonly string[];
           {rows.map((row, i) => (
             <tr key={i}>
               {row.map((cell, j) => (
-                <td key={j}>
+                <td key={j} className={'korean' in cell ? 'table-fig__ko' : 'table-fig__ja'}>
                   {'korean' in cell ? (
                     <button type="button" className="table-fig__speak" onClick={() => speak(cell.korean)} disabled={!available} aria-label={`読み上げ：${cell.korean}`}>
                       <span className="table-fig__korean" lang="ko">

@@ -60,7 +60,7 @@
 
 ### ブラウザでの確認（`scripts/e2e/`）
 - 使い方と各スクリプトの中身・件数は `scripts/e2e/README.md`。`npm run build` → `npm run preview` → `node scripts/e2e/chapters.mjs http://localhost:4173/seoul-life/`。公開URLでも同じように動かせる。
-- 16本：figures（Phase 8 区切り0.5。分かれ道の図・変化の段階の図を使う文法カードを開いて、数・並べ方・はみ出しを確かめ、写真を撮る）・howto（Phase 6 区切り5。遊び方の画面を開く・見出しの開け閉め・戻る・版の番号。`--commit` で公開した版の番号かも確かめる）・ux（Phase 6 区切り3。読み込み中の画面・タイトルの小さい絵・設定から戻る・「戻る」・別解の見え方）・note（Phase 6 区切り2。ノートの書き取り）・chapters（第1〜3章を通して遊ぶ。旧 first-day）・**playthrough（Phase 5。教材のイベントに沿って章を通して遊ぶ。`--save-points` で検証用のセーブデータも書き出す）**・**qa-saves（区切り8。検証用のセーブデータを読み込み、QA_PHASE5・QA_PHASE6 の (B) の始まりの画面まで行けるか。`--dir` を付けなければ qa/phase6-saves）**・phase3（読み物・注文・図・形が変わる言葉など）・phase4（書き出し・読み込み・PWA・成長・部屋を飾る）・pwa-update（新しい版への切り替え。2つの build を渡す）・silent-mode（マナーモード・マイク・`?debug=audio`）・phase2・phase25・phase26・screens・old-saves、と共通の部品 browser.mjs・practice-answers.mjs・staticServer.mjs（pwa-update が使う）。
+- 17本：webkit（Phase 9 区切り0。WebKit で章の「覚えよう」のカードのはみ出しを確かめる）・figures（Phase 8 区切り0.5。分かれ道の図・変化の段階の図を使う文法カードを開いて、数・並べ方・はみ出しを確かめ、写真を撮る）・howto（Phase 6 区切り5。遊び方の画面を開く・見出しの開け閉め・戻る・版の番号。`--commit` で公開した版の番号かも確かめる）・ux（Phase 6 区切り3。読み込み中の画面・タイトルの小さい絵・設定から戻る・「戻る」・別解の見え方）・note（Phase 6 区切り2。ノートの書き取り）・chapters（第1〜3章を通して遊ぶ。旧 first-day）・**playthrough（Phase 5。教材のイベントに沿って章を通して遊ぶ。`--save-points` で検証用のセーブデータも書き出す）**・**qa-saves（区切り8。検証用のセーブデータを読み込み、QA_PHASE5・QA_PHASE6 の (B) の始まりの画面まで行けるか。`--dir` を付けなければ qa/phase6-saves）**・phase3（読み物・注文・図・形が変わる言葉など）・phase4（書き出し・読み込み・PWA・成長・部屋を飾る）・pwa-update（新しい版への切り替え。2つの build を渡す）・silent-mode（マナーモード・マイク・`?debug=audio`）・phase2・phase25・phase26・screens・old-saves、と共通の部品 browser.mjs・practice-answers.mjs・staticServer.mjs（pwa-update が使う）。
 - **ページが勝手に見えなくなる対策**（Phase 6 区切り6）：`browser.mjs` は1秒ごとにページの本当の見え方を調べ、見えなければ前に出す（出力に「前に出した」）。写真の命令は15秒で返らなければ1回だけ撮り直す（出力に「撮り直す」）。同じスクリプトを2本同時に流さない（作業フォルダ `e2e-output/<名前>/profile` が同じなので、後から始めた方が前のブラウザを止める）。
 - **playthrough.mjs の使い方**：`node scripts/e2e/playthrough.mjs <URL> --from 9 --width both`。
   - `--from N`：N が2以上なら、その前の章のイベントを終えたセーブデータから始める。`--from 1` は、はじめから（第10章までで 1332件。35分ほどかかる）。`--to N` で終わりの章、`--width 375|1280|both`。
@@ -71,7 +71,7 @@
   - **効果音のファイルの確かめ**：おはなしの場面の効果音のうち音のファイルがあるもの（subway など）は、読み込んだことを performance の記録で確かめる。(1) 止まった音の出口は、スクリプトの `click()` ではブラウザが動かさないので、そのおはなしの最初の「次へ」を本物のマウス操作（CDP の `Input.dispatchMouseEvent`）で押す。(2) 記録は初期値の 250件であふれ、ページの読み込み直しで消えるので、記録の上限を広げ（`performance.setResourceTimingBufferSize`）、段階を進めるたびに読み込んだ音を集めておく。区切り6 で、この2つが原因で `--from 1` だけ NG になった（ゲームの不具合ではない）。
 - e2e をまとめて流すときは、`npm run build` → `npx vite preview --port 4173 --strictPort` を裏で動かし、スクリプトを順に流して結果をファイルに書く（30〜40分）。終わったら preview を止める。
 - pwa-update の前の版の build は `git worktree add <場所> <前のコミット>` で取り出して作る（README）。Windows の Node 24 の `fs.cpSync` は、日本語を含む場所で落ちる（終了コードだけ残る）ことがあったので、e2e では使わない。
-- ヘッドレスの Edge（なければ Chrome）を使う。追加のパッケージは不要。
+- ヘッドレスの Edge（なければ Chrome）を使う。追加のパッケージは不要。ただし `webkit.mjs`（Safari と同じ描画の仕組みで、カードのはみ出しを確かめる。Phase 9 区切り0）だけは開発用の `playwright-core` を使い、初めて使う前に1回だけ `npx playwright-core install webkit` を流す。新しい章を入れたら `node scripts/e2e/webkit.mjs <URL> --chapters <その章>` を流す。
 - **ヘッドレスでは音が聞けない**。読み上げ・音声認識・`navigator.audioSession` は偽物を入れて流れを確かめる（phase2・phase26・silent-mode・note）。実際の音・認識のよさ・マナーモードの効き方は、報告で「未確認」に入れる。
 - **韓国語の声があるかは、PC と Edge による**：この作業 PC のヘッドレスの Edge には、通信で使う韓国語の声（Microsoft … Online (Natural) の ko-KR）がある（2026-12-13 に分かった）。「読み上げが使えない端末」を確かめるときは、偽物で韓国語の声を隠す（note.mjs の `e2e:noSpeech`、phase26 の `e2e:noSpeech`）。
 - 効果音は、ブラウザを「操作の前は音を出さない」設定で起動し、本物のマウス・指の操作（`Input.dispatchMouseEvent`・`dispatchTouchEvent`）で確かめる。
