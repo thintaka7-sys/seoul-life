@@ -1,0 +1,241 @@
+[
+  {
+    "id": "reading_015",
+    "chapter": 17,
+    "titleJa": "映画のチケット",
+    "style": "notice",
+    "lines": [
+      {
+        "korean": "영화 입장권",
+        "pronunciation": "ヨンファ イプチャンックォン",
+        "japanese": "映画の入場券",
+        "glosses": [
+          {
+            "text": "영화",
+            "vocab": "vocab_115"
+          },
+          {
+            "text": "입장권",
+            "pronunciation": "イプチャンックォン",
+            "japanese": "入場券",
+            "noteJa": "映画館などに入るためのチケット。ふだんは 표（vocab_369）と言う。［입짱꿘］"
+          }
+        ]
+      },
+      {
+        "korean": "고래의 밤",
+        "pronunciation": "コレエ バム",
+        "japanese": "クジラの夜",
+        "glosses": [
+          {
+            "text": "고래의 밤",
+            "pronunciation": "コレエ バム",
+            "japanese": "クジラの夜",
+            "noteJa": "映画の題名（架空）。고래（クジラ）＋의（〜の。［에］と読む）＋밤（夜）"
+          }
+        ]
+      },
+      {
+        "korean": "2월 13일 토요일",
+        "pronunciation": "イウォル シプサミル トヨイル",
+        "japanese": "2月13日　土曜日",
+        "glosses": [
+          {
+            "text": "2월",
+            "pronunciation": "イウォル",
+            "japanese": "2月"
+          },
+          {
+            "text": "13일",
+            "pronunciation": "シプサミル",
+            "japanese": "13日",
+            "noteJa": "십삼 일 と読む。［십싸밀］"
+          },
+          {
+            "text": "토요일",
+            "pronunciation": "トヨイル",
+            "japanese": "土曜日"
+          }
+        ]
+      },
+      {
+        "korean": "시작 오후 7시 30분",
+        "pronunciation": "シジャク オフ イルゴプシ サムシップン",
+        "japanese": "開始　午後7時30分",
+        "glosses": [
+          {
+            "text": "시작",
+            "vocab": "vocab_410",
+            "noteJa": "시작（始まり）。시작해요 の 시작"
+          },
+          {
+            "text": "오후",
+            "vocab": "vocab_202"
+          },
+          {
+            "text": "7시",
+            "pronunciation": "イルゴプシ",
+            "japanese": "7時",
+            "noteJa": "일곱 시 と読む"
+          },
+          {
+            "text": "30분",
+            "pronunciation": "サムシップン",
+            "japanese": "30分",
+            "noteJa": "삼십 분 と読む。［삼십뿐］"
+          }
+        ]
+      },
+      {
+        "korean": "끝 오후 9시 50분",
+        "pronunciation": "ックッ オフ アホプシ オシップン",
+        "japanese": "終わり　午後9時50分",
+        "glosses": [
+          {
+            "text": "끝",
+            "vocab": "vocab_411",
+            "noteJa": "끝（終わり）。끝나요 の 끝。［끋］"
+          },
+          {
+            "text": "오후",
+            "vocab": "vocab_202"
+          },
+          {
+            "text": "9시",
+            "pronunciation": "アホプシ",
+            "japanese": "9時",
+            "noteJa": "아홉 시 と読む"
+          },
+          {
+            "text": "50분",
+            "pronunciation": "オシップン",
+            "japanese": "50分",
+            "noteJa": "오십 분 と読む。［오십뿐］"
+          }
+        ]
+      },
+      {
+        "korean": "5관 G열 7번",
+        "pronunciation": "オグァン ジヨル チルボン",
+        "japanese": "5館　G列　7番",
+        "glosses": [
+          {
+            "text": "5관",
+            "pronunciation": "オグァン",
+            "japanese": "5館",
+            "noteJa": "관（館）。映画館の中の、何番目の上映室か"
+          },
+          {
+            "text": "G열",
+            "pronunciation": "チヨル",
+            "japanese": "G列",
+            "noteJa": "열（列）。G は［지］と読む。「熱」の 열（vocab_231）と同じ字"
+          },
+          {
+            "text": "7번",
+            "vocab": "vocab_161",
+            "noteJa": "7（칠）＋번（〜番）。席の番号"
+          }
+        ]
+      },
+      {
+        "korean": "상영 중에는 휴대폰을 꺼 주세요.",
+        "pronunciation": "サンヨン ジュンエヌン ヒュデポヌル ッコ ジュセヨ",
+        "japanese": "上映中は、携帯電話の電源をお切りください。",
+        "glosses": [
+          {
+            "text": "상영",
+            "pronunciation": "サンヨン",
+            "japanese": "上映"
+          },
+          {
+            "text": "중에는",
+            "pronunciation": "チュンエヌン",
+            "japanese": "〜の間は",
+            "noteJa": "중（〜中）＋에는"
+          },
+          {
+            "text": "휴대폰을",
+            "pronunciation": "ヒュデポヌル",
+            "japanese": "携帯電話を",
+            "noteJa": "휴대폰（携帯電話・スマホ）＋을"
+          },
+          {
+            "text": "꺼 주세요",
+            "pronunciation": "ッコ ジュセヨ",
+            "japanese": "切ってください",
+            "noteJa": "끄다（〔電源を〕切る）＋어 주세요。ㅡ が消えて 꺼"
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "type": "choice",
+        "questionJa": "映画は、何時に始まる？",
+        "choices": [
+          {
+            "textJa": "午後7時30分",
+            "correct": true
+          },
+          {
+            "textJa": "午後9時50分",
+            "correct": false
+          },
+          {
+            "textJa": "午後5時",
+            "correct": false
+          }
+        ],
+        "explanationJa": "시작 오후 7시 30분（シジャク オフ イルゴプシ サムシップン）は「開始：午後7時30分」です。오후 9시 50분 は、끝（終わり）の時間です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "何館で見る？",
+        "choices": [
+          {
+            "textJa": "5館",
+            "correct": true
+          },
+          {
+            "textJa": "7館",
+            "correct": false
+          },
+          {
+            "textJa": "13館",
+            "correct": false
+          }
+        ],
+        "explanationJa": "5관（オグァン）は「5館」です。7번 は席の番号、13일 は日付です。"
+      },
+      {
+        "type": "find",
+        "findIn": "lines",
+        "questionJa": "「終わり」はどれ？本文から探して押そう",
+        "answer": "끝",
+        "explanationJa": "끝（ックッ）は「終わり」です。시작（シジャク）は「始まり」です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "上映中は、何をする？",
+        "choices": [
+          {
+            "textJa": "携帯電話の電源を切る",
+            "correct": true
+          },
+          {
+            "textJa": "携帯電話で写真を撮る",
+            "correct": false
+          },
+          {
+            "textJa": "携帯電話で話す",
+            "correct": false
+          }
+        ],
+        "explanationJa": "상영 중에는 휴대폰을 꺼 주세요 は「上映中は、携帯電話の電源をお切りください」です。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第17章（event_080）。映画のチケット（主人公の分。ハナの分は G열 8번。style: notice。第15章の KTX の切符〔reading_013〕と同じ形）。映画館の名前は書かない（実在の映画館と重ならないように）。時刻は切符らしく数字で書いた（7시＝일곱 시）。席の列は、韓国の映画館の実際の書き方に合わせてアルファベット（G열）にした（第15章の切符は、ローマ字を避けて 12번 にしたが、映画館の席はアルファベットの列が当たり前で、会話でも言うため）。입장권・상영・휴대폰 は単語にせず、注釈で出す／確認：ChatGPT（2026-12-28）"
+  }
+]

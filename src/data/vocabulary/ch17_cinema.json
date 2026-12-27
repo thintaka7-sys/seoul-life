@@ -1,0 +1,455 @@
+[
+  {
+    "id": "vocab_406",
+    "korean": "정리해요",
+    "pronunciation": "チョンニヘヨ",
+    "japanese": "片づけます・整理します",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "짐을 정리해요.",
+    "examplePronunciation": "チムル ジョンニヘヨ",
+    "exampleJapanese": "荷物を片づけます。",
+    "base": {
+      "korean": "정리하다",
+      "pronunciation": "チョンニハダ",
+      "japanese": "片づける・整理する"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "정리해요",
+        "pronunciation": "チョンニヘヨ",
+        "parts": [
+          "정리하",
+          "여요"
+        ],
+        "wrong": [
+          "정리하요"
+        ],
+        "noteJa": "하다 で終わる言葉は、하다 が 해요 になる（つまずきリスト V01）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第17章。漢字語で「整理」＋하다。部屋や荷物を「片づける」ときによく使う。ㄹ が ㄴ の音に変わって（鼻音化）、読みは［정니해요］。짐을 정리해요（荷物を片づけます）・방을 정리해요（部屋を片づけます）。タメ口は 정리해／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_407",
+    "korean": "공부해요",
+    "pronunciation": "コンブヘヨ",
+    "japanese": "勉強します",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "한국어를 공부해요.",
+    "examplePronunciation": "ハングゴルル ゴンブヘヨ",
+    "exampleJapanese": "韓国語を勉強します。",
+    "base": {
+      "korean": "공부하다",
+      "pronunciation": "コンブハダ",
+      "japanese": "勉強する"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "공부해요",
+        "pronunciation": "コンブヘヨ",
+        "parts": [
+          "공부하",
+          "여요"
+        ],
+        "wrong": [
+          "공부하요"
+        ],
+        "noteJa": "하다 で終わる言葉は、하다 が 해요 になる（つまずきリスト V01）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第17章。漢字語で「工夫」＋하다 で「勉強する」（日本語の「工夫」とは意味がちがう）。한국어 공부（韓国語の勉強）。タメ口は 공부해／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_408",
+    "korean": "무슨",
+    "pronunciation": "ムスン",
+    "japanese": "何の・どんな",
+    "partOfSpeech": "determiner",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "무슨 음식을 좋아해요?",
+    "examplePronunciation": "ムスン ウムシグル ジョアヘヨ",
+    "exampleJapanese": "どんな食べ物が好きですか？",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第17章。名詞の前に付けて「何の〜・どんな〜」とたずねる。무슨 영화?（何の映画？）・무슨 일이에요?（どうしたんですか）。뭐（何。vocab_041）はそれだけで「何」として使えるが、무슨 は後ろに名詞を付けて使う。後ろの言葉が 일・영화 のように 이・여 の音で始まると、ㄴ が入って［무슨닐］［무슨녕화］と読む／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_409",
+    "korean": "가운데",
+    "pronunciation": "カウンデ",
+    "japanese": "真ん中",
+    "partOfSpeech": "noun",
+    "genre": "place",
+    "level": 1,
+    "example": "가운데 자리가 좋아요.",
+    "examplePronunciation": "カウンデ ジャリガ ジョアヨ",
+    "exampleJapanese": "真ん中の席がいいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第17章。「真ん中」。가운데 자리（真ん中の席）・가운데로 주세요（真ん中にしてください）。映画館のチケット売り場では、자리는 어디로 드릴까요?（席はどちらになさいますか）と聞かれる／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_410",
+    "korean": "시작해요",
+    "pronunciation": "シジャケヨ",
+    "japanese": "始まります・始めます",
+    "partOfSpeech": "verb",
+    "genre": "time",
+    "level": 1,
+    "example": "영화가 일곱 시 반에 시작해요.",
+    "examplePronunciation": "ヨンファガ イルゴプ シ バネ シジャケヨ",
+    "exampleJapanese": "映画が7時半に始まります。",
+    "base": {
+      "korean": "시작하다",
+      "pronunciation": "シジャカダ",
+      "japanese": "始まる・始める"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "시작해요",
+        "pronunciation": "シジャケヨ",
+        "parts": [
+          "시작하",
+          "여요"
+        ],
+        "wrong": [
+          "시작하요"
+        ],
+        "noteJa": "하다 で終わる言葉は、하다 が 해요 になる（つまずきリスト V01）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第17章。漢字語で「始作」＋하다。「始まる」も「始める」も 시작하다：영화가 시작해요（映画が始まります）・공부를 시작해요（勉強を始めます）。［시자캐요］。시작 だけで「始まり・開始」。反対は 끝나요（終わります）／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_411",
+    "korean": "끝나요",
+    "pronunciation": "ックンナヨ",
+    "japanese": "終わります",
+    "partOfSpeech": "verb",
+    "genre": "time",
+    "level": 1,
+    "example": "수업이 세 시에 끝나요.",
+    "examplePronunciation": "スオビ セ シエ ックンナヨ",
+    "exampleJapanese": "授業が3時に終わります。",
+    "base": {
+      "korean": "끝나다",
+      "pronunciation": "ックンナダ",
+      "japanese": "終わる"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "끝나요",
+        "pronunciation": "ックンナヨ",
+        "parts": [
+          "끝나",
+          "아요"
+        ],
+        "wrong": [
+          "끝나아요"
+        ],
+        "noteJa": "最後の母音が ㅏ なので 아요。ㅏ＋아요 は 아 が1つになる"
+      },
+      {
+        "kind": "past",
+        "korean": "끝났어요",
+        "pronunciation": "ックンナッソヨ",
+        "parts": [
+          "끝나",
+          "았어요"
+        ],
+        "wrong": [
+          "끝나았어요"
+        ],
+        "noteJa": "過去の形"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第17章。끝（終わり）＋나다（出る）で「終わる」。ㅌ が ㄴ の前で ㄴ に変わり、読みは［끈나요］。反対は 시작해요（始まります）。영화가 끝나고（映画が終わって。第13章の 〜고）／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_412",
+    "korean": "팝콘",
+    "pronunciation": "パプコン",
+    "japanese": "ポップコーン",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "팝콘 하나 주세요.",
+    "examplePronunciation": "パプコン ハナ ジュセヨ",
+    "exampleJapanese": "ポップコーンを1つください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第17章（家具の名前にも使う）。英語の popcorn から。韓国の映画館の売店では、塩味とキャラメル味が定番で、半分ずつ入れてもらえる店も多い／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_413",
+    "korean": "핫도그",
+    "pronunciation": "ハットグ",
+    "japanese": "ホットドッグ",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "핫도그 두 개 주세요.",
+    "examplePronunciation": "ハットグ ドゥ ゲ ジュセヨ",
+    "exampleJapanese": "ホットドッグを2つください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第17章。英語の hot dog から。読みは［핫또그］。韓国では、ソーセージを細長いパンにはさんだもののほかに、ソーセージに衣を付けて揚げた、串にさしたものも 핫도그 と言い、屋台などでよく売っている／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_414",
+    "korean": "오징어",
+    "pronunciation": "オジンオ",
+    "japanese": "イカ",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "오징어가 정말 맛있어요.",
+    "examplePronunciation": "オジンオガ ジョンマル マシッソヨ",
+    "exampleJapanese": "イカが、本当においしいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第17章。「イカ」。生のイカも、干したイカも 오징어。韓国の映画館の売店では、干したイカをバターで焼いた 버터구이 오징어（バター焼きのイカ）が定番。第16章の魚市場の値札にも出てきた／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_415",
+    "korean": "지갑",
+    "pronunciation": "チガプ",
+    "japanese": "財布",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "지갑이 없어요!",
+    "examplePronunciation": "チガビ オプソヨ",
+    "exampleJapanese": "財布がありません！",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第17章。お金やカードを入れる「財布」。지갑을 잃어버렸어요（財布をなくしました）。지갑이 は［지가비］／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_416",
+    "korean": "잃어버려요",
+    "pronunciation": "イロボリョヨ",
+    "japanese": "なくします",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "지갑을 잃어버렸어요.",
+    "examplePronunciation": "チガブル イロボリョッソヨ",
+    "exampleJapanese": "財布をなくしました。",
+    "base": {
+      "korean": "잃어버리다",
+      "pronunciation": "イロボリダ",
+      "japanese": "なくす"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "잃어버려요",
+        "pronunciation": "イロボリョヨ",
+        "parts": [
+          "잃어버리",
+          "어요"
+        ],
+        "wrong": [
+          "잃어버리어요"
+        ],
+        "noteJa": "語幹の最後の 리 と 어요 が縮んで 려요（기다려요 と同じ）"
+      },
+      {
+        "kind": "past",
+        "korean": "잃어버렸어요",
+        "pronunciation": "イロボリョッソヨ",
+        "parts": [
+          "잃어버리",
+          "었어요"
+        ],
+        "wrong": [
+          "잃어버리었어요",
+          "잃어버렀어요"
+        ],
+        "noteJa": "過去の形。리 と 었 が縮んで 렸"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第17章。잃다（失う）＋버리다（〜してしまう）で、物を「なくす」。ㅎ は読まず、［이러버려요］。なくしたことを伝えるので、ふつうは過去の形 잃어버렸어요（なくしました）で使う。道に迷ったときは 길을 잃어버렸어요（道に迷いました）／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_417",
+    "korean": "어떤",
+    "pronunciation": "オットン",
+    "japanese": "どんな・どの",
+    "partOfSpeech": "determiner",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "어떤 지갑이에요?",
+    "examplePronunciation": "オットン ジガビエヨ",
+    "exampleJapanese": "どんな財布ですか？",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第17章。名詞の前に付けて「どんな〜・どの〜」とたずねる。第12章の 어떤 걸로 드릴까요?（どれになさいますか）の 어떤 も、この言葉。무슨（何の）とよく似ていて、어떤 영화예요?・무슨 영화예요? のように、どちらも使える場面も多い。어떤 は特徴や性質・選ぶものを、무슨 は内容や種類を、たずねることが多い／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_418",
+    "korean": "앉아요",
+    "pronunciation": "アンジャヨ",
+    "japanese": "座ります",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "여기 앉아요.",
+    "examplePronunciation": "ヨギ アンジャヨ",
+    "exampleJapanese": "ここに座ります。",
+    "base": {
+      "korean": "앉다",
+      "pronunciation": "アンッタ",
+      "japanese": "座る"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "앉아요",
+        "pronunciation": "アンジャヨ",
+        "parts": [
+          "앉",
+          "아요"
+        ],
+        "wrong": [
+          "앉어요"
+        ],
+        "noteJa": "最後の母音が ㅏ なので 아요"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第17章。「座る」。パッチム ㄵ の ㅈ が次に移って、読みは［안자요］。目上の人に「お座りください」は 앉으세요（第16章の座布団の例文）。제가 앉은 자리（私が座った席。grammar_035）／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_419",
+    "korean": "직원",
+    "pronunciation": "チグォン",
+    "japanese": "スタッフ・職員",
+    "partOfSpeech": "noun",
+    "genre": "people",
+    "level": 1,
+    "example": "직원이 지갑을 찾고 있어요.",
+    "examplePronunciation": "チグォニ ジガブル チャッコ イッソヨ",
+    "exampleJapanese": "スタッフが、財布を探しています。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第17章。漢字語で「職員」。店・会社・映画館などで働いている人。お店の人に呼びかけるときは 직원 とは言わず、저기요（すみません）と言う／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_420",
+    "korean": "맞아요",
+    "pronunciation": "マジャヨ",
+    "japanese": "そのとおりです・合っています",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "네, 맞아요!",
+    "examplePronunciation": "ネ マジャヨ",
+    "exampleJapanese": "はい、そのとおりです！",
+    "base": {
+      "korean": "맞다",
+      "pronunciation": "マッタ",
+      "japanese": "合う・正しい"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "맞아요",
+        "pronunciation": "マジャヨ",
+        "parts": [
+          "맞",
+          "아요"
+        ],
+        "wrong": [
+          "맞어요"
+        ],
+        "noteJa": "最後の母音が ㅏ なので 아요"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第17章。「合っている・正しい」。相手の言ったことに「そうです・そのとおりです」と答えるときによく使う。이 지갑 맞아요?（この財布で合っていますか）。タメ口は 맞아（そうそう）／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_421",
+    "korean": "배우",
+    "pronunciation": "ペウ",
+    "japanese": "俳優",
+    "partOfSpeech": "noun",
+    "genre": "people",
+    "level": 1,
+    "example": "제가 좋아하는 배우예요.",
+    "examplePronunciation": "チェガ ジョアハヌン ベウエヨ",
+    "exampleJapanese": "私が好きな俳優です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第17章。漢字語で「俳優」。男の人にも女の人にも使う。영화배우（映画俳優）／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_422",
+    "korean": "슬퍼요",
+    "pronunciation": "スルポヨ",
+    "japanese": "悲しいです",
+    "partOfSpeech": "adjective",
+    "genre": "feelings",
+    "level": 1,
+    "example": "이 영화는 좀 슬퍼요.",
+    "examplePronunciation": "イ ヨンファヌン ジョム スルポヨ",
+    "exampleJapanese": "この映画は、ちょっと悲しいです。",
+    "base": {
+      "korean": "슬프다",
+      "pronunciation": "スルプダ",
+      "japanese": "悲しい"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "슬퍼요",
+        "pronunciation": "スルポヨ",
+        "parts": [
+          "슬프",
+          "어요"
+        ],
+        "wrong": [
+          "슬프어요",
+          "슬파요"
+        ],
+        "noteJa": "語幹 슬프 の最後の ㅡ が消え、その前の 슬 の母音 ㅡ は ㅏ・ㅗ ではないので 어요 が付く（ㅡ が消える活用。예뻐요 と同じ。つまずきリスト V03）"
+      },
+      {
+        "kind": "past",
+        "korean": "슬펐어요",
+        "pronunciation": "スルポッソヨ",
+        "parts": [
+          "슬프",
+          "었어요"
+        ],
+        "wrong": [
+          "슬프었어요"
+        ],
+        "noteJa": "過去の形も ㅡ が消える"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第17章。「悲しい」。映画や話が悲しいときにも、自分が悲しいときにも使う。タメ口は 슬퍼／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_423",
+    "korean": "다행이에요",
+    "pronunciation": "タヘンイエヨ",
+    "japanese": "よかったです・ほっとしました",
+    "partOfSpeech": "expression",
+    "genre": "feelings",
+    "level": 1,
+    "example": "지갑을 찾아서 다행이에요.",
+    "examplePronunciation": "チガブル チャジャソ ダヘンイエヨ",
+    "exampleJapanese": "財布が見つかって、よかったです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第17章。漢字語で「多幸」＋이에요。心配していたことが、悪くならずにすんで「よかった・ほっとした」と言うときに使う。うれしい知らせに「よかったですね」と言うときは 잘됐네요 も使う。タメ口は 다행이야／確認：ChatGPT（2026-12-28）"
+  }
+]

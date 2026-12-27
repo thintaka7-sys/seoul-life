@@ -1,0 +1,817 @@
+[
+  {
+    "id": "story_058",
+    "chapter": 17,
+    "titleJa": "ソウルに戻って",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "2月11日。釜山から戻って、2日たった。部屋には、まだ旅行の荷物が広がっている。おばあさんにもらった座布団に座って、ひと休みしていると、スマホに、先生からビデオ通話がかかってきた。"
+      },
+      {
+        "type": "sfx",
+        "id": "call"
+      },
+      {
+        "type": "scene",
+        "call": "teacher"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "안녕하세요! 지금 뭐 하고 있어요?",
+        "pronunciation": "アンニョンハセヨ チグム ムォ ハゴ イッソヨ",
+        "japanese": "こんにちは！今、何をしていますか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "안녕하세요",
+            "vocab": "vocab_001"
+          },
+          {
+            "text": "지금",
+            "vocab": "vocab_086"
+          },
+          {
+            "text": "뭐",
+            "vocab": "vocab_041"
+          },
+          {
+            "text": "하고 있어요",
+            "pronunciation": "ハゴ イッソヨ",
+            "japanese": "していますか",
+            "noteJa": "하다＋고 있어요（〜しています）。このあと授業で"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "짐을 정리하고 있어요.",
+            "pronunciation": "チムル ジョンニハゴ イッソヨ",
+            "japanese": "荷物を片づけています。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 여행 짐이 많죠?",
+                "pronunciation": "ハハ ヨヘン ジミ マンチョ",
+                "japanese": "ははは、旅行の荷物は多いでしょう？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "여행",
+                    "pronunciation": "ヨヘン",
+                    "japanese": "旅行"
+                  },
+                  {
+                    "text": "짐이",
+                    "vocab": "vocab_379",
+                    "noteJa": "짐（荷物）＋이"
+                  },
+                  {
+                    "text": "많죠",
+                    "vocab": "vocab_289",
+                    "noteJa": "많다＋죠（〜でしょう）。［만쵸］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "방석에 앉아서 쉬고 있어요.",
+            "pronunciation": "パンソゲ アンジャソ シュィゴ イッソヨ",
+            "japanese": "座布団に座って、休んでいます。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 부산에서 받은 방석이죠?",
+                "pronunciation": "ハハ プサネソ バドゥン バンソギジョ",
+                "japanese": "ははは、釜山でもらった座布団でしょう？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "부산에서",
+                    "pronunciation": "プサネソ",
+                    "japanese": "釜山で"
+                  },
+                  {
+                    "text": "받은",
+                    "vocab": "vocab_357",
+                    "noteJa": "받다（もらう）＋은（〜した）。この形も、この章で習う"
+                  },
+                  {
+                    "text": "방석이죠",
+                    "vocab": "vocab_405",
+                    "noteJa": "방석（座布団）＋이죠（〜でしょう）"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "저는 지금 커피를 마시고 있어요.",
+        "pronunciation": "チョヌン ジグム コピルル マシゴ イッソヨ",
+        "japanese": "私は今、コーヒーを飲んでいます。",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "저는",
+            "pronunciation": "チョヌン",
+            "japanese": "私は"
+          },
+          {
+            "text": "지금",
+            "vocab": "vocab_086"
+          },
+          {
+            "text": "커피를",
+            "vocab": "vocab_012",
+            "noteJa": "커피（コーヒー）＋를"
+          },
+          {
+            "text": "마시고 있어요",
+            "vocab": "vocab_166",
+            "noteJa": "마시다（飲む）＋고 있어요（〜しています）"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「今ちょうどしている最中のことは、語幹に「コ イッソヨ」を付けます。チャッタ（探す）なら「チャッコ イッソヨ」、マシダ（飲む）なら「マシゴ イッソヨ」。友だちには「ヨ」を取って、「ムォ ハゴ イッソ？（何してるの？）」と聞けばいいですよ」"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "오늘은 집에서 푹 쉬세요!",
+        "pronunciation": "オヌルン ジベソ プク シュィセヨ",
+        "japanese": "今日は、家でゆっくり休んでくださいね！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "오늘은",
+            "vocab": "vocab_045",
+            "noteJa": "오늘＋은"
+          },
+          {
+            "text": "집에서",
+            "vocab": "vocab_009",
+            "noteJa": "집（家）＋에서"
+          },
+          {
+            "text": "푹",
+            "pronunciation": "プク",
+            "japanese": "ゆっくり・ぐっすり"
+          },
+          {
+            "text": "쉬세요",
+            "vocab": "vocab_329",
+            "noteJa": "쉬다（休む）＋세요（grammar_032）"
+          }
+        ]
+      },
+      {
+        "type": "scene",
+        "call": null
+      },
+      {
+        "type": "narration",
+        "textJa": "通話を切って、荷物の片づけに戻った。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第17章のはじめ（event_079）。2月11日、ソウルの家（home）。釜山から戻って2日後（第16章の story_057 の続き）。先生とビデオ通話の授業：지금 뭐 하고 있어요?（grammar_034 の導入。하고 있어요 は注釈で）。答えの選択肢は2つとも正解（짐을 정리하고 있어요／방석에 앉아서 쉬고 있어요〔第16章でもらった座布団〕）。先生の 저는 지금 커피를 마시고 있어요 で形を見せ、ナレーションでまとめる（ナレーションの韓国語はカタカナで書く）／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "story_059",
+    "chapter": 17,
+    "titleJa": "映画館のロビー",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "cinema"
+      },
+      {
+        "type": "narration",
+        "textJa": "土曜日の夜。地下鉄で繁華街に出て、映画館の前でハナと待ち合わせた。ロビーは、ポップコーンの甘いにおいでいっぱいだ。"
+      },
+      {
+        "type": "scene",
+        "character": "friend"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "와, 사람이 정말 많네!",
+        "pronunciation": "ワ サラミ ジョンマル マンネ",
+        "japanese": "わあ、人が本当に多いね！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "사람이",
+            "vocab": "vocab_033",
+            "noteJa": "사람（人）＋이"
+          },
+          {
+            "text": "정말",
+            "vocab": "vocab_243"
+          },
+          {
+            "text": "많네",
+            "vocab": "vocab_289",
+            "noteJa": "많다＋네（grammar_033 のタメ口）。［만네］"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "壁の大きなポスターに、夜の海から空へ泳ぎ出す、白く光るクジラ。今日見る映画だ。"
+      },
+      {
+        "type": "sign",
+        "korean": "고래의 밤",
+        "pronunciation": "コレエ バム",
+        "japanese": "クジラの夜",
+        "glosses": [
+          {
+            "text": "고래의",
+            "pronunciation": "コレエ",
+            "japanese": "クジラの",
+            "noteJa": "고래（クジラ）＋의（〜の。［에］と読む）"
+          },
+          {
+            "text": "밤",
+            "pronunciation": "パム",
+            "japanese": "夜"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "표 먼저 사고, 팝콘도 사자!",
+        "pronunciation": "ピョ モンジョ サゴ パプコンド サジャ",
+        "japanese": "まずチケットを買って、ポップコーンも買おう！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "표",
+            "vocab": "vocab_369"
+          },
+          {
+            "text": "먼저",
+            "pronunciation": "モンジョ",
+            "japanese": "先に・まず"
+          },
+          {
+            "text": "사고",
+            "pronunciation": "サゴ",
+            "japanese": "買って",
+            "noteJa": "사다（買う）＋고（〜して。grammar_027）"
+          },
+          {
+            "text": "팝콘도",
+            "pronunciation": "パプコンド",
+            "japanese": "ポップコーンも",
+            "noteJa": "팝콘（ポップコーン）＋도。팝콘 は、このあと覚える"
+          },
+          {
+            "text": "사자",
+            "pronunciation": "サジャ",
+            "japanese": "買おう",
+            "noteJa": "사다＋자（〜しよう）"
+          }
+        ]
+      },
+      {
+        "type": "scene",
+        "character": "cinema_staff"
+      },
+      {
+        "type": "narration",
+        "textJa": "カウンターの向こうで、深い緑のベストを着た男の人が、にこにこしている。映画館のスタッフだ。"
+      },
+      {
+        "type": "line",
+        "speaker": "cinema_staff",
+        "korean": "어서 오세요! 영화 좋아하세요?",
+        "pronunciation": "オソ オセヨ ヨンファ ジョアハセヨ",
+        "japanese": "いらっしゃいませ！映画、お好きですか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "어서 오세요",
+            "vocab": "vocab_010"
+          },
+          {
+            "text": "영화",
+            "vocab": "vocab_115"
+          },
+          {
+            "text": "좋아하세요",
+            "vocab": "vocab_181",
+            "noteJa": "좋아하다＋세요（尊敬の形。grammar_032）"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "네, 정말 좋아해요!",
+            "pronunciation": "ネ チョンマル ジョアヘヨ",
+            "japanese": "はい、大好きです！",
+            "reply": [
+              {
+                "speaker": "cinema_staff",
+                "korean": "저도요! 저는 영화를 좋아해서 여기서 일해요.",
+                "pronunciation": "チョドヨ チョヌン ヨンファルル ジョアヘソ ヨギソ イレヨ",
+                "japanese": "私もです！映画が好きだから、ここで働いているんです。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "저도요",
+                    "pronunciation": "チョドヨ",
+                    "japanese": "私もです"
+                  },
+                  {
+                    "text": "영화를",
+                    "vocab": "vocab_115",
+                    "noteJa": "영화＋를"
+                  },
+                  {
+                    "text": "좋아해서",
+                    "vocab": "vocab_181",
+                    "noteJa": "좋아하다＋여서（〜なので。grammar_026）で 좋아해서"
+                  },
+                  {
+                    "text": "여기서",
+                    "vocab": "vocab_044",
+                    "noteJa": "여기（ここ）＋서（에서 を縮めた形）"
+                  },
+                  {
+                    "text": "일해요",
+                    "pronunciation": "イレヨ",
+                    "japanese": "働いています",
+                    "noteJa": "일하다（働く）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네, 가끔 봐요.",
+            "pronunciation": "ネ カックム ボァヨ",
+            "japanese": "はい、ときどき見ます。",
+            "reply": [
+              {
+                "speaker": "cinema_staff",
+                "korean": "그럼 오늘 영화도 꼭 좋아하실 거예요!",
+                "pronunciation": "クロム オヌル ヨンファド ッコク チョアハシル ッコエヨ",
+                "japanese": "じゃあ、今日の映画も、きっと気に入りますよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "오늘",
+                    "vocab": "vocab_045"
+                  },
+                  {
+                    "text": "영화도",
+                    "vocab": "vocab_115",
+                    "noteJa": "영화＋도（〜も）"
+                  },
+                  {
+                    "text": "꼭",
+                    "pronunciation": "ッコク",
+                    "japanese": "きっと"
+                  },
+                  {
+                    "text": "좋아하실 거예요",
+                    "vocab": "vocab_181",
+                    "noteJa": "좋아하다＋시（尊敬）＋ㄹ 거예요（〜でしょう。grammar_028）"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "映画の話になると、スタッフの目が、きらきらと輝いた。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第17章（event_080）。土曜日（2月13日）の夜、繁華街の映画館（cinema。ふだんの背景はロビー bg_cinema_lobby）。ハナと待ち合わせ（사람이 정말 많네!）→ ポスターの映画の題名を、画面の文字（sign）で見せる（고래의 밤。架空の映画。ポスターの絵は家具 furniture_048 と同じ、夜の海から空へ泳ぐ白いクジラ）→ 映画館の人（조성민）が登場。映画が大好きという癖を見せる（영화를 좋아해서 여기서 일해요）。このあと会話 cinema_001／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "story_060",
+    "chapter": 17,
+    "titleJa": "暗くなって",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "cinema"
+      },
+      {
+        "type": "scene",
+        "image": "cinema_screen"
+      },
+      {
+        "type": "narration",
+        "textJa": "7時25分。チケットを見せて、5館に入った。G列の7番と8番。ハナと並んで、真ん中の席に座る。"
+      },
+      {
+        "type": "narration",
+        "textJa": "場内の明かりが、ゆっくり消えていく。スクリーンが、白く光りはじめた。"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "시작해!",
+        "pronunciation": "シジャケ",
+        "japanese": "始まるよ！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "시작해",
+            "vocab": "vocab_410",
+            "noteJa": "시작해요 のタメ口"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "夜の海から、白く光る大きなクジラが、空へ浮かび上がった。ポップコーンを食べるのも忘れて、ふたりとも、スクリーンを見つめた。"
+      },
+      {
+        "type": "scene",
+        "image": null
+      },
+      {
+        "type": "narration",
+        "textJa": "2時間20分後。明かりがついて、映画が終わった。ロビーに出て、ポケットに手を入れたとき、気づいた。……財布がない！"
+      },
+      {
+        "type": "scene",
+        "character": "friend"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "왜? 무슨 일이야?",
+        "pronunciation": "ウェ ムスン ニリヤ",
+        "japanese": "どうしたの？何があったの？",
+        "expression": "troubled",
+        "glosses": [
+          {
+            "text": "왜",
+            "vocab": "vocab_320"
+          },
+          {
+            "text": "무슨 일이야",
+            "vocab": "vocab_408",
+            "noteJa": "무슨（何の）＋일（こと）＋이야。「どうしたの？」。ㄴ が入って［무슨 니리야］"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "지갑이 없어!",
+            "pronunciation": "チガビ オプソ",
+            "japanese": "財布がない！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "정말? 주머니에도 없어?",
+                "pronunciation": "チョンマル チュモニエド オプソ",
+                "japanese": "本当？ポケットにもないの？",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "정말",
+                    "vocab": "vocab_243"
+                  },
+                  {
+                    "text": "주머니에도",
+                    "pronunciation": "チュモニエド",
+                    "japanese": "ポケットにも",
+                    "noteJa": "주머니（ポケット）＋에도（〜にも）"
+                  },
+                  {
+                    "text": "없어",
+                    "vocab": "vocab_088",
+                    "noteJa": "없어요 のタメ口"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "지갑을 잃어버렸어!",
+            "pronunciation": "チガブル イロボリョッソ",
+            "japanese": "財布をなくしちゃった！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "정말? 주머니에도 없어?",
+                "pronunciation": "チョンマル チュモニエド オプソ",
+                "japanese": "本当？ポケットにもないの？",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "정말",
+                    "vocab": "vocab_243"
+                  },
+                  {
+                    "text": "주머니에도",
+                    "pronunciation": "チュモニエド",
+                    "japanese": "ポケットにも",
+                    "noteJa": "주머니（ポケット）＋에도（〜にも）"
+                  },
+                  {
+                    "text": "없어",
+                    "vocab": "vocab_088",
+                    "noteJa": "없어요 のタメ口"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "ポケットにも、かばんにもない。財布には、カードと……釜山の海辺で、ハナと撮った写真が入っている。"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "괜찮아! 직원한테 물어보자.",
+        "pronunciation": "ケンチャナ チグォナンテ ムロボジャ",
+        "japanese": "大丈夫！スタッフに聞いてみよう。",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "괜찮아",
+            "vocab": "vocab_026",
+            "noteJa": "괜찮아요 のタメ口"
+          },
+          {
+            "text": "직원한테",
+            "pronunciation": "チグォナンテ",
+            "japanese": "スタッフに",
+            "noteJa": "직원（スタッフ・職員）＋한테（〜に）。직원 は、このあと覚える"
+          },
+          {
+            "text": "물어보자",
+            "pronunciation": "ムロボジャ",
+            "japanese": "聞いてみよう",
+            "noteJa": "묻다（たずねる）＋어 보다（〜してみる。grammar_022）＋자（〜しよう）"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "売店のそばに、さっきのスタッフが立っている。急いで、カウンターへ向かった。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第17章（event_081）。映画の始まり（一枚絵 cinema_screen：暗い場内のスクリーンを座席から見た絵。手前にポップコーン）。場内（上映室）の背景は作らないので、場内は一枚絵だけで見せ（5館に入って席に座るナレーションから一枚絵を出す。区切り2 の計画で Claude Code が気づいた所を直した）、一枚絵を消すと映画のあとのロビー（cinema）になる。財布がないことに気づき、ハナが 직원한테 물어보자。選択肢の 지갑・잃어버렸어 は、このあと覚える（選択肢には注釈がないので、訳で分かるようにした）。このあと会話 cinema_002／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "story_061",
+    "chapter": 17,
+    "titleJa": "先生とふり返り",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "日曜日の夜。財布の中の写真を、机の上に立てて飾った。釜山の青い海と、笑っているハナと自分。スマホに、先生からビデオ通話がかかってきた。"
+      },
+      {
+        "type": "sfx",
+        "id": "call"
+      },
+      {
+        "type": "scene",
+        "call": "teacher"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "주말에 뭐 했어요?",
+        "pronunciation": "チュマレ ムォ ヘッソヨ",
+        "japanese": "週末は、何をしましたか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "주말에",
+            "vocab": "vocab_190",
+            "noteJa": "주말（週末）＋에"
+          },
+          {
+            "text": "뭐",
+            "vocab": "vocab_041"
+          },
+          {
+            "text": "했어요",
+            "pronunciation": "ヘッソヨ",
+            "japanese": "しましたか",
+            "noteJa": "하다の過去の形"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "친구하고 영화를 봤어요. 그런데 지갑을 잃어버렸어요.",
+            "pronunciation": "チングハゴ ヨンファルル ボァッソヨ クロンデ ジガブル イロボリョッソヨ",
+            "japanese": "友だちと映画を見ました。でも、財布をなくしたんです。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "아이고! 그래서 찾았어요?",
+                "pronunciation": "アイゴ クレソ チャジャッソヨ",
+                "japanese": "あらら！それで、財布は見つかりましたか？",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "아이고",
+                    "pronunciation": "アイゴ",
+                    "japanese": "あらら・あらまあ",
+                    "noteJa": "驚いたり、困ったりしたときの声"
+                  },
+                  {
+                    "text": "그래서",
+                    "pronunciation": "クレソ",
+                    "japanese": "それで"
+                  },
+                  {
+                    "text": "찾았어요",
+                    "vocab": "vocab_149",
+                    "noteJa": "찾다（見つける）の過去の形"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "어제 본 영화가 정말 재미있었어요. 그런데 영화관에서 지갑을 잃어버렸어요.",
+            "pronunciation": "オジェ ボン ニョンファガ ジョンマル ジェミイッソッソヨ クロンデ ヨンファグァネソ ジガブル イロボリョッソヨ",
+            "japanese": "昨日見た映画が、本当に面白かったです。でも、映画館で財布をなくしたんです。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "아이고! 그래서 찾았어요?",
+                "pronunciation": "アイゴ クレソ チャジャッソヨ",
+                "japanese": "あらら！それで、財布は見つかりましたか？",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "아이고",
+                    "pronunciation": "アイゴ",
+                    "japanese": "あらら・あらまあ",
+                    "noteJa": "驚いたり、困ったりしたときの声"
+                  },
+                  {
+                    "text": "그래서",
+                    "pronunciation": "クレソ",
+                    "japanese": "それで"
+                  },
+                  {
+                    "text": "찾았어요",
+                    "vocab": "vocab_149",
+                    "noteJa": "찾다（見つける）の過去の形"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "네! 제가 앉은 자리 밑에 있었어요.",
+            "pronunciation": "ネ チェガ アンジュン ジャリ ミテ イッソッソヨ",
+            "japanese": "はい！私が座った席の下にありました。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "정말 다행이에요!",
+                "pronunciation": "チョンマル ダヘンイエヨ",
+                "japanese": "本当によかったです！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "정말",
+                    "vocab": "vocab_243"
+                  },
+                  {
+                    "text": "다행이에요",
+                    "vocab": "vocab_423"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네! 직원이 찾아 줬어요.",
+            "pronunciation": "ネ チグォニ チャジャ ジュォッソヨ",
+            "japanese": "はい！スタッフが見つけてくれました。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "정말 다행이에요!",
+                "pronunciation": "チョンマル ダヘンイエヨ",
+                "japanese": "本当によかったです！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "정말",
+                    "vocab": "vocab_243"
+                  },
+                  {
+                    "text": "다행이에요",
+                    "vocab": "vocab_423"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「財布の色と大きさ、中に入っていた物、座った席。ちゃんと伝えられましたね。今していることは「コ イッソヨ」。名詞の前に置くときは、したことなら「ン・ウン」、今のことなら「ヌン」。この2つで、伝えられることが、ぐっと増えましたよ」"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "다음 수업에서 또 만나요!",
+        "pronunciation": "タウム スオベソ ット マンナヨ",
+        "japanese": "次の授業で、また会いましょう！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "다음",
+            "pronunciation": "タウム",
+            "japanese": "次の",
+            "noteJa": "다음에（vocab_246）の 다음"
+          },
+          {
+            "text": "수업에서",
+            "pronunciation": "スオベソ",
+            "japanese": "授業で",
+            "noteJa": "수업（授業）＋에서"
+          },
+          {
+            "text": "또",
+            "vocab": "vocab_245"
+          },
+          {
+            "text": "만나요",
+            "pronunciation": "マンナヨ",
+            "japanese": "会いましょう",
+            "noteJa": "만나다（会う）の 해요の形"
+          }
+        ]
+      },
+      {
+        "type": "scene",
+        "call": null
+      },
+      {
+        "type": "narration",
+        "textJa": "通話を切って、机の上の写真を、もう一度見た。今度、ハナとまた映画に行く約束だ。そのときは、財布をなくさないように。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第17章の終わり（event_083）。日曜日の夜、ソウルの家（home）で先生とふり返り。週末の話（영화를 봤어요・어제 본 영화 → 지갑을 잃어버렸어요）→ 찾았어요? に 제가 앉은 자리 밑에 있었어요／직원이 찾아 줬어요（どちらも正解）→ 다행이에요 → ナレーションで grammar_034・035 をまとめる。財布の中の写真（第16章の海辺でハナと撮った写真）を机に飾る（家具にはしない）／確認：ChatGPT（2026-12-28）"
+  }
+]

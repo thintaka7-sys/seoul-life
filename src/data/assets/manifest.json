@@ -1021,6 +1021,16 @@
       "src": "assets/fur/wave_painting.webp?v=eee45416b4",
       "width": 256,
       "height": 183
+    },
+    "movie_poster": {
+      "src": "assets/fur/movie_poster.webp?v=47da60e3d4",
+      "width": 174,
+      "height": 256
+    },
+    "popcorn_machine": {
+      "src": "assets/fur/popcorn_machine.webp?v=f24598d903",
+      "width": 191,
+      "height": 256
     }
   },
   "roomFurniture": {
@@ -2298,6 +2308,60 @@
       },
       "shadow": null,
       "glow": null
+    },
+    "movie_poster": {
+      "box": {
+        "x": 75,
+        "y": 20.9302,
+        "w": 16.6667,
+        "h": 11.6279
+      },
+      "itemBox": {
+        "x": 77.8646,
+        "y": 21.9113,
+        "w": 9.7656,
+        "h": 8.6483
+      },
+      "item": {
+        "src": "assets/room/movie_poster.webp?v=20bab48614",
+        "width": 180,
+        "height": 225
+      },
+      "shadow": {
+        "src": "assets/room/movie_poster_shadow.webp?v=4c4ffe1803",
+        "width": 180,
+        "height": 225
+      },
+      "glow": null
+    },
+    "popcorn_machine": {
+      "box": {
+        "x": 70.8333,
+        "y": 67.4419,
+        "w": 29.1667,
+        "h": 23.2558
+      },
+      "itemBox": {
+        "x": 73.112,
+        "y": 68.532,
+        "w": 20.8984,
+        "h": 15.7703
+      },
+      "item": {
+        "src": "assets/room/popcorn_machine.webp?v=6e21008de4",
+        "width": 315,
+        "height": 450
+      },
+      "shadow": {
+        "src": "assets/room/popcorn_machine_shadow.webp?v=e3c2b7dfc2",
+        "width": 315,
+        "height": 450
+      },
+      "glow": {
+        "src": "assets/room/popcorn_machine_glow.webp?v=3c905a8db7",
+        "width": 315,
+        "height": 450
+      }
     }
   }
 }

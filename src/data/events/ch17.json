@@ -1,0 +1,216 @@
+[
+  {
+    "id": "event_079",
+    "chapter": 17,
+    "location": "home",
+    "requires": [
+      "event_078"
+    ],
+    "unlocks": [
+      "cinema"
+    ],
+    "objectiveJa": "先生と、「〜しています」の言い方を勉強しよう",
+    "actionJa": "授業を受ける",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "第17章のはじまりです。釜山から、ソウルの家に戻ってきました。"
+      },
+      {
+        "type": "story",
+        "id": "story_058"
+      },
+      {
+        "type": "message",
+        "textJa": "「〜しています」の言い方と、片づけや勉強の言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_406",
+          "vocab_407",
+          "vocab_408"
+        ],
+        "grammar": [
+          "grammar_034"
+        ]
+      },
+      {
+        "type": "message",
+        "textJa": "ハナが、家に遊びに来ました。"
+      },
+      {
+        "type": "conversation",
+        "id": "home_013"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "繁華街のマップに、映画館が出ました。土曜日の夜、ハナと映画館へ行きましょう。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-28）。第17章のはじめ。2月11日、ソウルの家（home）。先生とビデオ通話の授業（おはなし。grammar_034 の導入）→ 정리해요・공부해요・무슨 と grammar_034 → ハナが釜山の写真を持って家に来る（home_013。짐 정리하고 있어 → 좋아! 무슨 영화?）→ 聞き取り。終えると繁華街の映画館（cinema）が開く（unlocks）"
+  },
+  {
+    "id": "event_080",
+    "chapter": 17,
+    "location": "cinema",
+    "requires": [
+      "event_079"
+    ],
+    "objectiveJa": "ハナと映画館で、チケットとおやつを買おう",
+    "actionJa": "チケットを買う",
+    "steps": [
+      {
+        "type": "story",
+        "id": "story_059"
+      },
+      {
+        "type": "message",
+        "textJa": "映画館の言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_409",
+          "vocab_410",
+          "vocab_411",
+          "vocab_412",
+          "vocab_413",
+          "vocab_414"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "cinema_001"
+      },
+      {
+        "type": "message",
+        "textJa": "売店で、映画のおやつを注文しましょう。"
+      },
+      {
+        "type": "order",
+        "id": "order_006"
+      },
+      {
+        "type": "message",
+        "textJa": "買ったチケットを、よく見てみましょう。"
+      },
+      {
+        "type": "reading",
+        "id": "reading_015"
+      },
+      {
+        "type": "listening"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-28）。第17章。2月13日（土）の夜、繁華街の映画館（cinema。event_079 で開く）。ハナと待ち合わせ、映画館の人（조성민）が登場（おはなし）→ 映画館の言葉 → チケット売り場（cinema_001。일곱 시 반 영화 두 장 → 가운데로 주세요 → 몇 시에 끝나요?）→ 売店の注文（order_006。팝콘・콜라・핫도그・오징어）→ 読み物（チケット）→ 聞き取り"
+  },
+  {
+    "id": "event_081",
+    "chapter": 17,
+    "location": "cinema",
+    "requires": [
+      "event_080"
+    ],
+    "objectiveJa": "映画館で、なくした財布を探してもらおう",
+    "actionJa": "映画を見る",
+    "steps": [
+      {
+        "type": "story",
+        "id": "story_060"
+      },
+      {
+        "type": "message",
+        "textJa": "なくした物を伝える言葉と、「〜した〇〇」の言い方を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_415",
+          "vocab_416",
+          "vocab_417",
+          "vocab_418",
+          "vocab_419",
+          "vocab_420"
+        ],
+        "grammar": [
+          "grammar_035"
+        ]
+      },
+      {
+        "type": "conversation",
+        "id": "cinema_002"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "財布が見つかりました！あしたは、ハナとカフェで会う約束です。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-28）。第17章。映画の始まり（一枚絵 cinema_screen）→ 映画のあと、財布がない（おはなし）→ なくし物の言葉と grammar_035（連体形）→ 映画館の人と会話（cinema_002。잃어버렸어요 → 검은색 작은 지갑 → 친구하고 찍은 사진 → 제가 앉은 자리는 G열 7번 → 맞아요! 감사합니다）→ 聞き取り"
+  },
+  {
+    "id": "event_082",
+    "chapter": 17,
+    "location": "cafe",
+    "requires": [
+      "event_081"
+    ],
+    "objectiveJa": "次の日、ハナとカフェで映画の話をしよう",
+    "actionJa": "ハナと話す",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "次の日。ハナと、いつものカフェに来ました。映画の話をする言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_421",
+          "vocab_422",
+          "vocab_423"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "cafe_019"
+      },
+      {
+        "type": "column",
+        "id": "column_017"
+      },
+      {
+        "type": "listening"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-28）。第17章。2月14日（日）、いつものカフェ（cafe）でハナと。映画の感想の言葉 → ハナと会話（cafe_019。タメ口：어제 본 영화 어땠어? → 재미있었어! 좀 슬펐어 → 부산에서 찍은 사진도 있었어 → 이번에는 지갑 안 잃어버릴게!）→ コラム（なくし物をしたら）→ 聞き取り。終えると、映画のポスター（furniture_048）とポップコーンの機械（furniture_049）が店に出る（afterEvent）"
+  },
+  {
+    "id": "event_083",
+    "chapter": 17,
+    "location": "home",
+    "requires": [
+      "event_082"
+    ],
+    "objectiveJa": "先生と、映画館でのことをふり返ろう",
+    "actionJa": "先生と話す",
+    "steps": [
+      {
+        "type": "story",
+        "id": "story_061"
+      },
+      {
+        "type": "chapterEnd",
+        "textJa": "第17章「映画館でなくし物」、クリアです！なくした物の特徴と、していたことを伝えて、探してもらえるようになりました。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-28）。第17章の終わり。日曜日の夜、ソウルの家（home）で先生とふり返り（おはなし）→ 章の終わり"
+  }
+]

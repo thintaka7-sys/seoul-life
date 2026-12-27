@@ -1,0 +1,176 @@
+[
+  {
+    "id": "menu_006",
+    "location": "cinema",
+    "titleJa": "映画館の売店のメニュー",
+    "currency": {
+      "korean": "원",
+      "pronunciation": "ウォン"
+    },
+    "items": [
+      {
+        "key": "popcorn",
+        "display": "showcase",
+        "vocab": "vocab_412",
+        "price": 6000,
+        "pricePronunciation": "ユクチョヌォン",
+        "image": "popcorn",
+        "counter": "개",
+        "reply": [
+          {
+            "speaker": "cinema_staff",
+            "korean": "팝콘 없이 영화를 볼 수 없죠!",
+            "pronunciation": "パプコン オプシ ヨンファルル ボル ス オプチョ",
+            "japanese": "ポップコーンなしで、映画は見られませんよね！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "팝콘",
+                "vocab": "vocab_412"
+              },
+              {
+                "text": "없이",
+                "pronunciation": "オプシ",
+                "japanese": "なしで",
+                "noteJa": "없다（ない）の語幹 없＋이。［업씨］"
+              },
+              {
+                "text": "영화를",
+                "vocab": "vocab_115",
+                "noteJa": "영화＋를"
+              },
+              {
+                "text": "볼 수 없죠",
+                "pronunciation": "ポル ス オプチョ",
+                "japanese": "見られませんよね",
+                "noteJa": "보다＋ㄹ 수 없다（〜できない。grammar_030）＋죠（〜ですよね）。［업쬬］"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "cola",
+        "display": "showcase",
+        "vocab": "vocab_102",
+        "price": 3000,
+        "pricePronunciation": "サムチョヌォン",
+        "image": "cola_cup",
+        "counter": "잔",
+        "reply": [
+          {
+            "speaker": "cinema_staff",
+            "korean": "콜라는 얼음 많이 넣어 드릴게요!",
+            "pronunciation": "コルラヌン オルム マニ ノオ ドゥリルッケヨ",
+            "japanese": "コーラは、氷をたっぷり入れますね！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "콜라는",
+                "vocab": "vocab_102",
+                "noteJa": "콜라＋는"
+              },
+              {
+                "text": "얼음",
+                "pronunciation": "オルム",
+                "japanese": "氷"
+              },
+              {
+                "text": "많이",
+                "vocab": "vocab_179"
+              },
+              {
+                "text": "넣어 드릴게요",
+                "pronunciation": "ノオ ドゥリルッケヨ",
+                "japanese": "入れてさしあげますね",
+                "noteJa": "넣다（入れる）＋어 드릴게요（〜してさしあげます。grammar_025）。ㅎ は読まず［너어］"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "hot_dog",
+        "display": "showcase",
+        "vocab": "vocab_413",
+        "price": 5500,
+        "pricePronunciation": "オチョノベグォン",
+        "image": "hot_dog",
+        "counter": "개",
+        "reply": [
+          {
+            "speaker": "cinema_staff",
+            "korean": "핫도그는 따뜻할 때 드세요!",
+            "pronunciation": "ハットグヌン ッタットゥタル ッテ ドゥセヨ",
+            "japanese": "ホットドッグは、温かいうちに召し上がってください！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "핫도그는",
+                "vocab": "vocab_413",
+                "noteJa": "핫도그＋는"
+              },
+              {
+                "text": "따뜻할 때",
+                "pronunciation": "ッタットゥタル ッテ",
+                "japanese": "温かいうちに",
+                "noteJa": "따뜻하다（温かい）＋ㄹ 때（〜とき）"
+              },
+              {
+                "text": "드세요",
+                "vocab": "vocab_233"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "butter_squid",
+        "display": "showcase",
+        "vocab": "vocab_414",
+        "price": 5000,
+        "pricePronunciation": "オチョヌォン",
+        "image": "butter_squid",
+        "counter": "개",
+        "reply": [
+          {
+            "speaker": "cinema_staff",
+            "korean": "오징어는 버터에 구워서 정말 맛있어요!",
+            "pronunciation": "オジンオヌン ボトエ グウォソ ジョンマル マシッソヨ",
+            "japanese": "イカはバターで焼いてあって、本当においしいですよ！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "오징어는",
+                "vocab": "vocab_414",
+                "noteJa": "오징어＋는"
+              },
+              {
+                "text": "버터에",
+                "pronunciation": "ポトエ",
+                "japanese": "バターで",
+                "noteJa": "버터（バター）＋에"
+              },
+              {
+                "text": "구워서",
+                "pronunciation": "クウォソ",
+                "japanese": "焼いて",
+                "noteJa": "굽다（焼く）＋어서（grammar_026）。語幹の ㅂ が 우 に変わる（ㅂ 不規則活用。추워요 と同じ）"
+              },
+              {
+                "text": "정말",
+                "vocab": "vocab_243"
+              },
+              {
+                "text": "맛있어요",
+                "vocab": "vocab_063"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第17章（event_080）。映画館の売店（施設 cinema）。4品とも絵つき（showcase）。絵は menu_cinema_1 の4マス（キーは popcorn・cola_cup・hot_dog・butter_squid。コーラは第4章のコンビニの瓶の絵 cola と別の、紙のカップの絵なので cola_cup にした）。品名は単語から出す：팝콘・콜라（vocab_102）・핫도그・오징어（バター焼きのイカの絵だが、品名は 오징어。店員のひとことで 버터에 구워서 と言う）。値段は架空（2026-12-28 に調べた大きな映画館の売店の値段〔ポップコーン 6000〜7000ウォンくらい〕を参考に、少し安くした）／確認：ChatGPT（2026-12-28）"
+  }
+]

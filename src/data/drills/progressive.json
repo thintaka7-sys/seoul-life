@@ -1,0 +1,102 @@
+[
+  {
+    "id": "drill_019",
+    "titleJa": "「〜しています」",
+    "introJa": "今している最中のことは、語幹に 고 있어요 を付けて言います（보고 있어요・먹고 있어요）。パッチムがあってもなくても同じ形です。「〜していました」は 고 있었어요 です。",
+    "questionCount": 10,
+    "items": [
+      {
+        "id": "dq_315",
+        "korean": "보고 있어요",
+        "pronunciation": "ポゴ イッソヨ",
+        "japanese": "見ています"
+      },
+      {
+        "id": "dq_316",
+        "korean": "먹고 있어요",
+        "pronunciation": "モクコ イッソヨ",
+        "japanese": "食べています"
+      },
+      {
+        "id": "dq_317",
+        "korean": "쉬고 있어요",
+        "pronunciation": "シュィゴ イッソヨ",
+        "japanese": "休んでいます"
+      },
+      {
+        "id": "dq_318",
+        "korean": "기다리고 있어요",
+        "pronunciation": "キダリゴ イッソヨ",
+        "japanese": "待っています"
+      },
+      {
+        "id": "dq_319",
+        "korean": "찾고 있어요",
+        "pronunciation": "チャッコ イッソヨ",
+        "japanese": "探しています"
+      },
+      {
+        "id": "dq_320",
+        "korean": "공부하고 있어요",
+        "pronunciation": "コンブハゴ イッソヨ",
+        "japanese": "勉強しています"
+      },
+      {
+        "id": "dq_321",
+        "korean": "정리하고 있어요",
+        "pronunciation": "チョンニハゴ イッソヨ",
+        "japanese": "片づけています"
+      },
+      {
+        "id": "dq_322",
+        "korean": "만들고 있어요",
+        "pronunciation": "マンドゥルゴ イッソヨ",
+        "japanese": "作っています"
+      },
+      {
+        "id": "dq_323",
+        "korean": "전화하고 있어요",
+        "pronunciation": "チョヌァハゴ イッソヨ",
+        "japanese": "電話しています"
+      },
+      {
+        "id": "dq_324",
+        "korean": "사진을 찍고 있어요",
+        "pronunciation": "サジヌル ッチクコ イッソヨ",
+        "japanese": "写真を撮っています"
+      },
+      {
+        "id": "dq_325",
+        "korean": "음악을 듣고 있어요",
+        "pronunciation": "ウマグル ドゥッコ イッソヨ",
+        "japanese": "音楽を聞いています"
+      },
+      {
+        "id": "dq_326",
+        "korean": "비가 오고 있어요",
+        "pronunciation": "ピガ オゴ イッソヨ",
+        "japanese": "雨が降っています"
+      },
+      {
+        "id": "dq_327",
+        "korean": "지금 뭐 하고 있어요?",
+        "pronunciation": "チグム ムォ ハゴ イッソヨ",
+        "japanese": "今、何をしていますか？"
+      },
+      {
+        "id": "dq_328",
+        "korean": "어제 저녁에 뭐 하고 있었어요?",
+        "pronunciation": "オジェ ジョニョゲ ムォ ハゴ イッソッソヨ",
+        "japanese": "昨日の夜、何をしていましたか？"
+      },
+      {
+        "id": "dq_329",
+        "korean": "친구를 기다리고 있었어요",
+        "pronunciation": "チングルル ギダリゴ イッソッソヨ",
+        "japanese": "友だちを待っていました"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第17章で足すテーマ（設計：「〜しています」。-고 있어요 の作り方）。ほかの基本ドリルと同じく、初めから一覧に出る。図はなし（つなげ方の図は grammar_034 の吹き出しにある）。전화하다・듣다 は単語にしていないが、よく使う動詞なのでドリルに入れた（듣고 は［듣꼬］）／確認：ChatGPT（2026-12-28）"
+  }
+]

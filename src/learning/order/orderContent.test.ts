@@ -20,8 +20,8 @@ const orderById = (id: string) => {
 }
 
 describe('本物の教材の注文の判定（BUG-011）', () => {
-  it('5つの注文がある（カフェ・コンビニ・市場・服屋・大きなカフェ）', () => {
-    expect(content.orders.map((o) => o.id).sort()).toEqual(['order_001', 'order_002', 'order_003', 'order_004', 'order_005'])
+  it('6つの注文がある（カフェ・コンビニ・市場・服屋・大きなカフェ・映画館の売店）', () => {
+    expect(content.orders.map((o) => o.id).sort()).toEqual(['order_001', 'order_002', 'order_003', 'order_004', 'order_005', 'order_006'])
   })
 
   for (const order of content.orders) {
@@ -67,6 +67,20 @@ describe('本物の教材の注文の判定（BUG-011）', () => {
     ok('롱패딩 주세요', 'long_padding', null)
     // 教材の modifiers にない色は、品物が分からないので注文にならない
     expect(kindOf('빨간색 목도리 주세요', ctx)).not.toBe('ok')
+  })
+
+  it('映画館の売店（order_006。第17章）：数（한 개・두 잔・하나・둘）と終わり（주세요・요・이요・(으)로 할게요・할게요）は order_005 と同じ形', () => {
+    const ctx = contextOf(orderById('order_006'))
+    const ok = (say: string, key: string, number: number | null) =>
+      expect([say, judgeOrder(say, ctx)]).toMatchObject([say, { kind: 'ok', item: { key }, counterMismatch: false, ...(number === null ? { count: null } : { count: { number } }) }])
+    ok('팝콘 하나 주세요', 'popcorn', 1)
+    ok('팝콘 한 개 주세요', 'popcorn', 1)
+    ok('콜라 두 잔 주세요', 'cola', 2)
+    ok('콜라 한 잔이요', 'cola', 1)
+    ok('핫도그로 할게요', 'hot_dog', null)
+    ok('오징어 두 개로 할게요', 'butter_squid', 2)
+    ok('오징어 할게요', 'butter_squid', null)
+    ok('팝콘이요', 'popcorn', null)
   })
 
   it('大きなカフェ（order_005。第12章）：〜(으)로 할게요・할게요 でも注文できる。주세요・요・이요 も今までどおり', () => {
