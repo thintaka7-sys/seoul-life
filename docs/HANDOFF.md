@@ -3,7 +3,7 @@
 新しいチャットの Claude Code が、これを読めば続きから作業できるようにするためのメモです。
 仕様書（GAME_SPEC.md）・CLAUDE.md・docs/CONTENT_FORMAT.md に書いてあることは繰り返しません。
 
-- 最終更新：2026-12-27（**Phase 9 区切り0 を終えた**（表の図・WebKit の e2e・キーと決め。釜山の計画は承認待ち）。その前に **Phase 9 の前の見直しを終えた**（区切り1：単語の選択肢・文法カードの吹き出しの形・もらう家具・最初に読む量を減らす。区切り2：文法カード11枚を吹き出しの形に・選択肢にしない組4つ・まちがいの選択肢どうしの重なり・家具の表）。その前に Phase 8「第2部の前半（第11〜15章）」完了。人間が承認）。Phase 8 の間の引き継ぎメモの全文（区切り0〜5・検証の準備・検証のあとの直しの記録、e2e の結果の移り変わり）は docs/archive/HANDOFF_phase8-complete.md、Phase 8 で決めたことは docs/DECISIONS.md「Phase 8 で決めたこと」。その前の Phase は docs/archive/HANDOFF_phase7-complete.md・HANDOFF_phase6-complete.md
+- 最終更新：2026-12-27（**Phase 9 区切り0 を終えた**（表の図・WebKit の e2e・キーと決め）。**釜山を新しいマップにする計画を承認**（GAME_SPEC v2.34）。その前に **Phase 9 の前の見直しを終えた**（区切り1：単語の選択肢・文法カードの吹き出しの形・もらう家具・最初に読む量を減らす。区切り2：文法カード11枚を吹き出しの形に・選択肢にしない組4つ・まちがいの選択肢どうしの重なり・家具の表）。その前に Phase 8「第2部の前半（第11〜15章）」完了。人間が承認）。Phase 8 の間の引き継ぎメモの全文（区切り0〜5・検証の準備・検証のあとの直しの記録、e2e の結果の移り変わり）は docs/archive/HANDOFF_phase8-complete.md、Phase 8 で決めたことは docs/DECISIONS.md「Phase 8 で決めたこと」。その前の Phase は docs/archive/HANDOFF_phase7-complete.md・HANDOFF_phase6-complete.md
 - 更新のきまり：Phase が完了したら（人間の承認後）、このファイルを更新してコミットする（CLAUDE.md）。**このファイルには、今の状態・毎回守る決まり・次にやること・先送りの課題だけを書く**。Phase の途中の記録が長くなったら、完了のときに docs/archive/ に移す
 - **新しいチャットで最初に読むところ**：このファイルの全部 → GAME_SPEC.md の冒頭・1章・12章（今の Phase）。ほかは4章の索引から、作業に関わるものだけ読む
 - 文中の「2章「…」」「3章「…」」（移したファイルの中や表の中の古い書き方）は、分ける前の章の番号：2章は docs/DECISIONS.md、3章は docs/PROCEDURES.md、5章・6章は docs/archive/HANDOFF_phase6-complete.md
@@ -15,11 +15,11 @@
 | 項目 | 内容 |
 |---|---|
 | 完了した Phase | Phase 0〜6（6「仕上げ・公開」は 2026-12-16 承認）、7「AI会話」（2026-12-18、見送りで完了。docs/AI_CONVERSATION.md「Phase 7 の結論」）、**8「第2部の前半（第11〜15章）」（2026-12-27 承認。Antigravity の検証（2026-12-26）は合格・不具合なし。そのあと開発者が iPhone で見つけた BUG-018（文法カードの題が Safari ではみ出す）を直し、ベルの効果音を作り直して、開発者が iPhone で確かめた。QA_REPORT「Phase 8 完了の記録」）** |
-| 今の Phase | **Phase 9「第2部の後半（第16〜20章）」**。区切り0（教材が届く前の準備：表の図・WebKit の e2e・キーと決め）を終えた。**釜山（第16章）の計画は出し直して承認待ち**（2章） |
+| 今の Phase | **Phase 9「第2部の後半（第16〜20章）」**。区切り0（教材が届く前の準備：表の図・WebKit の e2e・キーと決め）を終えた。釜山（第16章）を新しいマップにする計画を承認（GAME_SPEC v2.34）。**教材担当が第16章の絵と教材を作っている**（2章） |
 | 公開URL | https://thintaka7-sys.github.io/seoul-life/ （main に push すると GitHub Actions が検査・ビルド・公開する）。検索サイトには載せない（docs/DECISIONS.md）。いま push を止める約束はない |
 | 最新のコミット | `git log -1` で確認 |
 | 画面に出しているバージョン | タイトル画面に「開発版」の表示はない（Phase 6 の完了のときに消した。e2e phase4 が確かめる）。**版の番号は設定の画面のいちばん下**（「版 2026-12-27・4a9f4dd」の形。最後のコミットの日付と番号。build のときに `vite.config.ts` が git から入れる。手元でコミットしていない変更があると番号に「+」） |
-| 仕様書 | GAME_SPEC.md **v2.33**（2026-12-27。v2.33：Phase 9 区切り0。v2.29：12章の Phase 0〜7 は一覧にし、全文は docs/archive/GAME_SPEC_phase0-7.md。v2.30：4-2 のまちがいの選択肢。v2.31：4-3 の文法カードの吹き出し。v2.32：4-2 のまちがいの選択肢どうしの重なり）。第15章までの中身はゲームに入っている。第16〜20章は Phase 9。v2.22 からの変更履歴は18章、v2.21 までは docs/archive/GAME_SPEC_CHANGELOG.md |
+| 仕様書 | GAME_SPEC.md **v2.34**（2026-12-27。v2.34：釜山を新しいマップに。v2.33：Phase 9 区切り0。v2.29：12章の Phase 0〜7 は一覧にし、全文は docs/archive/GAME_SPEC_phase0-7.md。v2.30：4-2 のまちがいの選択肢。v2.31：4-3 の文法カードの吹き出し。v2.32：4-2 のまちがいの選択肢どうしの重なり）。第15章までの中身はゲームに入っている。第16〜20章は Phase 9。v2.22 からの変更履歴は18章、v2.21 までは docs/archive/GAME_SPEC_CHANGELOG.md |
 | 単体テスト | 78ファイル・1187件（すべて成功。2026-12-27。Phase 9 区切り0 のあと） |
 | ブラウザでの確認 | `scripts/e2e/` の17本（Phase 9 区切り0 で webkit を足した。これだけ開発用の playwright-core を使う）（docs/PROCEDURES.md「ブラウザでの確認」、使い方と件数は `scripts/e2e/README.md`）。**Phase 8 完了のとき（2026-12-27）の結果は下の「Phase 8 完了のときの e2e」**。Phase 8 の間の結果の移り変わりは docs/archive/HANDOFF_phase8-complete.md の1章 |
 | QA_REPORT.md | Phase 8 まで、すべての不具合（BUG-001〜018）が再検証OK。Phase 8 の記録は docs/archive/QA_REPORT_phase8.md に移した。**次の不具合の番号は BUG-019** |
@@ -48,7 +48,9 @@
 2. 表の並べ方の直し（韓国語を途中で折らない）と、WebKit の e2e（`scripts/e2e/webkit.mjs`。開発用の playwright-core）。BUG-018 を直す前の版で 15件 NG（同じ形を再現）、今の版で NG なし。
 3. キーと決め（GAME_SPEC v2.33）：`grandmother`・`cinema_staff`・`cherry_park`、映画館（駅の曲・ロビー）、物語の終わり（新しい画面なし・実績「第2部クリア」）。
 
-**次**：釜山（第16章）を新しいマップ（地区）にする計画を出し直した。**承認を待つ**。承認のあと、GAME_SPEC 6-1・5章 第16章・12章 Phase 9 を直し、教材担当が PART2_MATERIALS_PLAN を直して、おばあさんの立ち絵・釜山の背景・マップの絵・第16章の教材を作る。教材が届いたら、章ごとに区切りを作って組み込む（第17章で映画館、第20章で実績「第2部クリア」）。
+**釜山の計画**（2026-12-27 に承認。docs/DECISIONS.md「Phase 9 で決めたこと」）：地区「釜山」（施設：おばあさんの家・海辺・魚市場）。GAME_SPEC v2.34 の 6-1、CONTENT_FORMAT 31-4、ART_GUIDE 4-17 に書いた。セーブデータの形は変えない。
+
+**次**：教材担当が、おばあさんの立ち絵・施設の背景3枚・マップ1枚（map_busan）・家具2点と第16章の教材を作る。届いたら第16章の区切りで、地区 busan・3施設・event_072 の unlocks・絵の取り込み・マップの札の位置を入れ、幅320 の切り替えのボタン3つを確かめる。教材が届いたら、章ごとに区切りを作って組み込む（第17章で映画館、第20章で実績「第2部クリア」）。
 
 **Phase 9 の前の見直し（相談）**（ここから下は見直しの記録）
 
