@@ -562,5 +562,31 @@
     "vocab": "vocab_382",
     "reviewed": true,
     "notes": "教材側で作成（2026-12-23）。第15章で足す家具（開発者が選んだ：「スーツケース」）。韓国語の名前は vocab_382（캐리어）。絵は fur_suitcase・room_suitcase（明るいオレンジ色の、角の丸い硬いスーツケース。4つの車輪と、伸ばした持ち手。部屋の右手前の床に立てて置く）。買わずにもらう家具：旅行の話をしたとき、スジンが「新しいのを買ったので」とくれる（home_012）。event_070 を終えたときにもらう（giftEvent）／確認：ChatGPT（2026-12-23）"
+  },
+  {
+    "id": "furniture_046",
+    "nameJa": "座布団",
+    "slot": "floor_left",
+    "price": null,
+    "level": null,
+    "milestone": null,
+    "giftEvent": "event_078",
+    "image": "bangseok",
+    "vocab": "vocab_405",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章で足す家具（開発者が選んだ：「座布団を重ねたもの」）。韓国語の名前は vocab_405（방석）。絵は fur_bangseok・room_bangseok（上から赤茶色〔4つの角に房飾り〕・からし色・藍色・クリーム色の、厚みのある四角い座布団を4枚重ねたもの。部屋の左手前の床に、背が低く横に広く置く。右の端はおよそ画面の左から4割。開発者の「少し浮いて見える」で、いちばん下を平らにし、床と接する所に濃い影を付けて直した。2026-12-27）。保存名は、前からある「大きなクッション」（furniture_013。fur_floor_cushion）とまぎれないように bangseok にした。買わずにもらう家具：帰る日の朝、おばあさんが「ソウルの家で使いな」とくれる（story_056）。event_078 を終えたときにもらう（giftEvent）。第16章からのもらう家具は床（左手前）かラグ（CONTENT_FORMAT 29-2）／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "furniture_047",
+    "nameJa": "波の絵の額",
+    "slot": "wall_left",
+    "price": 300,
+    "level": 10,
+    "milestone": null,
+    "afterEvent": "event_077",
+    "image": "wave_painting",
+    "vocab": "vocab_381",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章で足す家具（開発者が選んだ：「波の絵の額」）。韓国語の名前は vocab_381（바다）。絵は fur_wave_painting・room_wave_painting（明るい木の細いふちと白いマットの、横長の額。中は、白いしぶきの波と小さな島の、水彩画のような釜山の海。ベッドの頭の左の、奥へ斜めに見える左の壁に掛ける）。出るタイミング：event_077（ハナと海辺を散歩）を終えてから。値段は第15章の列車の模型（280）より少し上の 300、レベルは第16章から Lv.10／確認：ChatGPT（2026-12-27）"
   }
 ]

@@ -1,0 +1,213 @@
+[
+  {
+    "id": "reading_014",
+    "chapter": 16,
+    "titleJa": "魚市場の値札",
+    "style": "notice",
+    "lines": [
+      {
+        "korean": "오늘의 신선한 생선",
+        "pronunciation": "オヌレ シンソナン センソン",
+        "japanese": "今日の新鮮な魚",
+        "glosses": [
+          {
+            "text": "오늘의",
+            "vocab": "vocab_045",
+            "noteJa": "오늘（今日）＋의（〜の）。의 は［에］と読む"
+          },
+          {
+            "text": "신선한",
+            "vocab": "vocab_398",
+            "noteJa": "신선하다＋ㄴ（〜な。第12章の文法）"
+          },
+          {
+            "text": "생선",
+            "vocab": "vocab_396"
+          }
+        ]
+      },
+      {
+        "korean": "고등어 한 마리 5,000원",
+        "pronunciation": "コドゥンオ ハン マリ オチョヌォン",
+        "japanese": "サバ　1匹　5000ウォン",
+        "glosses": [
+          {
+            "text": "고등어",
+            "pronunciation": "コドゥンオ",
+            "japanese": "サバ",
+            "noteJa": "韓国でよく食べる魚。焼いたり、煮たりする"
+          },
+          {
+            "text": "한 마리",
+            "pronunciation": "ハン マリ",
+            "japanese": "1匹",
+            "noteJa": "한（1つの）＋마리（〜匹）"
+          },
+          {
+            "text": "5,000원",
+            "pronunciation": "オチョヌォン",
+            "japanese": "5000ウォン",
+            "noteJa": "오천 원 と読む"
+          }
+        ]
+      },
+      {
+        "korean": "갈치 한 마리 15,000원",
+        "pronunciation": "カルチ ハン マリ マノチョヌォン",
+        "japanese": "タチウオ　1匹　15000ウォン",
+        "glosses": [
+          {
+            "text": "갈치",
+            "pronunciation": "カルチ",
+            "japanese": "タチウオ",
+            "noteJa": "銀色の細長い魚。釜山のあたりでよくとれる"
+          },
+          {
+            "text": "한 마리",
+            "pronunciation": "ハン マリ",
+            "japanese": "1匹",
+            "noteJa": "한（1つの）＋마리（〜匹）"
+          },
+          {
+            "text": "15,000원",
+            "pronunciation": "マノチョヌォン",
+            "japanese": "15000ウォン",
+            "noteJa": "만 오천 원 と読む"
+          }
+        ]
+      },
+      {
+        "korean": "오징어 세 마리 10,000원",
+        "pronunciation": "オジンオ セ マリ マヌォン",
+        "japanese": "イカ　3匹　10000ウォン",
+        "glosses": [
+          {
+            "text": "오징어",
+            "pronunciation": "オジンオ",
+            "japanese": "イカ"
+          },
+          {
+            "text": "세 마리",
+            "pronunciation": "セ マリ",
+            "japanese": "3匹",
+            "noteJa": "세（3つの）＋마리（〜匹）"
+          },
+          {
+            "text": "10,000원",
+            "pronunciation": "マヌォン",
+            "japanese": "10000ウォン",
+            "noteJa": "만 원 と読む。일만 원 とは言わない"
+          }
+        ]
+      },
+      {
+        "korean": "회 한 접시 30,000원",
+        "pronunciation": "フェ ハン ジョプシ サムマヌォン",
+        "japanese": "刺身　1皿　30000ウォン",
+        "glosses": [
+          {
+            "text": "회",
+            "vocab": "vocab_397"
+          },
+          {
+            "text": "한 접시",
+            "pronunciation": "ハン ジョプシ",
+            "japanese": "1皿",
+            "noteJa": "한（1つの）＋접시（皿・〜皿）。［한 접씨］"
+          },
+          {
+            "text": "30,000원",
+            "pronunciation": "サムマヌォン",
+            "japanese": "30000ウォン",
+            "noteJa": "삼만 원 と読む"
+          }
+        ]
+      },
+      {
+        "korean": "회 떠 드립니다.",
+        "pronunciation": "フェ ット ドゥリムニダ",
+        "japanese": "刺身にいたします。",
+        "glosses": [
+          {
+            "text": "회",
+            "vocab": "vocab_397"
+          },
+          {
+            "text": "떠 드립니다",
+            "pronunciation": "ット ドゥリムニダ",
+            "japanese": "おろしてさしあげます",
+            "noteJa": "뜨다（〔刺身に〕おろす）＋드립니다（〜してさしあげます）。買った魚を、その場で刺身にしてくれる"
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "type": "choice",
+        "questionJa": "サバ（고등어）は、1匹いくら？",
+        "choices": [
+          {
+            "textJa": "5000ウォン",
+            "correct": true
+          },
+          {
+            "textJa": "15000ウォン",
+            "correct": false
+          },
+          {
+            "textJa": "10000ウォン",
+            "correct": false
+          }
+        ],
+        "explanationJa": "고등어 한 마리 5,000원（コドゥンオ ハン マリ オチョヌォン）は「サバ 1匹 5000ウォン」です。15,000원 は、갈치（タチウオ）の値段です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "イカ（오징어）は、10000ウォンで何匹？",
+        "choices": [
+          {
+            "textJa": "3匹",
+            "correct": true
+          },
+          {
+            "textJa": "1匹",
+            "correct": false
+          },
+          {
+            "textJa": "10匹",
+            "correct": false
+          }
+        ],
+        "explanationJa": "오징어 세 마리 10,000원 は「イカ 3匹 10000ウォン」です。세 마리（セ マリ）は「3匹」です。"
+      },
+      {
+        "type": "find",
+        "findIn": "lines",
+        "questionJa": "「刺身」はどれ？本文から探して押そう",
+        "answer": "회",
+        "explanationJa": "회（フェ）は「刺身」です。생선（センソン）は「魚」です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "この店では、買った魚をどうしてくれる？",
+        "choices": [
+          {
+            "textJa": "刺身にしてくれる",
+            "correct": true
+          },
+          {
+            "textJa": "焼いてくれる",
+            "correct": false
+          },
+          {
+            "textJa": "家まで届けてくれる",
+            "correct": false
+          }
+        ],
+        "explanationJa": "회 떠 드립니다（フェ ット ドゥリムニダ）は「刺身にいたします」です。회를 뜨다 は、魚を刺身におろすことです。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章（event_076）。港のそばの魚市場の店の値札（style: notice）。値段は架空の例（季節や大きさで変わる）。数字はお店の値札らしく 5,000원 のように書き、読みは 오천 원 などをつなげて書いた。魚の名前（고등어・갈치・오징어）と 마리・접시 は単語にせず、注釈で出す／確認：ChatGPT（2026-12-27）"
+  }
+]

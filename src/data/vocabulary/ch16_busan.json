@@ -1,0 +1,423 @@
+[
+  {
+    "id": "vocab_383",
+    "korean": "처음 뵙겠습니다",
+    "pronunciation": "チョウム ベプケッスムニダ",
+    "japanese": "はじめまして（目上の人に）",
+    "partOfSpeech": "greeting",
+    "genre": "greeting",
+    "level": 1,
+    "example": "할머니, 처음 뵙겠습니다.",
+    "examplePronunciation": "ハルモニ チョウム ベプケッスムニダ",
+    "exampleJapanese": "おばあさん、はじめまして。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章。目上の人に初めて会うときや、改まった場面で使う、とてもていねいなあいさつ。처음（初めて）＋뵙겠습니다（お目にかかります）。뵙다 は 보다（会う）のへりくだった言い方。読みは［처음 뵙께씀니다］。同じ年ごろの人どうしや、ふつうの初対面では 만나서 반갑습니다（vocab_042）もよく使う。ふつうは このあとに 저는 〇〇예요 のように名前を言う／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "vocab_384",
+    "korean": "손녀",
+    "pronunciation": "ソンニョ",
+    "japanese": "孫娘（女の孫）",
+    "partOfSpeech": "noun",
+    "genre": "people",
+    "level": 1,
+    "example": "하나는 할머니의 손녀예요.",
+    "examplePronunciation": "ハナヌン ハルモニエ ソンニョエヨ",
+    "exampleJapanese": "ハナは、おばあさんの孫娘です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章。漢字語で「孫女」。男の孫は 손자（孫子）。おじいさん・おばあさんが「うちの孫娘」と言うときは 우리 손녀。할머니의 の 의 は［에］と読む／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "vocab_385",
+    "korean": "댁",
+    "pronunciation": "テク",
+    "japanese": "お宅（「家」の尊敬語）",
+    "partOfSpeech": "noun",
+    "genre": "place",
+    "level": 1,
+    "example": "할머니 댁은 바다 앞에 있어요.",
+    "examplePronunciation": "ハルモニ デグン バダ アペ イッソヨ",
+    "exampleJapanese": "おばあさんのお宅は、海の前にあります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章。漢字語で「宅」。目上の人の 집（家）を、敬って言う言葉。할머니 댁（おばあさんのお宅）・선생님 댁（先生のお宅）。自分の家には使わない（저희 집・우리 집）。댁은 は［대근］／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "vocab_386",
+    "korean": "주무세요",
+    "pronunciation": "チュムセヨ",
+    "japanese": "お休みになります・お休みください（「寝る」の尊敬語）",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "할머니는 일찍 주무세요.",
+    "examplePronunciation": "ハルモニヌン イルッチク チュムセヨ",
+    "exampleJapanese": "おばあさんは、早くお休みになります。",
+    "base": {
+      "korean": "주무시다",
+      "pronunciation": "チュムシダ",
+      "japanese": "お休みになる"
+    },
+    "forms": [
+      {
+        "kind": "seyo",
+        "korean": "주무세요",
+        "pronunciation": "チュムセヨ",
+        "parts": [
+          "주무시",
+          "세요"
+        ],
+        "wrong": [
+          "자세요"
+        ],
+        "noteJa": "자다（寝る）は、尊敬の形が 주무시다 という別の言葉になる。자세요 とは言わない"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章。자다（寝る）の尊敬語 주무시다 に 세요 を付けた形。「お休みになります」「お休みください」「お休みになりますか」のどれにもなる。寝る前のあいさつ 안녕히 주무세요（おやすみなさい）は、このあと覚える。自分が寝ることには使わない（저는 자요）／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "vocab_387",
+    "korean": "계세요",
+    "pronunciation": "ケセヨ",
+    "japanese": "いらっしゃいます（「いる」の尊敬語）",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "할머니는 지금 집에 계세요.",
+    "examplePronunciation": "ハルモニヌン ジグム ジベ ゲセヨ",
+    "exampleJapanese": "おばあさんは今、家にいらっしゃいます。",
+    "base": {
+      "korean": "계시다",
+      "pronunciation": "ケシダ",
+      "japanese": "いらっしゃる"
+    },
+    "forms": [
+      {
+        "kind": "seyo",
+        "korean": "계세요",
+        "pronunciation": "ケセヨ",
+        "parts": [
+          "계시",
+          "세요"
+        ],
+        "wrong": [
+          "있으세요"
+        ],
+        "noteJa": "人が「いる」ことを敬って言うときは、ふつう 계시다。있으세요 は、時間や物が「おありです」と言うとき（시간 있으세요?）によく使う"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章。있다（いる）の尊敬語 계시다 に 세요 を付けた形。目上の人が「いらっしゃる」。어디 계세요?（どこにいらっしゃいますか）。안녕히 계세요（さようなら。自分が帰り、相手がその場に残るときに言う）の 계세요 も、この言葉で、「安らかにお過ごしください」に近い意味。어서 오세요（いらっしゃいませ）とは別の言葉／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "vocab_388",
+    "korean": "말씀",
+    "pronunciation": "マルッスム",
+    "japanese": "お話・お言葉（「言葉」の尊敬語）",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "할머니, 천천히 말씀해 주세요.",
+    "examplePronunciation": "ハルモニ チョンチョニ マルッスメ ジュセヨ",
+    "exampleJapanese": "おばあさん、ゆっくりおっしゃってください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章。目上の人の 말（言葉・話）を、敬って言う言葉。말씀하시다（おっしゃる）は 말하다（言う）の尊敬語：말씀하세요（おっしゃってください）。自分の話をへりくだって言うときにも使う（제 말씀）。씀 は濃い音で読む。말씀해 주세요 は［말쓰매 주세요］とつながる／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "vocab_389",
+    "korean": "세배",
+    "pronunciation": "セベ",
+    "japanese": "新年のおじぎ（セベ）",
+    "partOfSpeech": "noun",
+    "genre": "greeting",
+    "level": 1,
+    "example": "설날 아침에 할머니께 세배를 해요.",
+    "examplePronunciation": "ソルラル アチメ ハルモニッケ セベルル ヘヨ",
+    "exampleJapanese": "お正月の朝、おばあさんに新年のおじぎをします。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章。漢字語で「歳拝」。설날 の朝、目上の人に、床に手をついて深くおじぎ（절）をして、新年のあいさつをすること。おじぎのあと、새해 복 많이 받으세요 と言う。目上の人は、ことほぎの言葉（덕담）と、お年玉（세뱃돈）をくれる。할머니께 の 께 は、한테・에게 にあたる、目上の人への「〜に」／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "vocab_390",
+    "korean": "절",
+    "pronunciation": "チョル",
+    "japanese": "おじぎ（床に手をつく深いおじぎ）",
+    "partOfSpeech": "noun",
+    "genre": "greeting",
+    "level": 1,
+    "example": "할머니한테 절을 해요.",
+    "examplePronunciation": "ハルモニハンテ ジョルル ヘヨ",
+    "exampleJapanese": "おばあさんにおじぎをします。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章。立ったまま頭を下げるおじぎ（인사）ではなく、ひざをつき、床に手をついてする深いおじぎ（作法は場面によって少しちがう）。설날 の 세배 や、結婚式・法事などでする。절을 해요・절해요（おじぎをします）。同じ書き方の 절 には「お寺」の意味もある／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "vocab_391",
+    "korean": "세뱃돈",
+    "pronunciation": "セベットン",
+    "japanese": "お年玉",
+    "partOfSpeech": "noun",
+    "genre": "number_money",
+    "level": 1,
+    "example": "할머니한테 세뱃돈을 받았어요.",
+    "examplePronunciation": "ハルモニハンテ セベットヌル バダッソヨ",
+    "exampleJapanese": "おばあさんから、お年玉をもらいました。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章。세배（新年のおじぎ）＋돈（お金）。세배 をしたあとに、目上の人からもらうお金。間に ㅅ が入って、読みは［세배똔］。ふつう、白い封筒などに入れて渡す。한테 は「〜から（人から）」の意味にもなる／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "vocab_392",
+    "korean": "떡국",
+    "pronunciation": "ットックク",
+    "japanese": "トックク（おもちのスープ。お正月の料理）",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "설날에 떡국을 먹어요.",
+    "examplePronunciation": "ソルラレ ットックグル モゴヨ",
+    "exampleJapanese": "お正月にトックク（おもちのスープ）を食べます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章。떡（おもち。vocab_024）＋국（スープ）。白くて細長いおもちを、斜めにうすく切って、スープで煮た料理。설날 の朝に食べる。韓国では「떡국 を食べると、年を1つとる」と言う。読みは［떡꾹］／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "vocab_393",
+    "korean": "맛있게 드세요",
+    "pronunciation": "マシッケ ドゥセヨ",
+    "japanese": "どうぞ召し上がってください・おいしく召し上がってください",
+    "partOfSpeech": "expression",
+    "genre": "greeting",
+    "level": 1,
+    "example": "할머니도 맛있게 드세요.",
+    "examplePronunciation": "ハルモニド マシッケ ドゥセヨ",
+    "exampleJapanese": "おばあさんも、どうぞ召し上がってください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章。맛있게（おいしく）＋드세요（召し上がってください。vocab_233）。食事を出すときや、一緒に食べはじめるときに、相手に言う。お店の人もよく言う。友だちには 맛있게 먹어（タメ口）。言われたら 잘 먹겠습니다（いただきます）と答える。맛있게 は［마싣께］／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "vocab_394",
+    "korean": "잘 먹겠습니다",
+    "pronunciation": "チャル モッケッスムニダ",
+    "japanese": "いただきます",
+    "partOfSpeech": "expression",
+    "genre": "greeting",
+    "level": 1,
+    "example": "할머니, 잘 먹겠습니다!",
+    "examplePronunciation": "ハルモニ チャル モッケッスムニダ",
+    "exampleJapanese": "おばあさん、いただきます！",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章。잘（よく）＋먹겠습니다（いただきます。먹다 に 겠습니다）。食べる前に、作ってくれた人やごちそうしてくれた人に言う。食べたあとは 잘 먹었어요（ごちそうさまでした。vocab_251）や、もっとていねいな 잘 먹었습니다。読みは［잘 먹께씀니다］／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "vocab_395",
+    "korean": "건강하세요",
+    "pronunciation": "コンガンハセヨ",
+    "japanese": "お元気で・健康でいてください",
+    "partOfSpeech": "expression",
+    "genre": "greeting",
+    "level": 1,
+    "example": "할머니, 건강하세요!",
+    "examplePronunciation": "ハルモニ コンガンハセヨ",
+    "exampleJapanese": "おばあさん、お元気で！",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章。건강（健康）＋하세요。別れるときや、新年のあいさつで、目上の人の健康を願って言う。새해 복 많이 받으세요. 건강하세요!（新年おめでとうございます。お元気で！）のように一緒に言うことも多い／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "vocab_396",
+    "korean": "생선",
+    "pronunciation": "センソン",
+    "japanese": "魚（食べ物としての魚）",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "시장에서 생선을 사요.",
+    "examplePronunciation": "シジャンエソ センソヌル サヨ",
+    "exampleJapanese": "市場で、魚を買います。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章。漢字語で「生鮮」。食べ物としての魚。海や川で泳いでいる魚は 물고기 と言う。생선 가게（魚屋）／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "vocab_397",
+    "korean": "회",
+    "pronunciation": "フェ",
+    "japanese": "刺身",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "부산에서 회를 먹고 싶어요.",
+    "examplePronunciation": "プサネソ フェルル モクコ シポヨ",
+    "exampleJapanese": "釜山で、刺身を食べたいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章。漢字語で「膾」。生の魚をうすく切った料理。생선회 とも言う。韓国では、わさびじょうゆのほかに、酢コチュジャン（초고추장）や、サンチュなどの野菜で包んで食べることも多い／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "vocab_398",
+    "korean": "신선해요",
+    "pronunciation": "シンソネヨ",
+    "japanese": "新鮮です",
+    "partOfSpeech": "adjective",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "이 생선은 정말 신선해요.",
+    "examplePronunciation": "イ センソヌン ジョンマル シンソネヨ",
+    "exampleJapanese": "この魚は、本当に新鮮です。",
+    "base": {
+      "korean": "신선하다",
+      "pronunciation": "シンソナダ",
+      "japanese": "新鮮だ"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "신선해요",
+        "pronunciation": "シンソネヨ",
+        "parts": [
+          "신선하",
+          "여요"
+        ],
+        "wrong": [
+          "신선하요"
+        ],
+        "noteJa": "하다 で終わる言葉は、하다 が 해요 になる（つまずきリスト V01）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章。漢字語で「新鮮」＋하다。ㄴ のあとの ㅎ は弱くなり、［신서내요］。今気づいて感心するときは 신선하네요（grammar_033）／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "vocab_399",
+    "korean": "바닷가",
+    "pronunciation": "パダッカ",
+    "japanese": "海辺・浜辺",
+    "partOfSpeech": "noun",
+    "genre": "place",
+    "level": 1,
+    "example": "바닷가에서 사진을 찍어요.",
+    "examplePronunciation": "パダッカエソ サジヌル ッチゴヨ",
+    "exampleJapanese": "海辺で写真を撮ります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章。바다（海。vocab_381）＋가（〜のほとり）。間に ㅅ が入って、読みは［바다까］。砂浜のある海辺も、岩のある海辺も言う／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "vocab_400",
+    "korean": "바람",
+    "pronunciation": "パラム",
+    "japanese": "風",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "오늘은 바람이 차가워요.",
+    "examplePronunciation": "オヌルン バラミ チャガウォヨ",
+    "exampleJapanese": "今日は、風が冷たいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章。「風」。바람이 불어요（風が吹きます）。바닷바람（海風）／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "vocab_401",
+    "korean": "추워요",
+    "pronunciation": "チュウォヨ",
+    "japanese": "寒いです",
+    "partOfSpeech": "adjective",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "오늘은 정말 추워요.",
+    "examplePronunciation": "オヌルン ジョンマル チュウォヨ",
+    "exampleJapanese": "今日は、本当に寒いです。",
+    "base": {
+      "korean": "춥다",
+      "pronunciation": "チュプタ",
+      "japanese": "寒い"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "추워요",
+        "pronunciation": "チュウォヨ",
+        "parts": [
+          "춥",
+          "어요"
+        ],
+        "wrong": [
+          "춥어요"
+        ],
+        "noteJa": "語幹の最後の ㅂ が 우 に変わり、우＋어요 が縮んで 워요（ㅂ 不規則活用。차가워요 と同じ。つまずきリスト V03）"
+      },
+      {
+        "kind": "past",
+        "korean": "추웠어요",
+        "pronunciation": "チュウォッソヨ",
+        "parts": [
+          "춥",
+          "었어요"
+        ],
+        "wrong": [
+          "춥었어요"
+        ],
+        "noteJa": "過去の形も ㅂ が 우 に変わる"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章。気温が「寒い」。物が「冷たい」は 차가워요（vocab_287）。第12章の 추운 날씨（寒い天気）、第13章の 추워서 감기에 걸렸어요 の 추워서 も、この言葉。タメ口は 추워／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "vocab_402",
+    "korean": "찍어요",
+    "pronunciation": "ッチゴヨ",
+    "japanese": "撮ります",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "사진을 찍어요.",
+    "examplePronunciation": "サジヌル ッチゴヨ",
+    "exampleJapanese": "写真を撮ります。",
+    "base": {
+      "korean": "찍다",
+      "pronunciation": "ッチクタ",
+      "japanese": "撮る"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "찍어요",
+        "pronunciation": "ッチゴヨ",
+        "parts": [
+          "찍",
+          "어요"
+        ],
+        "wrong": [
+          "찍아요"
+        ],
+        "noteJa": "最後の母音が ㅣ なので 어요"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章。写真を「撮る」。사진을 찍어요・사진 찍어요。「撮ってあげる」は 찍어 줄게（タメ口。〜아/어 주다＋(으)ㄹ게）、「撮ってください」は 찍어 주세요／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "vocab_403",
+    "korean": "사투리",
+    "pronunciation": "サトゥリ",
+    "japanese": "方言・なまり",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "부산 사투리는 정말 재미있어요.",
+    "examplePronunciation": "プサン サトゥリヌン ジョンマル ジェミイッソヨ",
+    "exampleJapanese": "釜山の方言は、本当に面白いです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章。その地方の言葉。부산 사투리（釜山の方言）・경상도 사투리（慶尚道の方言）。標準の言葉（ソウルの言葉がもと）は 표준어。教材の韓国語は 표준어 で、釜山の言葉はおばあさんの短い台詞とコラムで紹介する／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "vocab_404",
+    "korean": "안녕히 주무세요",
+    "pronunciation": "アンニョンヒ ジュムセヨ",
+    "japanese": "おやすみなさい（目上の人に）",
+    "partOfSpeech": "greeting",
+    "genre": "greeting",
+    "level": 1,
+    "example": "할머니, 안녕히 주무세요.",
+    "examplePronunciation": "ハルモニ アンニョンヒ ジュムセヨ",
+    "exampleJapanese": "おばあさん、おやすみなさい。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章。안녕히（安らかに）＋주무세요（お休みください）。寝る前に、目上の人に言う。友だちには 잘 자（おやすみ）。朝のあいさつは 안녕히 주무셨어요?（よくお休みになれましたか）。안녕히 は［안녕이］に近く聞こえる／確認：ChatGPT（2026-12-27）"
+  }
+]

@@ -546,5 +546,19 @@
     "exampleJapanese": "スーツケースが大きいです。",
     "reviewed": true,
     "notes": "教材側で作成（2026-12-23）。第15章の家具の名前（furniture_045 スーツケース）。英語の carrier から。韓国では、車輪の付いた旅行かばん（スーツケース）を、ふつう 캐리어 と言う。여행 가방（旅行かばん）とも言う／確認：ChatGPT（2026-12-23）"
+  },
+  {
+    "id": "vocab_405",
+    "korean": "방석",
+    "pronunciation": "パンソク",
+    "japanese": "座布団",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "방석에 앉으세요.",
+    "examplePronunciation": "パンソゲ アンジュセヨ",
+    "exampleJapanese": "座布団にお座りください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章（家具の名前）。漢字語で「方席」。床に座るときに敷く、四角い座布団。韓国の家では、床に座って食事をしたり、話したりすることも多い。앉으세요 は 앉다（座る）の尊敬の形（grammar_032）／確認：ChatGPT（2026-12-27）"
   }
 ]

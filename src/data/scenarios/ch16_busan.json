@@ -1,0 +1,2084 @@
+[
+  {
+    "id": "grandma_house_001",
+    "chapter": 16,
+    "location": "grandma_house",
+    "character": "grandmother",
+    "turns": [
+      {
+        "task": "おばあさんに、「はじめまして」とあいさつしよう",
+        "lines": [
+          {
+            "speaker": "grandmother",
+            "korean": "아이고, 왔나! 니가 하나 친구가?",
+            "pronunciation": "アイゴ ワンナ ニガ ハナ チングガ",
+            "japanese": "あらまあ、来たのかい！あんたが、ハナの友だちかい？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "아이고",
+                "pronunciation": "アイゴ",
+                "japanese": "あらまあ・おやおや",
+                "noteJa": "驚いたり、喜んだり、困ったりしたときの声。年配の人がよく言う"
+              },
+              {
+                "text": "왔나",
+                "pronunciation": "ワンナ",
+                "japanese": "来たのかい",
+                "noteJa": "釜山の言葉。ソウルの言葉では 왔니?（来たの？）。「はい・いいえ」で答える問いの終わりが 나 になる"
+              },
+              {
+                "text": "니가",
+                "pronunciation": "ニガ",
+                "japanese": "あんたが",
+                "noteJa": "釜山の言葉。ソウルの言葉では 네가（君が）"
+              },
+              {
+                "text": "하나 친구가",
+                "pronunciation": "ハナ チングガ",
+                "japanese": "ハナの友だちかい",
+                "noteJa": "釜山の言葉。ソウルの言葉では 하나 친구니?。名詞の「はい・いいえ」の問いは、終わりが 가 になる"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "할머니, 처음 뵙겠습니다. 하나 친구예요.",
+            "pronunciation": "ハルモニ チョウム ベプケッスムニダ ハナ チングエヨ",
+            "japanese": "おばあさん、はじめまして。ハナの友だちです。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "그래, 반갑다! 한국말 잘하네!",
+                "pronunciation": "クレ パンガプタ ハングンマル ジャラネ",
+                "japanese": "そうかい、会えてうれしいよ！韓国語が上手だねえ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그래",
+                    "pronunciation": "クレ",
+                    "japanese": "そうかい・そうだね",
+                    "noteJa": "年上の人が、年下の人に言う あいづち"
+                  },
+                  {
+                    "text": "반갑다",
+                    "pronunciation": "パンガプタ",
+                    "japanese": "（会えて）うれしい",
+                    "noteJa": "만나서 반갑습니다（vocab_042）の 반갑다。年上の人が年下の人に言う形"
+                  },
+                  {
+                    "text": "한국말",
+                    "pronunciation": "ハングンマル",
+                    "japanese": "韓国語",
+                    "noteJa": "한국어（vocab_047）と同じ。話し言葉でよく言う。［한궁말］"
+                  },
+                  {
+                    "text": "잘하네",
+                    "pronunciation": "チャラネ",
+                    "japanese": "上手だねえ",
+                    "noteJa": "잘하다（上手だ）＋네（今気づいて感心する。このあと覚える）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "처음 뵙겠습니다. 하나 할머니예요.",
+            "pronunciation": "チョウム ベプケッスムニダ ハナ ハルモニエヨ",
+            "japanese": "はじめまして。ハナのおばあさんです。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "하하, 하나 할머니는 나야!",
+                "pronunciation": "ハハ ハナ ハルモニヌン ナヤ",
+                "japanese": "ははは、ハナのおばあさんは、あたしだよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하나 할머니는",
+                    "vocab": "vocab_366",
+                    "noteJa": "하나（ハナ）＋할머니（おばあさん）＋는"
+                  },
+                  {
+                    "text": "나야",
+                    "pronunciation": "ナヤ",
+                    "japanese": "あたしだよ",
+                    "noteJa": "나（わたし）＋야（〜だよ。이에요 のタメ口）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "안녕! 만나서 반가워!",
+            "pronunciation": "アンニョン マンナソ バンガウォ",
+            "japanese": "やあ！会えてうれしい！（タメ口）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 할머니한테는 반말 안 돼!",
+                "pronunciation": "ハハ ハルモニハンテヌン バンマル アン ドェ",
+                "japanese": "ははは、おばあちゃんにはタメ口はだめだよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "할머니한테는",
+                    "vocab": "vocab_366",
+                    "noteJa": "할머니＋한테는（〜には）"
+                  },
+                  {
+                    "text": "반말",
+                    "vocab": "vocab_128"
+                  },
+                  {
+                    "text": "안 돼",
+                    "pronunciation": "アン ドェ",
+                    "japanese": "だめ",
+                    "noteJa": "안（〜ない）＋돼（いい。되다）。第15章の station_006 でも言われた"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "おばあさん、はじめまして",
+          "answers": [
+            "할머니, 처음 뵙겠습니다.",
+            "처음 뵙겠습니다.",
+            "할머니, 처음 뵙겠습니다. 하나 친구예요.",
+            "처음 뵙겠습니다. 하나 친구예요."
+          ]
+        }
+      },
+      {
+        "task": "おみやげの果物を、ていねいに渡そう",
+        "lines": [
+          {
+            "speaker": "grandmother",
+            "korean": "아이고, 이건 뭐꼬?",
+            "pronunciation": "アイゴ イゴン ムォッコ",
+            "japanese": "あらまあ、これは何だい？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "아이고",
+                "pronunciation": "アイゴ",
+                "japanese": "あらまあ・おやおや",
+                "noteJa": "驚いたり、喜んだり、困ったりしたときの声。年配の人がよく言う"
+              },
+              {
+                "text": "이건",
+                "vocab": "vocab_019",
+                "noteJa": "이거（これ）＋는 が縮んだ形"
+              },
+              {
+                "text": "뭐꼬",
+                "pronunciation": "ムォッコ",
+                "japanese": "何だい",
+                "noteJa": "釜山の言葉。ソウルの言葉では 뭐니?（何？）。「何・どこ」などをたずねる問いは、終わりが 고（꼬）になる"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "과일이에요. 할머니, 이거 받으세요.",
+            "pronunciation": "クァイリエヨ ハルモニ イゴ バドゥセヨ",
+            "japanese": "果物です。おばあさん、これをお受け取りください。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "아이고, 고맙다! 잘 먹을게.",
+                "pronunciation": "アイゴ コマプタ チャル モグルッケ",
+                "japanese": "あらまあ、ありがとうね！ありがたくいただくよ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "아이고",
+                    "pronunciation": "アイゴ",
+                    "japanese": "あらまあ・おやおや",
+                    "noteJa": "驚いたり、喜んだり、困ったりしたときの声。年配の人がよく言う"
+                  },
+                  {
+                    "text": "고맙다",
+                    "pronunciation": "コマプタ",
+                    "japanese": "ありがとう",
+                    "noteJa": "고맙습니다（vocab_003）の 고맙다。年上の人が年下の人に言う形"
+                  },
+                  {
+                    "text": "잘 먹을게",
+                    "pronunciation": "チャル モグルッケ",
+                    "japanese": "ありがたくいただくよ",
+                    "noteJa": "잘（よく）＋먹을게（食べるね。〜(으)ㄹ게 のタメ口）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "과일이에요. 할머니, 이거 먹어요.",
+            "pronunciation": "クァイリエヨ ハルモニ イゴ モゴヨ",
+            "japanese": "（果物です。おばあさん、これを召し上がってください、のつもり）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "응? 니가 먹나?",
+                "pronunciation": "ウン ニガ モンナ",
+                "japanese": "ん？あんたが食べるのかい？",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "니가",
+                    "pronunciation": "ニガ",
+                    "japanese": "あんたが",
+                    "noteJa": "釜山の言葉。ソウルの言葉では 네가（君が）"
+                  },
+                  {
+                    "text": "먹나",
+                    "pronunciation": "モンナ",
+                    "japanese": "食べるのかい",
+                    "noteJa": "釜山の言葉。ソウルの言葉では 먹니?（食べるの？）。［멍나］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "과일이에요. 할머니, 이거 받아.",
+            "pronunciation": "クァイリエヨ ハルモニ イゴ バダ",
+            "japanese": "果物だよ。おばあちゃん、これ受け取って。（タメ口）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 할머니한테는 반말 안 돼!",
+                "pronunciation": "ハハ ハルモニハンテヌン バンマル アン ドェ",
+                "japanese": "ははは、おばあちゃんにはタメ口はだめだよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "할머니한테는",
+                    "vocab": "vocab_366",
+                    "noteJa": "할머니＋한테는（〜には）"
+                  },
+                  {
+                    "text": "반말",
+                    "vocab": "vocab_128"
+                  },
+                  {
+                    "text": "안 돼",
+                    "pronunciation": "アン ドェ",
+                    "japanese": "だめ",
+                    "noteJa": "안（〜ない）＋돼（いい。되다）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "おばあさん、これをお受け取りください",
+          "answers": [
+            "할머니, 이거 받으세요.",
+            "이거 받으세요.",
+            "과일이에요. 할머니, 이거 받으세요.",
+            "과일이에요. 이거 받으세요.",
+            "할머니, 받으세요."
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "speaker": "grandmother",
+            "korean": "춥제? 어서 들어온나!",
+            "pronunciation": "チュプチェ オソ ドゥロンナ",
+            "japanese": "寒いだろう？さあ、お入り！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "춥제",
+                "pronunciation": "チュプチェ",
+                "japanese": "寒いだろう",
+                "noteJa": "釜山の言葉。ソウルの言葉では 춥지?（寒いでしょう？）"
+              },
+              {
+                "text": "어서",
+                "pronunciation": "オソ",
+                "japanese": "さあ・早く",
+                "noteJa": "어서 오세요（vocab_010）の 어서"
+              },
+              {
+                "text": "들어온나",
+                "pronunciation": "トゥロンナ",
+                "japanese": "お入り",
+                "noteJa": "釜山の言葉。ソウルの言葉では 들어와라（入りなさい）"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章（event_073）。おばあさんの家に着いて、初めてのあいさつ。おばあさんは釜山の言葉（왔나・니가・하나 친구가・뭐꼬・춥제・들어온나）。往復1：할머니, 처음 뵙겠습니다. 하나 친구예요.（하나 할머니예요 を選ぶと笑われる。タメ口はハナが止める）。往復2：おみやげの果物（第15章）を 이거 받으세요 で渡す（받으세요 は授業の前なので注釈で。먹어요 を選ぶと「あんたが食べるのかい？」）。最後は台詞だけ／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "grandma_house_002",
+    "chapter": 16,
+    "location": "grandma_house",
+    "character": "grandmother",
+    "turns": [
+      {
+        "task": "セベ（新年のおじぎ）をしたら、新年のあいさつをしよう",
+        "lines": [
+          {
+            "speaker": "grandmother",
+            "korean": "아이고, 절도 참 잘하네!",
+            "pronunciation": "アイゴ チョルド チャム ジャラネ",
+            "japanese": "あらまあ、おじぎも、とても上手だねえ！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "아이고",
+                "pronunciation": "アイゴ",
+                "japanese": "あらまあ・おやおや",
+                "noteJa": "驚いたり、喜んだり、困ったりしたときの声。年配の人がよく言う"
+              },
+              {
+                "text": "절도",
+                "vocab": "vocab_390",
+                "noteJa": "절（おじぎ）＋도（〜も）"
+              },
+              {
+                "text": "참",
+                "pronunciation": "チャム",
+                "japanese": "とても・本当に"
+              },
+              {
+                "text": "잘하네",
+                "pronunciation": "チャラネ",
+                "japanese": "上手だねえ",
+                "noteJa": "잘하다（上手だ）＋네（grammar_033 のタメ口）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "할머니, 새해 복 많이 받으세요! 건강하세요!",
+            "pronunciation": "ハルモニ セヘ ボン マニ バドゥセヨ コンガンハセヨ",
+            "japanese": "おばあさん、新年おめでとうございます！お元気で！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "그래, 니도 복 많이 받아라.",
+                "pronunciation": "クレ ニド ボン マニ バダラ",
+                "japanese": "ああ、あんたも、福をたくさん受け取りなさい。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그래",
+                    "pronunciation": "クレ",
+                    "japanese": "ああ・そうだね",
+                    "noteJa": "年上の人が、年下の人に言う あいづち"
+                  },
+                  {
+                    "text": "니도",
+                    "pronunciation": "ニド",
+                    "japanese": "あんたも",
+                    "noteJa": "釜山の言葉。ソウルの言葉では 너도（君も）"
+                  },
+                  {
+                    "text": "복 많이 받아라",
+                    "pronunciation": "ポン マニ バダラ",
+                    "japanese": "福をたくさん受け取りなさい",
+                    "noteJa": "새해 복 많이 받으세요（vocab_360）を、年上の人が年下の人に言う形。［봉마니］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "할머니, 생일 축하해요!",
+            "pronunciation": "ハルモニ センイル チュカヘヨ",
+            "japanese": "おばあさん、お誕生日おめでとうございます！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "하하, 오늘은 설날이다!",
+                "pronunciation": "ハハ オヌルン ソルラリダ",
+                "japanese": "ははは、今日はお正月だよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "오늘은",
+                    "vocab": "vocab_045",
+                    "noteJa": "오늘＋은"
+                  },
+                  {
+                    "text": "설날이다",
+                    "vocab": "vocab_363",
+                    "noteJa": "설날＋이다（〜だ）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "새해 복 많이 받아!",
+            "pronunciation": "セヘ ボン マニ バダ",
+            "japanese": "新年おめでとう！（タメ口）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 할머니한테는 '받으세요'!",
+                "pronunciation": "ハハ ハルモニハンテヌン バドゥセヨ",
+                "japanese": "ははは、おばあちゃんには「パドゥセヨ」！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "할머니한테는",
+                    "vocab": "vocab_366",
+                    "noteJa": "할머니＋한테는（〜には）"
+                  },
+                  {
+                    "text": "받으세요",
+                    "vocab": "vocab_357",
+                    "noteJa": "받다（受け取る）＋으세요（grammar_032）。받아 はタメ口"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "おばあさん、新年おめでとうございます",
+          "answers": [
+            "할머니, 새해 복 많이 받으세요!",
+            "새해 복 많이 받으세요!",
+            "할머니, 새해 복 많이 받으세요! 건강하세요!",
+            "새해 복 많이 받으세요. 건강하세요."
+          ]
+        }
+      },
+      {
+        "task": "お年玉をもらったら、お礼を言おう",
+        "lines": [
+          {
+            "speaker": "grandmother",
+            "korean": "자, 세뱃돈이다.",
+            "pronunciation": "チャ セベットニダ",
+            "japanese": "さあ、お年玉だよ。",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "자",
+                "pronunciation": "チャ",
+                "japanese": "さあ",
+                "noteJa": "何かを渡したり、始めたりするときの声"
+              },
+              {
+                "text": "세뱃돈이다",
+                "vocab": "vocab_391",
+                "noteJa": "세뱃돈＋이다（〜だ）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "와, 감사합니다, 할머니!",
+            "pronunciation": "ワ カムサハムニダ ハルモニ",
+            "japanese": "わあ、ありがとうございます、おばあさん！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "그래그래.",
+                "pronunciation": "クレグレ",
+                "japanese": "うんうん。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그래그래",
+                    "pronunciation": "クレグレ",
+                    "japanese": "うんうん",
+                    "noteJa": "그래 を2回。やさしくうなずく"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "와, 잘 먹겠습니다, 할머니!",
+            "pronunciation": "ワ チャル モッケッスムニダ ハルモニ",
+            "japanese": "わあ、いただきます、おばあさん！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "하하, 돈은 못 먹는다!",
+                "pronunciation": "ハハ トヌン モン モンヌンダ",
+                "japanese": "ははは、お金は食べられないよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "돈은",
+                    "pronunciation": "トヌン",
+                    "japanese": "お金は",
+                    "noteJa": "돈（お金）＋은"
+                  },
+                  {
+                    "text": "못 먹는다",
+                    "pronunciation": "モン モンヌンダ",
+                    "japanese": "食べられない",
+                    "noteJa": "못（〜できない）＋먹는다（食べる）。［몬 멍는다］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "와, 고마워, 할머니!",
+            "pronunciation": "ワ コマウォ ハルモニ",
+            "japanese": "わあ、ありがとう、おばあちゃん！（タメ口）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 할머니한테는 '감사합니다'!",
+                "pronunciation": "ハハ ハルモニハンテヌン ガムサハムニダ",
+                "japanese": "ははは、おばあちゃんには「カムサハムニダ」！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "할머니한테는",
+                    "vocab": "vocab_366",
+                    "noteJa": "할머니＋한테는（〜には）"
+                  },
+                  {
+                    "text": "감사합니다",
+                    "vocab": "vocab_002",
+                    "noteJa": "고마워 はタメ口"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "ありがとうございます、おばあさん",
+          "answers": [
+            "감사합니다, 할머니!",
+            "할머니, 감사합니다!",
+            "와, 감사합니다, 할머니!",
+            "감사합니다!",
+            "고맙습니다, 할머니!",
+            "할머니, 고맙습니다!"
+          ]
+        }
+      },
+      {
+        "task": "おばあさんにも、「どうぞ召し上がってください」と言おう",
+        "lines": [
+          {
+            "speaker": "grandmother",
+            "korean": "자, 떡국 먹자. 떡국을 먹으면 한 살 더 먹는 기라.",
+            "pronunciation": "チャ ットックク モクチャ ットックグル モグミョン ハン サル ド モンヌン ギラ",
+            "japanese": "さあ、トッククを食べよう。トッククを食べると、年を1つとるんだよ。",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "자",
+                "pronunciation": "チャ",
+                "japanese": "さあ"
+              },
+              {
+                "text": "떡국",
+                "vocab": "vocab_392"
+              },
+              {
+                "text": "먹자",
+                "pronunciation": "モクチャ",
+                "japanese": "食べよう",
+                "noteJa": "먹다＋자（〜しよう）"
+              },
+              {
+                "text": "먹으면",
+                "pronunciation": "モグミョン",
+                "japanese": "食べると",
+                "noteJa": "먹다＋으면（〜すると）"
+              },
+              {
+                "text": "한 살",
+                "pronunciation": "ハン サル",
+                "japanese": "1歳",
+                "noteJa": "한（1つの）＋살（〜歳）"
+              },
+              {
+                "text": "더",
+                "vocab": "vocab_294"
+              },
+              {
+                "text": "먹는 기라",
+                "pronunciation": "モンヌン ギラ",
+                "japanese": "食べるんだよ",
+                "noteJa": "釜山の言葉。ソウルの言葉では 먹는 거야（食べるんだよ）。年を「食べる」は、年を「とる」こと"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "할머니도 맛있게 드세요!",
+            "pronunciation": "ハルモニド マシッケ ドゥセヨ",
+            "japanese": "おばあさんも、どうぞ召し上がってください！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "오냐, 같이 먹자.",
+                "pronunciation": "オニャ カチ モクチャ",
+                "japanese": "ああ、一緒に食べよう。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "오냐",
+                    "pronunciation": "オニャ",
+                    "japanese": "ああ・よしよし",
+                    "noteJa": "年上の人が、年下の人に「うん」と答える言葉"
+                  },
+                  {
+                    "text": "같이",
+                    "vocab": "vocab_112"
+                  },
+                  {
+                    "text": "먹자",
+                    "pronunciation": "モクチャ",
+                    "japanese": "食べよう",
+                    "noteJa": "먹다＋자（〜しよう）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "할머니도 맛있게 먹으세요!",
+            "pronunciation": "ハルモニド マシッケ モグセヨ",
+            "japanese": "（おばあさんも、どうぞ召し上がってください、のつもり）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 할머니한테는 '드세요'!",
+                "pronunciation": "ハハ ハルモニハンテヌン ドゥセヨ",
+                "japanese": "ははは、おばあちゃんには「トゥセヨ」！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "할머니한테는",
+                    "vocab": "vocab_366",
+                    "noteJa": "할머니＋한테는（〜には）"
+                  },
+                  {
+                    "text": "드세요",
+                    "vocab": "vocab_233",
+                    "noteJa": "먹다（食べる）の尊敬の形は、먹으세요 ではなく、特別な言葉の 드시다（grammar_032）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "저도 맛있게 드세요!",
+            "pronunciation": "チョド マシッケ ドゥセヨ",
+            "japanese": "（私も、どうぞ召し上がってください？）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 너는 '잘 먹겠습니다'!",
+                "pronunciation": "ハハ ノヌン ジャル モッケッスムニダ",
+                "japanese": "ははは、あなたは「いただきます」！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "너는",
+                    "pronunciation": "ノヌン",
+                    "japanese": "あなたは",
+                    "noteJa": "너（君・あなた。タメ口）＋는"
+                  },
+                  {
+                    "text": "잘 먹겠습니다",
+                    "vocab": "vocab_394",
+                    "noteJa": "自分のすることには 드세요 を使わない。自分は 잘 먹겠습니다（いただきます）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "おばあさんも、どうぞ召し上がってください",
+          "answers": [
+            "할머니도 맛있게 드세요!",
+            "할머니도 맛있게 드세요.",
+            "맛있게 드세요.",
+            "할머니, 맛있게 드세요."
+          ]
+        }
+      },
+      {
+        "task": "トッククのおいしさに、感心して言おう",
+        "lines": [
+          {
+            "speaker": "grandmother",
+            "korean": "어떻노? 맛있나?",
+            "pronunciation": "オットノ マシンナ",
+            "japanese": "どうだい？おいしいかい？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "어떻노",
+                "pronunciation": "オットノ",
+                "japanese": "どうだい",
+                "noteJa": "釜山の言葉。ソウルの言葉では 어때?（どう？）。「どう・何」などをたずねる問いは、終わりが 노 になる"
+              },
+              {
+                "text": "맛있나",
+                "pronunciation": "マシンナ",
+                "japanese": "おいしいかい",
+                "noteJa": "釜山の言葉。ソウルの言葉では 맛있니?（おいしい？）。「はい・いいえ」で答える問いは 나。［마신나］"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "네! 떡국이 정말 맛있네요!",
+            "pronunciation": "ネ ットックギ ジョンマル マシンネヨ",
+            "japanese": "はい！トッククが、本当においしいですね！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "그래, 마이 무라!",
+                "pronunciation": "クレ マイ ムラ",
+                "japanese": "そうかい、たくさんお食べ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그래",
+                    "pronunciation": "クレ",
+                    "japanese": "そうかい"
+                  },
+                  {
+                    "text": "마이 무라",
+                    "pronunciation": "マイ ムラ",
+                    "japanese": "たくさんお食べ",
+                    "noteJa": "釜山の言葉。ソウルの言葉では 많이 먹어라（たくさん食べなさい）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네! 떡국이 정말 맛있으네요!",
+            "pronunciation": "ネ ットックギ ジョンマル マシッスネヨ",
+            "japanese": "（はい！トッククが、本当においしいですね、のつもり）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, '맛있네요'! 마신네요!",
+                "pronunciation": "ハハ マシンネヨ マシンネヨ",
+                "japanese": "ははは、「マシンネヨ」！マシンネヨ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "맛있네요",
+                    "vocab": "vocab_063",
+                    "noteJa": "맛있다＋네요（grammar_033）。네요 の前に 으 は入らない。［마신네요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네! 떡국이 정말 맛있어요?",
+            "pronunciation": "ネ ットックギ ジョンマル マシッソヨ",
+            "japanese": "はい！トッククは、本当においしいですか？",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "하하, 내가 묻는 기다!",
+                "pronunciation": "ハハ ネガ ムンヌン ギダ",
+                "japanese": "ははは、あたしが聞いてるんだよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "내가",
+                    "pronunciation": "ネガ",
+                    "japanese": "あたしが",
+                    "noteJa": "나（わたし）＋가 で 내가"
+                  },
+                  {
+                    "text": "묻는 기다",
+                    "pronunciation": "ムンヌン ギダ",
+                    "japanese": "聞いてるんだよ",
+                    "noteJa": "釜山の言葉。ソウルの言葉では 묻는 거야（たずねているんだよ）。［문는］"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "トッククが本当においしいですね！",
+          "answers": [
+            "떡국이 정말 맛있네요!",
+            "네! 떡국이 정말 맛있네요!",
+            "정말 맛있네요!",
+            "맛있네요!",
+            "떡국이 맛있네요!",
+            "네, 정말 맛있네요!"
+          ]
+        }
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章（event_075）。설날 の朝。往復1：세배 のあと 할머니, 새해 복 많이 받으세요! 건강하세요!。往復2：세뱃돈 に 감사합니다（잘 먹겠습니다 は「お金は食べられない」、고마워 はタメ口）。往復3：떡국 を食べる前に 할머니도 맛있게 드세요（먹으세요・저도 드세요 はハナが直す）。往復4：어떻노? 맛있나? に 떡국이 정말 맛있네요!（-네요。맛있으네요 は×）。おばあさんの 마이 무라（많이 먹어라）／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "fish_market_001",
+    "chapter": 16,
+    "location": "fish_market",
+    "character": "grandmother",
+    "turns": [
+      {
+        "task": "魚の値段を聞いて、「安いですね！」と感心しよう",
+        "lines": [
+          {
+            "speaker": "fish_vendor",
+            "korean": "어서 오이소! 이 생선 한 마리에 오천 원이에요.",
+            "pronunciation": "オソ オイソ イ センソン ハン マリエ オチョ ヌォニエヨ",
+            "japanese": "いらっしゃい！この魚、1匹5000ウォンですよ。",
+            "glosses": [
+              {
+                "text": "어서 오이소",
+                "pronunciation": "オソ オイソ",
+                "japanese": "いらっしゃい",
+                "noteJa": "釜山の言葉。ソウルの言葉では 어서 오세요（vocab_010）。市場の人がよく言う"
+              },
+              {
+                "text": "생선",
+                "vocab": "vocab_396"
+              },
+              {
+                "text": "한 마리에",
+                "pronunciation": "ハン マリエ",
+                "japanese": "1匹で",
+                "noteJa": "한（1つの）＋마리（〜匹）＋에（〜で）"
+              },
+              {
+                "text": "오천 원이에요",
+                "vocab": "vocab_092",
+                "noteJa": "오천（5000）＋원（ウォン）＋이에요。［오처 눠니에요］"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "와, 정말 싸네요!",
+            "pronunciation": "ワ チョンマル ッサネヨ",
+            "japanese": "わあ、本当に安いですね！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "fish_vendor",
+                "korean": "그렇지예? 오늘 아침에 들어온 거예요!",
+                "pronunciation": "クロチイェ オヌル アチメ ドゥロオン ゴエヨ",
+                "japanese": "そうでしょう？今朝入った魚ですよ！",
+                "glosses": [
+                  {
+                    "text": "그렇지예",
+                    "pronunciation": "クロチエ",
+                    "japanese": "でしょう",
+                    "noteJa": "釜山の言葉。ソウルの言葉では 그렇지요?（そうでしょう？）。ていねいに言うとき、終わりに 예 を付ける"
+                  },
+                  {
+                    "text": "오늘 아침에",
+                    "vocab": "vocab_330",
+                    "noteJa": "오늘（今日）＋아침（朝）＋에"
+                  },
+                  {
+                    "text": "들어온 거예요",
+                    "pronunciation": "トゥロオン ゴエヨ",
+                    "japanese": "入ってきたものです",
+                    "noteJa": "들어오다（入ってくる）＋ㄴ 거예요（〜したものです）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "와, 정말 비싸네요!",
+            "pronunciation": "ワ チョンマル ビッサネヨ",
+            "japanese": "わあ、本当に高いですね！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "fish_vendor",
+                "korean": "아이고, 하나도 안 비싸요! 싸요, 싸!",
+                "pronunciation": "アイゴ ハナド アン ビッサヨ ッサヨ ッサ",
+                "japanese": "あらまあ、ちっとも高くないですよ！安いです、安い！",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "아이고",
+                    "pronunciation": "アイゴ",
+                    "japanese": "あらまあ・おやおや",
+                    "noteJa": "驚いたり、喜んだり、困ったりしたときの声。年配の人がよく言う"
+                  },
+                  {
+                    "text": "하나도",
+                    "pronunciation": "ハナド",
+                    "japanese": "ちっとも",
+                    "noteJa": "하나（1つ）＋도。안 と一緒に「ちっとも〜ない」"
+                  },
+                  {
+                    "text": "안 비싸요",
+                    "vocab": "vocab_107",
+                    "noteJa": "안（〜ない）＋비싸요（高いです）"
+                  },
+                  {
+                    "text": "싸요",
+                    "vocab": "vocab_095"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "와, 정말 싸요네요!",
+            "pronunciation": "ワ チョンマル ッサヨネヨ",
+            "japanese": "（わあ、本当に安いですね、のつもり）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "하하, '싸네요'!",
+                "pronunciation": "ハハ ッサネヨ",
+                "japanese": "ははは、「ッサネヨ」！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "싸네요",
+                    "vocab": "vocab_095",
+                    "noteJa": "싸다＋네요（grammar_033）。네요 は 싸요 ではなく、語幹の 싸 に付ける"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "わあ、本当に安いですね！",
+          "answers": [
+            "와, 정말 싸네요!",
+            "정말 싸네요!",
+            "싸네요!",
+            "와, 싸네요!",
+            "정말 싸네요."
+          ]
+        }
+      },
+      {
+        "task": "魚を見て、「新鮮ですね！」と感心しよう",
+        "lines": [
+          {
+            "speaker": "grandmother",
+            "korean": "이 생선 좀 봐라!",
+            "pronunciation": "イ センソン ジョム ブァラ",
+            "japanese": "この魚、ちょっとごらん！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "생선",
+                "vocab": "vocab_396"
+              },
+              {
+                "text": "좀",
+                "pronunciation": "チョム",
+                "japanese": "ちょっと"
+              },
+              {
+                "text": "봐라",
+                "pronunciation": "プァラ",
+                "japanese": "見てごらん",
+                "noteJa": "보다（見る）の、年上の人が年下の人に言う「〜しなさい」の形"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "와, 정말 신선하네요!",
+            "pronunciation": "ワ チョンマル シンソナネヨ",
+            "japanese": "わあ、本当に新鮮ですね！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "하모! 부산 생선이 최고다!",
+                "pronunciation": "ハモ プサン センソニ チェゴダ",
+                "japanese": "もちろんさ！釜山の魚が、いちばんだよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하모",
+                    "pronunciation": "ハモ",
+                    "japanese": "もちろん",
+                    "noteJa": "釜山の言葉。ソウルの言葉では 그럼（もちろん）"
+                  },
+                  {
+                    "text": "부산",
+                    "pronunciation": "プサン",
+                    "japanese": "釜山"
+                  },
+                  {
+                    "text": "생선이",
+                    "vocab": "vocab_396",
+                    "noteJa": "생선＋이"
+                  },
+                  {
+                    "text": "최고다",
+                    "pronunciation": "チェゴダ",
+                    "japanese": "最高だ・いちばんだ",
+                    "noteJa": "최고（最高）＋다（〜だ）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "와, 정말 신선하세요!",
+            "pronunciation": "ワ チョンマル シンソナセヨ",
+            "japanese": "（わあ、本当に新鮮でいらっしゃいます？）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "하하, 생선한테는 '-세요' 안 한다!",
+                "pronunciation": "ハハ センソナンテヌン セヨ アン ハンダ",
+                "japanese": "ははは、魚には「セヨ」は付けないよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "생선한테는",
+                    "vocab": "vocab_396",
+                    "noteJa": "생선＋한테는（〜には）"
+                  },
+                  {
+                    "text": "안 한다",
+                    "pronunciation": "アン ハンダ",
+                    "japanese": "しない・言わない",
+                    "noteJa": "안（〜ない）＋한다（する）。尊敬の形は、目上の「人」のことにだけ使う"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "와, 정말 신선해네요!",
+            "pronunciation": "ワ チョンマル シンソネネヨ",
+            "japanese": "（わあ、本当に新鮮ですね、のつもり）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "하하, '신선하네요'!",
+                "pronunciation": "ハハ シンソナネヨ",
+                "japanese": "ははは、「シンソナネヨ」！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "신선하네요",
+                    "vocab": "vocab_398",
+                    "noteJa": "신선하다＋네요（grammar_033）。네요 は、語幹の 신선하 に付ける"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "わあ、本当に新鮮ですね！",
+          "answers": [
+            "와, 정말 신선하네요!",
+            "정말 신선하네요!",
+            "신선하네요!",
+            "와, 신선하네요!",
+            "생선이 정말 신선하네요!"
+          ]
+        }
+      },
+      {
+        "task": "おばあさんも刺身が好きか、たずねよう",
+        "lines": [
+          {
+            "speaker": "grandmother",
+            "korean": "니 회 좋아하나?",
+            "pronunciation": "ニ フェ ジョアハナ",
+            "japanese": "あんた、刺身は好きかい？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "니",
+                "pronunciation": "ニ",
+                "japanese": "あんた",
+                "noteJa": "釜山の言葉。ソウルの言葉では 너（君）"
+              },
+              {
+                "text": "회",
+                "vocab": "vocab_397"
+              },
+              {
+                "text": "좋아하나",
+                "pronunciation": "チョアハナ",
+                "japanese": "好きかい",
+                "noteJa": "釜山の言葉。ソウルの言葉では 좋아하니?（好き？）。「はい・いいえ」で答える問いは 나"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "네, 좋아해요! 할머니도 회 좋아하세요?",
+            "pronunciation": "ネ チョアヘヨ ハルモニド フェ ジョアハセヨ",
+            "japanese": "はい、好きです！おばあさんも、刺身がお好きですか？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "하모! 부산 사람은 다 좋아한다.",
+                "pronunciation": "ハモ プサン サラムン ダ ジョアハンダ",
+                "japanese": "もちろんさ！釜山の人は、みんな好きだよ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하모",
+                    "pronunciation": "ハモ",
+                    "japanese": "もちろん",
+                    "noteJa": "釜山の言葉。ソウルの言葉では 그럼（もちろん）"
+                  },
+                  {
+                    "text": "부산",
+                    "pronunciation": "プサン",
+                    "japanese": "釜山"
+                  },
+                  {
+                    "text": "사람은",
+                    "vocab": "vocab_033",
+                    "noteJa": "사람＋은"
+                  },
+                  {
+                    "text": "다",
+                    "pronunciation": "タ",
+                    "japanese": "みんな・全部"
+                  },
+                  {
+                    "text": "좋아한다",
+                    "vocab": "vocab_181",
+                    "noteJa": "좋아하다（好きだ）の、ふつうの「〜だ」の形"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네, 좋아하세요! 할머니도 회 좋아해요?",
+            "pronunciation": "ネ チョアハセヨ ハルモニド フェ ジョアヘヨ",
+            "japanese": "（はい、お好きです？おばあさんも、刺身が好きですか？）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "하하, 거꾸로다!",
+                "pronunciation": "ハハ コックロダ",
+                "japanese": "ははは、逆だよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "거꾸로다",
+                    "pronunciation": "コックロダ",
+                    "japanese": "逆だ",
+                    "noteJa": "거꾸로（逆に・さかさまに）＋다。自分には 좋아해요、おばあさんには 좋아하세요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "아니요, 회는 싫어해요.",
+            "pronunciation": "アニヨ フェヌン シロヘヨ",
+            "japanese": "いいえ、刺身はきらいです。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "그래? 그럼 할머니가 맛있는 거 해 줄게.",
+                "pronunciation": "クレ クロム ハルモニガ マシンヌン ゴ ヘ ジュルッケ",
+                "japanese": "そうかい？じゃあ、おばあちゃんが、おいしいものを作ってあげるよ。",
+                "glosses": [
+                  {
+                    "text": "그래",
+                    "pronunciation": "クレ",
+                    "japanese": "そうかい"
+                  },
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "할머니가",
+                    "vocab": "vocab_366",
+                    "noteJa": "할머니＋가。自分のことを「おばあちゃん」と言っている"
+                  },
+                  {
+                    "text": "맛있는 거",
+                    "vocab": "vocab_063",
+                    "noteJa": "맛있다＋는 거（〜もの）。［마신는 거］"
+                  },
+                  {
+                    "text": "해 줄게",
+                    "pronunciation": "ヘ ジュルッケ",
+                    "japanese": "作ってあげるよ",
+                    "noteJa": "해（する・作る）＋줄게（あげるね）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "おばあさんも、刺身がお好きですか？",
+          "answers": [
+            "할머니도 회 좋아하세요?",
+            "할머니는 회 좋아하세요?",
+            "할머니도 회를 좋아하세요?",
+            "할머니는 회를 좋아하세요?",
+            "네, 좋아해요! 할머니도 회 좋아하세요?"
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "speaker": "fish_vendor",
+            "korean": "자, 회 떠 드릴게요! 맛있게 드이소!",
+            "pronunciation": "チャ フェ ット ドゥリルッケヨ マシッケ ドゥイソ",
+            "japanese": "さあ、刺身にしてさしあげますね！どうぞ召し上がってください！",
+            "glosses": [
+              {
+                "text": "자",
+                "pronunciation": "チャ",
+                "japanese": "さあ"
+              },
+              {
+                "text": "회",
+                "vocab": "vocab_397"
+              },
+              {
+                "text": "떠 드릴게요",
+                "pronunciation": "ット ドゥリルッケヨ",
+                "japanese": "（刺身に）おろしますね",
+                "noteJa": "뜨다（〔刺身に〕おろす）＋드릴게요（〜してさしあげますね）。刺身にすることを 회를 뜨다 と言う"
+              },
+              {
+                "text": "맛있게",
+                "vocab": "vocab_393",
+                "noteJa": "맛있게 드세요 の 맛있게（おいしく）"
+              },
+              {
+                "text": "드이소",
+                "pronunciation": "ドゥイソ",
+                "japanese": "召し上がれ",
+                "noteJa": "釜山の言葉。ソウルの言葉では 드세요（vocab_233）"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章（event_076）。港のそばの魚市場で、おばあさんと。魚市場の人（fish_vendor。名札だけ）は 어서 오이소・그렇지예・드이소 の釜山の言葉。往復1：한 마리에 오천 원 に 와, 정말 싸네요!。往復2：생선 を見て 정말 신선하네요!（신선하세요 は「魚には -세요 を付けない」）。往復3：할머니도 회 좋아하세요?（좋아하세요 と 좋아해요 が逆なのは×）。おばあさんの 하모（그럼）／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "busan_beach_001",
+    "chapter": 16,
+    "location": "busan_beach",
+    "character": "friend",
+    "turns": [
+      {
+        "task": "海を見て、「きれいだね！」と感心しよう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "여기가 바닷가야! 어때?",
+            "pronunciation": "ヨギガ バダッカヤ オッテ",
+            "japanese": "ここが海辺だよ！どう？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "여기가",
+                "vocab": "vocab_044",
+                "noteJa": "여기＋가"
+              },
+              {
+                "text": "바닷가야",
+                "vocab": "vocab_399",
+                "noteJa": "바닷가＋야（이에요 のタメ口）"
+              },
+              {
+                "text": "어때",
+                "vocab": "vocab_204",
+                "noteJa": "어때요 のタメ口"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "와, 바다가 정말 예쁘네!",
+            "pronunciation": "ワ パダガ ジョンマル イェップネ",
+            "japanese": "わあ、海が本当にきれいだね！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "그치? 여기가 내가 제일 좋아하는 곳이야!",
+                "pronunciation": "クチ ヨギガ ネガ ジェイル ジョアハヌン ゴシヤ",
+                "japanese": "でしょ？ここが、私がいちばん好きな場所なの！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그치",
+                    "pronunciation": "クチ",
+                    "japanese": "でしょ",
+                    "noteJa": "그렇지（そうでしょ）を縮めた話し言葉"
+                  },
+                  {
+                    "text": "여기가",
+                    "vocab": "vocab_044",
+                    "noteJa": "여기＋가"
+                  },
+                  {
+                    "text": "내가",
+                    "pronunciation": "ネガ",
+                    "japanese": "私が",
+                    "noteJa": "나（わたし）＋가 で 내가"
+                  },
+                  {
+                    "text": "제일",
+                    "vocab": "vocab_295"
+                  },
+                  {
+                    "text": "좋아하는 곳이야",
+                    "vocab": "vocab_181",
+                    "noteJa": "좋아하다＋는 곳（〜する所）＋이야（이에요 のタメ口）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "와, 바다가 정말 예뻐네!",
+            "pronunciation": "ワ パダガ ジョンマル イェッポネ",
+            "japanese": "（わあ、海が本当にきれいだね、のつもり）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, '예쁘네'!",
+                "pronunciation": "ハハ イェップネ",
+                "japanese": "ははは、「イェップネ」！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "예쁘네",
+                    "vocab": "vocab_269",
+                    "noteJa": "예쁘다＋네（grammar_033 のタメ口）。네 は 예뻐 ではなく、語幹の 예쁘 に付ける"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "와, 바다가 정말 맛있네!",
+            "pronunciation": "ワ パダガ ジョンマル マシンネ",
+            "japanese": "わあ、海が本当においしいね！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 바다는 못 먹어!",
+                "pronunciation": "ハハ パダヌン モン モゴ",
+                "japanese": "ははは、海は食べられないよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "바다는",
+                    "vocab": "vocab_381",
+                    "noteJa": "바다＋는"
+                  },
+                  {
+                    "text": "못 먹어",
+                    "pronunciation": "モン モゴ",
+                    "japanese": "食べられない",
+                    "noteJa": "못（〜できない）＋먹어（食べる。タメ口）。［몬 머거］"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "わあ、海が本当にきれいだね！",
+          "answers": [
+            "와, 바다가 정말 예쁘네!",
+            "바다가 정말 예쁘네!",
+            "와, 정말 예쁘네!",
+            "정말 예쁘네!",
+            "바다가 예쁘네!"
+          ]
+        }
+      },
+      {
+        "task": "「本当に寒いね！」と答えよう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "바람이 좀 차갑지?",
+            "pronunciation": "パラミ ジョム チャガプチ",
+            "japanese": "風が、ちょっと冷たいでしょ？",
+            "glosses": [
+              {
+                "text": "바람이",
+                "vocab": "vocab_400",
+                "noteJa": "바람＋이"
+              },
+              {
+                "text": "좀",
+                "pronunciation": "チョム",
+                "japanese": "ちょっと"
+              },
+              {
+                "text": "차갑지",
+                "vocab": "vocab_287",
+                "noteJa": "차갑다（冷たい）＋지（〜でしょ）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "응, 정말 춥네! 그래도 좋아!",
+            "pronunciation": "ウン チョンマル チュムネ クレド ジョア",
+            "japanese": "うん、本当に寒いね！でも、いいね！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 그럼 사진 찍고 카페에 가자!",
+                "pronunciation": "ハハ クロム サジン ッチッコ カペエ ガジャ",
+                "japanese": "ははは、じゃあ、写真を撮ってカフェに行こう！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "사진",
+                    "vocab": "vocab_120"
+                  },
+                  {
+                    "text": "찍고",
+                    "vocab": "vocab_402",
+                    "noteJa": "찍다（撮る）＋고（〜して）。［찍꼬］"
+                  },
+                  {
+                    "text": "카페에",
+                    "pronunciation": "カペエ",
+                    "japanese": "カフェに"
+                  },
+                  {
+                    "text": "가자",
+                    "pronunciation": "カジャ",
+                    "japanese": "行こう",
+                    "noteJa": "가다＋자（〜しよう）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응, 정말 추워네! 그래도 좋아!",
+            "pronunciation": "ウン チョンマル チュウォネ クレド ジョア",
+            "japanese": "（うん、本当に寒いね！でも、いいね、のつもり）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, '춥네'! 춤네!",
+                "pronunciation": "ハハ チュムネ チュムネ",
+                "japanese": "ははは、「チュムネ」！チュムネ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "춥네",
+                    "vocab": "vocab_401",
+                    "noteJa": "춥다＋네（grammar_033 のタメ口）。네 は、語幹の 춥 にそのまま付ける。［춤네］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응, 정말 덥네! 그래도 좋아!",
+            "pronunciation": "ウン チョンマル ドムネ クレド ジョア",
+            "japanese": "うん、本当に暑いね！でも、いいね！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 더워? 지금 2월이야!",
+                "pronunciation": "ハハ トウォ チグム イウォリヤ",
+                "japanese": "ははは、暑い？今、2月だよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "더워",
+                    "pronunciation": "トウォ",
+                    "japanese": "暑い？",
+                    "noteJa": "덥다（暑い）のタメ口。추워（寒い）の反対"
+                  },
+                  {
+                    "text": "지금",
+                    "vocab": "vocab_086"
+                  },
+                  {
+                    "text": "2월이야",
+                    "pronunciation": "イウォリヤ",
+                    "japanese": "2月だよ",
+                    "noteJa": "2월（2月）＋이야"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "うん、本当に寒いね！",
+          "answers": [
+            "응, 정말 춥네!",
+            "정말 춥네!",
+            "응, 춥네!",
+            "춥네!",
+            "응, 정말 춥네! 그래도 좋아!"
+          ]
+        }
+      },
+      {
+        "task": "ハナに、写真を撮ってあげると言おう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "우리 여기서 사진 찍자!",
+            "pronunciation": "ウリ ヨギソ サジン ッチクチャ",
+            "japanese": "ここで写真を撮ろう！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "우리",
+                "vocab": "vocab_125"
+              },
+              {
+                "text": "여기서",
+                "vocab": "vocab_044",
+                "noteJa": "여기（ここ）＋서（에서 を縮めた形）"
+              },
+              {
+                "text": "사진",
+                "vocab": "vocab_120"
+              },
+              {
+                "text": "찍자",
+                "vocab": "vocab_402",
+                "noteJa": "찍다＋자（〜しよう）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "좋아! 내가 사진 찍어 줄게!",
+            "pronunciation": "チョア ネガ サジン ッチゴ ジュルッケ",
+            "japanese": "いいよ！私が写真を撮ってあげる！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "고마워! 바다랑 같이 예쁘게 찍어 줘!",
+                "pronunciation": "コマウォ パダラン ガチ イェップゲ ッチゴ ジュォ",
+                "japanese": "ありがとう！海と一緒に、きれいに撮ってね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "고마워",
+                    "vocab": "vocab_132"
+                  },
+                  {
+                    "text": "바다랑",
+                    "vocab": "vocab_381",
+                    "noteJa": "바다＋랑（〜と）"
+                  },
+                  {
+                    "text": "같이",
+                    "vocab": "vocab_112"
+                  },
+                  {
+                    "text": "예쁘게",
+                    "vocab": "vocab_269",
+                    "noteJa": "예쁘다＋게（〜く・〜に）"
+                  },
+                  {
+                    "text": "찍어 줘",
+                    "vocab": "vocab_402",
+                    "noteJa": "찍어（撮って）＋줘（くれる。주세요 のタメ口）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "좋아! 내가 사진 찍어 주세요!",
+            "pronunciation": "チョア ネガ サジン ッチゴ ジュセヨ",
+            "japanese": "（いいよ！私が写真を撮ってください？）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, '찍어 줄게'!",
+                "pronunciation": "ハハ ッチゴ ジュルッケ",
+                "japanese": "ははは、「ッチゴ ジュルッケ」！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "찍어 줄게",
+                    "vocab": "vocab_402",
+                    "noteJa": "찍어（撮って）＋줄게（あげるね）。찍어 주세요 は「撮ってください」と頼む言い方"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "좋아! 내가 사진 찍었어!",
+            "pronunciation": "チョア ネガ サジン ッチゴッソ",
+            "japanese": "いいよ！私が写真を撮ったよ！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "벌써? 하하, 다시 찍어 줘!",
+                "pronunciation": "ポルッソ ハハ タシ ッチゴ ジュォ",
+                "japanese": "もう？ははは、もう一度撮って！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "벌써",
+                    "pronunciation": "ポルッソ",
+                    "japanese": "もう・すでに"
+                  },
+                  {
+                    "text": "다시",
+                    "vocab": "vocab_217"
+                  },
+                  {
+                    "text": "찍어 줘",
+                    "vocab": "vocab_402",
+                    "noteJa": "찍어（撮って）＋줘（くれる。주세요 のタメ口）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "私が写真を撮ってあげる！",
+          "answers": [
+            "내가 사진 찍어 줄게!",
+            "내가 찍어 줄게!",
+            "사진 찍어 줄게!",
+            "좋아! 내가 사진 찍어 줄게!",
+            "내가 사진 찍어 줄게."
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "자, 하나, 둘, 셋! 김치~!",
+            "pronunciation": "チャ ハナ トゥル セッ キムチ",
+            "japanese": "じゃあ、いち、に、さん！キムチ〜！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "자",
+                "pronunciation": "チャ",
+                "japanese": "さあ・じゃあ"
+              },
+              {
+                "text": "하나",
+                "vocab": "vocab_020"
+              },
+              {
+                "text": "둘",
+                "vocab": "vocab_021"
+              },
+              {
+                "text": "셋",
+                "pronunciation": "セッ",
+                "japanese": "3つ",
+                "noteJa": "하나（1つ）・둘（2つ）・셋（3つ）"
+              },
+              {
+                "text": "김치",
+                "pronunciation": "キムチ",
+                "japanese": "キムチ",
+                "noteJa": "写真を撮るとき、口が笑った形になるように言う（日本の「はい、チーズ」）"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章（event_077）。海辺でハナと（タメ口）。往復1：바다가 정말 예쁘네!（예뻐네 は×）。往復2：바람이 좀 차갑지? に 정말 춥네!（추워네 は×。冬なので 덥네 は「今2月だよ！」）。往復3：내가 사진 찍어 줄게!。最後は写真の 하나, 둘, 셋! 김치~!／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "grandma_house_003",
+    "chapter": 16,
+    "location": "grandma_house",
+    "character": "grandmother",
+    "turns": [
+      {
+        "task": "おばあさんの明日の予定を、ていねいにたずねよう",
+        "lines": [
+          {
+            "speaker": "grandmother",
+            "korean": "내일 몇 시 기차고?",
+            "pronunciation": "ネイル ミョッ シ ギチャゴ",
+            "japanese": "明日は、何時の列車だい？",
+            "glosses": [
+              {
+                "text": "내일",
+                "vocab": "vocab_194"
+              },
+              {
+                "text": "몇 시",
+                "vocab": "vocab_203",
+                "noteJa": "몇（何）＋시（〜時）"
+              },
+              {
+                "text": "기차고",
+                "pronunciation": "キチャゴ",
+                "japanese": "列車かい",
+                "noteJa": "釜山の言葉。ソウルの言葉では 기차니?。「何・いつ」などをたずねる問いは、終わりが 고 になる"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "세 시 기차예요. 할머니는 내일 뭐 하세요?",
+            "pronunciation": "セ シ ギチャエヨ ハルモニヌン ネイル ムォ ハセヨ",
+            "japanese": "3時の列車です。おばあさんは、明日、何をなさいますか？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "나? 내일은 너희랑 같이 역에 가지!",
+                "pronunciation": "ナ ネイルン ノヒラン ガチ ヨゲ ガジ",
+                "japanese": "あたしかい？明日は、あんたたちと一緒に駅に行くよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "나",
+                    "vocab": "vocab_129"
+                  },
+                  {
+                    "text": "내일은",
+                    "vocab": "vocab_194",
+                    "noteJa": "내일＋은"
+                  },
+                  {
+                    "text": "너희랑",
+                    "pronunciation": "ノヒラン",
+                    "japanese": "あんたたちと",
+                    "noteJa": "너희（君たち）＋랑（〜と）"
+                  },
+                  {
+                    "text": "같이",
+                    "vocab": "vocab_112"
+                  },
+                  {
+                    "text": "역에",
+                    "vocab": "vocab_138",
+                    "noteJa": "역＋에"
+                  },
+                  {
+                    "text": "가지",
+                    "pronunciation": "カジ",
+                    "japanese": "行くよ",
+                    "noteJa": "가다＋지（〜するよ）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "세 시 기차예요. 할머니는 내일 뭐 해요?",
+            "pronunciation": "セ シ ギチャエヨ ハルモニヌン ネイル ムォ ヘヨ",
+            "japanese": "（3時の列車です。おばあさんは、明日、何をしますか？）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 할머니한테는 '하세요'!",
+                "pronunciation": "ハハ ハルモニハンテヌン ハセヨ",
+                "japanese": "ははは、おばあちゃんには「ハセヨ」！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "할머니한테는",
+                    "vocab": "vocab_366",
+                    "noteJa": "할머니＋한테는（〜には）"
+                  },
+                  {
+                    "text": "하세요",
+                    "pronunciation": "ハセヨ",
+                    "japanese": "なさいます",
+                    "noteJa": "하다＋세요（grammar_032）。おばあさんのすることには 해요 ではなく 하세요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "세 시 기차예요. 저는 내일 뭐 하세요?",
+            "pronunciation": "セ シ ギチャエヨ チョヌン ネイル ムォ ハセヨ",
+            "japanese": "（3時の列車です。私は明日、何をなさいますか？）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 그건 네가 알지!",
+                "pronunciation": "ハハ クゴン ネガ アルジ",
+                "japanese": "ははは、それは、あなたが知ってるでしょ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그건",
+                    "vocab": "vocab_089",
+                    "noteJa": "그거（それ）＋는 が縮んだ形"
+                  },
+                  {
+                    "text": "네가",
+                    "pronunciation": "ネガ",
+                    "japanese": "あなたが",
+                    "noteJa": "너（君）＋가 で 네가（タメ口）"
+                  },
+                  {
+                    "text": "알지",
+                    "pronunciation": "アルジ",
+                    "japanese": "知ってるでしょ",
+                    "noteJa": "알다（知る）＋지（〜でしょ）。自分のことに 하세요 は使わない"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "おばあさんは、明日、何をなさいますか？",
+          "answers": [
+            "할머니는 내일 뭐 하세요?",
+            "할머니, 내일 뭐 하세요?",
+            "내일 뭐 하세요?",
+            "할머니는 내일 뭐 하세요",
+            "세 시 기차예요. 할머니는 내일 뭐 하세요?"
+          ]
+        }
+      },
+      {
+        "task": "おばあさんに、「おやすみなさい」と言おう",
+        "lines": [
+          {
+            "speaker": "grandmother",
+            "korean": "자, 이제 자자. 피곤하제?",
+            "pronunciation": "チャ イジェ ジャジャ ピゴナジェ",
+            "japanese": "さあ、もう寝よう。疲れたろう？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "자",
+                "pronunciation": "チャ",
+                "japanese": "さあ"
+              },
+              {
+                "text": "이제",
+                "pronunciation": "イジェ",
+                "japanese": "もう・そろそろ"
+              },
+              {
+                "text": "자자",
+                "pronunciation": "チャジャ",
+                "japanese": "寝よう",
+                "noteJa": "자다（寝る）＋자（〜しよう）"
+              },
+              {
+                "text": "피곤하제",
+                "pronunciation": "ピゴナジェ",
+                "japanese": "疲れたろう",
+                "noteJa": "釜山の言葉。ソウルの言葉では 피곤하지?（疲れたでしょう？）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "네. 할머니, 안녕히 주무세요.",
+            "pronunciation": "ネ ハルモニ アンニョンヒ ジュムセヨ",
+            "japanese": "はい。おばあさん、おやすみなさい。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "오냐, 잘 자라.",
+                "pronunciation": "オニャ チャル ジャラ",
+                "japanese": "ああ、ゆっくりおやすみ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "오냐",
+                    "pronunciation": "オニャ",
+                    "japanese": "ああ・よしよし",
+                    "noteJa": "年上の人が、年下の人に「うん」と答える言葉"
+                  },
+                  {
+                    "text": "잘 자라",
+                    "pronunciation": "チャル ジャラ",
+                    "japanese": "おやすみ",
+                    "noteJa": "잘（よく）＋자라（寝なさい）。年上の人が年下の人に言う"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네. 할머니, 잘 자.",
+            "pronunciation": "ネ ハルモニ チャル ジャ",
+            "japanese": "うん。おばあちゃん、おやすみ。（タメ口）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 할머니한테는 '안녕히 주무세요'!",
+                "pronunciation": "ハハ ハルモニハンテヌン アンニョンヒ ジュムセヨ",
+                "japanese": "ははは、おばあちゃんには「アンニョンヒ チュムセヨ」！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "할머니한테는",
+                    "vocab": "vocab_366",
+                    "noteJa": "할머니＋한테는（〜には）"
+                  },
+                  {
+                    "text": "안녕히 주무세요",
+                    "vocab": "vocab_404",
+                    "noteJa": "잘 자 は、友だちに言うタメ口"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네. 할머니, 안녕히 계세요.",
+            "pronunciation": "ネ ハルモニ アンニョンヒ ゲセヨ",
+            "japanese": "はい。おばあさん、さようなら。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "하하, 어디 가나? 여기서 자라!",
+                "pronunciation": "ハハ オディ ガナ ヨギソ ジャラ",
+                "japanese": "ははは、どこへ行くんだい？ここで寝なさい！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "어디",
+                    "vocab": "vocab_123"
+                  },
+                  {
+                    "text": "가나",
+                    "pronunciation": "カナ",
+                    "japanese": "行くのかい",
+                    "noteJa": "釜山の言葉。ソウルの言葉では 가니?（行くの？）"
+                  },
+                  {
+                    "text": "여기서",
+                    "vocab": "vocab_044",
+                    "noteJa": "여기（ここ）＋서（에서 を縮めた形）"
+                  },
+                  {
+                    "text": "자라",
+                    "pronunciation": "チャラ",
+                    "japanese": "寝なさい",
+                    "noteJa": "자다（寝る）の、年上の人が年下の人に言う「〜しなさい」の形。안녕히 계세요 は、自分が帰るときのあいさつ"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "おばあさん、おやすみなさい",
+          "answers": [
+            "할머니, 안녕히 주무세요.",
+            "안녕히 주무세요.",
+            "네. 할머니, 안녕히 주무세요.",
+            "네, 안녕히 주무세요."
+          ]
+        }
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章（event_078）。釜山の最後の夜。往復1：내일 몇 시 기차고? に 세 시 기차예요. 할머니는 내일 뭐 하세요?（뭐 해요 はハナが直す。저는 … 하세요 は「それはあなたが知ってるでしょ」）。往復2：할머니, 안녕히 주무세요.（잘 자 はタメ口、안녕히 계세요 は「どこへ行くんだい？」）／確認：ChatGPT（2026-12-27）"
+  }
+]

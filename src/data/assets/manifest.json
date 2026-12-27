@@ -959,6 +959,16 @@
       "src": "assets/fur/suitcase.webp?v=826a9a05de",
       "width": 134,
       "height": 256
+    },
+    "bangseok": {
+      "src": "assets/fur/bangseok.webp?v=4ff8a5c95d",
+      "width": 256,
+      "height": 219
+    },
+    "wave_painting": {
+      "src": "assets/fur/wave_painting.webp?v=eee45416b4",
+      "width": 256,
+      "height": 183
     }
   },
   "roomFurniture": {
@@ -2186,6 +2196,56 @@
         "width": 315,
         "height": 540
       }
+    },
+    "bangseok": {
+      "box": {
+        "x": 4.1667,
+        "y": 74.4186,
+        "w": 41.6667,
+        "h": 23.2558
+      },
+      "itemBox": {
+        "x": 4.362,
+        "y": 74.7456,
+        "w": 39.7786,
+        "h": 19.1134
+      },
+      "item": {
+        "src": "assets/room/bangseok.webp?v=6b8a0e6c33",
+        "width": 450,
+        "height": 450
+      },
+      "shadow": {
+        "src": "assets/room/bangseok_shadow.webp?v=7cc935440b",
+        "width": 450,
+        "height": 450
+      },
+      "glow": {
+        "src": "assets/room/bangseok_glow.webp?v=cfb8099b46",
+        "width": 450,
+        "height": 450
+      }
+    },
+    "wave_painting": {
+      "box": {
+        "x": 0,
+        "y": 20.9302,
+        "w": 16.6667,
+        "h": 30.2326
+      },
+      "itemBox": {
+        "x": 0,
+        "y": 21.2573,
+        "w": 12.6953,
+        "h": 27.9797
+      },
+      "item": {
+        "src": "assets/room/wave_painting.webp?v=2f202ed976",
+        "width": 180,
+        "height": 585
+      },
+      "shadow": null,
+      "glow": null
     }
   }
 }

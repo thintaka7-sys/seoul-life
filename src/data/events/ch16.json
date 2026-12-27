@@ -1,0 +1,258 @@
+[
+  {
+    "id": "event_073",
+    "chapter": 16,
+    "location": "grandma_house",
+    "requires": [
+      "event_072"
+    ],
+    "objectiveJa": "釜山に着いて、ハナのおばあさんにあいさつしよう",
+    "actionJa": "おばあさんに会う",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "第16章のはじまりです。KTX は、もうすぐ釜山に着きます。"
+      },
+      {
+        "type": "story",
+        "id": "story_053"
+      },
+      {
+        "type": "message",
+        "textJa": "目上の人に初めて会うときの、あいさつの言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_383",
+          "vocab_384",
+          "vocab_385"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "grandma_house_001"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "今夜は、先生の授業があります。おばあさんの家で、授業を受けましょう。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-27）。第16章のはじめ。釜山の地区のおばあさんの家（grandma_house。第15章の event_072 で開く。自動では始めない）。KTX の車内で釜山駅に着く（おはなし。背景 ktx → grandma_house）→ はじめましての言葉 → おばあさんと会話（grandma_house_001。처음 뵙겠습니다・하나 친구예요 → 과일이에요. 이거 받으세요）→ 聞き取り"
+  },
+  {
+    "id": "event_074",
+    "chapter": 16,
+    "location": "grandma_house",
+    "requires": [
+      "event_073"
+    ],
+    "objectiveJa": "先生と、目上の人の言葉を勉強しよう",
+    "actionJa": "授業を受ける",
+    "steps": [
+      {
+        "type": "story",
+        "id": "story_054"
+      },
+      {
+        "type": "message",
+        "textJa": "目上の人がすることを言う、尊敬の形を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_386",
+          "vocab_387",
+          "vocab_388"
+        ],
+        "grammar": [
+          "grammar_032"
+        ]
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "あしたは、ソルラル（お正月）です。おばあさんの家で、新年を迎えましょう。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-27）。第16章。その夜、先生とビデオ通話（おはなし。授業：尊敬の形）→ 주무세요・계세요・말씀 と grammar_032 → 聞き取り"
+  },
+  {
+    "id": "event_075",
+    "chapter": 16,
+    "location": "grandma_house",
+    "requires": [
+      "event_074"
+    ],
+    "unlocks": [
+      "busan_beach",
+      "fish_market"
+    ],
+    "objectiveJa": "お正月の朝、おばあさんに新年のあいさつをしよう",
+    "actionJa": "セベをする",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "ソルラル（お正月）の朝です。"
+      },
+      {
+        "type": "story",
+        "id": "story_055"
+      },
+      {
+        "type": "message",
+        "textJa": "お正月の言葉と、「〜ですね！」の言い方を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_389",
+          "vocab_390",
+          "vocab_391",
+          "vocab_392",
+          "vocab_393",
+          "vocab_394",
+          "vocab_395"
+        ],
+        "grammar": [
+          "grammar_033"
+        ]
+      },
+      {
+        "type": "conversation",
+        "id": "grandma_house_002"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "釜山のマップに、海辺と魚市場が出ました。ハナと海辺へ、おばあさんと魚市場へ。好きな順に行きましょう。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-27）。第16章。2月7日、설날 の朝（おはなし：세배）→ お正月の言葉と grammar_033 -네요 → おばあさんと会話（grandma_house_002。새해 복 많이 받으세요! 건강하세요! → 세뱃돈 に 감사합니다 → 할머니도 맛있게 드세요 → 떡국이 정말 맛있네요!）→ 聞き取り。終えると海辺と魚市場が開く（unlocks）。event_076・077 は同時に始められる（別の施設・unlocks なし）"
+  },
+  {
+    "id": "event_076",
+    "chapter": 16,
+    "location": "fish_market",
+    "requires": [
+      "event_075"
+    ],
+    "objectiveJa": "魚市場で、おばあさんと買い物をしよう",
+    "actionJa": "買い物をする",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "おばあさんと、港のそばの魚市場に来ました。魚の言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_396",
+          "vocab_397",
+          "vocab_398"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "fish_market_001"
+      },
+      {
+        "type": "reading",
+        "id": "reading_014"
+      },
+      {
+        "type": "listening"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-27）。第16章。2月8日、魚市場（fish_market。event_075 で開く）。魚の言葉 → おばあさんと魚市場の人と会話（fish_market_001。정말 싸네요 → 신선하네요 → 할머니도 회 좋아하세요?）→ 読み物（値札）→ 聞き取り。海辺（event_077）とどちらが先でもよいように、ほかの場所の話は書かない"
+  },
+  {
+    "id": "event_077",
+    "chapter": 16,
+    "location": "busan_beach",
+    "requires": [
+      "event_075"
+    ],
+    "objectiveJa": "ハナと、海辺を散歩しよう",
+    "actionJa": "ハナと話す",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "ハナと、海辺に来ました。冬の海は、きらきら光っています。海辺の言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_399",
+          "vocab_400",
+          "vocab_401",
+          "vocab_402",
+          "vocab_403"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "busan_beach_001"
+      },
+      {
+        "type": "column",
+        "id": "column_016"
+      },
+      {
+        "type": "listening"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-27）。第16章。2月8日、海辺（busan_beach。event_075 で開く）。海辺の言葉（사투리 はコラムの前に）→ ハナと会話（busan_beach_001。タメ口：바다가 정말 예쁘네! → 정말 춥네! → 내가 사진 찍어 줄게!）→ コラム（お正月と釜山の言葉）→ 聞き取り。終えると、波の絵の額（furniture_047）が店に出る（afterEvent）"
+  },
+  {
+    "id": "event_078",
+    "chapter": 16,
+    "location": "grandma_house",
+    "requires": [
+      "event_076",
+      "event_077"
+    ],
+    "objectiveJa": "おばあさんと、釜山の最後の夜を過ごそう",
+    "actionJa": "おばあさんと話す",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "釜山で過ごす、最後の夜です。寝る前のあいさつを覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_404"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "grandma_house_003"
+      },
+      {
+        "type": "story",
+        "id": "story_056"
+      },
+      {
+        "type": "story",
+        "id": "story_057"
+      },
+      {
+        "type": "chapterEnd",
+        "textJa": "第16章「釜山でお正月」、クリアです！目上の人に、尊敬の形を使ってあいさつや声かけができるようになりました。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-27）。第16章の終わり。最後の夜：おばあさんと会話（grandma_house_003。할머니는 내일 뭐 하세요? → 안녕히 주무세요）→ 帰る日の朝、座布団をもらい、釜山駅で別れ、帰りの KTX（おはなし。ktx を使い回す）→ ソウルの家で先生とふり返り（おはなし）→ 章の終わり。終えると座布団（furniture_046）をもらう（giftEvent）"
+  }
+]

@@ -1,0 +1,980 @@
+[
+  {
+    "id": "story_053",
+    "chapter": 16,
+    "titleJa": "釜山に着いた",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "ktx"
+      },
+      {
+        "type": "narration",
+        "textJa": "9時半。窓の外に、青い海が見えてきた。ハナが、窓に顔を近づける。"
+      },
+      {
+        "type": "line",
+        "speaker": "announcement",
+        "korean": "이번 역은 종착역인 부산, 부산역입니다.",
+        "pronunciation": "イボン ニョグン ジョンチャンニョギン ブサン プサンニョギムニダ",
+        "japanese": "この駅は、終点の釜山、釜山駅です。",
+        "glosses": [
+          {
+            "text": "이번",
+            "vocab": "vocab_343"
+          },
+          {
+            "text": "역은",
+            "vocab": "vocab_138",
+            "noteJa": "역（駅）＋은。이번 역은 は、続けて［이번녀근］と読む"
+          },
+          {
+            "text": "종착역인",
+            "pronunciation": "チョンチャンニョギン",
+            "japanese": "終点の",
+            "noteJa": "종착역（終着駅・終点）＋인（〜である）。［종창녀긴］"
+          },
+          {
+            "text": "부산",
+            "pronunciation": "プサン",
+            "japanese": "釜山"
+          },
+          {
+            "text": "부산역입니다",
+            "vocab": "vocab_138",
+            "noteJa": "부산역（釜山駅）＋입니다（〜です）。［부산녀김니다］"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "列車を降りると、潮の香りがした。駅前からタクシーで、海ぞいの坂道をのぼっていく。ハナのおばあさんの家は、海の目の前だ。"
+      },
+      {
+        "type": "scene",
+        "background": "grandma_house"
+      },
+      {
+        "type": "narration",
+        "textJa": "門を開けると、小さな庭の向こうから、エプロン姿のおばあさんが出てきた。"
+      },
+      {
+        "type": "scene",
+        "character": "grandmother"
+      },
+      {
+        "type": "line",
+        "speaker": "grandmother",
+        "korean": "아이고, 우리 손녀 왔나!",
+        "pronunciation": "アイゴ ウリ ソンニョ ワンナ",
+        "japanese": "あらまあ、うちの孫娘が来たかい！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "아이고",
+            "pronunciation": "アイゴ",
+            "japanese": "あらまあ・おやおや",
+            "noteJa": "驚いたり、喜んだり、困ったりしたときの声。年配の人がよく言う"
+          },
+          {
+            "text": "우리",
+            "vocab": "vocab_125"
+          },
+          {
+            "text": "손녀",
+            "pronunciation": "ソンニョ",
+            "japanese": "孫娘",
+            "noteJa": "女の孫。このあと覚える"
+          },
+          {
+            "text": "왔나",
+            "pronunciation": "ワンナ",
+            "japanese": "来たかい",
+            "noteJa": "釜山の言葉。ソウルの言葉では 왔니?（来たの？）"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "할머니! 보고 싶었어요!",
+        "pronunciation": "ハルモニ ポゴ シポッソヨ",
+        "japanese": "おばあちゃん！会いたかったです！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "할머니",
+            "vocab": "vocab_366"
+          },
+          {
+            "text": "보고 싶었어요",
+            "pronunciation": "ポゴ シポッソヨ",
+            "japanese": "会いたかったです",
+            "noteJa": "보다（会う・見る）＋고 싶다（〜したい）の過去の形"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "ハナが、おばあさんに抱きつく。家の奥から、ハナのご両親も出てきて、笑顔で迎えてくれた。"
+      },
+      {
+        "type": "scene",
+        "character": "friend"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "우리 할머니는 부산 사투리를 쓰셔. 천천히 들어 봐!",
+        "pronunciation": "ウリ ハルモニヌン ブサン サトゥリルル ッスショ チョンチョニ ドゥロ ブァ",
+        "japanese": "うちのおばあちゃんは、釜山の方言で話すの。ゆっくり聞いてみて！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "우리",
+            "vocab": "vocab_125"
+          },
+          {
+            "text": "할머니는",
+            "vocab": "vocab_366",
+            "noteJa": "할머니＋는"
+          },
+          {
+            "text": "부산",
+            "pronunciation": "プサン",
+            "japanese": "釜山"
+          },
+          {
+            "text": "사투리를",
+            "pronunciation": "サトゥリルル",
+            "japanese": "方言を",
+            "noteJa": "사투리（方言）＋를。このあと覚える"
+          },
+          {
+            "text": "쓰셔",
+            "pronunciation": "ッスショ",
+            "japanese": "お使いになる",
+            "noteJa": "쓰다（〔言葉を〕使う）の尊敬の形のタメ口。尊敬の形は、このあと授業で"
+          },
+          {
+            "text": "천천히",
+            "vocab": "vocab_219"
+          },
+          {
+            "text": "들어 봐",
+            "pronunciation": "トゥロ ブァ",
+            "japanese": "聞いてみて",
+            "noteJa": "듣다（聞く）＋어 봐（〜してみて）。듣 が 들 に変わる"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "おばあさんが、にこにこしながら、こちらに近づいてきた。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章のはじめ（event_073）。KTX の車内（ktx。第15章の背景を使い回す）で車内放送（announcement。第9章と同じ「이번 역은 〜, 〜역입니다」の形）→ タクシーで坂の上の家へ（ナレーション）→ おばあさんの家（grandma_house）。おばあさん登場（아이고, 우리 손녀 왔나!。釜山の言葉）、ハナは祖母に丁寧語。ハナの両親はナレーションだけ。このあと会話 grandma_house_001／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "story_054",
+    "chapter": 16,
+    "titleJa": "目上の人の言葉",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "grandma_house"
+      },
+      {
+        "type": "narration",
+        "textJa": "その夜。おばあさんの作った晩ご飯を、みんなでおなかいっぱい食べた。おばあさんは早めに部屋へ戻り、ハナは、ご両親と話している。スマホに、先生からビデオ通話がかかってきた。"
+      },
+      {
+        "type": "sfx",
+        "id": "call"
+      },
+      {
+        "type": "scene",
+        "call": "teacher"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "부산에 잘 도착했어요? 할머니는 어떠세요?",
+        "pronunciation": "プサネ ジャル ドチャケッソヨ ハルモニヌン オットセヨ",
+        "japanese": "釜山に無事に着きましたか？おばあさんは、お元気ですか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "부산에",
+            "pronunciation": "プサネ",
+            "japanese": "釜山に"
+          },
+          {
+            "text": "잘",
+            "pronunciation": "チャル",
+            "japanese": "無事に・よく"
+          },
+          {
+            "text": "도착했어요",
+            "vocab": "vocab_377",
+            "noteJa": "도착（到着）＋했어요。［도차캐써요］"
+          },
+          {
+            "text": "할머니는",
+            "vocab": "vocab_366",
+            "noteJa": "할머니＋는"
+          },
+          {
+            "text": "어떠세요",
+            "pronunciation": "オットセヨ",
+            "japanese": "いかがですか",
+            "noteJa": "어때요（vocab_204）の尊敬の形。このあと授業で"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "네! 할머니가 정말 재미있어요.",
+            "pronunciation": "ネ ハルモニガ ジョンマル ジェミイッソヨ",
+            "japanese": "はい！おばあさんが、本当に面白いです。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 좋네요!",
+                "pronunciation": "ハハ チョンネヨ",
+                "japanese": "ははは、いいですね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋네요",
+                    "vocab": "vocab_113",
+                    "noteJa": "좋다＋네요（〜ですね。このあと覚える）。［존네요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네! 저녁이 정말 맛있었어요.",
+            "pronunciation": "ネ チョニョギ ジョンマル マシッソッソヨ",
+            "japanese": "はい！晩ご飯が、本当においしかったです。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 좋네요!",
+                "pronunciation": "ハハ チョンネヨ",
+                "japanese": "ははは、いいですね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋네요",
+                    "vocab": "vocab_113",
+                    "noteJa": "좋다＋네요（〜ですね。このあと覚える）。［존네요］"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「では今日は、おばあさんのような目上の人のことを話す言葉を、勉強しましょう。韓国語では、目上の人がすることを言うとき、動詞に「シ」の音を付けます。たとえば……」"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "할머니는 지금 뭐 하세요?",
+        "pronunciation": "ハルモニヌン ジグム ムォ ハセヨ",
+        "japanese": "おばあさんは今、何をなさっていますか？",
+        "glosses": [
+          {
+            "text": "할머니는",
+            "vocab": "vocab_366",
+            "noteJa": "할머니＋는"
+          },
+          {
+            "text": "지금",
+            "vocab": "vocab_086"
+          },
+          {
+            "text": "뭐",
+            "vocab": "vocab_041"
+          },
+          {
+            "text": "하세요",
+            "pronunciation": "ハセヨ",
+            "japanese": "なさいますか",
+            "noteJa": "하다（する）＋세요。目上の人がすることを言う尊敬の形。このあと覚える"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "할머니는 지금 주무세요.",
+            "pronunciation": "ハルモニヌン ジグム ジュムセヨ",
+            "japanese": "おばあさんは今、お休みになっています。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "와, 정말 잘했어요!",
+                "pronunciation": "ワ チョンマル ジャレッソヨ",
+                "japanese": "わあ、本当によくできました！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "정말",
+                    "vocab": "vocab_243"
+                  },
+                  {
+                    "text": "잘했어요",
+                    "pronunciation": "チャレッソヨ",
+                    "japanese": "よくできました",
+                    "noteJa": "잘하다（上手だ）の過去の形"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "할머니는 지금 자요.",
+            "pronunciation": "ハルモニヌン ジグム ジャヨ",
+            "japanese": "おばあさんは今、寝ています。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 할머니는 '주무세요'!",
+                "pronunciation": "ハハ ハルモニヌン ジュムセヨ",
+                "japanese": "ははは、おばあさんは「チュムセヨ」！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "할머니는",
+                    "vocab": "vocab_366",
+                    "noteJa": "할머니＋는"
+                  },
+                  {
+                    "text": "주무세요",
+                    "pronunciation": "チュムセヨ",
+                    "japanese": "お休みになります",
+                    "noteJa": "자다（寝る）の尊敬の形。このあと覚える"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「チャダ（寝る）は、チュムシダという特別な言葉になります。モクタ（食べる）とマシダ（飲む）はトゥシダ、イッタ（いる）はケシダ。薬局や病院で聞いた「トゥセヨ」も、この言い方でしたね」"
+      },
+      {
+        "type": "narration",
+        "textJa": "「それから、自分のすることには付けません。私が寝るのは「チャヨ」、おばあさんが寝るのは「チュムセヨ」。分けて使いましょう」"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "내일은 설날이에요. 할머니한테 세배하세요!",
+        "pronunciation": "ネイルン ソルラリエヨ ハルモニハンテ セベハセヨ",
+        "japanese": "あしたはお正月です。おばあさんに、세배（新年のおじぎ）をしてくださいね！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "내일은",
+            "vocab": "vocab_194",
+            "noteJa": "내일＋은"
+          },
+          {
+            "text": "설날이에요",
+            "vocab": "vocab_363",
+            "noteJa": "설날＋이에요"
+          },
+          {
+            "text": "할머니한테",
+            "vocab": "vocab_366",
+            "noteJa": "할머니＋한테（〜に）"
+          },
+          {
+            "text": "세배하세요",
+            "pronunciation": "セベハセヨ",
+            "japanese": "세배 をしてください",
+            "noteJa": "세배（新年のおじぎ）＋하세요。세배 は、あした覚える"
+          }
+        ]
+      },
+      {
+        "type": "scene",
+        "call": null
+      },
+      {
+        "type": "narration",
+        "textJa": "通話を切ると、となりの部屋から、おばあさんの小さないびきが聞こえてきた。おばあさんは、本当に「チュムセヨ」だ。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章（event_074）。その夜、おばあさんの家（grandma_house）で先生とビデオ通話（授業：grammar_032 尊敬の形）。할머니는 지금 뭐 하세요? → 주무세요 の選択（자요 を選ぶと先生が直す）。第9章の薬剤師・第13章の医師の 드세요 につなげた。自分には付けない／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "story_055",
+    "chapter": 16,
+    "titleJa": "お正月の朝",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "grandma_house"
+      },
+      {
+        "type": "narration",
+        "textJa": "2月7日、ソルラル（お正月）の朝。家族みんなが、居間に集まった。ハナは、明るい色の韓服（ハンボク）を着ている。"
+      },
+      {
+        "type": "scene",
+        "character": "friend"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "이제 할머니한테 세배하자! 나를 따라 해!",
+        "pronunciation": "イジェ ハルモニハンテ セベハジャ ナルル ッタラ ヘ",
+        "japanese": "さあ、おばあちゃんに세배しよう！私のまねをして！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "이제",
+            "pronunciation": "イジェ",
+            "japanese": "さあ・もう"
+          },
+          {
+            "text": "할머니한테",
+            "vocab": "vocab_366",
+            "noteJa": "할머니＋한테（〜に）"
+          },
+          {
+            "text": "세배하자",
+            "pronunciation": "セベハジャ",
+            "japanese": "세배しよう",
+            "noteJa": "세배（新年のおじぎ）＋하자（しよう）。세배 は、このあと覚える"
+          },
+          {
+            "text": "나를",
+            "vocab": "vocab_129",
+            "noteJa": "나＋를"
+          },
+          {
+            "text": "따라 해",
+            "pronunciation": "ッタラ ヘ",
+            "japanese": "まねして",
+            "noteJa": "따라（ついて・まねて）＋해（して）"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "おばあさんが、居間の奥に座る。ハナのまねをして、両手を重ねて額の前に上げ、ひざをついて、床に手をつき、ゆっくりと深くおじぎをした。"
+      },
+      {
+        "type": "narration",
+        "textJa": "おじぎがすむと、ハナがこちらを見て、小さくうなずいた。今度は、新年のあいさつの番だ。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章（event_075）。2月7日、설날 の朝、居間（grandma_house）。ハナは韓服。세배 のしかた（ハナのまねをして、床に手をつく深いおじぎ）をナレーションで。このあと単語と文法（grammar_033 -네요）→ 会話 grandma_house_002（새해 복 많이 받으세요 → 세뱃돈 → 떡국 → 맛있네요）／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "story_056",
+    "chapter": 16,
+    "titleJa": "帰る日",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "grandma_house"
+      },
+      {
+        "type": "narration",
+        "textJa": "2月9日、帰る日の朝。荷物をまとめていると、おばあさんが、大きな包みを抱えてやってきた。"
+      },
+      {
+        "type": "scene",
+        "character": "grandmother"
+      },
+      {
+        "type": "line",
+        "speaker": "grandmother",
+        "korean": "이거 방석이다. 서울 집에서 써라.",
+        "pronunciation": "イゴ バンソギダ ソウル ジベソ ッソラ",
+        "japanese": "これは座布団だよ。ソウルの家で使いな。",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "이거",
+            "vocab": "vocab_019"
+          },
+          {
+            "text": "방석이다",
+            "vocab": "vocab_405",
+            "noteJa": "방석（座布団）＋이다（〜だ）"
+          },
+          {
+            "text": "서울",
+            "pronunciation": "ソウル",
+            "japanese": "ソウル"
+          },
+          {
+            "text": "집에서",
+            "vocab": "vocab_009",
+            "noteJa": "집＋에서"
+          },
+          {
+            "text": "써라",
+            "pronunciation": "ッソラ",
+            "japanese": "使いな",
+            "noteJa": "쓰다（使う）の、年上の人が年下の人に言う「〜しなさい」の形"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "와, 감사합니다! 잘 쓸게요.",
+            "pronunciation": "ワ カムサハムニダ チャル ッスルッケヨ",
+            "japanese": "わあ、ありがとうございます！大切に使います。",
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "그래, 또 온나.",
+                "pronunciation": "クレ ット オンナ",
+                "japanese": "ああ、また来なよ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그래",
+                    "pronunciation": "クレ",
+                    "japanese": "ああ・そうだね"
+                  },
+                  {
+                    "text": "또",
+                    "vocab": "vocab_245"
+                  },
+                  {
+                    "text": "온나",
+                    "pronunciation": "オンナ",
+                    "japanese": "来なよ",
+                    "noteJa": "釜山の言葉。ソウルの言葉では 와라（来なさい）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "할머니, 정말 감사합니다!",
+            "pronunciation": "ハルモニ チョンマル ガムサハムニダ",
+            "japanese": "おばあさん、本当にありがとうございます！",
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "그래, 또 온나.",
+                "pronunciation": "クレ ット オンナ",
+                "japanese": "ああ、また来なよ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그래",
+                    "pronunciation": "クレ",
+                    "japanese": "ああ・そうだね"
+                  },
+                  {
+                    "text": "또",
+                    "vocab": "vocab_245"
+                  },
+                  {
+                    "text": "온나",
+                    "pronunciation": "オンナ",
+                    "japanese": "来なよ",
+                    "noteJa": "釜山の言葉。ソウルの言葉では 와라（来なさい）"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "赤茶色、からし色、藍色、クリーム色。4枚重ねた座布団は、ふかふかで、おばあさんの家のにおいがした。"
+      },
+      {
+        "type": "narration",
+        "textJa": "釜山駅まで、おばあさんも一緒に来てくれた。ホームへ下りる前に、おばあさんが、両手でこちらの手をにぎる。"
+      },
+      {
+        "type": "line",
+        "speaker": "grandmother",
+        "korean": "건강하게 잘 지내고, 또 온나!",
+        "pronunciation": "コンガンハゲ ジャル ジネゴ ット オンナ",
+        "japanese": "元気で過ごして、また来なよ！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "건강하게",
+            "vocab": "vocab_395",
+            "noteJa": "건강하다（健康だ）＋게（〜に）"
+          },
+          {
+            "text": "잘 지내고",
+            "pronunciation": "チャル ジネゴ",
+            "japanese": "元気に過ごして",
+            "noteJa": "잘（よく）＋지내다（過ごす）＋고（〜して）"
+          },
+          {
+            "text": "또",
+            "vocab": "vocab_245"
+          },
+          {
+            "text": "온나",
+            "pronunciation": "オンナ",
+            "japanese": "来なよ",
+            "noteJa": "釜山の言葉。ソウルの言葉では 와라（来なさい）"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "할머니, 건강하세요! 또 올게요.",
+            "pronunciation": "ハルモニ コンガンハセヨ ット オルッケヨ",
+            "japanese": "おばあさん、お元気で！また来ます。",
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "오냐, 잘 가거라.",
+                "pronunciation": "オニャ チャル ガゴラ",
+                "japanese": "ああ、気をつけてお帰り。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "오냐",
+                    "pronunciation": "オニャ",
+                    "japanese": "ああ・よしよし"
+                  },
+                  {
+                    "text": "잘 가거라",
+                    "pronunciation": "チャル ガゴラ",
+                    "japanese": "気をつけてお帰り",
+                    "noteJa": "잘（よく・無事に）＋가거라（行きなさい）。年上の人が、帰る人に言う"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "할머니, 안녕히 계세요! 또 올게요.",
+            "pronunciation": "ハルモニ アンニョンヒ ゲセヨ ット オルッケヨ",
+            "japanese": "おばあさん、さようなら！また来ます。",
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "오냐, 잘 가거라.",
+                "pronunciation": "オニャ チャル ガゴラ",
+                "japanese": "ああ、気をつけてお帰り。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "오냐",
+                    "pronunciation": "オニャ",
+                    "japanese": "ああ・よしよし"
+                  },
+                  {
+                    "text": "잘 가거라",
+                    "pronunciation": "チャル ガゴラ",
+                    "japanese": "気をつけてお帰り",
+                    "noteJa": "잘（よく・無事に）＋가거라（行きなさい）。年上の人が、帰る人に言う"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "scene",
+        "background": "ktx"
+      },
+      {
+        "type": "narration",
+        "textJa": "午後3時。列車が動き出す。ホームで、おばあさんが、いつまでも手をふっていた。ハナが、少し鼻をすする。"
+      },
+      {
+        "type": "scene",
+        "character": "friend"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "또 같이 오자!",
+        "pronunciation": "ット ガチ オジャ",
+        "japanese": "また一緒に来ようね！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "또",
+            "vocab": "vocab_245"
+          },
+          {
+            "text": "같이",
+            "vocab": "vocab_112"
+          },
+          {
+            "text": "오자",
+            "pronunciation": "オジャ",
+            "japanese": "来よう",
+            "noteJa": "오다（来る）＋자（〜しよう）"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "KTX は、すべるように、ソウルへ向かった。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章（event_078）。2月9日、帰る日の朝。おばあさんが座布団（방석。furniture_046。giftEvent）をくれる（써라・또 온나。釜山の言葉）→ 釜山駅のホームで別れ（건강하세요・안녕히 계세요 のどちらを選んでもよい）→ 帰りの KTX（ktx を使い回す）。ハナと 또 같이 오자／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "story_057",
+    "chapter": 16,
+    "titleJa": "先生とふり返り",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "その夜、ソウルの家。おばあさんにもらった座布団の包みを、そっと床に下ろした。スマホに、先生からビデオ通話がかかってきた。"
+      },
+      {
+        "type": "sfx",
+        "id": "call"
+      },
+      {
+        "type": "scene",
+        "call": "teacher"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "부산은 어땠어요?",
+        "pronunciation": "プサヌン オッテッソヨ",
+        "japanese": "釜山は、どうでしたか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "부산은",
+            "pronunciation": "プサヌン",
+            "japanese": "釜山は"
+          },
+          {
+            "text": "어땠어요",
+            "vocab": "vocab_204",
+            "noteJa": "어때요（どうですか）の過去の形"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "바다가 정말 예뻤어요! 떡국도 맛있었어요.",
+            "pronunciation": "パダガ ジョンマル イェッポッソヨ ットックット マシッソッソヨ",
+            "japanese": "海が本当にきれいでした！トッククもおいしかったです。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "와, 정말 좋았네요!",
+                "pronunciation": "ワ チョンマル ジョアンネヨ",
+                "japanese": "わあ、本当によかったですね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "정말",
+                    "vocab": "vocab_243"
+                  },
+                  {
+                    "text": "좋았네요",
+                    "vocab": "vocab_113",
+                    "noteJa": "좋다の過去の形＋네요（grammar_033）。［조안네요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "할머니한테 세뱃돈을 받았어요!",
+            "pronunciation": "ハルモニハンテ セベットヌル バダッソヨ",
+            "japanese": "おばあさんから、お年玉をもらいました！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 정말 좋았네요!",
+                "pronunciation": "ハハ チョンマル ジョアンネヨ",
+                "japanese": "ははは、本当によかったですね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "정말",
+                    "vocab": "vocab_243"
+                  },
+                  {
+                    "text": "좋았네요",
+                    "vocab": "vocab_113",
+                    "noteJa": "좋다の過去の形＋네요（grammar_033）。［조안네요］"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "할머니한테 밤에 인사했어요?",
+        "pronunciation": "ハルモニハンテ バメ インサヘッソヨ",
+        "japanese": "おばあさんに、夜のあいさつをしましたか？",
+        "glosses": [
+          {
+            "text": "할머니한테",
+            "vocab": "vocab_366",
+            "noteJa": "할머니＋한테（〜に）"
+          },
+          {
+            "text": "밤에",
+            "pronunciation": "パメ",
+            "japanese": "夜に",
+            "noteJa": "밤（夜）＋에"
+          },
+          {
+            "text": "인사했어요",
+            "pronunciation": "インサヘッソヨ",
+            "japanese": "あいさつしましたか",
+            "noteJa": "인사（あいさつ）＋했어요（しました）"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "네! '안녕히 주무세요'라고 했어요.",
+            "pronunciation": "ネ アンニョンヒ ジュムセヨラゴ ヘッソヨ",
+            "japanese": "はい！「おやすみなさい」と言いました。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "완벽해요!",
+                "pronunciation": "ワンビョケヨ",
+                "japanese": "完ぺきです！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "완벽해요",
+                    "pronunciation": "ワンビョケヨ",
+                    "japanese": "完ぺきです",
+                    "noteJa": "완벽（完璧）＋해요。［완벼캐요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네! '잘 자'라고 했어요.",
+            "pronunciation": "ネ チャル ジャラゴ ヘッソヨ",
+            "japanese": "はい！「おやすみ」と言いました。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 할머니한테는 '안녕히 주무세요'!",
+                "pronunciation": "ハハ ハルモニハンテヌン アンニョンヒ ジュムセヨ",
+                "japanese": "ははは、おばあさんには「アンニョンヒ チュムセヨ」！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "할머니한테는",
+                    "vocab": "vocab_366",
+                    "noteJa": "할머니＋한테는（〜には）"
+                  },
+                  {
+                    "text": "안녕히 주무세요",
+                    "vocab": "vocab_404",
+                    "noteJa": "잘 자 は、友だちに言うタメ口"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「目上の人がすることには「セヨ」。トゥシダ・チュムシダ・ケシダのような特別な言葉。そして、今気づいて感心したことには「ネヨ」。この旅で、ずいぶん使えるようになりましたね」"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "다음 수업에서 또 만나요!",
+        "pronunciation": "タウム スオベソ ット マンナヨ",
+        "japanese": "次の授業で、また会いましょう！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "다음",
+            "pronunciation": "タウム",
+            "japanese": "次の",
+            "noteJa": "다음에（vocab_246）の 다음"
+          },
+          {
+            "text": "수업에서",
+            "pronunciation": "スオベソ",
+            "japanese": "授業で",
+            "noteJa": "수업（授業）＋에서"
+          },
+          {
+            "text": "또",
+            "vocab": "vocab_245"
+          },
+          {
+            "text": "만나요",
+            "pronunciation": "マンナヨ",
+            "japanese": "会いましょう",
+            "noteJa": "만나다（会う）の 해요の形"
+          }
+        ]
+      },
+      {
+        "type": "scene",
+        "call": null
+      },
+      {
+        "type": "narration",
+        "textJa": "通話を切って、窓の外を見た。ソウルの夜の向こうに、釜山の海の音が、まだ聞こえる気がした。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章の終わり（event_078）。その夜、ソウルの家（home）で先生とふり返り：-네요（좋았네요）・안녕히 주무세요。第17章でソウルに戻る場面は、このおはなしで見せる（GAME_SPEC 6-1）。座布団はイベントを終えたときにもらう（giftEvent）ので、「部屋に置いた」とは書かず「包みを床に下ろした」にした／確認：ChatGPT（2026-12-27）"
+  }
+]
