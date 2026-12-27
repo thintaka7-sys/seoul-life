@@ -56,6 +56,12 @@
       "id": "market",
       "file": "bgm_market.mp3",
       "end": 176
+    },
+    {
+      "id": "fish_market",
+      "file": "bgm_market.mp3",
+      "start": 16,
+      "end": 176
     }
   ],
   "sfx": [

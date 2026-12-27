@@ -735,12 +735,18 @@ describe('釜山の地区（Phase 9 第16章。GAME_SPEC 6-1・CONTENT_FORMAT 31
   const overlaps = (a: Area, b: Area) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
   const inside = (a: Area) => a.x >= 0 && a.y >= 0 && a.x + a.w <= 100 && a.y + a.h <= 100
 
-  it('施設はおばあさんの家・海辺・魚市場。曲は自宅・公園・市場の使い回し、立つのはおばあさんだけ', () => {
+  it('施設はおばあさんの家・海辺・魚市場。曲は自宅・公園の使い回しと、魚市場の曲（市場の曲のはじめの調理の音を切った版。区切り2）。立つのはおばあさんだけ', () => {
     expect(content.locations.filter((l) => l.district === 'busan').map((l) => [l.id, l.nameJa, l.bgm, l.staff ?? null])).toEqual([
       ['grandma_house', 'おばあさんの家', 'home', 'grandmother'],
       ['busan_beach', '海辺', 'park', null],
-      ['fish_market', '魚市場', 'market', null],
+      ['fish_market', '魚市場', 'fish_market', null],
     ])
+    // 繁華街の市場とポジャンマチャは、今の市場の曲のまま
+    expect(findLocation('market')?.bgm).toBe('market')
+    expect(findLocation('pocha')?.bgm).toBe('market')
+    // 魚市場の曲は、市場の曲より16秒短い（16秒から176秒まで）
+    expect(audioAssets.bgm['fish_market']?.duration).toBe(160)
+    expect(audioAssets.bgm['market']?.duration).toBeGreaterThan(170)
   })
 
   it('第15章の最後のイベント（event_072。KTX）で、おばあさんの家が開く', () => {

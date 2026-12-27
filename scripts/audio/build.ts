@@ -21,6 +21,11 @@ interface BgmConfig {
    * 曲の最後に静かな終わりの部分があり、静かな始まりにつなぎたいときに書く（コンビニ・公園の曲。2026-12-04）
    */
   end?: number
+  /**
+   * 始める位置（秒）。省略したら、静かな始まりの手前（findLoopRange）。
+   * 曲のはじめの一部を使わないときに書く（魚市場の曲は、市場の曲のはじめの調理の音を切って16秒から。2026-12-28）
+   */
+  start?: number
 }
 interface SfxConfig {
   id: string
@@ -97,8 +102,9 @@ for (const b of config.bgm) {
   if (file === null) continue
   const pcm = run(['-i', file, '-ac', '1', '-ar', String(RATE), '-f', 's16le', '-'])
   const found = findLoopRange(rmsWindows(new Uint8Array(pcm), RATE * WINDOW_SEC), WINDOW_SEC)
-  const range = b.end === undefined ? found : { start: found.start, end: b.end }
-  console.log(`  使う範囲：${range.start}〜${range.end} 秒（全体 ${(pcm.length / 2 / RATE).toFixed(1)} 秒${b.end === undefined ? '' : `。終わりは設定の end（自動なら ${found.end} 秒）`}）`)
+  const range = { start: b.start ?? found.start, end: b.end ?? found.end }
+  const notes = [b.start === undefined ? '' : `始まりは設定の start（自動なら ${found.start} 秒）`, b.end === undefined ? '' : `終わりは設定の end（自動なら ${found.end} 秒）`].filter((n) => n !== '')
+  console.log(`  使う範囲：${range.start}〜${range.end} 秒（全体 ${(pcm.length / 2 / RATE).toFixed(1)} 秒${notes.length === 0 ? '' : `。${notes.join('、')}`}）`)
   const out = join(outDir, `bgm_${b.id}.mp3`)
   run(['-y', '-ss', String(range.start), '-to', String(range.end), '-i', file, '-af', 'loudnorm=I=-18:TP=-2:LRA=11,aresample=44100', '-ac', '2', '-codec:a', 'libmp3lame', '-b:a', '128k', '-map_metadata', '-1', out])
   manifest.bgm[b.id] = { src: publish(out), duration: Math.round((range.end - range.start) * 100) / 100 }

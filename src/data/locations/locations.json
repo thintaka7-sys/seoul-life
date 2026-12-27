@@ -13,5 +13,5 @@
   { "id": "cinema", "nameJa": "映画館", "district": "downtown", "mapArea": { "x": 3, "y": 4, "w": 42, "h": 22 }, "bgm": "station", "staff": "cinema_staff" },
   { "id": "grandma_house", "nameJa": "おばあさんの家", "district": "busan", "mapArea": { "x": 56, "y": 35, "w": 32, "h": 13 }, "bgm": "home", "staff": "grandmother" },
   { "id": "busan_beach", "nameJa": "海辺", "district": "busan", "mapArea": { "x": 2, "y": 22, "w": 44, "h": 20 }, "bgm": "park" },
-  { "id": "fish_market", "nameJa": "魚市場", "district": "busan", "mapArea": { "x": 10, "y": 48, "w": 48, "h": 15 }, "bgm": "market" }
+  { "id": "fish_market", "nameJa": "魚市場", "district": "busan", "mapArea": { "x": 10, "y": 48, "w": 48, "h": 15 }, "bgm": "fish_market" }
 ]
