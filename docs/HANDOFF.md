@@ -3,7 +3,7 @@
 新しいチャットの Claude Code が、これを読めば続きから作業できるようにするためのメモです。
 仕様書（GAME_SPEC.md）・CLAUDE.md・docs/CONTENT_FORMAT.md に書いてあることは繰り返しません。
 
-- 最終更新：2026-12-27（**Phase 9 の前の見直し：区切り1 を終えた**（単語の選択肢・文法カードの吹き出しの形・もらう家具・最初に読む量を減らす）。その前に Phase 8「第2部の前半（第11〜15章）」完了。人間が承認）。Phase 8 の間の引き継ぎメモの全文（区切り0〜5・検証の準備・検証のあとの直しの記録、e2e の結果の移り変わり）は docs/archive/HANDOFF_phase8-complete.md、Phase 8 で決めたことは docs/DECISIONS.md「Phase 8 で決めたこと」。その前の Phase は docs/archive/HANDOFF_phase7-complete.md・HANDOFF_phase6-complete.md
+- 最終更新：2026-12-27（**Phase 9 の前の見直しを終えた**（区切り1：単語の選択肢・文法カードの吹き出しの形・もらう家具・最初に読む量を減らす。区切り2：文法カード11枚を吹き出しの形に・選択肢にしない組4つ・まちがいの選択肢どうしの重なり・家具の表）。その前に Phase 8「第2部の前半（第11〜15章）」完了。人間が承認）。Phase 8 の間の引き継ぎメモの全文（区切り0〜5・検証の準備・検証のあとの直しの記録、e2e の結果の移り変わり）は docs/archive/HANDOFF_phase8-complete.md、Phase 8 で決めたことは docs/DECISIONS.md「Phase 8 で決めたこと」。その前の Phase は docs/archive/HANDOFF_phase7-complete.md・HANDOFF_phase6-complete.md
 - 更新のきまり：Phase が完了したら（人間の承認後）、このファイルを更新してコミットする（CLAUDE.md）。**このファイルには、今の状態・毎回守る決まり・次にやること・先送りの課題だけを書く**。Phase の途中の記録が長くなったら、完了のときに docs/archive/ に移す
 - **新しいチャットで最初に読むところ**：このファイルの全部 → GAME_SPEC.md の冒頭・1章・12章（今の Phase）。ほかは4章の索引から、作業に関わるものだけ読む
 - 文中の「2章「…」」「3章「…」」（移したファイルの中や表の中の古い書き方）は、分ける前の章の番号：2章は docs/DECISIONS.md、3章は docs/PROCEDURES.md、5章・6章は docs/archive/HANDOFF_phase6-complete.md
@@ -15,15 +15,17 @@
 | 項目 | 内容 |
 |---|---|
 | 完了した Phase | Phase 0〜6（6「仕上げ・公開」は 2026-12-16 承認）、7「AI会話」（2026-12-18、見送りで完了。docs/AI_CONVERSATION.md「Phase 7 の結論」）、**8「第2部の前半（第11〜15章）」（2026-12-27 承認。Antigravity の検証（2026-12-26）は合格・不具合なし。そのあと開発者が iPhone で見つけた BUG-018（文法カードの題が Safari ではみ出す）を直し、ベルの効果音を作り直して、開発者が iPhone で確かめた。QA_REPORT「Phase 8 完了の記録」）** |
-| 今の Phase | **Phase 9 の前の見直し（相談）の区切り2 待ち**。区切り1（計画の承認：Q1〜Q9。コミット1〜7）は終えた。区切り2 は、教材担当が吹き出しの形で書き直す文法カード11枚（grammar_021〜031）を入れる（2章）。**Phase 9 の本体（第16章からの教材の組み込み）は、見直しのあと開発者の指示を待つ** |
+| 今の Phase | **Phase 9 の前の見直し（相談）を終えた**（区切り1・区切り2。2章）。**Phase 9 の本体（第16章からの教材の組み込み）は、開発者の指示を待つ** |
 | 公開URL | https://thintaka7-sys.github.io/seoul-life/ （main に push すると GitHub Actions が検査・ビルド・公開する）。検索サイトには載せない（docs/DECISIONS.md）。いま push を止める約束はない |
 | 最新のコミット | `git log -1` で確認 |
 | 画面に出しているバージョン | タイトル画面に「開発版」の表示はない（Phase 6 の完了のときに消した。e2e phase4 が確かめる）。**版の番号は設定の画面のいちばん下**（「版 2026-12-27・4a9f4dd」の形。最後のコミットの日付と番号。build のときに `vite.config.ts` が git から入れる。手元でコミットしていない変更があると番号に「+」） |
-| 仕様書 | GAME_SPEC.md **v2.31**（2026-12-27。v2.29：12章の Phase 0〜7 は一覧にし、全文は docs/archive/GAME_SPEC_phase0-7.md。v2.30：4-2 のまちがいの選択肢。v2.31：4-3 の文法カードの吹き出し）。第15章までの中身はゲームに入っている。第16〜20章は Phase 9。v2.22 からの変更履歴は18章、v2.21 までは docs/archive/GAME_SPEC_CHANGELOG.md |
-| 単体テスト | 78ファイル・1176件（すべて成功。2026-12-27。見直しの区切り1 のあと） |
+| 仕様書 | GAME_SPEC.md **v2.32**（2026-12-27。v2.29：12章の Phase 0〜7 は一覧にし、全文は docs/archive/GAME_SPEC_phase0-7.md。v2.30：4-2 のまちがいの選択肢。v2.31：4-3 の文法カードの吹き出し。v2.32：4-2 のまちがいの選択肢どうしの重なり）。第15章までの中身はゲームに入っている。第16〜20章は Phase 9。v2.22 からの変更履歴は18章、v2.21 までは docs/archive/GAME_SPEC_CHANGELOG.md |
+| 単体テスト | 78ファイル・1183件（すべて成功。2026-12-27。見直しの区切り2 のあと） |
 | ブラウザでの確認 | `scripts/e2e/` の16本（docs/PROCEDURES.md「ブラウザでの確認」、使い方と件数は `scripts/e2e/README.md`）。**Phase 8 完了のとき（2026-12-27）の結果は下の「Phase 8 完了のときの e2e」**。Phase 8 の間の結果の移り変わりは docs/archive/HANDOFF_phase8-complete.md の1章 |
 | QA_REPORT.md | Phase 8 まで、すべての不具合（BUG-001〜018）が再検証OK。Phase 8 の記録は docs/archive/QA_REPORT_phase8.md に移した。**次の不具合の番号は BUG-019** |
 | セーブデータ | **v9**（`seoul-life:save`。`src/storage/saveData.ts`）・設定 **v9**（`seoul-life:settings`）。Phase 8 では形を変えていない。形を変えるときは確認を取る（3章） |
+
+**見直しの区切り2 のあとの e2e**（2026-12-27。手元の preview、8dcc2a9 の build。1本ずつ）：figures 420（11枚の吹き出しの数・見出し・吹き出しごとの図を幅375・1280 で）・chapters 301・phase25 251・phase26 108・note 133・screens 79・playthrough --from 10 で 1624・--from 1 で 3216、すべて成功（NG なし）。content:status --strict は777件すべて確認済み
 
 **見直しの区切り1 のあとの e2e**（2026-12-27。手元の preview、a49e695 の build。1本ずつ。合わせて約60分）：chapters 301・phase2 91・phase25 253・phase26 100・phase3 124・phase4 196・screens 79・silent-mode 48・old-saves 25・note 133・ux 50・figures 398（`--grammar grammar_027`）・qa-saves 80（qa/phase8-saves）・playthrough --from 10 --to 11 で 574・--from 15 で 314・--from 1 で 3216、すべて成功（NG なし。ゆらぎもなし）。playthrough で、もらった家具が置けなかったとき（第11〜15章の5回）だけ「持ち物に入りました」の知らせが出ることも確かめた。吹き出しの形の文法カードの見た目は、スクラッチの worktree で grammar_028 を見本の形にして e2e figures で確かめた（写真は `e2e-output/review-bubbles/`）
 
@@ -31,7 +33,7 @@
 
 **中身（第1〜15章）**
 - 章：`src/data/chapters/chapters.json`（第1〜15章）、イベント `src/data/events/`（event_001〜072。event_003 は欠番なので計71件）。章ごとの施設・人物・場面の背景は GAME_SPEC 5章・2-3・6-1、第11〜15章の仕組み（服屋は施設にしない・eventOnly の注文・場面の背景の切り替え・すべて終えたときの言葉 `allDoneJa` など）は docs/DECISIONS.md「Phase 8 で決めたこと」
-- 教材の件数（2026-12-23。`src/data/content.test.ts` の「教材の件数（第15章まで）」で確かめている）：単語382・文法31・会話55・イベント71・おはなし52・読み物13・リスニング67・コラム15・基礎ドリル17テーマ・章末テスト15・家具45点（カタログ33・節目4・物語の中でもらう8）・絵本1。すべて reviewed: true（`npm run content:status -- --strict` で773件すべて確認済み。単体テストでも確かめている）
+- 教材の件数（2026-12-23。2026-12-27 に grammar_021〜031 を吹き出しの形に書き直し、選択肢にしない組を10組にした。`src/data/content.test.ts` の「教材の件数（第15章まで）」で確かめている）：単語382・文法31・会話55・イベント71・おはなし52・読み物13・リスニング67・コラム15・基礎ドリル17テーマ・章末テスト15・家具45点（カタログ33・節目4・物語の中でもらう8）・絵本1。すべて reviewed: true（`npm run content:status -- --strict` で777件すべて確認済み（2026-12-27）。単体テストでも確かめている）
 - 施設11（自宅・カフェ・コンビニ・本屋・公園・駅は「家の近く」、市場・薬局・ポジャンマチャ・大きなカフェ・病院は「繁華街」）、地区2、人物17（名前と立ち絵があるのは 윤하나・이수진・정민호・한지훈・장서연・서현우・강미옥・오윤재・백준영・이수아・최은정・김동현 の12人。名札だけは taxi_driver・airport_staff・passerby・receptionist、声だけは announcement）
 - 確認状況の一覧は `npm run content:status`（`--strict` で reviewed: false があれば終了コード 1）
 
@@ -47,11 +49,13 @@
 3. 文法カードの説明を吹き出しの形（`bubbles`）で書けるようにし、答えたあとの1文（`answerNoteJa`）を足した（v2.31。CONTENT_FORMAT 7章・22-1）。
 4. もらう家具：第16章からは床（左手前）かラグ（テスト）。持ち物に入ったときは「持ち物に入りました。「部屋を飾る」で置けます」と知らせる（CONTENT_FORMAT 29-2）。
 
-**区切り2（次）**：教材担当から届くものを待つ。届いたら、別の worktree で先に検証し（docs/PROCEDURES.md「教材を別の worktree で先に確かめる」）、短い計画を出して承認を待つ。
-- **文法カード11枚**（grammar_021〜031。`grammar/ch10〜ch15.json`）：`bubbles` と `answerNoteJa` で書き直したもの（`content-inbox/` に届く）。入れるときは、ほかの項目（題・例文・ID）が変わっていないことを確かめて報告する。長さの決まりは `content.test.ts`。画面は e2e figures（吹き出しの数・見出し・吹き出しごとの図）と playthrough で確かめる。入れたら `content.test.ts` に「grammar_021〜031 は吹き出しの形」を足す。
-- **選択肢にしない組**（`src/data/confusables/`）：教材担当が `npm run quiz:list` の一覧（`e2e-output/quiz-list.md`）で、音が近くなったことで「どちらも正解に見える」組を見つけたら、足したものが届く（0〜10組の見込み）。
-- **docs/PART2_MATERIALS_PLAN.md の家具の表**（第16〜20章）：届いたら、そのままコミットする（中身は書き換えない）。
-- 見直しを終えたら HANDOFF を直してコミットし、**Phase 9 の本体は開発者の指示を待つ**。
+**区切り2 でしたこと**（コミット1〜5。2026-12-27。教材は別の worktree で先に検証してから計画を出した）
+1. docs/PART2_MATERIALS_PLAN.md に教材担当の「5-1. 家具の表（第16〜20章。案）」（届いたまま）。
+2. 文法カード11枚（grammar_021〜031）を吹き出しの形に入れ替えた（題・例文・ID・level・図の中身は同じ。`content.test.ts` で11枚が吹き出しの形であることを確かめる）。幅375 の写真は `e2e-output/review-bubbles-kugiri2/`。
+3. 選択肢にしない組に pair_007〜010（10組に）。
+4. まちがいの選択肢どうしも重ねない（v2.32。`confusables.ts` の `overlaps`）。quiz-list の太字を、ゲームが実際に選ぶものにした（それまでは太字の付け方が誤っていた。docs/DECISIONS.md）。
+
+**次**：**Phase 9 の本体は、開発者の指示を待つ**。第16〜20章の家具は、PART2_MATERIALS_PLAN 5-1 の案から、章を作るときに開発者が選ぶ。
 
 ---
 
