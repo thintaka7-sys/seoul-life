@@ -4,7 +4,7 @@
 
 // 拡張子を付けている：scripts/（Node・nodenext）からも型を確かめるため
 import type { GameEvent, Vocab } from '../../data/types.ts'
-import { avoids, NO_AVOID, type AvoidPairs } from './confusables.ts'
+import { avoids, NO_AVOID, overlaps, type AvoidPairs } from './confusables.ts'
 import { closeness, sortByCloseness, type Closeness, type ClosenessBy } from './closeness.ts'
 
 /** 1回の小テストの問題の数の上限 */
@@ -102,13 +102,22 @@ export function distractorOrder(answer: Vocab, sources: DistractorSources, rando
   return sortByCloseness(answer, result.map((c) => ({ ...c, korean: c.vocab.korean, japanese: c.vocab.japanese })), by, (c) => (c.tier === 4 ? 1 : 0)).map(({ vocab, tier, closeness }) => ({ vocab, tier, closeness }))
 }
 
+/**
+ * 選ぶ順（distractorOrder）の前から、まちがいの選択肢を選ぶ。選択肢どうしが重なるもの（confusables.ts の overlaps：
+ * 韓国語が同じ・かっこを除いた意味が同じ・選択肢にしない組）は飛ばす（skipped）。教材担当の一覧（quizList.ts）も、これで太字を決める
+ */
+export function chooseDistractors(order: readonly DistractorCandidate[], avoid: AvoidPairs = NO_AVOID, count = WORD_QUIZ_DISTRACTORS): { chosen: DistractorCandidate[]; skipped: DistractorCandidate[] } {
+  const chosen: DistractorCandidate[] = []
+  const skipped: DistractorCandidate[] = []
+  for (const candidate of order) {
+    if (chosen.length >= count) break
+    if (chosen.some((c) => overlaps(avoid, c.vocab, candidate.vocab))) skipped.push(candidate)
+    else chosen.push(candidate)
+  }
+  return { chosen, skipped }
+}
+
 /** まちがいの選択肢を選ぶ（選択肢どうしも、意味と韓国語が重ならないように） */
 export function pickDistractors(answer: Vocab, sources: DistractorSources, random: Random, by: ClosenessBy = 'korean', count = WORD_QUIZ_DISTRACTORS): Vocab[] {
-  const chosen: Vocab[] = []
-  for (const { vocab } of distractorOrder(answer, sources, random, by)) {
-    if (chosen.length >= count) break
-    if (chosen.some((c) => c.japanese === vocab.japanese || c.korean === vocab.korean)) continue
-    chosen.push(vocab)
-  }
-  return chosen
+  return chooseDistractors(distractorOrder(answer, sources, random, by), sources.avoid, count).chosen.map((c) => c.vocab)
 }

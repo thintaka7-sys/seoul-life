@@ -9,9 +9,9 @@
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { GENRE_LABELS, type Confusable, type GameEvent, type Vocab } from '../../src/data/types.ts'
-import { avoidPairs, avoids } from '../../src/learning/practice/confusables.ts'
+import { avoidPairs, avoids, meaningsOverlap } from '../../src/learning/practice/confusables.ts'
 import { isNear, syllableCount } from '../../src/learning/practice/closeness.ts'
-import { WORD_QUIZ_DISTRACTORS, WORD_QUIZ_MAX, chapterLearnWords, distractorOrder, type DistractorCandidate, type DistractorTier } from '../../src/learning/practice/wordQuiz.ts'
+import { WORD_QUIZ_DISTRACTORS, WORD_QUIZ_MAX, chapterLearnWords, chooseDistractors, distractorOrder, type DistractorCandidate, type DistractorTier } from '../../src/learning/practice/wordQuiz.ts'
 
 const ROOT = join(import.meta.dirname, '..', '..')
 const DATA_DIR = join(ROOT, 'src', 'data')
@@ -24,15 +24,10 @@ function readFolder<T>(folder: string): T[] {
     .flatMap((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')) as T[])
 }
 
-/** 意味の比べ方：かっこの中・句読点・空白を除く */
-function plainJa(text: string): string {
-  return text.replace(/（[^）]*）|\([^)]*\)/g, '').replace(/[、。！？!?「」『』・〜~\s]/g, '')
-}
-
 /** まぎらわしいかもしれない組（意味の片方がもう片方を含む・韓国語の片方がもう片方を含む（2字以上）） */
 export function confusable(a: Vocab, b: Vocab): string | null {
-  const ja = [plainJa(a.japanese), plainJa(b.japanese)]
-  if (ja[0] !== '' && ja[1] !== '' && (ja[0]?.includes(ja[1] ?? '') || ja[1]?.includes(ja[0] ?? ''))) return '意味が重なる'
+  // かっこの中・句読点・空白を除いて、片方がもう片方を含む（ゲームが、まちがいの選択肢どうしの重なりを見るのと同じ比べ方。confusables.ts）
+  if (meaningsOverlap(a.japanese, b.japanese)) return '意味が重なる'
   const ko = [a.korean.replace(/[\s.?!]/g, ''), b.korean.replace(/[\s.?!]/g, '')]
   const shorter = (ko[0]?.length ?? 0) <= (ko[1]?.length ?? 0) ? ko[0] : ko[1]
   const longer = shorter === ko[0] ? ko[1] : ko[0]
@@ -102,17 +97,22 @@ function main() {
           }
           const cell = (order: DistractorCandidate[], by: 'korean' | 'japanese') => {
             if (order.length === 0) return '（候補なし。問題を作れない）'
-            const items = order.slice(0, LISTED).map((o, i) => {
+            // 太字は、ゲームと同じ選び方（chooseDistractors）で選ばれるもの。選択肢どうしが重なって飛ばすものには印を付ける（区切り2）
+            const { chosen, skipped } = chooseDistractors(order, avoid)
+            const shown = order.filter((o, i) => i < LISTED || chosen.includes(o))
+            const items = shown.map((o) => {
               const near = isNear(o.closeness) ? '' : '（遠い）'
               const size = by === 'korean' ? `${syllableCount(o.vocab.korean)}音節${o.closeness.sound > 0 ? `・音${o.closeness.sound}` : ''}` : `${[...o.vocab.japanese].length}字`
-              const text = `${label(o.vocab)}${TIER_MARKS[o.tier]}${word(o.vocab)}［${size}］${near}`
-              return i < WORD_QUIZ_DISTRACTORS ? `**${text}**` : text
+              const skip = skipped.includes(o) ? '（前の選択肢と重なるので選ばない）' : ''
+              const text = `${label(o.vocab)}${TIER_MARKS[o.tier]}${word(o.vocab)}［${size}］${near}${skip}`
+              return chosen.includes(o) ? `**${text}**` : text
             })
-            const rest = order.length > LISTED ? `ほか${order.length - LISTED}語` : ''
+            const rest = order.length > shown.length ? `ほか${order.length - shown.length}語` : ''
             return [...items, rest].filter((x) => x !== '').join('<br>')
           }
           const listenOrder = distractorOrder(v, sources, undefined, 'korean')
-          const nearCount = new Set(listenOrder.filter((o) => o.tier !== 4 && isNear(o.closeness)).map((o) => o.vocab.korean)).size
+          // ゲームが選ぶもの（選択肢どうしが重なるものを飛ばしたあと）のうち、近い候補の数
+          const nearCount = chooseDistractors(listenOrder, avoid).chosen.filter((o) => o.tier !== 4 && isNear(o.closeness)).length
           if (nearCount < WORD_QUIZ_DISTRACTORS) shortOfNear.push(`- 第${event.chapter}章 ${event.id}：${word(v)}［${syllableCount(v.korean)}音節］（近い候補 ${nearCount}語）`)
           const flag = nearCount < WORD_QUIZ_DISTRACTORS ? '<br>⚑ 近い候補が足りない' : ''
           const removedCell = removed.length > 0 ? `<br>外した：${removed.map((o) => `~~${word(o.vocab)}~~`).join('・')}（選択肢にしない組）` : ''
@@ -131,6 +131,7 @@ function main() {
     `- 決まり（GAME_SPEC 4-2）：「覚えよう」の単語から${WORD_QUIZ_MAX}語まで、1語1問。意味を選ぶ・聞いて選ぶを交互に出し、選択肢は正解を入れて3つ。`,
     '- まちがいの選択肢の範囲：① 覚えた単語・同じジャンル、② 覚えた単語・ほかのジャンル、③ 同じ「覚えよう」の単語、④ 同じ章の「覚えよう」の単語（まだ見ていない単語を含む）。',
     '- 選ぶ順（Phase 9 の前の見直し）：①〜③を先に、④は足りないときだけ。その中では正解に近いものから2つ選ぶ（太字が、ゲームが選ぶもの。ゲームでは近さが同じものの中はランダムなので、太字は一例）。',
+    '- 選択肢どうしの重なり（区切り2。2026-12-27）：まちがいの選択肢の2つが、韓国語が同じ・かっこの中と句読点を除いた意味の片方がもう片方を含む（⚠ の「意味が重なる」と同じ。「ありがとうございます」と「ありがとう（タメ口）」、「さようなら（…）」の2つなど）・選択肢にしない組のときは、あとのほうを飛ばして次を選ぶ。表では「（前の選択肢と重なるので選ばない）」と書く。練習・今日の復習・リスニングも同じ。',
     '  - 意味を選ぶ：日本語の字数が近いもの（差が2字以内か1.5倍まで → 2倍まで → それより遠い）。',
     '  - 聞いて選ぶ：正解に空白がないなら空白のある言い方は後ろ → 音節の差が1以内 → 2 → それより遠い → 音の近さ（「音n」：1音節目の初声・中声、最後の音節が同じ数）。練習・今日の復習の「韓国語で何と言いますか」「（　）に入る言葉」も同じ比べ方。',
     '  - （遠い）：空白の違いがあるか、長さの差が近い段でないもの。⚑：聞いて選ぶで、近い候補が2つに足りない単語（下に一覧）。',

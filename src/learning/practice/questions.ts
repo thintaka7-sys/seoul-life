@@ -7,7 +7,7 @@ import { formQuestions, parseFormId } from '../forms/forms'
 import { shuffle, type Random } from '../hangul/quiz'
 import { normalizeAnswer } from '../judge/judgeAnswer'
 import { parseReviewKey } from '../review/review'
-import { avoids, NO_AVOID, type AvoidPairs } from './confusables'
+import { avoids, NO_AVOID, overlaps, type AvoidPairs } from './confusables'
 import { sortByCloseness, type ClosenessBy } from './closeness'
 
 /** 問題に出す韓国語（読みと意味つき） */
@@ -211,16 +211,16 @@ function vocabPhrase(v: Vocab): Phrase {
  * 単語のまちがいの選択肢を、選ぶ順に並べてから重ならないように取る（Phase 9 の前の見直し）。
  * 覚えた単語が先（learned）。その中では正解に近いもの（closeness.ts：空白の有無・長さ・音）が先、近さが同じなら同じジャンルが先、それも同じならランダム
  */
-function pickWordDistractors(v: Vocab, others: readonly Vocab[], by: ClosenessBy, learned: ReadonlySet<string> | undefined, random: Random, count = OPTION_COUNT - 1): Vocab[] {
+function pickWordDistractors(v: Vocab, others: readonly Vocab[], by: ClosenessBy, learned: ReadonlySet<string> | undefined, random: Random, avoid: AvoidPairs, count = OPTION_COUNT - 1): Vocab[] {
   const key = by === 'korean' ? (o: Vocab) => o.korean : (o: Vocab) => o.japanese
   const known = (o: Vocab) => learned === undefined || learned.has(o.id)
   const mixed = [...shuffle(others.filter((o) => o.genre === v.genre), random), ...shuffle(others.filter((o) => o.genre !== v.genre), random)]
-  const used = new Set([key(v)])
   const result: Vocab[] = []
   for (const o of sortByCloseness(v, mixed, by, (o) => (known(o) ? 0 : 1))) {
     if (result.length >= count) break
-    if (used.has(key(o))) continue
-    used.add(key(o))
+    if (key(o) === key(v)) continue
+    // まちがいの選択肢どうしも重ねない（韓国語・かっこを除いた意味・選択肢にしない組。区切り2）
+    if (result.some((r) => overlaps(avoid, r, o))) continue
     result.push(o)
   }
   return result
@@ -239,7 +239,7 @@ export function wordQuestions(v: Vocab, pool: readonly Vocab[], options: Questio
   const base = { key, chapter, model }
   const questions: PracticeQuestion[] = []
 
-  const wrongMeanings = pickWordDistractors(v, others, 'japanese', options.learnedWords, random)
+  const wrongMeanings = pickWordDistractors(v, others, 'japanese', options.learnedWords, random, avoid)
   if (wrongMeanings.length > 0) {
     questions.push({
       ...base,
@@ -249,7 +249,7 @@ export function wordQuestions(v: Vocab, pool: readonly Vocab[], options: Questio
       body: { type: 'choose', options: shuffle([v, ...wrongMeanings], random).map((o) => jaOption(o.japanese)), answers: [v.japanese] },
     })
   }
-  const wrongWords = pickWordDistractors(v, others, 'korean', options.learnedWords, random)
+  const wrongWords = pickWordDistractors(v, others, 'korean', options.learnedWords, random, avoid)
   if (wrongWords.length > 0) {
     const koOptions = shuffle([v, ...wrongWords], random).map((o) => koOption(o))
     questions.push({ ...base, form: 'jaKo', heading: '韓国語で何と言いますか', prompt: { kind: 'japanese', text: v.japanese, hint: null }, body: { type: 'choose', options: koOptions, answers: [v.korean] } })
