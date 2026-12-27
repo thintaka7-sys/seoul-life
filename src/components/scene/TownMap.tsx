@@ -1,6 +1,7 @@
-import type { CSSProperties } from 'react'
+import { useLayoutEffect, useRef, type CSSProperties } from 'react'
 import type { ImageAsset, Location, MapArea } from '../../data/types'
 import { assetUrl } from './assetUrl'
+import { keepLabelsInside } from './mapLabels'
 
 /** 地区のマップの出口（押すと、ほかの地区のマップに切り替える） */
 export interface MapExit {
@@ -25,8 +26,33 @@ const areaStyle = (area: MapArea): CSSProperties => ({ left: `${area.x}%`, top: 
 
 /** 地区のマップの絵と、施設を押せる印 */
 export function TownMap({ image, locations, isOpen, targetIds, onSelect, exits = [] }: TownMapProps) {
+  const mapRef = useRef<HTMLDivElement>(null)
+  // 札の中身（開いたか・目標か）や画面の幅が変わったら、はみ出しを直し直す
+  const labelsKey = locations.map((l) => `${l.id}:${isOpen(l.id) ? 1 : 0}:${targetIds.has(l.id) ? 1 : 0}`).join(',') + '|' + exits.map((e) => e.nameJa).join(',')
+  useLayoutEffect(() => {
+    const map = mapRef.current
+    if (map === null) return
+    keepLabelsInside(map)
+    // 字の形（フォント）が読み込まれると札の幅が変わるので、そのあとにも直す
+    let alive = true
+    void document.fonts?.ready.then(() => {
+      if (alive) keepLabelsInside(map)
+    })
+    if (typeof ResizeObserver === 'undefined') {
+      return () => {
+        alive = false
+      }
+    }
+    const observer = new ResizeObserver(() => keepLabelsInside(map))
+    observer.observe(map)
+    return () => {
+      alive = false
+      observer.disconnect()
+    }
+  }, [labelsKey])
+
   return (
-    <div className="town-map" style={{ aspectRatio: `${image.width} / ${image.height}` }}>
+    <div ref={mapRef} className="town-map" style={{ aspectRatio: `${image.width} / ${image.height}` }}>
       <img className="town-map__img" src={assetUrl(image.src)} width={image.width} height={image.height} alt="" decoding="async" />
       {locations.map((loc) => {
         const open = isOpen(loc.id)

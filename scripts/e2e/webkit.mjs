@@ -11,6 +11,10 @@
 // 確かめること（章の「覚えよう」の段階を、1つずつ途中から始めて、カードを1枚ずつめくる）：
 //   - カードの中の文字・図が、カードの右の端からはみ出さない
 //   - ページに横スクロールが出ない
+// マップ（Phase 9 区切り1。釜山で地区が3つになったので足した。--chapters を付けても、いつも確かめる）：
+//   - 札のある施設ごとに、その施設の最初のイベントが次の目標になるセーブデータでマップを開き、地区を1つずつ切り替えて、
+//     札（「目標」の印も含む）がマップの絵の外にはみ出さない・地区の切り替えのボタンが1行に並び高さ44px以上・横スクロールなし
+//   - --shots なら、地区ごとに map-幅-地区.png を撮る（目標の印が付いた状態は、その施設の最初の目標のとき）
 // Windows の WebKit は iPhone の Safari と同じではない（字の形・幅は少し違う）。見つけられるのは、折り方（word-break など）の違いによるはみ出し。
 // 写真は e2e-output/webkit/ に出す。
 
@@ -35,6 +39,8 @@ const allShots = process.argv.includes('--shots')
 const dataDir = new URL('../../src/data/', import.meta.url)
 const readDir = (d) => readdirSync(new URL(`${d}/`, dataDir)).filter((f) => f.endsWith('.json')).sort().flatMap((f) => JSON.parse(readFileSync(new URL(`${d}/${f}`, dataDir), 'utf8')))
 const events = readDir('events')
+const locations = JSON.parse(readFileSync(new URL('locations/locations.json', dataDir), 'utf8'))
+const districts = JSON.parse(readFileSync(new URL('districts/districts.json', dataDir), 'utf8'))
 const earlierEvents = (e) => events.filter((x) => x.chapter < e.chapter).map((x) => x.id)
 
 // 確かめる「覚えよう」の段階（章の順・ファイルの順）
@@ -84,6 +90,29 @@ const inspectCard = (page) =>
     }
   })
 
+/** いま出ているマップ（札のはみ出し・地区の切り替え・横スクロール） */
+const inspectMap = (page) =>
+  page.evaluate(() => {
+    const map = document.querySelector('.town-map')
+    if (map === null) return null
+    const m = map.getBoundingClientRect()
+    const labelsOut = [...map.querySelectorAll('.town-map__label')]
+      .filter((el) => {
+        const r = el.getBoundingClientRect()
+        return r.left < m.left - 1 || r.right > m.right + 1 || r.top < m.top - 1 || r.bottom > m.bottom + 1
+      })
+      .map((el) => (el.textContent ?? '').trim())
+    const tabs = [...document.querySelectorAll('.district-tab')].map((b) => b.getBoundingClientRect())
+    return {
+      labels: map.querySelectorAll('.town-map__label').length,
+      labelsOut,
+      tabs: tabs.length,
+      tabsOneRow: tabs.every((r) => Math.abs(r.top - (tabs[0]?.top ?? 0)) < 1),
+      tabsLow: tabs.filter((r) => r.height < 44).length,
+      overflowX: document.documentElement.scrollWidth > window.innerWidth,
+    }
+  })
+
 const clickButton = (page, text) =>
   page.evaluate((t) => {
     const b = [...document.querySelectorAll('main button, body button')].find((x) => x.textContent.replace(/▼/g, '').trim() === t && !x.disabled && !x.closest('[inert]'))
@@ -93,6 +122,63 @@ const clickButton = (page, text) =>
   }, text)
 
 let shotNo = 0
+
+/** マップ：札のある施設ごとに、その施設の最初のイベントが次の目標になる所から開く（目標の印の付いた札を確かめる） */
+async function checkMaps(page, W) {
+  const order = events.map((e) => e.id)
+  const firstAt = locations
+    .filter((l) => l.mapArea !== undefined)
+    .flatMap((l) => {
+      const e = events.find((x) => x.location === l.id)
+      return e === undefined ? [] : [{ location: l, event: e }]
+    })
+  for (const { location: l, event: e } of firstAt) {
+    const done = order.slice(0, order.indexOf(e.id))
+    const save = saveAtHome({ progress: { currentLocationId: 'home', completedEvents: [...new Set(['event_004', 'event_005', ...done])] }, stats: { xp: 5000, levelShown: 99 } })
+    await page.goto(url)
+    await page.evaluate(
+      ([settings, saveData]) => {
+        localStorage.clear()
+        localStorage.setItem('seoul-life:settings', JSON.stringify(settings))
+        localStorage.setItem('seoul-life:save', JSON.stringify(saveData))
+      },
+      [FAST_SETTINGS, save],
+    )
+    await page.reload()
+    await page.waitForSelector('button', { timeout: 20_000 })
+    await clickButton(page, 'つづきから')
+    await sleep(400)
+    if ((await inspectMap(page)) === null) await clickButton(page, '外に出る（マップへ）')
+    let info = null
+    for (let t = 0; t < 30 && info === null; t++) {
+      await sleep(100)
+      info = await inspectMap(page)
+    }
+    const label = `幅${W} マップ（${l.nameJa}の最初の目標 ${e.id}）`
+    if (info === null) {
+      check(`${label}：マップが出る`, false)
+      continue
+    }
+    // 出ている地区（目標の地区）と、ほかの地区を1つずつ
+    const open = await page.evaluate(() => [...document.querySelectorAll('.district-tab')].map((b) => b.textContent.replace('● 目標', '').trim()))
+    const names = open.length > 0 ? open : ['（切り替えなし）']
+    for (const name of names) {
+      if (open.length > 0) {
+        await page.evaluate((n) => [...document.querySelectorAll('.district-tab')].find((b) => b.textContent.replace('● 目標', '').trim() === n)?.click(), name)
+        await sleep(250)
+      }
+      const m = await inspectMap(page)
+      const ok = m !== null && m.labelsOut.length === 0 && m.tabsOneRow && m.tabsLow === 0 && !m.overflowX
+      check(`${label}・${name}：札がマップの外にはみ出さず、地区の切り替えは1行・高さ44px以上、横スクロールなし`, ok, ok ? '' : JSON.stringify(m))
+      const district = districts.find((d) => d.nameJa === name)?.id ?? 'town'
+      if (!ok || (allShots && district === l.district)) {
+        shotNo++
+        await page.addStyleTag({ content: '.toast-area { display: none !important; }' })
+        await page.screenshot({ path: join(outDir, `map-${W}-${district}-${l.id}${ok ? '' : '-NG'}.png`), fullPage: true })
+      }
+    }
+  }
+}
 for (const W of widths) {
   // iPhone 13 の Safari の設定（縦の幅だけ変える）
   const context = await browser.newContext({ ...devices['iPhone 13'], viewport: { width: W, height: 700 } })
@@ -147,6 +233,7 @@ for (const W of widths) {
       if (!(await clickButton(page, '次へ'))) break
     }
   }
+  await checkMaps(page, W)
   await context.close()
 }
 await browser.close()
