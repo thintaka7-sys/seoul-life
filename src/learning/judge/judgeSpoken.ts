@@ -4,9 +4,11 @@
 // - 認識結果では、数が数字で書かれることがある（한 잔 → 1잔）。話す答えに限り、正解の数の言葉を数字にした形も正解にする（計画 Q12）。
 // - 音声認識は、同じ音でも別のつづりを選ぶことがある。話す答えに限り、同じ音として発音される母音（ㅐ・ㅔ など）を同じとみなし、
 //   文の頭・終わりのつなぎの声（음・어・으）は無視する（BUG-004、Q1 の A）。意味の違う言葉は通さないため、1字違いなどは許さない。
+// - 英字1文字（映画館の席の列 G열）は、認識結果が「지열」でも「G열」でも同じになるよう、正解と認識結果の両方で読み（G → 지）にそろえる（Phase 9 区切り2 の計画 Q3）。
 
 import { composeSyllable, splitSyllable } from '../hangul/jamo'
 import { judgeAnswer } from './judgeAnswer'
+import { spellOutSingleLetters } from './latinLetters'
 
 /** 今の発音でほぼ区別されない母音を、1つにそろえる（ㅐ＝ㅔ、ㅒ＝ㅖ、ㅙ＝ㅚ＝ㅞ） */
 const SAME_SOUND_VOWELS: Readonly<Record<string, string>> = {
@@ -118,16 +120,16 @@ export function judgeSpoken(alternatives: readonly string[], answers: readonly s
     const v = numeralVariant(a)
     if (v !== null && !original.has(v)) original.set(v, a)
   }
-  // 母音をそろえた形 → 元の正解
+  // 英字1文字を読みにし、母音をそろえた形 → 元の正解
   const unified = new Map<string, string>()
   for (const [form, answer] of original) {
-    const u = unifySameSoundVowels(form)
+    const u = unifySameSoundVowels(spellOutSingleLetters(form))
     if (!unified.has(u)) unified.set(u, answer)
   }
   const candidates = [...unified.keys()]
   for (const heard of alternatives) {
     for (const form of new Set([heard, stripFillers(heard)])) {
-      const result = judgeAnswer(unifySameSoundVowels(form), candidates)
+      const result = judgeAnswer(unifySameSoundVowels(spellOutSingleLetters(form)), candidates)
       if (result.kind !== 'incorrect') return { kind: 'correct', matched: unified.get(result.matched) ?? result.matched, heard }
     }
   }

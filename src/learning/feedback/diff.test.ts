@@ -60,3 +60,12 @@ describe('diffDigits（数字の答え）', () => {
     expect(marked(diffDigits('3時20分', '3:30').expected)).toBe('3:[3]0')
   })
 })
+
+describe('英字の大文字・小文字（Phase 9 区切り2）', () => {
+  it('大文字・小文字の違いは、違う文字にしない（表示は書いたまま）', () => {
+    const d = diffText('g열 8번', 'G열 7번')
+    expect(marked(d.given)).toBe('g열 [8]번')
+    expect(marked(d.expected)).toBe('G열 [7]번')
+    expect(d.distance).toBe(2)
+  })
+})

@@ -1,6 +1,6 @@
 // 答えた後の見せ方（GAME_SPEC 4-0）：自分の答えと正解の、違うところを求める。
 // 判定と同じ形に整えてから（空白・句読点・全角半角・NFC。judgeAnswer の normalizeAnswer）、1文字（ハングルは1音節）ずつ比べる。
-// 両方に共通する文字の並び（最長共通部分列）を「同じ」とし、残りを「違う」とする。
+// 両方に共通する文字の並び（最長共通部分列）を「同じ」とし、残りを「違う」とする。英字の大文字・小文字は同じとみなす（判定と同じ。G열 と g열）。
 // - 自分の答えの「違う」文字：間違えた文字・余分な文字
 // - 正解の「違う」文字：正しい文字・足りない文字
 
@@ -70,7 +70,10 @@ function toParts(chars: readonly string[], common: readonly boolean[]): DiffPart
 export function diffText(given: string, expected: string): Omit<AnswerDiff, 'target'> {
   const a = [...given]
   const b = [...expected]
-  const { inA, inB, length } = commonMarks(a, b)
+  const { inA, inB, length } = commonMarks(
+    a.map((c) => c.toLowerCase()),
+    b.map((c) => c.toLowerCase()),
+  )
   return { given: toParts(a, inA), expected: toParts(b, inB), distance: a.length + b.length - 2 * length }
 }
 

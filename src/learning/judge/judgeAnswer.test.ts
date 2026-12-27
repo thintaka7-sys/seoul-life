@@ -66,3 +66,15 @@ describe('judgeAnswer', () => {
     expect(judgeAnswer('감사합니ㄷ', ['감사합니다.'])).toEqual({ kind: 'incorrect' })
   })
 })
+
+describe('英字の大文字・小文字（Phase 9 区切り2 の計画 Q3）', () => {
+  it('大文字・小文字の違いだけなら正解（G열 を g열 と書いても）', () => {
+    expect(judgeAnswer('제가 앉은 자리는 g열 7번이에요', ['제가 앉은 자리는 G열 7번이에요.'])).toEqual({ kind: 'correct', matched: '제가 앉은 자리는 G열 7번이에요.' })
+    expect(judgeAnswer('제가 앉은 자리는 ｇ열 7번이에요', ['제가 앉은 자리는 G열 7번이에요.'])).toEqual({ kind: 'correct', matched: '제가 앉은 자리는 G열 7번이에요.' })
+    expect(judgeAnswer('제가 앉은 자리는 g열7번이에요', ['제가 앉은 자리는 G열 7번이에요.'])).toEqual({ kind: 'spacing', matched: '제가 앉은 자리는 G열 7번이에요.' })
+  })
+
+  it('違う英字は不正解', () => {
+    expect(judgeAnswer('제가 앉은 자리는 F열 7번이에요', ['제가 앉은 자리는 G열 7번이에요.'])).toEqual({ kind: 'incorrect' })
+  })
+})

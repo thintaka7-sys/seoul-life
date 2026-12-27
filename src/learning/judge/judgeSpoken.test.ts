@@ -75,3 +75,19 @@ describe('話す答えの判定のゆるめ方（BUG-004、Q1 の A）', () => {
     expect(judgeSpoken(['안녕히 계세요'], ['안녕히 가세요.'])).toMatchObject({ kind: 'incorrect' })
   })
 })
+
+describe('英字1文字（映画館の席の列 G열。Phase 9 区切り2 の計画 Q3）', () => {
+  const answers = ['제가 앉은 자리는 G열 7번이에요.', '제가 앉은 자리는 G열 칠 번이에요.']
+
+  it('認識結果が「지열」「지 열」「G열」「g열」のどれでも通じる', () => {
+    for (const heard of ['제가 앉은 자리는 지열 7번이에요', '제가 앉은 자리는 지 열 칠 번이에요', '제가 앉은 자리는 G열 7번이에요', '제가 앉은 자리는 g열 7번이에요']) {
+      expect([heard, judgeSpoken([heard], answers)]).toMatchObject([heard, { kind: 'correct' }])
+    }
+    expect(judgeSpoken(['제가 앉은 자리는 지열 7번이에요'], answers)).toMatchObject({ matched: '제가 앉은 자리는 G열 7번이에요.' })
+  })
+
+  it('違う列は通さない', () => {
+    expect(judgeSpoken(['제가 앉은 자리는 비열 7번이에요'], answers)).toMatchObject({ kind: 'incorrect' })
+    expect(judgeSpoken(['제가 앉은 자리는 F열 7번이에요'], answers)).toMatchObject({ kind: 'incorrect' })
+  })
+})
