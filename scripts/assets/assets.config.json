@@ -164,6 +164,15 @@
         "smile",
         "troubled"
       ]
+    },
+    {
+      "id": "grandmother",
+      "sheet": "char_grandmother_sheet",
+      "expressions": [
+        "normal",
+        "smile",
+        "troubled"
+      ]
     }
   ],
   "backgrounds": [
@@ -226,7 +235,10 @@
     { "id": "hospital_lobby", "file": "bg_hospital_lobby" },
     { "id": "snow_park", "file": "bg_snow_park" },
     { "id": "seoul_station", "file": "bg_seoul_station" },
-    { "id": "ktx", "file": "bg_ktx" }
+    { "id": "ktx", "file": "bg_ktx" },
+    { "id": "grandma_house", "file": "bg_grandma_house" },
+    { "id": "busan_beach", "file": "bg_busan_beach" },
+    { "id": "fish_market", "file": "bg_fish_market" }
   ],
   "cg": [
     { "id": "croffle", "file": "cg_croffle" },
@@ -390,6 +402,7 @@
   ],
   "maps": [
     { "id": "town", "file": "map_town.png" },
-    { "id": "downtown", "file": "map_downtown" }
+    { "id": "downtown", "file": "map_downtown" },
+    { "id": "busan", "file": "map_busan" }
   ]
 }

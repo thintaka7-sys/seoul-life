@@ -540,11 +540,13 @@ describe('第6章：本屋・駅・絵本（Phase 5 区切り3）', () => {
 })
 
 describe('第7章：繁華街の地区・市場・おかみ（Phase 5 区切り4）', () => {
-  it('地区は「家の近く」と「繁華街」。どちらにもマップの絵がある。繁華街には、家の近くへ戻る地下鉄の駅の出口がある', () => {
+  it('地区は「家の近く」「繁華街」「釜山」（第16章で足した）。どれにもマップの絵がある。繁華街には家の近くへ戻る地下鉄の駅の出口、釜山には家の近くへ戻る釜山駅の出口がある', () => {
     expect(content.districts.map((d) => [d.id, d.nameJa])).toEqual([
       ['town', '家の近く'],
       ['downtown', '繁華街'],
+      ['busan', '釜山'],
     ])
+    expect(content.districts.find((d) => d.id === 'busan')?.exits.map((e) => [e.nameJa, e.to])).toEqual([['釜山駅（ソウルへ）', 'town']])
     for (const d of content.districts) expect(assets.maps[d.map], d.id).toBeDefined()
     expect(content.districts.find((d) => d.id === 'downtown')?.exits.map((e) => e.to)).toEqual(['town'])
   })
@@ -647,7 +649,7 @@ describe('施設の画面に立つ人（区切り4 のあとの直し）', () =>
 
   it('次のイベントがその施設にないとき（ほかの施設が次・全部終えた）は、働いている人', () => {
     const staff = Object.fromEntries(content.locations.map((l) => [l.id, at(l.id, undefined)]))
-    expect(staff).toEqual({ home: null, cafe: 'cafe_staff', convenience_store: 'store_clerk', bookstore: 'bookstore_clerk', park: null, station: null, market: 'market_vendor', pharmacy: 'pharmacist', pocha: 'market_vendor', big_cafe: 'big_cafe_staff', hospital: 'doctor' })
+    expect(staff).toEqual({ home: null, cafe: 'cafe_staff', convenience_store: 'store_clerk', bookstore: 'bookstore_clerk', park: null, station: null, market: 'market_vendor', pharmacy: 'pharmacist', pocha: 'market_vendor', big_cafe: 'big_cafe_staff', hospital: 'doctor', grandma_house: 'grandmother', busan_beach: null, fish_market: null })
   })
 
   it('名札だけの人物は、名前のない人物。放送は声だけ', () => {
@@ -658,6 +660,7 @@ describe('施設の画面に立つ人（区切り4 のあとの直し）', () =>
       ['announcement', 'none'],
       ['passerby', 'silhouette'],
       ['receptionist', 'silhouette'],
+      ['fish_vendor', 'silhouette'],
     ])
     expect(content.characters.find((c) => c.id === 'announcement')?.roleJa).toBe('放送')
   })
@@ -698,6 +701,42 @@ describe('第2部（Phase 8）の準備', () => {
       // locations.json に入れたら、計画の位置と同じにする（変えるときはここも直す）
       const added = findLocation(id)
       if (added !== undefined) expect(added).toMatchObject({ district: 'downtown', mapArea: area })
+    }
+  })
+})
+
+describe('釜山の地区（Phase 9 第16章。GAME_SPEC 6-1・CONTENT_FORMAT 31-4）', () => {
+  type Area = { x: number; y: number; w: number; h: number }
+  const overlaps = (a: Area, b: Area) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
+  const inside = (a: Area) => a.x >= 0 && a.y >= 0 && a.x + a.w <= 100 && a.y + a.h <= 100
+
+  it('施設はおばあさんの家・海辺・魚市場。曲は自宅・公園・市場の使い回し、立つのはおばあさんだけ', () => {
+    expect(content.locations.filter((l) => l.district === 'busan').map((l) => [l.id, l.nameJa, l.bgm, l.staff ?? null])).toEqual([
+      ['grandma_house', 'おばあさんの家', 'home', 'grandmother'],
+      ['busan_beach', '海辺', 'park', null],
+      ['fish_market', '魚市場', 'market', null],
+    ])
+  })
+
+  it('第15章の最後のイベント（event_072。KTX）で、おばあさんの家が開く', () => {
+    expect(content.events.find((e) => e.id === 'event_072')).toMatchObject({ chapter: 15, unlocks: ['grandma_house'] })
+  })
+
+  it('札の位置は、マップの絵の建物に合わせた所（絵を見て決めた）。たがいに重ならず、マップの外にはみ出さない', () => {
+    const busan = content.districts.find((d) => d.id === 'busan')
+    const areas: [string, Area][] = [
+      ...content.locations.flatMap((l): [string, Area][] => (l.district === 'busan' && l.mapArea !== undefined ? [[l.id, l.mapArea]] : [])),
+      ...(busan?.exits ?? []).map((e): [string, Area] => [e.nameJa, e.mapArea]),
+    ]
+    expect(areas).toEqual([
+      ['grandma_house', { x: 62, y: 35, w: 28, h: 13 }], // 右のまん中の、海に面した坂の赤い屋根と庭のある家
+      ['busan_beach', { x: 2, y: 22, w: 44, h: 20 }], // 上の左の弓の形の砂浜
+      ['fish_market', { x: 10, y: 48, w: 48, h: 15 }], // 左のまん中の波の形の屋根の建物と、港の漁船
+      ['釜山駅（ソウルへ）', { x: 33, y: 70, w: 56, h: 15 }], // いちばん下のまん中のガラスの駅舎
+    ])
+    for (const [id, area] of areas) {
+      expect(inside(area), id).toBe(true)
+      for (const [id2, area2] of areas) if (id2 !== id) expect(overlaps(area, area2), `${id} と ${id2}`).toBe(false)
     }
   })
 })

@@ -223,6 +223,9 @@
     "requires": [
       "event_071"
     ],
+    "unlocks": [
+      "grandma_house"
+    ],
     "objectiveJa": "KTX に乗って、釜山へ出発しよう",
     "actionJa": "KTX に乗る",
     "steps": [

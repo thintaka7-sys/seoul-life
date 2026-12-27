@@ -9,5 +9,8 @@
   { "id": "pharmacy", "nameJa": "薬局", "district": "downtown", "mapArea": { "x": 71, "y": 63, "w": 25, "h": 14 }, "bgm": "bookstore", "staff": "pharmacist" },
   { "id": "pocha", "nameJa": "ポジャンマチャ", "district": "downtown", "mapArea": { "x": 2, "y": 61, "w": 39, "h": 14 }, "bgm": "market", "staff": "market_vendor" },
   { "id": "big_cafe", "nameJa": "大きなカフェ", "district": "downtown", "mapArea": { "x": 55, "y": 36, "w": 40, "h": 20 }, "bgm": "cafe", "staff": "big_cafe_staff" },
-  { "id": "hospital", "nameJa": "病院", "district": "downtown", "mapArea": { "x": 60, "y": 6, "w": 37, "h": 24 }, "bgm": "bookstore", "staff": "doctor" }
+  { "id": "hospital", "nameJa": "病院", "district": "downtown", "mapArea": { "x": 60, "y": 6, "w": 37, "h": 24 }, "bgm": "bookstore", "staff": "doctor" },
+  { "id": "grandma_house", "nameJa": "おばあさんの家", "district": "busan", "mapArea": { "x": 62, "y": 35, "w": 28, "h": 13 }, "bgm": "home", "staff": "grandmother" },
+  { "id": "busan_beach", "nameJa": "海辺", "district": "busan", "mapArea": { "x": 2, "y": 22, "w": 44, "h": 20 }, "bgm": "park" },
+  { "id": "fish_market", "nameJa": "魚市場", "district": "busan", "mapArea": { "x": 10, "y": 48, "w": 48, "h": 15 }, "bgm": "market" }
 ]
