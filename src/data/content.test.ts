@@ -707,6 +707,17 @@ describe('Phase 9 の前の見直し（2026-12-27）', () => {
     expect(content.grammar.flatMap((g) => grammarBubbleIssues(g))).toEqual([])
   })
 
+  it('第2部の文法カード（grammar_021〜031。第10〜15章）は、吹き出しの形（bubbles）で書き、答えたあとの1文（answerNoteJa）がある（区切り2。第1部のカードは今までの形のまま）', () => {
+    const part2 = Array.from({ length: 11 }, (_, i) => `grammar_0${21 + i}`)
+    for (const id of part2) {
+      const g = content.grammar.find((x) => x.id === id)
+      expect(g, id).toBeDefined()
+      expect(g?.bubbles?.length ?? 0, `${id} の吹き出し`).toBeGreaterThanOrEqual(2)
+      expect(g?.answerNoteJa, `${id} の answerNoteJa`).toBeTruthy()
+      expect(g?.explanation, `${id} の explanation`).toBeUndefined()
+    }
+  })
+
   it('第16章からの、物語の中でもらう家具は、床（左手前）かラグに置く。同じ章で2点もらうときは別の場所（docs/CONTENT_FORMAT.md 29-2）', () => {
     const chapterOf = new Map(content.events.map((e) => [e.id, e.chapter]))
     const gifts = content.furniture.flatMap((f) => (f.giftEvent === undefined ? [] : [{ f, chapter: chapterOf.get(f.giftEvent) ?? 0 }])).filter((x) => x.chapter >= 16)
