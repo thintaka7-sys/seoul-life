@@ -25,7 +25,7 @@
 | QA_REPORT.md | Phase 8 まで、すべての不具合（BUG-001〜018）が再検証OK。Phase 8 の記録は docs/archive/QA_REPORT_phase8.md に移した。**次の不具合の番号は BUG-019** |
 | セーブデータ | **v9**（`seoul-life:save`。`src/storage/saveData.ts`）・設定 **v9**（`seoul-life:settings`）。Phase 8 では形を変えていない。形を変えるときは確認を取る（3章） |
 
-**Phase 9 区切り2 のあとの e2e**（2026-12-28。手元の preview、9fa0f58 の build。1本ずつ）：playthrough --from 17（2つの幅）304・--from 1（2つの幅）3734、figures（`--grammar grammar_033,grammar_034,grammar_035`）492、webkit（全部の章のカードとマップ。幅320・375）880。すべて OK。公開URLの結果は2章
+**Phase 9 区切り2 のあとの e2e**（2026-12-28。手元の preview、9fa0f58 の build。1本ずつ）：playthrough --from 17（2つの幅）304・--from 1（2つの幅）3734、figures（`--grammar grammar_033,grammar_034,grammar_035`）492、webkit（全部の章のカードとマップ。幅320・375）880。すべて OK。公開URL（1a4e23d）：playthrough --from 16（2つの幅）586・webkit --chapters 17（カードとマップ）92、すべて OK
 
 **Phase 9 区切り1 のあとの e2e**（2026-12-28。手元の preview、983d4f3 の build。1本ずつ）：playthrough --from 1（2つの幅）3502・--from 16（2つの幅）350、webkit（全部の章のカードとマップ。幅320・375）834、figures 460。すべて OK。公開URL（6f3797d）：playthrough --from 15（2つの幅）608・webkit --chapters 16（カードとマップ）94、すべて OK
 
