@@ -51,6 +51,10 @@
     "fish_market": {
       "src": "audio/bgm_fish_market.mp3?v=0f6fa7d277",
       "duration": 160
+    },
+    "cinema": {
+      "src": "audio/bgm_cinema.mp3?v=af46ee60d8",
+      "duration": 177
     }
   },
   "sfx": {

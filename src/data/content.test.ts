@@ -840,9 +840,11 @@ describe('第17章（Phase 9 区切り2）', () => {
     expect(event('event_079')?.unlocks).toEqual(['cinema'])
   })
 
-  it('映画館（cinema）は繁華街。ふだんの背景はロビー、曲は駅と同じ、立つ人は映画館の人。売店の注文（order_006）は eventOnly でないので、開いたあとも施設の画面から注文できる', () => {
-    expect(findLocation('cinema')).toEqual({ id: 'cinema', nameJa: '映画館', district: 'downtown', mapArea: { x: 3, y: 4, w: 42, h: 22 }, bgm: 'station', staff: 'cinema_staff' })
+  it('映画館（cinema）は繁華街。ふだんの背景はロビー、曲は映画館の曲（区切り2 のあとで駅の曲から変えた）、立つ人は映画館の人。売店の注文（order_006）は eventOnly でないので、開いたあとも施設の画面から注文できる', () => {
+    expect(findLocation('cinema')).toEqual({ id: 'cinema', nameJa: '映画館', district: 'downtown', mapArea: { x: 3, y: 4, w: 42, h: 22 }, bgm: 'cinema', staff: 'cinema_staff' })
     expect(backgroundImage('cinema')).toBeDefined()
+    // 映画館の曲は、最後の和音の響きが消えかけるまで使う（0〜177秒。自動の位置 171秒では響きの途中で切れる）
+    expect(audioAssets.bgm['cinema']?.duration).toBe(177)
     const order = content.orders.find((o) => o.id === 'order_006')
     expect(order).toMatchObject({ location: 'cinema', character: 'cinema_staff', menu: 'menu_006' })
     expect(order?.eventOnly).toBeUndefined()

@@ -662,7 +662,7 @@ export type Figure =
 // ---------- おはなし（GAME_SPEC 3-2） ----------
 
 /** BGM のID（曲のファイルとループの位置は src/data/game/audio.json） */
-export const BGM_IDS = ['title', 'home', 'map', 'cafe', 'study', 'story', 'convenience_store', 'park', 'bookstore', 'station', 'book', 'market', 'fish_market'] as const
+export const BGM_IDS = ['title', 'home', 'map', 'cafe', 'study', 'story', 'convenience_store', 'park', 'bookstore', 'station', 'book', 'market', 'fish_market', 'cinema'] as const
 export type BgmId = (typeof BGM_IDS)[number]
 
 /** おはなしで鳴らす場面の効果音のID */
