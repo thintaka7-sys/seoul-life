@@ -561,8 +561,8 @@ describe('第7章：繁華街の地区・市場・おかみ（Phase 5 区切り4
     expect(content.districts.find((d) => d.id === 'downtown')?.exits.map((e) => e.to)).toEqual(['town'])
   })
 
-  it('第6章までの施設は家の近く。市場は繁華街で、event_025（駅でハナと待ち合わせ）で開く（第9章で薬局、第10章でポジャンマチャ、第12章で大きなカフェ、第13章で病院を、繁華街に足した）', () => {
-    expect(content.locations.filter((l) => l.district === 'downtown').map((l) => l.id)).toEqual(['market', 'pharmacy', 'pocha', 'big_cafe', 'hospital'])
+  it('第6章までの施設は家の近く。市場は繁華街で、event_025（駅でハナと待ち合わせ）で開く（第9章で薬局、第10章でポジャンマチャ、第12章で大きなカフェ、第13章で病院、第17章で映画館を、繁華街に足した）', () => {
+    expect(content.locations.filter((l) => l.district === 'downtown').map((l) => l.id)).toEqual(['market', 'pharmacy', 'pocha', 'big_cafe', 'hospital', 'cinema'])
     expect(content.events.find((e) => e.id === 'event_025')).toMatchObject({ location: 'station', unlocks: ['market'] })
   })
 
@@ -666,7 +666,7 @@ describe('施設の画面に立つ人（区切り4 のあとの直し）', () =>
 
   it('次のイベントがその施設にないとき（ほかの施設が次・全部終えた）は、働いている人', () => {
     const staff = Object.fromEntries(content.locations.map((l) => [l.id, at(l.id, undefined)]))
-    expect(staff).toEqual({ home: null, cafe: 'cafe_staff', convenience_store: 'store_clerk', bookstore: 'bookstore_clerk', park: null, station: null, market: 'market_vendor', pharmacy: 'pharmacist', pocha: 'market_vendor', big_cafe: 'big_cafe_staff', hospital: 'doctor', grandma_house: 'grandmother', busan_beach: null, fish_market: null })
+    expect(staff).toEqual({ home: null, cafe: 'cafe_staff', convenience_store: 'store_clerk', bookstore: 'bookstore_clerk', park: null, station: null, market: 'market_vendor', pharmacy: 'pharmacist', pocha: 'market_vendor', big_cafe: 'big_cafe_staff', hospital: 'doctor', cinema: 'cinema_staff', grandma_house: 'grandmother', busan_beach: null, fish_market: null })
   })
 
   it('名札だけの人物は、名前のない人物。放送は声だけ', () => {

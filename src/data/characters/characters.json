@@ -166,5 +166,16 @@
   {
     "id": "fish_vendor",
     "roleJa": "魚市場の店の人"
+  },
+  {
+    "id": "cinema_staff",
+    "roleJa": "映画館の人",
+    "name": {
+      "korean": "조성민",
+      "pronunciation": "チョソンミン",
+      "reviewed": true
+    },
+    "profileJa": "20代後半。繁華街の映画館で働いている。落ち着いていて親切。映画が大好きで、映画の話になると、つい話が止まらなくなる。",
+    "themeColor": "#2D6A4F"
   }
 ]

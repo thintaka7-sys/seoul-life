@@ -173,6 +173,15 @@
         "smile",
         "troubled"
       ]
+    },
+    {
+      "id": "cinema_staff",
+      "sheet": "char_cinema_staff_sheet",
+      "expressions": [
+        "normal",
+        "smile",
+        "troubled"
+      ]
     }
   ],
   "backgrounds": [
@@ -238,7 +247,8 @@
     { "id": "ktx", "file": "bg_ktx" },
     { "id": "grandma_house", "file": "bg_grandma_house" },
     { "id": "busan_beach", "file": "bg_busan_beach" },
-    { "id": "fish_market", "file": "bg_fish_market" }
+    { "id": "fish_market", "file": "bg_fish_market" },
+    { "id": "cinema", "file": "bg_cinema_lobby" }
   ],
   "cg": [
     { "id": "croffle", "file": "cg_croffle" },
@@ -246,7 +256,9 @@
     { "id": "kong", "file": "cg_kong" },
     { "id": "picture_book_corner", "file": "cg_picture_book_corner" },
     { "id": "tteokbokki", "file": "cg_tteokbokki" },
-    { "id": "snack_bouquet", "file": "cg_snack_bouquet" }
+    { "id": "snack_bouquet", "file": "cg_snack_bouquet" },
+    { "id": "busan_sea", "file": "cg_busan_sea" },
+    { "id": "cinema_screen", "file": "cg_cinema_screen" }
   ],
   "bookWidth": 1200,
   "books": [
@@ -363,6 +375,19 @@
         "chocolate_cake",
         "bagel",
         "sandwich"
+      ]
+    },
+    {
+      "kind": "menu",
+      "file": "menu_cinema_1",
+      "rows": 2,
+      "cols": 2,
+      "inset": 14,
+      "keys": [
+        "popcorn",
+        "cola_cup",
+        "hot_dog",
+        "butter_squid"
       ]
     },
     {

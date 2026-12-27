@@ -800,7 +800,7 @@ export interface Book extends ContentBase {
 
 // ---------- メニューと注文（GAME_SPEC 4-4） ----------
 
-/** メニューの絵のキー（menu_cafe_1・menu_cafe_2 のマス。並びは docs/ART_GUIDE.md 4-2。コンビニの menu_store_1・menu_store_2 は 4-7。市場の屋台の menu_market_1 は第7章。服屋の menu_clothes_1 は 4-12） */
+/** メニューの絵のキー（menu_cafe_1・menu_cafe_2 のマス。並びは docs/ART_GUIDE.md 4-2。コンビニの menu_store_1・menu_store_2 は 4-7。市場の屋台の menu_market_1 は第7章。服屋の menu_clothes_1 は 4-12。大きなカフェの menu_big_cafe_1 は 4-13。映画館の売店の menu_cinema_1 は 4-18） */
 export const MENU_IMAGES = [
   'americano',
   'cafe_latte',
@@ -842,6 +842,10 @@ export const MENU_IMAGES = [
   'chocolate_cake',
   'bagel',
   'sandwich',
+  'popcorn',
+  'cola_cup',
+  'hot_dog',
+  'butter_squid',
 ] as const
 
 /**

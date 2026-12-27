@@ -220,6 +220,23 @@
         "width": 502,
         "height": 1200
       }
+    },
+    "cinema_staff": {
+      "normal": {
+        "src": "assets/char/cinema_staff/normal.webp?v=dd64402165",
+        "width": 642,
+        "height": 1200
+      },
+      "smile": {
+        "src": "assets/char/cinema_staff/smile.webp?v=dbf9ea1240",
+        "width": 642,
+        "height": 1200
+      },
+      "troubled": {
+        "src": "assets/char/cinema_staff/troubled.webp?v=5eda18947e",
+        "width": 642,
+        "height": 1200
+      }
     }
   },
   "backgrounds": {
@@ -352,6 +369,11 @@
       "src": "assets/bg/fish_market.webp?v=46c741389f",
       "width": 1080,
       "height": 1920
+    },
+    "cinema": {
+      "src": "assets/bg/cinema.webp?v=f72a7ef5cf",
+      "width": 1080,
+      "height": 1920
     }
   },
   "maps": {
@@ -414,6 +436,16 @@
     },
     "snack_bouquet": {
       "src": "assets/cg/snack_bouquet.webp?v=085b806fbc",
+      "width": 1080,
+      "height": 1920
+    },
+    "busan_sea": {
+      "src": "assets/cg/busan_sea.webp?v=4129a49893",
+      "width": 1080,
+      "height": 1920
+    },
+    "cinema_screen": {
+      "src": "assets/cg/cinema_screen.webp?v=d5f925a7d1",
       "width": 1080,
       "height": 1920
     }
@@ -658,6 +690,26 @@
     },
     "sandwich": {
       "src": "assets/menu/sandwich.webp?v=63cb3b55be",
+      "width": 400,
+      "height": 400
+    },
+    "popcorn": {
+      "src": "assets/menu/popcorn.webp?v=fa290fe157",
+      "width": 400,
+      "height": 400
+    },
+    "cola_cup": {
+      "src": "assets/menu/cola_cup.webp?v=8350edbb04",
+      "width": 400,
+      "height": 400
+    },
+    "hot_dog": {
+      "src": "assets/menu/hot_dog.webp?v=228c036ed4",
+      "width": 400,
+      "height": 400
+    },
+    "butter_squid": {
+      "src": "assets/menu/butter_squid.webp?v=964f2e0cde",
       "width": 400,
       "height": 400
     }
