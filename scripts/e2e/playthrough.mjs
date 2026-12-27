@@ -101,6 +101,38 @@ function availableIn(progress) {
 }
 /** すべて終えたときの HUD の目標の言葉（ゲームの src/game/events/objective.ts の allDoneText と同じ：いちばん後ろの章の allDoneJa。Phase 8 の Q5） */
 const ALL_DONE_TEXT = readJson('chapters/chapters.json').find((c) => c.chapter === Math.max(...events.map((e) => e.chapter)))?.allDoneJa
+/**
+ * 施設の「もう一度遊ぶ」（区切り2 のあと）：章ごとの開け閉めできる見出し（「第17章」と章の題名。おはなしのアルバムと同じ書き方。新しい章が上）。
+ * はじめは、いちばん新しい章だけが開いている。見出しを押すと開き、ほかの画面から戻ると、また新しい章だけが開いた形に戻る（保存しない）
+ */
+async function checkReplays(locationId, W, done) {
+  const P = `${W} もう一度遊ぶ（${locations.get(locationId)?.nameJa ?? locationId}）`
+  await goTo(locationId, P, undefined)
+  await sleep(200)
+  const mine = events.filter((e) => e.location === locationId && done.has(e.id))
+  const chapters = [...new Set(mine.map((e) => e.chapter))].sort((a, b) => b - a)
+  const want = chapters.map((c) => ({ heading: `第${c}章　${chapterTitles.get(c)}`, buttons: mine.filter((e) => e.chapter === c).map((e) => e.objectiveJa) }))
+  const read = `[...document.querySelectorAll('.replays .replays__chapter')].map((d) => ({ heading: d.querySelector('summary').textContent.trim(), open: d.open, buttons: [...d.querySelectorAll('button')].map((b) => b.textContent.trim()), shown: [...d.querySelectorAll('button')].filter((b) => b.checkVisibility()).length, summaryHeight: d.querySelector('summary').getBoundingClientRect().height }))`
+  const got = await evaluate(read)
+  check(`${P}：章ごとの見出しが新しい章から（${want.map((g) => g.heading.split('　')[0]).join('・')}）。見出しの中のボタンは、その章で終えたイベント`, JSON.stringify(got.map((g) => ({ heading: g.heading, buttons: g.buttons }))) === JSON.stringify(want), JSON.stringify(got.map((g) => g.heading)))
+  check(`${P}：はじめは、いちばん新しい章だけが開いている（ほかは閉じていて、ボタンは見えない）`, got.every((g, i) => g.open === (i === 0) && g.shown === (i === 0 ? g.buttons.length : 0)), JSON.stringify(got.map((g) => [g.open, g.shown])))
+  check(`${P}：見出しの高さは 44px 以上`, got.every((g) => g.summaryHeight >= 44), got.map((g) => g.summaryHeight).join(','))
+  await shot(`${W}-replays-${locationId}`)
+  if (got.length >= 2) {
+    // 2つめの章の見出しを押すと開く
+    await evaluate(`document.querySelectorAll('.replays .replays__summary')[1].click()`)
+    await sleep(200)
+    const opened = await evaluate(read)
+    check(`${P}：閉じた見出し（${opened[1].heading}）を押すと開き、ボタンが見える`, opened[1].open && opened[1].shown === opened[1].buttons.length && opened[0].open)
+    // マップへ出て戻ると、また新しい章だけが開いた形（開け閉めは保存しない）
+    await click('外に出る（マップへ）')
+    await sleep(200)
+    await goTo(locationId, P, undefined)
+    await sleep(200)
+    const again = await evaluate(read)
+    check(`${P}：マップへ出て戻ると、また新しい章だけが開いている（開け閉めは保存しない）`, again.every((g, i) => g.open === (i === 0)), JSON.stringify(again.map((g) => g.open)))
+  }
+}
 const hudText = () => evaluate(`document.querySelector('.hud__objective')?.textContent.replace(/^目標/, '') ?? null`)
 const anyOrderText = (available) => `好きな順に：${[...new Set(available.map((e) => locations.get(e.location)?.nameJa ?? e.location))].join('・')}（残り${available.length}）`
 /** 好きな順のイベントを確かめた幅（マップの写真は幅ごとに1回） */
@@ -1214,6 +1246,8 @@ for (const [W, H, mobile] of WIDTHS) {
     // すべてのイベントを終えたときの HUD の言葉（GAME_SPEC v2.20）
     check(`${W}：すべて終えたら、HUD の目標が「${ALL_DONE_TEXT}」`, (await hudText()) === ALL_DONE_TEXT, (await hudText()) ?? 'なし')
     await shot(`${W}-hud-done`)
+    // 施設の「もう一度遊ぶ」の章分け（章の多い自宅と、カフェ）
+    for (const id of ['home', 'cafe']) await checkReplays(id, W, done)
   }
   await shot(`${W}-last`)
   // URL に ?debug=audio を付けたときは、音の記録（画面の下の欄）を書き出す（効果音が鳴らない原因を調べるため）

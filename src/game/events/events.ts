@@ -70,6 +70,16 @@ export function completedEventsAt(events: readonly GameEvent[], progress: Progre
   return events.filter((e) => e.location === locationId && progress.completedEvents.includes(e.id))
 }
 
+/**
+ * 施設の「もう一度遊ぶ」の一覧：その施設で終えたイベントを章ごとに分ける。
+ * 新しい章を先に並べ、章の中はデータの順（区切り2 のあと。開発者の希望）
+ */
+export function replaysByChapter(events: readonly GameEvent[], progress: Progress, locationId: string): { chapter: number; events: GameEvent[] }[] {
+  const groups = new Map<number, GameEvent[]>()
+  for (const e of completedEventsAt(events, progress, locationId)) groups.set(e.chapter, [...(groups.get(e.chapter) ?? []), e])
+  return [...groups].sort(([a], [b]) => b - a).map(([chapter, list]) => ({ chapter, events: list }))
+}
+
 /** すべてのイベントを終えたか */
 export function allEventsCompleted(events: readonly GameEvent[], progress: Progress): boolean {
   return events.every((e) => progress.completedEvents.includes(e.id))

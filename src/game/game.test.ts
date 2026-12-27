@@ -4,7 +4,7 @@ import { DEFAULT_BALANCE } from '../data/validate'
 import { daysBetween } from '../learning/review/dates'
 import { isMastered } from '../learning/review/review'
 import { createNewSave, type SaveData } from '../storage/saveData'
-import { allEventsCompleted, ancestorsOf, availableEvents, backgroundAt, canStartEvent, completedEventsAt, conversationsOf, eventsOfDay, nextEvent, nextEventAt, playableStep, resumeStep, stepProgress, targetLocations, vocabularyOf } from './events/events'
+import { allEventsCompleted, ancestorsOf, availableEvents, backgroundAt, canStartEvent, completedEventsAt, conversationsOf, eventsOfDay, nextEvent, nextEventAt, playableStep, replaysByChapter, resumeStep, stepProgress, targetLocations, vocabularyOf } from './events/events'
 import { allDoneText, hudObjective } from './events/objective'
 import { advanceEvent, answerReview, clearConversationTurn, learnItems, passHangulLesson, recordListeningCorrect, startEvent } from './progression/progression'
 
@@ -136,6 +136,18 @@ describe('イベントの進み具合', () => {
     expect(completedEventsAt(events, p, 'home').map((e) => e.id)).toEqual(['event_001', 'event_003'])
     expect(nextEvent(events, p)).toBeUndefined()
     expect(allEventsCompleted(events, p)).toBe(true)
+  })
+
+  it('施設の「もう一度遊ぶ」は、終えたイベントを章ごとに分け、新しい章を先に並べる（章の中はデータの順。終えていないイベント・ほかの施設は入れない）', () => {
+    const at = (id: string, location: string, chapter: number): GameEvent => ({ ...ev(id, location, []), chapter })
+    const list = [at('event_001', 'home', 1), at('event_002', 'home', 1), at('event_003', 'cafe', 2), at('event_004', 'home', 3), at('event_005', 'home', 3), at('event_006', 'home', 4)]
+    const p = withProgress({ completedEvents: ['event_005', 'event_001', 'event_002', 'event_003', 'event_004'] }).progress
+    expect(replaysByChapter(list, p, 'home').map((g) => [g.chapter, g.events.map((e) => e.id)])).toEqual([
+      [3, ['event_004', 'event_005']],
+      [1, ['event_001', 'event_002']],
+    ])
+    expect(replaysByChapter(list, p, 'cafe').map((g) => g.chapter)).toEqual([2])
+    expect(replaysByChapter(list, withProgress({}).progress, 'home')).toEqual([])
   })
 })
 

@@ -9,7 +9,7 @@ import { UpdatedNotice } from '../components/UpdatedNotice'
 import { assetUrl } from '../components/scene/assetUrl'
 import { backgroundImage, bookImage, content, findCharacter, findConversation, findLocation } from '../data'
 import { personAtLocation } from '../game/characters/figure'
-import { completedEventsAt, nextEventAt } from '../game/events/events'
+import { nextEventAt, replaysByChapter } from '../game/events/events'
 import { isMovedIn } from '../game/home/home'
 import { orderWords } from './event/orderWords'
 
@@ -19,7 +19,8 @@ export function LocationPage({ locationId }: { locationId: string }) {
   const save = state.save
   const next = save === null ? undefined : nextEventAt(content.events, save.progress, locationId)
   const resuming = next !== undefined && save?.progress.activeEvent?.id === next.id
-  const replays = save === null ? [] : completedEventsAt(content.events, save.progress, locationId)
+  // もう一度遊ぶ：章ごとに分け、新しい章を上に。はじめは、いちばん新しい章だけを開く（開け閉めは保存しない）
+  const replays = save === null ? [] : replaysByChapter(content.events, save.progress, locationId)
   // 注文の段階のあるイベントを終えたら（一度注文できたら）、ここから何度でも注文し直せる（GAME_SPEC 4-4）。
   // eventOnly の注文（第11章の服屋など）は、イベントの中だけで使うので出さない
   const orders =
@@ -127,11 +128,24 @@ export function LocationPage({ locationId }: { locationId: string }) {
         {replays.length > 0 && (
           <section className="replays" aria-label="もう一度遊ぶ">
             <h2 className="section-title">もう一度遊ぶ（経験値は、初めて正解した問題だけ）</h2>
-            {replays.map((e) => (
-              <Button key={e.id} onClick={() => dispatch({ type: 'startEvent', eventId: e.id, now: nowIso() })}>
-                {e.objectiveJa}
-              </Button>
-            ))}
+            {replays.map((group, i) => {
+              const title = content.chapters.find((c) => c.chapter === group.chapter)?.titleJa
+              return (
+                <details key={`${locationId}-${group.chapter}`} className="replays__chapter" open={i === 0}>
+                  {/* 見出しはおはなしのアルバムと同じ書き方（章の番号と題名のあいだに全角の空白） */}
+                  <summary className="replays__summary">
+                    第{group.chapter}章{title !== undefined && `　${title}`}
+                  </summary>
+                  <div className="replays__list">
+                    {group.events.map((e) => (
+                      <Button key={e.id} onClick={() => dispatch({ type: 'startEvent', eventId: e.id, now: nowIso() })}>
+                        {e.objectiveJa}
+                      </Button>
+                    ))}
+                  </div>
+                </details>
+              )
+            })}
           </section>
         )}
       </div>
