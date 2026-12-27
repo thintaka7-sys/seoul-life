@@ -25,7 +25,7 @@
 | QA_REPORT.md | Phase 8 まで、すべての不具合（BUG-001〜018）が再検証OK。Phase 8 の記録は docs/archive/QA_REPORT_phase8.md に移した。**次の不具合の番号は BUG-019** |
 | セーブデータ | **v9**（`seoul-life:save`。`src/storage/saveData.ts`）・設定 **v9**（`seoul-life:settings`）。Phase 8 では形を変えていない。形を変えるときは確認を取る（3章） |
 
-**Phase 9 区切り2 のあとの直しの e2e**（2026-12-28。手元の preview、9889880 の build）：playthrough --from 17（2つの幅。「もう一度遊ぶ」の確かめを足した）332、webkit --chapters 17 で 92、すべて OK。公開URL：（push のあとに書く）
+**Phase 9 区切り2 のあとの直しの e2e**（2026-12-28。手元の preview、9889880 の build）：playthrough --from 17（2つの幅。「もう一度遊ぶ」の確かめを足した）332、webkit --chapters 17 で 92、すべて OK。公開URL（c6a61d7。Actions は success。映画館の曲・機械の絵は手元と同じファイル）：playthrough --from 17（2つの幅）332、すべて OK（映画館で bgm_cinema が流れることも確かめた）
 
 **Phase 9 区切り2 のあとの e2e**（2026-12-28。手元の preview、9fa0f58 の build。1本ずつ）：playthrough --from 17（2つの幅）304・--from 1（2つの幅）3734、figures（`--grammar grammar_033,grammar_034,grammar_035`）492、webkit（全部の章のカードとマップ。幅320・375）880。すべて OK。公開URL（1a4e23d）：playthrough --from 16（2つの幅）586・webkit --chapters 17（カードとマップ）92、すべて OK
 
