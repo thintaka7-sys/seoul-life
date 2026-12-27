@@ -25,7 +25,7 @@
 | QA_REPORT.md | Phase 8 まで、すべての不具合（BUG-001〜018）が再検証OK。Phase 8 の記録は docs/archive/QA_REPORT_phase8.md に移した。**次の不具合の番号は BUG-019** |
 | セーブデータ | **v9**（`seoul-life:save`。`src/storage/saveData.ts`）・設定 **v9**（`seoul-life:settings`）。Phase 8 では形を変えていない。形を変えるときは確認を取る（3章） |
 
-**Phase 9 区切り1 のあとの e2e**（2026-12-28。手元の preview、983d4f3 の build。1本ずつ）：playthrough --from 1（2つの幅）3502・--from 16（2つの幅）350、webkit（全部の章のカードとマップ。幅320・375）834、figures 460。すべて OK。公開URL（push のあと）：playthrough --from 15 と webkit --chapters 16（結果は2章）
+**Phase 9 区切り1 のあとの e2e**（2026-12-28。手元の preview、983d4f3 の build。1本ずつ）：playthrough --from 1（2つの幅）3502・--from 16（2つの幅）350、webkit（全部の章のカードとマップ。幅320・375）834、figures 460。すべて OK。公開URL（6f3797d）：playthrough --from 15（2つの幅）608・webkit --chapters 16（カードとマップ）94、すべて OK
 
 **見直しの区切り2 のあとの e2e**（2026-12-27。手元の preview、8dcc2a9 の build。1本ずつ）：figures 420（11枚の吹き出しの数・見出し・吹き出しごとの図を幅375・1280 で）・chapters 301・phase25 251・phase26 108・note 133・screens 79・playthrough --from 10 で 1624・--from 1 で 3216、すべて成功（NG なし）。content:status --strict は777件すべて確認済み
 
