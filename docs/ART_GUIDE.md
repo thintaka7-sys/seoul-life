@@ -3148,6 +3148,8 @@ Gemini は `fur_〜` の向きに引っぱられるので、`fur_popcorn_machine
 
 **大きさの合わせ方（2026-12-28）**：Gemini は部屋の絵を 1512×2688 で返したので、第11〜16章と同じ方法（content-drafts/phase9-ch17/_scripts/ に写した align_room.py → clean_room.py）で `bg_home_room`（1536×2752）に合わせた。`room_movie_poster`・`room_popcorn_machine` は、家具と影のまわり以外は `bg_home_room` とまったく同じ。
 
+**ふちの白っぽい縁の直し（2026-12-28）**：ゲームに入れたあと、開発者が iPhone で「切り取りが甘く、ポップコーンの機械がうっすら白く縁取られている」と気づいた。Gemini は家具のまわりの床や壁を少し明るく描くことがあり、clean_room.py はそれも家具のかたまりとして残していたため（とくに屋根のふちと、冷蔵庫との間）。直し方：家具の本体だけを切り出し（赤い屋根と台から GrabCut で求め、台の下の脚のあいだの床と影は除く。content-drafts/phase9-ch17/_scripts/cut_body.py）、本体の外は `bg_home_room` に前の絵の暗さだけをかけて、明るくなる所をなくした（台より上だけ。脚と影は前の絵のまま。fix_halo_top.py）。前の絵は content-drafts/phase9-ch17/art/old/room_popcorn_machine_halo.jpeg。**これからの部屋の絵も、家具のまわりが明るく縁取られていないか、拡大して確かめる。**
+
 ---
 
 ## 5. 保存と受け渡し

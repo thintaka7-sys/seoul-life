@@ -2348,17 +2348,17 @@
         "h": 15.7703
       },
       "item": {
-        "src": "assets/room/popcorn_machine.webp?v=6e21008de4",
+        "src": "assets/room/popcorn_machine.webp?v=ada744d754",
         "width": 315,
         "height": 450
       },
       "shadow": {
-        "src": "assets/room/popcorn_machine_shadow.webp?v=e3c2b7dfc2",
+        "src": "assets/room/popcorn_machine_shadow.webp?v=6e08cae8a5",
         "width": 315,
         "height": 450
       },
       "glow": {
-        "src": "assets/room/popcorn_machine_glow.webp?v=3c905a8db7",
+        "src": "assets/room/popcorn_machine_glow.webp?v=24fe679638",
         "width": 315,
         "height": 450
       }
