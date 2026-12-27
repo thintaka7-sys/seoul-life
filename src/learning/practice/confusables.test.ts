@@ -64,6 +64,8 @@ describe('まちがいの選択肢にしない組（src/data/confusables/）', (
     const index = createPracticeIndex({ vocabulary: content.vocabulary, grammar: [], conversations: [], drillGroups: [], avoid: real })
     const allIds = content.vocabulary.map((x) => x.id)
     const learnedAll = Object.fromEntries(allIds.map((id) => [id, { chapter: 1 }]))
+    // リスニングの問題は、どの組でも同じ（同じ乱数・すべての単語を覚えた状態）なので、1回だけ作る（区切り2。組が10に増えて時間がかかるようになったため）
+    const listening = listeningCandidates({ vocabulary: content.vocabulary, conversations: [], events: [], sentences: [], avoid: real }, { words: learnedAll, completedEvents: [] }, seeded(1))
     for (const pair of content.confusables) {
       for (const [a, b] of [pair.words, [pair.words[1], pair.words[0]]] as const) {
         const va = byId.get(a)
@@ -78,10 +80,9 @@ describe('まちがいの選択肢にしない組（src/data/confusables/）', (
           expect(quizTexts, `${pair.id} 小テスト ${a}`).not.toContain(vb.korean)
           expect(quizTexts, `${pair.id} 小テスト ${a}`).not.toContain(vb.japanese)
         }
-        const listening = listeningCandidates({ vocabulary: content.vocabulary, conversations: [], events: [], sentences: [], avoid: real }, { words: learnedAll, completedEvents: [] }, seeded(1))
         const q = listening.find((x) => x.key.endsWith(a))
         expect(q?.options.map((o) => o.korean), `${pair.id} リスニング ${a}`).not.toContain(vb.korean)
       }
     }
-  })
+   }, 20_000) // 本物のデータの組すべて（10組・両向き・乱数10通り）を確かめるので、ほかのテストと同時に流すと5秒を超えることがある
 })
