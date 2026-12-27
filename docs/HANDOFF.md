@@ -3,7 +3,7 @@
 新しいチャットの Claude Code が、これを読めば続きから作業できるようにするためのメモです。
 仕様書（GAME_SPEC.md）・CLAUDE.md・docs/CONTENT_FORMAT.md に書いてあることは繰り返しません。
 
-- 最終更新：2026-12-27（**Phase 9 区切り0 を終えた**（表の図・WebKit の e2e・キーと決め）。**釜山を新しいマップにする計画を承認**（GAME_SPEC v2.34）。その前に **Phase 9 の前の見直しを終えた**（区切り1：単語の選択肢・文法カードの吹き出しの形・もらう家具・最初に読む量を減らす。区切り2：文法カード11枚を吹き出しの形に・選択肢にしない組4つ・まちがいの選択肢どうしの重なり・家具の表）。その前に Phase 8「第2部の前半（第11〜15章）」完了。人間が承認）。Phase 8 の間の引き継ぎメモの全文（区切り0〜5・検証の準備・検証のあとの直しの記録、e2e の結果の移り変わり）は docs/archive/HANDOFF_phase8-complete.md、Phase 8 で決めたことは docs/DECISIONS.md「Phase 8 で決めたこと」。その前の Phase は docs/archive/HANDOFF_phase7-complete.md・HANDOFF_phase6-complete.md
+- 最終更新：2026-12-28（**Phase 9 区切り1 を終えた**（第16章「釜山でお正月」・釜山の地区・マップの札を絵の内側に収める）。その前に区切り0（表の図・WebKit の e2e・キーと決め）と、釜山を新しいマップにする計画（GAME_SPEC v2.34）、Phase 9 の前の見直し）
 - 更新のきまり：Phase が完了したら（人間の承認後）、このファイルを更新してコミットする（CLAUDE.md）。**このファイルには、今の状態・毎回守る決まり・次にやること・先送りの課題だけを書く**。Phase の途中の記録が長くなったら、完了のときに docs/archive/ に移す
 - **新しいチャットで最初に読むところ**：このファイルの全部 → GAME_SPEC.md の冒頭・1章・12章（今の Phase）。ほかは4章の索引から、作業に関わるものだけ読む
 - 文中の「2章「…」」「3章「…」」（移したファイルの中や表の中の古い書き方）は、分ける前の章の番号：2章は docs/DECISIONS.md、3章は docs/PROCEDURES.md、5章・6章は docs/archive/HANDOFF_phase6-complete.md
@@ -15,15 +15,17 @@
 | 項目 | 内容 |
 |---|---|
 | 完了した Phase | Phase 0〜6（6「仕上げ・公開」は 2026-12-16 承認）、7「AI会話」（2026-12-18、見送りで完了。docs/AI_CONVERSATION.md「Phase 7 の結論」）、**8「第2部の前半（第11〜15章）」（2026-12-27 承認。Antigravity の検証（2026-12-26）は合格・不具合なし。そのあと開発者が iPhone で見つけた BUG-018（文法カードの題が Safari ではみ出す）を直し、ベルの効果音を作り直して、開発者が iPhone で確かめた。QA_REPORT「Phase 8 完了の記録」）** |
-| 今の Phase | **Phase 9「第2部の後半（第16〜20章）」**。区切り0（教材が届く前の準備：表の図・WebKit の e2e・キーと決め）を終えた。釜山（第16章）を新しいマップにする計画を承認（GAME_SPEC v2.34）。**教材担当が第16章の絵と教材を作っている**（2章） |
+| 今の Phase | **Phase 9「第2部の後半（第16〜20章）」**。区切り0（準備）と区切り1（第16章）を終えた。**次は第17章（映画館）。教材担当の教材と絵を待つ**（2章） |
 | 公開URL | https://thintaka7-sys.github.io/seoul-life/ （main に push すると GitHub Actions が検査・ビルド・公開する）。検索サイトには載せない（docs/DECISIONS.md）。いま push を止める約束はない |
 | 最新のコミット | `git log -1` で確認 |
 | 画面に出しているバージョン | タイトル画面に「開発版」の表示はない（Phase 6 の完了のときに消した。e2e phase4 が確かめる）。**版の番号は設定の画面のいちばん下**（「版 2026-12-27・4a9f4dd」の形。最後のコミットの日付と番号。build のときに `vite.config.ts` が git から入れる。手元でコミットしていない変更があると番号に「+」） |
-| 仕様書 | GAME_SPEC.md **v2.34**（2026-12-27。v2.34：釜山を新しいマップに。v2.33：Phase 9 区切り0。v2.29：12章の Phase 0〜7 は一覧にし、全文は docs/archive/GAME_SPEC_phase0-7.md。v2.30：4-2 のまちがいの選択肢。v2.31：4-3 の文法カードの吹き出し。v2.32：4-2 のまちがいの選択肢どうしの重なり）。第15章までの中身はゲームに入っている。第16〜20章は Phase 9。v2.22 からの変更履歴は18章、v2.21 までは docs/archive/GAME_SPEC_CHANGELOG.md |
-| 単体テスト | 78ファイル・1187件（すべて成功。2026-12-27。Phase 9 区切り0 のあと） |
+| 仕様書 | GAME_SPEC.md **v2.35**（2026-12-28。v2.35：第16章を入れた。v2.34：釜山を新しいマップに。v2.33：Phase 9 区切り0。v2.29：12章の Phase 0〜7 は一覧にし、全文は docs/archive/GAME_SPEC_phase0-7.md。v2.30：4-2 のまちがいの選択肢。v2.31：4-3 の文法カードの吹き出し。v2.32：4-2 のまちがいの選択肢どうしの重なり）。第15章までの中身はゲームに入っている。第16〜20章は Phase 9。v2.22 からの変更履歴は18章、v2.21 までは docs/archive/GAME_SPEC_CHANGELOG.md |
+| 単体テスト | 79ファイル・1197件（すべて成功。2026-12-28。Phase 9 区切り1 のあと） |
 | ブラウザでの確認 | `scripts/e2e/` の17本（Phase 9 区切り0 で webkit を足した。これだけ開発用の playwright-core を使う）（docs/PROCEDURES.md「ブラウザでの確認」、使い方と件数は `scripts/e2e/README.md`）。**Phase 8 完了のとき（2026-12-27）の結果は下の「Phase 8 完了のときの e2e」**。Phase 8 の間の結果の移り変わりは docs/archive/HANDOFF_phase8-complete.md の1章 |
 | QA_REPORT.md | Phase 8 まで、すべての不具合（BUG-001〜018）が再検証OK。Phase 8 の記録は docs/archive/QA_REPORT_phase8.md に移した。**次の不具合の番号は BUG-019** |
 | セーブデータ | **v9**（`seoul-life:save`。`src/storage/saveData.ts`）・設定 **v9**（`seoul-life:settings`）。Phase 8 では形を変えていない。形を変えるときは確認を取る（3章） |
+
+**Phase 9 区切り1 のあとの e2e**（2026-12-28。手元の preview、983d4f3 の build。1本ずつ）：playthrough --from 1（2つの幅）3502・--from 16（2つの幅）350、webkit（全部の章のカードとマップ。幅320・375）834、figures 460。すべて OK。公開URL（push のあと）：playthrough --from 15 と webkit --chapters 16（結果は2章）
 
 **見直しの区切り2 のあとの e2e**（2026-12-27。手元の preview、8dcc2a9 の build。1本ずつ）：figures 420（11枚の吹き出しの数・見出し・吹き出しごとの図を幅375・1280 で）・chapters 301・phase25 251・phase26 108・note 133・screens 79・playthrough --from 10 で 1624・--from 1 で 3216、すべて成功（NG なし）。content:status --strict は777件すべて確認済み
 
@@ -31,10 +33,10 @@
 
 **Phase 8 完了のときの e2e**（2026-12-27。手元の preview、cb036d0。1本ずつ。合わせて約60分）：qa-saves 80（qa/phase8-saves）・chapters 301・phase2 91・phase3 124・phase25 251・phase26 108・phase4 196・screens 79・silent-mode 48・old-saves 25・note 133・ux 50・howto 45（`--commit`）・figures 398（`--grammar grammar_027`）・playthrough --from 10 --to 10 --order reverse 346・--from 15 で 312・--from 1（単独。約27分）3200・pwa-update 18（前の版 4a9f4dd から）、すべて成功。silent-mode は1回目に「ページが勝手に見えなくなった」あと2件 NG（46/48。scripts/e2e/README.md「ゆらぎの記録」の「ページが勝手に見えなくなり」の件）、単独で流し直して 48/48。phase25・phase26 は出る問題の形で件数が少し動く。公開URL（Phase 8 完了の版）でも chapters・howto を流す（公開までの流れ、3章）
 
-**中身（第1〜15章）**
-- 章：`src/data/chapters/chapters.json`（第1〜15章）、イベント `src/data/events/`（event_001〜072。event_003 は欠番なので計71件）。章ごとの施設・人物・場面の背景は GAME_SPEC 5章・2-3・6-1、第11〜15章の仕組み（服屋は施設にしない・eventOnly の注文・場面の背景の切り替え・すべて終えたときの言葉 `allDoneJa` など）は docs/DECISIONS.md「Phase 8 で決めたこと」
-- 教材の件数（2026-12-23。2026-12-27 に grammar_021〜031 を吹き出しの形に書き直し、選択肢にしない組を10組にした。`src/data/content.test.ts` の「教材の件数（第15章まで）」で確かめている）：単語382・文法31・会話55・イベント71・おはなし52・読み物13・リスニング67・コラム15・基礎ドリル17テーマ・章末テスト15・家具45点（カタログ33・節目4・物語の中でもらう8）・絵本1。すべて reviewed: true（`npm run content:status -- --strict` で777件すべて確認済み（2026-12-27）。単体テストでも確かめている）
-- 施設11（自宅・カフェ・コンビニ・本屋・公園・駅は「家の近く」、市場・薬局・ポジャンマチャ・大きなカフェ・病院は「繁華街」）、地区2、人物17（名前と立ち絵があるのは 윤하나・이수진・정민호・한지훈・장서연・서현우・강미옥・오윤재・백준영・이수아・최은정・김동현 の12人。名札だけは taxi_driver・airport_staff・passerby・receptionist、声だけは announcement）
+**中身（第1〜16章）**
+- 章：`src/data/chapters/chapters.json`（第1〜16章）、イベント `src/data/events/`（event_001〜078。event_003 は欠番なので計77件）。章ごとの施設・人物・場面の背景は GAME_SPEC 5章・2-3・6-1、第11〜15章の仕組み（服屋は施設にしない・eventOnly の注文・場面の背景の切り替え・すべて終えたときの言葉 `allDoneJa` など）は docs/DECISIONS.md「Phase 8 で決めたこと」、第16章からは「Phase 9 で決めたこと」
+- 教材の件数（2026-12-28。第16章を入れた。`src/data/content.test.ts` の「教材の件数（第16章まで）」で確かめている）：単語405・文法33・会話60・イベント77・おはなし57・読み物14・リスニング72・コラム16・基礎ドリル18テーマ・章末テスト16・家具47点（カタログ34・節目4・物語の中でもらう9）・絵本1・選択肢にしない組15。すべて reviewed: true（`npm run content:status -- --strict` で829件すべて確認済み（2026-12-28））
+- 施設14（自宅・カフェ・コンビニ・本屋・公園・駅は「家の近く」、市場・薬局・ポジャンマチャ・大きなカフェ・病院は「繁華街」、おばあさんの家・海辺・魚市場は「釜山」）、地区3、人物19（名前と立ち絵があるのは 윤하나・이수진・정민호・한지훈・장서연・서현우・강미옥・오윤재・백준영・이수아・최은정・김동현・박순자 の13人。名札だけは taxi_driver・airport_staff・passerby・receptionist・fish_vendor、声だけは announcement）
 - 確認状況の一覧は `npm run content:status`（`--strict` で reviewed: false があれば終了コード 1）
 
 ---
@@ -50,7 +52,14 @@
 
 **釜山の計画**（2026-12-27 に承認。docs/DECISIONS.md「Phase 9 で決めたこと」）：地区「釜山」（施設：おばあさんの家・海辺・魚市場）。GAME_SPEC v2.34 の 6-1、CONTENT_FORMAT 31-4、ART_GUIDE 4-17 に書いた。セーブデータの形は変えない。
 
-**次**：教材担当が、おばあさんの立ち絵・施設の背景3枚・マップ1枚（map_busan）・家具2点と第16章の教材を作る。届いたら第16章の区切りで、地区 busan・3施設・event_072 の unlocks・絵の取り込み・マップの札の位置を入れ、幅320 の切り替えのボタン3つを確かめる。教材が届いたら、章ごとに区切りを作って組み込む（第17章で映画館、第20章で実績「第2部クリア」）。
+**区切り1 でしたこと**（2026-12-28。コミット1〜4）
+1. 釜山の地区（busan）・施設3つ・出口「釜山駅（ソウルへ）」、event_072 でおばあさんの家が開く。おばあさん（박순자）の立ち絵・施設の背景3枚・マップの取り込み。
+2. 第16章の教材（教材担当。15ファイル）と家具2点（座布団はもらう・波の絵の額は Lv.10・300）。CONTENT_FORMAT の文法の見本 grammar_032 を本物に差しかえた。
+3. マップの札が絵の外にはみ出すときは内側へずらす（`src/components/scene/mapLabels.ts`。前からあった：幅375 の「薬局 目標」、幅320 の地下鉄の駅の出口など）。WebKit の e2e にマップの確かめを足した。
+4. 波の絵の額の Lv.10：通しで遊ぶと第16章の終わりで Lv.12（経験値 4328・コイン2870。Lv.10 は 2700）なので、event_077 のあとすぐ買える。
+5. quiz-list（e2e-output/quiz-list.md。git には入れない）を第16章まで作り直した（「覚えよう」81か所・⚠ 29組・選択肢にしない組15組）。教材担当が見て、足す組がないか確かめる。
+
+**次**：第17章（映画館。施設 cinema・映画館の人 cinema_staff）。教材担当の教材と絵を待つ。届いたら計画を出す（区切り2）。第20章で実績「第2部クリア」を足す。
 
 **Phase 9 の前の見直し（相談）**（ここから下は見直しの記録）
 
