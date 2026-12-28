@@ -651,9 +651,19 @@ async function playReading(id, P) {
   let correct = 0
   check(`${P}：読み物 ${id}：答える前は日本語訳を出さない`, !(await has('.reading__ja, .menu-row__ja, .showcase-item__ja')))
   if (reading.style === 'message') {
-    // メッセージ（区切り5 の Q1 の A）：本文の1文ずつが、左寄せの白い吹き出し
-    const bubbles = await evaluate(`(() => [...document.querySelectorAll('.reading--message .reading__line')].map((li) => { const cs = getComputedStyle(li); const r = li.getBoundingClientRect(); const box = li.closest('.reading').getBoundingClientRect(); return { bg: cs.backgroundColor, left: Math.round(r.left - box.left), right: Math.round(box.right - r.right), radius: cs.borderTopRightRadius } }))()`)
-    check(`${P}：読み物 ${id}（メッセージ）：本文の ${reading.lines.length} 文が、それぞれ左寄せの白い吹き出し`, bubbles.length === reading.lines.length && bubbles.every((b) => b.bg === 'rgb(255, 255, 255)' && b.left < b.right && b.radius !== '0px'), JSON.stringify(bubbles))
+    // メッセージ（区切り5 の Q1 の A）：本文の1文ずつが、左寄せの白い吹き出し。
+    // 主人公が送ったメッセージ（sent。Phase 9 区切り3 の Q3 の A）は、右寄せの色付きの吹き出しで、しっぽは右上、見出しは「送ったメッセージ」
+    const bubbles = await evaluate(`(() => [...document.querySelectorAll('.reading--message .reading__line')].map((li) => { const cs = getComputedStyle(li); const tail = getComputedStyle(li, '::before'); const r = li.getBoundingClientRect(); const box = li.closest('.reading').getBoundingClientRect(); return { bg: cs.backgroundColor, left: Math.round(r.left - box.left), right: Math.round(box.right - r.right), radius: cs.borderTopRightRadius, tailRight: tail.right, tailLeft: tail.left } }))()`)
+    const kind = await evaluate(`document.querySelector('.reading__kind')?.textContent ?? ''`)
+    if (reading.sent === true) {
+      check(
+        `${P}：読み物 ${id}（送ったメッセージ）：本文の ${reading.lines.length} 文が、それぞれ右寄せの色付きの吹き出しで、しっぽは右上。見出しは「送ったメッセージ」`,
+        bubbles.length === reading.lines.length && bubbles.every((b) => b.bg !== 'rgb(255, 255, 255)' && b.right < b.left && b.tailRight === '-8px') && kind === '送ったメッセージ',
+        JSON.stringify({ kind, bubbles }),
+      )
+    } else {
+      check(`${P}：読み物 ${id}（メッセージ）：本文の ${reading.lines.length} 文が、それぞれ左寄せの白い吹き出し。見出しは「メッセージ」`, bubbles.length === reading.lines.length && bubbles.every((b) => b.bg === 'rgb(255, 255, 255)' && b.left < b.right && b.radius !== '0px') && kind === 'メッセージ', JSON.stringify({ kind, bubbles }))
+    }
     await shot(`message-${P.split(' ')[0]}-${id}`)
   }
   for (const [i, q] of reading.questions.entries()) {
@@ -1090,8 +1100,18 @@ async function playEvent(ev, W) {
     const order = orders.get(step.id)
     if (!(await evaluate(atLocationScreen))) continue
     const label = order.kind === 'shop' ? '買う（品物を見る）' : '注文する（メニューを見る）'
-    const shown = await evaluate(`[...document.querySelectorAll('main button')].some((b) => b.textContent.trim() === ${JSON.stringify(label)})`)
-    check(`${P}：注文 ${step.id} の「${label}」を、施設の画面に${order.eventOnly === true ? '出さない（eventOnly）' : '出す'}`, shown === (order.eventOnly !== true))
+    // 同じ施設に同じ言葉のボタンの注文がある（第18章の order_007 と第4章の order_002）ので、ボタンの数で確かめる：
+    // この施設の、eventOnly でない・同じ種類の注文のうち、注文したか、その注文の段階のあるイベントを終えたものの数
+    const labelOf = (o) => (o.kind === 'shop' ? '買う（品物を見る）' : '注文する（メニューを見る）')
+    const expected = [...orders.values()].filter(
+      (o) => o.location === order.location && o.eventOnly !== true && labelOf(o) === label && (after.learning.orders[o.id] !== undefined || events.some((e) => e.steps.some((x) => x.type === 'order' && x.id === o.id) && after.progress.completedEvents.includes(e.id))),
+    )
+    const count = await evaluate(`[...document.querySelectorAll('main button')].filter((b) => b.textContent.trim() === ${JSON.stringify(label)}).length`)
+    check(
+      `${P}：注文 ${step.id} の「${label}」を、施設の画面に${order.eventOnly === true ? '出さない（eventOnly）' : '出す'}（このボタンは ${expected.map((o) => o.id).join('・') || 'なし'} の ${expected.length} つ）`,
+      count === expected.length && expected.some((o) => o.id === order.id) === (order.eventOnly !== true),
+      `ボタン ${count} 個`,
+    )
   }
   const expectedBg = sceneBackgroundsOf(ev)
   if (expectedBg.length > 0) {
@@ -1132,9 +1152,10 @@ async function playEvent(ev, W) {
       after.home.owned[item.id] !== undefined && (empty ? placed : after.home.placement[item.slot] === placementBefore[item.slot]),
       JSON.stringify(after.home),
     )
-    // 置けなかったときは、知らせに置き方を足す（Phase 9 の前の見直しの Q7 C）
-    const note = (await toast()).includes('持ち物に入りました。「部屋を飾る」で置けます')
-    check(`${P}：${placed ? '部屋に置いたので、知らせに「持ち物に入りました」を出さない' : '置けなかったので、知らせに「持ち物に入りました。「部屋を飾る」で置けます」と出す'}`, note === !placed, await toast())
+    // 置けなかったときは、知らせに置き方を足す（Phase 9 の前の見直しの Q7 C）。1つのイベントで2つもらう（第18章の event_088）ので、その家具の行だけを見る
+    const line = await evaluate(`[...document.querySelectorAll('.toast .toast__furniture')].map((el) => el.textContent).find((t) => t.includes(${JSON.stringify(`「${item.nameJa}」`)})) ?? ''`)
+    const note = line.includes('持ち物に入りました。「部屋を飾る」で置けます')
+    check(`${P}：${placed ? `部屋に置いたので、知らせの「${item.nameJa}」の行に「持ち物に入りました」を出さない` : `置けなかったので、知らせの「${item.nameJa}」の行に「持ち物に入りました。「部屋を飾る」で置けます」と出す`}`, note === !placed, line || (await toast()))
     if (ev.location === 'home' && placed) {
       check(`${P}：自宅の背景の部屋に、もらった家具（${item.id}）が出る`, await waitFor(`!!document.querySelector('.backdrop [data-furniture="${item.id}"]')`), '')
     }
