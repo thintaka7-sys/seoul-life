@@ -1,0 +1,495 @@
+[
+  {
+    "id": "vocab_443",
+    "korean": "모임",
+    "pronunciation": "モイム",
+    "japanese": "集まり・会合",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "오늘 한국어 선생님들 모임이 있어요.",
+    "examplePronunciation": "オヌル ハングゴ ソンセンニムドゥル モイミ イッソヨ",
+    "exampleJapanese": "今日、韓国語の先生たちの集まりがあります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第19章。모이다（集まる）から。友だちや、同じ仕事の人たちが集まる会。先生は、韓国語の先生の集まりで、ソウルに来る／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_444",
+    "korean": "직접",
+    "pronunciation": "チクチョプ",
+    "japanese": "直接・じかに・自分で",
+    "partOfSpeech": "adverb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "선생님을 직접 만나요.",
+    "examplePronunciation": "ソンセンニムル ジクチョム マンナヨ",
+    "exampleJapanese": "先生に、直接会います。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第19章。漢字語で「直接」。画面や人を通さずに、自分で・じかに。読みは［직쩝］。직접 만나요 は、ㅂ が ㅁ の音に変わって［직쩜만나요］。직접 만들었어요（自分で作りました）とも言う／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_445",
+    "korean": "한 번도",
+    "pronunciation": "ハン ボンド",
+    "japanese": "一度も",
+    "partOfSpeech": "expression",
+    "genre": "time",
+    "level": 1,
+    "example": "한 번도 만난 적이 없어요.",
+    "examplePronunciation": "ハン ボンド マンナン ジョギ オプソヨ",
+    "exampleJapanese": "一度も会ったことがありません。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第19章。한（1つの）＋번（〜回）＋도（〜も）。番号の 번（vocab_161。〜番）と同じ字で、「〜回」の意味もある。後ろには 없어요・안 〜 などの打ち消しが来る。한 번（一度）だけなら、한 번 먹어 봤어요（一度食べてみました）／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_446",
+    "korean": "화면",
+    "pronunciation": "ファミョン",
+    "japanese": "画面",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "화면으로 봤어요.",
+    "examplePronunciation": "ファミョヌロ ボァッソヨ",
+    "exampleJapanese": "画面で見ました。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第19章。漢字語で「画面」。スマホ・テレビ・パソコンの画面。화면으로만 만났어요（画面でだけ会いました）／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_447",
+    "korean": "옛날이야기",
+    "pronunciation": "イェンナルリヤギ",
+    "japanese": "昔話",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "옛날이야기를 좋아해요.",
+    "examplePronunciation": "イェンナルリヤギルル ジョアヘヨ",
+    "exampleJapanese": "昔話が好きです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第19章。옛날（昔）＋이야기（話）。読みは［옌날리야기］（옛 の ㅅ が ㄴ の音になり、이 の前に ㄴ が入って、ㄹ の音になる）。昔話は、옛날 옛날에…（むかしむかし…）で始まることが多い／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_448",
+    "korean": "읽어요",
+    "pronunciation": "イルゴヨ",
+    "japanese": "読みます",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "책을 읽어요.",
+    "examplePronunciation": "チェグル イルゴヨ",
+    "exampleJapanese": "本を読みます。",
+    "base": {
+      "korean": "읽다",
+      "pronunciation": "イクタ",
+      "japanese": "読む"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "읽어요",
+        "pronunciation": "イルゴヨ",
+        "parts": [
+          "읽",
+          "어요"
+        ],
+        "wrong": [
+          "읽아요"
+        ],
+        "noteJa": "最後の母音が ㅣ なので 어요。読みは［일거요］（パッチム ㄺ の ㄱ が、次の 어 に移る）"
+      },
+      {
+        "kind": "past",
+        "korean": "읽었어요",
+        "pronunciation": "イルゴッソヨ",
+        "parts": [
+          "읽",
+          "었어요"
+        ],
+        "wrong": [
+          "읽았어요"
+        ],
+        "noteJa": "過去の形。읽었어요［일거써요］"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第19章。パッチム ㄺ の読み方は、後ろの音で変わる：읽다［익따］・읽고［일꼬］・읽기［일끼］。母音が続くと ㄹ も ㄱ も聞こえる：읽어요［일거요］・읽은［일근］・읽으려고［일그려고］／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_449",
+    "korean": "추천해요",
+    "pronunciation": "チュチョネヨ",
+    "japanese": "すすめます・推薦します",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "이 책을 추천해요.",
+    "examplePronunciation": "イ チェグル チュチョネヨ",
+    "exampleJapanese": "この本をおすすめします。",
+    "base": {
+      "korean": "추천하다",
+      "pronunciation": "チュチョナダ",
+      "japanese": "すすめる・推薦する"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "추천해요",
+        "pronunciation": "チュチョネヨ",
+        "parts": [
+          "추천하",
+          "여요"
+        ],
+        "wrong": [
+          "추천하요"
+        ],
+        "noteJa": "하다 で終わる言葉は、하다 が 해요 になる（つまずきリスト V01）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第19章。漢字語で「推薦」＋하다。人に「これがいいですよ」とすすめること。ㅎ がほとんど聞こえず、読みは［추처내요］。추천해 주세요（おすすめを教えてください）／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_450",
+    "korean": "유명해요",
+    "pronunciation": "ユミョンヘヨ",
+    "japanese": "有名です",
+    "partOfSpeech": "adjective",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "이 이야기는 정말 유명해요.",
+    "examplePronunciation": "イ イヤギヌン ジョンマル ユミョンヘヨ",
+    "exampleJapanese": "この話は、本当に有名です。",
+    "base": {
+      "korean": "유명하다",
+      "pronunciation": "ユミョンハダ",
+      "japanese": "有名だ"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "유명해요",
+        "pronunciation": "ユミョンヘヨ",
+        "parts": [
+          "유명하",
+          "여요"
+        ],
+        "wrong": [
+          "유명하요"
+        ],
+        "noteJa": "하다 で終わる言葉は、하다 が 해요 になる（つまずきリスト V01）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第19章。漢字語で「有名」＋하다。名詞の前では 유명한（有名な〜。grammar_024）：유명한 옛날이야기（有名な昔話）／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_451",
+    "korean": "형",
+    "pronunciation": "ヒョン",
+    "japanese": "兄（男性から見た）",
+    "partOfSpeech": "noun",
+    "genre": "people",
+    "level": 1,
+    "example": "형하고 같이 살아요.",
+    "examplePronunciation": "ヒョンハゴ ガチ サラヨ",
+    "exampleJapanese": "兄と一緒に住んでいます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第19章。男性から見た「兄」。女性から見た「兄」は 오빠 と言う。年上の親しい男の人を、男性が呼ぶときにも使う。弟・妹は 동생（vocab_127）。絵本 흥부와 놀부 では、놀부 が 흥부 の 형／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_452",
+    "korean": "착해요",
+    "pronunciation": "チャケヨ",
+    "japanese": "やさしいです・善良です",
+    "partOfSpeech": "adjective",
+    "genre": "people",
+    "level": 1,
+    "example": "흥부는 정말 착해요.",
+    "examplePronunciation": "フンブヌン ジョンマル チャケヨ",
+    "exampleJapanese": "フンブは、本当にやさしいです。",
+    "base": {
+      "korean": "착하다",
+      "pronunciation": "チャカダ",
+      "japanese": "やさしい・善良だ"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "착해요",
+        "pronunciation": "チャケヨ",
+        "parts": [
+          "착하",
+          "여요"
+        ],
+        "wrong": [
+          "착하요"
+        ],
+        "noteJa": "하다 で終わる言葉は、하다 が 해요 になる（つまずきリスト V01）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第19章。心がやさしくて、よい人であること。子どもや動物にもよく使う。ㄱ と ㅎ が合わさって［차캐요］。名詞の前では 착한（grammar_024）：착한 동생（やさしい弟）／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_453",
+    "korean": "시험",
+    "pronunciation": "シホム",
+    "japanese": "試験",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "내일 시험이 있어요.",
+    "examplePronunciation": "ネイル シホミ イッソヨ",
+    "exampleJapanese": "明日、試験があります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第19章。漢字語で「試験」。試験を「受ける」は、보다（見る）を使って 시험을 봐요 と言う／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_454",
+    "korean": "토픽",
+    "pronunciation": "トピク",
+    "japanese": "TOPIK（韓国語能力試験）",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "토픽 시험을 봐요.",
+    "examplePronunciation": "トピク シホムル ボァヨ",
+    "exampleJapanese": "TOPIK の試験を受けます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第19章。英語の TOPIK（Test of Proficiency in Korean）を、韓国語で読んだもの。正式な名前は 한국어능력시험（韓国語能力試験）。くわしくはコラム（column_019）／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_455",
+    "korean": "급",
+    "pronunciation": "クプ",
+    "japanese": "〜級",
+    "partOfSpeech": "noun",
+    "genre": "number_money",
+    "level": 1,
+    "example": "저는 2급 시험을 보려고 해요.",
+    "examplePronunciation": "チョヌン イグプ シホムル ボリョゴ ヘヨ",
+    "exampleJapanese": "私は、2級の試験を受けようと思います。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第19章。漢字語で「級」。数字は漢数詞で読む：1급（일 급）・2급（이 급）。TOPIK I は 1급・2급、TOPIK II は 3급〜6급（コラム）／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_456",
+    "korean": "준비해요",
+    "pronunciation": "チュンビヘヨ",
+    "japanese": "準備します・用意します",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "시험을 준비해요.",
+    "examplePronunciation": "シホムル ジュンビヘヨ",
+    "exampleJapanese": "試験の準備をします。",
+    "base": {
+      "korean": "준비하다",
+      "pronunciation": "チュンビハダ",
+      "japanese": "準備する"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "준비해요",
+        "pronunciation": "チュンビヘヨ",
+        "parts": [
+          "준비하",
+          "여요"
+        ],
+        "wrong": [
+          "준비하요"
+        ],
+        "noteJa": "하다 で終わる言葉は、하다 が 해요 になる（つまずきリスト V01）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第19章。漢字語で「準備」＋하다。〇〇을/를 준비해요（〇〇を準備します）。第18章の案内の 음식은 제가 준비할게요（料理は私が用意しますね）でも出た／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_457",
+    "korean": "어려워요",
+    "pronunciation": "オリョウォヨ",
+    "japanese": "難しいです",
+    "partOfSpeech": "adjective",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "이 문제는 어려워요.",
+    "examplePronunciation": "イ ムンジェヌン オリョウォヨ",
+    "exampleJapanese": "この問題は難しいです。",
+    "base": {
+      "korean": "어렵다",
+      "pronunciation": "オリョプタ",
+      "japanese": "難しい"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "어려워요",
+        "pronunciation": "オリョウォヨ",
+        "parts": [
+          "어렵",
+          "어요"
+        ],
+        "wrong": [
+          "어렵어요"
+        ],
+        "noteJa": "語幹の最後の ㅂ が 우 に変わる（ㅂ 不規則活用。추워요・뜨거워요 と同じ）"
+      },
+      {
+        "kind": "past",
+        "korean": "어려웠어요",
+        "pronunciation": "オリョウォッソヨ",
+        "parts": [
+          "어렵",
+          "었어요"
+        ],
+        "wrong": [
+          "어렵었어요"
+        ],
+        "noteJa": "過去の形も ㅂ が 우 に変わる"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第19章。反対は 쉬워요（やさしいです・簡単です。쉽다）。名詞の前では 어려운（어려운 문제＝難しい問題）／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_458",
+    "korean": "꽃구경",
+    "pronunciation": "ッコックギョン",
+    "japanese": "花見",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "봄에 꽃구경을 가요.",
+    "examplePronunciation": "ポメ ッコックギョンウル ガヨ",
+    "exampleJapanese": "春に、花見に行きます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第19章。꽃（花。vocab_256）＋구경（見物。第11章）。桜（벚꽃）などの花を、公園や川沿いに見に行くこと。読みは［꼳꾸경］。꽃구경을 해요・꽃구경을 가요 と言う／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_459",
+    "korean": "계획",
+    "pronunciation": "ケフェク",
+    "japanese": "計画・予定",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "주말에 계획이 있어요?",
+    "examplePronunciation": "チュマレ ゲフェギ イッソヨ",
+    "exampleJapanese": "週末に、予定はありますか？",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第19章。漢字語で「計画」。これからすることの予定や考え。여행 계획（旅行の計画）。読みは［계획］（［게훽］とも発音する）／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_460",
+    "korean": "열심히",
+    "pronunciation": "ヨルッシミ",
+    "japanese": "一生懸命・熱心に",
+    "partOfSpeech": "adverb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "열심히 공부해요.",
+    "examplePronunciation": "ヨルッシミ ゴンブヘヨ",
+    "exampleJapanese": "一生懸命、勉強します。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第19章。漢字語で「熱心」＋히（〜に）。読みは［열씨미］（ㅅ が ㅆ の音になり、ㅎ がほとんど聞こえない）／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_461",
+    "korean": "신청해요",
+    "pronunciation": "シンチョンヘヨ",
+    "japanese": "申し込みます",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "시험을 신청해요.",
+    "examplePronunciation": "シホムル シンチョンヘヨ",
+    "exampleJapanese": "試験に申し込みます。",
+    "base": {
+      "korean": "신청하다",
+      "pronunciation": "シンチョンハダ",
+      "japanese": "申し込む"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "신청해요",
+        "pronunciation": "シンチョンヘヨ",
+        "parts": [
+          "신청하",
+          "여요"
+        ],
+        "wrong": [
+          "신청하요"
+        ],
+        "noteJa": "하다 で終わる言葉は、하다 が 해요 になる（つまずきリスト V01）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第19章。漢字語で「申請」＋하다。申し込むこと。日本語の「〇〇に申し込む」は、〇〇을/를 신청해요 と 을/를 を使う。신청 기간（申し込みの期間）／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_462",
+    "korean": "합격해요",
+    "pronunciation": "ハプキョケヨ",
+    "japanese": "合格します",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "시험에 합격했어요!",
+    "examplePronunciation": "シホメ ハプキョケッソヨ",
+    "exampleJapanese": "試験に合格しました！",
+    "base": {
+      "korean": "합격하다",
+      "pronunciation": "ハプキョカダ",
+      "japanese": "合格する"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "합격해요",
+        "pronunciation": "ハプキョケヨ",
+        "parts": [
+          "합격하",
+          "여요"
+        ],
+        "wrong": [
+          "합격하요"
+        ],
+        "noteJa": "하다 で終わる言葉は、하다 が 해요 になる（つまずきリスト V01）"
+      },
+      {
+        "kind": "past",
+        "korean": "합격했어요",
+        "pronunciation": "ハプキョケッソヨ",
+        "parts": [
+          "합격하",
+          "였어요"
+        ],
+        "wrong": [
+          "합격하았어요"
+        ],
+        "noteJa": "過去の形。하다 は 했어요"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第19章。漢字語で「合格」＋하다。〇〇에 합격해요（〇〇に合格します）。読みは［합껴캐요］（ㄱ と ㅎ が合わさって ㅋ の音）／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_463",
+    "korean": "지도",
+    "pronunciation": "チド",
+    "japanese": "地図",
+    "partOfSpeech": "noun",
+    "genre": "place",
+    "level": 1,
+    "example": "지도를 봐요.",
+    "examplePronunciation": "チドルル ボァヨ",
+    "exampleJapanese": "地図を見ます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第19章（家具の名前にも使う）。漢字語で「地図」。スマホの地図アプリは 지도 앱／確認：ChatGPT（2026-12-29）"
+  }
+]

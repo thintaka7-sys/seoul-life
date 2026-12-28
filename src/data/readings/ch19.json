@@ -1,0 +1,238 @@
+[
+  {
+    "id": "reading_017",
+    "chapter": 19,
+    "titleJa": "TOPIK の案内",
+    "style": "notice",
+    "lines": [
+      {
+        "korean": "한국어능력시험 안내",
+        "pronunciation": "ハングゴヌンニョクシホム アンネ",
+        "japanese": "韓国語能力試験の案内",
+        "glosses": [
+          {
+            "text": "한국어능력시험",
+            "pronunciation": "ハングゴヌンニョクシホム",
+            "japanese": "韓国語能力試験",
+            "noteJa": "TOPIK の正式な名前。한국어（韓国語）＋능력（能力）＋시험（試験）。［한구거능녁씨험］"
+          },
+          {
+            "text": "안내",
+            "pronunciation": "アンネ",
+            "japanese": "案内"
+          }
+        ]
+      },
+      {
+        "korean": "시험 날짜 5월 16일 일요일",
+        "pronunciation": "シホム ナルッチャ オウォル シムニュギル イリョイル",
+        "japanese": "試験の日　5月16日　日曜日",
+        "glosses": [
+          {
+            "text": "시험",
+            "vocab": "vocab_453"
+          },
+          {
+            "text": "날짜",
+            "pronunciation": "ナルッチャ",
+            "japanese": "日にち"
+          },
+          {
+            "text": "5월",
+            "pronunciation": "オウォル",
+            "japanese": "5月"
+          },
+          {
+            "text": "16일",
+            "pronunciation": "シムニュギル",
+            "japanese": "16日",
+            "noteJa": "십육 일 と読む。［심뉴길］"
+          },
+          {
+            "text": "일요일",
+            "pronunciation": "イリョイル",
+            "japanese": "日曜日"
+          }
+        ]
+      },
+      {
+        "korean": "신청 기간 3월 16일부터 22일까지",
+        "pronunciation": "シンチョン ギガン サムォル シムニュギルブト イシビイルッカジ",
+        "japanese": "申し込みの期間　3月16日から22日まで",
+        "glosses": [
+          {
+            "text": "신청",
+            "vocab": "vocab_461",
+            "noteJa": "신청（申し込み）。신청해요 の 신청"
+          },
+          {
+            "text": "기간",
+            "pronunciation": "キガン",
+            "japanese": "期間"
+          },
+          {
+            "text": "3월",
+            "pronunciation": "サムォル",
+            "japanese": "3月"
+          },
+          {
+            "text": "16일부터",
+            "vocab": "vocab_367",
+            "noteJa": "16일（십육 일）＋부터（〜から）"
+          },
+          {
+            "text": "22일까지",
+            "vocab": "vocab_368",
+            "noteJa": "22일（이십이 일）＋까지（〜まで）"
+          }
+        ]
+      },
+      {
+        "korean": "1급, 2급 시험은 듣기와 읽기예요.",
+        "pronunciation": "イルグプ イグプ シホムン ドゥッキワ イルッキエヨ",
+        "japanese": "1級・2級の試験は、聞き取りと読解です。",
+        "glosses": [
+          {
+            "text": "1급",
+            "vocab": "vocab_455",
+            "noteJa": "일 급 と読む"
+          },
+          {
+            "text": "2급",
+            "vocab": "vocab_455",
+            "noteJa": "이 급 と読む"
+          },
+          {
+            "text": "시험은",
+            "vocab": "vocab_453",
+            "noteJa": "시험＋은"
+          },
+          {
+            "text": "듣기와",
+            "pronunciation": "トゥッキワ",
+            "japanese": "聞き取りと",
+            "noteJa": "듣다（聞く）＋기（〜すること）＋와（〜と）。［듣끼와］"
+          },
+          {
+            "text": "읽기예요",
+            "vocab": "vocab_448",
+            "noteJa": "읽다＋기（〜すること）＋예요。［일끼예요］。ここでは「読解」"
+          }
+        ]
+      },
+      {
+        "korean": "준비물 신분증, 수험표",
+        "pronunciation": "チュンビムル シンブンッチュン スホムピョ",
+        "japanese": "持ち物　身分証・受験票",
+        "glosses": [
+          {
+            "text": "준비물",
+            "vocab": "vocab_456",
+            "noteJa": "준비（準備）＋물（物）。「持ち物」"
+          },
+          {
+            "text": "신분증",
+            "vocab": "vocab_322"
+          },
+          {
+            "text": "수험표",
+            "pronunciation": "スホムピョ",
+            "japanese": "受験票"
+          }
+        ]
+      },
+      {
+        "korean": "신청은 인터넷으로 하세요.",
+        "pronunciation": "シンチョンウン イントネスロ ハセヨ",
+        "japanese": "申し込みは、インターネットでしてください。",
+        "glosses": [
+          {
+            "text": "신청은",
+            "vocab": "vocab_461",
+            "noteJa": "신청（申し込み）＋은"
+          },
+          {
+            "text": "인터넷으로",
+            "pronunciation": "イントネスロ",
+            "japanese": "インターネットで",
+            "noteJa": "인터넷＋으로（〜で）"
+          },
+          {
+            "text": "하세요",
+            "pronunciation": "ハセヨ",
+            "japanese": "してください",
+            "noteJa": "하다＋세요（grammar_032）"
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "type": "choice",
+        "questionJa": "試験の日は？",
+        "choices": [
+          {
+            "textJa": "5月16日（日）",
+            "correct": true
+          },
+          {
+            "textJa": "3月16日（火）",
+            "correct": false
+          },
+          {
+            "textJa": "3月22日（月）",
+            "correct": false
+          }
+        ],
+        "explanationJa": "시험 날짜 5월 16일 일요일（シホム ナルッチャ オウォル シムニュギル イリョイル）は「試験の日：5月16日、日曜日」です。3월 16일〜22일 は、申し込みの期間です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "申し込みは、いつまで？",
+        "choices": [
+          {
+            "textJa": "3月22日まで",
+            "correct": true
+          },
+          {
+            "textJa": "3月16日まで",
+            "correct": false
+          },
+          {
+            "textJa": "5月16日まで",
+            "correct": false
+          }
+        ],
+        "explanationJa": "신청 기간 3월 16일부터 22일까지 は「申し込みの期間：3月16日から22日まで」です。부터 は「〜から」、까지 は「〜まで」です。"
+      },
+      {
+        "type": "find",
+        "findIn": "lines",
+        "questionJa": "持ち物の「身分証」はどれ？本文から探して押そう",
+        "answer": "신분증",
+        "explanationJa": "신분증（シンブンッチュン）は「身分証」です。第13章の病院の受付でも出てきました。수험표 は「受験票」です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "1級・2級の試験にあるのは？",
+        "choices": [
+          {
+            "textJa": "聞き取りと読解",
+            "correct": true
+          },
+          {
+            "textJa": "聞き取りと話す試験",
+            "correct": false
+          },
+          {
+            "textJa": "読解と作文",
+            "correct": false
+          }
+        ],
+        "explanationJa": "1급, 2급 시험은 듣기와 읽기예요 は「1級・2級の試験は、聞き取りと読解です」です。듣기 は「聞くこと」、읽기 は「読むこと」です。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第19章（event_093。先生のメッセージのあと、TOPIK の案内を読む。style: notice）。日付は架空（2027年の実際の日程はまだ分からないため。3月13日〔土〕の次の週の火曜日から申し込み、5月の日曜日に試験）。TOPIK I（1・2級）が聞き取りと読解であること、持ち物に身分証と受験票があること、インターネットで申し込むことは、実際の TOPIK のとおり（設計のときに確かめた。2026-12-28）。TOPIK I・II の名前（ローマ数字）は、読みにくいので「1급, 2급 시험」と書いた。한국어능력시험・날짜・기간・듣기・수험표・인터넷 は単語にせず、注釈で出す。案内らしく、見出しの行（날짜・기간・준비물）は文にしていない（reading_013 と同じ）／確認：ChatGPT（2026-12-29）"
+  }
+]

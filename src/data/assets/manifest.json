@@ -453,6 +453,11 @@
       "src": "assets/cg/housewarming_table.webp?v=99456c63a8",
       "width": 1080,
       "height": 1920
+    },
+    "cafe_topik": {
+      "src": "assets/cg/cafe_topik.webp?v=b8c825eed6",
+      "width": 1080,
+      "height": 1920
     }
   },
   "books": {
@@ -495,6 +500,46 @@
       "src": "assets/books/momotaro_8.webp?v=7ac6234dc7",
       "width": 1200,
       "height": 896
+    },
+    "heungbu_1": {
+      "src": "assets/books/heungbu_1.webp?v=89f16fa139",
+      "width": 1200,
+      "height": 900
+    },
+    "heungbu_2": {
+      "src": "assets/books/heungbu_2.webp?v=eee72c4533",
+      "width": 1200,
+      "height": 900
+    },
+    "heungbu_3": {
+      "src": "assets/books/heungbu_3.webp?v=ecf145d996",
+      "width": 1200,
+      "height": 900
+    },
+    "heungbu_4": {
+      "src": "assets/books/heungbu_4.webp?v=ae3c8b4db7",
+      "width": 1200,
+      "height": 900
+    },
+    "heungbu_5": {
+      "src": "assets/books/heungbu_5.webp?v=d09e7ae689",
+      "width": 1200,
+      "height": 900
+    },
+    "heungbu_6": {
+      "src": "assets/books/heungbu_6.webp?v=74dec00a5c",
+      "width": 1200,
+      "height": 900
+    },
+    "heungbu_7": {
+      "src": "assets/books/heungbu_7.webp?v=ae3a8ef8d9",
+      "width": 1200,
+      "height": 900
+    },
+    "heungbu_8": {
+      "src": "assets/books/heungbu_8.webp?v=b50d382173",
+      "width": 1200,
+      "height": 900
     }
   },
   "menu": {
@@ -1046,6 +1091,16 @@
       "src": "assets/fur/flower_rug.webp?v=00dc26966e",
       "width": 256,
       "height": 145
+    },
+    "book_basket": {
+      "src": "assets/fur/book_basket.webp?v=9eff330c47",
+      "width": 256,
+      "height": 208
+    },
+    "korea_map": {
+      "src": "assets/fur/korea_map.webp?v=2aaee72719",
+      "width": 174,
+      "height": 256
     }
   },
   "roomFurniture": {
@@ -2431,6 +2486,56 @@
         "width": 1035,
         "height": 540
       }
+    },
+    "book_basket": {
+      "box": {
+        "x": 0,
+        "y": 74.4186,
+        "w": 45.8333,
+        "h": 23.2558
+      },
+      "itemBox": {
+        "x": 4.6875,
+        "y": 74.6366,
+        "w": 39.4531,
+        "h": 18.7137
+      },
+      "item": {
+        "src": "assets/room/book_basket.webp?v=ce13b9bac8",
+        "width": 495,
+        "height": 450
+      },
+      "shadow": {
+        "src": "assets/room/book_basket_shadow.webp?v=70d3d8231b",
+        "width": 495,
+        "height": 450
+      },
+      "glow": null
+    },
+    "korea_map": {
+      "box": {
+        "x": 75,
+        "y": 20.9302,
+        "w": 16.6667,
+        "h": 11.6279
+      },
+      "itemBox": {
+        "x": 77.7344,
+        "y": 21.9113,
+        "w": 10.026,
+        "h": 8.7573
+      },
+      "item": {
+        "src": "assets/room/korea_map.webp?v=d8078d1137",
+        "width": 180,
+        "height": 225
+      },
+      "shadow": {
+        "src": "assets/room/korea_map_shadow.webp?v=4dafee86db",
+        "width": 180,
+        "height": 225
+      },
+      "glow": null
     }
   }
 }

@@ -260,7 +260,8 @@
     { "id": "snack_bouquet", "file": "cg_snack_bouquet" },
     { "id": "busan_sea", "file": "cg_busan_sea" },
     { "id": "cinema_screen", "file": "cg_cinema_screen" },
-    { "id": "housewarming_table", "file": "cg_housewarming_table" }
+    { "id": "housewarming_table", "file": "cg_housewarming_table" },
+    { "id": "cafe_topik", "file": "cg_cafe_topik" }
   ],
   "bookWidth": 1200,
   "books": [
@@ -271,7 +272,15 @@
     { "id": "momotaro_5", "file": "book_momotaro_5" },
     { "id": "momotaro_6", "file": "book_momotaro_6" },
     { "id": "momotaro_7", "file": "book_momotaro_7" },
-    { "id": "momotaro_8", "file": "book_momotaro_8" }
+    { "id": "momotaro_8", "file": "book_momotaro_8" },
+    { "id": "heungbu_1", "file": "book_heungbu_1" },
+    { "id": "heungbu_2", "file": "book_heungbu_2" },
+    { "id": "heungbu_3", "file": "book_heungbu_3" },
+    { "id": "heungbu_4", "file": "book_heungbu_4" },
+    { "id": "heungbu_5", "file": "book_heungbu_5" },
+    { "id": "heungbu_6", "file": "book_heungbu_6" },
+    { "id": "heungbu_7", "file": "book_heungbu_7" },
+    { "id": "heungbu_8", "file": "book_heungbu_8" }
   ],
   "cellSheets": [
     {

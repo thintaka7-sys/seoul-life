@@ -1,0 +1,11 @@
+[
+  {
+    "id": "test_019",
+    "chapter": 19,
+    "titleJa": "第19章のテスト",
+    "questionCount": 10,
+    "passPercent": 80,
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。問題はプログラムが第19章の単語・文法・会話から作る／確認：ChatGPT（2026-12-29）"
+  }
+]

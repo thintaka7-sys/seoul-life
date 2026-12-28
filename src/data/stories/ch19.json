@@ -1,0 +1,1333 @@
+[
+  {
+    "id": "story_067",
+    "chapter": 19,
+    "titleJa": "先生との約束",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "3月10日、水曜日の夜。窓の外は、まだ少し寒い。いつものように、先生とのビデオ通話の授業が始まった。"
+      },
+      {
+        "type": "sfx",
+        "id": "call"
+      },
+      {
+        "type": "scene",
+        "call": "teacher"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "안녕하세요! 지난번에 말했죠? 이번 토요일에 서울에 가요.",
+        "pronunciation": "アンニョンハセヨ チナンボネ マレッチョ イボン トヨイレ ソウレ ガヨ",
+        "japanese": "こんにちは！この前、言いましたよね？今度の土曜日に、ソウルに行くんです。",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "안녕하세요",
+            "vocab": "vocab_001"
+          },
+          {
+            "text": "지난번에",
+            "pronunciation": "チナンボネ",
+            "japanese": "この前",
+            "noteJa": "지난（過ぎた）＋번（〜回）＋에"
+          },
+          {
+            "text": "말했죠",
+            "pronunciation": "マレッチョ",
+            "japanese": "言いましたよね",
+            "noteJa": "말하다（言う）の過去の形＋죠（〜でしょう）。［마랟쪼］"
+          },
+          {
+            "text": "이번",
+            "vocab": "vocab_343"
+          },
+          {
+            "text": "토요일에",
+            "pronunciation": "トヨイレ",
+            "japanese": "土曜日に"
+          },
+          {
+            "text": "서울에",
+            "pronunciation": "ソウレ",
+            "japanese": "ソウルに"
+          },
+          {
+            "text": "가요",
+            "pronunciation": "カヨ",
+            "japanese": "行きます"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "한국어 선생님들 모임이 있어서 서울에 가요.",
+        "pronunciation": "ハングゴ ソンセンニムドゥル モイミ イッソソ ソウレ ガヨ",
+        "japanese": "韓国語の先生たちの集まりがあるので、ソウルに行くんです。",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "한국어",
+            "vocab": "vocab_047"
+          },
+          {
+            "text": "선생님들",
+            "vocab": "vocab_030",
+            "noteJa": "선생님＋들（〜たち）"
+          },
+          {
+            "text": "모임이",
+            "pronunciation": "モイミ",
+            "japanese": "集まりが",
+            "noteJa": "모임（集まり）＋이。모임 は、このあと覚える"
+          },
+          {
+            "text": "있어서",
+            "vocab": "vocab_087",
+            "noteJa": "있다＋어서（〜ので。grammar_026）"
+          },
+          {
+            "text": "서울에",
+            "pronunciation": "ソウレ",
+            "japanese": "ソウルに"
+          },
+          {
+            "text": "가요",
+            "pronunciation": "カヨ",
+            "japanese": "行きます"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "先生は、韓国の真ん中あたりにある大田（テジョン）という町に住んでいる。前に大阪に住んでいたこともあるそうだ。"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "저는 대전에 살아요. 대전에서 서울까지 KTX로 한 시간쯤 걸려요.",
+        "pronunciation": "チョヌン デジョネ サラヨ テジョネソ ソウルッカジ ケイティエクスロ ハン シガンッチュム ゴルリョヨ",
+        "japanese": "私は、大田に住んでいます。大田からソウルまで、KTX で1時間くらいかかります。",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "저는",
+            "vocab": "vocab_031",
+            "noteJa": "저＋는"
+          },
+          {
+            "text": "대전에",
+            "pronunciation": "テジョネ",
+            "japanese": "大田に",
+            "noteJa": "대전（大田〔テジョン〕。韓国の真ん中あたりの大きな町）＋에"
+          },
+          {
+            "text": "살아요",
+            "pronunciation": "サラヨ",
+            "japanese": "住んでいます",
+            "noteJa": "살다（住む）"
+          },
+          {
+            "text": "대전에서",
+            "pronunciation": "テジョネソ",
+            "japanese": "大田から",
+            "noteJa": "대전＋에서（〜から。場所）"
+          },
+          {
+            "text": "서울까지",
+            "vocab": "vocab_368",
+            "noteJa": "서울＋까지（〜まで）"
+          },
+          {
+            "text": "KTX로",
+            "pronunciation": "ケイティエクスロ",
+            "japanese": "KTX で",
+            "noteJa": "KTX（韓国の高速鉄道）＋로（〜で。乗り物）"
+          },
+          {
+            "text": "한 시간쯤",
+            "vocab": "vocab_192",
+            "noteJa": "한（1つの）＋시간（時間）＋쯤（〜くらい）"
+          },
+          {
+            "text": "걸려요",
+            "vocab": "vocab_313",
+            "noteJa": "걸리다。風邪に「かかる」と同じ言葉で、時間が「かかる」にも使う"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "토요일 오전에 시간 있어요? 우리 만날 수 있어요?",
+        "pronunciation": "トヨイル オジョネ シガン イッソヨ ウリ マンナル ッス イッソヨ",
+        "japanese": "土曜日の午前、時間はありますか？私たち、会えますか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "토요일",
+            "pronunciation": "トヨイル",
+            "japanese": "土曜日"
+          },
+          {
+            "text": "오전에",
+            "vocab": "vocab_201",
+            "noteJa": "오전（午前）＋에"
+          },
+          {
+            "text": "시간",
+            "vocab": "vocab_192"
+          },
+          {
+            "text": "있어요",
+            "vocab": "vocab_087"
+          },
+          {
+            "text": "우리",
+            "vocab": "vocab_125"
+          },
+          {
+            "text": "만날 수 있어요",
+            "vocab": "vocab_195",
+            "noteJa": "만나다＋ㄹ 수 있어요（〜できます。grammar_030）"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "네! 정말 만나고 싶어요!",
+            "pronunciation": "ネ チョンマル マンナゴ シポヨ",
+            "japanese": "はい！本当に会いたいです！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "저도요! 그럼 어디에서 만날까요?",
+                "pronunciation": "チョドヨ クロム オディエソ マンナルッカヨ",
+                "japanese": "私もです！じゃあ、どこで会いましょうか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "저도요",
+                    "vocab": "vocab_031",
+                    "noteJa": "저（私）＋도（〜も）＋요"
+                  },
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "어디에서",
+                    "vocab": "vocab_123",
+                    "noteJa": "어디（どこ）＋에서（〜で）"
+                  },
+                  {
+                    "text": "만날까요",
+                    "vocab": "vocab_195",
+                    "noteJa": "만나다＋ㄹ까요（grammar_017）。［만날까요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네, 좋아요! 만나요!",
+            "pronunciation": "ネ チョアヨ マンナヨ",
+            "japanese": "はい、いいですね！会いましょう！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "좋아요! 그럼 어디에서 만날까요?",
+                "pronunciation": "チョアヨ クロム オディエソ マンナルッカヨ",
+                "japanese": "いいですね！じゃあ、どこで会いましょうか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  },
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "어디에서",
+                    "vocab": "vocab_123",
+                    "noteJa": "어디（どこ）＋에서（〜で）"
+                  },
+                  {
+                    "text": "만날까요",
+                    "vocab": "vocab_195",
+                    "noteJa": "만나다＋ㄹ까요（grammar_017）。［만날까요］"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どこで会う？",
+        "choices": [
+          {
+            "korean": "서점 앞에서 만나요!",
+            "pronunciation": "ソジョム アペソ マンナヨ",
+            "japanese": "本屋の前で会いましょう！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "서점이요? 좋아요! 저도 서울에 오면 그 서점에 자주 가요.",
+                "pronunciation": "ソジョミヨ チョアヨ チョド ソウレ オミョン グ ソジョメ ジャジュ ガヨ",
+                "japanese": "本屋ですか？いいですね！私も、ソウルに来たら、あの本屋によく行くんです。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "서점이요",
+                    "vocab": "vocab_136",
+                    "noteJa": "서점（本屋）＋이요。聞き返す言い方"
+                  },
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  },
+                  {
+                    "text": "저도",
+                    "vocab": "vocab_031",
+                    "noteJa": "저＋도（〜も）"
+                  },
+                  {
+                    "text": "서울에",
+                    "pronunciation": "ソウレ",
+                    "japanese": "ソウルに"
+                  },
+                  {
+                    "text": "오면",
+                    "vocab": "vocab_340",
+                    "noteJa": "오다＋면（〜たら。grammar_036）"
+                  },
+                  {
+                    "text": "그 서점에",
+                    "vocab": "vocab_136",
+                    "noteJa": "그（その・あの）＋서점＋에"
+                  },
+                  {
+                    "text": "자주",
+                    "pronunciation": "チャジュ",
+                    "japanese": "よく・しょっちゅう"
+                  },
+                  {
+                    "text": "가요",
+                    "pronunciation": "カヨ",
+                    "japanese": "行きます"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "제가 자주 가는 서점이 있어요!",
+            "pronunciation": "チェガ ジャジュ ガヌン ソジョミ イッソヨ",
+            "japanese": "私がよく行く本屋があります！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "그 서점이요? 좋아요! 저도 서울에 오면 그 서점에 자주 가요.",
+                "pronunciation": "ク ソジョミヨ チョアヨ チョド ソウレ オミョン グ ソジョメ ジャジュ ガヨ",
+                "japanese": "あの本屋ですか？いいですね！私も、ソウルに来たら、あの本屋によく行くんです。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그 서점이요",
+                    "vocab": "vocab_136",
+                    "noteJa": "그（その・あの）＋서점＋이요。聞き返す言い方"
+                  },
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  },
+                  {
+                    "text": "저도",
+                    "vocab": "vocab_031",
+                    "noteJa": "저＋도（〜も）"
+                  },
+                  {
+                    "text": "서울에",
+                    "pronunciation": "ソウレ",
+                    "japanese": "ソウルに"
+                  },
+                  {
+                    "text": "오면",
+                    "vocab": "vocab_340",
+                    "noteJa": "오다＋면（〜たら。grammar_036）"
+                  },
+                  {
+                    "text": "그 서점에",
+                    "vocab": "vocab_136",
+                    "noteJa": "그（その・あの）＋서점＋에"
+                  },
+                  {
+                    "text": "자주",
+                    "pronunciation": "チャジュ",
+                    "japanese": "よく・しょっちゅう"
+                  },
+                  {
+                    "text": "가요",
+                    "pronunciation": "カヨ",
+                    "japanese": "行きます"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "그럼 토요일 열한 시에 서점 앞에서 만나요.",
+        "pronunciation": "クロム トヨイル ヨラン シエ ソジョム アペソ マンナヨ",
+        "japanese": "では、土曜日の11時に、本屋の前で会いましょう。",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "그럼",
+            "vocab": "vocab_197"
+          },
+          {
+            "text": "토요일",
+            "pronunciation": "トヨイル",
+            "japanese": "土曜日"
+          },
+          {
+            "text": "열한 시에",
+            "vocab": "vocab_198",
+            "noteJa": "열한（11の）＋시（〜時）＋에。［여란 시에］"
+          },
+          {
+            "text": "서점",
+            "vocab": "vocab_136"
+          },
+          {
+            "text": "앞에서",
+            "vocab": "vocab_139",
+            "noteJa": "앞（前）＋에서（〜で）"
+          },
+          {
+            "text": "만나요",
+            "vocab": "vocab_195"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "그런데… 우리, 직접 만난 적이 없지요?",
+        "pronunciation": "クロンデ ウリ チクチョム マンナン ジョギ オプチヨ",
+        "japanese": "ところで…私たち、直接会ったことがないですよね？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "그런데",
+            "pronunciation": "クロンデ",
+            "japanese": "ところで"
+          },
+          {
+            "text": "우리",
+            "vocab": "vocab_125"
+          },
+          {
+            "text": "직접",
+            "pronunciation": "チクチョプ",
+            "japanese": "直接",
+            "noteJa": "このあと覚える"
+          },
+          {
+            "text": "만난 적이 없지요",
+            "vocab": "vocab_195",
+            "noteJa": "만나다＋ㄴ 적이 없다（〜したことがない。このあと勉強する）＋지요（〜ですよね）"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "たしかに。毎週のように話しているのに、画面の外で会ったことは、一度もない。"
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "네, 한 번도 없어요!",
+            "pronunciation": "ネ ハン ボンド オプソヨ",
+            "japanese": "はい、一度もありません！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 그럼 토요일이 처음이네요!",
+                "pronunciation": "ハハ クロム トヨイリ チョウミネヨ",
+                "japanese": "ははは、じゃあ、土曜日が初めてですね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "토요일이",
+                    "pronunciation": "トヨイリ",
+                    "japanese": "土曜日が"
+                  },
+                  {
+                    "text": "처음이네요",
+                    "vocab": "vocab_046",
+                    "noteJa": "처음（初めて）＋이네요（grammar_033）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네, 화면으로만 봤어요!",
+            "pronunciation": "ネ ファミョヌロマン ボァッソヨ",
+            "japanese": "はい、画面でだけ見ました！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 맞아요. 토요일이 처음이네요!",
+                "pronunciation": "ハハ マジャヨ トヨイリ チョウミネヨ",
+                "japanese": "ははは、そうですね。土曜日が初めてですね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "맞아요",
+                    "vocab": "vocab_420"
+                  },
+                  {
+                    "text": "토요일이",
+                    "pronunciation": "トヨイリ",
+                    "japanese": "土曜日が"
+                  },
+                  {
+                    "text": "처음이네요",
+                    "vocab": "vocab_046",
+                    "noteJa": "처음（初めて）＋이네요（grammar_033）"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「マンナン ジョギ オプチヨ」の「マンナン ジョギ オプタ」は、「会ったことがない」。「〜したことがある・ない」と、経験を言う形です。今日は、この形を勉強しましょう」"
+      },
+      {
+        "type": "scene",
+        "call": null
+      },
+      {
+        "type": "narration",
+        "textJa": "土曜日に、先生に会える。画面の向こうではない先生は、どんな人だろう。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第19章のはじめ（event_090）。3月10日（水）の夜、ソウルの家（home）。先生とビデオ通話の授業。先生は大田（대전）に住んでいて、韓国語の先生の集まり（모임）で土曜日にソウルに来る → 会う約束（11時に本屋の前。主人公が本屋をすすめる）→ 우리, 직접 만난 적이 없지요?（grammar_038 の導入）。選択肢は3つとも正解（どこで会うかは、どちらを選んでも本屋）。第18章の終わり（2月28日）の「来月、私もソウルに行く」の続き。대전・살다・쯤・자주 は単語にせず、注釈で出す／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "story_068",
+    "chapter": 19,
+    "titleJa": "はじめまして？",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "street"
+      },
+      {
+        "type": "narration",
+        "textJa": "3月13日、土曜日。約束の11時の少し前に、本屋の前に着いた。胸が、どきどきする。"
+      },
+      {
+        "type": "narration",
+        "textJa": "後ろから、聞き慣れた声がした。ふり向くと――"
+      },
+      {
+        "type": "scene",
+        "character": "teacher"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "어! 혹시…?",
+        "pronunciation": "オ ホクシ",
+        "japanese": "あ！もしかして…？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "어",
+            "pronunciation": "オ",
+            "japanese": "あ"
+          },
+          {
+            "text": "혹시",
+            "pronunciation": "ホクシ",
+            "japanese": "もしかして"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "画面で毎週見ていた先生が、目の前に立っていた。思っていたより、少し背が高い。"
+      },
+      {
+        "type": "choice",
+        "promptJa": "どうあいさつする？",
+        "choices": [
+          {
+            "korean": "선생님! 처음 뵙겠습니다!",
+            "pronunciation": "ソンセンニム チョウム ベプケッスムニダ",
+            "japanese": "先生！はじめまして！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 처음 뵙겠습니다…? 우리 매주 만났잖아요!",
+                "pronunciation": "ハハ チョウム ベプケッスムニダ ウリ メジュ マンナッチャナヨ",
+                "japanese": "ははは、「はじめまして」…？私たち、毎週会っていたじゃないですか！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "처음 뵙겠습니다",
+                    "vocab": "vocab_383"
+                  },
+                  {
+                    "text": "우리",
+                    "vocab": "vocab_125"
+                  },
+                  {
+                    "text": "매주",
+                    "pronunciation": "メジュ",
+                    "japanese": "毎週"
+                  },
+                  {
+                    "text": "만났잖아요",
+                    "vocab": "vocab_195",
+                    "noteJa": "만나다 の過去の形＋잖아요（〜じゃないですか）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "선생님! 안녕하세요!",
+            "pronunciation": "ソンセンニム アンニョンハセヨ",
+            "japanese": "先生！こんにちは！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "안녕하세요! 정말 반가워요!",
+                "pronunciation": "アンニョンハセヨ チョンマル バンガウォヨ",
+                "japanese": "こんにちは！本当にうれしいです！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "안녕하세요",
+                    "vocab": "vocab_001"
+                  },
+                  {
+                    "text": "정말",
+                    "vocab": "vocab_243"
+                  },
+                  {
+                    "text": "반가워요",
+                    "vocab": "vocab_043"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "직접 만나니까 정말 반가워요.",
+        "pronunciation": "チクチョム マンナニッカ ジョンマル バンガウォヨ",
+        "japanese": "直接会えて、本当にうれしいです。",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "직접",
+            "vocab": "vocab_444"
+          },
+          {
+            "text": "만나니까",
+            "vocab": "vocab_195",
+            "noteJa": "만나다＋니까（〜から。grammar_037）。「会ったから」で「会えて」"
+          },
+          {
+            "text": "정말",
+            "vocab": "vocab_243"
+          },
+          {
+            "text": "반가워요",
+            "vocab": "vocab_043"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "화면으로 본 얼굴하고 똑같네요!",
+        "pronunciation": "ファミョヌロ ボン オルグラゴ ットクカンネヨ",
+        "japanese": "画面で見た顔と、そっくりですね！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "화면으로",
+            "vocab": "vocab_446",
+            "noteJa": "화면＋으로（〜で）"
+          },
+          {
+            "text": "본",
+            "vocab": "vocab_196",
+            "noteJa": "보다＋ㄴ（見た〜。grammar_035）"
+          },
+          {
+            "text": "얼굴하고",
+            "pronunciation": "オルグラゴ",
+            "japanese": "顔と",
+            "noteJa": "얼굴（顔）＋하고（〜と）。［얼구라고］"
+          },
+          {
+            "text": "똑같네요",
+            "pronunciation": "ットクカンネヨ",
+            "japanese": "まったく同じですね",
+            "noteJa": "똑같다（まったく同じだ）＋네요（grammar_033）。［똑깐네요］"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "先生は、いたずらっぽく笑った。画面で聞くより、声が少し低い。"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "같이 들어가 볼까요?",
+        "pronunciation": "カチ ドゥロガ ボルッカヨ",
+        "japanese": "一緒に入ってみましょうか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "같이",
+            "vocab": "vocab_112"
+          },
+          {
+            "text": "들어가 볼까요",
+            "pronunciation": "トゥロガ ボルッカヨ",
+            "japanese": "入ってみましょうか",
+            "noteJa": "들어가다（入っていく）＋아 보다（grammar_022）＋ㄹ까요（grammar_017）"
+          }
+        ]
+      },
+      {
+        "type": "scene",
+        "background": "bookstore"
+      },
+      {
+        "type": "narration",
+        "textJa": "本屋に入ると、カウンターのヒョヌさんが、ぱっと顔を上げた。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第19章（event_091）。3月13日（土）の朝11時、本屋（bookstore）の前で、先生と初めて会う。先生の立ち絵が、はじめて電話の枠（call）ではなく、場面に立つ（character。Claude Code に頼む）。처음 뵙겠습니다（第16章）を選ぶと「毎週会っていたじゃないですか」と笑われる。選択肢は2つとも正解。このあと単語（옛날이야기・읽어요・추천해요・유명해요・형・착해요）→ ヒョヌとの会話 bookstore_003 → 絵本 book_002／確認：ChatGPT（2026-12-29）／直し（2026-12-29。区切り4 の計画の Q1 で開発者が承認。Claude Code が直した）：はじめの背景を本屋の中（bookstore）から家の近くの道（street）にし、最後のナレーション「本屋に入ると…」の前に本屋の中（bookstore）の背景を足した。本屋の前で先生と会う場面なのに、はじめから本屋の中の背景だったため（第18章の event_085 の玄関と同じ考え方。本屋の前を表す背景はなく、street は本屋と同じ家の近くの道）。先生は立ったまま一緒に入る"
+  },
+  {
+    "id": "story_069",
+    "chapter": 19,
+    "titleJa": "ジフンさんのカフェで",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "cafe"
+      },
+      {
+        "type": "narration",
+        "textJa": "本屋を出て、先生と一緒に、ジフンさんのカフェへ。お昼を少し過ぎて、店の中は、やわらかな春の日ざしでいっぱいだ。"
+      },
+      {
+        "type": "scene",
+        "character": "cafe_staff"
+      },
+      {
+        "type": "line",
+        "speaker": "cafe_staff",
+        "korean": "어서 오세요! 어? 오늘은 손님하고 같이 오셨네요!",
+        "pronunciation": "オソ オセヨ オ オヌルン ソンニマゴ ガチ オションネヨ",
+        "japanese": "いらっしゃいませ！あれ？今日は、お連れの方とご一緒なんですね！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "어서 오세요",
+            "vocab": "vocab_010"
+          },
+          {
+            "text": "어",
+            "pronunciation": "オ",
+            "japanese": "あれ"
+          },
+          {
+            "text": "오늘은",
+            "vocab": "vocab_045",
+            "noteJa": "오늘＋은"
+          },
+          {
+            "text": "손님하고",
+            "pronunciation": "ソンニマゴ",
+            "japanese": "お連れの方と",
+            "noteJa": "손님（お客さん・お連れの方）＋하고（〜と）。［손니마고］"
+          },
+          {
+            "text": "같이",
+            "vocab": "vocab_112"
+          },
+          {
+            "text": "오셨네요",
+            "vocab": "vocab_340",
+            "noteJa": "오다＋시（尊敬。grammar_032）の過去の形＋네요（grammar_033）。［오션네요］"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう紹介する？",
+        "choices": [
+          {
+            "korean": "제 한국어 선생님이에요!",
+            "pronunciation": "チェ ハングゴ ソンセンニミエヨ",
+            "japanese": "私の韓国語の先生です！",
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "와, 선생님이세요? 반갑습니다! 창가에 앉으세요.",
+                "pronunciation": "ワ ソンセンニミセヨ パンガプスムニダ チャンガエ アンジュセヨ",
+                "japanese": "わあ、先生なんですか？はじめまして！窓ぎわにお座りください。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "와",
+                    "pronunciation": "ワ",
+                    "japanese": "わあ"
+                  },
+                  {
+                    "text": "선생님이세요",
+                    "vocab": "vocab_030",
+                    "noteJa": "선생님＋이세요（〜でいらっしゃいますか。尊敬の形）"
+                  },
+                  {
+                    "text": "반갑습니다",
+                    "vocab": "vocab_043",
+                    "noteJa": "반가워요 のかしこまった言い方"
+                  },
+                  {
+                    "text": "창가에",
+                    "vocab": "vocab_293",
+                    "noteJa": "창가（窓ぎわ）＋에"
+                  },
+                  {
+                    "text": "앉으세요",
+                    "vocab": "vocab_418",
+                    "noteJa": "앉다＋으세요（grammar_032）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "한국어 선생님하고 같이 왔어요!",
+            "pronunciation": "ハングゴ ソンセンニマゴ ガチ ワッソヨ",
+            "japanese": "韓国語の先生と一緒に来ました！",
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "와, 선생님이세요? 반갑습니다! 창가에 앉으세요.",
+                "pronunciation": "ワ ソンセンニミセヨ パンガプスムニダ チャンガエ アンジュセヨ",
+                "japanese": "わあ、先生なんですか？はじめまして！窓ぎわにお座りください。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "와",
+                    "pronunciation": "ワ",
+                    "japanese": "わあ"
+                  },
+                  {
+                    "text": "선생님이세요",
+                    "vocab": "vocab_030",
+                    "noteJa": "선생님＋이세요（〜でいらっしゃいますか。尊敬の形）"
+                  },
+                  {
+                    "text": "반갑습니다",
+                    "vocab": "vocab_043",
+                    "noteJa": "반가워요 のかしこまった言い方"
+                  },
+                  {
+                    "text": "창가에",
+                    "vocab": "vocab_293",
+                    "noteJa": "창가（窓ぎわ）＋에"
+                  },
+                  {
+                    "text": "앉으세요",
+                    "vocab": "vocab_418",
+                    "noteJa": "앉다＋으세요（grammar_032）"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "scene",
+        "image": "cafe_topik"
+      },
+      {
+        "type": "narration",
+        "textJa": "窓ぎわの席で、さっき買った「フンブとノルブ」の絵本を、先生と一緒に開いた。コーヒーのいい香りがする。先生は、かばんから水色の問題集を出して、テーブルに置いた。"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "이건 토픽 문제집이에요. 토픽은 한국어 시험이에요.",
+        "pronunciation": "イゴン トピク ムンジェジビエヨ トピグン ハングゴ シホミエヨ",
+        "japanese": "これは、TOPIK の問題集です。TOPIK は、韓国語の試験です。",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "이건",
+            "vocab": "vocab_019",
+            "noteJa": "이거（これ）＋는 が縮んだ形"
+          },
+          {
+            "text": "토픽",
+            "pronunciation": "トピク",
+            "japanese": "TOPIK",
+            "noteJa": "韓国語能力試験。このあと覚える"
+          },
+          {
+            "text": "문제집이에요",
+            "pronunciation": "ムンジェジビエヨ",
+            "japanese": "問題集です",
+            "noteJa": "문제（問題）＋집（集）＋이에요"
+          },
+          {
+            "text": "토픽은",
+            "pronunciation": "トピグン",
+            "japanese": "TOPIK は"
+          },
+          {
+            "text": "한국어",
+            "vocab": "vocab_047"
+          },
+          {
+            "text": "시험이에요",
+            "pronunciation": "シホミエヨ",
+            "japanese": "試験です",
+            "noteJa": "시험（試験）＋이에요。시험 は、このあと覚える"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「TOPIK（トピック）は、韓国語を勉強している人が受ける試験です。1級から6級まであって、初めての人は、1級・2級の試験から受けます。日本でも受けられるんですよ」"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "요즘 한국어 실력이 정말 많이 늘었어요. 시험을 한번 봐 보면 어때요?",
+        "pronunciation": "ヨジュム ハングゴ シルリョギ ジョンマル マニ ヌロッソヨ シホムル ハンボン ボァ ボミョン オッテヨ",
+        "japanese": "最近、韓国語の力が、本当にとても伸びましたね。一度、試験を受けてみたら、どうですか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "요즘",
+            "vocab": "vocab_242"
+          },
+          {
+            "text": "한국어",
+            "vocab": "vocab_047"
+          },
+          {
+            "text": "실력이",
+            "pronunciation": "シルリョギ",
+            "japanese": "実力が",
+            "noteJa": "실력（実力）＋이。［실려기］"
+          },
+          {
+            "text": "정말",
+            "vocab": "vocab_243"
+          },
+          {
+            "text": "많이",
+            "vocab": "vocab_179"
+          },
+          {
+            "text": "늘었어요",
+            "pronunciation": "ヌロッソヨ",
+            "japanese": "伸びました",
+            "noteJa": "늘다（増える・伸びる）の過去の形"
+          },
+          {
+            "text": "시험을",
+            "pronunciation": "シホムル",
+            "japanese": "試験を"
+          },
+          {
+            "text": "한번",
+            "pronunciation": "ハンボン",
+            "japanese": "一度・試しに",
+            "noteJa": "「試しに一度」。回数の 한 번 とちがい、続けて書く"
+          },
+          {
+            "text": "봐 보면",
+            "vocab": "vocab_196",
+            "noteJa": "보다（試験を受ける）＋아 보다（〜してみる）＋면（〜たら）"
+          },
+          {
+            "text": "어때요",
+            "vocab": "vocab_204"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "시험이요? 어려워요…",
+            "pronunciation": "シホミヨ オリョウォヨ",
+            "japanese": "試験ですか？難しいです…",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "괜찮아요. 처음에는 누구나 어려워요.",
+                "pronunciation": "ケンチャナヨ チョウメヌン ヌグナ オリョウォヨ",
+                "japanese": "大丈夫ですよ。最初は、誰でも難しいんです。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "괜찮아요",
+                    "vocab": "vocab_026"
+                  },
+                  {
+                    "text": "처음에는",
+                    "vocab": "vocab_046",
+                    "noteJa": "처음＋에는。「最初は」"
+                  },
+                  {
+                    "text": "누구나",
+                    "vocab": "vocab_122",
+                    "noteJa": "누구（誰）＋나（〜でも）。「誰でも」"
+                  },
+                  {
+                    "text": "어려워요",
+                    "pronunciation": "オリョウォヨ",
+                    "japanese": "難しいです",
+                    "noteJa": "このあと覚える"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네! 해 볼게요!",
+            "pronunciation": "ネ ヘ ボルッケヨ",
+            "japanese": "はい！やってみます！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "좋아요! 이따가 같이 이야기해요.",
+                "pronunciation": "チョアヨ イッタガ ガチ イヤギヘヨ",
+                "japanese": "いいですね！あとで、一緒に話しましょう。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  },
+                  {
+                    "text": "이따가",
+                    "pronunciation": "イッタガ",
+                    "japanese": "あとで"
+                  },
+                  {
+                    "text": "같이",
+                    "vocab": "vocab_112"
+                  },
+                  {
+                    "text": "이야기해요",
+                    "pronunciation": "イヤギヘヨ",
+                    "japanese": "話しましょう",
+                    "noteJa": "이야기하다（話す）"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "저는 저녁 KTX로 대전에 돌아가려고 해요. 그때까지 이야기 많이 해요!",
+        "pronunciation": "チョヌン ジョニョク ケイティエクスロ デジョネ ドラガリョゴ ヘヨ クッテッカジ イヤギ マニ ヘヨ",
+        "japanese": "私は、夕方の KTX で、大田に帰ろうと思います。それまで、たくさん話しましょう！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "저는",
+            "vocab": "vocab_031",
+            "noteJa": "저＋는"
+          },
+          {
+            "text": "저녁",
+            "vocab": "vocab_332"
+          },
+          {
+            "text": "KTX로",
+            "pronunciation": "ケイティエクスロ",
+            "japanese": "KTX で",
+            "noteJa": "KTX（韓国の高速鉄道）＋로（〜で。乗り物）"
+          },
+          {
+            "text": "대전에",
+            "pronunciation": "テジョネ",
+            "japanese": "大田に",
+            "noteJa": "대전（大田〔テジョン〕。韓国の真ん中あたりの大きな町）＋에"
+          },
+          {
+            "text": "돌아가려고 해요",
+            "pronunciation": "トラガリョゴ ヘヨ",
+            "japanese": "帰ろうと思います",
+            "noteJa": "돌아가다（帰る）＋려고 해요（〜しようと思います。このあと勉強する）"
+          },
+          {
+            "text": "그때까지",
+            "vocab": "vocab_368",
+            "noteJa": "그때（そのとき）＋까지（〜まで）。「それまで」"
+          },
+          {
+            "text": "이야기",
+            "pronunciation": "イヤギ",
+            "japanese": "話"
+          },
+          {
+            "text": "많이",
+            "vocab": "vocab_179"
+          },
+          {
+            "text": "해요",
+            "pronunciation": "ヘヨ",
+            "japanese": "しましょう"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「トラガリョゴ ヘヨ」は、「帰ろうと思います」。「〜しようと思います」と、これからしようとしていることを言う形です。この形を使って、これまでのことと、これからのことを話してみましょう」"
+      },
+      {
+        "type": "scene",
+        "image": null
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第19章（event_092）。3月13日（土）の昼、ジフンのカフェ（cafe）。ジフンに先生を紹介する → 一枚絵 cafe_topik（窓ぎわのテーブル。コーヒー2つ・開いた絵本 흥부와 놀부・水色の TOPIK の問題集。人物は描かない）→ 先生が TOPIK をすすめる（試験の説明はナレーション）→ 저녁 KTX로 대전에 돌아가려고 해요（grammar_039 の導入）。選択肢は2つとも正解。このあと単語（시험・토픽・급・준비해요・어려워요・꽃구경・계획・열심히）と grammar_039 → 先生との会話 cafe_020（経験）・cafe_021（これから。最後にかごをもらう）。カフェの場面に先生が立つ（Claude Code に頼む）。TOPIK の事実は設計のときに確かめた（2026-12-28）／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "story_070",
+    "chapter": 19,
+    "titleJa": "KTX からのメッセージ",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "その夜。部屋に帰って、先生にもらったかごに、「フンブとノルブ」の絵本を入れた。かごの中には、先生が読んだ韓国語の本と、水色の問題集。"
+      },
+      {
+        "type": "sfx",
+        "id": "phone_message"
+      },
+      {
+        "type": "narration",
+        "textJa": "スマホが鳴った。先生からのメッセージだ。"
+      },
+      {
+        "type": "sign",
+        "korean": "지금 KTX 안이에요. 오늘 정말 반가웠어요!",
+        "pronunciation": "チグム ケイティエクス アニエヨ オヌル ジョンマル バンガウォッソヨ",
+        "japanese": "今、KTX の中です。今日は、本当に会えてうれしかったです！",
+        "glosses": [
+          {
+            "text": "지금",
+            "vocab": "vocab_086"
+          },
+          {
+            "text": "KTX",
+            "pronunciation": "ケイティエクス",
+            "japanese": "KTX"
+          },
+          {
+            "text": "안이에요",
+            "vocab": "vocab_158",
+            "noteJa": "안（中）＋이에요"
+          },
+          {
+            "text": "오늘",
+            "vocab": "vocab_045"
+          },
+          {
+            "text": "정말",
+            "vocab": "vocab_243"
+          },
+          {
+            "text": "반가웠어요",
+            "vocab": "vocab_043",
+            "noteJa": "반갑다 の過去の形。「会えてうれしかったです」"
+          }
+        ]
+      },
+      {
+        "type": "sign",
+        "korean": "토픽 신청은 다음 주부터예요. 꼭 신청하세요!",
+        "pronunciation": "トピク シンチョンウン ダウム ッチュブトエヨ ッコク シンチョンハセヨ",
+        "japanese": "TOPIK の申し込みは、来週からです。必ず申し込んでくださいね！",
+        "glosses": [
+          {
+            "text": "토픽",
+            "vocab": "vocab_454"
+          },
+          {
+            "text": "신청은",
+            "pronunciation": "シンチョンウン",
+            "japanese": "申し込みは",
+            "noteJa": "신청（申し込み）＋은。신청해요 は、このあと覚える"
+          },
+          {
+            "text": "다음 주부터예요",
+            "vocab": "vocab_346",
+            "noteJa": "다음 주（来週）＋부터（〜から）＋예요"
+          },
+          {
+            "text": "꼭",
+            "pronunciation": "ッコク",
+            "japanese": "必ず"
+          },
+          {
+            "text": "신청하세요",
+            "pronunciation": "シンチョンハセヨ",
+            "japanese": "申し込んでください",
+            "noteJa": "신청하다＋세요（grammar_032）"
+          }
+        ]
+      },
+      {
+        "type": "sign",
+        "korean": "대전에도 꼭 놀러 오세요. 제가 안내할게요!",
+        "pronunciation": "テジョネド ッコク ノルロ オセヨ チェガ アンネハルッケヨ",
+        "japanese": "大田にも、ぜひ遊びに来てください。私が案内しますね！",
+        "glosses": [
+          {
+            "text": "대전에도",
+            "pronunciation": "テジョネド",
+            "japanese": "大田にも"
+          },
+          {
+            "text": "꼭",
+            "pronunciation": "ッコク",
+            "japanese": "ぜひ"
+          },
+          {
+            "text": "놀러 오세요",
+            "pronunciation": "ノルロ オセヨ",
+            "japanese": "遊びに来てください",
+            "noteJa": "놀다＋러（〜しに。grammar_029）＋오세요"
+          },
+          {
+            "text": "제가",
+            "pronunciation": "チェガ",
+            "japanese": "私が",
+            "noteJa": "저（私）＋가 は 제가 になる"
+          },
+          {
+            "text": "안내할게요",
+            "pronunciation": "アンネハルッケヨ",
+            "japanese": "案内しますね",
+            "noteJa": "안내하다（案内する）＋ㄹ게요（grammar_025）。［안내할께요］"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "スマホの地図を開いてみた。ソウル、釜山、そして、先生の住む大田。韓国の地図の上で、行ったことのある場所が、少しずつ増えてきた。"
+      },
+      {
+        "type": "narration",
+        "textJa": "返事を送った。"
+      },
+      {
+        "type": "sign",
+        "korean": "저도 정말 반가웠어요! 토픽 열심히 준비할게요!",
+        "pronunciation": "チョド ジョンマル バンガウォッソヨ トピク ヨルッシミ ジュンビハルッケヨ",
+        "japanese": "私も、本当にうれしかったです！TOPIK、一生懸命準備しますね！",
+        "glosses": [
+          {
+            "text": "저도",
+            "vocab": "vocab_031",
+            "noteJa": "저＋도（〜も）"
+          },
+          {
+            "text": "정말",
+            "vocab": "vocab_243"
+          },
+          {
+            "text": "반가웠어요",
+            "vocab": "vocab_043",
+            "noteJa": "반갑다 の過去の形"
+          },
+          {
+            "text": "토픽",
+            "vocab": "vocab_454"
+          },
+          {
+            "text": "열심히",
+            "vocab": "vocab_460"
+          },
+          {
+            "text": "준비할게요",
+            "vocab": "vocab_456",
+            "noteJa": "준비하다＋ㄹ게요（grammar_025）。［준비할께요］"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "TOPIK の申し込みは、来週から。まずは、案内を読んでみよう。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第19章（event_093）。3月13日（土）の夜、ソウルの家（home）。先生にもらったかごに絵本を入れる → KTX の先生からメッセージ（画面の文字 sign：오늘 정말 반가웠어요!・토픽 신청은 다음 주부터예요・대전에도 꼭 놀러 오세요）→ 地図を見て、行った場所をふり返る（家具の地図〔furniture_053〕へのつなぎ）→ 返事（저도 정말 반가웠어요! 토픽 열심히 준비할게요!）。このあと単語（신청해요・합격해요・지도）→ 読み物 reading_017（TOPIK の案内）→ コラム／確認：ChatGPT（2026-12-29）"
+  }
+]

@@ -1,0 +1,203 @@
+[
+  {
+    "id": "event_090",
+    "chapter": 19,
+    "location": "home",
+    "requires": [
+      "event_089"
+    ],
+    "objectiveJa": "先生と、会う約束をしよう",
+    "actionJa": "授業を受ける",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "第19章のはじまりです。韓国に来て、もうすぐ半年になります。"
+      },
+      {
+        "type": "story",
+        "id": "story_067"
+      },
+      {
+        "type": "message",
+        "textJa": "「〜したことがある」の言い方と、会う約束の言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_443",
+          "vocab_444",
+          "vocab_445",
+          "vocab_446"
+        ],
+        "grammar": [
+          "grammar_038"
+        ]
+      },
+      {
+        "type": "message",
+        "textJa": "次の日の夕方、ハナが遊びに来ました。"
+      },
+      {
+        "type": "conversation",
+        "id": "home_017"
+      },
+      {
+        "type": "listening"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-29）。第19章のはじめ。3月10日（水）の夜、ソウルの家（home）。先生とビデオ通話の授業（おはなし。先生は大田に住み、韓国語の先生の集まりで土曜日にソウルに来る → 11時に本屋の前で会う約束 → 직접 만난 적이 없지요?〔grammar_038 の導入〕）→ 모임・직접・한 번도・화면 と grammar_038 → 次の日、ハナと会話（home_017。タメ口：한 번도 만난 적이 없어 → 설날에 탄 적이 있어 → 지훈 씨 카페에도 가 봐!）→ 聞き取り"
+  },
+  {
+    "id": "event_091",
+    "chapter": 19,
+    "location": "bookstore",
+    "requires": [
+      "event_090"
+    ],
+    "objectiveJa": "本屋の前で、先生に会おう",
+    "actionJa": "本屋の前に行く",
+    "steps": [
+      {
+        "type": "story",
+        "id": "story_068"
+      },
+      {
+        "type": "message",
+        "textJa": "本と昔話の言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_447",
+          "vocab_448",
+          "vocab_449",
+          "vocab_450",
+          "vocab_451",
+          "vocab_452"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "bookstore_003"
+      },
+      {
+        "type": "book",
+        "id": "book_002"
+      },
+      {
+        "type": "message",
+        "textJa": "「フンブとノルブ」を、韓国語で最後まで読めました！この絵本は、本屋の絵本コーナーで、いつでも読み返せます。"
+      },
+      {
+        "type": "listening"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-29）。第19章。3月13日（土）の朝11時、本屋（bookstore）の前で、先生と初めて会う（おはなし。先生が場面に立つ）→ 本と昔話の言葉 → ヒョヌと会話（bookstore_003。읽은 적이 없어요 → 어떤 이야기예요? → 이 책으로 할게요）→ 2冊目の絵本 book_002（흥부와 놀부）を読む → 聞き取り"
+  },
+  {
+    "id": "event_092",
+    "chapter": 19,
+    "location": "cafe",
+    "requires": [
+      "event_091"
+    ],
+    "objectiveJa": "カフェで、先生とこれまでとこれからを話そう",
+    "actionJa": "カフェに入る",
+    "steps": [
+      {
+        "type": "story",
+        "id": "story_069"
+      },
+      {
+        "type": "message",
+        "textJa": "試験と予定の言葉、「〜しようと思います」の言い方を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_453",
+          "vocab_454",
+          "vocab_455",
+          "vocab_456",
+          "vocab_457",
+          "vocab_458",
+          "vocab_459",
+          "vocab_460"
+        ],
+        "grammar": [
+          "grammar_039"
+        ]
+      },
+      {
+        "type": "message",
+        "textJa": "先生と、韓国に来てからのことを話しましょう。"
+      },
+      {
+        "type": "conversation",
+        "id": "cafe_020"
+      },
+      {
+        "type": "message",
+        "textJa": "これからのことも、話してみましょう。"
+      },
+      {
+        "type": "conversation",
+        "id": "cafe_021"
+      },
+      {
+        "type": "listening"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-29）。第19章。3月13日（土）の昼、ジフンのカフェ（cafe）。ジフンに先生を紹介 → 一枚絵 cafe_topik → TOPIK をすすめられる → 저녁 KTX로 대전에 돌아가려고 해요（grammar_039 の導入）（おはなし）→ 試験と予定の言葉と grammar_039 → 先生と会話（cafe_020。経験のふり返り：병원에 간 적이 있어요・부산에서 먹어 본 적이 있어요・아직 꽃구경을 한 적이 없어요）→ 先生と会話（cafe_021。これから：꽃구경을 하려고 해요・토픽 시험을 보려고 해요・이 문제집으로 매일 공부하려고 해요 → 先生から本と問題集を入れたかご）→ 聞き取り。終えると、絵本と本のかご（furniture_052。先生から）をもらう（giftEvent: event_092）。「どの章も最後は先生とビデオ通話でふり返る。第19章だけは会って話す」（PART2_MATERIALS_PLAN）ので、ふり返りはこのカフェの会話で、会って話す"
+  },
+  {
+    "id": "event_093",
+    "chapter": 19,
+    "location": "home",
+    "requires": [
+      "event_092"
+    ],
+    "objectiveJa": "先生のメッセージと、TOPIK の案内を読もう",
+    "actionJa": "家に帰る",
+    "steps": [
+      {
+        "type": "story",
+        "id": "story_070"
+      },
+      {
+        "type": "message",
+        "textJa": "申し込みと合格、地図の言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_461",
+          "vocab_462",
+          "vocab_463"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "message",
+        "textJa": "TOPIK の案内を読んでみましょう。"
+      },
+      {
+        "type": "reading",
+        "id": "reading_017"
+      },
+      {
+        "type": "column",
+        "id": "column_019"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "chapterEnd",
+        "textJa": "第19章「先生に会う」、クリアです！これまでの経験や、これからしようと思うことを、韓国語で話せるようになりました。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-29）。第19章の終わり。3月13日（土）の夜、ソウルの家（home）。KTX の先生からメッセージ・地図を見る・返事（おはなし）→ 신청해요・합격해요・지도 → 読み物（TOPIK の案内）→ コラム（TOPIK）→ 聞き取り → 章の終わり。この章は会って話したので、終わりのビデオ通話はない（第19章だけ。PART2_MATERIALS_PLAN）"
+  }
+]

@@ -1,0 +1,934 @@
+[
+  {
+    "id": "book_002",
+    "chapter": 19,
+    "titleJa": "フンブとノルブ",
+    "location": "bookstore",
+    "title": {
+      "korean": "흥부와 놀부",
+      "pronunciation": "フンブワ ノルブ",
+      "japanese": "フンブとノルブ"
+    },
+    "cover": "heungbu_1",
+    "pages": [
+      {
+        "image": "heungbu_1",
+        "lines": [
+          {
+            "korean": "옛날 옛날, 어느 마을에 흥부와 놀부 형제가 살았어요.",
+            "pronunciation": "イェンナル イェンナル オヌ マウレ フンブワ ノルブ ヒョンジェガ サラッソヨ",
+            "japanese": "むかしむかし、ある村に、フンブとノルブという兄弟が住んでいました。",
+            "glosses": [
+              {
+                "text": "옛날 옛날",
+                "pronunciation": "イェンナル イェンナル",
+                "japanese": "むかしむかし",
+                "noteJa": "昔話の始まりの決まった言い方。옛날 は［옌날］"
+              },
+              {
+                "text": "어느 마을에",
+                "pronunciation": "オヌ マウレ",
+                "japanese": "ある村に",
+                "noteJa": "어느（ある）＋마을（村）＋에"
+              },
+              {
+                "text": "흥부와 놀부",
+                "pronunciation": "フンブワ ノルブ",
+                "japanese": "フンブとノルブ",
+                "noteJa": "와（〜と）"
+              },
+              {
+                "text": "형제가",
+                "pronunciation": "ヒョンジェガ",
+                "japanese": "兄弟が",
+                "noteJa": "형제（兄弟）＋가"
+              },
+              {
+                "text": "살았어요",
+                "pronunciation": "サラッソヨ",
+                "japanese": "住んでいました",
+                "noteJa": "살다（住む）の過去の形"
+              }
+            ]
+          },
+          {
+            "korean": "형 놀부는 부자였지만, 욕심이 정말 많았어요.",
+            "pronunciation": "ヒョン ノルブヌン ブジャヨッチマン ヨクシミ ジョンマル マナッソヨ",
+            "japanese": "兄のノルブはお金持ちでしたが、とても欲ばりでした。",
+            "glosses": [
+              {
+                "text": "형",
+                "vocab": "vocab_451"
+              },
+              {
+                "text": "놀부는",
+                "pronunciation": "ノルブヌン",
+                "japanese": "ノルブは"
+              },
+              {
+                "text": "부자였지만",
+                "pronunciation": "プジャヨッチマン",
+                "japanese": "お金持ちでしたが",
+                "noteJa": "부자（お金持ち）＋였지만（〜でしたが。grammar_027 の 지만）"
+              },
+              {
+                "text": "욕심이",
+                "pronunciation": "ヨクシミ",
+                "japanese": "欲が",
+                "noteJa": "욕심（欲）＋이。［욕씨미］"
+              },
+              {
+                "text": "정말",
+                "vocab": "vocab_243"
+              },
+              {
+                "text": "많았어요",
+                "vocab": "vocab_289",
+                "noteJa": "많다 の過去の形。욕심이 많다（欲が多い）で「欲ばりだ」"
+              }
+            ]
+          },
+          {
+            "korean": "동생 흥부는 가난했지만, 마음씨가 착했어요.",
+            "pronunciation": "トンセン フンブヌン ガナネッチマン マウムッシガ チャケッソヨ",
+            "japanese": "弟のフンブは貧しかったけれど、心のやさしい人でした。",
+            "glosses": [
+              {
+                "text": "동생",
+                "vocab": "vocab_127"
+              },
+              {
+                "text": "흥부는",
+                "pronunciation": "フンブヌン",
+                "japanese": "フンブは"
+              },
+              {
+                "text": "가난했지만",
+                "pronunciation": "カナネッチマン",
+                "japanese": "貧しかったけれど",
+                "noteJa": "가난하다（貧しい）＋였지만。［가나낻찌만］"
+              },
+              {
+                "text": "마음씨가",
+                "pronunciation": "マウムッシガ",
+                "japanese": "心が・気立てが",
+                "noteJa": "마음씨（心だて・気立て）＋가。마음씨가 착하다（心がやさしい）"
+              },
+              {
+                "text": "착했어요",
+                "vocab": "vocab_452",
+                "noteJa": "착하다 の過去の形"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "image": "heungbu_2",
+        "lines": [
+          {
+            "korean": "어느 날, 놀부가 흥부에게 말했어요.",
+            "pronunciation": "オヌ ナル ノルブガ フンブエゲ マレッソヨ",
+            "japanese": "ある日、ノルブがフンブに言いました。",
+            "glosses": [
+              {
+                "text": "어느 날",
+                "pronunciation": "オヌ ナル",
+                "japanese": "ある日"
+              },
+              {
+                "text": "놀부가",
+                "pronunciation": "ノルブガ",
+                "japanese": "ノルブが"
+              },
+              {
+                "text": "흥부에게",
+                "pronunciation": "フンブエゲ",
+                "japanese": "フンブに",
+                "noteJa": "에게（〜に。人に。한테 の書き言葉）"
+              },
+              {
+                "text": "말했어요",
+                "pronunciation": "マレッソヨ",
+                "japanese": "言いました",
+                "noteJa": "말하다（言う）の過去の形"
+              }
+            ]
+          },
+          {
+            "korean": "“너는 이제 이 집에서 나가!”",
+            "pronunciation": "ノヌン イジェ イ ジベソ ナガ",
+            "japanese": "「お前は、もうこの家から出ていけ！」",
+            "glosses": [
+              {
+                "text": "너는",
+                "pronunciation": "ノヌン",
+                "japanese": "お前は",
+                "noteJa": "너（お前・君）＋는。目下の人や親しい人に使う"
+              },
+              {
+                "text": "이제",
+                "pronunciation": "イジェ",
+                "japanese": "もう"
+              },
+              {
+                "text": "이",
+                "vocab": "vocab_124"
+              },
+              {
+                "text": "집에서",
+                "vocab": "vocab_009",
+                "noteJa": "집＋에서（〜から）"
+              },
+              {
+                "text": "나가",
+                "pronunciation": "ナガ",
+                "japanese": "出ていけ",
+                "noteJa": "나가다（出ていく）のタメ口"
+              }
+            ]
+          },
+          {
+            "korean": "흥부는 가족과 함께 작은 집으로 이사했어요.",
+            "pronunciation": "フンブヌン ガジョククァ ハムッケ ジャグン ジブロ イサヘッソヨ",
+            "japanese": "フンブは、家族と一緒に、小さな家へ引っ越しました。",
+            "glosses": [
+              {
+                "text": "흥부는",
+                "pronunciation": "フンブヌン",
+                "japanese": "フンブは"
+              },
+              {
+                "text": "가족과",
+                "pronunciation": "カジョククァ",
+                "japanese": "家族と",
+                "noteJa": "가족（家族）＋과（〜と）"
+              },
+              {
+                "text": "함께",
+                "pronunciation": "ハムッケ",
+                "japanese": "一緒に",
+                "noteJa": "같이 と同じ意味。書き言葉でよく使う"
+              },
+              {
+                "text": "작은",
+                "vocab": "vocab_273",
+                "noteJa": "작다＋은（小さい〜。grammar_024）"
+              },
+              {
+                "text": "집으로",
+                "vocab": "vocab_009",
+                "noteJa": "집＋으로（〜へ）"
+              },
+              {
+                "text": "이사했어요",
+                "vocab": "vocab_425",
+                "noteJa": "이사하다（引っ越す）の過去の形"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "image": "heungbu_3",
+        "lines": [
+          {
+            "korean": "어느 여름날, 아기 제비가 둥지에서 떨어져서 다리를 다쳤어요.",
+            "pronunciation": "オヌ ヨルムナル アギ ジェビガ ドゥンジエソ ットロジョソ ダリルル ダチョッソヨ",
+            "japanese": "ある夏の日、ツバメのひなが巣から落ちて、足をけがしました。",
+            "glosses": [
+              {
+                "text": "어느 여름날",
+                "pronunciation": "オヌ ヨルムナル",
+                "japanese": "ある夏の日",
+                "noteJa": "여름（夏）＋날（日）"
+              },
+              {
+                "text": "아기 제비가",
+                "pronunciation": "アギ ジェビガ",
+                "japanese": "ツバメのひなが",
+                "noteJa": "아기（赤ちゃん）＋제비（ツバメ）＋가"
+              },
+              {
+                "text": "둥지에서",
+                "pronunciation": "トゥンジエソ",
+                "japanese": "巣から",
+                "noteJa": "둥지（巣）＋에서（〜から）"
+              },
+              {
+                "text": "떨어져서",
+                "pronunciation": "ットロジョソ",
+                "japanese": "落ちて",
+                "noteJa": "떨어지다（落ちる）＋어서"
+              },
+              {
+                "text": "다리를",
+                "pronunciation": "タリルル",
+                "japanese": "足を",
+                "noteJa": "다리（脚・足）＋를"
+              },
+              {
+                "text": "다쳤어요",
+                "pronunciation": "タチョッソヨ",
+                "japanese": "けがをしました",
+                "noteJa": "다치다（けがをする）の過去の形"
+              }
+            ]
+          },
+          {
+            "korean": "흥부는 아기 제비의 다리에 천을 감아 주었어요.",
+            "pronunciation": "フンブヌン アギ ジェビエ ダリエ チョヌル ガマ ジュオッソヨ",
+            "japanese": "フンブは、ひなの足に、布を巻いてやりました。",
+            "glosses": [
+              {
+                "text": "흥부는",
+                "pronunciation": "フンブヌン",
+                "japanese": "フンブは"
+              },
+              {
+                "text": "아기 제비의",
+                "pronunciation": "アギ ジェビエ",
+                "japanese": "ツバメのひなの",
+                "noteJa": "의（〜の）は［에］と読むことが多い"
+              },
+              {
+                "text": "다리에",
+                "pronunciation": "タリエ",
+                "japanese": "足に",
+                "noteJa": "다리（脚・足）＋에"
+              },
+              {
+                "text": "천을",
+                "pronunciation": "チョヌル",
+                "japanese": "布を",
+                "noteJa": "천（布）＋을"
+              },
+              {
+                "text": "감아 주었어요",
+                "pronunciation": "カマ ジュオッソヨ",
+                "japanese": "巻いてやりました",
+                "noteJa": "감다（巻く）＋아 주다（〜してあげる）の過去の形"
+              }
+            ]
+          },
+          {
+            "korean": "“빨리 나아라.”",
+            "pronunciation": "ッパルリ ナアラ",
+            "japanese": "「早く治るんだよ」",
+            "glosses": [
+              {
+                "text": "빨리",
+                "pronunciation": "ッパルリ",
+                "japanese": "早く"
+              },
+              {
+                "text": "나아라",
+                "vocab": "vocab_334",
+                "noteJa": "낫다（治る）の命令の形。ㅅ が消える。「治れ・治るんだよ」"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "image": "heungbu_4",
+        "lines": [
+          {
+            "korean": "다음 해 봄, 제비가 다시 돌아왔어요.",
+            "pronunciation": "タウム ヘ ボム チェビガ ダシ ドラワッソヨ",
+            "japanese": "次の年の春、ツバメがまた戻ってきました。",
+            "glosses": [
+              {
+                "text": "다음 해",
+                "pronunciation": "タウム ヘ",
+                "japanese": "次の年",
+                "noteJa": "다음（次の）＋해（年）"
+              },
+              {
+                "text": "봄",
+                "pronunciation": "ポム",
+                "japanese": "春"
+              },
+              {
+                "text": "제비가",
+                "pronunciation": "チェビガ",
+                "japanese": "ツバメが"
+              },
+              {
+                "text": "다시",
+                "vocab": "vocab_217"
+              },
+              {
+                "text": "돌아왔어요",
+                "pronunciation": "トラワッソヨ",
+                "japanese": "戻ってきました",
+                "noteJa": "돌아오다（帰ってくる）の過去の形"
+              }
+            ]
+          },
+          {
+            "korean": "제비는 흥부에게 박씨 하나를 주었어요.",
+            "pronunciation": "チェビヌン フンブエゲ バクシ ハナルル ジュオッソヨ",
+            "japanese": "ツバメは、フンブに、パクの種を1つくれました。",
+            "glosses": [
+              {
+                "text": "제비는",
+                "pronunciation": "チェビヌン",
+                "japanese": "ツバメは"
+              },
+              {
+                "text": "흥부에게",
+                "pronunciation": "フンブエゲ",
+                "japanese": "フンブに",
+                "noteJa": "에게（〜に。人に。한테 の書き言葉）"
+              },
+              {
+                "text": "박씨",
+                "pronunciation": "パクシ",
+                "japanese": "パクの種",
+                "noteJa": "박（パク。ユウガオの仲間の植物の実。この絵本では、大きな丸い実）＋씨（種）。［박씨］"
+              },
+              {
+                "text": "하나를",
+                "pronunciation": "ハナルル",
+                "japanese": "1つを"
+              },
+              {
+                "text": "주었어요",
+                "vocab": "vocab_354",
+                "noteJa": "주다（あげる・くれる）の過去の形。줬어요 とも言う"
+              }
+            ]
+          },
+          {
+            "korean": "흥부는 박씨를 집 옆에 심었어요.",
+            "pronunciation": "フンブヌン バクシルル ジプ ヨペ シモッソヨ",
+            "japanese": "フンブは、パクの種を、家のそばに植えました。",
+            "glosses": [
+              {
+                "text": "흥부는",
+                "pronunciation": "フンブヌン",
+                "japanese": "フンブは"
+              },
+              {
+                "text": "박씨를",
+                "pronunciation": "パクシルル",
+                "japanese": "パクの種を"
+              },
+              {
+                "text": "집",
+                "vocab": "vocab_009"
+              },
+              {
+                "text": "옆에",
+                "vocab": "vocab_141",
+                "noteJa": "옆（横・そば）＋에"
+              },
+              {
+                "text": "심었어요",
+                "pronunciation": "シモッソヨ",
+                "japanese": "植えました",
+                "noteJa": "심다（植える）の過去の形"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "image": "heungbu_5",
+        "lines": [
+          {
+            "korean": "가을이 되자, 지붕 위에 커다란 박이 열렸어요.",
+            "pronunciation": "カウリ ドェジャ チブン ウィエ コダラン バギ ヨルリョッソヨ",
+            "japanese": "秋になると、屋根の上に、とても大きなパクが実りました。",
+            "glosses": [
+              {
+                "text": "가을이",
+                "pronunciation": "カウリ",
+                "japanese": "秋が",
+                "noteJa": "가을（秋）＋이"
+              },
+              {
+                "text": "되자",
+                "pronunciation": "トェジャ",
+                "japanese": "なると",
+                "noteJa": "되다（なる）＋자（〜すると、すぐ）"
+              },
+              {
+                "text": "지붕",
+                "pronunciation": "チブン",
+                "japanese": "屋根"
+              },
+              {
+                "text": "위에",
+                "vocab": "vocab_153",
+                "noteJa": "위（上）＋에"
+              },
+              {
+                "text": "커다란",
+                "pronunciation": "コダラン",
+                "japanese": "とても大きな"
+              },
+              {
+                "text": "박이",
+                "pronunciation": "パギ",
+                "japanese": "パクが"
+              },
+              {
+                "text": "열렸어요",
+                "pronunciation": "ヨルリョッソヨ",
+                "japanese": "実りました",
+                "noteJa": "열리다（実がなる）の過去の形"
+              }
+            ]
+          },
+          {
+            "korean": "흥부와 아내가 톱으로 박을 자르자, 안에서 쌀과 보물이 쏟아져 나왔어요!",
+            "pronunciation": "フンブワ アネガ トブロ バグル ジャルジャ アネソ ッサルグァ ボムリ ッソダジョ ナワッソヨ",
+            "japanese": "フンブと妻が、のこぎりでパクを切ると、中から、お米と宝物があふれ出てきました！",
+            "glosses": [
+              {
+                "text": "흥부와",
+                "pronunciation": "フンブワ",
+                "japanese": "フンブと"
+              },
+              {
+                "text": "아내가",
+                "pronunciation": "アネガ",
+                "japanese": "妻が",
+                "noteJa": "아내（妻）＋가"
+              },
+              {
+                "text": "톱으로",
+                "pronunciation": "トブロ",
+                "japanese": "のこぎりで",
+                "noteJa": "톱（のこぎり）＋으로（〜で）"
+              },
+              {
+                "text": "박을",
+                "pronunciation": "パグル",
+                "japanese": "パクを"
+              },
+              {
+                "text": "자르자",
+                "pronunciation": "チャルジャ",
+                "japanese": "切ると",
+                "noteJa": "자르다（切る）＋자（〜すると、すぐ）"
+              },
+              {
+                "text": "안에서",
+                "vocab": "vocab_158",
+                "noteJa": "안（中）＋에서（〜から）"
+              },
+              {
+                "text": "쌀과",
+                "pronunciation": "ッサルグァ",
+                "japanese": "お米と",
+                "noteJa": "쌀（米）＋과（〜と）"
+              },
+              {
+                "text": "보물이",
+                "pronunciation": "ポムリ",
+                "japanese": "宝物が",
+                "noteJa": "보물（宝物）＋이"
+              },
+              {
+                "text": "쏟아져 나왔어요",
+                "pronunciation": "ッソダジョ ナワッソヨ",
+                "japanese": "あふれ出てきました",
+                "noteJa": "쏟아지다（どっとこぼれ出る）＋어 나오다（出てくる）の過去の形"
+              }
+            ]
+          },
+          {
+            "korean": "흥부네 가족은 부자가 되었어요.",
+            "pronunciation": "フンブネ ガジョグン ブジャガ ドェオッソヨ",
+            "japanese": "フンブの家族は、お金持ちになりました。",
+            "glosses": [
+              {
+                "text": "흥부네",
+                "pronunciation": "フンブネ",
+                "japanese": "フンブの家の",
+                "noteJa": "네（〜の家の）"
+              },
+              {
+                "text": "가족은",
+                "pronunciation": "カジョグン",
+                "japanese": "家族は"
+              },
+              {
+                "text": "부자가",
+                "pronunciation": "プジャガ",
+                "japanese": "お金持ちに",
+                "noteJa": "부자（お金持ち）＋가。〜가 되다 で「〜になる」"
+              },
+              {
+                "text": "되었어요",
+                "pronunciation": "トェオッソヨ",
+                "japanese": "なりました",
+                "noteJa": "되다（なる）の過去の形。됐어요 とも言う"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "image": "heungbu_6",
+        "lines": [
+          {
+            "korean": "이 이야기를 들은 놀부는 흥부처럼 부자가 되고 싶었어요.",
+            "pronunciation": "イ イヤギルル ドゥルン ノルブヌン フンブチョロム ブジャガ ドェゴ シポッソヨ",
+            "japanese": "この話を聞いたノルブは、フンブのように、お金持ちになりたいと思いました。",
+            "glosses": [
+              {
+                "text": "이",
+                "vocab": "vocab_124"
+              },
+              {
+                "text": "이야기를",
+                "pronunciation": "イヤギルル",
+                "japanese": "話を"
+              },
+              {
+                "text": "들은",
+                "pronunciation": "トゥルン",
+                "japanese": "聞いた〜",
+                "noteJa": "듣다（聞く）＋은（grammar_035）。ㄷ が ㄹ に変わる"
+              },
+              {
+                "text": "놀부는",
+                "pronunciation": "ノルブヌン",
+                "japanese": "ノルブは"
+              },
+              {
+                "text": "흥부처럼",
+                "pronunciation": "フンブチョロム",
+                "japanese": "フンブのように",
+                "noteJa": "처럼（〜のように）"
+              },
+              {
+                "text": "부자가",
+                "pronunciation": "プジャガ",
+                "japanese": "お金持ちに",
+                "noteJa": "부자（お金持ち）＋가。〜가 되다 で「〜になる」"
+              },
+              {
+                "text": "되고 싶었어요",
+                "pronunciation": "トェゴ シポッソヨ",
+                "japanese": "なりたかったです",
+                "noteJa": "되다＋고 싶다（grammar_014）の過去の形"
+              }
+            ]
+          },
+          {
+            "korean": "그래서 일부러 제비의 다리를 다치게 한 다음, 천을 감아 주었어요.",
+            "pronunciation": "クレソ イルブロ ジェビエ ダリルル ダチゲ ハン ダウム チョヌル ガマ ジュオッソヨ",
+            "japanese": "それで、わざとツバメの足にけがをさせてから、布を巻いてやりました。",
+            "glosses": [
+              {
+                "text": "그래서",
+                "pronunciation": "クレソ",
+                "japanese": "それで"
+              },
+              {
+                "text": "일부러",
+                "pronunciation": "イルブロ",
+                "japanese": "わざと"
+              },
+              {
+                "text": "제비의",
+                "pronunciation": "チェビエ",
+                "japanese": "ツバメの"
+              },
+              {
+                "text": "다리를",
+                "pronunciation": "タリルル",
+                "japanese": "足を",
+                "noteJa": "다리（脚・足）＋를"
+              },
+              {
+                "text": "다치게 한 다음",
+                "pronunciation": "タチゲ ハン ダウム",
+                "japanese": "けがをさせたあと",
+                "noteJa": "다치다＋게 하다（〜させる）＋ㄴ 다음（〜したあと）"
+              },
+              {
+                "text": "천을",
+                "pronunciation": "チョヌル",
+                "japanese": "布を",
+                "noteJa": "천（布）＋을"
+              },
+              {
+                "text": "감아 주었어요",
+                "pronunciation": "カマ ジュオッソヨ",
+                "japanese": "巻いてやりました",
+                "noteJa": "감다（巻く）＋아 주다（〜してあげる）の過去の形"
+              }
+            ]
+          },
+          {
+            "korean": "“이제 나도 부자가 될 거야!”",
+            "pronunciation": "イジェ ナド ブジャガ ドェル ッコヤ",
+            "japanese": "「これで、おれもお金持ちになるぞ！」",
+            "glosses": [
+              {
+                "text": "이제",
+                "pronunciation": "イジェ",
+                "japanese": "これで"
+              },
+              {
+                "text": "나도",
+                "pronunciation": "ナド",
+                "japanese": "おれも",
+                "noteJa": "나（私。タメ口）＋도"
+              },
+              {
+                "text": "부자가",
+                "pronunciation": "プジャガ",
+                "japanese": "お金持ちに",
+                "noteJa": "부자（お金持ち）＋가。〜가 되다 で「〜になる」"
+              },
+              {
+                "text": "될 거야",
+                "pronunciation": "トェル ッコヤ",
+                "japanese": "なるぞ",
+                "noteJa": "되다＋ㄹ 거야（grammar_028 のタメ口）"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "image": "heungbu_7",
+        "lines": [
+          {
+            "korean": "가을이 되자, 놀부의 지붕 위에도 박이 열렸어요.",
+            "pronunciation": "カウリ ドェジャ ノルブエ ジブン ウィエド バギ ヨルリョッソヨ",
+            "japanese": "秋になると、ノルブの屋根の上にも、パクが実りました。",
+            "glosses": [
+              {
+                "text": "가을이",
+                "pronunciation": "カウリ",
+                "japanese": "秋が"
+              },
+              {
+                "text": "되자",
+                "pronunciation": "トェジャ",
+                "japanese": "なると"
+              },
+              {
+                "text": "놀부의",
+                "pronunciation": "ノルブエ",
+                "japanese": "ノルブの"
+              },
+              {
+                "text": "지붕",
+                "pronunciation": "チブン",
+                "japanese": "屋根"
+              },
+              {
+                "text": "위에도",
+                "vocab": "vocab_153",
+                "noteJa": "위（上）＋에도（〜にも）"
+              },
+              {
+                "text": "박이",
+                "pronunciation": "パギ",
+                "japanese": "パクが"
+              },
+              {
+                "text": "열렸어요",
+                "pronunciation": "ヨルリョッソヨ",
+                "japanese": "実りました"
+              }
+            ]
+          },
+          {
+            "korean": "그런데 박을 자르자, 안에서 검은 연기와 흙탕물이 쏟아져 나왔어요!",
+            "pronunciation": "クロンデ バグル ジャルジャ アネソ ゴムン ヨンギワ フクタンムリ ッソダジョ ナワッソヨ",
+            "japanese": "ところが、パクを切ると、中から、黒いけむりと泥水があふれ出てきました！",
+            "glosses": [
+              {
+                "text": "그런데",
+                "pronunciation": "クロンデ",
+                "japanese": "ところが"
+              },
+              {
+                "text": "박을",
+                "pronunciation": "パグル",
+                "japanese": "パクを"
+              },
+              {
+                "text": "자르자",
+                "pronunciation": "チャルジャ",
+                "japanese": "切ると",
+                "noteJa": "자르다（切る）＋자（〜すると、すぐ）"
+              },
+              {
+                "text": "안에서",
+                "vocab": "vocab_158",
+                "noteJa": "안（中）＋에서（〜から）"
+              },
+              {
+                "text": "검은",
+                "vocab": "vocab_279",
+                "noteJa": "검다（黒い）＋은（黒い〜）。검은색（黒）の 검은"
+              },
+              {
+                "text": "연기와",
+                "pronunciation": "ヨンギワ",
+                "japanese": "けむりと",
+                "noteJa": "연기（けむり）＋와"
+              },
+              {
+                "text": "흙탕물이",
+                "pronunciation": "フクタンムリ",
+                "japanese": "泥水が",
+                "noteJa": "흙탕물（泥水）＋이。［흑탕무리］"
+              },
+              {
+                "text": "쏟아져 나왔어요",
+                "pronunciation": "ッソダジョ ナワッソヨ",
+                "japanese": "あふれ出てきました",
+                "noteJa": "쏟아지다（どっとこぼれ出る）＋어 나오다（出てくる）の過去の形"
+              }
+            ]
+          },
+          {
+            "korean": "놀부는 집도 돈도 모두 잃었어요.",
+            "pronunciation": "ノルブヌン ジプト ドンド モドゥ イロッソヨ",
+            "japanese": "ノルブは、家もお金も、みんな失いました。",
+            "glosses": [
+              {
+                "text": "놀부는",
+                "pronunciation": "ノルブヌン",
+                "japanese": "ノルブは"
+              },
+              {
+                "text": "집도",
+                "vocab": "vocab_009",
+                "noteJa": "집＋도（〜も）。［집또］"
+              },
+              {
+                "text": "돈도",
+                "pronunciation": "トンド",
+                "japanese": "お金も",
+                "noteJa": "돈（お金）＋도"
+              },
+              {
+                "text": "모두",
+                "pronunciation": "モドゥ",
+                "japanese": "みんな・すべて"
+              },
+              {
+                "text": "잃었어요",
+                "vocab": "vocab_416",
+                "noteJa": "잃다（失う）の過去の形。［이러써요］。잃어버리다（なくす）の 잃다"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "image": "heungbu_8",
+        "lines": [
+          {
+            "korean": "흥부는 놀부 부부를 따뜻하게 맞아 주었어요.",
+            "pronunciation": "フンブヌン ノルブ ブブルル ッタットゥタゲ マジャ ジュオッソヨ",
+            "japanese": "フンブは、ノルブ夫婦を、あたたかく迎え入れました。",
+            "glosses": [
+              {
+                "text": "흥부는",
+                "pronunciation": "フンブヌン",
+                "japanese": "フンブは"
+              },
+              {
+                "text": "놀부 부부를",
+                "pronunciation": "ノルブ ブブルル",
+                "japanese": "ノルブ夫婦を",
+                "noteJa": "부부（夫婦）＋를"
+              },
+              {
+                "text": "따뜻하게",
+                "vocab": "vocab_283",
+                "noteJa": "따뜻하다＋게（〜く）。「あたたかく」"
+              },
+              {
+                "text": "맞아 주었어요",
+                "pronunciation": "マジャ ジュオッソヨ",
+                "japanese": "迎えてあげました",
+                "noteJa": "맞다（迎える）＋아 주다 の過去の形"
+              }
+            ]
+          },
+          {
+            "korean": "놀부는 울면서 흥부에게 사과했어요.",
+            "pronunciation": "ノルブヌン ウルミョンソ フンブエゲ サグァヘッソヨ",
+            "japanese": "ノルブは、泣きながら、フンブに謝りました。",
+            "glosses": [
+              {
+                "text": "놀부는",
+                "pronunciation": "ノルブヌン",
+                "japanese": "ノルブは"
+              },
+              {
+                "text": "울면서",
+                "pronunciation": "ウルミョンソ",
+                "japanese": "泣きながら",
+                "noteJa": "울다（泣く）＋면서（〜しながら）"
+              },
+              {
+                "text": "흥부에게",
+                "pronunciation": "フンブエゲ",
+                "japanese": "フンブに",
+                "noteJa": "에게（〜に。人に。한테 の書き言葉）"
+              },
+              {
+                "text": "사과했어요",
+                "pronunciation": "サグァヘッソヨ",
+                "japanese": "謝りました",
+                "noteJa": "사과하다（謝る）の過去の形。果物の 사과（りんご）と同じ音"
+              }
+            ]
+          },
+          {
+            "korean": "그 뒤로 형제는 사이좋게 살았어요.",
+            "pronunciation": "ク ドゥィロ ヒョンジェヌン サイジョケ サラッソヨ",
+            "japanese": "それからは、兄弟は仲よく暮らしました。",
+            "glosses": [
+              {
+                "text": "그 뒤로",
+                "pronunciation": "ク ドゥィロ",
+                "japanese": "それからは",
+                "noteJa": "그（その）＋뒤（後）＋로"
+              },
+              {
+                "text": "형제는",
+                "pronunciation": "ヒョンジェヌン",
+                "japanese": "兄弟は"
+              },
+              {
+                "text": "사이좋게",
+                "pronunciation": "サイジョケ",
+                "japanese": "仲よく",
+                "noteJa": "사이좋다（仲がよい）＋게（〜く）。［사이조케］"
+              },
+              {
+                "text": "살았어요",
+                "pronunciation": "サラッソヨ",
+                "japanese": "暮らしました"
+              }
+            ]
+          },
+          {
+            "korean": "끝",
+            "pronunciation": "ックッ",
+            "japanese": "おしまい"
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第19章の絵本（GAME_SPEC 4-7。開発者が 흥부와 놀부 を選んだ。はじめの計画の 혹부리 영감 から変えた理由は DESIGN.md）。朝鮮時代から伝わる作者のない昔話（パンソリ「흥부가」・小説「흥부전」）を、韓国語で新しく書いた（既存の本や翻訳の文は使っていない）。昔話らしく過去の形（-았어요・-었어요）。絵は book_heungbu_1〜8（ART_GUIDE 4-20。1ページ目の絵が表紙を兼ねる。文は、この8枚の場面に合わせた）。놀부 がわざとツバメにけがをさせる所（6ページ）は、1文だけで短く書き、絵には描いていない。놀부 の박から出るものは、黒いけむりと泥水だけにした（よく知られた話では、도깨비 や借金取りなども出てくるが、こわすぎないように。도깨비 の角の姿は日本の鬼から広まったと言われるので、出さない）。終わりは、흥부 が 놀부 を迎え、놀부 があやまって、兄弟が仲よく暮らす（よく知られた終わり方）。박 は「ユウガオの仲間の植物の実（この絵本では、大きな丸い実）」と説明した（日本の「ひょうたん」のくびれた形ではない）／確認：ChatGPT（2026-12-29）"
+  }
+]

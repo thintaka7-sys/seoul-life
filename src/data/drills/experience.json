@@ -1,0 +1,147 @@
+[
+  {
+    "id": "drill_021",
+    "titleJa": "「〜したことがある」",
+    "introJa": "「〜したことがあります」は、「〜した〇〇」の形（간・먹은・만든）に 적이 있어요 を続けて言います。したことがなければ 적이 없어요 です。",
+    "questionCount": 10,
+    "items": [
+      {
+        "id": "dq_345",
+        "korean": "간 적이 있어요",
+        "pronunciation": "カン ジョギ イッソヨ",
+        "japanese": "行ったことがあります",
+        "alternatives": [
+          "간 적 있어요"
+        ]
+      },
+      {
+        "id": "dq_346",
+        "korean": "본 적이 있어요",
+        "pronunciation": "ポン ジョギ イッソヨ",
+        "japanese": "見たことがあります",
+        "alternatives": [
+          "본 적 있어요"
+        ]
+      },
+      {
+        "id": "dq_347",
+        "korean": "먹은 적이 있어요",
+        "pronunciation": "モグン ジョギ イッソヨ",
+        "japanese": "食べたことがあります",
+        "alternatives": [
+          "먹은 적 있어요"
+        ]
+      },
+      {
+        "id": "dq_348",
+        "korean": "읽은 적이 있어요",
+        "pronunciation": "イルグン ジョギ イッソヨ",
+        "japanese": "読んだことがあります",
+        "alternatives": [
+          "읽은 적 있어요"
+        ]
+      },
+      {
+        "id": "dq_349",
+        "korean": "만난 적이 있어요",
+        "pronunciation": "マンナン ジョギ イッソヨ",
+        "japanese": "会ったことがあります",
+        "alternatives": [
+          "만난 적 있어요"
+        ]
+      },
+      {
+        "id": "dq_350",
+        "korean": "만든 적이 있어요",
+        "pronunciation": "マンドゥン ジョギ イッソヨ",
+        "japanese": "作ったことがあります",
+        "alternatives": [
+          "만든 적 있어요"
+        ]
+      },
+      {
+        "id": "dq_351",
+        "korean": "탄 적이 있어요",
+        "pronunciation": "タン ジョギ イッソヨ",
+        "japanese": "乗ったことがあります",
+        "alternatives": [
+          "탄 적 있어요"
+        ]
+      },
+      {
+        "id": "dq_352",
+        "korean": "들은 적이 있어요",
+        "pronunciation": "トゥルン ジョギ イッソヨ",
+        "japanese": "聞いたことがあります",
+        "alternatives": [
+          "들은 적 있어요"
+        ]
+      },
+      {
+        "id": "dq_353",
+        "korean": "입은 적이 있어요",
+        "pronunciation": "イブン ジョギ イッソヨ",
+        "japanese": "着たことがあります",
+        "alternatives": [
+          "입은 적 있어요"
+        ]
+      },
+      {
+        "id": "dq_354",
+        "korean": "간 적이 없어요",
+        "pronunciation": "カン ジョギ オプソヨ",
+        "japanese": "行ったことがありません",
+        "alternatives": [
+          "간 적 없어요"
+        ]
+      },
+      {
+        "id": "dq_355",
+        "korean": "먹어 본 적이 있어요",
+        "pronunciation": "モゴ ボン ジョギ イッソヨ",
+        "japanese": "食べてみたことがあります",
+        "alternatives": [
+          "먹어 본 적 있어요"
+        ]
+      },
+      {
+        "id": "dq_356",
+        "korean": "가 본 적이 없어요",
+        "pronunciation": "カ ボン ジョギ オプソヨ",
+        "japanese": "行ってみたことがありません",
+        "alternatives": [
+          "가 본 적 없어요"
+        ]
+      },
+      {
+        "id": "dq_357",
+        "korean": "한 번도 간 적이 없어요",
+        "pronunciation": "ハン ボンド ガン ジョギ オプソヨ",
+        "japanese": "一度も行ったことがありません",
+        "alternatives": [
+          "한 번도 간 적 없어요"
+        ]
+      },
+      {
+        "id": "dq_358",
+        "korean": "부산에 간 적이 있어요",
+        "pronunciation": "プサネ ガン ジョギ イッソヨ",
+        "japanese": "釜山に行ったことがあります",
+        "alternatives": [
+          "부산에 간 적 있어요"
+        ]
+      },
+      {
+        "id": "dq_359",
+        "korean": "회를 먹은 적이 있어요",
+        "pronunciation": "フェルル モグン ジョギ イッソヨ",
+        "japanese": "刺身を食べたことがあります",
+        "alternatives": [
+          "회를 먹은 적 있어요"
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第19章で足すテーマ（設計：「〜したことがある（-(으)ㄴ 적이 있어요）」）。ほかの基本ドリルと同じく、初めから一覧に出る。図はなし（分かれ道の図は grammar_038 の吹き出しにある）。会話でよく言う、이 を省いた形（간 적 있어요）は alternatives にした。듣다（들은）・입다（입은）は第18章までに出た言葉。살다（住む）の 산 적이 있어요 は、사다（買う）の 산 と同じ形になってまぎらわしいので入れなかった／確認：ChatGPT（2026-12-29）"
+  }
+]

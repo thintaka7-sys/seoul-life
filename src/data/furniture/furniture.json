@@ -640,5 +640,31 @@
     "vocab": "vocab_256",
     "reviewed": true,
     "notes": "教材側で作成（2026-12-28）。第18章で足す家具（開発者が選んだ：「花柄のラグ」）。韓国語の名前は vocab_256（꽃）。絵は fur_flower_rug・room_flower_rug（クリーム色の地に、からし色・空色・白・オレンジの小さな花とセージグリーンの葉、空色のふち、房付き。チェック柄のラグ〔furniture_017〕と同じ位置・大きさで、ローテーブルの下に敷く）。買わずにもらう家具：집들이で、ハナが贈る（story_065。꽃무늬 러그）。event_088 を終えたときにもらう（giftEvent。トイレットペーパーの包みと同じイベント）／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "furniture_052",
+    "nameJa": "絵本と本のかご",
+    "slot": "floor_left",
+    "price": null,
+    "level": null,
+    "milestone": null,
+    "giftEvent": "event_092",
+    "image": "book_basket",
+    "vocab": "vocab_137",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第19章で足す家具（開発者が選んだ：「絵本と本のかご」）。韓国語の名前は vocab_137（책）。絵は fur_book_basket・room_book_basket（明るい茶色の、編んだ低い長方形のかご。中に絵本や本を立てて並べ、いちばん手前は、ツバメと白い実の絵の絵本〔흥부와 놀부〕。部屋の左手前の床に、壁と平行に置く。右の短い面と上が見える向き〔場所4の決まり〕。横 2.6〜44.1％・縦 74.6〜96.6％で、座布団〔furniture_046〕とほぼ同じ所）。買わずにもらう家具：カフェで、先生が、自分が読んだ韓国語の本と TOPIK の問題集を入れて贈る（cafe_021）。event_092 を終えたときにもらう（giftEvent）。第16章からのもらう家具は床（左手前）かラグ（CONTENT_FORMAT 29-2）／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "furniture_053",
+    "nameJa": "韓国の地図",
+    "slot": "wall_right",
+    "price": 360,
+    "level": 11,
+    "milestone": null,
+    "afterEvent": "event_093",
+    "image": "korea_map",
+    "vocab": "vocab_463",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第19章で足す家具（PART2_MATERIALS_PLAN 5-1：韓国の地図。壁（右）・買う・Lv.11・第19章のあと）。韓国語の名前は vocab_463（지도。第19章で覚える）。絵は fur_korea_map・room_korea_map（明るい木の額に入れた、手描き風の韓国の地図。ソウル・大田・釜山に赤い丸い印と、それを結ぶ点線〔KTX〕。北はソウルの少し北で額の端で切れ、南は済州島まで。文字はない。映画のポスター〔furniture_048〕と同じ、窓の右の奥の壁に掛ける）。行った場所（ソウル・釜山）と、先生の住む大田をふり返る（story_070）。値段は、第17章のポスター（320）・ポップコーンの機械（340）より少し高い 360／確認：ChatGPT（2026-12-29）"
   }
 ]
