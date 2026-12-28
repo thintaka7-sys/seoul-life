@@ -148,6 +148,16 @@ const sceneBackgroundsOf = (ev) => {
   )
   return keys.filter((k, i) => k !== ev.location && k !== 'home_moving' && bgManifest[k] !== undefined && keys[i - 1] !== k)
 }
+/**
+ * 施設の外の背景から、施設の中（そのイベントの施設の背景）にもどる所（第18章の event_085 の玄関 → 部屋、第19章の story_068 の道 → 本屋など）。
+ * [外の背景, 施設の背景] の組。sceneBackgroundsOf は施設の背景を入れないので、もどる所はこちらで確かめる（Phase 9 区切り4）
+ */
+const returnsInsideOf = (ev) => {
+  const keys = ev.steps.flatMap((s) =>
+    s.type === 'background' ? [s.id] : s.type === 'story' ? (stories.get(s.id)?.beats ?? []).filter((b) => b.type === 'scene' && typeof b.background === 'string').map((b) => b.background) : [],
+  )
+  return keys.flatMap((k, i) => (i > 0 && k === ev.location && keys[i - 1] !== ev.location && keys[i - 1] !== 'home_moving' && bgManifest[keys[i - 1]] !== undefined && bgManifest[k] !== undefined ? [[keys[i - 1], k]] : []))
+}
 /** おはなしの台詞の話者のうち、名札だけで出るもの（主人公・名前のない人物・声だけのもの）と、その名札の言葉 */
 const storyPlatesOf = (ev) => {
   const plates = new Map()
@@ -726,11 +736,19 @@ async function checkBookCorner(ev, P) {
   if (read.length === 0 || (await evaluate(running))) return
   const corner = await evaluate(`[...document.querySelectorAll('.book-corner__item')].map((b) => ({ text: b.textContent, cover: !!b.querySelector('img') }))`)
   check(`${P}：施設の画面の「絵本コーナー」に、読んだ絵本（${read.map((bk) => bk.titleJa).join('・')}）が表紙つきで並ぶ`, read.every((bk) => corner.some((c) => c.text.includes(bk.titleJa) && c.cover)), JSON.stringify(corner))
-  await evaluate(`document.querySelector('.book-corner__item')?.click()`)
-  const opened = await waitFor(`!!document.querySelector('.book-step') && (document.querySelector('.screen__eyebrow')?.textContent ?? '').includes('絵本コーナー')`)
+  // 読んだ順（教材の順）に並ぶ。絵本が2冊になったので（第19章の book_002）、並びも確かめる
+  const readIds = Object.keys((await saved()).progress.booksRead)
+  const expectedOrder = [...books.values()].filter((bk) => bk.location === ev.location && readIds.includes(bk.id)).map((bk) => bk.titleJa)
+  check(`${P}：絵本コーナーは教材の順（${expectedOrder.join('・')}）に並ぶ`, corner.length === expectedOrder.length && expectedOrder.every((t, i) => corner[i]?.text.includes(t)), JSON.stringify(corner.map((c) => c.text)))
+  // このイベントで読んだ絵本を押す（いちばん上の絵本ではなく）
+  const target = read.at(-1)
+  await evaluate(`[...document.querySelectorAll('.book-corner__item')].find((b) => b.textContent.includes(${JSON.stringify(target.titleJa)}))?.click()`)
+  const opened = await waitFor(
+    `!!document.querySelector('.book-step') && (document.querySelector('.screen__eyebrow')?.textContent ?? '').includes('絵本コーナー') && document.querySelector('.book__picture')?.dataset.bookImage === ${JSON.stringify(target.pages[0].image)}`,
+  )
   const xp = (await saved()).stats.xp
   await click('閉じる')
-  check(`${P}：絵本コーナーから読み返せて、閉じると施設の画面に戻る（記録・経験値は変えない）`, opened && (await waitFor(atLocationScreen)) && (await saved()).stats.xp === xp)
+  check(`${P}：絵本コーナーから「${target.titleJa}」を読み返せて、閉じると施設の画面に戻る（記録・経験値は変えない）`, opened && (await waitFor(atLocationScreen)) && (await saved()).stats.xp === xp)
 }
 
 /** 物語とつながる家具（afterEvent。GAME_SPEC 6-3）：そのイベントを終えたら、カタログに並ぶ。まだのイベントの家具は並ばない */
@@ -749,6 +767,17 @@ async function checkStoryFurniture(ev, P) {
     items.every((f) => ids.includes(f.id)) && later.every((id) => !ids.includes(id)),
     JSON.stringify(ids),
   )
+  // 買えるか（レベル・コイン）。はじめから通しで遊んだとき（--from 1）は、第19章からの家具を、その章のころのレベル・コインで買えることを確かめる
+  // （第19章の韓国の地図は、初めての Lv.11 の家具。Phase 9 区切り4）。第18章までの家具と、途中の章から始めたとき（作ったセーブデータ）は記録だけ
+  const { stats } = await saved()
+  const thresholds = readJson('game/balance.json').levels.thresholds
+  const level = thresholds.filter((t) => stats.xp >= t).length
+  for (const f of items.filter((x) => x.price !== null && x.level !== null)) {
+    const kind = await evaluate(`(document.querySelector('.catalog-item[data-id="${f.id}"]')?.className.match(/catalog-item--(\\w+)/) ?? [])[1] ?? null`)
+    const note = `Lv.${level}（経験値 ${stats.xp}）・コイン ${stats.coins}。${f.nameJa} は Lv.${f.level}・${f.price}コイン。カタログでは ${kind}`
+    if (FROM <= 1 && ev.chapter >= 19) check(`${P}：${f.nameJa}（Lv.${f.level}・${f.price}コイン）を、イベントを終えたらすぐ買える`, kind === 'available' && level >= f.level && stats.coins >= f.price, note)
+    else console.log(`    ${P}：${note}`)
+  }
   await click('戻る')
 }
 
@@ -999,6 +1028,9 @@ async function playEvent(ev, W) {
   const bgSeen = []
   const platesSeen = new Set()
   let voiceWithFigure = false
+  // 先生の出方：おはなしで、立ち絵で出たか・ビデオ通話の枠で出たか（第19章で、先生が初めて場面に立つ。Phase 9 区切り4）
+  let teacherStood = false
+  let teacherCalled = false
   let sfxTapped = false
   const voiceOnlyRoles = [...characters.values()].filter((c) => c.voiceOnly === true).map((c) => c.roleJa)
   let draft = false
@@ -1044,6 +1076,11 @@ async function playEvent(ev, W) {
     for (const plate of look.plates) platesSeen.add(plate)
     for (const name of look.sfx) sfxLoaded.add(name.split('?')[0])
     if (look.figure && look.plates.some((p) => voiceOnlyRoles.includes(p))) voiceWithFigure = true
+    if (step.type === 'story') {
+      const t = await evaluate(`({ stood: document.querySelector('.story .story__portrait')?.dataset.character === 'teacher', called: document.querySelector('.story .call-frame__portrait')?.dataset.character === 'teacher' })`)
+      if (t.stood) teacherStood = true
+      if (t.called) teacherCalled = true
+    }
     // 音のファイルがある効果音を鳴らすおはなしでは、最初の「次へ」を本物のマウス操作で押す（遊ぶ人がタップしたのと同じく、
     // ブラウザが利用者の操作と認めて、止まっていた音の出口を動かせるように。スクリプトの click() では動かせない）
     if (step.type === 'story' && !sfxTapped && storySfxFilesOf(ev).length > 0 && (await has('.dialogue__next'))) {
@@ -1118,6 +1155,10 @@ async function playEvent(ev, W) {
     const inOrder = expectedBg.reduce((at, k) => (at < 0 ? at : bgSeen.indexOf(k, at) < 0 ? -1 : bgSeen.indexOf(k, at) + 1), 0) >= 0
     check(`${P}：場面の背景を、${expectedBg.join(' → ')} の順に出す`, inOrder, bgSeen.join(' → '))
   }
+  for (const [outside, inside] of returnsInsideOf(ev)) {
+    const at = bgSeen.indexOf(outside)
+    check(`${P}：場面の背景を ${outside} から、施設の中の ${inside} にもどす`, at >= 0 && bgSeen.indexOf(inside, at + 1) > at, bgSeen.join(' → '))
+  }
   const plates = storyPlatesOf(ev)
   if (plates.size > 0) {
     check(`${P}：おはなしの名札だけの話者（${[...plates.keys()].join('・')}）は、名札「${[...plates.values()].join('」「')}」で出す`, [...plates.values()].every((t) => platesSeen.has(t)), [...platesSeen].join('・'))
@@ -1128,6 +1169,15 @@ async function playEvent(ev, W) {
     // 段階を進めるたびに記録した分も見る（途中でページを読み込み直すと、performance の記録は消えるため）
     const loaded = () => [...sfxLoaded].some((n) => n.endsWith(src))
     check(`${P}：おはなしの効果音 ${id}（${src}）を鳴らす`, loaded() || (await waitFor(`performance.getEntriesByType('resource').some((e) => e.name.includes(${JSON.stringify(src)}))`, 5000)), [...sfxLoaded].map((n) => n.split('/').at(-1)).join('・'))
+  }
+  const teacherScenes = ev.steps
+    .filter((st) => st.type === 'story')
+    .flatMap((st) => stories.get(st.id)?.beats ?? [])
+    .filter((b) => b.type === 'scene' && (b.character === 'teacher' || b.call === 'teacher'))
+  if (teacherScenes.length > 0) {
+    const stand = teacherScenes.some((b) => b.character === 'teacher')
+    const call = teacherScenes.some((b) => b.call === 'teacher')
+    check(`${P}：おはなしの先生は、${[stand ? '立ち絵' : '', call ? 'ビデオ通話の枠' : ''].filter((x) => x !== '').join('と')}で出る`, teacherStood === stand && teacherCalled === call, `立ち絵 ${teacherStood}・通話の枠 ${teacherCalled}`)
   }
   const expectedCg = cgOfEvent(ev)
   if (expectedCg.length > 0) {
