@@ -213,6 +213,9 @@ async function bgmRequested(track, ms = 10000) {
   for (let t = 0; t < ms; t += 100) {
     if ([...requestedAudio].some((u) => u.includes(file))) return true
     if (await evaluate(`performance.getEntriesByType('resource').some((e) => e.name.includes(${JSON.stringify(file)}))`)) return true
+    // 同じページで前に読み込んだ曲は、ブラウザが手元に残した分を使い、通信も resource の記録もないことがある
+    // （第1章から通すと、第6章で読み込んだ絵本の曲を第19章でもう一度流すときなど）。そのときは、その曲のファイルを指す audio 要素が鳴らされたかで見る
+    if (await evaluate(`[...(window.__audios ?? [])].some((a) => !a.paused && (a.currentSrc || a.src).includes(${JSON.stringify(file)}))`)) return true
     await sleep(100)
   }
   return false
@@ -717,7 +720,18 @@ async function playBook(id, P) {
     if (i < book.pages.length - 1) await click('次のページ →')
   }
   check(`${P}：絵本 ${id}：${book.pages.length}ページを1ページずつ読める（絵・本文・押せる単語。訳はページごとに「日本語訳を見る」で出し、めくると隠す）`, problems.length === 0, problems.join(' / '))
-  check(`${P}：絵本 ${id}：読んでいる間は絵本の曲（bgm_book）を流す`, await bgmRequested('book'))
+  // 施設の曲（checkLocationBgm）と同じく、本物のマウス操作（題の文字の上。何も起きない所）を1回してから確かめる。
+  // ブラウザは「操作の前は音を出さない」ので、小テストの確かめでページを読み込み直したあと、本物の操作がないまま絵本に来ると、曲が始まらない
+  // （第1章から通すと、第19章の event_090 の小テストのあとの event_091 で起きた。遊ぶ人は画面を押すので、ゲームでは起きない。Phase 9 区切り4）
+  const pt = await evaluate(`(() => { const h = document.querySelector('h1'); if (!h) return null; const r = h.getBoundingClientRect(); return { x: r.left + 2, y: r.top + r.height / 2 } })()`)
+  if (pt !== null) {
+    await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: pt.x, y: pt.y, button: 'left', clickCount: 1 })
+    await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: pt.x, y: pt.y, button: 'left', clickCount: 1 })
+  }
+  const bookBgm = await bgmRequested('book')
+  // 流れていないときは、その場の audio 要素（BGM のデッキ）の様子を書く（原因を調べるため）
+  const decks = bookBgm ? '' : await evaluate(`JSON.stringify([...(window.__audios ?? [])].map((a) => ({ src: (a.currentSrc || a.src).replace(/.*\\//, ''), paused: a.paused, t: Math.round(a.currentTime * 10) / 10, ready: a.readyState, net: a.networkState, err: a.error?.code ?? null })))`)
+  check(`${P}：絵本 ${id}：読んでいる間は絵本の曲（bgm_book）を流す`, bookBgm, decks)
   const before = await saved()
   await click('読み終える')
   await sleep(200)
@@ -1157,7 +1171,9 @@ async function playEvent(ev, W) {
   }
   for (const [outside, inside] of returnsInsideOf(ev)) {
     const at = bgSeen.indexOf(outside)
-    check(`${P}：場面の背景を ${outside} から、施設の中の ${inside} にもどす`, at >= 0 && bgSeen.indexOf(inside, at + 1) > at, bgSeen.join(' → '))
+    // 引っ越す前の自宅は、引っ越したばかりの部屋（home_moving）の背景で出る（第1章）
+    const insides = inside === 'home' ? ['home', 'home_moving'] : [inside]
+    check(`${P}：場面の背景を ${outside} から、施設の中の ${insides.join('／')} にもどす`, at >= 0 && bgSeen.slice(at + 1).some((k) => insides.includes(k)), bgSeen.join(' → '))
   }
   const plates = storyPlatesOf(ev)
   if (plates.size > 0) {
