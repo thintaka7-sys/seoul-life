@@ -25,7 +25,7 @@
 | QA_REPORT.md | Phase 8 まで、すべての不具合（BUG-001〜018）が再検証OK。Phase 8 の記録は docs/archive/QA_REPORT_phase8.md に移した。**次の不具合の番号は BUG-019** |
 | セーブデータ | **v9**（`seoul-life:save`。`src/storage/saveData.ts`）・設定 **v9**（`seoul-life:settings`）。Phase 8 では形を変えていない。形を変えるときは確認を取る（3章） |
 
-**Phase 9 区切り3 の e2e**（2026-12-28。手元の preview、a46918a の build と e2e の直し）：playthrough --from 18（2つの幅）364・--from 1（2つの幅）4022、webkit（全部の章のカードとマップ。幅320・375）922、figures（`--grammar grammar_036,grammar_037 --widths 320,375,1280`）786/792（NG の6件は、前から先送りにしている幅320 の札を重ねた絵の図（5章の表）。grammar_036・037 は OK）。公開URLの結果は、この下に足す
+**Phase 9 区切り3 の e2e**（2026-12-28。手元の preview、a46918a の build と e2e の直し）：playthrough --from 18（2つの幅）364・--from 1（2つの幅）4022、webkit（全部の章のカードとマップ。幅320・375）922、figures（`--grammar grammar_036,grammar_037 --widths 320,375,1280`）786/792（NG の6件は、前から先送りにしている幅320 の札を重ねた絵の図（5章の表）。grammar_036・037 は OK）。公開URL（cbaf04b。Actions は success。家具・一枚絵の絵は手元と同じファイル）：playthrough --from 17（2つの幅）594・webkit --chapters 18（カードとマップ）94、すべて OK
 
 **Phase 9 区切り2 のあとの直しの e2e**（2026-12-28。手元の preview、9889880 の build）：playthrough --from 17（2つの幅。「もう一度遊ぶ」の確かめを足した）332、webkit --chapters 17 で 92、すべて OK。公開URL（c6a61d7。Actions は success。映画館の曲・機械の絵は手元と同じファイル）：playthrough --from 17（2つの幅）332、すべて OK（映画館で bgm_cinema が流れることも確かめた）
 
