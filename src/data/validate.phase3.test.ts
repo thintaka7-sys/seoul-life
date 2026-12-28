@@ -644,6 +644,14 @@ describe('読み物（25章）', () => {
     expect(load({ ...validReading, menu: 'menu_001' }).readings).toEqual([])
   })
 
+  it('主人公が送ったメッセージ（sent。Phase 9 区切り3）：message の読み物にだけ true を書ける。書かなければ受け取ったメッセージ', () => {
+    const message = { ...validReading, style: 'message' }
+    expect(load({ ...message, sent: true }).readings[0]?.sent).toBe(true)
+    expect(load(message).readings[0]?.sent).toBeUndefined()
+    expect(load({ ...message, sent: false }).readings).toEqual([])
+    expect(load({ ...validReading, sent: true }).readings).toEqual([])
+  })
+
   it('問題の誤りを見つける', () => {
     const q = (question: unknown) => load({ ...validReading, questions: [question] }).readings
     expect(q({ type: 'choice', questionJa: 'q', choices: [{ textJa: 'a', correct: true }, { textJa: 'b', correct: true }] })).toEqual([])

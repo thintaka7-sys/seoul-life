@@ -4072,6 +4072,23 @@ h2.step-heading {
   border-left: 9px solid transparent;
 }
 
+/* 主人公が送ったメッセージ（sent。Phase 9 区切り3 の Q3 の A）：右に寄せた色付きの吹き出し、しっぽは右上 */
+.reading--message.reading--sent .reading__line {
+  justify-self: end;
+  margin-right: 8px;
+  margin-left: 0;
+  border-radius: 16px 4px 16px 16px;
+  background: #fbeaa0;
+}
+
+.reading--message.reading--sent .reading__line::before {
+  right: -8px;
+  left: auto;
+  border-top-color: #fbeaa0;
+  border-right: 9px solid transparent;
+  border-left: 0;
+}
+
 .reading--notice {
   border: 3px double var(--color-border);
 }

@@ -972,6 +972,12 @@ describe('第18章（Phase 9 区切り3）', () => {
     for (const id of ['grammar_036', 'grammar_037']) expect(content.grammar.find((g) => g.id === id)?.answerNoteJa, id).toBeTruthy()
   })
 
+  it('案内の読み物 reading_016 は、主人公が送ったメッセージ（sent。区切り3 の Q3 の A）。ほかのメッセージの読み物は、受け取ったメッセージのまま', () => {
+    expect(content.readings.find((r) => r.id === 'reading_016')).toMatchObject({ style: 'message', sent: true })
+    expect(content.readings.filter((r) => r.sent === true).map((r) => r.id)).toEqual(['reading_016'])
+    expect(content.readings.filter((r) => r.style === 'message' && r.sent !== true).map((r) => r.id)).toEqual(['reading_006', 'reading_008', 'reading_009', 'reading_010'])
+  })
+
   it('基本ドリル drill_020「〜たら」がある（図なし）', () => {
     const drill = content.drills.find((d) => d.id === 'drill_020')
     expect(drill?.titleJa).toBe('「〜たら」')

@@ -2272,7 +2272,7 @@ function parseOrder(o: Obj, ctx: ReferenceContext, errs: FieldError[]): Order | 
 
 // ---------- 読み物（GAME_SPEC 4-7） ----------
 
-const READING_KEYS = ['id', 'chapter', 'titleJa', 'style', 'lines', 'menu', 'questions', 'reviewed', 'notes'] as const
+const READING_KEYS = ['id', 'chapter', 'titleJa', 'style', 'lines', 'menu', 'sent', 'questions', 'reviewed', 'notes'] as const
 const READING_LINE_KEYS = ['korean', 'pronunciation', 'japanese', 'glosses'] as const
 const READING_QUESTION_KEYS: Record<ReadingQuestion['type'], readonly string[]> = {
   choice: ['type', 'questionJa', 'questionKorean', 'choices', 'explanationJa'],
@@ -2412,6 +2412,11 @@ function parseReading(o: Obj, ctx: ReferenceContext, errs: FieldError[]): Readin
   } else if (o['menu'] !== undefined) {
     errs.push({ path: 'menu', message: 'menu は、style が "menu" の読み物にだけ書けます' })
   }
+  // 主人公が送ったメッセージ（Phase 9 区切り3）：message の読み物にだけ、true だけを書ける
+  if (o['sent'] !== undefined) {
+    if (o['sent'] !== true) errs.push({ path: 'sent', message: 'sent に書けるのは true だけです（受け取ったメッセージなら、項目ごと書かないでください）' })
+    else if (style !== undefined && style !== 'message') errs.push({ path: 'sent', message: 'sent は、style が "message" の読み物にだけ書けます' })
+  }
   const lines: ReadingLine[] = []
   if (o['lines'] !== undefined || style !== 'menu') {
     for (const { value, path } of objArray(o, 'lines', '', errs, 1) ?? []) {
@@ -2435,6 +2440,7 @@ function parseReading(o: Obj, ctx: ReferenceContext, errs: FieldError[]): Readin
   if (errs.length > 0 || id === undefined || chapter === undefined || titleJa === undefined || style === undefined || reviewed === undefined) return undefined
   const result: Reading = { id, chapter, titleJa, style, lines, questions, reviewed }
   if (menu !== undefined) result.menu = menu.id
+  if (o['sent'] === true) result.sent = true
   if (notes !== undefined) result.notes = notes
   return result
 }

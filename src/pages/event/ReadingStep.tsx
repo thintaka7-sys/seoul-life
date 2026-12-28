@@ -172,9 +172,9 @@ export function ReadingStep({ reading, onDone }: { reading: Reading; onDone: () 
 
   return (
     <div className="reading-step">
-      <section className={`reading reading--${reading.style}`} aria-label={reading.titleJa}>
+      <section className={`reading reading--${reading.style}${reading.sent === true ? ' reading--sent' : ''}`} aria-label={reading.titleJa}>
         {!reading.reviewed && <DraftBadge />}
-        <p className="reading__kind">{STYLE_LABELS[reading.style]}</p>
+        <p className="reading__kind">{reading.sent === true ? '送ったメッセージ' : STYLE_LABELS[reading.style]}</p>
         <h2 className="reading__title">{reading.titleJa}</h2>
         {!finished && <p className="muted small">日本語訳は、問題にすべて答えると出ます。</p>}
         {menu !== undefined && <MenuBoard menu={menu} display={display} showJapanese={finished} onFind={findIn === 'menu' ? find : undefined} marked={markedMenu} />}

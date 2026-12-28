@@ -767,6 +767,8 @@ export interface Reading extends ContentBase {
   lines: ReadingLine[]
   /** style が menu のときの、メニューのID */
   menu?: string
+  /** style が message のときだけ：主人公が送ったメッセージ（右に寄せた色付きの吹き出し。書かなければ受け取ったメッセージ。Phase 9 区切り3） */
+  sent?: true
   questions: ReadingQuestion[]
 }
 
