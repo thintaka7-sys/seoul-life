@@ -5053,7 +5053,10 @@ body:has(.audio-debug) {
   list-style: none;
 }
 
+/* 表紙（幅96px）と題名を横に並べる。ボタンはふだん flex でないので、ここで flex にする（第6章からは表紙が横いっぱいに出ていた。Phase 9 区切り4 で直した） */
 .book-corner__item {
+  display: flex;
+  align-items: center;
   width: 100%;
   justify-content: flex-start;
   gap: 12px;
