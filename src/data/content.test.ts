@@ -921,6 +921,14 @@ describe('第18章（Phase 9 区切り3）', () => {
     expect(content.chapters.find((c) => c.chapter === 18)).toMatchObject({ titleJa: '家に友達を招く', goalJa: '人を招いて、条件や理由を言いながらもてなせる。' })
   })
 
+  it('story_065 の乾杯の段は、グラスを合わせる効果音 toast（区切り3 の Q4 の A。Springin\' Sound Stock の「グラス乾杯2」）。toast の音があり、第18章では cup を使わない', () => {
+    const sounds = (id: string) => (content.stories.find((st) => st.id === id)?.beats ?? []).flatMap((b) => (b.type === 'sfx' ? [b.id] : []))
+    expect(sounds('story_065')).toContain('toast')
+    const ch18Stories = ['story_062', 'story_063', 'story_064', 'story_065', 'story_066']
+    for (const id of ch18Stories) expect(sounds(id), id).not.toContain('cup')
+    expect(audioAssets.sfx.toast?.src).toMatch(/^audio\/sfx\/toast\.mp3\?v=/)
+  })
+
   it('event_085（スジンさんの家の前）：はじめに背景を玄関にし、会話 home_014 のあとで部屋に戻ってから、案内の読み物を読む（区切り3 の Q1 の A。第10章の event_040 と同じ形）', () => {
     const steps = event('event_085')?.steps ?? []
     expect(steps.map((s) => (s.type === 'background' || s.type === 'conversation' || s.type === 'reading' ? `${s.type}:${s.id}` : s.type))).toEqual([

@@ -101,6 +101,10 @@
     {
       "id": "subway",
       "file": "sfx/subway.wav"
+    },
+    {
+      "id": "toast",
+      "file": "sfx/impactGlass_light.mp3"
     }
   ]
 }
