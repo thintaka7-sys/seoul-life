@@ -1,20 +1,202 @@
 [
-  {"id": "pair_001", "words": ["vocab_223", "vocab_004"], "reasonJa": "どちらも謝る言葉", "reviewed": true, "notes": "教材担当（2026-12-13。quiz-list.md の確かめ）"},
-  {"id": "pair_002", "words": ["vocab_223", "vocab_155"], "reasonJa": "「すみません」が謝る意味にも取れる", "reviewed": true, "notes": "教材担当（2026-12-13。quiz-list.md の確かめ）"},
-  {"id": "pair_003", "words": ["vocab_155", "vocab_148"], "reasonJa": "どちらも「すみません」", "reviewed": true, "notes": "教材担当（2026-12-13。quiz-list.md の確かめ）"},
-  {"id": "pair_004", "words": ["vocab_245", "vocab_217"], "reasonJa": "どちらも「また」", "reviewed": true, "notes": "教材担当（2026-12-13。quiz-list.md の確かめ）"},
-  {"id": "pair_005", "words": ["vocab_043", "vocab_042"], "reasonJa": "どちらも「会えてうれしい」", "reviewed": true, "notes": "教材担当（2026-12-13。quiz-list.md の確かめ）。同じ「覚えよう」で覚えるので小テストでは組にならないが、練習・今日の復習では組になりうる"},
-  {"id": "pair_006", "words": ["vocab_215", "vocab_216"], "reasonJa": "どちらも「分かりません」", "reviewed": true, "notes": "教材担当（2026-12-13。quiz-list.md の確かめ）。同じ「覚えよう」で覚えるので小テストでは組にならないが、練習・今日の復習では組になりうる"},
-  {"id": "pair_007", "words": ["vocab_335", "vocab_132"], "reasonJa": "どちらも「ありがとう」（片方の訳に、丁寧な言い方の印がない）", "reviewed": true, "notes": "教材担当（2026-12-27。Phase 9 の前の見直しの quiz-list.md の確かめ。音・長さの近い順で選ぶようになったので見直した）。片方は 고마워요（vocab_335。訳は「ありがとう」）"},
-  {"id": "pair_008", "words": ["vocab_335", "vocab_003"], "reasonJa": "どちらも丁寧なお礼（片方も「ありがとうございます」と訳せる）", "reviewed": true, "notes": "教材担当（2026-12-27。Phase 9 の前の見直しの quiz-list.md の確かめ。音・長さの近い順で選ぶようになったので見直した）。片方は 고마워요（vocab_335。訳は「ありがとう」）"},
-  {"id": "pair_009", "words": ["vocab_335", "vocab_002"], "reasonJa": "どちらも丁寧なお礼（片方も「ありがとうございます」と訳せる）", "reviewed": true, "notes": "教材担当（2026-12-27。Phase 9 の前の見直しの quiz-list.md の確かめ。音・長さの近い順で選ぶようになったので見直した）。片方は 고마워요（vocab_335。訳は「ありがとう」）"},
-  {"id": "pair_010", "words": ["vocab_203", "vocab_041"], "reasonJa": "どちらも「何」と訳せる（「何時」の「何」など）", "reviewed": true, "notes": "教材担当（2026-12-27。Phase 9 の前の見直しの quiz-list.md の確かめ。音・長さの近い順で選ぶようになったので見直した）。몇 시（何時）の 몇"},
-  {"id": "pair_011", "words": ["vocab_387", "vocab_010"], "reasonJa": "訳が「いらっしゃいます」と「いらっしゃいませ」で、まぎらわしい", "reviewed": true, "notes": "教材側で作成（2026-12-27）。第16章。계세요（いらっしゃいます）と 어서 오세요（いらっしゃいませ）／確認：ChatGPT（2026-12-27）"},
-  {"id": "pair_012", "words": ["vocab_386", "vocab_404"], "reasonJa": "訳が「お休みになります」と「おやすみなさい」で、どちらも正解に見える", "reviewed": true, "notes": "教材側で作成（2026-12-27）。第16章。주무세요 と 안녕히 주무세요／確認：ChatGPT（2026-12-27）"},
-  {"id": "pair_013", "words": ["vocab_393", "vocab_233"], "reasonJa": "どちらも「召し上がってください」と訳せる", "reviewed": true, "notes": "教材側で作成（2026-12-27）。第16章。맛있게 드세요 と 드세요（vocab_233）／確認：ChatGPT（2026-12-27）"},
-  {"id": "pair_014", "words": ["vocab_383", "vocab_042"], "reasonJa": "どちらも初めて会ったときのていねいなあいさつ", "reviewed": true, "notes": "教材側で作成（2026-12-27）。第16章。처음 뵙겠습니다 と 만나서 반갑습니다（vocab_042）／確認：ChatGPT（2026-12-27）"},
-  {"id": "pair_015", "words": ["vocab_385", "vocab_009"], "reasonJa": "訳が「お宅」と「家」で、どちらも正解に見える", "reviewed": true, "notes": "教材側で作成（2026-12-27）。第16章。댁（집 の尊敬語）と 집／確認：ChatGPT（2026-12-27）"},
-  {"id": "pair_016", "words": ["vocab_383", "vocab_043"], "reasonJa": "どちらも初めて会ったときのあいさつ", "reviewed": true, "notes": "教材側で作成（2026-12-28）。第16章の直し（区切り1 の確認で開発者に伝えた。pair_014 の 만나서 반갑습니다 と同じく、반가워요 も初めて会ったときに言う）。처음 뵙겠습니다（vocab_383）と 반가워요（vocab_043）／確認：ChatGPT（2026-12-28）"},
-  {"id": "pair_017", "words": ["vocab_408", "vocab_041"], "reasonJa": "訳が「何の」と「何」で、どちらも正解に見える", "reviewed": true, "notes": "教材側で作成（2026-12-28）。第17章。무슨（何の・どんな）と 뭐（何。vocab_041）／確認：ChatGPT（2026-12-28）"},
-  {"id": "pair_018", "words": ["vocab_417", "vocab_408"], "reasonJa": "どちらも「どんな〜」と訳せる", "reviewed": true, "notes": "教材側で作成（2026-12-28）。第17章。어떤（どんな・どの）と 무슨（何の・どんな）／確認：ChatGPT（2026-12-28）"}
+  {
+    "id": "pair_001",
+    "words": [
+      "vocab_223",
+      "vocab_004"
+    ],
+    "reasonJa": "どちらも謝る言葉",
+    "reviewed": true,
+    "notes": "教材担当（2026-12-13。quiz-list.md の確かめ）"
+  },
+  {
+    "id": "pair_002",
+    "words": [
+      "vocab_223",
+      "vocab_155"
+    ],
+    "reasonJa": "「すみません」が謝る意味にも取れる",
+    "reviewed": true,
+    "notes": "教材担当（2026-12-13。quiz-list.md の確かめ）"
+  },
+  {
+    "id": "pair_003",
+    "words": [
+      "vocab_155",
+      "vocab_148"
+    ],
+    "reasonJa": "どちらも「すみません」",
+    "reviewed": true,
+    "notes": "教材担当（2026-12-13。quiz-list.md の確かめ）"
+  },
+  {
+    "id": "pair_004",
+    "words": [
+      "vocab_245",
+      "vocab_217"
+    ],
+    "reasonJa": "どちらも「また」",
+    "reviewed": true,
+    "notes": "教材担当（2026-12-13。quiz-list.md の確かめ）"
+  },
+  {
+    "id": "pair_005",
+    "words": [
+      "vocab_043",
+      "vocab_042"
+    ],
+    "reasonJa": "どちらも「会えてうれしい」",
+    "reviewed": true,
+    "notes": "教材担当（2026-12-13。quiz-list.md の確かめ）。同じ「覚えよう」で覚えるので小テストでは組にならないが、練習・今日の復習では組になりうる"
+  },
+  {
+    "id": "pair_006",
+    "words": [
+      "vocab_215",
+      "vocab_216"
+    ],
+    "reasonJa": "どちらも「分かりません」",
+    "reviewed": true,
+    "notes": "教材担当（2026-12-13。quiz-list.md の確かめ）。同じ「覚えよう」で覚えるので小テストでは組にならないが、練習・今日の復習では組になりうる"
+  },
+  {
+    "id": "pair_007",
+    "words": [
+      "vocab_335",
+      "vocab_132"
+    ],
+    "reasonJa": "どちらも「ありがとう」（片方の訳に、丁寧な言い方の印がない）",
+    "reviewed": true,
+    "notes": "教材担当（2026-12-27。Phase 9 の前の見直しの quiz-list.md の確かめ。音・長さの近い順で選ぶようになったので見直した）。片方は 고마워요（vocab_335。訳は「ありがとう」）"
+  },
+  {
+    "id": "pair_008",
+    "words": [
+      "vocab_335",
+      "vocab_003"
+    ],
+    "reasonJa": "どちらも丁寧なお礼（片方も「ありがとうございます」と訳せる）",
+    "reviewed": true,
+    "notes": "教材担当（2026-12-27。Phase 9 の前の見直しの quiz-list.md の確かめ。音・長さの近い順で選ぶようになったので見直した）。片方は 고마워요（vocab_335。訳は「ありがとう」）"
+  },
+  {
+    "id": "pair_009",
+    "words": [
+      "vocab_335",
+      "vocab_002"
+    ],
+    "reasonJa": "どちらも丁寧なお礼（片方も「ありがとうございます」と訳せる）",
+    "reviewed": true,
+    "notes": "教材担当（2026-12-27。Phase 9 の前の見直しの quiz-list.md の確かめ。音・長さの近い順で選ぶようになったので見直した）。片方は 고마워요（vocab_335。訳は「ありがとう」）"
+  },
+  {
+    "id": "pair_010",
+    "words": [
+      "vocab_203",
+      "vocab_041"
+    ],
+    "reasonJa": "どちらも「何」と訳せる（「何時」の「何」など）",
+    "reviewed": true,
+    "notes": "教材担当（2026-12-27。Phase 9 の前の見直しの quiz-list.md の確かめ。音・長さの近い順で選ぶようになったので見直した）。몇 시（何時）の 몇"
+  },
+  {
+    "id": "pair_011",
+    "words": [
+      "vocab_387",
+      "vocab_010"
+    ],
+    "reasonJa": "訳が「いらっしゃいます」と「いらっしゃいませ」で、まぎらわしい",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章。계세요（いらっしゃいます）と 어서 오세요（いらっしゃいませ）／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "pair_012",
+    "words": [
+      "vocab_386",
+      "vocab_404"
+    ],
+    "reasonJa": "訳が「お休みになります」と「おやすみなさい」で、どちらも正解に見える",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章。주무세요 と 안녕히 주무세요／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "pair_013",
+    "words": [
+      "vocab_393",
+      "vocab_233"
+    ],
+    "reasonJa": "どちらも「召し上がってください」と訳せる",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章。맛있게 드세요 と 드세요（vocab_233）／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "pair_014",
+    "words": [
+      "vocab_383",
+      "vocab_042"
+    ],
+    "reasonJa": "どちらも初めて会ったときのていねいなあいさつ",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章。처음 뵙겠습니다 と 만나서 반갑습니다（vocab_042）／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "pair_015",
+    "words": [
+      "vocab_385",
+      "vocab_009"
+    ],
+    "reasonJa": "訳が「お宅」と「家」で、どちらも正解に見える",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-27）。第16章。댁（집 の尊敬語）と 집／確認：ChatGPT（2026-12-27）"
+  },
+  {
+    "id": "pair_016",
+    "words": [
+      "vocab_383",
+      "vocab_043"
+    ],
+    "reasonJa": "どちらも初めて会ったときのあいさつ",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第16章の直し（区切り1 の確認で開発者に伝えた。pair_014 の 만나서 반갑습니다 と同じく、반가워요 も初めて会ったときに言う）。처음 뵙겠습니다（vocab_383）と 반가워요（vocab_043）／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "pair_017",
+    "words": [
+      "vocab_408",
+      "vocab_041"
+    ],
+    "reasonJa": "訳が「何の」と「何」で、どちらも正解に見える",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第17章。무슨（何の・どんな）と 뭐（何。vocab_041）／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "pair_018",
+    "words": [
+      "vocab_417",
+      "vocab_408"
+    ],
+    "reasonJa": "どちらも「どんな〜」と訳せる",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第17章。어떤（どんな・どの）と 무슨（何の・どんな）／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "pair_019",
+    "words": [
+      "vocab_440",
+      "vocab_010"
+    ],
+    "reasonJa": "どちらも、来た人を迎えるときに言う",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第18章。들어오세요（お入りください）と 어서 오세요（いらっしゃいませ。vocab_010）／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "pair_020",
+    "words": [
+      "vocab_433",
+      "vocab_406"
+    ],
+    "reasonJa": "「掃除します」と「片づけます」は、どちらも正解に見える",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第18章。청소해요（掃除します）と 정리해요（片づけます・整理します。vocab_406）／確認：ChatGPT（2026-12-28）"
+  }
 ]

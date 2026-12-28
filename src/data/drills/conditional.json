@@ -1,0 +1,102 @@
+[
+  {
+    "id": "drill_020",
+    "titleJa": "「〜たら」",
+    "introJa": "「〜たら・〜なら」は、パッチムがなければ 면、あれば 으면 を付けて言います（가면・먹으면）。パッチム ㄹ は、そのまま 면 です（열면）。「〜してはいけません」は (으)면 안 돼요 です。",
+    "questionCount": 10,
+    "items": [
+      {
+        "id": "dq_330",
+        "korean": "가면",
+        "pronunciation": "カミョン",
+        "japanese": "行ったら"
+      },
+      {
+        "id": "dq_331",
+        "korean": "오면",
+        "pronunciation": "オミョン",
+        "japanese": "来たら"
+      },
+      {
+        "id": "dq_332",
+        "korean": "먹으면",
+        "pronunciation": "モグミョン",
+        "japanese": "食べたら"
+      },
+      {
+        "id": "dq_333",
+        "korean": "있으면",
+        "pronunciation": "イッスミョン",
+        "japanese": "あったら"
+      },
+      {
+        "id": "dq_334",
+        "korean": "없으면",
+        "pronunciation": "オプスミョン",
+        "japanese": "なかったら"
+      },
+      {
+        "id": "dq_335",
+        "korean": "끝나면",
+        "pronunciation": "ックンナミョン",
+        "japanese": "終わったら"
+      },
+      {
+        "id": "dq_336",
+        "korean": "만들면",
+        "pronunciation": "マンドゥルミョン",
+        "japanese": "作ったら"
+      },
+      {
+        "id": "dq_337",
+        "korean": "열면",
+        "pronunciation": "ヨルミョン",
+        "japanese": "開けたら"
+      },
+      {
+        "id": "dq_338",
+        "korean": "추우면",
+        "pronunciation": "チュウミョン",
+        "japanese": "寒かったら"
+      },
+      {
+        "id": "dq_339",
+        "korean": "들으면",
+        "pronunciation": "トゥルミョン",
+        "japanese": "聞いたら"
+      },
+      {
+        "id": "dq_340",
+        "korean": "비싸면",
+        "pronunciation": "ピッサミョン",
+        "japanese": "（値段が）高かったら"
+      },
+      {
+        "id": "dq_341",
+        "korean": "시간이 있으면",
+        "pronunciation": "シガニ イッスミョン",
+        "japanese": "時間があったら"
+      },
+      {
+        "id": "dq_342",
+        "korean": "비가 오면",
+        "pronunciation": "ピガ オミョン",
+        "japanese": "雨が降ったら"
+      },
+      {
+        "id": "dq_343",
+        "korean": "열면 안 돼요",
+        "pronunciation": "ヨルミョン アン ドェヨ",
+        "japanese": "開けてはいけません"
+      },
+      {
+        "id": "dq_344",
+        "korean": "사진을 찍으면 안 돼요",
+        "pronunciation": "サジヌル ッチグミョン アン ドェヨ",
+        "japanese": "写真を撮ってはいけません"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第18章で足すテーマ（設計：「〜たら（-(으)면）」）。ほかの基本ドリルと同じく、初めから一覧に出る。図はなし（分かれ道の図は grammar_036 の吹き出しにある）。ㅂ・ㄷ の変わり方（추우면・들으면）と、-(으)면 안 돼요 も入れた。듣다・비싸다 は第17章までに出た言葉（듣다 は単語にしていないが、第17章のドリルにも入れた）／確認：ChatGPT（2026-12-28）"
+  }
+]

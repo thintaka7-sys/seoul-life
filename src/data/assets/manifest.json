@@ -448,6 +448,11 @@
       "src": "assets/cg/cinema_screen.webp?v=d5f925a7d1",
       "width": 1080,
       "height": 1920
+    },
+    "housewarming_table": {
+      "src": "assets/cg/housewarming_table.webp?v=99456c63a8",
+      "width": 1080,
+      "height": 1920
     }
   },
   "books": {
@@ -1031,6 +1036,16 @@
       "src": "assets/fur/popcorn_machine.webp?v=f24598d903",
       "width": 191,
       "height": 256
+    },
+    "toilet_paper": {
+      "src": "assets/fur/toilet_paper.webp?v=c0168d3b57",
+      "width": 256,
+      "height": 156
+    },
+    "flower_rug": {
+      "src": "assets/fur/flower_rug.webp?v=00dc26966e",
+      "width": 256,
+      "height": 145
     }
   },
   "roomFurniture": {
@@ -2361,6 +2376,60 @@
         "src": "assets/room/popcorn_machine_glow.webp?v=24fe679638",
         "width": 315,
         "height": 450
+      }
+    },
+    "toilet_paper": {
+      "box": {
+        "x": 0,
+        "y": 76.7442,
+        "w": 45.8333,
+        "h": 20.9302
+      },
+      "itemBox": {
+        "x": 5.013,
+        "y": 77.1076,
+        "w": 40.4948,
+        "h": 15.1526
+      },
+      "item": {
+        "src": "assets/room/toilet_paper.webp?v=9b2bf6b6f8",
+        "width": 495,
+        "height": 405
+      },
+      "shadow": {
+        "src": "assets/room/toilet_paper_shadow.webp?v=2f1eb730d8",
+        "width": 495,
+        "height": 405
+      },
+      "glow": null
+    },
+    "flower_rug": {
+      "box": {
+        "x": 4.1667,
+        "y": 58.1395,
+        "w": 95.8333,
+        "h": 27.907
+      },
+      "itemBox": {
+        "x": 7.0964,
+        "y": 59.8474,
+        "w": 92.5781,
+        "h": 25.9448
+      },
+      "item": {
+        "src": "assets/room/flower_rug.webp?v=ba15dd12e4",
+        "width": 1035,
+        "height": 540
+      },
+      "shadow": {
+        "src": "assets/room/flower_rug_shadow.webp?v=0afe5fe94b",
+        "width": 1035,
+        "height": 540
+      },
+      "glow": {
+        "src": "assets/room/flower_rug_glow.webp?v=86288c6485",
+        "width": 1035,
+        "height": 540
       }
     }
   }

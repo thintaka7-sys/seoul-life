@@ -1,0 +1,217 @@
+[
+  {
+    "id": "reading_016",
+    "chapter": 18,
+    "titleJa": "引っ越し祝いの案内",
+    "style": "message",
+    "lines": [
+      {
+        "korean": "우리 집 집들이에 초대해요!",
+        "pronunciation": "ウリ ジプ チプトゥリエ チョデヘヨ",
+        "japanese": "うちの引っ越し祝いに、招待します！",
+        "glosses": [
+          {
+            "text": "우리 집",
+            "vocab": "vocab_125",
+            "noteJa": "우리（私たち・うちの）＋집（家）。「うち」"
+          },
+          {
+            "text": "집들이에",
+            "vocab": "vocab_424",
+            "noteJa": "집들이＋에（〜に）"
+          },
+          {
+            "text": "초대해요",
+            "vocab": "vocab_426"
+          }
+        ]
+      },
+      {
+        "korean": "2월 27일 토요일 저녁 6시",
+        "pronunciation": "イウォル イシプチリル トヨイル ジョニョク ヨソッシ",
+        "japanese": "2月27日　土曜日　夕方6時",
+        "glosses": [
+          {
+            "text": "2월",
+            "pronunciation": "イウォル",
+            "japanese": "2月"
+          },
+          {
+            "text": "27일",
+            "pronunciation": "イシプチリル",
+            "japanese": "27日",
+            "noteJa": "이십칠 일 と読む"
+          },
+          {
+            "text": "토요일",
+            "pronunciation": "トヨイル",
+            "japanese": "土曜日"
+          },
+          {
+            "text": "저녁",
+            "vocab": "vocab_332"
+          },
+          {
+            "text": "6시",
+            "vocab": "vocab_198",
+            "noteJa": "여섯 시 と読む。［여섣씨］"
+          }
+        ]
+      },
+      {
+        "korean": "우리 집은 302호예요.",
+        "pronunciation": "ウリ ジブン サムベギホエヨ",
+        "japanese": "うちは、302号室です。",
+        "glosses": [
+          {
+            "text": "우리 집은",
+            "vocab": "vocab_125",
+            "noteJa": "우리 집（うち）＋은"
+          },
+          {
+            "text": "302호예요",
+            "pronunciation": "サムベギホエヨ",
+            "japanese": "302号室です",
+            "noteJa": "삼백이 호 と読む。호（〜号室）＋예요"
+          }
+        ]
+      },
+      {
+        "korean": "음식은 제가 준비할게요.",
+        "pronunciation": "ウムシグン ジェガ ジュンビハルッケヨ",
+        "japanese": "料理は、私が用意しますね。",
+        "glosses": [
+          {
+            "text": "음식은",
+            "vocab": "vocab_167",
+            "noteJa": "음식（料理・食べ物）＋은"
+          },
+          {
+            "text": "제가",
+            "pronunciation": "チェガ",
+            "japanese": "私が",
+            "noteJa": "저（私）＋가 は 제가 になる"
+          },
+          {
+            "text": "준비할게요",
+            "pronunciation": "チュンビハルッケヨ",
+            "japanese": "用意しますね",
+            "noteJa": "준비하다（準備する）＋ㄹ게요（grammar_025）。［준비할께요］"
+          }
+        ]
+      },
+      {
+        "korean": "선물은 필요 없어요. 몸만 오세요!",
+        "pronunciation": "ソンムルン ピリョ オプソヨ モムマン オセヨ",
+        "japanese": "プレゼントは要りません。手ぶらで来てください！",
+        "glosses": [
+          {
+            "text": "선물은",
+            "vocab": "vocab_250",
+            "noteJa": "선물（プレゼント）＋은"
+          },
+          {
+            "text": "필요 없어요",
+            "vocab": "vocab_088",
+            "noteJa": "필요（必要）＋없어요。「要りません」。［피료 업써요］"
+          },
+          {
+            "text": "몸만 오세요",
+            "pronunciation": "モムマン オセヨ",
+            "japanese": "手ぶらで来てください",
+            "noteJa": "몸（体）＋만（〜だけ）＋오세요。「体だけ来てください」で「何も持たずに来てください」。人を招くときによく言う"
+          }
+        ]
+      },
+      {
+        "korean": "늦어도 괜찮아요. 기다릴게요!",
+        "pronunciation": "ヌジョド ゲンチャナヨ キダリルッケヨ",
+        "japanese": "遅くなっても大丈夫です。待っていますね！",
+        "glosses": [
+          {
+            "text": "늦어도",
+            "vocab": "vocab_222",
+            "noteJa": "늦다（遅れる）＋어도（〜ても）"
+          },
+          {
+            "text": "괜찮아요",
+            "vocab": "vocab_026"
+          },
+          {
+            "text": "기다릴게요",
+            "vocab": "vocab_323",
+            "noteJa": "기다리다（待つ）＋ㄹ게요（grammar_025）。［기다릴께요］"
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "type": "choice",
+        "questionJa": "引っ越し祝いは、いつ？",
+        "choices": [
+          {
+            "textJa": "2月27日（土）の夕方6時",
+            "correct": true
+          },
+          {
+            "textJa": "2月25日（木）の夕方6時",
+            "correct": false
+          },
+          {
+            "textJa": "2月27日（土）の昼12時",
+            "correct": false
+          }
+        ],
+        "explanationJa": "2월 27일 토요일 저녁 6시（イウォル イシプチリル トヨイル チョニョク ヨソッシ）は「2月27日、土曜日、夕方6時」です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "部屋の番号は？",
+        "choices": [
+          {
+            "textJa": "302号室",
+            "correct": true
+          },
+          {
+            "textJa": "203号室",
+            "correct": false
+          },
+          {
+            "textJa": "320号室",
+            "correct": false
+          }
+        ],
+        "explanationJa": "302호（サムベギホ）は「302号室」です。호 は、部屋の番号に付ける言葉です。"
+      },
+      {
+        "type": "find",
+        "findIn": "lines",
+        "questionJa": "「招待します」はどれ？本文から探して押そう",
+        "answer": "초대해요",
+        "explanationJa": "초대해요（チョデヘヨ）は「招待します・招きます」です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "お客は、何を持って行けばいい？",
+        "choices": [
+          {
+            "textJa": "何も持って行かなくていい",
+            "correct": true
+          },
+          {
+            "textJa": "料理を持って行く",
+            "correct": false
+          },
+          {
+            "textJa": "プレゼントを持って行く",
+            "correct": false
+          }
+        ],
+        "explanationJa": "선물은 필요 없어요. 몸만 오세요! は「プレゼントは要りません。手ぶらで来てください！」です。음식은 제가 준비할게요（料理は私が用意しますね）とも書いてあります。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第18章（event_085。スジンを招いたあと、案内をメッセージで送る。style: message）。設計では 101동 302호 としたが、主人公の部屋は小さなワンルームの建物なので、部屋の番号だけ（302호）にした。住所・建物の名前は書かない（実在の建物と重ならないように）。준비하다・필요・몸만 오세요 は単語にせず、注釈で出す。몸만 오세요（体だけ来てください＝手ぶらで来て）は、人を招くときの決まった言い方。時刻は案内らしく数字で書いた（6시＝여섯 시）。スジンは「チャプチェを持って行く」と言ったが（home_014）、案内は全員に送るので「手ぶらで」と書いた／確認：ChatGPT（2026-12-28）"
+  }
+]

@@ -1,0 +1,1569 @@
+[
+  {
+    "id": "home_014",
+    "chapter": 18,
+    "location": "home",
+    "character": "neighbor",
+    "turns": [
+      {
+        "task": "「土曜日の夕方、時間があったら、うちに遊びに来てください」と言おう",
+        "lines": [
+          {
+            "speaker": "neighbor",
+            "korean": "어, 안녕하세요! 무슨 일이에요?",
+            "pronunciation": "オ アンニョンハセヨ ムスン ニリエヨ",
+            "japanese": "あ、こんにちは！どうしたんですか？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "어",
+                "pronunciation": "オ",
+                "japanese": "あ",
+                "noteJa": "気づいたときの声"
+              },
+              {
+                "text": "안녕하세요",
+                "vocab": "vocab_001"
+              },
+              {
+                "text": "무슨 일이에요",
+                "vocab": "vocab_408",
+                "noteJa": "무슨（何の）＋일（こと・用事）＋이에요。「どうしたんですか」と、用事をたずねる言い方。続けて言うと ㄴ が入って［무슨니리에요］"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "토요일 저녁에 시간 있으면 우리 집에 놀러 오세요.",
+            "pronunciation": "トヨイル ジョニョゲ シガン イッスミョン ウリ ジベ ノルロ オセヨ",
+            "japanese": "土曜日の夕方、時間があったら、うちに遊びに来てください。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "와, 정말요? 좋아요! 집들이예요?",
+                "pronunciation": "ワ チョンマルリョ チョアヨ チプトゥリエヨ",
+                "japanese": "わあ、本当ですか？いいですね！引っ越し祝いですか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "와",
+                    "pronunciation": "ワ",
+                    "japanese": "わあ"
+                  },
+                  {
+                    "text": "정말요",
+                    "vocab": "vocab_243",
+                    "noteJa": "정말（本当）＋요。聞き返す言い方。［정말료］"
+                  },
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  },
+                  {
+                    "text": "집들이예요",
+                    "vocab": "vocab_424",
+                    "noteJa": "집들이＋예요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "토요일 저녁에 시간 없으면 우리 집에 놀러 오세요.",
+            "pronunciation": "トヨイル ジョニョゲ シガン オプスミョン ウリ ジベ ノルロ オセヨ",
+            "japanese": "土曜日の夕方、時間がなかったら、うちに遊びに来てください。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "하하, 시간이 없으면 못 가요!",
+                "pronunciation": "ハハ シガニ オプスミョン モッ カヨ",
+                "japanese": "ははは、時間がなかったら、行けませんよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "시간이",
+                    "vocab": "vocab_192",
+                    "noteJa": "시간（時間）＋이"
+                  },
+                  {
+                    "text": "없으면",
+                    "vocab": "vocab_088",
+                    "noteJa": "없다＋으면（〜なかったら）。있으면（あったら）と言うところ"
+                  },
+                  {
+                    "text": "못 가요",
+                    "pronunciation": "モッ カヨ",
+                    "japanese": "行けません",
+                    "noteJa": "못（〜できない。grammar_019）＋가요（行きます）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "토요일 저녁에 시간 있으면 우리 집에 놀러 갔어요.",
+            "pronunciation": "トヨイル ジョニョゲ シガン イッスミョン ウリ ジベ ノルロ ガッソヨ",
+            "japanese": "（土曜日の夕方、時間があったら、うちに遊びに行きました、になる）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "하하, 갔어요? 토요일은 아직이에요!",
+                "pronunciation": "ハハ カッソヨ トヨイルン アジギエヨ",
+                "japanese": "ははは、行ったんですか？土曜日は、まだ先ですよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "갔어요",
+                    "pronunciation": "カッソヨ",
+                    "japanese": "行きました",
+                    "noteJa": "가다（行く）の過去の形。お願いするときは 오세요（来てください）"
+                  },
+                  {
+                    "text": "토요일은",
+                    "pronunciation": "トヨイルン",
+                    "japanese": "土曜日は"
+                  },
+                  {
+                    "text": "아직이에요",
+                    "vocab": "vocab_325",
+                    "noteJa": "아직（まだ）＋이에요。「まだです・まだ先です」"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "土曜日の夕方、時間があったら、うちに遊びに来てください",
+          "answers": [
+            "토요일 저녁에 시간 있으면 우리 집에 놀러 오세요.",
+            "토요일 저녁에 시간이 있으면 우리 집에 놀러 오세요.",
+            "토요일 저녁에 시간 있으면 집에 놀러 오세요.",
+            "토요일 저녁에 시간이 있으면 집에 놀러 오세요.",
+            "토요일 저녁에 시간 있으면 놀러 오세요.",
+            "토요일 저녁에 시간이 있으면 놀러 오세요.",
+            "시간 있으면 토요일 저녁에 우리 집에 놀러 오세요."
+          ]
+        }
+      },
+      {
+        "task": "何人来るか聞かれたら、「3人です」と答えよう",
+        "lines": [
+          {
+            "speaker": "neighbor",
+            "korean": "그럼 제가 잡채를 만들어서 가져갈게요. 몇 명 와요?",
+            "pronunciation": "クロム ジェガ ジャプチェルル マンドゥロソ ガジョガルッケヨ ミョン ミョン ワヨ",
+            "japanese": "じゃあ、私がチャプチェを作って、持って行きますね。何人来るんですか？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "그럼",
+                "vocab": "vocab_197"
+              },
+              {
+                "text": "제가",
+                "pronunciation": "チェガ",
+                "japanese": "私が",
+                "noteJa": "저（私）＋가 は 제가 になる"
+              },
+              {
+                "text": "잡채를",
+                "vocab": "vocab_427",
+                "noteJa": "잡채（チャプチェ）＋를"
+              },
+              {
+                "text": "만들어서",
+                "vocab": "vocab_350",
+                "noteJa": "만들다＋어서（〜して。作ってから）"
+              },
+              {
+                "text": "가져갈게요",
+                "vocab": "vocab_428",
+                "noteJa": "가져가다＋ㄹ게요（〜しますね。grammar_025）。［가져갈께요］"
+              },
+              {
+                "text": "몇 명",
+                "vocab": "vocab_429",
+                "noteJa": "몇（いくつ）＋명（〜人）。［면명］"
+              },
+              {
+                "text": "와요",
+                "vocab": "vocab_340"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "세 명이요.",
+            "pronunciation": "セ ミョンイヨ",
+            "japanese": "3人です。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "세 명이요? 좋아요! 잡채를 많이 만들게요.",
+                "pronunciation": "セ ミョンイヨ チョアヨ チャプチェルル マニ マンドゥルッケヨ",
+                "japanese": "3人ですか？いいですね！チャプチェを、たくさん作りますね。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "세 명이요",
+                    "vocab": "vocab_429",
+                    "noteJa": "세（3つの）＋명（〜人）＋이요。聞き返す言い方"
+                  },
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  },
+                  {
+                    "text": "잡채를",
+                    "vocab": "vocab_427",
+                    "noteJa": "잡채＋를"
+                  },
+                  {
+                    "text": "많이",
+                    "vocab": "vocab_179"
+                  },
+                  {
+                    "text": "만들게요",
+                    "vocab": "vocab_350",
+                    "noteJa": "만들다＋ㄹ게요。ㄹ で終わる語幹なので、そのまま 게요。［만들께요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "삼 명이요.",
+            "pronunciation": "サム ミョンイヨ",
+            "japanese": "（3人です、のつもり）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "하하, 삼 명이요? 세 명이죠?",
+                "pronunciation": "ハハ サム ミョンイヨ セ ミョンイジョ",
+                "japanese": "ははは、サムミョンですか？セミョンでしょう？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "삼 명이요",
+                    "pronunciation": "サム ミョンイヨ",
+                    "japanese": "（3人ですか）",
+                    "noteJa": "명（〜人）は、삼（漢数詞）ではなく、세（固有数詞）と使う"
+                  },
+                  {
+                    "text": "세 명이죠",
+                    "vocab": "vocab_429",
+                    "noteJa": "세＋명＋이죠（〜でしょう）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "세 개요.",
+            "pronunciation": "セ ゲヨ",
+            "japanese": "3個です。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "하하, 사람은 개가 아니에요! 세 명이죠?",
+                "pronunciation": "ハハ サラムン ゲガ アニエヨ セ ミョンイジョ",
+                "japanese": "ははは、人は「個」じゃないですよ！3人でしょう？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "사람은",
+                    "vocab": "vocab_033",
+                    "noteJa": "사람（人）＋은"
+                  },
+                  {
+                    "text": "개가",
+                    "pronunciation": "ケガ",
+                    "japanese": "個が",
+                    "noteJa": "개（〜個）＋가。物を数える言葉"
+                  },
+                  {
+                    "text": "아니에요",
+                    "pronunciation": "アニエヨ",
+                    "japanese": "ちがいます・〜ではありません"
+                  },
+                  {
+                    "text": "세 명이죠",
+                    "vocab": "vocab_429",
+                    "noteJa": "세＋명（〜人）＋이죠（〜でしょう）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "3人です",
+          "answers": [
+            "세 명이요.",
+            "세 명이에요.",
+            "세 명 와요.",
+            "세 명이 와요.",
+            "모두 세 명이에요."
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "speaker": "neighbor",
+            "korean": "그럼 토요일에 봐요! 초대해 줘서 고마워요.",
+            "pronunciation": "クロム トヨイレ ボァヨ チョデヘ ジュォソ ゴマウォヨ",
+            "japanese": "じゃあ、土曜日に会いましょう！招いてくれて、ありがとう。",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "그럼",
+                "vocab": "vocab_197"
+              },
+              {
+                "text": "토요일에",
+                "pronunciation": "トヨイレ",
+                "japanese": "土曜日に"
+              },
+              {
+                "text": "봐요",
+                "vocab": "vocab_196",
+                "noteJa": "보다（見る・会う）。「会いましょう」と別れるときのあいさつにも使う"
+              },
+              {
+                "text": "초대해 줘서",
+                "vocab": "vocab_426",
+                "noteJa": "초대하다＋여 주다（〜してくれる）＋어서（〜して。理由）。「招いてくれて」"
+              },
+              {
+                "text": "고마워요",
+                "vocab": "vocab_335"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第18章（event_085）。家の前で、近所のスジン（neighbor。해요体）を招く。토요일 저녁에 시간 있으면 우리 집에 놀러 오세요（grammar_036）→ 잡채를 만들어서 가져갈게요・몇 명 와요? → 세 명이요（명 は固有数詞と。삼 명 はまちがい）。まちがいの選択肢：없으면（時間がなかったら）・갔어요（過去）、삼 명・세 개／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "convenience_store_006",
+    "chapter": 18,
+    "location": "convenience_store",
+    "character": "store_clerk",
+    "turns": [
+      {
+        "task": "「土曜日、アルバイトが終わったら、うちに遊びに来てください」と言おう",
+        "lines": [
+          {
+            "speaker": "store_clerk",
+            "korean": "어서 오세요! 아, 안녕하세요!",
+            "pronunciation": "オソ オセヨ ア アンニョンハセヨ",
+            "japanese": "いらっしゃいませ！あ、こんにちは！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "어서 오세요",
+                "vocab": "vocab_010"
+              },
+              {
+                "text": "아",
+                "pronunciation": "ア",
+                "japanese": "あ"
+              },
+              {
+                "text": "안녕하세요",
+                "vocab": "vocab_001"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "토요일에 아르바이트 끝나면 우리 집에 놀러 오세요.",
+            "pronunciation": "トヨイレ アルバイトゥ ックンナミョン ウリ ジベ ノルロ オセヨ",
+            "japanese": "土曜日、アルバイトが終わったら、うちに遊びに来てください。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "와, 집들이요? 좋아요!",
+                "pronunciation": "ワ チプトゥリヨ チョアヨ",
+                "japanese": "わあ、引っ越し祝いですか？いいですね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "와",
+                    "pronunciation": "ワ",
+                    "japanese": "わあ"
+                  },
+                  {
+                    "text": "집들이요",
+                    "vocab": "vocab_424",
+                    "noteJa": "집들이＋요（聞き返す言い方）"
+                  },
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  }
+                ]
+              },
+              {
+                "speaker": "store_clerk",
+                "korean": "토요일에는 아르바이트가 일곱 시에 끝나니까 일곱 시 반에 갈게요.",
+                "pronunciation": "トヨイレヌン アルバイトゥガ イルゴプ シエ ックンナニッカ イルゴプ シ バネ ガルッケヨ",
+                "japanese": "土曜日は、アルバイトが7時に終わるから、7時半に行きますね。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "토요일에는",
+                    "pronunciation": "トヨイレヌン",
+                    "japanese": "土曜日は"
+                  },
+                  {
+                    "text": "아르바이트가",
+                    "vocab": "vocab_430",
+                    "noteJa": "아르바이트＋가"
+                  },
+                  {
+                    "text": "일곱 시에",
+                    "vocab": "vocab_198",
+                    "noteJa": "일곱（7つの）＋시（〜時）＋에"
+                  },
+                  {
+                    "text": "끝나니까",
+                    "vocab": "vocab_411",
+                    "noteJa": "끝나다＋니까（〜から。理由。このあと覚える）"
+                  },
+                  {
+                    "text": "일곱 시 반에",
+                    "vocab": "vocab_200",
+                    "noteJa": "일곱 시（7時）＋반（半）＋에"
+                  },
+                  {
+                    "text": "갈게요",
+                    "pronunciation": "カルッケヨ",
+                    "japanese": "行きますね",
+                    "noteJa": "가다＋ㄹ게요（grammar_025）。［갈께요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "토요일에 아르바이트 시작하면 우리 집에 놀러 오세요.",
+            "pronunciation": "トヨイレ アルバイトゥ シジャカミョン ウリ ジベ ノルロ オセヨ",
+            "japanese": "土曜日、アルバイトが始まったら、うちに遊びに来てください。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "하하, 아르바이트를 시작하면 일해야 해요!",
+                "pronunciation": "ハハ アルバイトゥルル シジャカミョン イレヤ ヘヨ",
+                "japanese": "ははは、アルバイトが始まったら、働かなきゃいけませんよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "아르바이트를",
+                    "vocab": "vocab_430",
+                    "noteJa": "아르바이트＋를"
+                  },
+                  {
+                    "text": "시작하면",
+                    "vocab": "vocab_410",
+                    "noteJa": "시작하다＋면（〜たら）。終わったら は 끝나면"
+                  },
+                  {
+                    "text": "일해야 해요",
+                    "pronunciation": "イレヤ ヘヨ",
+                    "japanese": "働かなければなりません",
+                    "noteJa": "일하다（働く）＋여야 해요（grammar_031）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "토요일에 아르바이트 끝나면 편의점에 놀러 오세요.",
+            "pronunciation": "トヨイレ アルバイトゥ ックンナミョン ピョニジョメ ノルロ オセヨ",
+            "japanese": "土曜日、アルバイトが終わったら、コンビニに遊びに来てください。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "하하, 편의점은 제가 일하는 곳이에요!",
+                "pronunciation": "ハハ ピョニジョムン ジェガ イラヌン ゴシエヨ",
+                "japanese": "ははは、コンビニは、私が働いている所ですよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "편의점은",
+                    "vocab": "vocab_081",
+                    "noteJa": "편의점（コンビニ）＋은"
+                  },
+                  {
+                    "text": "제가",
+                    "pronunciation": "チェガ",
+                    "japanese": "私が",
+                    "noteJa": "저（私）＋가 は 제가 になる"
+                  },
+                  {
+                    "text": "일하는",
+                    "pronunciation": "イラヌン",
+                    "japanese": "働いている〜",
+                    "noteJa": "일하다（働く）＋는（〜する〇〇。grammar_035）"
+                  },
+                  {
+                    "text": "곳이에요",
+                    "pronunciation": "コシエヨ",
+                    "japanese": "所です",
+                    "noteJa": "곳（所）＋이에요"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "土曜日、アルバイトが終わったら、うちに遊びに来てください",
+          "answers": [
+            "토요일에 아르바이트 끝나면 우리 집에 놀러 오세요.",
+            "토요일에 아르바이트가 끝나면 우리 집에 놀러 오세요.",
+            "토요일에 아르바이트 끝나면 집에 놀러 오세요.",
+            "토요일에 아르바이트가 끝나면 집에 놀러 오세요.",
+            "토요일에 아르바이트 끝나면 놀러 오세요.",
+            "토요일에 아르바이트가 끝나면 놀러 오세요.",
+            "아르바이트 끝나면 토요일에 우리 집에 놀러 오세요."
+          ]
+        }
+      },
+      {
+        "task": "「大丈夫です。飲み物は、今ここで買います」と言おう",
+        "lines": [
+          {
+            "speaker": "store_clerk",
+            "korean": "뭐 가져갈까요? 음료수 가져갈까요?",
+            "pronunciation": "ムォ ガジョガルッカヨ ウムニョス ガジョガルッカヨ",
+            "japanese": "何か持って行きましょうか？飲み物、持って行きましょうか？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "뭐",
+                "vocab": "vocab_041",
+                "noteJa": "ここでは「何か」"
+              },
+              {
+                "text": "가져갈까요",
+                "vocab": "vocab_428",
+                "noteJa": "가져가다＋ㄹ까요（〜しましょうか。grammar_017）。［가져갈까요］"
+              },
+              {
+                "text": "음료수",
+                "vocab": "vocab_431"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "괜찮아요. 음료수는 지금 여기서 살게요.",
+            "pronunciation": "ケンチャナヨ ウムニョスヌン ジグム ヨギソ サルッケヨ",
+            "japanese": "大丈夫です。飲み物は、今ここで買います。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "아, 그러세요! 그럼 천천히 보세요.",
+                "pronunciation": "ア クロセヨ クロム チョンチョニ ボセヨ",
+                "japanese": "あ、そうですか！じゃあ、ゆっくり見てくださいね。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그러세요",
+                    "pronunciation": "クロセヨ",
+                    "japanese": "そうですか・そうなさってください",
+                    "noteJa": "그러다（そうする）＋세요。相手の言うことを受けて「そうなさってください」"
+                  },
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "천천히",
+                    "vocab": "vocab_219"
+                  },
+                  {
+                    "text": "보세요",
+                    "vocab": "vocab_196",
+                    "noteJa": "보다＋세요（grammar_032）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "괜찮아요. 음료수는 지금 여기서 팔게요.",
+            "pronunciation": "ケンチャナヨ ウムニョスヌン ジグム ヨギソ パルッケヨ",
+            "japanese": "大丈夫です。飲み物は、今ここで売ります。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "하하, 여기서 파는 사람은 저예요!",
+                "pronunciation": "ハハ ヨギソ パヌン サラムン ジョエヨ",
+                "japanese": "ははは、ここで売っているのは、私ですよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "여기서",
+                    "vocab": "vocab_044",
+                    "noteJa": "여기（ここ）＋서（에서 を縮めた形）"
+                  },
+                  {
+                    "text": "파는",
+                    "pronunciation": "パヌン",
+                    "japanese": "売る〜",
+                    "noteJa": "팔다（売る）＋는（grammar_035）。ㄹ が消える。사다（買う）と反対"
+                  },
+                  {
+                    "text": "사람은",
+                    "vocab": "vocab_033",
+                    "noteJa": "사람＋은"
+                  },
+                  {
+                    "text": "저예요",
+                    "vocab": "vocab_031",
+                    "noteJa": "저（私）＋예요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "괜찮아요. 음료수는 지금 여기서 마실게요.",
+            "pronunciation": "ケンチャナヨ ウムニョスヌン ジグム ヨギソ マシルッケヨ",
+            "japanese": "大丈夫です。飲み物は、今ここで飲みます。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "하하, 지금 마셔요? 집들이 음료수죠?",
+                "pronunciation": "ハハ チグム マショヨ チプトゥリ ウムニョスジョ",
+                "japanese": "ははは、今飲むんですか？引っ越し祝いの飲み物でしょう？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "지금",
+                    "vocab": "vocab_086"
+                  },
+                  {
+                    "text": "마셔요",
+                    "vocab": "vocab_166"
+                  },
+                  {
+                    "text": "집들이",
+                    "vocab": "vocab_424"
+                  },
+                  {
+                    "text": "음료수죠",
+                    "vocab": "vocab_431",
+                    "noteJa": "음료수＋죠（〜でしょう）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "大丈夫です。飲み物は、今ここで買います",
+          "answers": [
+            "괜찮아요. 음료수는 지금 여기서 살게요.",
+            "괜찮아요. 음료수는 여기서 살게요.",
+            "괜찮아요. 지금 여기서 살게요.",
+            "음료수는 지금 여기서 살게요.",
+            "괜찮아요. 음료수는 지금 살게요."
+          ]
+        }
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第18章（event_086）。コンビニでソヨン（store_clerk。해요体）を招く。토요일에 아르바이트 끝나면 우리 집에 놀러 오세요（grammar_036）→ ソヨンの 일곱 시에 끝나니까 일곱 시 반에 갈게요（grammar_037 の聞き初め。注釈で「このあと覚える」）→ 뭐 가져갈까요? → 음료수는 지금 여기서 살게요（このあと order_007 で買う）。まちがいの選択肢：시작하면（始まったら）・편의점에（コンビニに）、팔게요（売ります）・마실게요（飲みます）／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "home_015",
+    "chapter": 18,
+    "location": "home",
+    "character": "friend",
+    "turns": [
+      {
+        "task": "箱を開けようとするハナに、「この箱は開けちゃだめ！」と言おう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "이 상자는 뭐야? 열어 봐도 돼?",
+            "pronunciation": "イ サンジャヌン ムォヤ ヨロ ボァド ドェ",
+            "japanese": "この箱は何？開けてみてもいい？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "이",
+                "vocab": "vocab_124"
+              },
+              {
+                "text": "상자는",
+                "vocab": "vocab_436",
+                "noteJa": "상자（箱）＋는"
+              },
+              {
+                "text": "뭐야",
+                "vocab": "vocab_041",
+                "noteJa": "뭐（何）＋야（〜なの？。뭐예요 のタメ口）"
+              },
+              {
+                "text": "열어 봐도 돼",
+                "vocab": "vocab_435",
+                "noteJa": "열다＋어 보다（〜してみる。grammar_022）＋아도 돼?（〜してもいい？。grammar_023 のタメ口）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "이 상자는 열면 안 돼!",
+            "pronunciation": "イ サンジャヌン ヨルミョン アン ドェ",
+            "japanese": "この箱は、開けちゃだめ！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "왜? 아, 오늘 밤 케이크구나! 알았어, 안 열게.",
+                "pronunciation": "ウェ ア オヌル バム ケイクグナ アラッソ アン ヨルッケ",
+                "japanese": "なんで？あ、今夜のケーキなんだ！分かった、開けないね。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "왜",
+                    "vocab": "vocab_320"
+                  },
+                  {
+                    "text": "아",
+                    "pronunciation": "ア",
+                    "japanese": "あ"
+                  },
+                  {
+                    "text": "오늘",
+                    "vocab": "vocab_045"
+                  },
+                  {
+                    "text": "밤",
+                    "pronunciation": "パム",
+                    "japanese": "夜"
+                  },
+                  {
+                    "text": "케이크구나",
+                    "vocab": "vocab_017",
+                    "noteJa": "케이크（ケーキ）＋구나（〜なんだ。気づいたときの言い方。タメ口）"
+                  },
+                  {
+                    "text": "알았어",
+                    "pronunciation": "アラッソ",
+                    "japanese": "分かった",
+                    "noteJa": "알다（分かる）の過去の形のタメ口"
+                  },
+                  {
+                    "text": "안 열게",
+                    "vocab": "vocab_435",
+                    "noteJa": "안（〜しない）＋열다＋ㄹ게（〜するね。ㄹ で終わる語幹なので、そのまま 게）。［안 열께］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "이 상자는 열어도 돼!",
+            "pronunciation": "イ サンジャヌン ヨロド ドェ",
+            "japanese": "この箱は、開けてもいいよ！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 정말? 그럼 지금 열게!",
+                "pronunciation": "ハハ チョンマル クロム ジグム ヨルッケ",
+                "japanese": "ははは、本当？じゃあ今、開けるね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "정말",
+                    "vocab": "vocab_243"
+                  },
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "지금",
+                    "vocab": "vocab_086"
+                  },
+                  {
+                    "text": "열게",
+                    "vocab": "vocab_435",
+                    "noteJa": "열다＋ㄹ게（〜するね）。열어도 돼 は「開けてもいい」。止めるときは 열면 안 돼"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "이 상자는 먹으면 안 돼!",
+            "pronunciation": "イ サンジャヌン モグミョン アン ドェ",
+            "japanese": "この箱は、食べちゃだめ！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 상자는 안 먹어!",
+                "pronunciation": "ハハ サンジャヌン アン モゴ",
+                "japanese": "ははは、箱は食べないよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "상자는",
+                    "vocab": "vocab_436",
+                    "noteJa": "상자＋는"
+                  },
+                  {
+                    "text": "안 먹어",
+                    "vocab": "vocab_165",
+                    "noteJa": "안（〜しない）＋먹어（食べる。タメ口）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "この箱は、開けちゃだめ！",
+          "answers": [
+            "이 상자는 열면 안 돼!",
+            "이 상자 열면 안 돼!",
+            "이건 열면 안 돼!",
+            "그 상자는 열면 안 돼!",
+            "열면 안 돼!"
+          ]
+        }
+      },
+      {
+        "task": "「ほこりが多いから、ちょっと窓を開けよう」と言おう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "와, 방에 먼지가 좀 많네.",
+            "pronunciation": "ワ パンエ モンジガ ジョム マンネ",
+            "japanese": "わあ、部屋に、ほこりがちょっと多いね。",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "와",
+                "pronunciation": "ワ",
+                "japanese": "わあ"
+              },
+              {
+                "text": "방에",
+                "pronunciation": "パンエ",
+                "japanese": "部屋に",
+                "noteJa": "방（部屋）＋에"
+              },
+              {
+                "text": "먼지가",
+                "vocab": "vocab_437",
+                "noteJa": "먼지（ほこり）＋가"
+              },
+              {
+                "text": "좀",
+                "pronunciation": "チョム",
+                "japanese": "ちょっと",
+                "noteJa": "조금（少し）を縮めた形"
+              },
+              {
+                "text": "많네",
+                "vocab": "vocab_289",
+                "noteJa": "많다＋네（grammar_033 のタメ口）。［만네］"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "먼지가 많으니까 창문 좀 열자.",
+            "pronunciation": "モンジガ マヌニッカ チャンムン ジョム ヨルジャ",
+            "japanese": "ほこりが多いから、ちょっと窓を開けよう。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "좋아! 그럼 나는 이불을 정리할게.",
+                "pronunciation": "チョア クロム ナヌン イブルル ジョンニハルッケ",
+                "japanese": "いいね！じゃあ、私は布団を片づけるね。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋아",
+                    "vocab": "vocab_113",
+                    "noteJa": "좋아요 のタメ口"
+                  },
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "나는",
+                    "vocab": "vocab_129",
+                    "noteJa": "나（私。タメ口）＋는"
+                  },
+                  {
+                    "text": "이불을",
+                    "vocab": "vocab_432",
+                    "noteJa": "이불（布団）＋을"
+                  },
+                  {
+                    "text": "정리할게",
+                    "vocab": "vocab_406",
+                    "noteJa": "정리하다＋ㄹ게（〜するね）。［정니할께］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "먼지가 많으니까 창문 좀 닫자.",
+            "pronunciation": "モンジガ マヌニッカ チャンムン ジョム ダッチャ",
+            "japanese": "ほこりが多いから、ちょっと窓を閉めよう。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 닫으면 먼지가 안 나가!",
+                "pronunciation": "ハハ タドゥミョン モンジガ アン ナガ",
+                "japanese": "ははは、閉めたら、ほこりが出て行かないよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "닫으면",
+                    "pronunciation": "タドゥミョン",
+                    "japanese": "閉めたら",
+                    "noteJa": "닫다（閉める）＋으면。열다（開ける）と反対"
+                  },
+                  {
+                    "text": "먼지가",
+                    "vocab": "vocab_437",
+                    "noteJa": "먼지＋가"
+                  },
+                  {
+                    "text": "안 나가",
+                    "pronunciation": "アン ナガ",
+                    "japanese": "出て行かない",
+                    "noteJa": "안（〜しない）＋나가다（出て行く）のタメ口"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "먼지가 없으니까 창문 좀 열자.",
+            "pronunciation": "モンジガ オプスニッカ チャンムン ジョム ヨルジャ",
+            "japanese": "ほこりがないから、ちょっと窓を開けよう。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 없어? 여기 많잖아!",
+                "pronunciation": "ハハ オプソ ヨギ マンチャナ",
+                "japanese": "ははは、ないの？ここ、たくさんあるじゃない！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "없어",
+                    "vocab": "vocab_088",
+                    "noteJa": "없어요 のタメ口"
+                  },
+                  {
+                    "text": "여기",
+                    "vocab": "vocab_044"
+                  },
+                  {
+                    "text": "많잖아",
+                    "vocab": "vocab_289",
+                    "noteJa": "많다＋잖아（〜じゃない）。［만차나］"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "ほこりが多いから、ちょっと窓を開けよう",
+          "answers": [
+            "먼지가 많으니까 창문 좀 열자.",
+            "먼지가 많으니까 창문 열자.",
+            "먼지가 많으니까 창문을 열자.",
+            "먼지 많으니까 창문 좀 열자.",
+            "많으니까 창문 좀 열자."
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "저녁에 다 오니까 빨리 청소하자!",
+            "pronunciation": "チョニョゲ ダ オニッカ ッパルリ チョンソハジャ",
+            "japanese": "夕方にみんな来るから、早く掃除しよう！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "저녁에",
+                "vocab": "vocab_332",
+                "noteJa": "저녁（夕方）＋에"
+              },
+              {
+                "text": "다",
+                "pronunciation": "タ",
+                "japanese": "みんな・全部"
+              },
+              {
+                "text": "오니까",
+                "vocab": "vocab_340",
+                "noteJa": "오다（来る）＋니까（〜から。grammar_037）"
+              },
+              {
+                "text": "빨리",
+                "pronunciation": "ッパルリ",
+                "japanese": "早く"
+              },
+              {
+                "text": "청소하자",
+                "vocab": "vocab_433",
+                "noteJa": "청소하다＋자（〜しよう。タメ口の誘い）"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第18章（event_087）。土曜の昼、ハナ（friend。タメ口）と部屋を整える。이 상자는 열면 안 돼!（-(으)면 안 돼。中身は今夜のケーキ）→ 먼지가 많으니까 창문 좀 열자（grammar_037）→ 저녁에 다 오니까 빨리 청소하자! まちがいの選択肢：열어도 돼（開けてもいい）・먹으면 안 돼（食べちゃだめ）、닫자（閉めよう）・없으니까（ないから）。-아서/어서 とのちがい（많아서 열자 ×）は、会話の中で自然に直す言い方がむずかしいので、選択肢にせず、grammar_037 の比べる図と例にまかせた／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "home_016",
+    "chapter": 18,
+    "location": "home",
+    "character": "neighbor",
+    "turns": [
+      {
+        "task": "玄関で、「寒いから、早く入ってください」と言おう",
+        "lines": [
+          {
+            "speaker": "neighbor",
+            "korean": "안녕하세요! 밖이 정말 추워요.",
+            "pronunciation": "アンニョンハセヨ パッキ ジョンマル チュウォヨ",
+            "japanese": "こんばんは！外、本当に寒いです。",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "안녕하세요",
+                "vocab": "vocab_001",
+                "noteJa": "朝・昼・夜、いつでも使うあいさつ"
+              },
+              {
+                "text": "밖이",
+                "vocab": "vocab_159",
+                "noteJa": "밖（外）＋이。［바끼］"
+              },
+              {
+                "text": "정말",
+                "vocab": "vocab_243"
+              },
+              {
+                "text": "추워요",
+                "vocab": "vocab_401"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "추우니까 빨리 들어오세요.",
+            "pronunciation": "チュウニッカ ッパルリ ドゥロオセヨ",
+            "japanese": "寒いから、早く入ってください。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "고마워요! 신발은 여기서 벗을게요.",
+                "pronunciation": "コマウォヨ シンバルン ヨギソ ボスルッケヨ",
+                "japanese": "ありがとう！靴は、ここで脱ぎますね。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "고마워요",
+                    "vocab": "vocab_335"
+                  },
+                  {
+                    "text": "신발은",
+                    "vocab": "vocab_441",
+                    "noteJa": "신발（靴）＋은"
+                  },
+                  {
+                    "text": "여기서",
+                    "vocab": "vocab_044",
+                    "noteJa": "여기（ここ）＋서（에서 を縮めた形）"
+                  },
+                  {
+                    "text": "벗을게요",
+                    "pronunciation": "ポスルッケヨ",
+                    "japanese": "脱ぎますね",
+                    "noteJa": "벗다（脱ぐ）＋을게요（grammar_025）。［버슬께요］"
+                  }
+                ]
+              },
+              {
+                "speaker": "neighbor",
+                "korean": "와, 방이 정말 예뻐요!",
+                "pronunciation": "ワ パンイ ジョンマル イェッポヨ",
+                "japanese": "わあ、部屋が本当にすてきですね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "와",
+                    "pronunciation": "ワ",
+                    "japanese": "わあ"
+                  },
+                  {
+                    "text": "방이",
+                    "pronunciation": "パンイ",
+                    "japanese": "部屋が",
+                    "noteJa": "방（部屋）＋이"
+                  },
+                  {
+                    "text": "정말",
+                    "vocab": "vocab_243"
+                  },
+                  {
+                    "text": "예뻐요",
+                    "vocab": "vocab_269"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "추우니까 빨리 나가세요.",
+            "pronunciation": "チュウニッカ ッパルリ ナガセヨ",
+            "japanese": "寒いから、早く出て行ってください。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "하하, 나가요? 저 지금 왔어요!",
+                "pronunciation": "ハハ ナガヨ チョ ジグム ワッソヨ",
+                "japanese": "ははは、出て行くんですか？私、今来たところですよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "나가요",
+                    "pronunciation": "ナガヨ",
+                    "japanese": "出て行きます",
+                    "noteJa": "나가다（出て行く）。들어오다（入って来る）と反対"
+                  },
+                  {
+                    "text": "저",
+                    "vocab": "vocab_031"
+                  },
+                  {
+                    "text": "지금",
+                    "vocab": "vocab_086"
+                  },
+                  {
+                    "text": "왔어요",
+                    "vocab": "vocab_340",
+                    "noteJa": "오다（来る）の過去の形"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "더우니까 빨리 들어오세요.",
+            "pronunciation": "トウニッカ ッパルリ ドゥロオセヨ",
+            "japanese": "暑いから、早く入ってください。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "하하, 더워요? 밖은 정말 추워요!",
+                "pronunciation": "ハハ トウォヨ パックン ジョンマル チュウォヨ",
+                "japanese": "ははは、暑いですか？外は本当に寒いですよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "더워요",
+                    "pronunciation": "トウォヨ",
+                    "japanese": "暑いです",
+                    "noteJa": "덥다（暑い）。추워요（寒いです）と反対"
+                  },
+                  {
+                    "text": "밖은",
+                    "vocab": "vocab_159",
+                    "noteJa": "밖（外）＋은。［바끈］"
+                  },
+                  {
+                    "text": "정말",
+                    "vocab": "vocab_243"
+                  },
+                  {
+                    "text": "추워요",
+                    "vocab": "vocab_401"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "寒いから、早く入ってください",
+          "answers": [
+            "추우니까 빨리 들어오세요.",
+            "추우니까 어서 들어오세요.",
+            "추우니까 들어오세요.",
+            "밖이 추우니까 빨리 들어오세요.",
+            "추우니까 빨리 들어와요."
+          ]
+        }
+      },
+      {
+        "task": "贈り物を受け取って、「わあ、トイレットペーパーですね！ありがとうございます」と言おう",
+        "lines": [
+          {
+            "speaker": "neighbor",
+            "korean": "여기 잡채예요. 아직 뜨거우니까 조심하세요.",
+            "pronunciation": "ヨギ ジャプチェエヨ アジク トゥゴウニッカ ジョシマセヨ",
+            "japanese": "はい、チャプチェです。まだ熱いから、気をつけてくださいね。",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "여기",
+                "vocab": "vocab_044",
+                "noteJa": "物を渡すときの「はい・どうぞ」"
+              },
+              {
+                "text": "잡채예요",
+                "vocab": "vocab_427",
+                "noteJa": "잡채＋예요"
+              },
+              {
+                "text": "아직",
+                "vocab": "vocab_325"
+              },
+              {
+                "text": "뜨거우니까",
+                "vocab": "vocab_288",
+                "noteJa": "뜨겁다＋으니까（〜から）。ㅂ が 우 に変わる"
+              },
+              {
+                "text": "조심하세요",
+                "vocab": "vocab_442",
+                "noteJa": "조심하다＋세요（grammar_032）"
+              }
+            ]
+          },
+          {
+            "speaker": "neighbor",
+            "korean": "그리고 이건 집들이 선물이에요.",
+            "pronunciation": "クリゴ イゴン ジプトゥリ ソンムリエヨ",
+            "japanese": "それから、これは引っ越し祝いのプレゼントです。",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "그리고",
+                "pronunciation": "クリゴ",
+                "japanese": "それから・そして"
+              },
+              {
+                "text": "이건",
+                "vocab": "vocab_019",
+                "noteJa": "이거（これ）＋는 を縮めた形"
+              },
+              {
+                "text": "집들이",
+                "vocab": "vocab_424"
+              },
+              {
+                "text": "선물이에요",
+                "vocab": "vocab_250",
+                "noteJa": "선물（プレゼント）＋이에요"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "와, 휴지네요! 감사합니다.",
+            "pronunciation": "ワ ヒュジネヨ カムサハムニダ",
+            "japanese": "わあ、トイレットペーパーですね！ありがとうございます。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "집들이에는 휴지를 많이 선물해요. 서연 씨하고 같이 샀어요!",
+                "pronunciation": "チプトゥリエヌン ヒュジルル マニ ソンムレヨ ソヨン ッシハゴ ガチ サッソヨ",
+                "japanese": "引っ越し祝いには、トイレットペーパーをよく贈るんですよ。ソヨンさんと一緒に買いました！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "집들이에는",
+                    "vocab": "vocab_424",
+                    "noteJa": "집들이＋에는（〜には）"
+                  },
+                  {
+                    "text": "휴지를",
+                    "vocab": "vocab_438",
+                    "noteJa": "휴지＋를"
+                  },
+                  {
+                    "text": "많이",
+                    "vocab": "vocab_179",
+                    "noteJa": "ここでは「よく」"
+                  },
+                  {
+                    "text": "선물해요",
+                    "vocab": "vocab_250",
+                    "noteJa": "선물（プレゼント）＋해요（〜します）。「贈ります」"
+                  },
+                  {
+                    "text": "서연 씨하고",
+                    "pronunciation": "ソヨン ッシハゴ",
+                    "japanese": "ソヨンさんと",
+                    "noteJa": "서연（ソヨン）＋씨（〜さん）＋하고（〜と）"
+                  },
+                  {
+                    "text": "같이",
+                    "vocab": "vocab_112"
+                  },
+                  {
+                    "text": "샀어요",
+                    "vocab": "vocab_263",
+                    "noteJa": "사다（買う）の過去の形"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "와, 세제네요! 감사합니다.",
+            "pronunciation": "ワ セジェネヨ カムサハムニダ",
+            "japanese": "わあ、洗剤ですね！ありがとうございます。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "하하, 세제가 아니에요. 휴지예요!",
+                "pronunciation": "ハハ セジェガ アニエヨ ヒュジエヨ",
+                "japanese": "ははは、洗剤じゃありませんよ。トイレットペーパーです！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "세제가",
+                    "vocab": "vocab_439",
+                    "noteJa": "세제（洗剤）＋가"
+                  },
+                  {
+                    "text": "아니에요",
+                    "pronunciation": "アニエヨ",
+                    "japanese": "〜ではありません"
+                  },
+                  {
+                    "text": "휴지예요",
+                    "vocab": "vocab_438",
+                    "noteJa": "휴지＋예요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "와, 휴지네요! 잘 먹겠습니다.",
+            "pronunciation": "ワ ヒュジネヨ チャル モッケッスムニダ",
+            "japanese": "わあ、トイレットペーパーですね！いただきます。",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "하하, 휴지는 먹으면 안 돼요!",
+                "pronunciation": "ハハ ヒュジヌン モグミョン アン ドェヨ",
+                "japanese": "ははは、トイレットペーパーは、食べちゃだめですよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "휴지는",
+                    "vocab": "vocab_438",
+                    "noteJa": "휴지＋는"
+                  },
+                  {
+                    "text": "먹으면 안 돼요",
+                    "vocab": "vocab_165",
+                    "noteJa": "먹다＋으면 안 돼요（〜してはいけません。grammar_036）。잘 먹겠습니다（いただきます）は食べ物をもらったときに言う"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "わあ、トイレットペーパーですね！ありがとうございます",
+          "answers": [
+            "와, 휴지네요! 감사합니다.",
+            "휴지네요! 감사합니다.",
+            "와, 휴지네요! 고맙습니다.",
+            "와, 휴지네요! 고마워요.",
+            "와, 휴지네요. 감사합니다."
+          ]
+        }
+      },
+      {
+        "task": "チャプチェを食べて、「本当においしいですね！」と言おう",
+        "lines": [
+          {
+            "speaker": "neighbor",
+            "korean": "잡채 맛이 어때요?",
+            "pronunciation": "チャプチェ マシ オッテヨ",
+            "japanese": "チャプチェの味は、どうですか？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "잡채",
+                "vocab": "vocab_427"
+              },
+              {
+                "text": "맛이",
+                "pronunciation": "マシ",
+                "japanese": "味が",
+                "noteJa": "맛（味）＋이。［마시］"
+              },
+              {
+                "text": "어때요",
+                "vocab": "vocab_204"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "정말 맛있네요!",
+            "pronunciation": "チョンマル マシンネヨ",
+            "japanese": "本当においしいですね！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "다행이에요! 많이 드세요.",
+                "pronunciation": "タヘンイエヨ マニ ドゥセヨ",
+                "japanese": "よかった！たくさん食べてくださいね。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "다행이에요",
+                    "vocab": "vocab_423"
+                  },
+                  {
+                    "text": "많이",
+                    "vocab": "vocab_179"
+                  },
+                  {
+                    "text": "드세요",
+                    "vocab": "vocab_233"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "정말 맛없네요!",
+            "pronunciation": "チョンマル マドムネヨ",
+            "japanese": "本当にまずいですね！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "하하, 정말요? 슬퍼요!",
+                "pronunciation": "ハハ チョンマルリョ スルポヨ",
+                "japanese": "ははは、本当ですか？悲しいです！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "정말요",
+                    "vocab": "vocab_243",
+                    "noteJa": "정말＋요。［정말료］"
+                  },
+                  {
+                    "text": "슬퍼요",
+                    "vocab": "vocab_422",
+                    "noteJa": "맛없네요 は「まずいですね」。「おいしいですね」は 맛있네요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "정말 맵네요!",
+            "pronunciation": "チョンマル メムネヨ",
+            "japanese": "本当に辛いですね！",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "하하, 잡채는 안 매워요!",
+                "pronunciation": "ハハ チャプチェヌン アン メウォヨ",
+                "japanese": "ははは、チャプチェは辛くありませんよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "잡채는",
+                    "vocab": "vocab_427",
+                    "noteJa": "잡채＋는"
+                  },
+                  {
+                    "text": "안 매워요",
+                    "vocab": "vocab_178",
+                    "noteJa": "안（〜ない）＋매워요（辛いです）。チャプチェは、しょうゆ味で甘め"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "本当においしいですね！",
+          "answers": [
+            "정말 맛있네요!",
+            "정말 맛있어요!",
+            "맛있네요!",
+            "와, 정말 맛있네요!",
+            "진짜 맛있네요!"
+          ]
+        }
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第18章（event_088）。夕方の집들이、スジン（neighbor。해요体）を玄関で迎える。추우니까 빨리 들어오세요（grammar_037）→ 신발은 여기서 벗을게요 → 잡채・뜨거우니까 조심하세요・집들이 선물 → 와, 휴지네요! 감사합니다（スジンとソヨンが一緒に買った。furniture_050 とつながる）→ 잡채 맛이 어때요? → 정말 맛있네요!。まちがいの選択肢：나가세요（出て行って）・더우니까（暑いから）、세제네요（洗剤）・잘 먹겠습니다（いただきます）、맛없네요・맵네요／確認：ChatGPT（2026-12-28）"
+  }
+]

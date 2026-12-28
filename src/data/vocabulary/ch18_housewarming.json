@@ -1,0 +1,406 @@
+[
+  {
+    "id": "vocab_424",
+    "korean": "집들이",
+    "pronunciation": "チプトゥリ",
+    "japanese": "引っ越し祝い（チプトゥリ）",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "토요일에 집들이를 해요.",
+    "examplePronunciation": "トヨイレ ジプトゥリルル ヘヨ",
+    "exampleJapanese": "土曜日に、引っ越し祝いをします。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第18章。집（家）＋들이（入れること）。新しい家に移ったあと、友だちやお世話になった人を家に招いて、料理をふるまう集まり。招かれた人は、トイレットペーパーや洗剤を持って行くことが多い（コラム）。読みは［집뜨리］。집들이 선물（引っ越し祝いの贈り物）／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_425",
+    "korean": "이사해요",
+    "pronunciation": "イサヘヨ",
+    "japanese": "引っ越します",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "서울로 이사했어요.",
+    "examplePronunciation": "ソウルロ イサヘッソヨ",
+    "exampleJapanese": "ソウルに引っ越しました。",
+    "base": {
+      "korean": "이사하다",
+      "pronunciation": "イサハダ",
+      "japanese": "引っ越す"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "이사해요",
+        "pronunciation": "イサヘヨ",
+        "parts": [
+          "이사하",
+          "여요"
+        ],
+        "wrong": [
+          "이사하요"
+        ],
+        "noteJa": "하다 で終わる言葉は、하다 が 해요 になる（つまずきリスト V01）"
+      },
+      {
+        "kind": "past",
+        "korean": "이사했어요",
+        "pronunciation": "イサヘッソヨ",
+        "parts": [
+          "이사하",
+          "였어요"
+        ],
+        "wrong": [
+          "이사하았어요"
+        ],
+        "noteJa": "過去の形。하다 は 했어요"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第18章。漢字語で「移徙」＋하다。家を移ること。이사（引っ越し）だけでも使う：이사하고 집들이 했어요?（引っ越して、引っ越し祝いはしましたか）／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_426",
+    "korean": "초대해요",
+    "pronunciation": "チョデヘヨ",
+    "japanese": "招待します・招きます",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "친구를 집에 초대해요.",
+    "examplePronunciation": "チングルル ジベ チョデヘヨ",
+    "exampleJapanese": "友だちを家に招きます。",
+    "base": {
+      "korean": "초대하다",
+      "pronunciation": "チョデハダ",
+      "japanese": "招待する・招く"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "초대해요",
+        "pronunciation": "チョデヘヨ",
+        "parts": [
+          "초대하",
+          "여요"
+        ],
+        "wrong": [
+          "초대하요"
+        ],
+        "noteJa": "하다 で終わる言葉は、하다 が 해요 になる（つまずきリスト V01）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第18章。漢字語で「招待」＋하다。〇〇을/를 집에 초대해요（〇〇を家に招きます）。초대해 줘서 고마워요（招いてくれて、ありがとう）／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_427",
+    "korean": "잡채",
+    "pronunciation": "チャプチェ",
+    "japanese": "チャプチェ（春雨の炒め物）",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "잡채가 정말 맛있어요.",
+    "examplePronunciation": "チャプチェガ ジョンマル マシッソヨ",
+    "exampleJapanese": "チャプチェが、本当においしいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第18章。韓国の春雨（당면）を、野菜や牛肉などと炒めて、しょうゆと ごま油で味を付けた料理。お祝いの日や、人を招いたときによく作る／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_428",
+    "korean": "가져가요",
+    "pronunciation": "カジョガヨ",
+    "japanese": "持って行きます",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "제가 음식을 가져갈게요.",
+    "examplePronunciation": "チェガ ウムシグル ガジョガルッケヨ",
+    "exampleJapanese": "私が、料理を持って行きますね。",
+    "base": {
+      "korean": "가져가다",
+      "pronunciation": "カジョガダ",
+      "japanese": "持って行く"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "가져가요",
+        "pronunciation": "カジョガヨ",
+        "parts": [
+          "가져가",
+          "아요"
+        ],
+        "wrong": [
+          "가져가아요"
+        ],
+        "noteJa": "最後の母音が ㅏ なので 아요。ㅏ＋아요 は 아 が1つになる"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第18章。가지다（持つ）＋어＋가다（行く）で「持って行く」。反対の「持って来る」は 가져와요。제가 잡채를 가져갈게요（私がチャプチェを持って行きますね。grammar_025）／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_429",
+    "korean": "명",
+    "pronunciation": "ミョン",
+    "japanese": "〜人（人を数える）",
+    "partOfSpeech": "noun",
+    "genre": "number_money",
+    "level": 1,
+    "example": "친구 세 명이 와요.",
+    "examplePronunciation": "チング セ ミョンイ ワヨ",
+    "exampleJapanese": "友だちが3人来ます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第18章。人を数える言葉。한・두・세・네（固有数詞。第3章の 한 잔・두 잔 と同じ）と使う：한 명・두 명・세 명・네 명。몇 명이에요?（何人ですか。몇 명 は［면명］）。お店の人は、ていねいに 몇 분이세요?（何名様ですか）と聞く／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_430",
+    "korean": "아르바이트",
+    "pronunciation": "アルバイトゥ",
+    "japanese": "アルバイト",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "편의점에서 아르바이트를 해요.",
+    "examplePronunciation": "ピョニジョメソ アルバイトゥルル ヘヨ",
+    "exampleJapanese": "コンビニで、アルバイトをしています。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第18章。ドイツ語の Arbeit から（日本語の「アルバイト」と同じ）。話し言葉では、縮めて 알바 とも言う。아르바이트가 끝나요（アルバイトが終わります）／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_431",
+    "korean": "음료수",
+    "pronunciation": "ウムニョス",
+    "japanese": "飲み物",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "음료수는 제가 살게요.",
+    "examplePronunciation": "ウムニョスヌン ジェガ サルッケヨ",
+    "exampleJapanese": "飲み物は、私が買いますね。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第18章。漢字語で「飲料水」。水だけでなく、ジュース・コーラ・お茶など、飲み物のこと。ㄹ が ㄴ の音に変わり、読みは［음뇨수］／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_432",
+    "korean": "이불",
+    "pronunciation": "イブル",
+    "japanese": "布団（掛け布団）",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "이불을 정리해요.",
+    "examplePronunciation": "イブルル ジョンニヘヨ",
+    "exampleJapanese": "布団を片づけます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第18章。寝るときに掛ける布団。ベッドの上でも、床に敷いて寝るときにも使う（敷き布団は 요）。이불을 개요（布団をたたみます）／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_433",
+    "korean": "청소해요",
+    "pronunciation": "チョンソヘヨ",
+    "japanese": "掃除します",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "방을 청소해요.",
+    "examplePronunciation": "パンウル チョンソヘヨ",
+    "exampleJapanese": "部屋を掃除します。",
+    "base": {
+      "korean": "청소하다",
+      "pronunciation": "チョンソハダ",
+      "japanese": "掃除する"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "청소해요",
+        "pronunciation": "チョンソヘヨ",
+        "parts": [
+          "청소하",
+          "여요"
+        ],
+        "wrong": [
+          "청소하요"
+        ],
+        "noteJa": "하다 で終わる言葉は、하다 が 해요 になる（つまずきリスト V01）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第18章。漢字語で「清掃」＋하다。ほこりやごみを取って、きれいにすること。정리해요（片づけます。第17章）は、物を元の場所に戻して整えること／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_434",
+    "korean": "창문",
+    "pronunciation": "チャンムン",
+    "japanese": "窓",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "창문을 열어요.",
+    "examplePronunciation": "チャンムヌル ヨロヨ",
+    "exampleJapanese": "窓を開けます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第18章。漢字語で「窓門」。部屋の窓のこと。창문 좀 열어 주세요（ちょっと窓を開けてください）／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_435",
+    "korean": "열어요",
+    "pronunciation": "ヨロヨ",
+    "japanese": "開けます",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "창문을 열어 주세요.",
+    "examplePronunciation": "チャンムヌル ヨロ ジュセヨ",
+    "exampleJapanese": "窓を開けてください。",
+    "base": {
+      "korean": "열다",
+      "pronunciation": "ヨルダ",
+      "japanese": "開ける"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "열어요",
+        "pronunciation": "ヨロヨ",
+        "parts": [
+          "열",
+          "어요"
+        ],
+        "wrong": [
+          "열아요"
+        ],
+        "noteJa": "最後の母音が ㅓ なので 어요"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第18章。「開ける」。語幹が ㄹ で終わる動詞（만들다・놀다 と同じ）：열면（開けたら。grammar_036）・여니까（開けるから。ㄹ が消える。grammar_037）・열게요（開けますね）。反対の「閉めます」は 닫아요／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_436",
+    "korean": "상자",
+    "pronunciation": "サンジャ",
+    "japanese": "箱",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "상자 안에 선물이 있어요.",
+    "examplePronunciation": "サンジャ アネ ソンムリ イッソヨ",
+    "exampleJapanese": "箱の中に、プレゼントがあります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第18章。漢字語で「箱子」。段ボール箱も、小さな箱も 상자。이 상자는 열면 안 돼요（この箱は開けてはいけません）／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_437",
+    "korean": "먼지",
+    "pronunciation": "モンジ",
+    "japanese": "ほこり",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "먼지가 많아요.",
+    "examplePronunciation": "モンジガ マナヨ",
+    "exampleJapanese": "ほこりが多いです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第18章。部屋にたまる「ほこり」。春に中国大陸から飛んでくる細かいちりは 미세먼지（PM2.5 など）と言い、天気予報でもよく聞く／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_438",
+    "korean": "휴지",
+    "pronunciation": "ヒュジ",
+    "japanese": "トイレットペーパー・ティッシュ",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "휴지가 없어요.",
+    "examplePronunciation": "ヒュジガ オプソヨ",
+    "exampleJapanese": "トイレットペーパーがありません。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第18章（家具の名前にも使う）。漢字語で「休紙」。トイレットペーパーも、ティッシュも 휴지 と言う（ティッシュは 티슈 とも）。引っ越し祝いの定番の贈り物（コラム）／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_439",
+    "korean": "세제",
+    "pronunciation": "セジェ",
+    "japanese": "洗剤",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "세제를 사요.",
+    "examplePronunciation": "セジェルル サヨ",
+    "exampleJapanese": "洗剤を買います。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第18章。漢字語で「洗剤」。洗濯の洗剤も、台所の洗剤も 세제。トイレットペーパーと並ぶ、引っ越し祝いの定番の贈り物（コラム）／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_440",
+    "korean": "들어오세요",
+    "pronunciation": "トゥロオセヨ",
+    "japanese": "お入りください",
+    "partOfSpeech": "expression",
+    "genre": "greeting",
+    "level": 1,
+    "example": "어서 들어오세요.",
+    "examplePronunciation": "オソ ドゥロオセヨ",
+    "exampleJapanese": "さあ、お入りください。",
+    "base": {
+      "korean": "들어오다",
+      "pronunciation": "トゥロオダ",
+      "japanese": "入って来る"
+    },
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第18章。들다（入る）＋어＋오다（来る）の 들어오다（入って来る）に、세요（〜してください。尊敬の形。grammar_032）を付けて、「お入りください」とていねいに促す形。家に来たお客に、玄関で言う。어서 오세요（いらっしゃいませ）の 어서（さあ・早く）と組で、어서 들어오세요 とも言う。タメ口は 들어와／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_441",
+    "korean": "신발",
+    "pronunciation": "シンバル",
+    "japanese": "靴",
+    "partOfSpeech": "noun",
+    "genre": "shopping",
+    "level": 1,
+    "example": "신발이 정말 예뻐요.",
+    "examplePronunciation": "シンバリ ジョンマル イェッポヨ",
+    "exampleJapanese": "靴が、本当にすてきです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第18章。靴（スニーカーやサンダルも）。韓国の家では、日本と同じく、玄関で靴を脱いで上がる（신발을 벗어요。벗다＝脱ぐ）／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "vocab_442",
+    "korean": "조심해요",
+    "pronunciation": "チョシメヨ",
+    "japanese": "気をつけます",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "뜨거워요. 조심하세요!",
+    "examplePronunciation": "ットゥゴウォヨ チョシマセヨ",
+    "exampleJapanese": "熱いです。気をつけてください！",
+    "base": {
+      "korean": "조심하다",
+      "pronunciation": "チョシマダ",
+      "japanese": "気をつける"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "조심해요",
+        "pronunciation": "チョシメヨ",
+        "parts": [
+          "조심하",
+          "여요"
+        ],
+        "wrong": [
+          "조심하요"
+        ],
+        "noteJa": "하다 で終わる言葉は、하다 が 해요 になる（つまずきリスト V01）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第18章。漢字語で「操心」＋하다。ㅎ がほとんど聞こえず、読みは［조시매요］。相手に「気をつけて」と言うときは 조심하세요（grammar_032）。タメ口は 조심해／確認：ChatGPT（2026-12-28）"
+  }
+]

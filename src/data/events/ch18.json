@@ -1,0 +1,257 @@
+[
+  {
+    "id": "event_084",
+    "chapter": 18,
+    "location": "home",
+    "requires": [
+      "event_083"
+    ],
+    "objectiveJa": "先生と、「〜たら」の言い方を勉強しよう",
+    "actionJa": "授業を受ける",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "第18章のはじまりです。韓国に来て、もうすぐ5か月になります。"
+      },
+      {
+        "type": "story",
+        "id": "story_062"
+      },
+      {
+        "type": "message",
+        "textJa": "「〜たら」の言い方と、引っ越し祝いの言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_424",
+          "vocab_425",
+          "vocab_426"
+        ],
+        "grammar": [
+          "grammar_036"
+        ]
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "ハナが来てくれることになりました。次は、近所のスジンさんを招きましょう。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-28）。第18章のはじめ。2月25日（木）、ソウルの家（home）。先生とビデオ通話の授業（おはなし。이사하고 집들이 했어요? → 遅れた집들이をすすめられる → grammar_036 の導入）→ ハナにメッセージで招く（おはなしの中）→ 집들이・이사해요・초대해요 と grammar_036 → 聞き取り"
+  },
+  {
+    "id": "event_085",
+    "chapter": 18,
+    "location": "home",
+    "requires": [
+      "event_084"
+    ],
+    "objectiveJa": "近所のスジンさんを、引っ越し祝いに招こう",
+    "actionJa": "スジンさんと話す",
+    "steps": [
+      {
+        "type": "background",
+        "id": "entrance"
+      },
+      {
+        "type": "message",
+        "textJa": "スジンさんの家の前に来ました。人を招くときの言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_427",
+          "vocab_428",
+          "vocab_429"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "home_014"
+      },
+      {
+        "type": "background",
+        "id": "home"
+      },
+      {
+        "type": "message",
+        "textJa": "引っ越し祝いの案内を、メッセージで送りました。読んでみましょう。"
+      },
+      {
+        "type": "reading",
+        "id": "reading_016"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "コンビニのソヨンさんも、招きに行きましょう。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-28）。第18章。家の前（home）で、近所のスジン（neighbor）を招く：잡채・가져가요・명 → 会話（home_014。토요일 저녁에 시간 있으면 우리 집에 놀러 오세요 → 잡채를 가져갈게요・몇 명 와요? → 세 명이요）→ 読み物（引っ越し祝いの案内のメッセージ）→ 聞き取り／直し（2026-12-28。区切り3 の計画の Q1 で開発者が承認。Claude Code が直した）：はじめの案内が「スジンさんの家の前に来ました」なのに背景が部屋のままで、スジンが部屋の中で話しているように見えたため、はじめに玄関の背景（entrance）、会話 home_014 のあとに部屋の背景（home）を足した（第10章の event_040 と同じ形）"
+  },
+  {
+    "id": "event_086",
+    "chapter": 18,
+    "location": "convenience_store",
+    "requires": [
+      "event_085"
+    ],
+    "objectiveJa": "ソヨンさんを招いて、飲み物を買おう",
+    "actionJa": "ソヨンさんと話す",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "コンビニに来ました。アルバイトと飲み物の言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_430",
+          "vocab_431"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "convenience_store_006"
+      },
+      {
+        "type": "message",
+        "textJa": "引っ越し祝いの飲み物を買いましょう。"
+      },
+      {
+        "type": "order",
+        "id": "order_007"
+      },
+      {
+        "type": "message",
+        "textJa": "ソヨンさんの「7時に終わるから」のように、理由を言う形を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [],
+        "grammar": [
+          "grammar_037"
+        ]
+      },
+      {
+        "type": "listening"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-28）。第18章。いつものコンビニ（convenience_store）で、ソヨン（store_clerk）を招く：아르바이트・음료수 → 会話（convenience_store_006。토요일에 아르바이트 끝나면 우리 집에 놀러 오세요 → 일곱 시에 끝나니까 일곱 시 반에 갈게요 → 음료수는 지금 여기서 살게요）→ 飲み物を買う（order_007。第4章の order_002 と同じ品物の棚 menu_002。新しいメニューは作らない）→ ソヨンの 끝나니까 から grammar_037 を覚える → 聞き取り"
+  },
+  {
+    "id": "event_087",
+    "chapter": 18,
+    "location": "home",
+    "requires": [
+      "event_086"
+    ],
+    "objectiveJa": "ハナと一緒に、部屋を整えよう",
+    "actionJa": "部屋を片づける",
+    "steps": [
+      {
+        "type": "story",
+        "id": "story_063"
+      },
+      {
+        "type": "message",
+        "textJa": "部屋の片づけと掃除の言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_432",
+          "vocab_433",
+          "vocab_434",
+          "vocab_435",
+          "vocab_436",
+          "vocab_437"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "home_015"
+      },
+      {
+        "type": "listening"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-28）。第18章。2月27日（土）の昼、ソウルの家（home）。寝坊した主人公のところに、ハナが早く来る（おはなし）→ 片づけの言葉 → ハナと会話（home_015。タメ口：이 상자는 열면 안 돼! → 먼지가 많으니까 창문 좀 열자 → 저녁에 다 오니까 빨리 청소하자!）→ 聞き取り"
+  },
+  {
+    "id": "event_088",
+    "chapter": 18,
+    "location": "home",
+    "requires": [
+      "event_087"
+    ],
+    "objectiveJa": "友だちを迎えて、引っ越し祝いをしよう",
+    "actionJa": "お客を迎える",
+    "steps": [
+      {
+        "type": "story",
+        "id": "story_064"
+      },
+      {
+        "type": "message",
+        "textJa": "お客を迎える言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_440",
+          "vocab_441",
+          "vocab_442",
+          "vocab_438",
+          "vocab_439"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "home_016"
+      },
+      {
+        "type": "story",
+        "id": "story_065"
+      },
+      {
+        "type": "column",
+        "id": "column_018"
+      },
+      {
+        "type": "listening"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-28）。第18章。2月27日（土）の夕方、ソウルの家（home）で집들이。スジンが来る（おはなし）→ お客を迎える言葉 → スジンと会話（home_016。추우니까 빨리 들어오세요 → 뜨거우니까 조심하세요・집들이 선물 → 휴지네요! 감사합니다 → 정말 맛있네요!）→ ソヨンが来て、ハナから花柄のラグ、一枚絵 housewarming_table、みんなで乾杯（おはなし）→ コラム（引っ越し祝いの贈り物）→ 聞き取り。終えると、トイレットペーパーの大きな包み（furniture_050。スジンとソヨンから）と花柄のラグ（furniture_051。ハナから）をもらう（giftEvent。2点とも event_088）"
+  },
+  {
+    "id": "event_089",
+    "chapter": 18,
+    "location": "home",
+    "requires": [
+      "event_088"
+    ],
+    "objectiveJa": "先生と、引っ越し祝いのことをふり返ろう",
+    "actionJa": "先生と話す",
+    "steps": [
+      {
+        "type": "story",
+        "id": "story_066"
+      },
+      {
+        "type": "chapterEnd",
+        "textJa": "第18章「家に友達を招く」、クリアです！条件や理由を言いながら、友だちを家に招いて、もてなせるようになりました。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-28）。第18章の終わり。次の日の夜、ソウルの家（home）で先生とふり返り（おはなし。先生が来月ソウルに来ると知る＝第19章へのつなぎ）→ 章の終わり"
+  }
+]

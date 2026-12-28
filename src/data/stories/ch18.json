@@ -1,0 +1,1209 @@
+[
+  {
+    "id": "story_062",
+    "chapter": 18,
+    "titleJa": "引っ越し祝い？",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "2月25日、木曜日。韓国に来て、もうすぐ5か月。おばあさんにもらった座布団に座ってひと休みしていると、先生からビデオ通話がかかってきた。授業の時間だ。"
+      },
+      {
+        "type": "sfx",
+        "id": "call"
+      },
+      {
+        "type": "scene",
+        "call": "teacher"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "안녕하세요! 서울 생활은 어때요?",
+        "pronunciation": "アンニョンハセヨ ソウル センファルン オッテヨ",
+        "japanese": "こんにちは！ソウルの生活は、どうですか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "안녕하세요",
+            "vocab": "vocab_001"
+          },
+          {
+            "text": "서울",
+            "pronunciation": "ソウル",
+            "japanese": "ソウル"
+          },
+          {
+            "text": "생활은",
+            "vocab": "vocab_241",
+            "noteJa": "생활（生活）＋은"
+          },
+          {
+            "text": "어때요",
+            "vocab": "vocab_204"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "정말 재미있어요!",
+            "pronunciation": "チョンマル ジェミイッソヨ",
+            "japanese": "本当に楽しいです！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "다행이에요! 친구도 많이 생겼죠?",
+                "pronunciation": "タヘンイエヨ チングド マニ センギョッチョ",
+                "japanese": "よかった！友だちも、たくさんできたでしょう？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "다행이에요",
+                    "vocab": "vocab_423"
+                  },
+                  {
+                    "text": "친구도",
+                    "vocab": "vocab_049",
+                    "noteJa": "친구（友だち）＋도（〜も）"
+                  },
+                  {
+                    "text": "많이",
+                    "vocab": "vocab_179"
+                  },
+                  {
+                    "text": "생겼죠",
+                    "pronunciation": "センギョッチョ",
+                    "japanese": "できたでしょう",
+                    "noteJa": "생기다（できる）の過去の形＋죠（〜でしょう）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "친구가 많아요!",
+            "pronunciation": "チングガ マナヨ",
+            "japanese": "友だちがたくさんいます！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 하나 씨, 수진 씨, 서연 씨… 정말 많네요!",
+                "pronunciation": "ハハ ハナ ッシ スジン ッシ ソヨン ッシ チョンマル マンネヨ",
+                "japanese": "ははは、ハナさん、スジンさん、ソヨンさん…本当に多いですね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하나 씨",
+                    "pronunciation": "ハナ ッシ",
+                    "japanese": "ハナさん"
+                  },
+                  {
+                    "text": "수진 씨",
+                    "pronunciation": "スジン ッシ",
+                    "japanese": "スジンさん"
+                  },
+                  {
+                    "text": "서연 씨",
+                    "pronunciation": "ソヨン ッシ",
+                    "japanese": "ソヨンさん"
+                  },
+                  {
+                    "text": "정말",
+                    "vocab": "vocab_243"
+                  },
+                  {
+                    "text": "많네요",
+                    "vocab": "vocab_289",
+                    "noteJa": "많다＋네요（grammar_033）。［만네요］"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "그런데 이사하고 집들이 했어요?",
+        "pronunciation": "クロンデ イサハゴ ジプトゥリ ヘッソヨ",
+        "japanese": "ところで、引っ越してから、引っ越し祝いはしましたか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "그런데",
+            "pronunciation": "クロンデ",
+            "japanese": "ところで"
+          },
+          {
+            "text": "이사하고",
+            "pronunciation": "イサハゴ",
+            "japanese": "引っ越して",
+            "noteJa": "이사하다（引っ越す）＋고（〜して。grammar_027）。이사해요 は、このあと覚える"
+          },
+          {
+            "text": "집들이",
+            "pronunciation": "チプトゥリ",
+            "japanese": "引っ越し祝い",
+            "noteJa": "このあと覚える"
+          },
+          {
+            "text": "했어요",
+            "pronunciation": "ヘッソヨ",
+            "japanese": "しましたか",
+            "noteJa": "하다（する）の過去の形"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「チプトゥリ」？　聞いたことのない言葉だ。"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "집들이는 새 집에 친구들을 초대해서 같이 밥을 먹는 거예요.",
+        "pronunciation": "チプトゥリヌン セ ジベ チングドゥルル チョデヘソ ガチ バブル モンヌン ゴエヨ",
+        "japanese": "引っ越し祝いは、新しい家に友だちを招いて、一緒にご飯を食べることです。",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "집들이는",
+            "pronunciation": "チプトゥリヌン",
+            "japanese": "引っ越し祝いは",
+            "noteJa": "집들이（引っ越し祝い）＋는"
+          },
+          {
+            "text": "새",
+            "pronunciation": "セ",
+            "japanese": "新しい〜"
+          },
+          {
+            "text": "집에",
+            "vocab": "vocab_009",
+            "noteJa": "집（家）＋에"
+          },
+          {
+            "text": "친구들을",
+            "vocab": "vocab_049",
+            "noteJa": "친구＋들（〜たち）＋을"
+          },
+          {
+            "text": "초대해서",
+            "pronunciation": "チョデヘソ",
+            "japanese": "招いて",
+            "noteJa": "초대하다（招く）＋여서（〜して）。초대해요 は、このあと覚える"
+          },
+          {
+            "text": "같이",
+            "vocab": "vocab_112"
+          },
+          {
+            "text": "밥을",
+            "pronunciation": "パブル",
+            "japanese": "ご飯を",
+            "noteJa": "밥（ご飯）＋을"
+          },
+          {
+            "text": "먹는 거예요",
+            "vocab": "vocab_165",
+            "noteJa": "먹다＋는 거예요（〜することです）。［멍는］"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「韓国では、引っ越したら、お世話になった人を新しい家に招いて、料理をふるまいます。招かれた人は、トイレットペーパーや洗剤を持って来ることが多いんですよ」"
+      },
+      {
+        "type": "choice",
+        "promptJa": "まだしていない。どう答える？",
+        "choices": [
+          {
+            "korean": "아직 안 했어요.",
+            "pronunciation": "アジク アン ヘッソヨ",
+            "japanese": "まだしていません。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "괜찮아요. 집들이는 늦게 해도 괜찮아요!",
+                "pronunciation": "ケンチャナヨ チプトゥリヌン ヌッケ ヘド ゲンチャナヨ",
+                "japanese": "大丈夫ですよ。引っ越し祝いは、遅くなっても大丈夫です！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "괜찮아요",
+                    "vocab": "vocab_026"
+                  },
+                  {
+                    "text": "집들이는",
+                    "pronunciation": "チプトゥリヌン",
+                    "japanese": "引っ越し祝いは",
+                    "noteJa": "집들이（引っ越し祝い）＋는"
+                  },
+                  {
+                    "text": "늦게",
+                    "vocab": "vocab_222",
+                    "noteJa": "늦다（遅い）＋게（〜く）。「遅く」"
+                  },
+                  {
+                    "text": "해도",
+                    "pronunciation": "ヘド",
+                    "japanese": "しても",
+                    "noteJa": "하다（する）＋여도（〜ても。grammar_023 の 아도/어도）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "아니요, 아직이요.",
+            "pronunciation": "アニヨ アジギヨ",
+            "japanese": "いいえ、まだです。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 괜찮아요. 집들이는 늦게 해도 괜찮아요!",
+                "pronunciation": "ハハ ケンチャナヨ チプトゥリヌン ヌッケ ヘド ゲンチャナヨ",
+                "japanese": "ははは、大丈夫ですよ。引っ越し祝いは、遅くなっても大丈夫です！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "괜찮아요",
+                    "vocab": "vocab_026"
+                  },
+                  {
+                    "text": "집들이는",
+                    "pronunciation": "チプトゥリヌン",
+                    "japanese": "引っ越し祝いは",
+                    "noteJa": "집들이（引っ越し祝い）＋는"
+                  },
+                  {
+                    "text": "늦게",
+                    "vocab": "vocab_222",
+                    "noteJa": "늦다（遅い）＋게（〜く）。「遅く」"
+                  },
+                  {
+                    "text": "해도",
+                    "pronunciation": "ヘド",
+                    "japanese": "しても",
+                    "noteJa": "하다（する）＋여도（〜ても。grammar_023 の 아도/어도）"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「引っ越してから時間がたっていても大丈夫。あとから開くチプトゥリも、よくあるんですよ。韓国に来て、もう5か月。お世話になった人を、招いてみたらどうですか」"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "시간이 있으면 친구들을 초대해 보세요.",
+        "pronunciation": "シガニ イッスミョン チングドゥルル チョデヘ ボセヨ",
+        "japanese": "時間があったら、友だちを招いてみてください。",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "시간이",
+            "vocab": "vocab_192",
+            "noteJa": "시간（時間）＋이"
+          },
+          {
+            "text": "있으면",
+            "vocab": "vocab_087",
+            "noteJa": "있다＋으면（〜たら）。このあと授業で"
+          },
+          {
+            "text": "친구들을",
+            "vocab": "vocab_049",
+            "noteJa": "친구＋들（〜たち）＋을"
+          },
+          {
+            "text": "초대해 보세요",
+            "pronunciation": "チョデヘ ボセヨ",
+            "japanese": "招いてみてください",
+            "noteJa": "초대하다（招く）＋여 보세요（〜してみてください。grammar_022）"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「シガニ イッスミョン」の「イッスミョン」は、「あったら」。「〜たら」と、条件を言う形です。今日は、この形を勉強しましょう」"
+      },
+      {
+        "type": "scene",
+        "call": null
+      },
+      {
+        "type": "narration",
+        "textJa": "授業のあと、さっそくハナにメッセージを送った。"
+      },
+      {
+        "type": "sign",
+        "korean": "토요일에 시간 있으면 우리 집에 놀러 와!",
+        "pronunciation": "トヨイレ シガン イッスミョン ウリ ジベ ノルロ ワ",
+        "japanese": "土曜日、時間があったら、うちに遊びに来て！",
+        "glosses": [
+          {
+            "text": "토요일에",
+            "pronunciation": "トヨイレ",
+            "japanese": "土曜日に"
+          },
+          {
+            "text": "시간",
+            "vocab": "vocab_192"
+          },
+          {
+            "text": "있으면",
+            "vocab": "vocab_087",
+            "noteJa": "있다＋으면（〜たら）"
+          },
+          {
+            "text": "우리",
+            "vocab": "vocab_125"
+          },
+          {
+            "text": "집에",
+            "vocab": "vocab_009",
+            "noteJa": "집＋에"
+          },
+          {
+            "text": "놀러 와",
+            "pronunciation": "ノルロ ワ",
+            "japanese": "遊びに来て",
+            "noteJa": "놀다（遊ぶ）＋러（〜しに。grammar_029）＋와（来て。오다 のタメ口）"
+          }
+        ]
+      },
+      {
+        "type": "sfx",
+        "id": "phone_message"
+      },
+      {
+        "type": "narration",
+        "textJa": "すぐに、ハナから返事が来た。"
+      },
+      {
+        "type": "sign",
+        "korean": "좋아! 일찍 가서 도와줄게!",
+        "pronunciation": "チョア イルッチク カソ ドワジュルッケ",
+        "japanese": "いいよ！早く行って、手伝うね！",
+        "glosses": [
+          {
+            "text": "좋아",
+            "vocab": "vocab_113",
+            "noteJa": "좋아요 のタメ口"
+          },
+          {
+            "text": "일찍",
+            "vocab": "vocab_378"
+          },
+          {
+            "text": "가서",
+            "pronunciation": "カソ",
+            "japanese": "行って",
+            "noteJa": "가다（行く）＋아서（〜して）"
+          },
+          {
+            "text": "도와줄게",
+            "pronunciation": "トワジュルッケ",
+            "japanese": "手伝うね",
+            "noteJa": "돕다（手伝う）＋아 주다（〜してあげる）＋ㄹ게（〜するね）。［도와줄께］"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "土曜日の夕方に、初めてのチプトゥリだ。スジンさんとソヨンさんにも、声をかけてみよう。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第18章のはじめ（event_084）。2月25日（木）、ソウルの家（home）。先生とビデオ通話の授業。이사하고 집들이 했어요? → 집들이の説明（ナレーション：お世話になった人を招く・トイレットペーパーや洗剤を持って来る）→ まだしていない → 집들이는 늦게 해도 괜찮아요（ソウルに来て今の部屋に入ったときの引っ越しの、遅れた집들이だと、はっきり言う。DESIGN.md）→ 시간이 있으면 친구들을 초대해 보세요（grammar_036 の導入）。授業のあと、ハナにメッセージ（画面の文字 sign：토요일에 시간 있으면 우리 집에 놀러 와! → 좋아! 일찍 가서 도와줄게!）。選択肢は2つとも正解／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "story_063",
+    "chapter": 18,
+    "titleJa": "集まる前に",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "2月27日、土曜日。チプトゥリの日だ。……なのに、目が覚めると、もうお昼。ベッドの布団はぐちゃぐちゃで、床には、まだ開けていない箱が置いたままになっている。"
+      },
+      {
+        "type": "sfx",
+        "id": "door_bell"
+      },
+      {
+        "type": "narration",
+        "textJa": "玄関のチャイムが鳴った。"
+      },
+      {
+        "type": "scene",
+        "character": "friend"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "안녕! 일찍 왔어!",
+        "pronunciation": "アンニョン イルッチク ワッソ",
+        "japanese": "やっほー！早く来たよ！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "안녕",
+            "pronunciation": "アンニョン",
+            "japanese": "やあ・こんにちは",
+            "noteJa": "友だちどうしのあいさつ（タメ口）"
+          },
+          {
+            "text": "일찍",
+            "vocab": "vocab_378"
+          },
+          {
+            "text": "왔어",
+            "vocab": "vocab_340",
+            "noteJa": "오다（来る）の過去の形のタメ口"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "와… 방이 좀…",
+        "pronunciation": "ワ パンイ ジョム",
+        "japanese": "わあ…部屋が、ちょっと…",
+        "expression": "troubled",
+        "glosses": [
+          {
+            "text": "와",
+            "pronunciation": "ワ",
+            "japanese": "わあ"
+          },
+          {
+            "text": "방이",
+            "pronunciation": "パンイ",
+            "japanese": "部屋が",
+            "noteJa": "방（部屋）＋이"
+          },
+          {
+            "text": "좀",
+            "pronunciation": "チョム",
+            "japanese": "ちょっと",
+            "noteJa": "조금（少し）を縮めた形"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "ハナは部屋を見回して、くすっと笑った。"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "괜찮아! 같이 하면 금방 끝나!",
+        "pronunciation": "ケンチャナ カチ ハミョン グムバン ックンナ",
+        "japanese": "大丈夫！一緒にやれば、すぐ終わるよ！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "괜찮아",
+            "vocab": "vocab_026",
+            "noteJa": "괜찮아요 のタメ口"
+          },
+          {
+            "text": "같이",
+            "vocab": "vocab_112"
+          },
+          {
+            "text": "하면",
+            "pronunciation": "ハミョン",
+            "japanese": "やれば・やったら",
+            "noteJa": "하다（する）＋면（〜たら。grammar_036）"
+          },
+          {
+            "text": "금방",
+            "pronunciation": "クムバン",
+            "japanese": "すぐ"
+          },
+          {
+            "text": "끝나",
+            "vocab": "vocab_411",
+            "noteJa": "끝나요 のタメ口"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "고마워! 같이 하자.",
+            "pronunciation": "コマウォ カチ ハジャ",
+            "japanese": "ありがとう！一緒にやろう。",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "좋아! 시작하자!",
+                "pronunciation": "チョア シジャカジャ",
+                "japanese": "よし！始めよう！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋아",
+                    "vocab": "vocab_113",
+                    "noteJa": "좋아요 のタメ口"
+                  },
+                  {
+                    "text": "시작하자",
+                    "vocab": "vocab_410",
+                    "noteJa": "시작하다（始める）＋자（〜しよう。タメ口の誘い）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "미안해. 도와줘!",
+            "pronunciation": "ミアネ トワジュォ",
+            "japanese": "ごめん。手伝って！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "당연하지! 시작하자!",
+                "pronunciation": "タンヨナジ シジャカジャ",
+                "japanese": "もちろん！始めよう！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "당연하지",
+                    "pronunciation": "タンヨナジ",
+                    "japanese": "もちろん",
+                    "noteJa": "당연하다（当然だ）＋지。タメ口"
+                  },
+                  {
+                    "text": "시작하자",
+                    "vocab": "vocab_410",
+                    "noteJa": "시작하다（始める）＋자（〜しよう。タメ口の誘い）"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "ハナと二人で、部屋の片づけを始めた。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第18章（event_087）。2月27日（土）の昼、ソウルの家（home）。寝坊して、布団も箱もそのまま → ハナが早く来る（story_062 のメッセージ「일찍 가서 도와줄게」のとおり）→ 같이 하면 금방 끝나（grammar_036 を使う）。選択肢は2つとも正解。このあと単語（이불・청소해요・창문・열어요・상자・먼지）と、ハナとの会話 home_015／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "story_064",
+    "chapter": 18,
+    "titleJa": "最初のお客",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "夕方6時。部屋は、すっかりきれいになった。ハナと二人で、ローテーブルにキンパや果物を並べていると、玄関のチャイムが鳴った。"
+      },
+      {
+        "type": "sfx",
+        "id": "door_bell"
+      },
+      {
+        "type": "scene",
+        "character": "friend"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "수진 씨다! 빨리 나가 봐!",
+        "pronunciation": "スジン ッシダ ッパルリ ナガ ボァ",
+        "japanese": "スジンさんだ！早く出てみて！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "수진 씨다",
+            "pronunciation": "スジン ッシダ",
+            "japanese": "スジンさんだ",
+            "noteJa": "수진 씨（スジンさん）＋다（〜だ）"
+          },
+          {
+            "text": "빨리",
+            "pronunciation": "ッパルリ",
+            "japanese": "早く"
+          },
+          {
+            "text": "나가 봐",
+            "pronunciation": "ナガ ボァ",
+            "japanese": "出てみて",
+            "noteJa": "나가다（出る）＋아 봐（〜してみて。grammar_022 のタメ口）"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "ドアを開けると、スジンさんが、大きなお皿を持って立っていた。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第18章（event_088 のはじめ）。2月27日（土）の夕方6時、ソウルの家（home）。部屋が片づき、ハナとテーブルに料理を並べる → スジンが来る。このあと単語（휴지・세제・들어오세요・신발・조심해요）と、スジンとの会話 home_016（玄関で 추우니까 빨리 들어오세요 → チャプチェと、トイレットペーパーの贈り物 → 맛있네요）／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "story_065",
+    "chapter": 18,
+    "titleJa": "みんなで引っ越し祝い",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "7時半。アルバイトを終えたソヨンさんも、急いで来てくれた。"
+      },
+      {
+        "type": "sfx",
+        "id": "door_bell"
+      },
+      {
+        "type": "scene",
+        "character": "store_clerk"
+      },
+      {
+        "type": "line",
+        "speaker": "store_clerk",
+        "korean": "늦어서 미안해요! 집들이 축하해요!",
+        "pronunciation": "ヌジョソ ミアネヨ チプトゥリ チュカヘヨ",
+        "japanese": "遅くなってごめんなさい！引っ越し祝い、おめでとうございます！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "늦어서",
+            "vocab": "vocab_222",
+            "noteJa": "늦다（遅れる）＋어서（〜して。grammar_026）"
+          },
+          {
+            "text": "미안해요",
+            "vocab": "vocab_223"
+          },
+          {
+            "text": "집들이",
+            "vocab": "vocab_424"
+          },
+          {
+            "text": "축하해요",
+            "vocab": "vocab_255"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "괜찮아요! 추우니까 빨리 들어오세요.",
+            "pronunciation": "ケンチャナヨ チュウニッカ ッパルリ ドゥロオセヨ",
+            "japanese": "大丈夫ですよ！寒いから、早く入ってください。",
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "네! 실례합니다.",
+                "pronunciation": "ネ シルレハムニダ",
+                "japanese": "はい！おじゃまします。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "네",
+                    "vocab": "vocab_005"
+                  },
+                  {
+                    "text": "실례합니다",
+                    "pronunciation": "シルレハムニダ",
+                    "japanese": "おじゃまします",
+                    "noteJa": "失礼＋합니다。人の家に上がるときのあいさつ"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "와 줘서 고마워요! 어서 들어오세요.",
+            "pronunciation": "ワ ジュォソ ゴマウォヨ オソ ドゥロオセヨ",
+            "japanese": "来てくれて、ありがとう！さあ、入ってください。",
+            "reply": [
+              {
+                "speaker": "store_clerk",
+                "korean": "네! 실례합니다.",
+                "pronunciation": "ネ シルレハムニダ",
+                "japanese": "はい！おじゃまします。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "네",
+                    "vocab": "vocab_005"
+                  },
+                  {
+                    "text": "실례합니다",
+                    "pronunciation": "シルレハムニダ",
+                    "japanese": "おじゃまします",
+                    "noteJa": "失礼＋합니다。人の家に上がるときのあいさつ"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "みんながそろうと、ハナが、リボンを結んだ大きな巻き物を出した。"
+      },
+      {
+        "type": "scene",
+        "character": "friend"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "이건 내 선물! 꽃무늬 러그야.",
+        "pronunciation": "イゴン ネ ソンムル ッコンムニ ルグヤ",
+        "japanese": "これは私からのプレゼント！花柄のラグだよ。",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "이건",
+            "vocab": "vocab_019",
+            "noteJa": "이거（これ）＋는 を縮めた形"
+          },
+          {
+            "text": "내",
+            "pronunciation": "ネ",
+            "japanese": "私の",
+            "noteJa": "나（私。タメ口）＋의（〜の）を縮めた形"
+          },
+          {
+            "text": "선물",
+            "vocab": "vocab_250"
+          },
+          {
+            "text": "꽃무늬",
+            "vocab": "vocab_256",
+            "noteJa": "꽃（花）＋무늬（柄）で「花柄」。［꼰무니］"
+          },
+          {
+            "text": "러그야",
+            "vocab": "vocab_077",
+            "noteJa": "러그（ラグ）＋야（〜だよ）"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "이 방에 잘 어울릴 거야.",
+        "pronunciation": "イ バンエ ジャル オウルリル ッコヤ",
+        "japanese": "この部屋に、よく似合うと思うよ。",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "이",
+            "vocab": "vocab_124"
+          },
+          {
+            "text": "방에",
+            "pronunciation": "パンエ",
+            "japanese": "部屋に",
+            "noteJa": "방（部屋）＋에"
+          },
+          {
+            "text": "잘",
+            "pronunciation": "チャル",
+            "japanese": "よく"
+          },
+          {
+            "text": "어울릴 거야",
+            "vocab": "vocab_274",
+            "noteJa": "어울리다（似合う）＋ㄹ 거야（〜だろう。grammar_028 のタメ口）。［어울릴 꺼야］"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "와, 정말 예뻐! 고마워!",
+            "pronunciation": "ワ チョンマル イェッポ コマウォ",
+            "japanese": "わあ、本当にかわいい！ありがとう！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "다행이다!",
+                "pronunciation": "タヘンイダ",
+                "japanese": "よかった！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "다행이다",
+                    "vocab": "vocab_423",
+                    "noteJa": "다행이에요 のタメ口"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "꽃이 정말 많네! 고마워!",
+            "pronunciation": "ッコチ ジョンマル マンネ コマウォ",
+            "japanese": "花がいっぱいだね！ありがとう！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "응! 봄 같지?",
+                "pronunciation": "ウン ポム ガッチ",
+                "japanese": "うん！春みたいでしょ？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "응",
+                    "pronunciation": "ウン",
+                    "japanese": "うん"
+                  },
+                  {
+                    "text": "봄",
+                    "pronunciation": "ポム",
+                    "japanese": "春"
+                  },
+                  {
+                    "text": "같지",
+                    "pronunciation": "カッチ",
+                    "japanese": "みたいでしょ",
+                    "noteJa": "같다（〜のようだ）＋지（〜でしょ）"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "scene",
+        "image": "housewarming_table"
+      },
+      {
+        "type": "narration",
+        "textJa": "テーブルの上には、スジンさんのチャプチェに、キンパと果物、それにケーキ。4人で、小さなテーブルを囲んだ。"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "자, 다 같이! 집들이 축하해!",
+        "pronunciation": "チャ タ ガチ チプトゥリ チュカヘ",
+        "japanese": "さあ、みんな一緒に！引っ越し祝い、おめでとう！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "자",
+            "pronunciation": "チャ",
+            "japanese": "さあ"
+          },
+          {
+            "text": "다 같이",
+            "vocab": "vocab_112",
+            "noteJa": "다（みんな）＋같이（一緒に）"
+          },
+          {
+            "text": "집들이",
+            "vocab": "vocab_424"
+          },
+          {
+            "text": "축하해",
+            "vocab": "vocab_255",
+            "noteJa": "축하해요 のタメ口"
+          }
+        ]
+      },
+      {
+        "type": "sfx",
+        "id": "cup"
+      },
+      {
+        "type": "narration",
+        "textJa": "コップを合わせる音が、小さな部屋に響いた。"
+      },
+      {
+        "type": "scene",
+        "image": null
+      },
+      {
+        "type": "narration",
+        "textJa": "夜遅く、みんなが帰ったあと。部屋には、トイレットペーパーの大きな包みと、花柄のラグが残った。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第18章（event_088 の続き）。7時半、ソヨンが来る（convenience_store_006 の「7시에 끝나니까 7시 반에 갈게요」のとおり）→ 玄関で迎える（選択肢は2つとも正解。추우니까 빨리 들어오세요 を使う）→ ハナから花柄のラグ（꽃무늬 러그。家具の名前の単語は 꽃）→ 一枚絵 housewarming_table（テーブルを真上から。料理と飲み物、右上にトイレットペーパーの包み）→ みんなで乾杯（다 같이! 집들이 축하해!）→ 贈り物が残る。トイレットペーパー（furniture_050。スジンとソヨンから。home_016）と花柄のラグ（furniture_051。ハナから）は、event_088 を終えたときにもらう（giftEvent）／確認：ChatGPT（2026-12-28）"
+  },
+  {
+    "id": "story_066",
+    "chapter": 18,
+    "titleJa": "先生とふり返り",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "次の日の夜。先生とビデオ通話をした。"
+      },
+      {
+        "type": "sfx",
+        "id": "call"
+      },
+      {
+        "type": "scene",
+        "call": "teacher"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "집들이는 어땠어요?",
+        "pronunciation": "チプトゥリヌン オッテッソヨ",
+        "japanese": "引っ越し祝いは、どうでしたか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "집들이는",
+            "pronunciation": "チプトゥリヌン",
+            "japanese": "引っ越し祝いは",
+            "noteJa": "집들이（引っ越し祝い）＋는"
+          },
+          {
+            "text": "어땠어요",
+            "vocab": "vocab_204",
+            "noteJa": "어때요（どうですか）の過去の形"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "정말 재미있었어요!",
+            "pronunciation": "チョンマル ジェミイッソッソヨ",
+            "japanese": "本当に楽しかったです！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "다행이에요! 선물도 받았어요?",
+                "pronunciation": "タヘンイエヨ ソンムルド バダッソヨ",
+                "japanese": "よかった！贈り物も、もらいましたか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "다행이에요",
+                    "vocab": "vocab_423"
+                  },
+                  {
+                    "text": "선물도",
+                    "vocab": "vocab_250",
+                    "noteJa": "선물＋도（〜も）"
+                  },
+                  {
+                    "text": "받았어요",
+                    "vocab": "vocab_357",
+                    "noteJa": "받다（もらう）の過去の形"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "잡채가 정말 맛있었어요!",
+            "pronunciation": "チャプチェガ ジョンマル マシッソッソヨ",
+            "japanese": "チャプチェが、本当においしかったです！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 좋았네요! 선물도 받았어요?",
+                "pronunciation": "ハハ チョアンネヨ ソンムルド バダッソヨ",
+                "japanese": "ははは、よかったですね！贈り物も、もらいましたか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋았네요",
+                    "vocab": "vocab_113",
+                    "noteJa": "좋다の過去の形＋네요（grammar_033）。［조안네요］"
+                  },
+                  {
+                    "text": "선물도",
+                    "vocab": "vocab_250",
+                    "noteJa": "선물＋도（〜も）"
+                  },
+                  {
+                    "text": "받았어요",
+                    "vocab": "vocab_357",
+                    "noteJa": "받다（もらう）の過去の形"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "トイレットペーパーの大きな包みと、花柄のラグをもらったことを話すと、先生は、にっこり笑った。"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "휴지처럼 모든 일이 술술 잘 풀릴 거예요.",
+        "pronunciation": "ヒュジチョロム モドゥン ニリ スルスル ジャル プルリル ッコエヨ",
+        "japanese": "トイレットペーパーのように、何もかもうまくいきますよ。",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "휴지처럼",
+            "vocab": "vocab_438",
+            "noteJa": "휴지＋처럼（〜のように）"
+          },
+          {
+            "text": "모든 일이",
+            "pronunciation": "モドゥン ニリ",
+            "japanese": "すべてのことが",
+            "noteJa": "모든（すべての）＋일（こと）＋이。ㄴ が入って［모든니리］"
+          },
+          {
+            "text": "술술",
+            "pronunciation": "スルスル",
+            "japanese": "するする"
+          },
+          {
+            "text": "잘",
+            "pronunciation": "チャル",
+            "japanese": "うまく"
+          },
+          {
+            "text": "풀릴 거예요",
+            "pronunciation": "プルリル ッコエヨ",
+            "japanese": "ほどけるでしょう・うまくいくでしょう",
+            "noteJa": "풀리다（ほどける・うまくいく）＋ㄹ 거예요（grammar_028）"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "「トイレットペーパーを贈るのは、紙がするするとほどけるように、何でもうまくいきますように、という願いからなんですよ」"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "좋은 친구들이 있으니까 정말 다행이에요.",
+        "pronunciation": "チョウン チングドゥリ イッスニッカ ジョンマル ダヘンイエヨ",
+        "japanese": "いい友だちがいて、本当によかったですね。",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "좋은",
+            "vocab": "vocab_113",
+            "noteJa": "좋다＋은（いい〜。grammar_024）"
+          },
+          {
+            "text": "친구들이",
+            "vocab": "vocab_049",
+            "noteJa": "친구＋들（〜たち）＋이"
+          },
+          {
+            "text": "있으니까",
+            "vocab": "vocab_087",
+            "noteJa": "있다＋으니까（〜から。grammar_037）"
+          },
+          {
+            "text": "정말",
+            "vocab": "vocab_243"
+          },
+          {
+            "text": "다행이에요",
+            "vocab": "vocab_423"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "아, 그리고 다음 달에 저도 서울에 가요!",
+        "pronunciation": "ア クリゴ ダウム ダレ ジョド ソウレ ガヨ",
+        "japanese": "あ、それから、来月、私もソウルに行くんです！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "아",
+            "pronunciation": "ア",
+            "japanese": "あ"
+          },
+          {
+            "text": "그리고",
+            "pronunciation": "クリゴ",
+            "japanese": "それから"
+          },
+          {
+            "text": "다음 달에",
+            "pronunciation": "タウム ダレ",
+            "japanese": "来月",
+            "noteJa": "다음（次の）＋달（月）＋에"
+          },
+          {
+            "text": "저도",
+            "vocab": "vocab_031",
+            "noteJa": "저（私）＋도（〜も）"
+          },
+          {
+            "text": "서울에",
+            "pronunciation": "ソウレ",
+            "japanese": "ソウルに"
+          },
+          {
+            "text": "가요",
+            "pronunciation": "カヨ",
+            "japanese": "行きます",
+            "noteJa": "가다（行く）"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "先生が、ソウルに！？　画面ごしではなく、初めて会えるかもしれない。"
+      },
+      {
+        "type": "scene",
+        "call": null
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-28）。第18章の終わり（event_089）。2月28日（日）の夜、ソウルの家（home）で先生とふり返り。집들이는 어땠어요? → 贈り物の話（휴지처럼 모든 일이 술술 잘 풀릴 거예요。コラムと同じ習わし）→ 좋은 친구들이 있으니까 정말 다행이에요（grammar_037）→ 先生が来月ソウルに来る（第19章へのつなぎ。PART2_MATERIALS_PLAN「第19章：先生がソウルに来ることになり、初めて会う」）。選択肢は2つとも正解／確認：ChatGPT（2026-12-28）"
+  }
+]

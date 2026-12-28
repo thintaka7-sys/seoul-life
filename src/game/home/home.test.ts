@@ -197,6 +197,34 @@ describe('物語とつながる家具（afterEvent）・物語の中でもらう
     expect(settleGrowth(s, ctx).furniture).toEqual(['furniture_024'])
   })
 
+  it('1つのイベントで2つの家具をもらう（第18章の event_088：床の左手前とラグ）。どちらも持ち物に入り、空いている場所の家具だけを置く（ふさがっている場所の家具は、置いてある物をそのままにする）', () => {
+    const paper: Furniture = { ...item('furniture_050', 'floor_left', null, null), giftEvent: 'event_088' }
+    const flowerRug: Furniture = { ...item('furniture_051', 'rug', null, null), giftEvent: 'event_088' }
+    const cushion = item('furniture_046', 'floor_left', null, null)
+    const two = { ...ctx, furniture: [...all, cushion, paper, flowerRug], justCompleted: ['event_088'] }
+    const withHome = (placement: Record<string, string>) => {
+      const s = done(['event_088'])
+      const owned = Object.fromEntries(Object.values(placement).map((id) => [id, { at: T }]))
+      return { ...s, home: { owned, placement } }
+    }
+    // どちらも空いている：2つとも置く
+    const empty = settleGrowth(withHome({}), two)
+    expect(empty.furniture).toEqual(['furniture_050', 'furniture_051'])
+    expect(empty.save.home.placement).toMatchObject({ floor_left: 'furniture_050', rug: 'furniture_051' })
+    // ラグだけふさがっている（チェック柄のラグなど）：トイレットペーパーは置き、花柄のラグは持ち物に入る
+    const rugTaken = settleGrowth(withHome({ rug: 'furniture_016' }), two)
+    expect(rugTaken.furniture).toEqual(['furniture_050', 'furniture_051'])
+    expect(rugTaken.save.home.owned['furniture_051']).toBeDefined()
+    expect(rugTaken.save.home.placement).toMatchObject({ floor_left: 'furniture_050', rug: 'furniture_016' })
+    // 床の左手前だけふさがっている（座布団）：花柄のラグは置き、トイレットペーパーは持ち物に入る
+    const floorTaken = settleGrowth(withHome({ floor_left: 'furniture_046' }), two)
+    expect(floorTaken.furniture).toEqual(['furniture_050', 'furniture_051'])
+    expect(floorTaken.save.home.owned['furniture_050']).toBeDefined()
+    expect(floorTaken.save.home.placement).toMatchObject({ floor_left: 'furniture_046', rug: 'furniture_051' })
+    // 2回はもらわない
+    expect(settleGrowth(floorTaken.save, two).furniture).toEqual([])
+  })
+
   it('イベントを終えて、物語とつながる家具がカタログに並んだら知らせる（レベルが届いていれば）', () => {
     expect(newlyListedByEvents(all, ['event_014'], 2).map((f) => f.id)).toEqual(['furniture_022'])
     expect(newlyListedByEvents(all, ['event_014'], 1)).toEqual([])
