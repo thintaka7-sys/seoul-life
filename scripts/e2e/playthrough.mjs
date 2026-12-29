@@ -204,11 +204,31 @@ const { evaluate, click, clickChoice, chooseMode, mainText, saved, viewport, sho
  * 頼んだことのどちらかで確かめる。通信の遅い環境では、5秒では読み込みが終わらないことがあった（QA_REPORT BUG-013）
  */
 const requestedAudio = new Set()
+/**
+ * 頼んだ効果音のファイル（Network.requestWillBeSent。ページを開き直しても消さない。幅ごとに空にする）。
+ * おはなしで鳴らした効果音のファイルは、読み込みが終わる前に小テストのためにページを開き直すと、resource timing に残らない。
+ * 公開URLで初めてそのファイルを取りに行く幅375 の最初のイベントで、そうなることがあった（QA_REPORT BUG-020）。そこで、頼んだことでも確かめる
+ */
+const sfxRequested = new Set()
 b.onEvent((m) => {
+  if (m.method === 'Network.requestWillBeSent' && m.params.request.url.includes('/audio/sfx/')) sfxRequested.add(m.params.request.url.split('?')[0])
   // resource timing と同じく、ページを開き直したら数え直す
   if (m.method === 'Page.frameNavigated' && m.params.frame.parentId === undefined) requestedAudio.clear()
   if (m.method === 'Network.requestWillBeSent' && m.params.request.url.includes('/audio/')) requestedAudio.add(m.params.request.url)
 })
+/** 効果音のファイル（audio/sfx/〜.mp3）を、頼んだか読み込んだ記録があるか */
+const sfxHeard = (src) => [...sfxRequested, ...sfxLoaded].some((n) => n.endsWith(src))
+/**
+ * ページが本当に見えているか（browser.mjs の __realVisibility）。見えなければ前に出して、見えるまで待つ。
+ * 見えない間は、ゲームが決まりどおり音の出口を止めるので、効果音を鳴らす場面の前に確かめる（QA_REPORT BUG-020。
+ * browser.mjs も1秒ごとに確かめて前に出すが、その1秒の間に効果音の場面を過ぎることがある）
+ */
+async function ensureVisible(P) {
+  if ((await evaluate(`typeof window.__realVisibility === 'function' ? window.__realVisibility() : document.visibilityState`)) !== 'hidden') return
+  console.log(`（${P}：効果音のあるおはなしで、ページが見えない状態だったので、前に出してから進める）`)
+  await send('Page.bringToFront').catch(() => {})
+  await waitFor(`(typeof window.__realVisibility === 'function' ? window.__realVisibility() : document.visibilityState) === 'visible'`, 5000)
+}
 async function bgmRequested(track, ms = 10000) {
   const file = `audio/bgm_${track}.mp3`
   for (let t = 0; t < ms; t += 100) {
@@ -911,6 +931,11 @@ async function playWordQuiz(ev, step, stepIndex, P, W) {
   quizTried.add(`${W}:${ev.chapter}`)
   const Q = `${P} 小テスト`
   const shots = SHOTS && firstInWidth
+  // この段階より前のおはなしで鳴らした効果音のファイルを、頼むまで少し待ってから開き直す（BUG-020）
+  const sfxBefore = [
+    ...new Set(ev.steps.slice(0, stepIndex).filter((x) => x.type === 'story').flatMap((s) => (stories.get(s.id)?.beats ?? []).filter((b) => b.type === 'sfx' && sfxManifest[b.id] !== undefined).map((b) => sfxManifest[b.id].src.split('?')[0]))),
+  ]
+  for (let t = 0; t < 5000 && !sfxBefore.every(sfxHeard); t += 100) await sleep(100)
   // 偽の読み上げを入れて開き直し（「聞いて選ぶ」を出すため）、イベントの続きから
   await evaluate(`localStorage.setItem('e2e:fakeSpeech', '1')`)
   await reload()
@@ -1101,6 +1126,8 @@ async function playEvent(ev, W) {
     }
     // 音のファイルがある効果音を鳴らすおはなしでは、最初の「次へ」を本物のマウス操作で押す（遊ぶ人がタップしたのと同じく、
     // ブラウザが利用者の操作と認めて、止まっていた音の出口を動かせるように。スクリプトの click() では動かせない）
+    // 効果音のあるおはなしは、ページが見えているのを確かめてから進める（見えない間は音の出口が止まり、効果音を鳴らさない。BUG-020）
+    if (step.type === 'story' && storySfxFilesOf(ev).length > 0) await ensureVisible(P)
     if (step.type === 'story' && !sfxTapped && storySfxFilesOf(ev).length > 0 && (await has('.dialogue__next'))) {
       sfxTapped = true
       const pt = await evaluate(`(() => { const r = document.querySelector('.dialogue__next').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 } })()`)
@@ -1187,8 +1214,15 @@ async function playEvent(ev, W) {
   for (const id of storySfxFilesOf(ev)) {
     const src = sfxManifest[id].src.split('?')[0]
     // 段階を進めるたびに記録した分も見る（途中でページを読み込み直すと、performance の記録は消えるため）
-    const loaded = () => [...sfxLoaded].some((n) => n.endsWith(src))
-    check(`${P}：おはなしの効果音 ${id}（${src}）を鳴らす`, loaded() || (await waitFor(`performance.getEntriesByType('resource').some((e) => e.name.includes(${JSON.stringify(src)}))`, 5000)), [...sfxLoaded].map((n) => n.split('/').at(-1)).join('・'))
+    // 読み込みが終わる前にページを開き直したときのため、ファイルを頼んだこと（Network.requestWillBeSent）でも確かめる（BUG-020）
+    const loadedByTiming = [...sfxLoaded].some((n) => n.endsWith(src)) || (await waitFor(`performance.getEntriesByType('resource').some((e) => e.name.includes(${JSON.stringify(src)}))`, 5000))
+    const heard = loadedByTiming || sfxHeard(src)
+    if (!loadedByTiming && heard) console.log(`（${P}：効果音 ${src} は、読み込みの記録がない〔読み込みが終わる前にページを開き直した〕ので、ファイルを頼んだ記録で確かめた）`)
+    check(
+      `${P}：おはなしの効果音 ${id}（${src}）を鳴らす`,
+      heard,
+      `読み込んだ ${[...sfxLoaded].map((n) => n.split('/').at(-1)).join('・') || 'なし'}／頼んだ ${[...sfxRequested].map((n) => n.split('/').at(-1)).join('・') || 'なし'}`,
+    )
   }
   const teacherScenes = ev.steps
     .filter((st) => st.type === 'story')
@@ -1287,6 +1321,7 @@ for (const [W, H, mobile] of WIDTHS) {
   await viewport(W, H, mobile)
   clearedChapters.clear()
   sfxLoaded.clear()
+  sfxRequested.clear()
   if (FROM === 1) {
     await freshStart()
     await start('はじめから')

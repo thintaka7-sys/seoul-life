@@ -178,11 +178,14 @@ for (const [W, H, mobile] of [
     const heading = await evaluate(`document.querySelector('.practice .step-heading')?.textContent ?? ''`)
     if (heading === '') break
     headings.add(heading)
-    // 正解：部品からなら、くっついた形。くっついた形からなら、元の形（見出し語）
+    // 正解：部品からなら、くっついた形。くっついた形からなら、元の形（src/learning/forms/forms.ts の baseOfForm と同じ：
+    // 縮んだ形〔contraction〕は部品をつないだ形〔전 → 저는〕、それ以外は単語の base、なければ見出し語）
     const prompt = (await plain('.practice .practice-ja, .practice .quiz-target')).replace(/\s+/g, '')
     const target = withForms.flatMap((v) => v.forms.map((f) => ({ v, f }))).find(({ f }) => (heading.includes('くっつけた') ? prompt.startsWith(`${f.parts.join('＋')}→`) : prompt === f.korean))
-    const answer = target === undefined ? '' : heading.includes('くっつけた') ? target.f.korean : (target.v.base?.korean ?? target.v.korean)
-    const ok = await evaluate(`(() => { const plain = (el) => { const c = el.cloneNode(true); c.querySelectorAll('rt').forEach(r => r.remove()); return c.textContent.replace(/\\s+/g, '') }; const b = [...document.querySelectorAll('.practice .choice__button')].find(b => plain(b).startsWith(${JSON.stringify(answer)})); if (!b) return false; b.click(); return true })()`)
+    const answer =
+      target === undefined ? '' : heading.includes('くっつけた') ? target.f.korean : target.f.kind === 'contraction' ? target.f.parts.join('') : (target.v.base?.korean ?? target.v.korean)
+    // 選択肢は、答えと同じ文字のものだけを押す（前は「答えで始まる」もので選んだので、전 の答えを 저 と読み、저건 などを押すことがあった。QA_REPORT BUG-019）
+    const ok = await evaluate(`(() => { const plain = (el) => { const c = el.cloneNode(true); c.querySelectorAll('rt, .quiz-option__meaning, .quiz-option__mark').forEach(r => r.remove()); return c.textContent.replace(/\\s+/g, '') }; const b = [...document.querySelectorAll('.practice .choice__button')].find(b => plain(b) === ${JSON.stringify(answer.replace(/\s+/g, ''))}); if (!b) return false; b.click(); return true })()`)
     if (!ok) break
     // 答えの表示が出るまで待つ（決まった時間だけ待つと、遅いときに読めず1問ずれた。Phase 6 区切り3）
     const shownFeedback = await waitFor(`!!document.querySelector('.practice .practice-feedback')`, 3000)

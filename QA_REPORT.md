@@ -37,7 +37,7 @@
 ## これまでの記録
 - Phase 0〜6 のチェックリスト・不具合（BUG-001〜017。すべて再検証OK）・各 Phase の検証結果と再検証・完了の記録は、Phase 6 の完了のとき（2026-12-16）に、そのまま docs/archive/QA_REPORT_phase0-6.md に移した（Claude Code が移した。中身は変えていない。書き換えない）。
 - Phase 8 の検証結果（Antigravity、2026-12-26）・検証のあとに見つかった不具合（BUG-018。再検証OK）・Phase 6 と Phase 8 の完了の記録は、Phase 8 の完了のとき（2026-12-27）に、このファイルの全文のまま docs/archive/QA_REPORT_phase8.md に移した（Claude Code が移した。中身は変えていない。書き換えない）。Phase 8 の検証の手順は docs/archive/QA_PHASE8.md。
-- **次の不具合の番号は BUG-019**。次の検証の結果は、このファイルのいちばん後ろに足す。
+- **次の不具合の番号は BUG-021**（Phase 9 の検証で BUG-019・020 を使った）。次の検証の結果は、このファイルのいちばん後ろに足す。
 
 ## 要実機確認
 - BUG-010：iPhone（Safari）で「ゆっくり」が遅くなるか。遅くならない場合は、知らせが出て「2回くり返す」で2回聞こえるか。設定の「読み上げの確認」で出る時間
@@ -173,6 +173,7 @@
 #### BUG-019：e2e `phase3.mjs` が「縮める前の形を選んでください」（`전` → `저는`）で正解を誤判定し2回連続 NG になる
 - **重大度**：Low（テストスクリプト `scripts/e2e/phase3.mjs` 側の不具合。ゲーム本体の正誤判定・復習記録は正常）
 - **状態**：未対応
+- **状態**：修正済み（再検証待ち）
 - **対象**：A4（`scripts/e2e/phase3.mjs` L184〜185）、画面幅 1280px
 - **再現手順**：
   1. `node scripts/e2e/phase3.mjs https://thintaka7-sys.github.io/seoul-life/` を実行する。
@@ -188,6 +189,7 @@
 #### BUG-020：e2e `playthrough.mjs`（公開URL・ヘッドレス Edge）で、開始直後の初回イベント（幅375px）のおはなし効果音ファイル確認が2回連続 NG になる
 - **重大度**：Low（テストスクリプト `scripts/e2e/playthrough.mjs`／ヘッドレス Edge の `visibilityState: hidden` 復帰・小テスト前リロードとのタイミング競合。ゲーム本体は正常）
 - **状態**：未対応
+- **状態**：修正済み（再検証待ち）
 - **対象**：A15（`--from 10 --to 10 --order reverse`）・A20（`--from 1`）で2回連続 NG、A17（`--from 20 --to 20 --order reverse`）の1回目でも発生（2回目で合格）。画面幅 375px
 - **再現手順**：
   1. 公開URLに対して `node scripts/e2e/playthrough.mjs https://thintaka7-sys.github.io/seoul-life/ --from 10 --to 10 --order reverse --width both`（A15）または `--from 1 --width both`（A20）を実行する。
