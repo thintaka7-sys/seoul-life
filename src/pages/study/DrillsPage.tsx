@@ -5,6 +5,7 @@ import { Notice } from '../../components/Notice'
 import { ScreenLayout } from '../../components/ScreenLayout'
 import { content } from '../../data'
 import { testProgress } from '../../game/tests/chapterTest'
+import { drillsInListOrder } from '../../learning/practice/drillOrder'
 
 /** 基礎ドリルと章末テストの一覧（GAME_SPEC 4-9）。ドリルは物語と関係なく、いつでも選べる（計画 Q9） */
 export function DrillsPage() {
@@ -22,7 +23,7 @@ export function DrillsPage() {
           <p>まだドリルがありません。</p>
         ) : (
           <ol className="lesson-list">
-            {content.drills.map((drill) => {
+            {drillsInListOrder(content.drills).map((drill) => {
               const correct = drill.items.filter((i) => save?.learning.drills[i.id] !== undefined).length
               return (
                 <li key={drill.id}>

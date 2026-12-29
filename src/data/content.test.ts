@@ -10,6 +10,8 @@ import { grammarBubbleIssues } from './grammarLimits'
 import { chapterTestKeys, chapterTurnIds, testSettings } from '../game/tests/chapterTest'
 import { formKeysOf } from '../learning/forms/forms'
 import { allDoneText } from '../game/events/objective'
+import { settleGrowth } from '../game/progression/growth'
+import { createNewSave } from '../storage/saveData'
 
 describe('data/ の実データ', () => {
   it('検証で問題が1件もない', () => {
@@ -1222,6 +1224,17 @@ describe('第20章（Phase 9 区切り5）', () => {
   it('文法カード grammar_040（〜(으)ㄹ 때）は吹き出しの形で、分かれ道の図と比べる図', () => {
     const g = content.grammar.find((x) => x.id === 'grammar_040')
     expect(g?.bubbles?.flatMap((b) => (b.figures ?? []).map((f) => f.type))).toEqual(['branch', 'compare'])
+  })
+
+  it('実績「第2部クリア」（achievement_026。第20章をクリアする・コイン100。一覧のいちばん下。区切り5 の Q3 の A）：第20章のイベントをすべて終えたら達成し、第19章までなら達成しない', () => {
+    expect(content.achievements.at(-1)).toMatchObject({ id: 'achievement_026', titleJa: '第2部クリア', descriptionJa: '第20章をクリアする', condition: { type: 'chapterCleared', target: 20 }, coins: 100, reviewed: true })
+    const ctx = { balance: content.balance, achievements: content.achievements, events: content.events, chapters: content.chapters }
+    const base = createNewSave('2026-12-29T00:00:00.000Z')
+    const upTo = (chapter: number) => ({ ...base, stats: { ...base.stats, levelShown: 1 }, progress: { ...base.progress, completedEvents: content.events.filter((e) => e.chapter <= chapter).map((e) => e.id) } })
+    expect(settleGrowth(upTo(19), ctx).achievements).not.toContain('achievement_026')
+    const done = settleGrowth(upTo(20), ctx)
+    expect(done.achievements).toContain('achievement_026')
+    expect(settleGrowth(done.save, ctx).achievements).toEqual([])
   })
 
   it('選択肢にしない組 pair_023（진짜／정말。どちらも「本当に」）', () => {
