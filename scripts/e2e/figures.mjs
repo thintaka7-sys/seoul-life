@@ -170,15 +170,21 @@ const readingLines = (root) =>
         const r = [...range.getClientRects()].find((x) => x.width > 0)
         tops.push(r === undefined ? null : r.top)
       }
+      // 折れ目：前の行の最後の字と次の行の最初の字のあいだ。行の終わりの空白は幅が 0 になる（tops が null）ので、
+      // あいだの字（飛ばした字）も見て、空白があれば空白の所で折れたとみなす
       const breaks = []
       let prev = null
       for (let i = 0; i < text.length; i++) {
         if (tops[i] === null) continue
-        if (prev !== null && tops[i] > tops[prev] + 4) breaks.push({ at: i, mid: !/\\s/.test(text[prev]) && !/\\s/.test(text[i]) })
+        if (prev !== null && tops[i] > tops[prev] + 4) breaks.push({ at: i, mid: !/\\s/.test(text.slice(prev, i + 1)) })
         prev = i
       }
+      // 枠より長い1語（その語が行の頭から始まっていて、それでも収まらない）は、語の途中で折ってよい（overflow-wrap: anywhere。Phase 9 区切り5 の Q1）
+      const lineStarts = [0, ...breaks.map((x) => x.at)]
+      const longWord = (x) => lineStarts.some((s) => s < x.at && !/\\s/.test(text.slice(s, x.at)))
+      const mark = (x) => text.slice(0, x.at) + '／' + text.slice(x.at)
       const fig = el.closest('.figure')
-      return { text, lines: breaks.length + 1, mid: breaks.filter((x) => x.mid).map((x) => text.slice(0, x.at) + '／' + text.slice(x.at)), figure: [...document.querySelectorAll(${JSON.stringify(`${root} .figure`)})].indexOf(fig) + 1, width: Math.round(el.getBoundingClientRect().width) }
+      return { text, lines: breaks.length + 1, mid: breaks.filter((x) => x.mid && !longWord(x)).map(mark), longWord: breaks.filter((x) => x.mid && longWord(x)).map(mark), figure: [...document.querySelectorAll(${JSON.stringify(`${root} .figure`)})].indexOf(fig) + 1, width: Math.round(el.getBoundingClientRect().width) }
     })
   })()`)
 
