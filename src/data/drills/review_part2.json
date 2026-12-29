@@ -1,0 +1,129 @@
+[
+  {
+    "id": "drill_023",
+    "titleJa": "第2部のまとめ",
+    "introJa": "第11〜19章の文法カード18枚の形を、1つずつ集めました。わからない形があったら、その章の文法カードを見なおしましょう。",
+    "questionCount": 10,
+    "items": [
+      {
+        "id": "dq_375",
+        "korean": "입어 봐요",
+        "pronunciation": "イボ ボァヨ",
+        "japanese": "着てみます"
+      },
+      {
+        "id": "dq_376",
+        "korean": "앉아도 돼요",
+        "pronunciation": "アンジャド ドェヨ",
+        "japanese": "座ってもいいです"
+      },
+      {
+        "id": "dq_377",
+        "korean": "따뜻한 커피",
+        "pronunciation": "ッタットゥタン コピ",
+        "japanese": "温かいコーヒー"
+      },
+      {
+        "id": "dq_378",
+        "korean": "이걸로 할게요",
+        "pronunciation": "イゴルロ ハルッケヨ",
+        "japanese": "これにします"
+      },
+      {
+        "id": "dq_379",
+        "korean": "감기에 걸려서",
+        "pronunciation": "カムギエ ゴルリョソ",
+        "japanese": "風邪をひいたので"
+      },
+      {
+        "id": "dq_380",
+        "korean": "맛있지만 비싸요",
+        "pronunciation": "マシッチマン ビッサヨ",
+        "japanese": "おいしいけれど高いです"
+      },
+      {
+        "id": "dq_381",
+        "korean": "영화를 볼 거예요",
+        "pronunciation": "ヨンファルル ボル ッコエヨ",
+        "japanese": "映画を見るつもりです"
+      },
+      {
+        "id": "dq_382",
+        "korean": "선물을 사러 가요",
+        "pronunciation": "ソンムルル サロ ガヨ",
+        "japanese": "プレゼントを買いに行きます"
+      },
+      {
+        "id": "dq_383",
+        "korean": "카드로 살 수 있어요",
+        "pronunciation": "カドゥロ サル ッス イッソヨ",
+        "japanese": "カードで買えます"
+      },
+      {
+        "id": "dq_384",
+        "korean": "일찍 가야 해요",
+        "pronunciation": "イルッチク カヤ ヘヨ",
+        "japanese": "早く行かなければなりません",
+        "alternatives": [
+          "일찍 가야 돼요"
+        ]
+      },
+      {
+        "id": "dq_385",
+        "korean": "맛있게 드세요",
+        "pronunciation": "マシッケ ドゥセヨ",
+        "japanese": "おいしく召し上がってください"
+      },
+      {
+        "id": "dq_386",
+        "korean": "바다가 예쁘네요",
+        "pronunciation": "パダガ イェップネヨ",
+        "japanese": "海がきれいですね"
+      },
+      {
+        "id": "dq_387",
+        "korean": "지갑을 찾고 있어요",
+        "pronunciation": "チガブル チャッコ イッソヨ",
+        "japanese": "財布を探しています"
+      },
+      {
+        "id": "dq_388",
+        "korean": "어제 본 영화",
+        "pronunciation": "オジェ ボン ヨンファ",
+        "japanese": "昨日見た映画"
+      },
+      {
+        "id": "dq_389",
+        "korean": "시간이 있으면",
+        "pronunciation": "シガニ イッスミョン",
+        "japanese": "時間があったら",
+        "alternatives": [
+          "시간 있으면"
+        ]
+      },
+      {
+        "id": "dq_390",
+        "korean": "추우니까",
+        "pronunciation": "チュウニッカ",
+        "japanese": "寒いから"
+      },
+      {
+        "id": "dq_391",
+        "korean": "부산에 간 적이 있어요",
+        "pronunciation": "プサネ ガン ジョギ イッソヨ",
+        "japanese": "釜山に行ったことがあります",
+        "alternatives": [
+          "부산에 간 적 있어요"
+        ]
+      },
+      {
+        "id": "dq_392",
+        "korean": "시험을 보려고 해요",
+        "pronunciation": "シホムル ボリョゴ ヘヨ",
+        "japanese": "試験を受けようと思います"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第20章で足すテーマ（設計：第2部の総復習）。第11〜19章の文法カード grammar_022〜039 の形を、1枚に1つずつ、順番に並べた（입어 봐요＝022 … 시험을 보려고 해요＝039）。例は、それぞれの文法カードの例や、その章の会話から取った。ほかの基本ドリルと同じく、初めから一覧に出る／確認：ChatGPT（2026-12-29）"
+  }
+]

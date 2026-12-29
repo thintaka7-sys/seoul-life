@@ -1,0 +1,232 @@
+[
+  {
+    "id": "reading_018",
+    "chapter": 20,
+    "titleJa": "ハナからの花見のさそい",
+    "style": "message",
+    "lines": [
+      {
+        "korean": "우리 할머니가 금요일에 서울에 오셔!",
+        "pronunciation": "ウリ ハルモニガ グミョイレ ソウレ オショ",
+        "japanese": "うちのおばあちゃんが、金曜日にソウルに来るの！",
+        "glosses": [
+          {
+            "text": "우리",
+            "vocab": "vocab_125",
+            "noteJa": "ここでは「うちの」"
+          },
+          {
+            "text": "할머니가",
+            "vocab": "vocab_366",
+            "noteJa": "할머니＋가"
+          },
+          {
+            "text": "금요일에",
+            "pronunciation": "クミョイレ",
+            "japanese": "金曜日に"
+          },
+          {
+            "text": "서울에",
+            "pronunciation": "ソウレ",
+            "japanese": "ソウルに"
+          },
+          {
+            "text": "오셔",
+            "vocab": "vocab_340",
+            "noteJa": "오다＋시（尊敬。grammar_032）＋어 → 오셔。目上の人のことを言う、タメ口の形"
+          }
+        ]
+      },
+      {
+        "korean": "토요일에 다 같이 꽃구경 가자!",
+        "pronunciation": "トヨイレ ダ ガチ ッコックギョン ガジャ",
+        "japanese": "土曜日に、みんなで花見に行こう！",
+        "glosses": [
+          {
+            "text": "토요일에",
+            "pronunciation": "トヨイレ",
+            "japanese": "土曜日に"
+          },
+          {
+            "text": "다 같이",
+            "pronunciation": "タ ガチ",
+            "japanese": "みんなで",
+            "noteJa": "다（みんな）＋같이（一緒に）。このあと覚える"
+          },
+          {
+            "text": "꽃구경",
+            "vocab": "vocab_458"
+          },
+          {
+            "text": "가자",
+            "pronunciation": "カジャ",
+            "japanese": "行こう",
+            "noteJa": "가다＋자（〜しよう。タメ口）"
+          }
+        ]
+      },
+      {
+        "korean": "4월 10일 토요일 낮 12시, 공원 정자 앞",
+        "pronunciation": "サウォル シビル トヨイル ナッ ヨルットゥシ コンウォン ジョンジャ アプ",
+        "japanese": "4月10日　土曜日　お昼の12時、公園のあずまやの前",
+        "glosses": [
+          {
+            "text": "4월",
+            "pronunciation": "サウォル",
+            "japanese": "4月",
+            "noteJa": "사월 と読む"
+          },
+          {
+            "text": "10일",
+            "pronunciation": "シビル",
+            "japanese": "10日",
+            "noteJa": "십 일 と読む。［시빌］"
+          },
+          {
+            "text": "토요일",
+            "pronunciation": "トヨイル",
+            "japanese": "土曜日"
+          },
+          {
+            "text": "낮",
+            "pronunciation": "ナッ",
+            "japanese": "昼"
+          },
+          {
+            "text": "12시",
+            "vocab": "vocab_198",
+            "noteJa": "열두 시 と読む。［열뚜 시］"
+          },
+          {
+            "text": "공원",
+            "vocab": "vocab_109"
+          },
+          {
+            "text": "정자",
+            "pronunciation": "チョンジャ",
+            "japanese": "あずまや",
+            "noteJa": "公園などにある、屋根のある休み所"
+          },
+          {
+            "text": "앞",
+            "vocab": "vocab_139"
+          }
+        ]
+      },
+      {
+        "korean": "돗자리는 수진 씨한테 물어봐 줘.",
+        "pronunciation": "トッチャリヌン スジン ッシハンテ ムロボァ ジュォ",
+        "japanese": "ござは、スジンさんに聞いてみてね。",
+        "glosses": [
+          {
+            "text": "돗자리는",
+            "vocab": "vocab_209",
+            "noteJa": "돗자리（ござ）＋는"
+          },
+          {
+            "text": "수진 씨한테",
+            "pronunciation": "スジン ッシハンテ",
+            "japanese": "スジンさんに",
+            "noteJa": "수진 씨＋한테（〜に）"
+          },
+          {
+            "text": "물어봐 줘",
+            "pronunciation": "ムロボァ ジュォ",
+            "japanese": "聞いてみて",
+            "noteJa": "묻다（たずねる）→ 물어＋보다（〜してみる。grammar_022）＋주다（〜してくれる）のタメ口。묻다 は 물어 と形が変わる"
+          }
+        ]
+      },
+      {
+        "korean": "지훈 씨한테도 말해 줘!",
+        "pronunciation": "チフン ッシハンテド マレ ジュォ",
+        "japanese": "ジフンさんにも言ってね！",
+        "glosses": [
+          {
+            "text": "지훈 씨한테도",
+            "pronunciation": "チフン ッシハンテド",
+            "japanese": "ジフンさんにも",
+            "noteJa": "지훈 씨＋한테（〜に）＋도（〜も）"
+          },
+          {
+            "text": "말해 줘",
+            "vocab": "vocab_220",
+            "noteJa": "말하다（言う）＋아/어 주다（〜してくれる）のタメ口。하다 は 해 になる"
+          }
+        ]
+      },
+      {
+        "korean": "김밥은 시장에서 사 가자!",
+        "pronunciation": "キムバブン シジャンエソ サ ガジャ",
+        "japanese": "キンパは、市場で買って行こう！",
+        "glosses": [
+          {
+            "text": "김밥은",
+            "vocab": "vocab_171",
+            "noteJa": "김밥＋은"
+          },
+          {
+            "text": "시장에서",
+            "vocab": "vocab_169",
+            "noteJa": "시장＋에서（〜で）"
+          },
+          {
+            "text": "사 가자",
+            "pronunciation": "サ ガジャ",
+            "japanese": "買って行こう",
+            "noteJa": "사다（買う）＋아 가다（〜して行く）＋자（〜しよう）"
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "type": "choice",
+        "questionJa": "花見はいつ？",
+        "choices": [
+          {
+            "textJa": "4月10日（土）のお昼12時",
+            "correct": true
+          },
+          {
+            "textJa": "4月9日（金）のお昼12時",
+            "correct": false
+          },
+          {
+            "textJa": "4月10日（土）の夕方6時",
+            "correct": false
+          }
+        ],
+        "explanationJa": "4월 10일 토요일 낮 12시（サウォル シビル トヨイル ナッ ヨルットゥシ）は「4月10日、土曜日、お昼の12時」です。금요일（金曜日）は、おばあさんがソウルに来る日です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "スジンさんに聞いてほしいことは？",
+        "choices": [
+          {
+            "textJa": "ござのこと",
+            "correct": true
+          },
+          {
+            "textJa": "キンパのこと",
+            "correct": false
+          },
+          {
+            "textJa": "花見の時間",
+            "correct": false
+          }
+        ],
+        "explanationJa": "돗자리는 수진 씨한테 물어봐 줘 は「ござは、スジンさんに聞いてみてね」です。キンパは、市場で買います（김밥은 시장에서 사 가자）。"
+      },
+      {
+        "type": "find",
+        "findIn": "lines",
+        "questionJa": "「金曜日に」はどれ？本文から探して押そう",
+        "answer": "금요일에",
+        "explanationJa": "금요일에（クミョイレ）は「金曜日に」です。금요일（金曜日）＋에（〜に）。おばあさんは、金曜日にソウルに来ます。토요일 は「土曜日」です。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第20章（event_094。先生との授業のあと、ハナから届いたメッセージ。style: message。ハナが送ったもの〔sent は付けない〕）。タメ口（오셔・가자・물어봐 줘・말해 줘・사 가자）。おばあさんのことは、タメ口でも尊敬の形（오셔）。次の3つの訪問（スジン＝ござ・ジフン・市場＝キンパ）へのつなぎ。曜日・정자・물어보다 は単語にせず、注釈で出す。案内らしく、日時と場所の行は文にしていない（reading_016 と同じ）／確認：ChatGPT（2026-12-29）"
+  }
+]

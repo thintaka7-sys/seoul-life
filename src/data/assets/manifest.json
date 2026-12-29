@@ -345,6 +345,11 @@
       "width": 1080,
       "height": 1935
     },
+    "cherry_park": {
+      "src": "assets/bg/cherry_park.webp?v=22cccbc028",
+      "width": 1080,
+      "height": 1935
+    },
     "seoul_station": {
       "src": "assets/bg/seoul_station.webp?v=a118fefab6",
       "width": 1080,
@@ -456,6 +461,11 @@
     },
     "cafe_topik": {
       "src": "assets/cg/cafe_topik.webp?v=b8c825eed6",
+      "width": 1080,
+      "height": 1920
+    },
+    "cherry_picnic": {
+      "src": "assets/cg/cherry_picnic.webp?v=cd74117553",
       "width": 1080,
       "height": 1920
     }
@@ -1100,6 +1110,16 @@
     "korea_map": {
       "src": "assets/fur/korea_map.webp?v=2aaee72719",
       "width": 174,
+      "height": 256
+    },
+    "knit_rug": {
+      "src": "assets/fur/knit_rug.webp?v=8380dcea07",
+      "width": 256,
+      "height": 149
+    },
+    "cherry_jar": {
+      "src": "assets/fur/cherry_jar.webp?v=b1f8b33fb3",
+      "width": 198,
       "height": 256
     }
   },
@@ -2536,6 +2556,64 @@
         "height": 225
       },
       "glow": null
+    },
+    "knit_rug": {
+      "box": {
+        "x": 8.3333,
+        "y": 60.4651,
+        "w": 79.1667,
+        "h": 25.5814
+      },
+      "itemBox": {
+        "x": 11.849,
+        "y": 61.1192,
+        "w": 75.1953,
+        "h": 24.673
+      },
+      "item": {
+        "src": "assets/room/knit_rug.webp?v=bb8ab7fc2d",
+        "width": 855,
+        "height": 495
+      },
+      "shadow": {
+        "src": "assets/room/knit_rug_shadow.webp?v=64b7287cc1",
+        "width": 855,
+        "height": 495
+      },
+      "glow": {
+        "src": "assets/room/knit_rug_glow.webp?v=cde3848949",
+        "width": 855,
+        "height": 495
+      }
+    },
+    "cherry_jar": {
+      "box": {
+        "x": 66.6667,
+        "y": 72.093,
+        "w": 33.3333,
+        "h": 27.907
+      },
+      "itemBox": {
+        "x": 70.7682,
+        "y": 74.3459,
+        "w": 29.2318,
+        "h": 23.9462
+      },
+      "item": {
+        "src": "assets/room/cherry_jar.webp?v=d8d503a0ff",
+        "width": 360,
+        "height": 540
+      },
+      "shadow": {
+        "src": "assets/room/cherry_jar_shadow.webp?v=4a78942c27",
+        "width": 360,
+        "height": 540
+      },
+      "glow": {
+        "src": "assets/room/cherry_jar_glow.webp?v=c555a69f6a",
+        "width": 360,
+        "height": 540
+      }
     }
   }
 }

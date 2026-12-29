@@ -20,8 +20,8 @@ const orderById = (id: string) => {
 }
 
 describe('本物の教材の注文の判定（BUG-011）', () => {
-  it('7つの注文がある（カフェ・コンビニ・市場・服屋・大きなカフェ・映画館の売店・第18章のコンビニの引っ越し祝いの買い物）', () => {
-    expect(content.orders.map((o) => o.id).sort()).toEqual(['order_001', 'order_002', 'order_003', 'order_004', 'order_005', 'order_006', 'order_007'])
+  it('8つの注文がある（カフェ・コンビニ・市場・服屋・大きなカフェ・映画館の売店・第18章のコンビニの引っ越し祝いの買い物・第20章の市場の花見の買い物）', () => {
+    expect(content.orders.map((o) => o.id).sort()).toEqual(['order_001', 'order_002', 'order_003', 'order_004', 'order_005', 'order_006', 'order_007', 'order_008'])
   })
 
   for (const order of content.orders) {

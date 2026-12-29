@@ -1,0 +1,105 @@
+[
+  {
+    "id": "drill_022",
+    "titleJa": "「〜とき」",
+    "introJa": "「〜するとき」は、パッチムがなければ ㄹ 때、あれば 을 때 を付けて言います（갈 때・먹을 때）。パッチム ㄹ は、そのまま 때 です（만들 때）。すんだことは 았/었을 때 です（왔을 때・먹었을 때）。",
+    "questionCount": 10,
+    "items": [
+      {
+        "id": "dq_360",
+        "korean": "갈 때",
+        "pronunciation": "カル ッテ",
+        "japanese": "行くとき"
+      },
+      {
+        "id": "dq_361",
+        "korean": "올 때",
+        "pronunciation": "オル ッテ",
+        "japanese": "来るとき"
+      },
+      {
+        "id": "dq_362",
+        "korean": "볼 때",
+        "pronunciation": "ポル ッテ",
+        "japanese": "見るとき"
+      },
+      {
+        "id": "dq_363",
+        "korean": "먹을 때",
+        "pronunciation": "モグル ッテ",
+        "japanese": "食べるとき"
+      },
+      {
+        "id": "dq_364",
+        "korean": "읽을 때",
+        "pronunciation": "イルグル ッテ",
+        "japanese": "読むとき"
+      },
+      {
+        "id": "dq_365",
+        "korean": "만들 때",
+        "pronunciation": "マンドゥル ッテ",
+        "japanese": "作るとき"
+      },
+      {
+        "id": "dq_366",
+        "korean": "놀 때",
+        "pronunciation": "ノル ッテ",
+        "japanese": "遊ぶとき"
+      },
+      {
+        "id": "dq_367",
+        "korean": "추울 때",
+        "pronunciation": "チュウル ッテ",
+        "japanese": "寒いとき"
+      },
+      {
+        "id": "dq_368",
+        "korean": "아플 때",
+        "pronunciation": "アプル ッテ",
+        "japanese": "具合が悪いとき"
+      },
+      {
+        "id": "dq_369",
+        "korean": "왔을 때",
+        "pronunciation": "ワッスル ッテ",
+        "japanese": "来たとき"
+      },
+      {
+        "id": "dq_370",
+        "korean": "먹었을 때",
+        "pronunciation": "モゴッスル ッテ",
+        "japanese": "食べたとき"
+      },
+      {
+        "id": "dq_371",
+        "korean": "만났을 때",
+        "pronunciation": "マンナッスル ッテ",
+        "japanese": "会ったとき"
+      },
+      {
+        "id": "dq_372",
+        "korean": "학생 때",
+        "pronunciation": "ハクセン ッテ",
+        "japanese": "学生のとき"
+      },
+      {
+        "id": "dq_373",
+        "korean": "시험 때",
+        "pronunciation": "シホム ッテ",
+        "japanese": "試験のとき"
+      },
+      {
+        "id": "dq_374",
+        "korean": "시간이 있을 때",
+        "pronunciation": "シガニ イッスル ッテ",
+        "japanese": "時間があるとき",
+        "alternatives": [
+          "시간 있을 때"
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第20章で足すテーマ（設計：「〜とき（-(으)ㄹ 때）」）。ほかの基本ドリルと同じく、初めから一覧に出る。図はなし（分かれ道の図は grammar_040 の吹き出しにある）。ㅂ の変わり方（추울 때）、ㅡ が消える 아플 때、すんだこと（왔을 때・먹었을 때・만났을 때）、名詞＋때（학생 때・시험 때）も入れた。아프다・춥다 は第9・11章までに出た言葉。살다（住む）の 살 때 は、사다（買う）の 살 때 と同じ形になるので入れなかった。점심때 は一語で書く言葉なので入れなかった／確認：ChatGPT（2026-12-29）"
+  }
+]

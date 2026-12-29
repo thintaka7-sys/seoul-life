@@ -1,0 +1,262 @@
+[
+  {
+    "id": "event_094",
+    "chapter": 20,
+    "location": "home",
+    "requires": [
+      "event_093"
+    ],
+    "objectiveJa": "先生と、桜の季節の話をしよう",
+    "actionJa": "授業を受ける",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "第20章のはじまりです。韓国に来て、もうすぐ半年。第2部の最後の章です。"
+      },
+      {
+        "type": "story",
+        "id": "story_071"
+      },
+      {
+        "type": "message",
+        "textJa": "「〜するとき」「〜したとき」の言い方と、春と思い出の言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_464",
+          "vocab_465",
+          "vocab_466",
+          "vocab_467",
+          "vocab_468",
+          "vocab_469",
+          "vocab_470"
+        ],
+        "grammar": [
+          "grammar_040"
+        ]
+      },
+      {
+        "type": "message",
+        "textJa": "ハナからのメッセージを読んでみましょう。"
+      },
+      {
+        "type": "reading",
+        "id": "reading_018"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "カフェのジフンさん、お隣のスジンさん、市場のおかみさんを、花見に誘いに行きましょう。好きな順に回れます。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-29）。第20章のはじめ。4月7日（水）の夜、ソウルの家（home）。先生とビデオ通話の授業（おはなし。桜が咲いた → 去年の10月に来てから、もう半年 → 처음 한국에 왔을 때 기억나요?〔grammar_040 の導入〕→ TOPIK に申し込んだ）→ 春と思い出の言葉と grammar_040 → ハナのメッセージ（reading_018。おばあさんが金曜日にソウルに来る・土曜日に花見・ござはスジンに・ジフンにも・キンパは市場で）→ 聞き取り → 好きな順の訪問（第10章の event_037 と同じ形）"
+  },
+  {
+    "id": "event_095",
+    "chapter": 20,
+    "location": "cafe",
+    "requires": [
+      "event_094"
+    ],
+    "objectiveJa": "カフェのジフンさんを、花見に誘おう",
+    "actionJa": "カフェに入る",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "カフェは、今日もお客さんでにぎわっています。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_471"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "cafe_022"
+      },
+      {
+        "type": "message",
+        "textJa": "ジフンさんは、店の仕事が終わってから、コーヒーを持って来てくれるそうです。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-29）。第20章（好きな順の訪問の1つ）。カフェ（cafe）でジフンを花見に誘う（cafe_022。시간이 있으면 같이 꽃구경 가요 → 일본에서 꽃구경을 한 적이 있어요 → 열두 시에 공원에서 만나요）"
+  },
+  {
+    "id": "event_096",
+    "chapter": 20,
+    "location": "home",
+    "requires": [
+      "event_094"
+    ],
+    "objectiveJa": "お隣のスジンさんを、花見に誘おう",
+    "actionJa": "スジンさんの家に行く",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "お隣のスジンさんの家を、たずねてみましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_472"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "background",
+        "id": "entrance"
+      },
+      {
+        "type": "conversation",
+        "id": "home_018"
+      },
+      {
+        "type": "background",
+        "id": "home"
+      },
+      {
+        "type": "message",
+        "textJa": "スジンさんが、ござと、お餅といちごを持って来てくれることになりました。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-29）。第20章（好きな順の訪問の1つ）。スジンの家の前（背景 entrance。第10・18章と同じ）でスジンを花見に誘う（home_018。꽃구경을 가려고 해요 → 하나 씨 할머니도 같이 가세요 → 돗자리는 제가 가져갈게요 → 김밥은 시장에서 살 거예요 → 처음 만났을 때도 제가 떡을 줬죠?）"
+  },
+  {
+    "id": "event_097",
+    "chapter": 20,
+    "location": "market",
+    "requires": [
+      "event_094"
+    ],
+    "objectiveJa": "市場で、花見のキンパを買おう",
+    "actionJa": "屋台に行く",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "市場のおかみさんの屋台に、寄ってみましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_473"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "market_007"
+      },
+      {
+        "type": "order",
+        "id": "order_008"
+      },
+      {
+        "type": "message",
+        "textJa": "おかみさんが「サービスよ！写真、たくさん撮ってきてね」と言って、お餅のパックも入れてくれました。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-29）。第20章（好きな順の訪問の1つ）。市場（market）のおかみの屋台で、花見のキンパを買う（market_007。김밥을 사러 왔어요 → 다 같이 꽃구경 가요 → 注文 order_008〔イベントの中だけ。屋台のメニュー menu_003〕）"
+  },
+  {
+    "id": "event_098",
+    "chapter": 20,
+    "location": "park",
+    "requires": [
+      "event_095",
+      "event_096",
+      "event_097"
+    ],
+    "objectiveJa": "桜の公園で、みんなと花見をしよう",
+    "actionJa": "公園に行く",
+    "steps": [
+      {
+        "type": "story",
+        "id": "story_072"
+      },
+      {
+        "type": "background",
+        "id": "cherry_park"
+      },
+      {
+        "type": "message",
+        "textJa": "久しぶりに会ったときの言葉と、気持ちを伝える言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_474",
+          "vocab_475",
+          "vocab_476",
+          "vocab_477",
+          "vocab_478"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "park_005"
+      },
+      {
+        "type": "message",
+        "textJa": "おばあさんが、桜の花の色の、手編みの敷物をくれました。ハナとも、話してみましょう。"
+      },
+      {
+        "type": "conversation",
+        "id": "park_006"
+      },
+      {
+        "type": "story",
+        "id": "story_073"
+      },
+      {
+        "type": "listening"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-29）。第20章。4月10日（土）のお昼、公園（park）。場面の背景を cherry_park に切り替える（第14章の snow_park と同じ。公園のふだんの背景は変えない）。ハナ・おばあさん・スジンと花見（おはなし。一枚絵 cherry_picnic）→ 気持ちを伝える言葉 → おばあさんと会話（park_005。잘 지내세요? → 벚꽃 좋아하세요? → 手編みの敷物をもらう）→ ハナと会話（park_006。처음 만났을 때 기억나? → 안녕하세요만 할 수 있었어 → 다 하나 덕분이야）→ ジフンがコーヒーを持って来て、5人で写真（おはなし）→ 聞き取り。終えると、桜色の手編みの敷物（furniture_054。おばあさんから）をもらう（giftEvent: event_098）"
+  },
+  {
+    "id": "event_099",
+    "chapter": 20,
+    "location": "home",
+    "requires": [
+      "event_098"
+    ],
+    "objectiveJa": "先生と、韓国での半年をふり返ろう",
+    "actionJa": "家に帰る",
+    "steps": [
+      {
+        "type": "story",
+        "id": "story_074"
+      },
+      {
+        "type": "message",
+        "textJa": "最後に、力が伸びたことを言う言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_479",
+          "vocab_480"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "column",
+        "id": "column_020"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "chapterEnd",
+        "textJa": "第20章「韓国生活半年」、クリアです！これまでの言い方を組み合わせて、思い出や、できるようになったことを話せるようになりました。韓国での半年、本当におつかれさまでした！"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-29）。第20章の終わり（第2部の終わり）。4月10日（土）の夜、ソウルの家（home）。もらった敷物を敷く → 先生とビデオ通話で半年をふり返る（おはなし。처음 수업했을 때 기억나요? → 실력이 많이 늘었어요 → 반년 동안 정말 수고했어요 → 第2部を閉じるナレーション）→ 실력・늘어요 → コラム（韓国の桜と花見）→ 聞き取り → 章の終わり。新しい画面は作らない（GAME_SPEC 5章 第20章）。実績「第2部クリア」は Claude Code が足す"
+  }
+]

@@ -244,6 +244,7 @@
     { "id": "hospital", "file": "bg_hospital" },
     { "id": "hospital_lobby", "file": "bg_hospital_lobby" },
     { "id": "snow_park", "file": "bg_snow_park" },
+    { "id": "cherry_park", "file": "bg_cherry_park" },
     { "id": "seoul_station", "file": "bg_seoul_station" },
     { "id": "ktx", "file": "bg_ktx" },
     { "id": "grandma_house", "file": "bg_grandma_house" },
@@ -261,7 +262,8 @@
     { "id": "busan_sea", "file": "cg_busan_sea" },
     { "id": "cinema_screen", "file": "cg_cinema_screen" },
     { "id": "housewarming_table", "file": "cg_housewarming_table" },
-    { "id": "cafe_topik", "file": "cg_cafe_topik" }
+    { "id": "cafe_topik", "file": "cg_cafe_topik" },
+    { "id": "cherry_picnic", "file": "cg_cherry_picnic" }
   ],
   "bookWidth": 1200,
   "books": [

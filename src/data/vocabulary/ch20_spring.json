@@ -1,0 +1,412 @@
+[
+  {
+    "id": "vocab_464",
+    "korean": "벚꽃",
+    "pronunciation": "ポッコッ",
+    "japanese": "桜・桜の花",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "벚꽃이 피었어요.",
+    "examplePronunciation": "ポッコチ ピオッソヨ",
+    "exampleJapanese": "桜が咲きました。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第20章（家具の名前にも使う）。벚나무（桜の木）の 꽃（花。vocab_256）。読みは［벋꼳］。벚꽃이 は［벋꼬치］。桜の花見は 벚꽃 구경 とも言う（꽃구경 は第19章）／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_465",
+    "korean": "봄",
+    "pronunciation": "ポム",
+    "japanese": "春",
+    "partOfSpeech": "noun",
+    "genre": "time",
+    "level": 1,
+    "example": "봄이 왔어요.",
+    "examplePronunciation": "ポミ ワッソヨ",
+    "exampleJapanese": "春が来ました。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第20章。季節の言葉：봄（春）・여름（夏）・가을（秋）・겨울（冬）。봄에（春に）／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_466",
+    "korean": "피어요",
+    "pronunciation": "ピオヨ",
+    "japanese": "咲きます",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "꽃이 피어요.",
+    "examplePronunciation": "ッコチ ピオヨ",
+    "exampleJapanese": "花が咲きます。",
+    "base": {
+      "korean": "피다",
+      "pronunciation": "ピダ",
+      "japanese": "咲く"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "피어요",
+        "pronunciation": "ピオヨ",
+        "parts": [
+          "피",
+          "어요"
+        ],
+        "wrong": [
+          "피아요"
+        ],
+        "noteJa": "最後の母音が ㅣ なので 어요"
+      },
+      {
+        "kind": "past",
+        "korean": "피었어요",
+        "pronunciation": "ピオッソヨ",
+        "parts": [
+          "피",
+          "었어요"
+        ],
+        "wrong": [
+          "피았어요"
+        ],
+        "noteJa": "過去の形。話し言葉では 폈어요 とも言う"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第20章。花が「咲く」。〇〇이/가 피어요（〇〇が咲きます）。花が「散る」は 져요（지다）／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_467",
+    "korean": "반년",
+    "pronunciation": "パンニョン",
+    "japanese": "半年",
+    "partOfSpeech": "noun",
+    "genre": "time",
+    "level": 1,
+    "example": "벌써 반년이에요.",
+    "examplePronunciation": "ポルッソ バンニョニエヨ",
+    "exampleJapanese": "もう半年です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第20章。漢字語で「半年」。반（半分）＋년（年）。1年は 일 년、1か月は 한 달（第10章）／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_468",
+    "korean": "벌써",
+    "pronunciation": "ポルッソ",
+    "japanese": "もう・早くも",
+    "partOfSpeech": "adverb",
+    "genre": "time",
+    "level": 1,
+    "example": "벌써 4월이에요.",
+    "examplePronunciation": "ポルッソ サウォリエヨ",
+    "exampleJapanese": "もう4月です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第20章。思っていたより早いときに言う。第10章の先生の 벌써 한 달이에요!（もう1か月ですね！）でも出た／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_469",
+    "korean": "기억나요",
+    "pronunciation": "キオンナヨ",
+    "japanese": "覚えています・思い出します",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "그때가 기억나요.",
+    "examplePronunciation": "クッテガ ギオンナヨ",
+    "exampleJapanese": "あのときのことを覚えています。",
+    "base": {
+      "korean": "기억나다",
+      "pronunciation": "キオンナダ",
+      "japanese": "思い出す・覚えている"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "기억나요",
+        "pronunciation": "キオンナヨ",
+        "parts": [
+          "기억나",
+          "아요"
+        ],
+        "wrong": [
+          "기억나아요"
+        ],
+        "noteJa": "最後の母音が ㅏ なので 아요。나＋아요 は 나요 に縮む"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第20章。기억（記憶）＋나다（出る）。「記憶が出てくる」で「覚えている・思い出す」。読みは［기엉나요］。기억나요?（覚えていますか）とたずねる。그때（あのとき）／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_470",
+    "korean": "긴장해요",
+    "pronunciation": "キンジャンヘヨ",
+    "japanese": "緊張します",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "처음에는 정말 긴장했어요.",
+    "examplePronunciation": "チョウメヌン ジョンマル ギンジャンヘッソヨ",
+    "exampleJapanese": "最初は、本当に緊張しました。",
+    "base": {
+      "korean": "긴장하다",
+      "pronunciation": "キンジャンハダ",
+      "japanese": "緊張する"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "긴장해요",
+        "pronunciation": "キンジャンヘヨ",
+        "parts": [
+          "긴장하",
+          "여요"
+        ],
+        "wrong": [
+          "긴장하요"
+        ],
+        "noteJa": "하다 で終わる言葉は、하다 が 해요 になる（つまずきリスト V01）"
+      },
+      {
+        "kind": "past",
+        "korean": "긴장했어요",
+        "pronunciation": "キンジャンヘッソヨ",
+        "parts": [
+          "긴장하",
+          "였어요"
+        ],
+        "wrong": [
+          "긴장하았어요"
+        ],
+        "noteJa": "過去の形。하다 は 했어요"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第20章。漢字語で「緊張」＋하다。試験や、初めての場所で／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_471",
+    "korean": "손님",
+    "pronunciation": "ソンニム",
+    "japanese": "お客さん",
+    "partOfSpeech": "noun",
+    "genre": "people",
+    "level": 1,
+    "example": "오늘은 손님이 많아요.",
+    "examplePronunciation": "オヌルン ソンニミ マナヨ",
+    "exampleJapanese": "今日は、お客さんが多いです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第20章。店のお客さんや、家に来るお客さん。店の人がお客さんに呼びかけるときにも使う：손님, 뭐 드릴까요?（お客さま、何になさいますか）／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_472",
+    "korean": "딸기",
+    "pronunciation": "ッタルギ",
+    "japanese": "いちご",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "저는 딸기를 좋아해요.",
+    "examplePronunciation": "チョヌン ッタルギルル ジョアヘヨ",
+    "exampleJapanese": "私は、いちごが好きです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第20章。韓国では、冬から春がいちごの季節。딸기 우유（いちご牛乳）も人気／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_473",
+    "korean": "다 같이",
+    "pronunciation": "タ ガチ",
+    "japanese": "みんなで",
+    "partOfSpeech": "expression",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "다 같이 사진을 찍어요.",
+    "examplePronunciation": "タ ガチ サジヌル ッチゴヨ",
+    "exampleJapanese": "みんなで写真を撮ります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第20章。다（みんな・全部）＋같이（一緒に。vocab_112）。読みは［다 가치］。乾杯のときの 자, 다 같이!（さあ、みんなで！）は、第18章でも出た／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_474",
+    "korean": "지내요",
+    "pronunciation": "チネヨ",
+    "japanese": "過ごします・暮らします",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "잘 지냈어요?",
+    "examplePronunciation": "チャル ジネッソヨ",
+    "exampleJapanese": "元気でしたか？",
+    "base": {
+      "korean": "지내다",
+      "pronunciation": "チネダ",
+      "japanese": "過ごす・暮らす"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "지내요",
+        "pronunciation": "チネヨ",
+        "parts": [
+          "지내",
+          "어요"
+        ],
+        "wrong": [
+          "지내아요"
+        ],
+        "noteJa": "最後の母音が ㅐ なので 어요。내＋어요 は 내요 に縮む"
+      },
+      {
+        "kind": "past",
+        "korean": "지냈어요",
+        "pronunciation": "チネッソヨ",
+        "parts": [
+          "지내",
+          "었어요"
+        ],
+        "wrong": [
+          "지내았어요"
+        ],
+        "noteJa": "過去の形"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第20章。잘 지내요?（元気ですか）・잘 지냈어요?（元気でしたか）は、久しぶりに会ったときのあいさつ。目上の人には 잘 지내세요?（grammar_032）／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_475",
+    "korean": "덕분에",
+    "pronunciation": "トクプネ",
+    "japanese": "おかげで",
+    "partOfSpeech": "expression",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "선생님 덕분에 합격했어요.",
+    "examplePronunciation": "ソンセンニム ドクプネ ハプキョケッソヨ",
+    "exampleJapanese": "先生のおかげで、合格しました。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第20章。덕분（おかげ）＋에。〇〇 덕분이에요（〇〇のおかげです）とも言う。ふつう、よいことに使う。때문에（〜のために・〜が原因で）は、よくないことの「〜のせいで」によく使う／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_476",
+    "korean": "앞으로",
+    "pronunciation": "アプロ",
+    "japanese": "これから・今後",
+    "partOfSpeech": "expression",
+    "genre": "time",
+    "level": 1,
+    "example": "앞으로 열심히 공부할 거예요.",
+    "examplePronunciation": "アプロ ヨルッシミ ゴンブハル ッコエヨ",
+    "exampleJapanese": "これから、一生懸命勉強するつもりです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第20章。앞（前。vocab_139）＋으로（〜へ）。「前へ」から「これから・今後」。앞으로도（これからも）／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_477",
+    "korean": "대단해요",
+    "pronunciation": "テダネヨ",
+    "japanese": "すごいです",
+    "partOfSpeech": "adjective",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "정말 대단해요!",
+    "examplePronunciation": "チョンマル デダネヨ",
+    "exampleJapanese": "本当にすごいです！",
+    "base": {
+      "korean": "대단하다",
+      "pronunciation": "テダナダ",
+      "japanese": "すごい"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "대단해요",
+        "pronunciation": "テダネヨ",
+        "parts": [
+          "대단하",
+          "여요"
+        ],
+        "wrong": [
+          "대단하요"
+        ],
+        "noteJa": "하다 で終わる言葉は、하다 が 해요 になる（つまずきリスト V01）"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第20章。人のしたことに感心したときに言う。ㅎ がほとんど聞こえず、読みは［대다내요］。タメ口は 대단해（すごいね）／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_478",
+    "korean": "진짜",
+    "pronunciation": "チンッチャ",
+    "japanese": "本当に（話し言葉）",
+    "partOfSpeech": "adverb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "진짜 맛있어요!",
+    "examplePronunciation": "チンッチャ マシッソヨ",
+    "exampleJapanese": "本当においしいです！",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第20章。정말（本当に。vocab_243）と同じ意味で、話し言葉でよく使う（해요体でも、タメ口でも）。진짜?（本当？）／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_479",
+    "korean": "실력",
+    "pronunciation": "シルリョク",
+    "japanese": "実力・（ことばの）力",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "한국어 실력이 늘었어요.",
+    "examplePronunciation": "ハングゴ シルリョギ ヌロッソヨ",
+    "exampleJapanese": "韓国語の力が伸びました。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第20章。漢字語で「実力」。読みは［실력］。한국어 실력（韓国語の力）／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "vocab_480",
+    "korean": "늘어요",
+    "pronunciation": "ヌロヨ",
+    "japanese": "増えます・上達します",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "실력이 많이 늘었어요.",
+    "examplePronunciation": "シルリョギ マニ ヌロッソヨ",
+    "exampleJapanese": "力がずいぶん伸びました。",
+    "base": {
+      "korean": "늘다",
+      "pronunciation": "ヌルダ",
+      "japanese": "増える・上達する"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "늘어요",
+        "pronunciation": "ヌロヨ",
+        "parts": [
+          "늘",
+          "어요"
+        ],
+        "wrong": [
+          "늘아요"
+        ],
+        "noteJa": "最後の母音が ㅡ なので 어요"
+      },
+      {
+        "kind": "past",
+        "korean": "늘었어요",
+        "pronunciation": "ヌロッソヨ",
+        "parts": [
+          "늘",
+          "었어요"
+        ],
+        "wrong": [
+          "늘았어요"
+        ],
+        "noteJa": "過去の形"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-29）。第20章。数や量が増える、力が伸びる。친구가 늘었어요（友だちが増えました）／確認：ChatGPT（2026-12-29）"
+  }
+]
