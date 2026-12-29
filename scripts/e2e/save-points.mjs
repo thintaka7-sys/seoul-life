@@ -1,6 +1,6 @@
-// Antigravity の検証（Phase 5 区切り8。docs/archive/QA_PHASE5.md、Phase 6 区切り6。docs/archive/QA_PHASE6.md、Phase 8。docs/archive/QA_PHASE8.md）で使う、始める場所のセーブデータの決まり。
-// Phase 8 の検証は qa/phase8-saves/（セーブデータ v9・設定 v9。Phase 6 の場所も、今の中身で書き出し直す）。
-// qa/phase5-saves/・qa/phase6-saves/ は、それぞれの検証の記録として残す（作り直さない）。
+// Antigravity の検証（Phase 5 区切り8。docs/archive/QA_PHASE5.md、Phase 6 区切り6。docs/archive/QA_PHASE6.md、Phase 8。docs/archive/QA_PHASE8.md、Phase 9。QA_PHASE9.md）で使う、始める場所のセーブデータの決まり。
+// Phase 9 の検証は qa/phase9-saves/（セーブデータ v9・設定 v9。Phase 6・8 の場所も、今の中身で書き出し直す。Phase 9 区切り5 の Q4 の A）。
+// qa/phase5-saves/・qa/phase6-saves/・qa/phase8-saves/ は、それぞれの検証の記録として残す（作り直さない）。
 // playthrough.mjs --from 1 --save-points <フォルダ> が、第1章から遊び通す途中でこの場所に来るたびに、
 // ゲームの「ファイルに書き出す」と同じ形（format: seoul-life-export）でセーブデータを書き出す。
 // 本当に遊んで着いた状態なので、覚えた単語・コイン・家具・読んだ絵本の記録がそろう。ゲームの動きは変えない（裏口は作らない）。
@@ -55,22 +55,37 @@ export const SAVE_POINTS = [
   { file: 'ch14-snow-park', before: 'event_062', ja: '第14章 event_062（公園でハナと会う。雪の公園）の前' },
   { file: 'ch15-seoul-station', before: 'event_069', ja: '第15章 event_069（ソウル駅で切符を買う）の前' },
   { file: 'ch15-ktx', before: 'event_072', ja: '第15章 event_072（KTX に乗る）の前' },
-  { file: 'all-clear', end: true, ja: 'すべてのイベント（第1〜15章）を終えた所' },
+  // Phase 9：第16〜20章の始まりと、(B) の項目の始まり（QA_PHASE9.md 4章）
+  ...[16, 17, 18, 19, 20].map((c) => ({ file: `ch${c}-start`, before: firstOf(c), ja: `第${c}章の始まりの手前（第${c - 1}章までを終えた所）` })),
+  { file: 'ch16-busan-visits', before: 'event_076', ja: '第16章 event_075（お正月の朝）を終え、魚市場・海辺を好きな順に回る前（釜山のマップ）' },
+  { file: 'ch17-cinema', before: 'event_080', ja: '第17章 event_080（映画館でチケットとおやつを買う）の前。映画館が開いた所' },
+  { file: 'ch17-cinema-order', at: { event: 'event_080', step: stepOf('event_080', (s) => s.type === 'order' && s.id === 'order_006') }, ja: '第17章 event_080 の、映画館の売店の注文（order_006）の手前' },
+  { file: 'ch18-store-order', at: { event: 'event_086', step: stepOf('event_086', (s) => s.type === 'order' && s.id === 'order_007') }, ja: '第18章 event_086 の、コンビニの引っ越し祝いの買い物（order_007）の手前' },
+  { file: 'ch18-party', before: 'event_088', ja: '第18章 event_088（友だちを迎えて引っ越し祝い）の前' },
+  { file: 'ch19-book', at: { event: 'event_091', step: stepOf('event_091', (s) => s.type === 'book' && s.id === 'book_002') }, ja: '第19章 event_091 の、2冊目の絵本（book_002「흥부와 놀부」）を読む段階の手前' },
+  { file: 'ch19-cafe-teacher', before: 'event_092', ja: '第19章 event_092（カフェで先生と話す）の前。カフェに先生が立つ' },
+  // 訪問はファイルの順に遊ぶ（--order forward）：event_095（カフェ）を終え、残りは 096（家の前）・097（市場）
+  { file: 'ch20-visits-1', before: 'event_096', ja: '第20章の花見の誘いを1つ（カフェ）終えた所。残りは家の前・市場（HUD は「残り2」）' },
+  { file: 'ch20-market-order', at: { event: 'event_097', step: stepOf('event_097', (s) => s.type === 'order' && s.id === 'order_008') }, ja: '第20章 event_097 の、市場の花見の買い物（order_008。イベントの中だけ）の手前' },
+  { file: 'ch20-cherry-park', before: 'event_098', ja: '第20章の誘いを3つとも終え、桜の公園の花見（event_098）の前' },
+  { file: 'ch20-last', before: 'event_099', ja: '第20章 event_099（先生と半年をふり返る。第2部の最後のイベント）の前' },
+  { file: 'all-clear', end: true, ja: 'すべてのイベント（第1〜20章）を終えた所' },
   // Phase 6：ノートの「もう一度書く」リストに単語がある所。all-clear から、ノートを1回（覚えた単語ぜんぶ・5問）本当に書き、
   // 1問目に △、2問目に × を付けた（リストに2語。書いた回数1・経験値とスタンプも、書いたとおりに付く）
   { file: 'note-retry', noteRetry: true, ja: 'all-clear から、ノートを1回書き、△ と × を1つずつ付けた所（「もう一度書く」リストに2語）' },
 ]
 
 /**
- * Phase 8：第2部の家具11点（furniture_035〜045）をすべて持っている所。all-clear から、カタログの6点（buy）を
+ * Phase 9：第16〜20章の家具10点（furniture_046〜055）をすべて持っている所。all-clear から、カタログの5点（buy）を
  * ゲームのカタログで本当に買って書き出す（もらう5点は、遊び通す途中でもらっている）。レベル・コインが足りなければ、
- * ファイルを作る側でレベル（経験値）とコインだけを足してから買う（足したことは手順書（Phase 8 は docs/archive/QA_PHASE8.md）の一覧に書く）
+ * ファイルを作る側でレベル（経験値）とコインだけを足してから買う（足したことは手順書 QA_PHASE9.md の一覧に書く）。
+ * Phase 8 の検証（docs/archive/QA_PHASE8.md）では、第11〜15章の家具11点（furniture_035〜045）だった
  */
 export const FURNITURE_ALL = {
   file: 'furniture-all',
-  buy: ['furniture_036', 'furniture_038', 'furniture_040', 'furniture_041', 'furniture_043', 'furniture_044'],
-  all: ['furniture_035', 'furniture_036', 'furniture_037', 'furniture_038', 'furniture_039', 'furniture_040', 'furniture_041', 'furniture_042', 'furniture_043', 'furniture_044', 'furniture_045'],
-  ja: 'all-clear から、第2部のカタログの家具6点をゲームのカタログで買った所（第2部の家具11点をすべて持っている）',
+  buy: ['furniture_047', 'furniture_048', 'furniture_049', 'furniture_053', 'furniture_055'],
+  all: ['furniture_046', 'furniture_047', 'furniture_048', 'furniture_049', 'furniture_050', 'furniture_051', 'furniture_052', 'furniture_053', 'furniture_054', 'furniture_055'],
+  ja: 'all-clear から、第16〜20章のカタログの家具5点をゲームのカタログで買った所（第16〜20章の家具10点をすべて持っている）',
 }
 
 /** all-clear のレベル・コインで家具を買えないときに作る、家具の確かめ用のデータ（レベル・コインを足したもの） */

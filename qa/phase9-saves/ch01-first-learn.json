@@ -1,0 +1,78 @@
+{
+  "format": "seoul-life-export",
+  "exportVersion": 1,
+  "exportedAt": "2026-12-29T12:39:10.156Z",
+  "save": {
+    "version": 9,
+    "createdAt": "2026-12-29T12:39:03.371Z",
+    "updatedAt": "2026-12-29T12:39:09.981Z",
+    "progress": {
+      "currentLocationId": "home",
+      "completedEvents": [],
+      "activeEvent": {
+        "id": "event_004",
+        "step": 3
+      },
+      "storiesSeen": {
+        "story_001": {
+          "seenAt": "2026-12-29T12:39:07.000Z"
+        },
+        "story_002": {
+          "seenAt": "2026-12-29T12:39:09.574Z"
+        }
+      },
+      "booksRead": {},
+      "notices": []
+    },
+    "learning": {
+      "words": {},
+      "grammar": {},
+      "conversations": {},
+      "hangul": {},
+      "listening": {},
+      "review": {},
+      "drills": {},
+      "tests": {},
+      "seen": {},
+      "readings": {},
+      "orders": {},
+      "forms": {}
+    },
+    "stats": {
+      "xp": 0,
+      "coins": 0,
+      "levelShown": 1
+    },
+    "achievements": {},
+    "home": {
+      "owned": {},
+      "placement": {}
+    },
+    "daily": {
+      "stamps": [],
+      "rewards": {}
+    },
+    "note": {
+      "introSeen": false,
+      "sessions": 0,
+      "retry": [],
+      "xpDay": null
+    }
+  },
+  "settings": {
+    "version": 9,
+    "furigana": "recommended",
+    "translation": "always",
+    "speechRate": "normal",
+    "textSpeed": "normal",
+    "soundEffects": true,
+    "effects": "normal",
+    "voiceInput": true,
+    "voiceInputNoticeSeen": false,
+    "bgm": true,
+    "bgmVolume": 60,
+    "sfxVolume": 80,
+    "wordQuiz": true,
+    "noteHint": true
+  }
+}
