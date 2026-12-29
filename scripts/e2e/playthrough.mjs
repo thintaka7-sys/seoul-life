@@ -68,6 +68,7 @@ const columns = byId(readDir('columns'))
 const books = byId(readDir('books'))
 const districts = readDir('districts')
 const characters = byId(readDir('characters'))
+const achievements = readDir('achievements')
 /** 名前と立ち絵のある人物か（名札だけの人物・声だけのものでない） */
 const hasPortrait = (id) => characters.get(id)?.name !== undefined && characters.get(id)?.voiceOnly !== true
 /**
@@ -222,17 +223,17 @@ async function bgmRequested(track, ms = 10000) {
 }
 
 /**
- * all-clear のレベル・コインで、小さなクリスマスツリー（furniture_043。第14章で足した。カタログでレベル・値段がいちばん高い家具）をカタログで買えるか。
+ * all-clear のレベル・コインで、カタログでレベル・値段がいちばん高い家具（第20章からは桜の枝を挿した大きなつぼ furniture_055。Lv.11・380コイン）をカタログで買えるか。
  * 買えなければ、レベル（経験値）とコインだけを足したデータを別に書く（ゲームの中に裏口は作らない。ファイルを作るのはこの e2e）。
  * 足す量は、まだ持っていないカタログの家具をすべて買えるだけ（いちばん高いレベルの経験値・値段の合計のコイン）
  */
 async function dumpFurnitureExtra(save) {
   const thresholds = readJson('game/balance.json').levels.thresholds
   const levelOf = (xp) => thresholds.filter((t) => xp >= t).length
-  const top = furniture.find((f) => f.id === 'furniture_043')
+  const top = furniture.filter((f) => f.price !== null && f.level !== null).sort((a, b) => b.level - a.level || b.price - a.price)[0]
   const level = levelOf(save.stats.xp)
   const canBuy = level >= top.level && save.stats.coins >= top.price
-  console.log(`all-clear：Lv.${level}（経験値 ${save.stats.xp}）・コイン ${save.stats.coins}。小さなクリスマスツリー（Lv.${top.level}・${top.price}コイン）を${canBuy ? '買える' : '買えない'}`)
+  console.log(`all-clear：Lv.${level}（経験値 ${save.stats.xp}）・コイン ${save.stats.coins}。${top.nameJa}（Lv.${top.level}・${top.price}コイン）を${canBuy ? '買える' : '買えない'}`)
   if (canBuy) return
   const catalog = furniture.filter((f) => f.price !== null && f.level !== null && save.home.owned[f.id] === undefined)
   const extra = structuredClone(save)
@@ -290,7 +291,7 @@ async function dumpNoteRetry(W) {
   await sleep(300)
 }
 /**
- * furniture-all（Phase 8 の検証）：all-clear のデータ（final）を読み込み直し、第2部のカタログの家具6点を、部屋を飾る画面のカタログで
+ * furniture-all（Phase 8・9 の検証）：all-clear のデータ（final）を読み込み直し、FURNITURE_ALL のカタログの家具（Phase 9 は第16〜20章の5点）を、部屋を飾る画面のカタログで
  * 本当に買って書き出す（買うと、その場所に置かれる。前に置いてあった家具は持ち物に残る）。レベル・コインが足りなければ、
  * ファイルを作る側でレベル（経験値）とコインだけを足してから買う（ゲームの中に裏口は作らない）。書き出したら自宅の画面に戻る
  */
@@ -326,7 +327,7 @@ async function dumpFurnitureAll(W, final) {
   }
   const after = await saved()
   const missing = FURNITURE_ALL.all.filter((id) => after.home.owned[id] === undefined)
-  check(`${W} furniture-all：第2部の家具11点をすべて持っている`, missing.length === 0, missing.join(','))
+  check(`${W} furniture-all：家具${FURNITURE_ALL.all.length}点（${FURNITURE_ALL.all[0]}〜${FURNITURE_ALL.all.at(-1)}）をすべて持っている`, missing.length === 0, missing.join(','))
   savePointsDone.add(FURNITURE_ALL.file)
   const path = writeExport(SAVE_POINTS_DIR, FURNITURE_ALL.file, after)
   console.log(`セーブデータを書き出した：${path}（${FURNITURE_ALL.ja}。足した分：経験値 +${added.xp}（Lv.${levelOf(final.stats.xp)} → Lv.${levelOf(start.stats.xp)}）・コイン +${added.coins}。買ったあとのコイン ${after.stats.coins}）`)
@@ -1045,6 +1046,8 @@ async function playEvent(ev, W) {
   // 先生の出方：おはなしで、立ち絵で出たか・ビデオ通話の枠で出たか（第19章で、先生が初めて場面に立つ。Phase 9 区切り4）
   let teacherStood = false
   let teacherCalled = false
+  // おはなしで場面に立った人（第20章で、ハナのおばあさんが釜山の外のソウルの公園に立つ。Phase 9 区切り5）
+  const storyStood = new Set()
   let sfxTapped = false
   const voiceOnlyRoles = [...characters.values()].filter((c) => c.voiceOnly === true).map((c) => c.roleJa)
   let draft = false
@@ -1091,8 +1094,9 @@ async function playEvent(ev, W) {
     for (const name of look.sfx) sfxLoaded.add(name.split('?')[0])
     if (look.figure && look.plates.some((p) => voiceOnlyRoles.includes(p))) voiceWithFigure = true
     if (step.type === 'story') {
-      const t = await evaluate(`({ stood: document.querySelector('.story .story__portrait')?.dataset.character === 'teacher', called: document.querySelector('.story .call-frame__portrait')?.dataset.character === 'teacher' })`)
-      if (t.stood) teacherStood = true
+      const t = await evaluate(`({ stood: document.querySelector('.story .story__portrait')?.dataset.character ?? null, called: document.querySelector('.story .call-frame__portrait')?.dataset.character === 'teacher' })`)
+      if (t.stood === 'teacher') teacherStood = true
+      if (t.stood !== null) storyStood.add(t.stood)
       if (t.called) teacherCalled = true
     }
     // 音のファイルがある効果音を鳴らすおはなしでは、最初の「次へ」を本物のマウス操作で押す（遊ぶ人がタップしたのと同じく、
@@ -1194,6 +1198,31 @@ async function playEvent(ev, W) {
     const stand = teacherScenes.some((b) => b.character === 'teacher')
     const call = teacherScenes.some((b) => b.call === 'teacher')
     check(`${P}：おはなしの先生は、${[stand ? '立ち絵' : '', call ? 'ビデオ通話の枠' : ''].filter((x) => x !== '').join('と')}で出る`, teacherStood === stand && teacherCalled === call, `立ち絵 ${teacherStood}・通話の枠 ${teacherCalled}`)
+  }
+  // おはなしで場面に立つ、名前のある人物（第20章から。story_072 のおばあさんなど）
+  if (ev.chapter >= 20) {
+    const standers = [
+      ...new Set(
+        ev.steps
+          .filter((st) => st.type === 'story')
+          .flatMap((st) => stories.get(st.id)?.beats ?? [])
+          .flatMap((b) => (b.type === 'scene' && typeof b.character === 'string' && hasPortrait(b.character) ? [b.character] : [])),
+      ),
+    ]
+    if (standers.length > 0) check(`${P}：おはなしで、${standers.join('・')} が立ち絵で場面に立つ`, standers.every((c) => storyStood.has(c)), [...storyStood].join('・'))
+  }
+  // 場面の背景を切り替えたイベントを終えて、その施設の画面に戻ったら、施設のふだんの背景にもどる（第20章の桜の公園 → ふだんの公園など。自宅は部屋の絵なので除く）
+  if (expectedBg.length > 0 && ev.location !== 'home' && after.progress.activeEvent === null && after.progress.currentLocationId === ev.location && bgManifest[ev.location] !== undefined && (await evaluate(atLocationScreen))) {
+    const src = bgManifest[ev.location].src
+    const back = await waitFor(`(document.querySelector('.backdrop__sharp')?.getAttribute('src') ?? '').endsWith(${JSON.stringify(src)})`, 4000)
+    check(`${P}：終えて施設の画面に戻ると、背景は施設のふだんの背景（${ev.location}）`, back, await evaluate(`document.querySelector('.backdrop__sharp')?.getAttribute('src') ?? ''`))
+    if (SHOTS && ev.chapter >= FROM) await shot(`bg-back-${W}-${ev.id}`)
+  }
+  // 章を終える実績（chapterCleared）：その章の最後のイベントを終えたら達成し、知らせに名前を出す（第20章の「第2部クリア」など）
+  for (const a of achievements.filter((x) => x.condition.type === 'chapterCleared' && x.condition.target === ev.chapter)) {
+    if (!events.filter((e) => e.chapter === ev.chapter).every((e) => after.progress.completedEvents.includes(e.id))) continue
+    const named = await waitFor(`[...document.querySelectorAll('.toast')].some((t) => t.textContent.includes(${JSON.stringify(`「${a.titleJa}」`)}))`, 4000)
+    check(`${P}：第${ev.chapter}章を終えたので、実績「${a.titleJa}」を達成し、知らせに出す`, after.achievements[a.id] !== undefined && named, await toast())
   }
   const expectedCg = cgOfEvent(ev)
   if (expectedCg.length > 0) {
