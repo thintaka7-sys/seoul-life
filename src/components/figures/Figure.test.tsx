@@ -37,6 +37,8 @@ describe('分かれ道の図（branch）', () => {
     // base があるときだけ「가다 → 가요」と出す。読みは書いたときだけ
     expect(s).toContain('<span lang="ko">가다</span>')
     expect(count(s, 'branch__example-reading')).toBe(1)
+    // 読みの行は、空白の所だけで折る（語の途中で折らない）共通のクラス（Phase 9 区切り5 の Q1）
+    expect(count(s, 'branch__example-reading figure__reading')).toBe(1)
     expect(s).toContain('<p class="branch__note">ひとこと</p>')
     expect(s).toContain('<p class="figure__caption">図の下</p>')
   })
@@ -104,7 +106,8 @@ describe('表の図（table。Phase 9 区切り0）', () => {
     expect(['먹다', '드시다', '있다', '계시다'].map((x) => s.includes(`aria-label="読み上げ：${x}"`))).toEqual([true, true, true, true])
     // mark の文字に色。読みは書いたときだけ
     expect(s).toContain('<mark class="change__mark">드시</mark>다')
-    expect(count(s, 'class="muted small"')).toBe(2)
+    // 読みの行は、空白の所だけで折る共通のクラス（figure__reading。Phase 9 区切り5 の Q1）
+    expect(count(s, 'class="muted small figure__reading"')).toBe(2)
     expect(count(s, 'class="table-fig__text"')).toBe(2)
     expect(s).toContain('figure__caption')
   })

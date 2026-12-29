@@ -86,7 +86,7 @@ export function FormationFigure({ parts, result, resultPronunciation, noteJa }: 
         </span>
         {result !== null && <SpeakButton text={result} />}
       </p>
-      {resultPronunciation !== undefined && result !== null && <p className="muted small formation__reading">{resultPronunciation}</p>}
+      {resultPronunciation !== undefined && result !== null && <p className="muted small formation__reading figure__reading">{resultPronunciation}</p>}
       {noteJa !== undefined && <p className="figure__caption">{noteJa}</p>}
     </div>
   )
@@ -156,7 +156,7 @@ function CompareFigure({ items, captionJa }: { items: readonly CompareItem[]; ca
               <span lang="ko">{item.korean}</span>
               <SpeakButton text={item.korean} />
             </p>
-            <p className="muted small">{item.pronunciation}</p>
+            <p className="muted small figure__reading">{item.pronunciation}</p>
             {item.noteJa !== undefined && <p className="compare__note">{item.noteJa}</p>}
           </li>
         ))}
@@ -191,7 +191,7 @@ function ClockFigure({ hour, minute, korean, pronunciation, noteJa }: { hour: nu
         <span lang="ko">{korean}</span>
         <SpeakButton text={korean} />
       </p>
-      <p className="muted small">{pronunciation}</p>
+      <p className="muted small figure__reading">{pronunciation}</p>
       {noteJa !== undefined && <p className="compare__note">{noteJa}</p>}
     </div>
   )
@@ -230,7 +230,7 @@ function BranchFigure({ kind, questionJa, routes, noteJa }: { kind?: BranchKind;
                     <span lang="ko" className="branch__example-korean">
                       {e.korean}
                     </span>
-                    {e.pronunciation !== undefined && <span className="muted small branch__example-reading">{e.pronunciation}</span>}
+                    {e.pronunciation !== undefined && <span className="muted small branch__example-reading figure__reading">{e.pronunciation}</span>}
                   </span>
                   <SpeakButton text={e.korean} />
                 </li>
@@ -301,7 +301,7 @@ function ChangeFigure({ stages, resultPronunciation }: { stages: readonly Change
           </li>
         ))}
       </ol>
-      {resultPronunciation !== undefined && result !== undefined && <p className="muted small formation__reading">{resultPronunciation}</p>}
+      {resultPronunciation !== undefined && result !== undefined && <p className="muted small formation__reading figure__reading">{resultPronunciation}</p>}
     </div>
   )
 }
@@ -348,7 +348,7 @@ function TableFigure({ columns, rows, captionJa }: { columns: readonly string[];
                       </span>
                       <span className="table-fig__reading">
                         <SpeakMark />
-                        {cell.pronunciation !== undefined && <span className="muted small">{cell.pronunciation}</span>}
+                        {cell.pronunciation !== undefined && <span className="muted small figure__reading">{cell.pronunciation}</span>}
                       </span>
                     </button>
                   ) : (

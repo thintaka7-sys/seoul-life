@@ -3226,6 +3226,13 @@ h2.step-heading {
   line-height: 1.6;
 }
 
+/* 図の読みの行（カタカナ。分かれ道・比べる・時計・形の変化・表の図）。日本語は文字ごとに折れるので、「イッソ／ヨ」のように語の途中で切れていた。
+   空白の所だけで折り、1語だけで枠より長いときは、はみ出さないように、そのときだけ途中で折る（Phase 9 区切り5 の Q1 の A） */
+.figure__reading {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
 .formation {
   display: flex;
   flex-wrap: wrap;

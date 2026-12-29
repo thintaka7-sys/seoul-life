@@ -7,10 +7,13 @@
 // - 写真：幅375・1280（カード・ドリルの図ごと。figures-<ID>-<幅>-<図の番号>）
 // - 吹き出しの形の文法カード（bubbles。Phase 9 の前の見直し）：吹き出しの数・見出し、図がその吹き出しの中（すぐ後ろ）にあること
 // 対象の教材がまだないときは、そう知らせて終わる（NG にはしない）。
-// 使い方: node scripts/e2e/figures.mjs <URL> [--grammar grammar_027,…] [--widths 320,375,1280]
+// - 図の読みの行（カタカナ）：語の途中で折り返さない（空白の所だけで折る。Phase 9 区切り5 の Q1）。読みの行ごとの行数と折れた所を readings-<幅>.json に書き出す
+// 使い方: node scripts/e2e/figures.mjs <URL> [--grammar grammar_027,…] [--all] [--widths 320,375,1280]
 //   --widths：文法カードを確かめる幅（省略したら 375・1280。BUG-018 の直しで、幅320 も見られるようにした）
+//   --all：図のある文法カードとドリルを、すべて確かめる（読みの行の折り返しを直す前と後で比べるため。Phase 9 区切り5）
 
-import { readdirSync, readFileSync } from 'node:fs'
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { openBrowser, saveAtHome, sleep } from './browser.mjs'
 
 const NEW_TYPES = ['branch', 'change', 'table']
@@ -31,9 +34,10 @@ const CHANGE_ROW_WIDTH = 640
 // --grammar grammar_027,… で、ほかの図だけの文法カードも足せる（写真を撮るため。区切り3）
 const extraArg = process.argv.indexOf('--grammar')
 const extraGrammar = new Set(extraArg >= 0 ? (process.argv[extraArg + 1] ?? '').split(',').filter((x) => x !== '') : [])
+const ALL = process.argv.includes('--all')
 // 新しい図か、札を重ねた絵の図を使っている文法カードと、それを習うイベントの段階
 const targets = grammars
-  .filter((g) => extraGrammar.has(g.id) || g.bubbles !== undefined || allFigures(g).some((f) => NEW_TYPES.includes(f.type) || labeledImage(f)))
+  .filter((g) => extraGrammar.has(g.id) || (ALL && allFigures(g).length > 0) || g.bubbles !== undefined || allFigures(g).some((f) => NEW_TYPES.includes(f.type) || labeledImage(f)))
   .flatMap((g) => {
     for (const e of events) {
       const step = e.steps.findIndex((s) => s.type === 'learn' && (s.grammar ?? []).includes(g.id))
@@ -42,14 +46,14 @@ const targets = grammars
     console.log(`（${g.id} を習うイベントの段階が見つからないので、飛ばす）`)
     return []
   })
-const drillTargets = drills.filter((d) => (d.figures ?? []).some(labeledImage))
+const drillTargets = drills.filter((d) => (ALL && (d.figures ?? []).length > 0) || (d.figures ?? []).some(labeledImage))
 if (targets.length === 0 && drillTargets.length === 0) {
   console.log('新しい図（branch・change）や札を重ねた絵の図を使っている文法カード・ドリルは、まだありません')
   process.exit(0)
 }
 
 const b = await openBrowser('figures')
-const { evaluate, click, viewport, shot, freshStart, check, layoutCheck } = b
+const { evaluate, click, viewport, shot, freshStart, check, layoutCheck, outDir } = b
 
 const waitFor = async (cond, ms = 5000) => {
   for (let t = 0; t < ms; t += 100) {
@@ -145,6 +149,47 @@ const cardFigures = () =>
       overflow: figs.some((f) => f.scrollWidth > f.clientWidth + 1),
     }
   })()`)
+
+/**
+ * root の中の図の読みの行（カタカナだけの文字の要素）を、1つずつ測る。
+ * 1文字ずつ位置を見て、行が変わった所を探し、その前と後がどちらも空白でなければ「語の途中で折れた」とする
+ */
+const readingLines = (root) =>
+  evaluate(`(() => {
+    const kana = /[\\u30A0-\\u30FF]/
+    const only = /^[\\u30A0-\\u30FF\\u3000\\s・／ー（）()［］、。？！?!〜~]+$/
+    const els = [...document.querySelectorAll(${JSON.stringify(`${root} .figure *`)})].filter((el) => el.children.length === 0 && kana.test(el.textContent) && only.test(el.textContent.trim()) && el.getClientRects().length > 0)
+    return els.map((el) => {
+      const node = [...el.childNodes].find((n) => n.nodeType === 3)
+      const text = node?.textContent ?? ''
+      const range = document.createRange()
+      const tops = []
+      for (let i = 0; i < text.length; i++) {
+        range.setStart(node, i)
+        range.setEnd(node, i + 1)
+        const r = [...range.getClientRects()].find((x) => x.width > 0)
+        tops.push(r === undefined ? null : r.top)
+      }
+      const breaks = []
+      let prev = null
+      for (let i = 0; i < text.length; i++) {
+        if (tops[i] === null) continue
+        if (prev !== null && tops[i] > tops[prev] + 4) breaks.push({ at: i, mid: !/\\s/.test(text[prev]) && !/\\s/.test(text[i]) })
+        prev = i
+      }
+      const fig = el.closest('.figure')
+      return { text, lines: breaks.length + 1, mid: breaks.filter((x) => x.mid).map((x) => text.slice(0, x.at) + '／' + text.slice(x.at)), figure: [...document.querySelectorAll(${JSON.stringify(`${root} .figure`)})].indexOf(fig) + 1, width: Math.round(el.getBoundingClientRect().width) }
+    })
+  })()`)
+
+const readingRecords = {}
+/** 図の読みの行が、語の途中で折れていないかを確かめて、記録に残す */
+async function checkReadings(P, W, id, root) {
+  const got = (await readingLines(root)) ?? []
+  ;(readingRecords[W] ??= {})[id] = got
+  const mid = got.filter((x) => x.mid.length > 0)
+  check(`${P} ${id}：図の読みの行（${got.length}つ）が、語の途中で折れない`, mid.length === 0, mid.map((x) => `図${x.figure}「${x.mid.join('」「')}」（幅 ${x.width}px）`).join('、'))
+}
 
 const earlierEvents = (e) => events.filter((x) => x.chapter < e.chapter).map((x) => x.id)
 
@@ -247,6 +292,7 @@ for (const W of cardWidths) {
     check(`${P} ${g.id}：題の日本語に「語の途中で折らない」が効かない（韓国語の部分だけ lang="ko"）`, head.lang === null && head.koWithJa.length === 0 && !head.jaKeepAll, JSON.stringify(head))
     check(`${P} ${g.id}：題とカードの中身が、カードの右からはみ出さない`, !head.titleOver && head.over === 0, JSON.stringify(head))
     await checkImageFigures(P, g.id, want, '.learn-card')
+    await checkReadings(P, W, g.id, '.learn-card')
     await layoutCheck(`${P} ${g.id}`)
     await shotFigures('.learn-card', `figures-${g.id}-${W}`)
   }
@@ -264,9 +310,11 @@ for (const W of cardWidths) {
     const shown = await waitFor(`document.querySelectorAll('main .figure').length > 0 && [...document.querySelectorAll('main .figure__img')].every((i) => i.complete)`)
     check(`${P} ${d.id}（${d.titleJa}）：ドリルを開くと図が${d.figures.length}個出る`, shown && (await evaluate(`document.querySelectorAll('main .figure').length`)) === d.figures.length)
     await checkImageFigures(P, d.id, d.figures, 'main')
+    await checkReadings(P, W, d.id, 'main')
     await layoutCheck(`${P} ${d.id}`)
     await shotFigures('main', `figures-${d.id}-${W}`)
   }
+  writeFileSync(join(outDir, `readings-${W}.json`), JSON.stringify(readingRecords[W] ?? {}, null, 1))
 }
 
 await b.finish()
