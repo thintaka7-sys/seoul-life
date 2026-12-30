@@ -25,7 +25,7 @@
 | QA_REPORT.md | Phase 9 まで、すべての不具合（BUG-001〜020）が再検証OK。Phase 9 の記録（検証結果・再検証結果・Phase 8 と 9 の完了の記録）は docs/archive/QA_REPORT_phase9.md に移した（手順は docs/archive/QA_PHASE9.md・QA_PHASE9_RECHECK.md）。**次の不具合の番号は BUG-021** |
 | セーブデータ | **v9**（`seoul-life:save`。`src/storage/saveData.ts`）・設定 **v9**（`seoul-life:settings`）。Phase 8・9 では形を変えていない。形を変えるときは確認を取る（3章） |
 
-**Phase 9 完了のときの e2e**（E2E_RESULTS）
+**Phase 9 完了のときの e2e**（2026-12-30）：ゲーム本体（src・public など）は、Antigravity が検証した a2c6e65 から変わっていない（そのあとは e2e のスクリプトと文書だけ）。そこで、全部の本を流したのは Antigravity の検証（公開URL a2c6e65。QA_PHASE9.md の (A) 20本。ゲーム本体の不具合なし。落ちた3本は e2e の BUG-019・020）と、直したあとの再検証（公開URL 297684b。phase3 124×2・playthrough --from 10 --to 10 --order reverse 356・--from 20 --to 20 --order reverse 394・--from 1（単独）4650・基本の流れ 28、すべて OK）。完了の作業（記録を移した 510cac7）のあとは、手元の preview で qa-saves 117（qa/phase9-saves）・howto 45（`--commit 510cac7`）・chapters 301・playthrough --from 20（2つの幅）402、すべて OK。単体テスト 1264件・typecheck・lint・build もエラーなし、`content:status --strict` は1002件すべて確認済み。公開URL（510cac7。Actions は success）：howto 45（`--commit 510cac7`。版の番号も OK）・chapters 301、すべて OK。e2e のゆらぎ：howto の「ブラウザの「戻る」：タイトル画面から開いた遊び方を閉じて、タイトル画面に戻る」が1度だけ落ちた（2026-12-30、公開URL 297684b。流し直すと 45/45。詳しい出力は残していない）。また落ちたら scripts/e2e/README.md「ゆらぎの記録」に書く
 
 **中身（第1〜20章）**
 - 章：`src/data/chapters/chapters.json`（第1〜20章）、イベント `src/data/events/`（event_001〜099。event_003 は欠番なので計98件）。章ごとの施設・人物・場面の背景は GAME_SPEC 5章・2-3・6-1、第11〜15章の仕組み（服屋は施設にしない・eventOnly の注文・場面の背景の切り替え・すべて終えたときの言葉 `allDoneJa` など）は docs/DECISIONS.md「Phase 8 で決めたこと」、第16章からは「Phase 9 で決めたこと」
