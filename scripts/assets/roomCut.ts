@@ -850,22 +850,41 @@ export function cutCover(base: RGBPlanes, drawn: RGBPlanes, search: PxRect, para
   const N = W * H
   const bg = crop(base, search).planes
   const raw = crop(drawn, search).planes
-  // 色のずれを合わせる（差の小さい所で。cutRoomItem の 1 と同じ）
-  const sel = new Uint8Array(N)
-  for (let i = 0; i < N; i++) sel[i] = Math.max(Math.abs((raw[0][i] ?? 0) - (bg[0][i] ?? 0)), Math.abs((raw[1][i] ?? 0) - (bg[1][i] ?? 0)), Math.abs((raw[2][i] ?? 0) - (bg[2][i] ?? 0))) < 20 ? 1 : 0
+  // 色のずれを合わせる。探す範囲の**外**（描き替えていない所）の、差の小さい画素だけで合わせる。
+  // 範囲の中で合わせると、新しい布団の色（淡いピンク）が元の色（白・灰色）と近いので、その画素も合わせに入り、
+  // 新しい色が元の色に寄せられて、差が消えた所に穴があいた（マットレスの前の面がまだらになった。区切り0 の試し。2026-12-31）
+  const sel = new Uint8Array(base.width * base.height)
+  for (let y = 0; y < base.height; y++) {
+    for (let x = 0; x < base.width; x++) {
+      if (x >= search.x0 && x < search.x1 && y >= search.y0 && y < search.y1) continue
+      const i = y * base.width + x
+      sel[i] = Math.max(Math.abs((drawn.planes[0][i] ?? 0) - (base.planes[0][i] ?? 0)), Math.abs((drawn.planes[1][i] ?? 0) - (base.planes[1][i] ?? 0)), Math.abs((drawn.planes[2][i] ?? 0) - (base.planes[2][i] ?? 0))) < 20 ? 1 : 0
+    }
+  }
   const im = raw.map((p, c) => {
-    const [a, b] = fitLinear(p, bg[c] ?? p, sel)
+    const [a, b] = fitLinear(drawn.planes[c], base.planes[c], sel)
     return p.map((v) => clamp(v * a + b, 0, 255))
   }) as RGBPlanes['planes']
-  // 差：元の絵の近くの色の範囲から、どれだけ外れたか
-  const lo = bg.map((p) => rankFilter(p, W, H, P.shift, 'min'))
-  const hi = bg.map((p) => rankFilter(p, W, H, P.shift, 'max'))
+  // 差：両方の向きで見る。(1) 新しい絵の色が、元の絵の近くの色の範囲から外れた所（新しく描いた柄・線）と、
+  // (2) 元の絵の色が、新しい絵の近くの色の範囲から外れた所（元のしわの線・影が、新しい絵では消えた所）。
+  // (1) だけだと、元のしわの線の近くでは範囲が暗い色まで広がるので、新しい白い布地が「変わっていない」になり、
+  // 重ね絵に穴があいて、元の布団のしわが透けて見えた（区切り0 の試し。2026-12-31）
+  // 色は R・G・B に、色味（R−G・B−G）を足して比べる：淡いピンクの陰と、元の灰色の陰は、明るさが近くても色味がちがう
+  // （マットレスの前の面に、元の灰色が残った。区切り0 の試し。2026-12-31）
+  const withHue = (p: RGBPlanes['planes']): Float32Array[] => [p[0], p[1], p[2], p[0].map((v, i) => v - (p[1][i] ?? 0)), p[2].map((v, i) => v - (p[1][i] ?? 0))]
+  const bgC = withHue(bg)
+  const imC = withHue(im)
+  const lo = bgC.map((p) => rankFilter(p, W, H, P.shift, 'min'))
+  const hi = bgC.map((p) => rankFilter(p, W, H, P.shift, 'max'))
+  const loN = imC.map((p) => rankFilter(p, W, H, P.shift, 'min'))
+  const hiN = imC.map((p) => rankFilter(p, W, H, P.shift, 'max'))
   const dRaw = new Float32Array(N)
   for (let i = 0; i < N; i++) {
     let d = 0
-    for (let c = 0; c < 3; c++) {
-      const v = im[c]?.[i] ?? 0
-      d = Math.max(d, (lo[c]?.[i] ?? 0) - v, v - (hi[c]?.[i] ?? 0))
+    for (let c = 0; c < bgC.length; c++) {
+      const v = imC[c]?.[i] ?? 0
+      const b = bgC[c]?.[i] ?? 0
+      d = Math.max(d, (lo[c]?.[i] ?? 0) - v, v - (hi[c]?.[i] ?? 0), (loN[c]?.[i] ?? 0) - b, b - (hiN[c]?.[i] ?? 0))
     }
     dRaw[i] = d
   }

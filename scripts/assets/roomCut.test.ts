@@ -335,6 +335,47 @@ describe('布団・カーテンの重ね絵（cutCover）と、家具のかけ�
     expect([cut.item[o * 4], cut.item[o * 4 + 1], cut.item[o * 4 + 2]]).toEqual(WALL)
   })
 
+  it('元の絵の線（しわ）が新しい絵で消えた所も、描き替えた所に入る（元のしわが透けない）', () => {
+    // 元：白い布団に、6px おきの暗いしわの線（左の縁の線でつながる）。新しい絵：しわのない、同じ白の布団
+    const base = withCurtain(CURTAIN)
+    for (let y = 10; y < 110; y += 6) for (let x = 20; x < 60; x++) set(base, x, y, [90, 90, 100])
+    for (let y = 10; y < 110; y++) set(base, 20, y, [90, 90, 100])
+    const cut = cutCover(base, withCurtain(CURTAIN), { x0: 5, y0: 2, x1: 90, y1: 130 })
+    if (cut === null) throw new Error('切り出せませんでした')
+    const w = cut.box.x1 - cut.box.x0
+    for (const [x, y] of [
+      [40, 52],
+      [40, 55],
+      [30, 88],
+    ] as const) {
+      const o = (y - cut.box.y0) * w + (x - cut.box.x0)
+      expect(cut.alpha[o], `${x},${y}`).toBeCloseTo(1, 2)
+      expect([cut.item[o * 4], cut.item[o * 4 + 1], cut.item[o * 4 + 2]]).toEqual(CURTAIN)
+    }
+  })
+
+  it('明るさが近く、色味だけがちがう所（淡いピンクの陰と、元の灰色の陰）も、描き替えた所に入る', () => {
+    const GRAY: Color = [200, 200, 210]
+    const PINK: Color = [212, 196, 204]
+    const cut = cutCover(withCurtain(GRAY), withCurtain(PINK), { x0: 5, y0: 2, x1: 90, y1: 130 })
+    if (cut === null) throw new Error('切り出せませんでした')
+    const w = cut.box.x1 - cut.box.x0
+    const o = (50 - cut.box.y0) * w + (40 - cut.box.x0)
+    expect(cut.alpha[o]).toBeCloseTo(1, 2)
+    expect([cut.item[o * 4], cut.item[o * 4 + 1], cut.item[o * 4 + 2]]).toEqual(PINK)
+  })
+
+  it('色合わせは探す範囲の外で決める：新しい色が元の色に寄せられない', () => {
+    // 探す範囲の外（壁・床）は同じ。範囲の中で合わせると、ピンクが元の灰色に寄る
+    const GRAY: Color = [200, 200, 210]
+    const PINK: Color = [215, 198, 206]
+    const cut = cutCover(withCurtain(GRAY), withCurtain(PINK), { x0: 5, y0: 2, x1: 90, y1: 130 })
+    if (cut === null) throw new Error('切り出せませんでした')
+    const w = cut.box.x1 - cut.box.x0
+    const o = (50 - cut.box.y0) * w + (40 - cut.box.x0)
+    expect([cut.item[o * 4], cut.item[o * 4 + 1], cut.item[o * 4 + 2]]).toEqual(PINK)
+  })
+
   it('同じ絵なら null。探す範囲の端まで続いていれば、そのことを返す', () => {
     const base = withCurtain(CURTAIN)
     expect(cutCover(base, withCurtain(CURTAIN), all)).toBeNull()
