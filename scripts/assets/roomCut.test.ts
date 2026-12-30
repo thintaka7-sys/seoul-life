@@ -10,6 +10,7 @@ import {
   cutCover,
   cutRoomItem,
   dilate,
+  eraseCoverRects,
   erode,
   estimateShift,
   fillHoles,
@@ -260,6 +261,11 @@ describe('切り出しの設定（assets.config.json の roomCut）', () => {
     expect(() => parseAssetConfig({ ...raw, roomCut: { ...roomCut, coverParams: { blur: 1 } } })).toThrow(/切り出しの値ではありません/)
     expect(() => parseAssetConfig({ ...raw, roomCut: { ...roomCut, items: { desk: { coverFix: 'no' } } } })).toThrow(/coverFix/)
     expect(parseAssetConfig({ ...raw, roomCut: { ...roomCut, items: { desk: { coverFix: false } } } }).roomCut.items['desk']).toEqual({ coverFix: false })
+    // 消す範囲（区切り0 の承認の A）：範囲の並び。布団・カーテンの限界と重ならない範囲は書きまちがい
+    expect(parseAssetConfig({ ...raw, roomCut: { ...roomCut, items: { desk: { coverErase: [[20, 60, 22, 64], [25, 60, 26, 63]] } } } }).roomCut.items['desk']).toEqual({ coverErase: [[20, 60, 22, 64], [25, 60, 26, 63]] })
+    expect(() => parseAssetConfig({ ...raw, roomCut: { ...roomCut, items: { desk: { coverErase: [] } } } })).toThrow(/coverErase/)
+    expect(() => parseAssetConfig({ ...raw, roomCut: { ...roomCut, items: { desk: { coverErase: [[22, 60, 20, 64]] } } } })).toThrow(/左 < 右/)
+    expect(() => parseAssetConfig({ ...raw, roomCut: { ...roomCut, items: { desk: { coverErase: [[90, 90, 99, 99]] } } } })).toThrow(/限界/)
     expect(config.roomCut.fragment).toEqual({ threshold: 18, warn: 1500 })
   })
 
@@ -418,6 +424,28 @@ describe('布団・カーテンの重ね絵（cutCover）と、家具のかけ�
     expect(fixed[((35 * w + 15) * 4) + 3]).toBeGreaterThan(200)
     // 重ね絵がなければ、何もしない
     expect(removeCoverFragments(item, box, base, new Float32Array(S * S), 18).removed).toBe(0)
+  })
+
+  it('決めた範囲（coverErase）の中で、重ね絵の濃さに応じて家具の本体を透明にする。範囲の外・重ね絵のない所は変えない', () => {
+    // 部屋の幅 10。家具は x 2〜7・y 1〜4（5×3、すべて不透明）。重ね絵は x 0〜4 が濃さ 1、x 5 が 0.4、x 6〜 は 0
+    const width = 10
+    const cover = new Float32Array(width * 6)
+    for (let y = 0; y < 6; y++) for (let x = 0; x < width; x++) cover[y * width + x] = x <= 4 ? 1 : x === 5 ? 0.4 : 0
+    const box = { x0: 2, y0: 1, x1: 7, y1: 4 }
+    const item = new Uint8ClampedArray(5 * 3 * 4).fill(255)
+    // 範囲：x 3〜6・y 1〜3（家具の x 3〜5・y 1〜2 にかかる。x 6 は重ね絵がない）
+    const { item: out, removed } = eraseCoverRects(item, box, width, cover, [{ x0: 3, y0: 1, x1: 7, y1: 3 }])
+    const alpha = (x: number, y: number) => out[((y - box.y0) * 5 + (x - box.x0)) * 4 + 3]
+    expect(alpha(3, 1)).toBe(0)
+    expect(alpha(4, 2)).toBe(0)
+    expect(alpha(5, 1)).toBe(153) // 濃さ 0.4 の所は少しだけ
+    expect(alpha(6, 1)).toBe(255) // 重ね絵のない所は変えない
+    expect(alpha(2, 1)).toBe(255) // 範囲の外
+    expect(alpha(3, 3)).toBe(255) // 範囲の外（下）
+    expect(removed).toBe(4)
+    // 色は変えない。もとの配列も変えない
+    expect(out[0]).toBe(255)
+    expect(item[(1 * 4) + 3]).toBe(255)
   })
 
   it('既定の値', () => {

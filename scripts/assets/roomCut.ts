@@ -992,3 +992,34 @@ export function removeCoverFragments(item: Uint8ClampedArray, box: PxRect, base:
   }
   return { item: out, removed }
 }
+
+/**
+ * 家具ごとに決めた「消す範囲」で、元の布団・カーテンのかけらを消す（区切り0 の承認の A。2026-12-31）。
+ * 自動の直し（removeCoverFragments）で消えない、元の部屋と少し違う色のかけら（勉強机の、立てた本とランプのすき間など）に使う。
+ * rects（元の絵の画素。部屋の絵の座標）の中で、布団・カーテンの重ね絵の濃さ cover に応じて、家具の本体を透明にする
+ * （濃さ 1 の所はすっかり透明、重ね絵の縁では少しだけ）。範囲の外と、重ね絵のない所は変えない（本物の家具を削らないため、範囲の縁はぼかさない）。
+ * width は部屋の絵の幅（cover の並び）。新しい配列と、透明にした画素（もとの濃さの半分より多く減らした所）の数を返す
+ */
+export function eraseCoverRects(item: Uint8ClampedArray, box: PxRect, width: number, cover: Float32Array, rects: PxRect[]): { item: Uint8ClampedArray; removed: number } {
+  const w = box.x1 - box.x0
+  const out = Uint8ClampedArray.from(item)
+  let removed = 0
+  for (const r of rects) {
+    const x0 = Math.max(r.x0, box.x0)
+    const y0 = Math.max(r.y0, box.y0)
+    const x1 = Math.min(r.x1, box.x1)
+    const y1 = Math.min(r.y1, box.y1)
+    for (let y = y0; y < y1; y++) {
+      for (let x = x0; x < x1; x++) {
+        const c = clamp(cover[y * width + x] ?? 0, 0, 1)
+        if (c <= 0) continue
+        const o = ((y - box.y0) * w + (x - box.x0)) * 4 + 3
+        const before = out[o] ?? 0
+        const after = Math.round(before * (1 - c))
+        if (before > 0 && after < before / 2) removed++
+        out[o] = after
+      }
+    }
+  }
+  return { item: out, removed }
+}

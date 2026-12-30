@@ -116,6 +116,12 @@ export interface RoomCutItemConfig extends Partial<RoomCutParams> {
    * 範囲にすっかり収まる、家具に囲まれた穴を埋める
    */
   fill?: PctRect[]
+  /**
+   * 布団・カーテンのかけらを消す範囲（部屋の絵の % で [左, 上, 右, 下]。いくつでも。区切り0 の承認の A）。
+   * 自動の直しで消えないかけらに使う。範囲の中で、布団・カーテンの重ね絵のある所だけ、家具の本体を透明にする。
+   * 本・ランプ・鉢などを削らないよう、細い所は小さな四角をいくつか並べる。範囲は本物の布団・カーテンの絵で、組み合わせの写真を見て決める
+   */
+  coverErase?: PctRect[]
 }
 
 export interface CellSheetConfig {
@@ -212,7 +218,7 @@ function parseRoomCut(raw: unknown): RoomCutConfig {
     if (!/^[a-z][a-z0-9_]*$/.test(key)) throw new Error(`${where}.items の「${key}」は絵のキー（英小文字・数字・_）にしてください`)
     const at = `${where}.items.${key}`
     if (!isObj(v)) throw new Error(`${at} はオブジェクトにしてください`)
-    const { fill, coverFix, ...rest } = v
+    const { fill, coverFix, coverErase, ...rest } = v
     const item: RoomCutItemConfig = parseCutParams(rest, at, null)
     if (coverFix !== undefined) {
       if (typeof coverFix !== 'boolean') throw new Error(`${at}.coverFix は true か false にしてください`)
@@ -221,6 +227,10 @@ function parseRoomCut(raw: unknown): RoomCutConfig {
     if (fill !== undefined) {
       if (!Array.isArray(fill) || fill.length === 0) throw new Error(`${at}.fill は範囲 [左, 上, 右, 下] の配列にしてください`)
       item.fill = fill.map((r, i) => pctRect(r, `${at}.fill[${i}]`))
+    }
+    if (coverErase !== undefined) {
+      if (!Array.isArray(coverErase) || coverErase.length === 0) throw new Error(`${at}.coverErase は範囲 [左, 上, 右, 下] の配列にしてください`)
+      item.coverErase = coverErase.map((r, i) => pctRect(r, `${at}.coverErase[${i}]`))
     }
     items[key] = item
   }
@@ -237,6 +247,12 @@ function parseRoomCut(raw: unknown): RoomCutConfig {
     if (!inside(limit, search)) throw new Error(`${at}：limit（限界）は search（探す範囲）の中にしてください`)
     if (!inside(thumb, search)) throw new Error(`${at}：thumb（小さな絵の範囲）は search（探す範囲）の中にしてください`)
     covers[id] = { limit, search, thumb }
+  }
+  // 消す範囲は、布団・カーテンの限界と重ならなければ意味がない（書きまちがい）
+  for (const [key, item] of Object.entries(items)) {
+    for (const [i, r] of (item.coverErase ?? []).entries()) {
+      if (!Object.values(covers).some((c) => pctOverlap(r, c.limit))) throw new Error(`${where}.items.${key}.coverErase[${i}]：布団・カーテンの限界（covers の limit）と重なっていません`)
+    }
   }
   const rawCoverParams = raw['coverParams'] ?? {}
   if (!isObj(rawCoverParams)) throw new Error(`${where}.coverParams はオブジェクトにしてください`)

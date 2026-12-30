@@ -13,7 +13,7 @@ import type { AssetManifest, ImageAsset, RoomBox, RoomCutAsset } from '../../src
 import { parseAssetConfig, pctOverlap, type AssetConfig, type PctRect } from './config.ts'
 import { findInput } from './inputFiles.ts'
 import { DEFAULT_KEY_OPTIONS, FURNITURE_KEY_OPTIONS, alignFigures, contentBox, estimateKeyColor, findCellFrames, removeBackground, removeGreenSpill, removeMagentaSpill, splitFigures, type RGBAImage } from './imageOps.ts'
-import { alignedBox, changesOutside, cutCover, cutRoomItem, estimateShift, padLayer, removeCoverFragments, toPlanes, type PxRect, type RGBPlanes } from './roomCut.ts'
+import { alignedBox, changesOutside, cutCover, cutRoomItem, eraseCoverRects, estimateShift, padLayer, removeCoverFragments, toPlanes, type PxRect, type RGBPlanes } from './roomCut.ts'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const { values } = parseArgs({ options: { preview: { type: 'string' } } })
@@ -368,15 +368,17 @@ if (roomBaseFile === null) {
       notes.push(`room_${key}：置く場所 ${slotId} の範囲が assets.config.json の roomCut.slots にありません。取り込みません`)
       continue
     }
-    const { fill = [], coverFix = true, ...itemParams } = config.roomCut.items[key] ?? {}
+    const { fill = [], coverFix = true, coverErase = [], ...itemParams } = config.roomCut.items[key] ?? {}
     const params = { ...config.roomCut.params, ...itemParams }
     // 布団・カーテンのかけらの直しをする家具：探す範囲が、布団・カーテンの限界と重なるもの（Phase 10 の計画の Q3）
     const fixCovers = coverFix && coverHashes.length > 0 && Object.values(config.roomCut.covers).some((c) => pctOverlap(c.limit, slot.search))
+    // 家具ごとに決めた消す範囲（区切り0 の承認の A）：布団・カーテンの絵があるときだけ
+    const eraseCovers = coverErase.length > 0 && coverHashes.length > 0
     const hash = createHash('sha256')
       .update(cutCode)
       .update(baseBytes)
       .update(readFileSync(file))
-      .update(JSON.stringify({ slot, params, fill, width: config.backgroundWidth, quality: config.webpQuality, covers: fixCovers ? coverSig : null }))
+      .update(JSON.stringify({ slot, params, fill, width: config.backgroundWidth, quality: config.webpQuality, covers: fixCovers || eraseCovers ? coverSig : null, fix: fixCovers, erase: eraseCovers ? coverErase : null }))
       .digest('hex')
     const cacheFile = join(cutCacheDir, `${key}.json`)
     const cached = existsSync(cacheFile) ? (JSON.parse(readFileSync(cacheFile, 'utf8')) as CutCache) : null
@@ -441,6 +443,11 @@ if (roomBaseFile === null) {
       itemPixels = fixed.item
       say(`  布団・カーテンの所のかけら：${fixed.removed} 画素を透明にしました`)
       if (fixed.removed > config.roomCut.fragment.warn) itemNotes.push(`布団・カーテンの所で ${fixed.removed} 画素を透明にしました（${config.roomCut.fragment.warn} より多い）。本物の家具の部分が消えていないか、組み合わせの写真で見てください（消えていたら assets.config.json の roomCut.items で coverFix: false）`)
+    }
+    if (eraseCovers && coverUnion !== null) {
+      const erased = eraseCoverRects(itemPixels, result.box, W, coverUnion, coverErase.map((r) => pxOf(r, W, H)))
+      itemPixels = erased.item
+      say(`  決めた範囲（coverErase ${coverErase.length}か所）で、布団・カーテンの所のかけら：${erased.removed} 画素を透明にしました`)
     }
     for (const n of itemNotes) say(`  ！ ${n}`)
 

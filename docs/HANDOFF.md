@@ -3,7 +3,7 @@
 新しいチャットの Claude Code が、これを読めば続きから作業できるようにするためのメモです。
 仕様書（GAME_SPEC.md）・CLAUDE.md・docs/CONTENT_FORMAT.md に書いてあることは繰り返しません。
 
-- 最終更新：2026-12-30（**Phase 10「第3部（第21〜26章）」の途中：区切り0 の部屋の模様替え（布団・カーテン）のしくみ**）。Phase 9 は 2026-12-30 に完了（人間が承認）。Phase 9 の間の引き継ぎメモの全文（区切り0〜5・検証の準備・検証のあとの直し〔BUG-019・020〕の記録、e2e の結果の移り変わり）は docs/archive/HANDOFF_phase9-complete.md、Phase 9 で決めたことは docs/DECISIONS.md「Phase 9 で決めたこと」「Phase 9 の前の見直しで決めたこと」。その前の Phase は docs/archive/HANDOFF_phase8-complete.md・HANDOFF_phase7-complete.md・HANDOFF_phase6-complete.md
+- 最終更新：2026-12-31（**Phase 10「第3部（第21〜26章）」の途中：区切り0（部屋の模様替えのしくみ）を人間が承認**）。Phase 9 は 2026-12-30 に完了（人間が承認）。Phase 9 の間の引き継ぎメモの全文（区切り0〜5・検証の準備・検証のあとの直し〔BUG-019・020〕の記録、e2e の結果の移り変わり）は docs/archive/HANDOFF_phase9-complete.md、Phase 9 で決めたことは docs/DECISIONS.md「Phase 9 で決めたこと」「Phase 9 の前の見直しで決めたこと」。その前の Phase は docs/archive/HANDOFF_phase8-complete.md・HANDOFF_phase7-complete.md・HANDOFF_phase6-complete.md
 - 更新のきまり：Phase が完了したら（人間の承認後）、このファイルを更新してコミットする（CLAUDE.md）。**このファイルには、今の状態・毎回守る決まり・次にやること・先送りの課題だけを書く**。Phase の途中の記録が長くなったら、完了のときに docs/archive/ に移す
 - **新しいチャットで最初に読むところ**：このファイルの全部 → GAME_SPEC.md の冒頭・1章・12章（今の Phase）。ほかは4章の索引から、作業に関わるものだけ読む
 - 文中の「2章「…」」「3章「…」」（移したファイルの中や表の中の古い書き方）は、分ける前の章の番号：2章は docs/DECISIONS.md、3章は docs/PROCEDURES.md、5章・6章は docs/archive/HANDOFF_phase6-complete.md
@@ -15,12 +15,12 @@
 | 項目 | 内容 |
 |---|---|
 | 完了した Phase | Phase 0〜6（6「仕上げ・公開」は 2026-12-16 承認）、7「AI会話」（2026-12-18、見送りで完了。docs/AI_CONVERSATION.md「Phase 7 の結論」）、8「第2部の前半（第11〜15章）」（2026-12-27 承認。QA_REPORT の記録は docs/archive/QA_REPORT_phase8.md）、**9「第2部の後半（第16〜20章）」（2026-12-30 承認。Antigravity の検証（2026-12-30）はゲーム本体の不具合なし。e2e のスクリプトの不具合 BUG-019・020（Low）を直し、再検証（2026-12-30）で合格。第16〜20章は開発者が iPhone で確かめた。QA_REPORT「Phase 9 完了の記録」）** |
-| 今の Phase | **Phase 10「第3部（第21〜26章）」**（2026-12-30 に計画を承認。Q1〜Q10 はすべて推奨の A。決めたことは docs/DECISIONS.md「Phase 10 で決めたこと」）。**区切り0（部屋の模様替えのしくみ）を作った**。布団・カーテンの絵と第21章からの教材はまだ届いていない（2章） |
+| 今の Phase | **Phase 10「第3部（第21〜26章）」**（2026-12-30 に計画を承認。Q1〜Q10 はすべて推奨の A。決めたことは docs/DECISIONS.md「Phase 10 で決めたこと」）。**区切り0（部屋の模様替えのしくみ）は 2026-12-31 に承認**。次は区切り1（布団3・カーテン3の絵と第21章の教材が content-inbox に届いたら、計画から）（2章） |
 | 公開URL | https://thintaka7-sys.github.io/seoul-life/ （main に push すると GitHub Actions が検査・ビルド・公開する）。検索サイトには載せない（docs/DECISIONS.md）。いま push を止める約束はない（Phase 9 の検証・再検証の間の約束は、完了で外した） |
 | 最新のコミット | `git log -1` で確認 |
 | 画面に出しているバージョン | タイトル画面に「開発版」の表示はない（Phase 6 の完了のときに消した。e2e phase4 が確かめる）。**版の番号は設定の画面のいちばん下**（「版 2026-12-27・4a9f4dd」の形。最後のコミットの日付と番号。build のときに `vite.config.ts` が git から入れる。手元でコミットしていない変更があると番号に「+」） |
 | 仕様書 | GAME_SPEC.md **v2.42**（2026-12-30。v2.42：第3部（第21〜26章）と Phase 10・6-3「部屋の模様替え」。教材担当の計画 docs/PART3_MATERIALS_PLAN.md。v2.41（2026-12-29）：第20章を入れた・基礎ドリルの一覧の並び（4-9）・図の読みの行の折り返し（4-11）・実績「第2部クリア」。v2.40：第19章を入れた・先生が大田に住む（2-3）・2冊目の絵本を 흥부와 놀부 に。v2.39：乾杯の効果音・規約で認められた音素材（10-4）。v2.38：第18章を入れた・送ったメッセージの読み物。v2.37：映画館の曲・施設の「もう一度遊ぶ」の章分け。v2.36：第17章を入れた。v2.35：第16章を入れた。v2.34：釜山を新しいマップに。v2.33：Phase 9 区切り0。v2.29：12章の Phase 0〜7 は一覧にし、全文は docs/archive/GAME_SPEC_phase0-7.md。v2.30：4-2 のまちがいの選択肢。v2.31：4-3 の文法カードの吹き出し。v2.32：4-2 のまちがいの選択肢どうしの重なり）。第20章までの中身はゲームに入っている（第2部の章がそろった）。第16〜20章は Phase 9。v2.22 からの変更履歴は18章、v2.21 までは docs/archive/GAME_SPEC_CHANGELOG.md |
-| 単体テスト | 81ファイル・1283件（すべて成功。2026-12-31。Phase 10 区切り0 の直しのあと） |
+| 単体テスト | 81ファイル・1284件（すべて成功。2026-12-31。Phase 10 区切り0 の承認のあと） |
 | ブラウザでの確認 | `scripts/e2e/` の18本（Phase 9 区切り0 で webkit を足した。これだけ開発用の playwright-core を使う。Phase 10 区切り0 で remodel〔布団・カーテン〕を足した）（docs/PROCEDURES.md「ブラウザでの確認」、使い方と件数は `scripts/e2e/README.md`）。**Phase 9 完了のとき（2026-12-30）の結果は下の「Phase 9 完了のときの e2e」**。Phase 9 の間の結果の移り変わりは docs/archive/HANDOFF_phase9-complete.md の1章・2章 |
 | QA_REPORT.md | Phase 9 まで、すべての不具合（BUG-001〜020）が再検証OK。Phase 9 の記録（検証結果・再検証結果・Phase 8 と 9 の完了の記録）は docs/archive/QA_REPORT_phase9.md に移した（手順は docs/archive/QA_PHASE9.md・QA_PHASE9_RECHECK.md）。**次の不具合の番号は BUG-021** |
 | セーブデータ | **v9**（`seoul-life:save`。`src/storage/saveData.ts`）・設定 **v9**（`seoul-life:settings`）。Phase 8・9 では形を変えていない。形を変えるときは確認を取る（3章） |
@@ -39,11 +39,11 @@
 
 **Phase 10「第3部（第21〜26章）」の途中**。中身と完了条件は GAME_SPEC 12章、教材担当の計画は docs/PART3_MATERIALS_PLAN.md、決めたことは docs/DECISIONS.md「Phase 10 で決めたこと」。
 
-区切り0（部屋の模様替えのしくみ。2026-12-30）：
+区切り0（部屋の模様替えのしくみ。2026-12-30〜31。**2026-12-31 に承認**）：
 - 作ったもの：置き場所「布団」「カーテン」（balance.json の room.slots。kind: cover）、「部屋を飾る」の7番・8番（持ってから出る）、取り込みでの切り出し（元の部屋に合わせた全体の絵 `room_<キー>` から。限界からはみ出したら取り込まない）・小さな絵・家具のかけらの直し、e2e `remodel.mjs`（組み合わせの写真）。手順は docs/PROCEDURES.md「布団・カーテンを足すとき」、教材の形は CONTENT_FORMAT 29-3、絵の決まりは ART_GUIDE 4-22
 - 布団・カーテンの絵はまだない。試しの絵（ピンクの水玉の布団・緑の小花のカーテン）は、別の作業場所（git worktree）でだけ使って確かめ、公開には入れていない（計画の Q8）
-- 区切り0 の直し（2026-12-31。content-drafts/phase10/REQUEST_p10_kugiri0_fix.md）：新しい布団の上に元の布団のしわが透けた。重ね絵の切り出し（`cutCover`）の、描き替えた所の見つけ方を直した（DECISIONS「Phase 10 で決めたこと」）。家具の切り抜きに残る元の布団のかけら（勉強机・本棚など）は、直し方の案を出して返事待ち
-- 次：布団・カーテンの絵と第21章からの教材が届いたら、区切り1 から（12章の順）。絵が届いたら PROCEDURES の手順で取り込み、`remodel.mjs` の組み合わせの写真を見て、かけらの直しで消えた画素の数（取り込みのログ）を確かめる
+- 区切り0 の直し（2026-12-31。content-drafts/phase10/REQUEST_p10_kugiri0_fix.md）：新しい布団の上に元の布団のしわが透けた。重ね絵の切り出し（`cutCover`）の、描き替えた所の見つけ方を直した（DECISIONS「Phase 10 で決めたこと」）。家具の切り抜きに残る元の布団のかけら（勉強机・本棚など）は、承認で A に決まった：家具ごとに消す範囲を `roomCut.items.〈キー〉.coverErase` に書く（設定の形は足した。範囲はまだ書いていない）
+- 次：教材担当が第21章の設計に入り、**布団3・カーテン3の絵と第21章の教材を content-inbox に置く**。届いたら、区切り1 の計画を出す（承認まで実装しない）。区切り1 では、絵を PROCEDURES「布団・カーテンを足すとき」の手順で取り込み、`remodel.mjs` の組み合わせの写真を見て、**家具ごとの消す範囲（coverErase）を決める**。報告には、家具ごとの直す前と後の写真（元の大きさの切り抜き）と、最初の布団・カーテンで見た目が変わらないことを入れる（DECISIONS「Phase 10 で決めたこと」）
 
 Phase 9 で入れたもの（くわしくは docs/archive/HANDOFF_phase9-complete.md の2章、決めたことは docs/DECISIONS.md「Phase 9 で決めたこと」）：第16〜20章（釜山の地区〔おばあさんの家・海辺・魚市場〕・映画館・家に友達を招く・先生に会う・桜の公園）、ハナのおばあさん・映画館の人の立ち絵、場面の背景 `cherry_park`、2冊目の絵本「흥부와 놀부」、図の種類「表」、図の読みの行の折り返し、基礎ドリルの一覧の並び、実績「第2部クリア」、家具10点、WebKit の e2e。第20章で第2部の物語を閉じた。
 
