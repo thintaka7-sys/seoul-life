@@ -33,6 +33,7 @@
 | 2026-12-26 | Phase 8（Antigravity が検証） | Edge 159.0.4402.78 ヘッドレス（公開URL、bc86c70・新規プロフィール） | 320px / 375px / 768px / 1280px | 合格（(A) 17/17 合格・(B) B1〜B11 全件合格・A17 全15章通し 3200/3200 OK。不具合なし、要実機確認あり） |
 | 2026-12-27 | Phase 8 完了（人間が承認。記入：Claude Code） | Edge 159 ヘッドレス（公開URL、bc86c70。Antigravity の検証）・iPhone Safari（公開URL、4a9f4dd。人間が確認） | 320px / 375px / 768px / 1280px・iPhone | 承認（Critical・High なし。検証は不具合なし。検証のあとに開発者が見つけた BUG-018 を直し、開発者が iPhone で再検証OK。下の「Phase 8 完了の記録」） |
 | 2026-12-30 | Phase 9（Antigravity が検証） | Edge 159.0.4402.78 ヘッドレス・WebKit 2413（公開URL、a2c6e65・新規プロフィール） | 320px / 375px / 768px / 1280px | 一部要修正（(B) B1〜B10 全件合格・(A) 17/20 合格・A16 第16〜20章通し 1414/1414 OK・A18 WebKit 1004/1004 OK。ゲーム本体の不具合なし・Critical/High/Medium 0件、e2e スクリプトの Low 2件〔BUG-019・BUG-020〕、要実機確認あり） |
+| 2026-12-30 | Phase 9 再検証（Antigravity） | Edge 159.0.4402.78 ヘッドレス（公開URL、297684b・新規プロフィール） | 320px / 375px / 1280px | 合格（R1〜R5 すべて1回で合格。BUG-019・BUG-020 ともに再検証OK、R1 phase3 124/124×2回・R2 356/356・R3 394/394・R4 4650/4650・R5 基本の流れ OK・新規不具合なし） |
 
 ## これまでの記録
 - Phase 0〜6 のチェックリスト・不具合（BUG-001〜017。すべて再検証OK）・各 Phase の検証結果と再検証・完了の記録は、Phase 6 の完了のとき（2026-12-16）に、そのまま docs/archive/QA_REPORT_phase0-6.md に移した（Claude Code が移した。中身は変えていない。書き換えない）。
@@ -174,6 +175,7 @@
 - **重大度**：Low（テストスクリプト `scripts/e2e/phase3.mjs` 側の不具合。ゲーム本体の正誤判定・復習記録は正常）
 - **状態**：未対応
 - **状態**：修正済み（再検証待ち）
+- **状態**：再検証OK
 - **対象**：A4（`scripts/e2e/phase3.mjs` L184〜185）、画面幅 1280px
 - **再現手順**：
   1. `node scripts/e2e/phase3.mjs https://thintaka7-sys.github.io/seoul-life/` を実行する。
@@ -190,6 +192,7 @@
 - **重大度**：Low（テストスクリプト `scripts/e2e/playthrough.mjs`／ヘッドレス Edge の `visibilityState: hidden` 復帰・小テスト前リロードとのタイミング競合。ゲーム本体は正常）
 - **状態**：未対応
 - **状態**：修正済み（再検証待ち）
+- **状態**：再検証OK
 - **対象**：A15（`--from 10 --to 10 --order reverse`）・A20（`--from 1`）で2回連続 NG、A17（`--from 20 --to 20 --order reverse`）の1回目でも発生（2回目で合格）。画面幅 375px
 - **再現手順**：
   1. 公開URLに対して `node scripts/e2e/playthrough.mjs https://thintaka7-sys.github.io/seoul-life/ --from 10 --to 10 --order reverse --width both`（A15）または `--from 1 --width both`（A20）を実行する。
@@ -208,3 +211,43 @@
 
 ### 8. 止めた項目
 - なし（(A) A1〜A20・(B) B1〜B10 すべて最後まで完了）。
+
+---
+
+## Phase 9 再検証結果（2026-12-30、Antigravity）
+
+### 1. 対象・検証環境・R0 の確認結果・判定
+- **対象**：`QA_PHASE9_RECHECK.md`（BUG-019・BUG-020 の再検証、R0〜R5）および `QA_GUIDE.md`
+- **日付**：2026-12-30
+- **ブラウザ**：Microsoft Edge 159.0.4402.78（ヘッドレス、`HeadlessChrome/159.0.0.0 Edg/159.0.0.0`、Node.js v24.14.0。すべての項目で新規プロフィールを使用）
+- **画面幅**：320px / 375px / 1280px（R1 は 320px・1280px、R2〜R5 は 375px・1280px）
+- **R0 の 1・2（最新化とゲーム本体未変更の確認）**：
+  - `git pull` 実施済み（`Already up to date.`、`origin/main` 最新コミット：`297684b`、`297684b3cf41ae7a8b0c6ba49b5357010e400d47`）。
+  - `git diff --stat a2c6e65 origin/main -- src public index.html package.json` の出力は**空（変更なし）**であり、ゲーム本体が検証した版（`a2c6e65`）から変わっていないことを確認。
+- **R0 の 3（公開URLの版の番号）**（https://thintaka7-sys.github.io/seoul-life/）：
+  - 設定画面いちばん下の版の番号：`版 2026-12-30・297684b`（`origin/main` の最新コミット 7文字と一致。画面写真：`e2e-output/antigravity-phase9-recheck/R0-settings-375.png`）
+  - タイトル画面の下に「開発版」の表示なし（画面写真：`e2e-output/antigravity-phase9-recheck/R0-title-375.png`）
+  - 公開URLソース内の JS / CSS：`assets/index-COwKtDTU.js`・`assets/index-Cr_zlWoI.css`（再検証完了時の再確認でも `origin/main`・公開URLソースともに変更なし）
+- **実行方針**：コードは一切変更せず、R1〜R4 は公開URLに対して1本ずつ単独で実行（特に R4 は完全単独実行、流し直しなし）。
+- **判定**：**合格**（R1〜R5 すべて1回で合格。BUG-019・BUG-020 ともに **再検証OK**。新しい不具合なし、止めた項目なし）
+
+### 2. R1〜R5 結果一覧
+※「印の行の回数」は以下の3種の出力回数（いずれも NG ではない）：
+- ① `（ページが勝手に見えない状態になったので、前に出した。n回目）`
+- ② `（… 効果音のあるおはなしで、ページが見えない状態だったので、前に出してから進める）`
+- ③ `（… 効果音 audio/sfx/〜.mp3 は、読み込みの記録がない〔読み込みが終わる前にページを開き直した〕ので、ファイルを頼んだ記録で確かめた）`
+
+| 項目 | コマンド・確認内容 | 判定 | 結果の件数 | 時間 | 終了コード | 印の行の回数（①／②／③） | メモ |
+|---|---|---|---|---|---|---|---|
+| R1（1回目） | `node scripts/e2e/phase3.mjs <URL>` | 合格 | `124/124 OK`（コンソール・通信エラーなし） | 1分51秒（111秒） | `0` | ① 1回／② 0回／③ 0回 | BUG-019（A4）。形の問題20問すべて正解・初めて正解した記録20件 OK。流し直しなし |
+| R1（2回目） | `node scripts/e2e/phase3.mjs <URL>` | 合格 | `124/124 OK`（コンソール・通信エラーなし） | 1分52秒（111.8秒） | `0` | ① 0回／② 0回／③ 0回 | BUG-019（A4）。2回連続で形の問題20問すべて正解・記録20件 OK。流し直しなし |
+| R2 | `node scripts/e2e/playthrough.mjs <URL> --from 10 --to 10 --order reverse --width both` | 合格 | `356/356 OK`（コンソール・通信エラーなし） | 3分6秒（185.8秒） | `0` | ① 0回／② 0回／③ 0回 | BUG-020（A15）。幅375・1280 とも `event_037` の効果音 `call`（`audio/sfx/call.mp3`）OK。流し直しなし |
+| R3 | `node scripts/e2e/playthrough.mjs <URL> --from 20 --to 20 --order reverse --width both` | 合格 | `394/394 OK`（コンソール・通信エラーなし） | 3分17秒（197.2秒） | `0` | ① 1回／② 0回／③ 0回 | BUG-020（A17）。冒頭で ①（1回目）が発生したが、幅375・1280 とも `event_094` の効果音 `call`（`audio/sfx/call.mp3`）OK。流し直しなし |
+| R4 | `node scripts/e2e/playthrough.mjs <URL> --from 1 --width both`（完全単独実行） | 合格 | `4650/4650 OK`（コンソール・通信エラーなし） | 38分16秒（2296秒） | `0` | ① 0回／② 0回／③ 0回 | BUG-020（A20）。幅375・1280 とも `event_004` の効果音 `car_door`（`audio/sfx/car_door.mp3`）および全20章・98イベント・両幅の全項目 OK。流し直しなし |
+| R5 | 基本の流れ（新規プロフィール、幅375px・1280px） | 合格 | `28/28 OK`（各幅14項目。コンソールエラー・警告 0件、通信失敗 0件） | 1分47秒（106.6秒） | `0` | 該当なし | 各幅とも新規プロフィールで `タイトル → はじめから → 第1章開始イベント（event_004）→ 自宅 → マップ → 自宅 → 図鑑（3/480語）` を通し、続いて設定「ファイルから読み込む」で `qa/phase9-saves/ch04-start.json` を読み込み `自宅 → マップ → カフェ → 会話（第3章「カフェで注文してみよう」・cafe_008 の選択肢応答と終了）→ マップ → 自宅 → 図鑑（58/480語）` を確認。全画面で横スクロールなし・画像表示崩れなし（画面写真：`e2e-output/antigravity-phase9-recheck/R5-*.png`） |
+
+### 3. 不具合の再検証結果・新しい不具合・止めた項目
+- **BUG-019**：**再検証OK**（R1 2回とも `124/124 OK`）
+- **BUG-020**：**再検証OK**（R2 `356/356 OK`・R3 `394/394 OK`・R4 `4650/4650 OK`、いずれも1回で合格）
+- **新しい不具合**：なし（次の不具合の番号は引き続き **BUG-021**）
+- **止めた項目**：なし（R0〜R5 すべて完走）
