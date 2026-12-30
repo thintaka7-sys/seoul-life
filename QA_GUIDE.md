@@ -16,7 +16,7 @@ Claude Codeが実装した機能を、ブラウザで実際に操作して確認
 ## 検証の手順
 Phase 5 の検証は、QA_PHASE5.md（今は docs/archive/QA_PHASE5.md）の手順で行った（セーブデータの用意・(A) 既存の e2e・(B) 個別の確かめ・止め方・QA_REPORT への書き方）。
 Phase 6 の検証は、QA_PHASE6.md（今は docs/archive/QA_PHASE6.md。次の検証の手順を作るときの形の見本）の手順で行った（セーブデータは qa/phase6-saves/。形は Phase 5 と同じ。結果は QA_REPORT の「Phase 6 検証結果」。今は docs/archive/QA_REPORT_phase0-6.md）。
-Phase ごとの検証の手順書（QA_PHASEn.md）は、検証の準備のときに Claude Code がリポジトリの一番上に作り、Phase の完了のときに docs/archive/ に移す。前回は docs/archive/QA_PHASE8.md（セーブデータは qa/phase8-saves/。2026-12-26）。**Phase 9 の検証は、リポジトリの一番上の QA_PHASE9.md の手順で行う**（セーブデータは qa/phase9-saves/。2026-12-29 に用意した）。検証（2026-12-30）で見つかった e2e の不具合 BUG-019・020 の**再検証は、リポジトリの一番上の QA_PHASE9_RECHECK.md の手順で行う**。次の不具合の番号は BUG-021。
+Phase ごとの検証の手順書（QA_PHASEn.md）は、検証の準備のときに Claude Code がリポジトリの一番上に作り、Phase の完了のときに docs/archive/ に移す。前回は docs/archive/QA_PHASE9.md（セーブデータは qa/phase9-saves/。2026-12-29〜30。次の検証の手順書の形の見本）。直した不具合の再検証の手順を短く別に作った見本は docs/archive/QA_PHASE9_RECHECK.md。その前は docs/archive/QA_PHASE8.md（qa/phase8-saves/）。次の不具合の番号は BUG-021。
 1. GAME_SPEC.md 12章から、今回のPhaseの実装項目と完了条件を一覧にし、QA_REPORT.mdのチェックリストに書く。
 2. 開発サーバーを起動し、一覧の項目を順に操作して確認する。
 3. 共通チェック（下記）を行う。

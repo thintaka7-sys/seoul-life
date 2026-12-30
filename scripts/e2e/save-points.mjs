@@ -1,4 +1,4 @@
-// Antigravity の検証（Phase 5 区切り8。docs/archive/QA_PHASE5.md、Phase 6 区切り6。docs/archive/QA_PHASE6.md、Phase 8。docs/archive/QA_PHASE8.md、Phase 9。QA_PHASE9.md）で使う、始める場所のセーブデータの決まり。
+// Antigravity の検証（Phase 5 区切り8。docs/archive/QA_PHASE5.md、Phase 6 区切り6。docs/archive/QA_PHASE6.md、Phase 8。docs/archive/QA_PHASE8.md、Phase 9。docs/archive/QA_PHASE9.md）で使う、始める場所のセーブデータの決まり。
 // Phase 9 の検証は qa/phase9-saves/（セーブデータ v9・設定 v9。Phase 6・8 の場所も、今の中身で書き出し直す。Phase 9 区切り5 の Q4 の A）。
 // qa/phase5-saves/・qa/phase6-saves/・qa/phase8-saves/ は、それぞれの検証の記録として残す（作り直さない）。
 // playthrough.mjs --from 1 --save-points <フォルダ> が、第1章から遊び通す途中でこの場所に来るたびに、
@@ -55,7 +55,7 @@ export const SAVE_POINTS = [
   { file: 'ch14-snow-park', before: 'event_062', ja: '第14章 event_062（公園でハナと会う。雪の公園）の前' },
   { file: 'ch15-seoul-station', before: 'event_069', ja: '第15章 event_069（ソウル駅で切符を買う）の前' },
   { file: 'ch15-ktx', before: 'event_072', ja: '第15章 event_072（KTX に乗る）の前' },
-  // Phase 9：第16〜20章の始まりと、(B) の項目の始まり（QA_PHASE9.md 4章）
+  // Phase 9：第16〜20章の始まりと、(B) の項目の始まり（docs/archive/QA_PHASE9.md 4章）
   ...[16, 17, 18, 19, 20].map((c) => ({ file: `ch${c}-start`, before: firstOf(c), ja: `第${c}章の始まりの手前（第${c - 1}章までを終えた所）` })),
   { file: 'ch16-busan-visits', before: 'event_076', ja: '第16章 event_075（お正月の朝）を終え、魚市場・海辺を好きな順に回る前（釜山のマップ）' },
   { file: 'ch17-cinema', before: 'event_080', ja: '第17章 event_080（映画館でチケットとおやつを買う）の前。映画館が開いた所' },
@@ -78,7 +78,7 @@ export const SAVE_POINTS = [
 /**
  * Phase 9：第16〜20章の家具10点（furniture_046〜055）をすべて持っている所。all-clear から、カタログの5点（buy）を
  * ゲームのカタログで本当に買って書き出す（もらう5点は、遊び通す途中でもらっている）。レベル・コインが足りなければ、
- * ファイルを作る側でレベル（経験値）とコインだけを足してから買う（足したことは手順書 QA_PHASE9.md の一覧に書く）。
+ * ファイルを作る側でレベル（経験値）とコインだけを足してから買う（足したことは手順書（Phase 9 は docs/archive/QA_PHASE9.md）の一覧に書く）。
  * Phase 8 の検証（docs/archive/QA_PHASE8.md）では、第11〜15章の家具11点（furniture_035〜045）だった
  */
 export const FURNITURE_ALL = {

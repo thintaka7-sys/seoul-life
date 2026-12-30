@@ -1,4 +1,4 @@
-// Antigravity の検証（QA_PHASE9.md。Phase 8 は docs/archive/QA_PHASE8.md、Phase 6 は docs/archive/QA_PHASE6.md、Phase 5 は docs/archive/QA_PHASE5.md）の (B) の各項目について、用意したセーブデータ（qa/phase9-saves/）を
+// Antigravity の検証（docs/archive/QA_PHASE9.md。Phase 8 は docs/archive/QA_PHASE8.md、Phase 6 は docs/archive/QA_PHASE6.md、Phase 5 は docs/archive/QA_PHASE5.md）の (B) の各項目について、用意したセーブデータ（qa/phase9-saves/）を
 // 設定の画面の「ファイルから読み込む」で読み込み、その項目の始まりの画面まで行けることを確かめる（Phase 5 区切り8・Phase 6 区切り6・Phase 8 の検証の準備・Phase 9 区切り5）。
 // Phase 9 の項目（「P9-B2a」のように QA_PHASE9 の番号で書く）、Phase 8 の項目（「P8-B1」のように QA_PHASE8 の番号で書く）、Phase 6 で足した項目（小テスト・ノート）と、Phase 5 の項目（「P5-B1」のように Phase 5 の番号で書く）。
 // Antigravity が最初の一歩で詰まらないようにするための確かめ。項目の中身（正解になるか など）は Antigravity が確かめる。
@@ -184,7 +184,7 @@ const ITEMS = [
     await view('P8-B8c-ch15-ktx')
   }],
   // P8-B9（第11〜15章の家具11点）は、Phase 9 の furniture-all（第16〜20章の家具10点）に替えた（P9-B7）
-  // --- Phase 9 の項目（QA_PHASE9.md の番号） ---
+  // --- Phase 9 の項目（docs/archive/QA_PHASE9.md の番号） ---
   ['P9-B2a 第16章の始まり（釜山）', 'ch16-start', async () => {
     await goTo('おばあさんの家', '釜山')
     check(`P9-B2a：釜山のおばあさんの家の画面に「${actionOf('event_073')}」があり、おばあさん（grandmother）が立つ`, (await eventButton(actionOf('event_073'))) && (await person()) === 'grandmother', String(await person()))

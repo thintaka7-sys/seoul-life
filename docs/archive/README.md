@@ -17,6 +17,10 @@
 | HANDOFF_phase8-complete.md | Phase 8 完了のときの引き継ぎメモの全文（Phase 8 の区切り0〜5・検証の準備・検証のあとの直しの記録、e2e と単体テストの結果の移り変わり、先送りの課題）。Phase 8 で決めたことは、続けて守るので docs/DECISIONS.md「Phase 8 で決めたこと」にも移した | 2026-12-27 | docs/HANDOFF.md |
 | QA_REPORT_phase8.md | Phase 8 完了のときの QA_REPORT の全文（Phase 6 完了の記録・Antigravity の Phase 8 検証結果・BUG-018・Phase 8 完了の記録） | 2026-12-27 | QA_REPORT.md |
 | QA_PHASE8.md | Antigravity の検証の手順（Phase 8）。次の検証の手順を作るときの形の見本（B1 の「変化の段階の図」の並びの書き方は、docs/HANDOFF.md の先送りの課題を見る） | 2026-12-27 | リポジトリの一番上 |
+| HANDOFF_phase9-complete.md | Phase 9 完了のときの引き継ぎメモの全文（Phase 9 の区切り0〜5・検証の準備・検証のあとの直し〔BUG-019・020〕の記録、e2e と単体テストの結果の移り変わり、先送りの課題）。Phase 9 で決めたことは、続けて守るので docs/DECISIONS.md「Phase 9 で決めたこと」にある | 2026-12-30 | docs/HANDOFF.md |
+| QA_REPORT_phase9.md | Phase 9 完了のときの QA_REPORT の全文（Phase 8 完了の記録・Antigravity の Phase 9 検証結果・BUG-019・020・Phase 9 再検証結果・Phase 9 完了の記録） | 2026-12-30 | QA_REPORT.md |
+| QA_PHASE9.md | Antigravity の検証の手順（Phase 9）。次の検証の手順を作るときの形の見本（B8 の「尊敬の言葉」の図の書き方は、docs/HANDOFF.md の先送りの課題を見る） | 2026-12-30 | リポジトリの一番上 |
+| QA_PHASE9_RECHECK.md | Antigravity の再検証の手順（Phase 9 の BUG-019・020）。検証の手順書を書き換えずに、直した所だけを流し直す短い手順の見本 | 2026-12-30 | リポジトリの一番上 |
 
 - 分ける前の docs/HANDOFF.md の章の番号：1章（今の状態）・4章（先送りの課題）・5章（Phase 6）・6章（Phase 5 の記録）は HANDOFF_phase6-complete.md、2章（決めたこと）は docs/DECISIONS.md、3章（手順）は docs/PROCEDURES.md。毎回守る決まりと先送りの課題は、今の docs/HANDOFF.md にもある。
 - docs/PHASE4_HOME_PLAN.md（Phase 4 の自宅の計画）は、コードのコメントが部屋の絵からの家具の切り出しの決まりとして指しているので、docs/ に残した。
