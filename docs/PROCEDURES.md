@@ -32,6 +32,15 @@
 6. 幅375で、ほかの場所の家具と組み合わせた画面写真（重なり・光・影）を撮って人間に見せ、iPhone で確かめてもらう。切り出しがうまくいかない家具だけ、`roomCut.items` でその家具の `params` を変える（例：木の引き出しの `smallHole`）。
 7. WebP と manifest.json をコミットする（元の PNG は入れない）。絵の中身が変わっても、新しい版の切り替え（2章「PWA」）で端末の絵も入れ替わる。
 
+### 布団・カーテンを足すとき（Phase 10。2026-12-30。GAME_SPEC 6-3「部屋の模様替え」）
+1. **データ**：教材担当が `src/data/furniture/furniture.json` に、`slot` が `bedding`・`curtain` の家具として足す（docs/CONTENT_FORMAT.md 29-3）。
+2. **絵**：人間（教材担当）が Gemini で、部屋の絵（`bg_home_room`）の布団（またはカーテン）だけを描き替えた全体の絵 `room_〈キー〉` を作る（docs/ART_GUIDE.md 4-22）。家具と同じく、描き替えた所以外は `bg_home_room` と同じにし、大きさを変えず、ずらさない。**輪郭は元の布団・カーテンからはみ出さない**。`fur_〜` は作らない。
+3. `assets-inbox/` に置き、`npm run assets` で取り込む。布団・カーテンは家具より先に切り出され（ログの「布団・カーテン：〜」）、`assets/room/〈キー〉.webp`（重ね絵）と `assets/fur/〈キー〉.webp`（小さな絵。`roomCut.covers` の `thumb` の範囲から自動で作る）ができる。
+4. **家具のかけらの直し**：布団・カーテンの絵があると、探す範囲（`roomCut.slots` の `search`）が布団・カーテンの限界と重なる家具を、すべて切り直す（今の家具では、部屋に描き込んだ55点すべて。9分ほどかかる）。重ね絵の所で、家具の本体が元の部屋とほぼ同じ色（`roomCut.fragment.threshold`、差18未満）で、切り抜きの外につながっている画素を透明にし（輪郭の中に囲まれた所は残す）、家具ごとに「布団・カーテンの所のかけら：n 画素を透明にしました」と出す。`roomCut.fragment.warn`（1500）より多ければ「見てほしいこと」に出る。本物の家具の部分が消えていたら、その家具だけ `roomCut.items.〈キー〉.coverFix: false` にする。最初の布団・カーテンのときは、透明にした所から元の部屋（ほぼ同じ色）が見えるので、見た目はほとんど変わらない。
+5. **取り込みの知らせ**（家具と同じものに加えて）：描き替えた所が見つからない・探す範囲の外まで続いている・限界からはみ出している（取り込まない）、小さな絵の範囲に描き替えた所がない（取り込まない）。
+6. **確かめ**：`node scripts/e2e/remodel.mjs <URL>`。布団・カーテンと重なる家具ごとに、全部の種類との組み合わせを撮った一覧（`e2e-output/remodel/combos/`）と、家具をいっぱいに置いた部屋の全部の組（`e2e-output/remodel/rooms/`。375・1280）ができる。重ならない家具は `e2e-output/remodel/not-overlapping.txt`。一覧を見て、ずれ・かけら・消えた所がないかを確かめ、人間に見せる。
+7. WebP と manifest.json をコミットする（切り直した家具の WebP も変わる）。
+
 ### 音の取り込み（`npm run audio`）
 - 元の音を `assets-inbox/audio/` に置き、`scripts/audio/audio.config.json` に書いて `npm run audio`。`public/audio/` に MP3、`src/data/assets/audio.json` に一覧ができる。素材の名前・入手先・ライセンスは docs/SOUND_GUIDE.md の一覧に足す。
 - 場面の効果音のIDを足すときは、`src/data/types.ts` の `SCENE_SOUNDS` と CONTENT_FORMAT 10-11 の表にも足す（足さないとテストが失敗する）。作った音（sizzle・subway）は、2章「Phase 5 で決めたこと」の「音」。

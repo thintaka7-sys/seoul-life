@@ -3,7 +3,7 @@
 新しいチャットの Claude Code が、これを読めば続きから作業できるようにするためのメモです。
 仕様書（GAME_SPEC.md）・CLAUDE.md・docs/CONTENT_FORMAT.md に書いてあることは繰り返しません。
 
-- 最終更新：2026-12-30（**Phase 9「第2部の後半（第16〜20章）」完了**。人間が承認）。Phase 9 の間の引き継ぎメモの全文（区切り0〜5・検証の準備・検証のあとの直し〔BUG-019・020〕の記録、e2e の結果の移り変わり）は docs/archive/HANDOFF_phase9-complete.md、Phase 9 で決めたことは docs/DECISIONS.md「Phase 9 で決めたこと」「Phase 9 の前の見直しで決めたこと」。その前の Phase は docs/archive/HANDOFF_phase8-complete.md・HANDOFF_phase7-complete.md・HANDOFF_phase6-complete.md
+- 最終更新：2026-12-30（**Phase 10「第3部（第21〜26章）」の途中：区切り0 の部屋の模様替え（布団・カーテン）のしくみ**）。Phase 9 は 2026-12-30 に完了（人間が承認）。Phase 9 の間の引き継ぎメモの全文（区切り0〜5・検証の準備・検証のあとの直し〔BUG-019・020〕の記録、e2e の結果の移り変わり）は docs/archive/HANDOFF_phase9-complete.md、Phase 9 で決めたことは docs/DECISIONS.md「Phase 9 で決めたこと」「Phase 9 の前の見直しで決めたこと」。その前の Phase は docs/archive/HANDOFF_phase8-complete.md・HANDOFF_phase7-complete.md・HANDOFF_phase6-complete.md
 - 更新のきまり：Phase が完了したら（人間の承認後）、このファイルを更新してコミットする（CLAUDE.md）。**このファイルには、今の状態・毎回守る決まり・次にやること・先送りの課題だけを書く**。Phase の途中の記録が長くなったら、完了のときに docs/archive/ に移す
 - **新しいチャットで最初に読むところ**：このファイルの全部 → GAME_SPEC.md の冒頭・1章・12章（今の Phase）。ほかは4章の索引から、作業に関わるものだけ読む
 - 文中の「2章「…」」「3章「…」」（移したファイルの中や表の中の古い書き方）は、分ける前の章の番号：2章は docs/DECISIONS.md、3章は docs/PROCEDURES.md、5章・6章は docs/archive/HANDOFF_phase6-complete.md
@@ -15,13 +15,13 @@
 | 項目 | 内容 |
 |---|---|
 | 完了した Phase | Phase 0〜6（6「仕上げ・公開」は 2026-12-16 承認）、7「AI会話」（2026-12-18、見送りで完了。docs/AI_CONVERSATION.md「Phase 7 の結論」）、8「第2部の前半（第11〜15章）」（2026-12-27 承認。QA_REPORT の記録は docs/archive/QA_REPORT_phase8.md）、**9「第2部の後半（第16〜20章）」（2026-12-30 承認。Antigravity の検証（2026-12-30）はゲーム本体の不具合なし。e2e のスクリプトの不具合 BUG-019・020（Low）を直し、再検証（2026-12-30）で合格。第16〜20章は開発者が iPhone で確かめた。QA_REPORT「Phase 9 完了の記録」）** |
-| 今の Phase | **なし（Phase 9 まで完了）**。GAME_SPEC 12章には Phase 10 がまだない。**次の Phase は、人間の指示があるまで始めない**（2章） |
+| 今の Phase | **Phase 10「第3部（第21〜26章）」**（2026-12-30 に計画を承認。Q1〜Q10 はすべて推奨の A。決めたことは docs/DECISIONS.md「Phase 10 で決めたこと」）。**区切り0（部屋の模様替えのしくみ）を作った**。布団・カーテンの絵と第21章からの教材はまだ届いていない（2章） |
 | 公開URL | https://thintaka7-sys.github.io/seoul-life/ （main に push すると GitHub Actions が検査・ビルド・公開する）。検索サイトには載せない（docs/DECISIONS.md）。いま push を止める約束はない（Phase 9 の検証・再検証の間の約束は、完了で外した） |
 | 最新のコミット | `git log -1` で確認 |
 | 画面に出しているバージョン | タイトル画面に「開発版」の表示はない（Phase 6 の完了のときに消した。e2e phase4 が確かめる）。**版の番号は設定の画面のいちばん下**（「版 2026-12-27・4a9f4dd」の形。最後のコミットの日付と番号。build のときに `vite.config.ts` が git から入れる。手元でコミットしていない変更があると番号に「+」） |
-| 仕様書 | GAME_SPEC.md **v2.41**（2026-12-29。v2.41：第20章を入れた・基礎ドリルの一覧の並び（4-9）・図の読みの行の折り返し（4-11）・実績「第2部クリア」。v2.40：第19章を入れた・先生が大田に住む（2-3）・2冊目の絵本を 흥부와 놀부 に。v2.39：乾杯の効果音・規約で認められた音素材（10-4）。v2.38：第18章を入れた・送ったメッセージの読み物。v2.37：映画館の曲・施設の「もう一度遊ぶ」の章分け。v2.36：第17章を入れた。v2.35：第16章を入れた。v2.34：釜山を新しいマップに。v2.33：Phase 9 区切り0。v2.29：12章の Phase 0〜7 は一覧にし、全文は docs/archive/GAME_SPEC_phase0-7.md。v2.30：4-2 のまちがいの選択肢。v2.31：4-3 の文法カードの吹き出し。v2.32：4-2 のまちがいの選択肢どうしの重なり）。第20章までの中身はゲームに入っている（第2部の章がそろった）。第16〜20章は Phase 9。v2.22 からの変更履歴は18章、v2.21 までは docs/archive/GAME_SPEC_CHANGELOG.md |
-| 単体テスト | 81ファイル・1264件（すべて成功。2026-12-30。Phase 9 完了のとき） |
-| ブラウザでの確認 | `scripts/e2e/` の17本（Phase 9 区切り0 で webkit を足した。これだけ開発用の playwright-core を使う）（docs/PROCEDURES.md「ブラウザでの確認」、使い方と件数は `scripts/e2e/README.md`）。**Phase 9 完了のとき（2026-12-30）の結果は下の「Phase 9 完了のときの e2e」**。Phase 9 の間の結果の移り変わりは docs/archive/HANDOFF_phase9-complete.md の1章・2章 |
+| 仕様書 | GAME_SPEC.md **v2.42**（2026-12-30。v2.42：第3部（第21〜26章）と Phase 10・6-3「部屋の模様替え」。教材担当の計画 docs/PART3_MATERIALS_PLAN.md。v2.41（2026-12-29）：第20章を入れた・基礎ドリルの一覧の並び（4-9）・図の読みの行の折り返し（4-11）・実績「第2部クリア」。v2.40：第19章を入れた・先生が大田に住む（2-3）・2冊目の絵本を 흥부와 놀부 に。v2.39：乾杯の効果音・規約で認められた音素材（10-4）。v2.38：第18章を入れた・送ったメッセージの読み物。v2.37：映画館の曲・施設の「もう一度遊ぶ」の章分け。v2.36：第17章を入れた。v2.35：第16章を入れた。v2.34：釜山を新しいマップに。v2.33：Phase 9 区切り0。v2.29：12章の Phase 0〜7 は一覧にし、全文は docs/archive/GAME_SPEC_phase0-7.md。v2.30：4-2 のまちがいの選択肢。v2.31：4-3 の文法カードの吹き出し。v2.32：4-2 のまちがいの選択肢どうしの重なり）。第20章までの中身はゲームに入っている（第2部の章がそろった）。第16〜20章は Phase 9。v2.22 からの変更履歴は18章、v2.21 までは docs/archive/GAME_SPEC_CHANGELOG.md |
+| 単体テスト | 81ファイル・1280件（すべて成功。2026-12-30。Phase 10 区切り0） |
+| ブラウザでの確認 | `scripts/e2e/` の18本（Phase 9 区切り0 で webkit を足した。これだけ開発用の playwright-core を使う。Phase 10 区切り0 で remodel〔布団・カーテン〕を足した）（docs/PROCEDURES.md「ブラウザでの確認」、使い方と件数は `scripts/e2e/README.md`）。**Phase 9 完了のとき（2026-12-30）の結果は下の「Phase 9 完了のときの e2e」**。Phase 9 の間の結果の移り変わりは docs/archive/HANDOFF_phase9-complete.md の1章・2章 |
 | QA_REPORT.md | Phase 9 まで、すべての不具合（BUG-001〜020）が再検証OK。Phase 9 の記録（検証結果・再検証結果・Phase 8 と 9 の完了の記録）は docs/archive/QA_REPORT_phase9.md に移した（手順は docs/archive/QA_PHASE9.md・QA_PHASE9_RECHECK.md）。**次の不具合の番号は BUG-021** |
 | セーブデータ | **v9**（`seoul-life:save`。`src/storage/saveData.ts`）・設定 **v9**（`seoul-life:settings`）。Phase 8・9 では形を変えていない。形を変えるときは確認を取る（3章） |
 
@@ -37,7 +37,12 @@
 
 ## 2. 次にやること
 
-**Phase 9 は完了した**（2026-12-30 に人間が承認）。GAME_SPEC 12章には Phase 10 がまだない。**次の Phase は、人間の指示があるまで始めない**（何も作らない）。依頼が来たら、CLAUDE.md の進め方（計画 → 承認 → 実装 → 報告）で進める。
+**Phase 10「第3部（第21〜26章）」の途中**。中身と完了条件は GAME_SPEC 12章、教材担当の計画は docs/PART3_MATERIALS_PLAN.md、決めたことは docs/DECISIONS.md「Phase 10 で決めたこと」。
+
+区切り0（部屋の模様替えのしくみ。2026-12-30）：
+- 作ったもの：置き場所「布団」「カーテン」（balance.json の room.slots。kind: cover）、「部屋を飾る」の7番・8番（持ってから出る）、取り込みでの切り出し（元の部屋に合わせた全体の絵 `room_<キー>` から。限界からはみ出したら取り込まない）・小さな絵・家具のかけらの直し、e2e `remodel.mjs`（組み合わせの写真）。手順は docs/PROCEDURES.md「布団・カーテンを足すとき」、教材の形は CONTENT_FORMAT 29-3、絵の決まりは ART_GUIDE 4-22
+- 布団・カーテンの絵はまだない。試しの絵（ピンクの水玉の布団・緑の小花のカーテン）は、別の作業場所（git worktree）でだけ使って確かめ、公開には入れていない（計画の Q8）
+- 次：布団・カーテンの絵と第21章からの教材が届いたら、区切り1 から（12章の順）。絵が届いたら PROCEDURES の手順で取り込み、`remodel.mjs` の組み合わせの写真を見て、かけらの直しで消えた画素の数（取り込みのログ）を確かめる
 
 Phase 9 で入れたもの（くわしくは docs/archive/HANDOFF_phase9-complete.md の2章、決めたことは docs/DECISIONS.md「Phase 9 で決めたこと」）：第16〜20章（釜山の地区〔おばあさんの家・海辺・魚市場〕・映画館・家に友達を招く・先生に会う・桜の公園）、ハナのおばあさん・映画館の人の立ち絵、場面の背景 `cherry_park`、2冊目の絵本「흥부와 놀부」、図の種類「表」、図の読みの行の折り返し、基礎ドリルの一覧の並び、実績「第2部クリア」、家具10点、WebKit の e2e。第20章で第2部の物語を閉じた。
 
@@ -115,7 +120,7 @@ Phase 9 で入れたもの（くわしくは docs/archive/HANDOFF_phase9-complet
 | 画面・操作・設定・「戻る」 | docs/DECISIONS.md「画面・遊び方」 |
 | 音（BGM・効果音・読み上げ・マイク・マナーモード） | docs/DECISIONS.md「iPhone のマナーモードとマイク」「BGM と音素材」「「ゆっくり」の読み上げ」、docs/SOUND_GUIDE.md、docs/PROCEDURES.md「音の取り込み」 |
 | 復習・練習・聞き分け・小テスト・ノート | docs/DECISIONS.md「復習と練習」「答えた後の見せ方」「聞き分け」「Phase 6 で決めたこと」「Phase 9 の前の見直しで決めたこと」（まちがいの選択肢の近さ）、`npm run quiz:list` |
-| 自宅・家具・成長・実績 | docs/DECISIONS.md「成長と自宅」、CONTENT_FORMAT 29-2（第16章からのもらう家具）、docs/PROCEDURES.md「家具を足すとき」、docs/PHASE4_HOME_PLAN.md（部屋の絵からの家具の切り出し。コードのコメントが指している） |
+| 自宅・家具・成長・実績 | docs/DECISIONS.md「成長と自宅」「Phase 10 で決めたこと」（布団・カーテン）、CONTENT_FORMAT 29-2（第16章からのもらう家具）・29-3（布団・カーテン）、docs/PROCEDURES.md「家具を足すとき」「布団・カーテンを足すとき」、ART_GUIDE 4-22、e2e `remodel.mjs`、docs/PHASE4_HOME_PLAN.md（部屋の絵からの家具の切り出し。コードのコメントが指している） |
 | 第4〜10章の仕組み（地区・絵本・一枚絵・好きな順に訪ねるイベントなど） | docs/DECISIONS.md「Phase 5 で決めたこと」 |
 | 文法カード・図（分かれ道・変化の段階・比べる図・札つきの絵・吹き出しの形・表） | docs/CONTENT_FORMAT.md 7章・22章（22-1 吹き出しの形）・23章（23-6 表）、docs/DECISIONS.md「Phase 8 で決めたこと」「Phase 9 の前の見直しで決めたこと」「Phase 9 で決めたこと」（読みの行の折り返し） |
 | 絵（立ち絵・背景・図・マップ） | docs/ART_GUIDE.md、docs/PROCEDURES.md「画像の取り込み」「人物・施設・図の絵のIDを足すとき」「背景IDの追加のしかた」 |
@@ -123,6 +128,7 @@ Phase 9 で入れたもの（くわしくは docs/archive/HANDOFF_phase9-complet
 | セーブデータ・設定の形を変える | docs/PROCEDURES.md「セーブデータの移行」 |
 | e2e（ブラウザでの確認） | docs/PROCEDURES.md「ブラウザでの確認」、scripts/e2e/README.md |
 | Antigravity の検証の準備 | QA_GUIDE.md。前回の手順 docs/archive/QA_PHASE9.md（次の手順書の形の見本）と再検証の手順 docs/archive/QA_PHASE9_RECHECK.md、検証用のセーブデータ qa/phase9-saves/（作り方は `scripts/e2e/save-points.mjs` と docs/DECISIONS.md「Phase 9 で決めたこと」の区切り5 の Q4・「Phase 9 の検証と承認」）。その前は docs/archive/QA_PHASE8.md・qa/phase8-saves/、docs/archive/QA_PHASE6.md・qa/phase6-saves/ |
+| 第3部（Phase 10） | GAME_SPEC 5章（第21〜26章）・6-3・12章、docs/PART3_MATERIALS_PLAN.md（教材担当の計画）、docs/DECISIONS.md「Phase 10 で決めたこと」 |
 | 第2部（Phase 8・9） | GAME_SPEC 5章（第11〜20章）・2-3・6-1・12章、docs/PART2_MATERIALS_PLAN.md（教材担当の計画）、docs/DECISIONS.md「Phase 8 で決めたこと」（施設ID・場面の背景・注文・図・すべて終えたときの言葉など）「Phase 9 で決めたこと」（釜山の地区・映画館・表の図・先生が場面に立つ・図の読みの行・実績「第2部クリア」など） |
 | AI会話（Phase 7。見送り） | docs/AI_CONVERSATION.md（「Phase 7 の結論」に不採用の理由と「次に試すなら」）、GAME_SPEC 12章。評価を流し直すときは docs/ai-eval/README.md（スクリプトは scripts/ai-eval/。`npm run ai:eval`・`ai:report`・`ai:try`。キーは `.env.local` の GEMINI_API_KEY。git に入らない）。区切り0 の経緯と、採用した場合の区切り1 の方向は docs/archive/HANDOFF_phase7-complete.md |
 | 経緯・前の Phase の記録・計画・変更履歴 | docs/archive/（README.md に一覧） |

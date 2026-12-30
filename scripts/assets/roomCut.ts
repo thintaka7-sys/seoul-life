@@ -924,6 +924,9 @@ export function cutCover(base: RGBPlanes, drawn: RGBPlanes, search: PxRect, para
  * 家具の切り抜きに入っている、元の布団・カーテンのかけらを消す（Phase 10 の計画の Q3）。
  * cover（部屋の絵と同じ大きさ。布団・カーテンの重ね絵の濃さの、いちばん大きい値）が 0.5 を超える所で、
  * 家具の本体が元の部屋とほぼ同じ色（差が threshold 未満）の画素を透明にする。1画素だけの点は消さない（3×3 で開く）。
+ * かけらは切り抜きの縁に残った物なので、**切り抜きの外（透明な所・範囲の端）につながっている所だけ**を消す。
+ * 家具の輪郭の中に囲まれた所（白い鉢・本の白い所など、たまたま布団・カーテンと同じ色の、本物の家具の部分）は消さない
+ * （区切り0 の試しで、勉強机の上の白い鉢の下半分が、白い布団と同じ色で消えていた。2026-12-30）。
  * 最初の布団・カーテンのときは、透明にした所から元の部屋（ほぼ同じ色）が見えるので、見た目はほとんど変わらない。
  * item は box の大きさの RGBA（cutRoomItem の item）。新しい配列と、透明にした画素の数を返す
  */
@@ -943,12 +946,26 @@ export function removeCoverFragments(item: Uint8ClampedArray, box: PxRect, base:
   }
   const opened = dilate(erode(kill, w, h, 1), w, h, 1)
   const out = Uint8ClampedArray.from(item)
-  let removed = 0
-  for (let i = 0; i < opened.length; i++) if (opened[i] && kill[i]) removed++
-  if (removed === 0) return { item: out, removed }
-  // 開いたあとで、もとの印の所だけ（開くと太ることがあるので）。縁はなめらかに
+  // 開いたあとで、もとの印の所だけ（開くと太ることがあるので）
+  const cand = new Uint8Array(w * h)
+  for (let i = 0; i < cand.length; i++) cand[i] = opened[i] && kill[i] ? 1 : 0
+  // 切り抜きの外：透明な所（と範囲の端）を2画素太らせた所。そこにつながるかたまりだけを消す
+  const clear = new Uint8Array(w * h)
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) clear[y * w + x] = (item[(y * w + x) * 4 + 3] ?? 0) <= 0.05 * 255 || x === 0 || y === 0 || x === w - 1 || y === h - 1 ? 1 : 0
+  const outside = dilate(clear, w, h, 2)
+  const { labels, stats } = components(cand, w, h, 8)
+  const touches = new Uint8Array(stats.length)
+  for (let i = 0; i < cand.length; i++) if (cand[i] && outside[i]) touches[labels[i] ?? 0] = 1
   const sel = new Uint8Array(w * h)
-  for (let i = 0; i < sel.length; i++) sel[i] = opened[i] && kill[i] ? 1 : 0
+  let removed = 0
+  for (let i = 0; i < sel.length; i++) {
+    if (cand[i] && touches[labels[i] ?? 0]) {
+      sel[i] = 1
+      removed++
+    }
+  }
+  if (removed === 0) return { item: out, removed }
+  // 縁はなめらかに
   const soft = gaussianBlur(toFloat(sel), w, h, 1)
   for (let i = 0; i < sel.length; i++) {
     const s = sel[i] ? 1 : clamp(soft[i] ?? 0, 0, 1)

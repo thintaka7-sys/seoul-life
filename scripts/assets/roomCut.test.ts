@@ -341,14 +341,15 @@ describe('布団・カーテンの重ね絵（cutCover）と、家具のかけ�
     expect(cutCover(base, withCurtain(GREEN), { x0: 30, y0: 2, x1: 90, y1: 130 })?.touchesSearchEdge).toBe(true)
   })
 
-  it('家具の本体のうち、重ね絵の所で元の部屋とほぼ同じ色の画素（元のカーテンのかけら）だけを透明にする', () => {
+  it('家具の本体のうち、重ね絵の所で元の部屋とほぼ同じ色で、切り抜きの外につながる画素（元のカーテンのかけら）だけを透明にする。輪郭の中に囲まれた同じ色の所（白い鉢など）は残す', () => {
     const base = withCurtain(CURTAIN)
     const cut = cutCover(base, withCurtain(GREEN), { x0: 5, y0: 2, x1: 90, y1: 130 })
     if (cut === null) throw new Error('切り出せませんでした')
     const cover = new Float32Array(S * S)
     const bw = cut.box.x1 - cut.box.x0
     for (let y = cut.box.y0; y < cut.box.y1; y++) for (let x = cut.box.x0; x < cut.box.x1; x++) cover[y * S + x] = cut.alpha[(y - cut.box.y0) * bw + (x - cut.box.x0)] ?? 0
-    // 家具（x 40〜79・y 60〜99）：茶色の本体。左上の 8×8（カーテンの中）に元のカーテンの色のかけら、
+    // 家具（x 40〜79・y 60〜99）：茶色の本体。左上の 8×8（カーテンの中。切り抜きの端につながる）に元のカーテンの色のかけら、
+    // 本体の中に囲まれた 8×8（x 5〜12・y 20〜27。カーテンと同じ色の、本物の家具の部分のつもり。消さない）、
     // 右の x 70〜79（カーテンの外の壁）にも、壁と同じ色の所（家具の一部のつもり。カーテンの外なので消さない）、1画素だけの点（消さない）
     const box = { x0: 40, y0: 60, x1: 80, y1: 100 }
     const w = 40
@@ -356,7 +357,8 @@ describe('布団・カーテンの重ね絵（cutCover）と、家具のかけ�
     for (let y = 0; y < 40; y++) {
       for (let x = 0; x < w; x++) {
         const o = (y * w + x) * 4
-        const c: Color = x < 8 && y < 8 ? CURTAIN : x >= 30 ? WALL : x === 15 && y === 20 ? CURTAIN : [120, 80, 50]
+        const enclosed = x >= 5 && x < 13 && y >= 20 && y < 28
+        const c: Color = (x < 8 && y < 8) || enclosed ? CURTAIN : x >= 30 ? WALL : x === 15 && y === 35 ? CURTAIN : [120, 80, 50]
         item.set([...c, 255], o)
       }
     }
@@ -369,9 +371,10 @@ describe('布団・カーテンの重ね絵（cutCover）と、家具のかけ�
     expect(alphaAt(55, 80)).toBe(255)
     expect(alphaAt(55, 80)).toBe(255)
     expect(alphaAt(75, 80)).toBe(255)
+    // 輪郭の中に囲まれた所は残す
+    expect(alphaAt(48, 83)).toBe(255)
     // 1画素だけの点は残す
-    expect(alphaAt(55, 80)).toBe(255)
-    expect(fixed[((20 * w + 15) * 4) + 3]).toBeGreaterThan(200)
+    expect(fixed[((35 * w + 15) * 4) + 3]).toBeGreaterThan(200)
     // 重ね絵がなければ、何もしない
     expect(removeCoverFragments(item, box, base, new Float32Array(S * S), 18).removed).toBe(0)
   })
