@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import type { Balance, Furniture } from '../../data/types'
 import { DEFAULT_BALANCE } from '../../data/validate'
-import { createNewSave, type SaveData } from '../../storage/saveData'
+import { CURRENT_SAVE_VERSION, createNewSave, type SaveData } from '../../storage/saveData'
+import { parseSaveText } from '../../storage/saveStore'
 import { settleGrowth } from '../progression/growth'
-import { acquireFurniture, buyFurniture, isInCatalog, isMovedIn, newlyBuyable, newlyListedByEvents, placeFurniture, placedFurniture, purchaseState } from './home'
+import { acquireFurniture, buyFurniture, isInCatalog, isMovedIn, newlyBuyable, newlyListedByEvents, placeFurniture, placedFurniture, purchaseState, visibleSlots } from './home'
 
 const T = '2026-11-25T10:00:00.000Z'
 const NOW = '2026-11-26T09:00:00.000Z'
@@ -102,6 +103,74 @@ describe('置く・外す', () => {
     expect(placedFurniture(s, room, furniture).map((p) => p.slot.id)).toEqual(['rug', 'wall_left'])
     s = { ...s, home: { ...s.home, placement: { ...s.home.placement, wall_right: 'furniture_001', window: 'furniture_999', floor_left: 'furniture_002' } } }
     expect(placedFurniture(s, room, furniture).map((p) => `${p.slot.id}:${p.item.id}`)).toEqual(['rug:furniture_016', 'wall_left:furniture_001'])
+  })
+})
+
+describe('布団・カーテン（kind が cover の場所。GAME_SPEC 6-3「部屋の模様替え」。Phase 10）', () => {
+  const pink = item('furniture_056', 'bedding', 200, 1)
+  const green = item('furniture_059', 'curtain', 200, 1)
+  const story = { ...item('furniture_057', 'bedding', null, null), giftEvent: 'event_101' }
+  const all = [...furniture, pink, green, story]
+
+  it('場所は家具の6か所のあとに布団・カーテンの2か所。家具の場所より奥（layer が小さい）で、最初の物の名前がある', () => {
+    expect(room.slots.map((s) => s.id)).toEqual(['wall_left', 'wall_right', 'window', 'floor_left', 'floor_right', 'rug', 'bedding', 'curtain'])
+    const covers = room.slots.filter((s) => s.kind === 'cover')
+    const minFurnitureLayer = Math.min(...room.slots.filter((s) => s.kind !== 'cover').map((s) => s.layer))
+    for (const c of covers) {
+      expect(c.layer, c.id).toBeLessThan(minFurnitureLayer)
+      expect(c.defaultNameJa, c.id).toBeTruthy()
+    }
+  })
+
+  it('布団（カーテン）を1つでも持つまで、「部屋を飾る」に布団（カーテン）の場所を出さない', () => {
+    const s = save(500)
+    expect(visibleSlots(s, room, all).map((x) => x.id)).toEqual(['wall_left', 'wall_right', 'window', 'floor_left', 'floor_right', 'rug'])
+    const withPink = buyFurniture(s, pink, levels, NOW)
+    expect(visibleSlots(withPink, room, all).map((x) => x.id)).toContain('bedding')
+    expect(visibleSlots(withPink, room, all).map((x) => x.id)).not.toContain('curtain')
+  })
+
+  it('最初は置いていない（＝最初の布団・カーテン）。買う・もらうと、空いているのでそこに置かれ、奥（家具より先）に並ぶ', () => {
+    const s = buyFurniture(buyFurniture(save(800, 300), clock, levels, NOW), rug, levels, NOW)
+    expect(s.home.placement['bedding']).toBeUndefined()
+    const got = acquireFurniture(s, story, NOW)
+    expect(got.home.placement['bedding']).toBe('furniture_057')
+    const withCurtain = buyFurniture(got, green, levels, NOW)
+    expect(placedFurniture(withCurtain, room, all).map((p) => p.item.id)).toEqual(['furniture_057', 'furniture_059', 'furniture_016', 'furniture_001'])
+  })
+
+  it('布団を替える・最初の布団に戻す（場所を外す）', () => {
+    const s = buyFurniture(acquireFurniture(save(500), story, NOW), pink, levels, NOW)
+    expect(s.home.placement['bedding']).toBe('furniture_057')
+    const swapped = placeFurniture(s, 'bedding', pink, NOW)
+    expect(swapped.home.placement['bedding']).toBe('furniture_056')
+    const back = placeFurniture(swapped, 'bedding', null, NOW)
+    expect(back.home.placement['bedding']).toBeUndefined()
+    expect(back.home.owned['furniture_056']).toBeDefined()
+    expect(placedFurniture(back, room, all)).toEqual([])
+    // 布団の場所にカーテンは置けない
+    expect(placeFurniture(buyFurniture(back, green, levels, NOW), 'bedding', green, NOW).home.placement['bedding']).toBeUndefined()
+  })
+
+  it('セーブデータの形は v9 のまま（Q2）。布団・カーテンの欄のない前のデータは、そのまま読めて、最初の布団・カーテンになる', () => {
+    expect(CURRENT_SAVE_VERSION).toBe(9)
+    const old = buyFurniture(save(500), clock, levels, NOW)
+    const loaded = parseSaveText(JSON.stringify(old))
+    expect(loaded.kind).toBe('ok')
+    if (loaded.kind !== 'ok') return
+    expect(loaded.migratedFrom).toBeNull()
+    expect(loaded.data.home.placement).toEqual({ wall_left: 'furniture_001' })
+    expect(placedFurniture(loaded.data, room, all).map((p) => p.slot.id)).toEqual(['wall_left'])
+    expect(visibleSlots(loaded.data, room, all).some((s) => s.kind === 'cover')).toBe(false)
+    // 布団を置いたデータも、同じ形で保存・読み込みできる
+    const withPink = buyFurniture(loaded.data, pink, levels, NOW)
+    const again = parseSaveText(JSON.stringify(withPink))
+    expect(again.kind === 'ok' && again.data.home.placement['bedding']).toBe('furniture_056')
+  })
+
+  it('試しに置いてみる：持っていない布団も、布団の場所に置いて見せる', () => {
+    const s = save(0)
+    expect(placedFurniture(s, room, all, pink).map((p) => `${p.slot.id}:${p.item.id}`)).toEqual(['bedding:furniture_056'])
   })
 })
 

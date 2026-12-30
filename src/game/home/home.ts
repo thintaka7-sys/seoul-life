@@ -97,6 +97,14 @@ export function placedFurniture(save: SaveData, room: Room, furniture: readonly 
   return placed.sort((a, b) => a.slot.layer - b.slot.layer)
 }
 
+/**
+ * 「部屋を飾る」に出す場所（GAME_SPEC 6-3）。布団・カーテンの場所（kind が cover）は、その場所の物を1つでも持ってから出す
+ * （それまでは最初の布団・カーテンしかないので。Phase 10 の計画の Q6）。ほかの場所はいつも出す。並びは room.slots のまま
+ */
+export function visibleSlots(save: SaveData, room: Room, furniture: readonly Furniture[]): RoomSlot[] {
+  return room.slots.filter((slot) => slot.kind !== 'cover' || furniture.some((f) => f.slot === slot.id && save.home.owned[f.id] !== undefined))
+}
+
 /** カタログで売る家具（節目専用・物語の中でもらう家具でない） */
 function isSold(f: Furniture): f is Furniture & { level: number } {
   return f.milestone === null && f.giftEvent === undefined && f.level !== null

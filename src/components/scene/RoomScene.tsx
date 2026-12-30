@@ -58,6 +58,11 @@ function Placeholder({ slot, item, roomAspect }: PlacedFurniture & { roomAspect:
   )
 }
 
+/** 場所の番号（1から。room.slots の並び。布団・カーテンの場所を出していないときも、番号は変えない） */
+function slotNumber(slot: RoomSlot): number {
+  return content.balance.room.slots.findIndex((s) => s.id === slot.id) + 1
+}
+
 /** 場所の枠（部屋を飾る画面）：その場所に置ける家具の範囲をすべて囲む */
 function slotArea(slot: RoomSlot, roomAspect: number): RoomBox | null {
   return unionBox(content.furniture.filter((f) => f.slot === slot.id).map((f) => furnitureBox(slot, f, roomAspect)))
@@ -78,6 +83,7 @@ interface RoomSceneProps {
 
 /**
  * 部屋の絵に、置いた家具を重ねたもの（docs/PHASE4_HOME_PLAN.md 2-6）。
+ * 布団・カーテン（場所の kind が cover。Phase 10）も、切り出した絵として同じように重ねる。場所の layer がいちばん小さいので、部屋の絵と家具の間に入る。
  * 家具は、部屋に描き込んで切り出した絵（roomFurniture）をそのまま重ねる。その絵がまだない家具は、場所の真ん中に仮の絵を出す。
  * 大きさは親が決める（--room-aspect に絵の縦横の比を入れる）
  */
@@ -94,23 +100,23 @@ export function RoomScene({ image, placed, imageClassName, slots, selected = nul
         const key = `${p.slot.id}:${p.item.id}`
         return cut === undefined ? <Placeholder key={key} {...p} roomAspect={roomAspect} /> : <CutPiece key={key} {...p} cut={cut} />
       })}
-      {slots?.map((s, i) => {
+      {slots?.map((s) => {
         const area = slotArea(s, roomAspect)
         if (area === null) return null
         return (
           <span key={s.id} className={`room__slot${s.id === selected ? ' room__slot--selected' : ''}`} style={rectStyle(area)} data-slot-area={s.id} aria-hidden="true">
-            <span className="room__slot-number">{i + 1}</span>
+            <span className="room__slot-number">{slotNumber(s)}</span>
           </span>
         )
       })}
       {/* 置き場所の印（GAME_SPEC 6-3）。場所の範囲は重なることがあるので、範囲ではなく、場所の中心の印を押して選ぶ */}
-      {markers?.slots.map((s, i) => (
+      {markers?.slots.map((s) => (
         <button
           key={s.id}
           type="button"
           className="room__marker"
           style={{ left: `${s.x}%`, top: `${s.y}%` }}
-          aria-label={`${i + 1}. ${s.nameJa}に置く家具を選ぶ`}
+          aria-label={`${slotNumber(s)}. ${s.nameJa}に${s.kind === 'cover' ? '使う物' : '置く家具'}を選ぶ`}
           aria-pressed={s.id === markers.selected}
           data-slot-marker={s.id}
           onClick={() => markers.onPick(s.id)}

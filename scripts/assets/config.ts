@@ -2,7 +2,7 @@
 
 import { EXPRESSIONS, type Expression } from '../../src/data/types.ts'
 import type { Box } from './imageOps.ts'
-import { DEFAULT_ROOM_CUT, type RoomCutParams } from './roomCut.ts'
+import { DEFAULT_COVER_CUT, DEFAULT_ROOM_CUT, type CoverCutParams, type RoomCutParams } from './roomCut.ts'
 
 export interface CharacterSheetConfig {
   /** キャラクターID（src/data/characters） */
@@ -75,16 +75,41 @@ export interface RoomCutSlotConfig {
 export interface RoomCutConfig {
   /** 元の部屋の絵（家具のない部屋） */
   base: string
-  /** 場所のID（balance.json の room.slots）ごとの範囲 */
+  /** 家具の場所のID（balance.json の room.slots。布団・カーテンの場所を除く）ごとの範囲 */
   slots: Record<string, RoomCutSlotConfig>
   /** 切り出しの値 */
   params: RoomCutParams
   /** 家具（絵のキー）ごとに変える値と、埋める範囲 */
   items: Record<string, RoomCutItemConfig>
+  /** 布団・カーテンの場所のID（balance.json の room.slots の kind が cover）ごとの範囲（Phase 10。GAME_SPEC 6-3「部屋の模様替え」） */
+  covers: Record<string, RoomCoverConfig>
+  /** 布団・カーテンの切り出しの値 */
+  coverParams: CoverCutParams
+  /** 家具のかけらの直し（Phase 10 の計画の Q3） */
+  fragment: FragmentConfig
+}
+
+/** 布団・カーテンの場所ごとの範囲（部屋の絵の %） */
+export interface RoomCoverConfig {
+  /** 限界：描き替えた所がここからはみ出したら取り込まない（元の布団・カーテンの輪郭からはみ出さない決まり） */
+  limit: PctRect
+  /** 描き替えた所を探す範囲。描き替えた所がこの端まで続いていたら取り込まない */
+  search: PctRect
+  /** カタログ・持ち物の小さな絵にする範囲（Q5：届いた部屋の絵から自動で作る。カーテンは左のカーテンだけ） */
+  thumb: PctRect
+}
+
+/** 家具のかけらの直し：布団・カーテンの所で、家具の本体が元の部屋とほぼ同じ色（差が threshold 未満）の画素を透明にする */
+export interface FragmentConfig {
+  threshold: number
+  /** 透明にした画素がこれより多い家具は、知らせる（本物の家具の部分が消えていないか、見るため） */
+  warn: number
 }
 
 /** 家具ごとの設定：切り出しの値（params と同じ名前）と、埋める範囲 */
 export interface RoomCutItemConfig extends Partial<RoomCutParams> {
+  /** false なら、この家具には布団・カーテンのかけらの直しをしない（Q3。本物の家具の部分が消えてしまうとき） */
+  coverFix?: boolean
   /**
    * 埋める範囲（部屋の絵の % で [左, 上, 右, 下]。いくつでも）。家具の色が元の部屋とほぼ同じで、穴や途切れになった所に使う
    * （例：机のいすの座面が床と同じ色。灯ろうの支柱が巾木と同じ色）。範囲の中では、元の部屋と違う所を家具にし、
@@ -187,15 +212,44 @@ function parseRoomCut(raw: unknown): RoomCutConfig {
     if (!/^[a-z][a-z0-9_]*$/.test(key)) throw new Error(`${where}.items の「${key}」は絵のキー（英小文字・数字・_）にしてください`)
     const at = `${where}.items.${key}`
     if (!isObj(v)) throw new Error(`${at} はオブジェクトにしてください`)
-    const { fill, ...rest } = v
+    const { fill, coverFix, ...rest } = v
     const item: RoomCutItemConfig = parseCutParams(rest, at, null)
+    if (coverFix !== undefined) {
+      if (typeof coverFix !== 'boolean') throw new Error(`${at}.coverFix は true か false にしてください`)
+      item.coverFix = coverFix
+    }
     if (fill !== undefined) {
       if (!Array.isArray(fill) || fill.length === 0) throw new Error(`${at}.fill は範囲 [左, 上, 右, 下] の配列にしてください`)
       item.fill = fill.map((r, i) => pctRect(r, `${at}.fill[${i}]`))
     }
     items[key] = item
   }
-  return { base: str(raw, 'base', where), slots, params, items }
+  const rawCovers = raw['covers'] ?? {}
+  if (!isObj(rawCovers)) throw new Error(`${where}.covers は場所のIDごとのオブジェクトにしてください`)
+  const covers: Record<string, RoomCoverConfig> = {}
+  for (const [id, c] of Object.entries(rawCovers)) {
+    const at = `${where}.covers.${id}`
+    if (!isObj(c)) throw new Error(`${at} はオブジェクトにしてください`)
+    if (slots[id] !== undefined) throw new Error(`${at}：${id} は家具の場所（slots）にもあります`)
+    const limit = pctRect(c['limit'], `${at}.limit`)
+    const search = pctRect(c['search'], `${at}.search`)
+    const thumb = pctRect(c['thumb'], `${at}.thumb`)
+    if (!inside(limit, search)) throw new Error(`${at}：limit（限界）は search（探す範囲）の中にしてください`)
+    if (!inside(thumb, search)) throw new Error(`${at}：thumb（小さな絵の範囲）は search（探す範囲）の中にしてください`)
+    covers[id] = { limit, search, thumb }
+  }
+  const rawCoverParams = raw['coverParams'] ?? {}
+  if (!isObj(rawCoverParams)) throw new Error(`${where}.coverParams はオブジェクトにしてください`)
+  const coverParams: CoverCutParams = { ...DEFAULT_COVER_CUT }
+  for (const [k, v] of Object.entries(rawCoverParams)) {
+    if (!(k in DEFAULT_COVER_CUT)) throw new Error(`${where}.coverParams.${k} は布団・カーテンの切り出しの値ではありません（${Object.keys(DEFAULT_COVER_CUT).join(', ')}）`)
+    if (typeof v !== 'number' || !Number.isFinite(v) || v < 0) throw new Error(`${where}.coverParams.${k} は0以上の数にしてください`)
+    coverParams[k as keyof CoverCutParams] = v
+  }
+  const rawFragment = raw['fragment'] ?? { threshold: 18, warn: 1500 }
+  if (!isObj(rawFragment)) throw new Error(`${where}.fragment はオブジェクトにしてください`)
+  const fragment: FragmentConfig = { threshold: posInt(rawFragment, 'threshold'), warn: posInt(rawFragment, 'warn') }
+  return { base: str(raw, 'base', where), slots, params, items, covers, coverParams, fragment }
 }
 
 function list(o: Record<string, unknown>, key: string): Record<string, unknown>[] {

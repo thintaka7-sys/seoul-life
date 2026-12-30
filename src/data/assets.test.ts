@@ -80,7 +80,8 @@ describe('実際の画像の一覧（src/data/assets/manifest.json）', () => {
     // 重なってよい場所（scripts/assets/assets.config.json の roomCut.slots の overlaps。壁の物は、窓のそばの家具の奥にある）
     const cutSlots = (JSON.parse(readFileSync(fileURLToPath(new URL('../../scripts/assets/assets.config.json', import.meta.url)), 'utf8')) as { roomCut: { slots: Record<string, { overlaps?: string[] }> } }).roomCut.slots
     const allowed = (a?: string, b?: string) => a !== undefined && b !== undefined && ((cutSlots[a]?.overlaps ?? []).includes(b) || (cutSlots[b]?.overlaps ?? []).includes(a))
-    const cuts = Object.entries(assets.roomFurniture).filter(([key]) => slotOf.get(key)?.kind !== 'rug')
+    // ラグと布団・カーテン（いちばん奥に重ねる。Phase 10）は除く
+    const cuts = Object.entries(assets.roomFurniture).filter(([key]) => slotOf.get(key)?.kind !== 'rug' && slotOf.get(key)?.kind !== 'cover')
     for (const [i, [a, ca]] of cuts.entries()) {
       for (const [b, cb] of cuts.slice(i + 1)) {
         if (slotOf.get(a)?.id === slotOf.get(b)?.id || allowed(slotOf.get(a)?.id, slotOf.get(b)?.id)) continue

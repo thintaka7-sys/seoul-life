@@ -14,7 +14,7 @@ import { useGlossPopup } from '../components/useGlossPopup'
 import { backgroundImage, content, findVocab } from '../data'
 import type { Furniture, RoomSlot } from '../data/types'
 import { nextEvent } from '../game/events/events'
-import { isInCatalog, placedFurniture, purchaseState, type PurchaseState } from '../game/home/home'
+import { isInCatalog, placedFurniture, purchaseState, visibleSlots, type PurchaseState } from '../game/home/home'
 import { levelOf } from '../game/progression/level'
 import type { GlossSpan } from '../learning/gloss/resolve'
 import type { SaveData } from '../storage/saveData'
@@ -29,6 +29,11 @@ const TABS: readonly { id: Tab; label: string }[] = [
 
 function slotName(id: string): string {
   return content.balance.room.slots.find((s) => s.id === id)?.nameJa ?? id
+}
+
+/** 布団・カーテンの場所か（Phase 10。言葉を「置く」から「使う・替える」にする） */
+function isCoverSlot(id: string): boolean {
+  return content.balance.room.slots.find((s) => s.id === id)?.kind === 'cover'
 }
 
 /** 家具の韓国語の名前（単語があるものだけ。押すと意味が出て「覚える」で見かけた単語に入る） */
@@ -79,43 +84,73 @@ function useBuy(setMessage: (m: string) => void) {
     const now = nowIso()
     dispatch({ type: 'buyFurniture', furnitureId: item.id, now })
     if (replace) dispatch({ type: 'placeFurniture', slot: item.slot, furnitureId: item.id, now })
-    setMessage(placeNow ? `「${item.nameJa}」を買って、${slotName(item.slot)}に置きました。` : `「${item.nameJa}」を買いました。「飾る」で、${slotName(item.slot)}の家具と入れかえられます。`)
+    if (isCoverSlot(item.slot)) setMessage(placeNow ? `「${item.nameJa}」を買って、${slotName(item.slot)}を替えました。` : `「${item.nameJa}」を買いました。「飾る」で、${slotName(item.slot)}を替えられます。`)
+    else setMessage(placeNow ? `「${item.nameJa}」を買って、${slotName(item.slot)}に置きました。` : `「${item.nameJa}」を買いました。「飾る」で、${slotName(item.slot)}の家具と入れかえられます。`)
   }
 }
 
-/** 飾る：場所を選んで、持っている家具を置く・外す */
+/**
+ * 飾る：場所を選んで、持っている家具を置く・外す。
+ * 布団・カーテンの場所（kind が cover。Phase 10）は、どれか1つを選ぶ。「何も置かない」の代わりに、最初の布団・カーテンに戻すボタンを先頭に出す
+ */
 function DecoratePanel({
   save,
   slot,
+  slots,
   onSlot,
   onCatalog,
   pickRef,
-}: PanelProps & { slot: RoomSlot; onSlot: (id: string) => void; onCatalog: () => void; pickRef: RefObject<HTMLElement | null> }) {
+}: PanelProps & { slot: RoomSlot; slots: readonly RoomSlot[]; onSlot: (id: string) => void; onCatalog: () => void; pickRef: RefObject<HTMLElement | null> }) {
   const { dispatch } = useGame()
   const room = content.balance.room
   const owned = content.furniture.filter((f) => f.slot === slot.id && save.home.owned[f.id] !== undefined)
   const current = save.home.placement[slot.id]
+  const isCover = slot.kind === 'cover'
   return (
     <>
       <section className="panel" aria-label="場所">
         <h2 className="section-title">場所を選ぶ</h2>
         <div className="slot-tabs" role="group" aria-label="家具を置く場所">
-          {room.slots.map((s, i) => {
+          {slots.map((s) => {
             const placed = content.furniture.find((f) => f.id === save.home.placement[s.id])
             return (
               <button key={s.id} type="button" className="slot-tab" aria-pressed={s.id === slot.id} data-slot={s.id} onClick={() => onSlot(s.id)}>
                 <span className="slot-tab__name">
-                  {i + 1}. {s.nameJa}
+                  {room.slots.findIndex((r) => r.id === s.id) + 1}. {s.nameJa}
                 </span>
-                <span className="slot-tab__item">{placed?.nameJa ?? 'なし'}</span>
+                <span className="slot-tab__item">{placed?.nameJa ?? s.defaultNameJa ?? 'なし'}</span>
               </button>
             )
           })}
         </div>
       </section>
-      <section className="panel" aria-label={`${slot.nameJa}に置く家具`} ref={pickRef}>
-        <h2 className="section-title">{slot.nameJa}に置く</h2>
-        {owned.length === 0 ? (
+      <section className="panel" aria-label={`${slot.nameJa}に${isCover ? '使う物' : '置く家具'}`} ref={pickRef}>
+        <h2 className="section-title">{isCover ? `${slot.nameJa}を選ぶ` : `${slot.nameJa}に置く`}</h2>
+        {isCover ? (
+          <div className="furniture-choices">
+            <Button
+              className="furniture-choice"
+              aria-pressed={current === undefined}
+              data-furniture="default"
+              onClick={() => dispatch({ type: 'placeFurniture', slot: slot.id, furnitureId: null, now: nowIso() })}
+            >
+              {current === undefined ? '✓ ' : ''}
+              {slot.defaultNameJa}
+            </Button>
+            {owned.map((f) => (
+              <Button
+                key={f.id}
+                className="furniture-choice"
+                aria-pressed={current === f.id}
+                data-furniture={f.id}
+                onClick={() => dispatch({ type: 'placeFurniture', slot: slot.id, furnitureId: f.id, now: nowIso() })}
+              >
+                {current === f.id ? '✓ ' : ''}
+                {f.nameJa}
+              </Button>
+            ))}
+          </div>
+        ) : owned.length === 0 ? (
           <>
             <p>この場所に置ける家具を、まだ持っていません。</p>
             <Button onClick={onCatalog}>カタログを見る</Button>
@@ -233,7 +268,13 @@ function ItemsPanel({ save, chapter, onGloss }: PanelProps) {
                   <p className="catalog-item__name">{f.nameJa}</p>
                   <FurnitureKorean item={f} chapter={chapter} onGloss={onGloss} />
                   <p className="catalog-item__meta">
-                    {placed ? `${slotName(f.slot)}に置いています` : `しまってあります（${slotName(f.slot)}に置けます）`}
+                    {isCoverSlot(f.slot)
+                      ? placed
+                        ? `${slotName(f.slot)}に使っています`
+                        : `しまってあります（${slotName(f.slot)}に使えます）`
+                      : placed
+                        ? `${slotName(f.slot)}に置いています`
+                        : `しまってあります（${slotName(f.slot)}に置けます）`}
                     {at !== undefined && `・${formatDateTime(at)} に手に入れた`}
                   </p>
                 </div>
@@ -294,7 +335,9 @@ export function RoomPage() {
   // 試しに置けるのは、まだ持っていない家具だけ（買ったら試しは終わり）
   const trial = content.furniture.find((f) => f.id === trialId && save.home.owned[f.id] === undefined) ?? null
   const placed = placedFurniture(save, room, content.furniture, trial)
-  const slot = room.slots.find((s) => s.id === slotId) ?? room.slots[0]
+  // 布団・カーテンの場所は、1つでも持ってから出す（GAME_SPEC 6-3。Phase 10）
+  const shown = visibleSlots(save, room, content.furniture)
+  const slot = shown.find((s) => s.id === slotId) ?? shown[0]
   const level = levelOf(save.stats.xp, content.balance.levels)
   const props: PanelProps = { save, chapter, onGloss: gloss.onGloss }
   const showSlots = tab === 'decorate' && trial === null
@@ -320,12 +363,12 @@ export function RoomPage() {
           <RoomScene
             image={image}
             placed={placed}
-            slots={showSlots ? room.slots : undefined}
+            slots={showSlots ? shown : undefined}
             selected={showSlots ? (slot?.id ?? null) : null}
             markers={
               trial === null
                 ? {
-                    slots: room.slots,
+                    slots: shown,
                     selected: tab === 'decorate' ? (slot?.id ?? null) : null,
                     onPick: (id) => {
                       setTab('decorate')
@@ -365,7 +408,7 @@ export function RoomPage() {
           </button>
         ))}
       </div>
-      {tab === 'decorate' && slot !== undefined && <DecoratePanel {...props} slot={slot} onSlot={setSlotId} onCatalog={() => setTab('catalog')} pickRef={pickRef} />}
+      {tab === 'decorate' && slot !== undefined && <DecoratePanel {...props} slot={slot} slots={shown} onSlot={setSlotId} onCatalog={() => setTab('catalog')} pickRef={pickRef} />}
       {tab === 'catalog' && <CatalogPanel {...props} message={message} setMessage={setMessage} onTrial={startTrial} />}
       {tab === 'items' && <ItemsPanel {...props} />}
       {gloss.popup}

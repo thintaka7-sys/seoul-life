@@ -2899,6 +2899,8 @@ export const DEFAULT_BALANCE: Balance = {
       { id: 'floor_left', nameJa: '床（左手前）', kind: 'floor', x: 24, y: 78, layer: 6 },
       { id: 'floor_right', nameJa: '床（右手前）', kind: 'floor', x: 86, y: 88, layer: 6 },
       { id: 'rug', nameJa: 'ラグ', kind: 'rug', x: 62.5, y: 76.5, layer: 1 },
+      { id: 'bedding', nameJa: '布団', kind: 'cover', defaultNameJa: '乱れた布団（最初の布団）', x: 20, y: 61, layer: 0 },
+      { id: 'curtain', nameJa: 'カーテン', kind: 'cover', defaultNameJa: '白いカーテン（最初のカーテン）', x: 21.5, y: 24, layer: 0 },
     ],
   },
 }
@@ -2927,7 +2929,7 @@ const BALANCE_KEYS = [
   'room',
 ] as const
 const ROOM_KEYS = ['movedInAfter', 'slots'] as const
-const ROOM_SLOT_KEYS = ['id', 'nameJa', 'kind', 'x', 'y', 'layer'] as const
+const ROOM_SLOT_KEYS = ['id', 'nameJa', 'kind', 'defaultNameJa', 'x', 'y', 'layer'] as const
 const ROOM_SLOT_ID = /^[a-z][a-z0-9_]*$/
 const LEVEL_KEYS = ['thresholds', 'stepAfter'] as const
 const COIN_KEYS = ['eventComplete', 'chapterClear', 'chapterTest'] as const
@@ -3026,7 +3028,8 @@ function parseStampMilestones(raw: unknown, errs: FieldError[]): Balance['stampM
 
 /**
  * 部屋（balance.json の room）。場所の ID は重ねない。x・y（仮の絵の中心）は、絵の中に収まる割合（%）。
- * 家具の位置と大きさは、部屋に描き込んだ絵（room_〜）から決まる（docs/PHASE4_HOME_PLAN.md 2-6）
+ * 家具の位置と大きさは、部屋に描き込んだ絵（room_〜）から決まる（docs/PHASE4_HOME_PLAN.md 2-6）。
+ * 布団・カーテンの場所（kind が cover）は defaultNameJa（最初の物の名前）が要り、家具の場所より奥（layer が小さい）にする（Phase 10）
  */
 function parseRoom(raw: unknown, ctx: ReferenceContext, errs: FieldError[]): Room | undefined {
   const path = 'room'
@@ -3055,12 +3058,21 @@ function parseRoom(raw: unknown, ctx: ReferenceContext, errs: FieldError[]): Roo
       if (id !== undefined && !ROOM_SLOT_ID.test(id)) errs.push({ path: `${base}.id`, message: '英小文字・数字・_ のキーにしてください（例：wall_left）' })
       if (id !== undefined && slots.some((o) => o.id === id)) errs.push({ path: `${base}.id`, message: `${id} が2回あります` })
       const nameJa = japaneseText(s, 'nameJa', base, errs)
-      const kind = oneOf(s, 'kind', base, errs, ['wall', 'floor', 'rug'] as const)
+      const kind = oneOf(s, 'kind', base, errs, ['wall', 'floor', 'rug', 'cover'] as const)
+      let defaultNameJa: string | undefined
+      if (kind === 'cover') defaultNameJa = japaneseText(s, 'defaultNameJa', base, errs)
+      else if (s['defaultNameJa'] !== undefined) errs.push({ path: `${base}.defaultNameJa`, message: '最初の物の名前は、布団・カーテンの場所（kind が cover）だけに書いてください' })
       const x = percent(s, 'x', base, errs)
       const y = percent(s, 'y', base, errs)
       const layer = integer(s, 'layer', base, errs, 0)
       if (id === undefined || nameJa === undefined || kind === undefined || x === undefined || y === undefined || layer === undefined) return
-      slots.push({ id, nameJa, kind, x, y, layer })
+      if (kind === 'cover' && defaultNameJa === undefined) return
+      slots.push(defaultNameJa === undefined ? { id, nameJa, kind, x, y, layer } : { id, nameJa, kind, defaultNameJa, x, y, layer })
+    })
+    // 布団・カーテンは、部屋の絵と家具の間に重ねる（家具のどの場所より奥）
+    const furnitureLayers = slots.filter((s) => s.kind !== 'cover').map((s) => s.layer)
+    slots.forEach((s, i) => {
+      if (s.kind === 'cover' && furnitureLayers.some((l) => l <= s.layer)) errs.push({ path: `${path}.slots[${i}].layer`, message: '布団・カーテンの場所（cover）は、家具の場所より奥（小さい layer）にしてください' })
     })
   }
   if (errs.length > before || movedInAfter === undefined) return undefined

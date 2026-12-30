@@ -329,7 +329,8 @@ describe('家具と部屋（Phase 4 区切り3）', () => {
     expect(content.furniture).toHaveLength(55)
     expect(content.furniture.filter((f) => f.milestone === null && f.giftEvent === undefined)).toHaveLength(38)
     expect(content.furniture.filter((f) => f.giftEvent !== undefined).map((f) => f.id)).toEqual(['furniture_024', 'furniture_031', 'furniture_033', 'furniture_035', 'furniture_037', 'furniture_039', 'furniture_042', 'furniture_045', 'furniture_046', 'furniture_050', 'furniture_051', 'furniture_052', 'furniture_054'])
-    for (const slot of content.balance.room.slots) {
+    // 布団・カーテンの場所（kind が cover。Phase 10）は、第21章のあとに並ぶので除く
+    for (const slot of content.balance.room.slots.filter((s) => s.kind !== 'cover')) {
       // 物語とつながる家具（afterEvent）・物語でもらう家具（giftEvent）でなく、最初から並ぶ家具
       expect(content.furniture.some((f) => f.slot === slot.id && f.milestone === null && f.afterEvent === undefined && f.giftEvent === undefined), slot.id).toBe(true)
     }

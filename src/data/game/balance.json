@@ -48,7 +48,9 @@
       { "id": "window", "nameJa": "窓のそば", "kind": "floor", "x": 81.5, "y": 49.5, "layer": 3 },
       { "id": "floor_left", "nameJa": "床（左手前）", "kind": "floor", "x": 24, "y": 78, "layer": 6 },
       { "id": "floor_right", "nameJa": "床（右手前）", "kind": "floor", "x": 86, "y": 88, "layer": 6 },
-      { "id": "rug", "nameJa": "ラグ", "kind": "rug", "x": 62.5, "y": 76.5, "layer": 1 }
+      { "id": "rug", "nameJa": "ラグ", "kind": "rug", "x": 62.5, "y": 76.5, "layer": 1 },
+      { "id": "bedding", "nameJa": "布団", "kind": "cover", "defaultNameJa": "乱れた布団（最初の布団）", "x": 20, "y": 61, "layer": 0 },
+      { "id": "curtain", "nameJa": "カーテン", "kind": "cover", "defaultNameJa": "白いカーテン（最初のカーテン）", "x": 21.5, "y": 24, "layer": 0 }
     ]
   }
 }

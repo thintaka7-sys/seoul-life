@@ -22,6 +22,12 @@
       "floor_right": { "guide": [72, 76, 100, 100], "limit": [50, 60, 100, 100], "search": [40, 50, 100, 100] },
       "rug": { "guide": [26, 58, 99, 95], "limit": [0, 55, 100, 100], "search": [0, 45, 100, 100], "bottom": true }
     },
+    "covers": {
+      "bedding": { "limit": [0, 46, 51, 75], "search": [0, 40, 58, 82], "thumb": [0, 47, 50, 74] },
+      "curtain": { "limit": [12, 11, 80, 61], "search": [6, 6, 88, 68], "thumb": [13, 12, 30, 50] }
+    },
+    "coverParams": { "shift": 2, "noise": 14, "minArea": 600, "close": 3, "hole": 6000, "feather": 1.5 },
+    "fragment": { "threshold": 18, "warn": 1500 },
     "params": { "shift": 2, "noise": 12, "seed": 35, "minArea": 600, "line": 28, "feather": 1.2, "enclosed": 0.6, "smallHole": 300, "lightSmooth": 0.05, "foreign": 0.6, "shadowSaturate": 0.5, "glowSaturate": 0.5 },
     "items": {
       "wood_chest": { "smallHole": 40000 },

@@ -10,10 +10,10 @@ import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import sharp, { type Sharp } from 'sharp'
 import type { AssetManifest, ImageAsset, RoomBox, RoomCutAsset } from '../../src/data/types.ts'
-import { parseAssetConfig, type AssetConfig, type PctRect } from './config.ts'
+import { parseAssetConfig, pctOverlap, type AssetConfig, type PctRect } from './config.ts'
 import { findInput } from './inputFiles.ts'
 import { DEFAULT_KEY_OPTIONS, FURNITURE_KEY_OPTIONS, alignFigures, contentBox, estimateKeyColor, findCellFrames, removeBackground, removeGreenSpill, removeMagentaSpill, splitFigures, type RGBAImage } from './imageOps.ts'
-import { alignedBox, changesOutside, cutRoomItem, estimateShift, padLayer, toPlanes, type PxRect, type RGBPlanes } from './roomCut.ts'
+import { alignedBox, changesOutside, cutCover, cutRoomItem, estimateShift, padLayer, removeCoverFragments, toPlanes, type PxRect, type RGBPlanes } from './roomCut.ts'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const { values } = parseArgs({ options: { preview: { type: 'string' } } })
@@ -130,7 +130,10 @@ for (const name of readdirSync(furnitureDir).filter((n) => n.endsWith('.json')).
     }
   }
 }
+/** 布団・カーテン（場所が assets.config.json の roomCut.covers にある。Phase 10）の絵のキー。fur_ は使わず、小さな絵は room_ から作る（Q5） */
+const coverKeys = furnitureKeys.filter((key) => config.roomCut.covers[furnitureSlots.get(key) ?? ''] !== undefined)
 for (const key of furnitureKeys) {
+  if (coverKeys.includes(key)) continue
   console.log(`家具：${key}（fur_${key}）`)
   const file = inputPath(`fur_${key}`)
   if (file === null) continue
@@ -191,6 +194,13 @@ interface CutCache {
   notes: string[]
 }
 
+/** 布団・カーテンの前回の結果（重ね絵の濃さは、家具のかけらの直しに使うので、別の PNG に残す） */
+interface CoverCache extends CutCache {
+  thumb: ImageAsset
+  /** 重ね絵の範囲（元の絵の画素） */
+  px: PxRect
+}
+
 const roomBaseFile = findInput(join(root, config.inputDir), config.roomCut.base)
 if (roomBaseFile === null) {
   console.warn(`部屋に描き込んだ家具：元の部屋の絵 ${config.roomCut.base} がないため飛ばします`)
@@ -200,7 +210,155 @@ if (roomBaseFile === null) {
   const H = baseMeta.height ?? 0
   const baseBytes = readFileSync(roomBaseFile)
   let base: RGBPlanes | null = null
+  /** 描き込んだ絵が、元の部屋の絵と同じ大きさで、ずれていないか。取り込めなければ知らせる文 */
+  const misfit = async (file: string, key: string): Promise<string | null> => {
+    const meta = await sharp(file).metadata()
+    if (meta.width !== W || meta.height !== H) return `room_${key}：大きさ（${meta.width}×${meta.height}）が元の部屋の絵（${W}×${H}）と違います。取り込みません（切り取り・拡大をしないで作り直してください）`
+    // ずれ：半分に縮めた絵で、2画素（元の絵の約4画素）までずらして比べる
+    const halfBase = await readPlanes(roomBaseFile, Math.round(W / 2))
+    const halfDrawn = await readPlanes(file, Math.round(W / 2))
+    const shift = estimateShift(grayOf(halfBase), grayOf(halfDrawn), halfBase.width, halfBase.height, 2)
+    if (shift.dx !== 0 || shift.dy !== 0) return `room_${key}：元の部屋の絵から、横 ${shift.dx * 2}・縦 ${shift.dy * 2} 画素くらいずれています。取り込みません（ずらさないで作り直してください）`
+    return null
+  }
+  /** 探す範囲の外で大きく変わった所（4分の1に縮めた絵で） */
+  const outsideNotes = async (file: string, search: PxRect, seed: number): Promise<string[]> => {
+    const q = 4
+    const outside = changesOutside(
+      await readPlanes(roomBaseFile, Math.round(W / q)),
+      await readPlanes(file, Math.round(W / q)),
+      { x0: search.x0 / q, y0: search.y0 / q, x1: search.x1 / q, y1: search.y1 / q },
+      { shift: 1, seed },
+      150,
+    )
+    return outside.map((r) => `探す範囲の外（${showPct({ x0: r.x0 * q, y0: r.y0 * q, x1: r.x1 * q, y1: r.y1 * q }, W, H)}）も変わっています（${seed === config.roomCut.params.seed ? '家具' : '布団・カーテン'}以外が描き変わっていないか、見てください）`)
+  }
+
+  // 布団・カーテン（Phase 10。GAME_SPEC 6-3「部屋の模様替え」）：家具より先に切り出す。重ね絵の濃さを重ねた coverUnion は、家具のかけらの直しに使う
+  let coverUnion: Float32Array | null = null
+  const coverHashes: string[] = []
+  for (const key of coverKeys) {
+    const file = findInput(join(root, config.inputDir), `room_${key}`)
+    const slotId = furnitureSlots.get(key) ?? ''
+    const cover = config.roomCut.covers[slotId]
+    if (cover === undefined) continue
+    if (file === null) {
+      console.warn(`布団・カーテン：${key}：${config.inputDir}/room_${key} がないため飛ばします`)
+      continue
+    }
+    console.log(`布団・カーテン：${key}（${relative(root, file).split(sep).join('/')}）`)
+    const hash = createHash('sha256')
+      .update(cutCode)
+      .update(baseBytes)
+      .update(readFileSync(file))
+      .update(JSON.stringify({ cover, params: config.roomCut.coverParams, width: config.backgroundWidth, quality: config.webpQuality, size: config.furnitureSize }))
+      .digest('hex')
+    const cacheFile = join(cutCacheDir, `${key}.json`)
+    const alphaFile = join(cutCacheDir, `${key}_alpha.png`)
+    const cached = existsSync(cacheFile) ? (JSON.parse(readFileSync(cacheFile, 'utf8')) as CoverCache) : null
+    const addUnion = (alpha: Float32Array | Uint8Array, px: PxRect, scale: number) => {
+      coverUnion ??= new Float32Array(W * H)
+      const bw = px.x1 - px.x0
+      for (let y = px.y0; y < px.y1; y++) for (let x = px.x0; x < px.x1; x++) {
+        const v = (alpha[(y - px.y0) * bw + (x - px.x0)] ?? 0) / scale
+        const g = y * W + x
+        if (v > (coverUnion[g] ?? 0)) coverUnion[g] = v
+      }
+    }
+    const outFiles = (e: RoomCutAsset, thumb: ImageAsset) => [e.item.src, thumb.src].map((src) => join(root, 'public', src.replace(/\?.*$/, '')))
+    if (cached !== null && cached.hash === hash && existsSync(alphaFile) && outFiles(cached.entry, cached.thumb).every((f) => existsSync(f))) {
+      console.log('  元の絵も設定も前と同じなので、前に切り出した絵を使います')
+      for (const m of cached.messages) console.log(m)
+      notes.push(...cached.notes)
+      manifest.roomFurniture[key] = cached.entry
+      manifest.furniture[key] = cached.thumb
+      const { data } = await sharp(alphaFile).greyscale().raw().toBuffer({ resolveWithObject: true })
+      addUnion(data, cached.px, 255)
+      coverHashes.push(hash)
+      continue
+    }
+    const bad = await misfit(file, key)
+    if (bad !== null) {
+      notes.push(bad)
+      continue
+    }
+    base ??= await readPlanes(roomBaseFile)
+    const drawn = await readPlanes(file)
+    const search = pxOf(cover.search, W, H)
+    const result = cutCover(base, drawn, search, config.roomCut.coverParams)
+    if (result === null) {
+      notes.push(`room_${key}：描き替えた所が見つかりません（元の部屋の絵と同じに見えます）。取り込みません`)
+      continue
+    }
+    if (result.touchesSearchEdge) {
+      notes.push(`room_${key}：描き替えた所が、探す範囲（${showRange(cover.search)}）の外まで続いています。取り込みません`)
+      continue
+    }
+    const messages: string[] = []
+    const itemNotes: string[] = []
+    const say = (m: string) => {
+      console.log(m)
+      messages.push(m)
+    }
+    say(`  描き替えた所：${showPct(result.box, W, H)}（${result.pixels} 画素。部屋の ${((result.pixels / (W * H)) * 100).toFixed(1)}%）`)
+    // 縁をなめらかにした分（数画素）は、限界からのはみ出しに数えない
+    if (overflow(result.box, cover.limit, W, H) > LIMIT_TOLERANCE + 0.4) {
+      notes.push(`room_${key}：描き替えた所（${showPct(result.box, W, H)}）が、限界（${showRange(cover.limit)}）からはみ出しています。布団・カーテンの輪郭は、元からはみ出さないでください。取り込みません`)
+      continue
+    }
+    itemNotes.push(...(await outsideNotes(file, search, config.roomCut.params.seed)))
+    for (const n of itemNotes) say(`  ！ ${n}`)
+    const box = alignedBox(result.box, W, H, config.backgroundWidth)
+    const scale = config.backgroundWidth / W
+    const padded = padLayer(result.item, result.box, box, 4, [0, 0, 0, 0])
+    const item = await writeWebp(
+      sharp(Buffer.from(padded.buffer, padded.byteOffset, padded.length), { raw: { width: box.x1 - box.x0, height: box.y1 - box.y0, channels: 4 } }).resize({
+        width: Math.round((box.x1 - box.x0) * scale),
+        height: Math.round((box.y1 - box.y0) * scale),
+        fit: 'fill',
+      }),
+      `room/${key}.webp`,
+    )
+    const entry: RoomCutAsset = { box: pctOf(box, W, H), itemBox: pctOf(result.box, W, H), item, shadow: null, glow: null }
+    // カタログ・持ち物の小さな絵：重ね絵の、小さな絵の範囲（カーテンは左のカーテンだけ）を切り出す
+    const t = pxOf(cover.thumb, W, H)
+    const tr = { x0: Math.max(t.x0, result.box.x0), y0: Math.max(t.y0, result.box.y0), x1: Math.min(t.x1, result.box.x1), y1: Math.min(t.y1, result.box.y1) }
+    const bw = result.box.x1 - result.box.x0
+    const tw = tr.x1 - tr.x0
+    const th = tr.y1 - tr.y0
+    const thumbData = new Uint8ClampedArray(Math.max(0, tw * th * 4))
+    for (let y = 0; y < th; y++) {
+      const src = ((y + tr.y0 - result.box.y0) * bw + (tr.x0 - result.box.x0)) * 4
+      thumbData.set(result.item.subarray(src, src + tw * 4), y * tw * 4)
+    }
+    const trimmed = contentBox({ width: tw, height: th, data: thumbData })
+    if (trimmed === null) {
+      notes.push(`room_${key}：小さな絵の範囲（${showRange(cover.thumb)}）に、描き替えた所がありません。取り込みません`)
+      continue
+    }
+    const tcrop = await sharp(Buffer.from(thumbData.buffer, thumbData.byteOffset, thumbData.length), { raw: { width: tw, height: th, channels: 4 } })
+      .extract({ left: trimmed.x0, top: trimmed.y0, width: trimmed.x1 - trimmed.x0, height: trimmed.y1 - trimmed.y0 })
+      .png()
+      .toBuffer()
+    const thumb = await writeWebp(sharp(tcrop).resize({ width: config.furnitureSize, height: config.furnitureSize, fit: 'inside', withoutEnlargement: true }), `fur/${key}.webp`)
+    manifest.roomFurniture[key] = entry
+    manifest.furniture[key] = thumb
+    addUnion(result.alpha, result.box, 1)
+    coverHashes.push(hash)
+    const prefixed = itemNotes.map((n) => `room_${key}：${n}`)
+    notes.push(...prefixed)
+    mkdirSync(cutCacheDir, { recursive: true })
+    const alpha8 = Uint8Array.from(result.alpha, (v) => Math.round(v * 255))
+    await sharp(Buffer.from(alpha8.buffer, alpha8.byteOffset, alpha8.length), { raw: { width: bw, height: result.box.y1 - result.box.y0, channels: 1 } })
+      .png()
+      .toFile(alphaFile)
+    writeFileSync(cacheFile, JSON.stringify({ hash, entry, messages, notes: prefixed, thumb, px: result.box } satisfies CoverCache))
+  }
+  /** 布団・カーテンの絵をまとめた印（変わったら、重なる家具を切り直す） */
+  const coverSig = createHash('sha256').update(coverHashes.join(',')).update(JSON.stringify(config.roomCut.fragment)).digest('hex')
+
   for (const key of furnitureKeys) {
+    if (coverKeys.includes(key)) continue
     const file = findInput(join(root, config.inputDir), `room_${key}`)
     if (file === null) continue
     console.log(`部屋に描き込んだ家具：${key}（${relative(root, file).split(sep).join('/')}）`)
@@ -210,13 +368,15 @@ if (roomBaseFile === null) {
       notes.push(`room_${key}：置く場所 ${slotId} の範囲が assets.config.json の roomCut.slots にありません。取り込みません`)
       continue
     }
-    const { fill = [], ...itemParams } = config.roomCut.items[key] ?? {}
+    const { fill = [], coverFix = true, ...itemParams } = config.roomCut.items[key] ?? {}
     const params = { ...config.roomCut.params, ...itemParams }
+    // 布団・カーテンのかけらの直しをする家具：探す範囲が、布団・カーテンの限界と重なるもの（Phase 10 の計画の Q3）
+    const fixCovers = coverFix && coverHashes.length > 0 && Object.values(config.roomCut.covers).some((c) => pctOverlap(c.limit, slot.search))
     const hash = createHash('sha256')
       .update(cutCode)
       .update(baseBytes)
       .update(readFileSync(file))
-      .update(JSON.stringify({ slot, params, fill, width: config.backgroundWidth, quality: config.webpQuality }))
+      .update(JSON.stringify({ slot, params, fill, width: config.backgroundWidth, quality: config.webpQuality, covers: fixCovers ? coverSig : null }))
       .digest('hex')
     const cacheFile = join(cutCacheDir, `${key}.json`)
     const cached = existsSync(cacheFile) ? (JSON.parse(readFileSync(cacheFile, 'utf8')) as CutCache) : null
@@ -229,17 +389,9 @@ if (roomBaseFile === null) {
       continue
     }
 
-    const meta = await sharp(file).metadata()
-    if (meta.width !== W || meta.height !== H) {
-      notes.push(`room_${key}：大きさ（${meta.width}×${meta.height}）が元の部屋の絵（${W}×${H}）と違います。取り込みません（切り取り・拡大をしないで作り直してください）`)
-      continue
-    }
-    // ずれ：半分に縮めた絵で、2画素（元の絵の約4画素）までずらして比べる
-    const halfBase = await readPlanes(roomBaseFile, Math.round(W / 2))
-    const halfDrawn = await readPlanes(file, Math.round(W / 2))
-    const shift = estimateShift(grayOf(halfBase), grayOf(halfDrawn), halfBase.width, halfBase.height, 2)
-    if (shift.dx !== 0 || shift.dy !== 0) {
-      notes.push(`room_${key}：元の部屋の絵から、横 ${shift.dx * 2}・縦 ${shift.dy * 2} 画素くらいずれています。取り込みません（ずらさないで作り直してください）`)
+    const bad = await misfit(file, key)
+    if (bad !== null) {
+      notes.push(bad)
       continue
     }
     base ??= await readPlanes(roomBaseFile)
@@ -281,16 +433,15 @@ if (roomBaseFile === null) {
     }
     const over = overflow(result.itemBox, slot.guide, W, H)
     if (over > 1) itemNotes.push(`家具（${showPct(result.itemBox, W, H)}）が、目安の範囲（${showRange(slot.guide)}、ART_GUIDE 4-5-2）より最大 ${over.toFixed(1)}% 大きくなっています（取り込みます）`)
-    // 探す範囲の外で大きく変わった所（4分の1に縮めた絵で）
-    const q = 4
-    const outside = changesOutside(
-      await readPlanes(roomBaseFile, Math.round(W / q)),
-      await readPlanes(file, Math.round(W / q)),
-      { x0: search.x0 / q, y0: search.y0 / q, x1: search.x1 / q, y1: search.y1 / q },
-      { shift: 1, seed: params.seed },
-      150,
-    )
-    for (const r of outside) itemNotes.push(`探す範囲の外（${showPct({ x0: r.x0 * q, y0: r.y0 * q, x1: r.x1 * q, y1: r.y1 * q }, W, H)}）も変わっています（家具以外が描き変わっていないか、見てください）`)
+    itemNotes.push(...(await outsideNotes(file, search, params.seed)))
+    // 布団・カーテンのかけらの直し：重ね絵の所で、家具の本体が元の部屋とほぼ同じ色の画素を透明にする
+    let itemPixels = result.item
+    if (fixCovers && coverUnion !== null) {
+      const fixed = removeCoverFragments(result.item, result.box, base, coverUnion, config.roomCut.fragment.threshold)
+      itemPixels = fixed.item
+      say(`  布団・カーテンの所のかけら：${fixed.removed} 画素を透明にしました`)
+      if (fixed.removed > config.roomCut.fragment.warn) itemNotes.push(`布団・カーテンの所で ${fixed.removed} 画素を透明にしました（${config.roomCut.fragment.warn} より多い）。本物の家具の部分が消えていないか、組み合わせの写真で見てください（消えていたら assets.config.json の roomCut.items で coverFix: false）`)
+    }
     for (const n of itemNotes) say(`  ！ ${n}`)
 
     // 部屋の背景と同じ縮め方で、ちょうど整数の画素になる所まで範囲を広げる（重ねたときに部屋の絵とずれないように）
@@ -310,7 +461,7 @@ if (roomBaseFile === null) {
     const entry: RoomCutAsset = {
       box: pctOf(box, W, H),
       itemBox: pctOf(result.itemBox, W, H),
-      item: await layer(result.item, 4, [0, 0, 0, 0], key),
+      item: await layer(itemPixels, 4, [0, 0, 0, 0], key),
       shadow: result.shadow === null ? null : await layer(result.shadow, 3, [255, 255, 255], `${key}_shadow`),
       glow: result.glow === null ? null : await layer(result.glow, 3, [0, 0, 0], `${key}_glow`),
     }

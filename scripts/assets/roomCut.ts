@@ -804,3 +804,155 @@ export function padLayer(data: Uint8ClampedArray, from: PxRect, to: PxRect, chan
   }
   return out
 }
+
+// ---------- 布団・カーテン（部屋の絵に描いてある物を描き替えた重ね絵。GAME_SPEC 6-3「部屋の模様替え」。Phase 10） ----------
+
+export interface CoverCutParams {
+  /** 線が数px ずれただけの変化は無視する（cutRoomItem の shift と同じ） */
+  shift: number
+  /** これより大きい差を、描き替えた所とする */
+  noise: number
+  /** これより小さいかたまりは捨てる（px） */
+  minArea: number
+  /** すき間をふさぐ半径（px） */
+  close: number
+  /** これより小さい穴は埋める（px。新しい柄の色が、たまたま元の色と同じだった所） */
+  hole: number
+  /** 縁をなめらかにする（px） */
+  feather: number
+}
+
+export const DEFAULT_COVER_CUT: CoverCutParams = { shift: 2, noise: 14, minArea: 600, close: 3, hole: 6000, feather: 1.5 }
+
+export interface CoverCutResult {
+  /** 切り出した範囲（元の絵の画素） */
+  box: PxRect
+  /** 重ね絵（RGBA。ふつうに重ねる）。box の大きさ */
+  item: Uint8ClampedArray
+  /** 重ね絵の濃さ（0〜1）。box の大きさ。家具のかけらの直しに使う */
+  alpha: Float32Array
+  /** 描き替えた所が、探す範囲の端（絵の端は除く）に触れている */
+  touchesSearchEdge: boolean
+  /** 描き替えた所の画素の数 */
+  pixels: number
+}
+
+/**
+ * base（元の部屋の絵）と drawn（布団かカーテンだけを描き替えた絵）の差から、search の範囲で、描き替えた所を切り出す。
+ * 家具（cutRoomItem）とちがい、輪郭線・影・光には分けない：描き替えた所は、描き替えた絵の色のまま、部屋の絵の上に重ねる。
+ * 新しい布団・カーテンの輪郭が元より小さいときも、元の物が見えていた所は差になるので、重ね絵がおおう。
+ * 2枚は同じ大きさで、ずれていないこと（呼ぶ前に確かめる）。変わった所がなければ null
+ */
+export function cutCover(base: RGBPlanes, drawn: RGBPlanes, search: PxRect, params: CoverCutParams = DEFAULT_COVER_CUT): CoverCutResult | null {
+  const P = params
+  const W = search.x1 - search.x0
+  const H = search.y1 - search.y0
+  const N = W * H
+  const bg = crop(base, search).planes
+  const raw = crop(drawn, search).planes
+  // 色のずれを合わせる（差の小さい所で。cutRoomItem の 1 と同じ）
+  const sel = new Uint8Array(N)
+  for (let i = 0; i < N; i++) sel[i] = Math.max(Math.abs((raw[0][i] ?? 0) - (bg[0][i] ?? 0)), Math.abs((raw[1][i] ?? 0) - (bg[1][i] ?? 0)), Math.abs((raw[2][i] ?? 0) - (bg[2][i] ?? 0))) < 20 ? 1 : 0
+  const im = raw.map((p, c) => {
+    const [a, b] = fitLinear(p, bg[c] ?? p, sel)
+    return p.map((v) => clamp(v * a + b, 0, 255))
+  }) as RGBPlanes['planes']
+  // 差：元の絵の近くの色の範囲から、どれだけ外れたか
+  const lo = bg.map((p) => rankFilter(p, W, H, P.shift, 'min'))
+  const hi = bg.map((p) => rankFilter(p, W, H, P.shift, 'max'))
+  const dRaw = new Float32Array(N)
+  for (let i = 0; i < N; i++) {
+    let d = 0
+    for (let c = 0; c < 3; c++) {
+      const v = im[c]?.[i] ?? 0
+      d = Math.max(d, (lo[c]?.[i] ?? 0) - v, v - (hi[c]?.[i] ?? 0))
+    }
+    dRaw[i] = d
+  }
+  const d = gaussianBlur(dRaw, W, H, 1.2)
+  let mask: Uint8Array = new Uint8Array(N)
+  for (let i = 0; i < N; i++) mask[i] = (d[i] ?? 0) > P.noise ? 1 : 0
+  mask = keepComponents(mask, W, H, 8, (_, area) => area >= P.minArea)
+  mask = fillHoles(closeMask(mask, W, H, P.close), W, H, P.hole)
+  if (!mask.some((v) => v)) return null
+
+  let touches = false
+  let pixels = 0
+  let x0 = W
+  let y0 = H
+  let x1 = 0
+  let y1 = 0
+  const pad = Math.ceil(P.feather * 3)
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      if (!mask[y * W + x]) continue
+      pixels++
+      x0 = Math.min(x0, x)
+      y0 = Math.min(y0, y)
+      x1 = Math.max(x1, x + 1)
+      y1 = Math.max(y1, y + 1)
+      const edge = (x < 2 && search.x0 > 0) || (W - 1 - x < 2 && search.x1 < base.width) || (y < 2 && search.y0 > 0) || (H - 1 - y < 2 && search.y1 < base.height)
+      if (edge) touches = true
+    }
+  }
+  x0 = Math.max(0, x0 - pad)
+  y0 = Math.max(0, y0 - pad)
+  x1 = Math.min(W, x1 + pad)
+  y1 = Math.min(H, y1 + pad)
+  const soft = P.feather > 0 ? gaussianBlur(toFloat(mask), W, H, P.feather) : toFloat(mask)
+  const bw = x1 - x0
+  const bh = y1 - y0
+  const item = new Uint8ClampedArray(bw * bh * 4)
+  const alpha = new Float32Array(bw * bh)
+  for (let y = 0; y < bh; y++) {
+    for (let x = 0; x < bw; x++) {
+      const i = (y + y0) * W + (x + x0)
+      const o = y * bw + x
+      // 縁だけがなめらかになる（描き替えた所は、穴を埋めて閉じてあるので、中はほぼ 1）
+      const a = clamp(soft[i] ?? 0, 0, 1)
+      alpha[o] = a
+      item[o * 4] = im[0][i] ?? 0
+      item[o * 4 + 1] = im[1][i] ?? 0
+      item[o * 4 + 2] = im[2][i] ?? 0
+      item[o * 4 + 3] = Math.round(a * 255)
+    }
+  }
+  return { box: { x0: search.x0 + x0, y0: search.y0 + y0, x1: search.x0 + x1, y1: search.y0 + y1 }, item, alpha, touchesSearchEdge: touches, pixels }
+}
+
+/**
+ * 家具の切り抜きに入っている、元の布団・カーテンのかけらを消す（Phase 10 の計画の Q3）。
+ * cover（部屋の絵と同じ大きさ。布団・カーテンの重ね絵の濃さの、いちばん大きい値）が 0.5 を超える所で、
+ * 家具の本体が元の部屋とほぼ同じ色（差が threshold 未満）の画素を透明にする。1画素だけの点は消さない（3×3 で開く）。
+ * 最初の布団・カーテンのときは、透明にした所から元の部屋（ほぼ同じ色）が見えるので、見た目はほとんど変わらない。
+ * item は box の大きさの RGBA（cutRoomItem の item）。新しい配列と、透明にした画素の数を返す
+ */
+export function removeCoverFragments(item: Uint8ClampedArray, box: PxRect, base: RGBPlanes, cover: Float32Array, threshold: number): { item: Uint8ClampedArray; removed: number } {
+  const w = box.x1 - box.x0
+  const h = box.y1 - box.y0
+  const kill = new Uint8Array(w * h)
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const o = y * w + x
+      const g = (y + box.y0) * base.width + (x + box.x0)
+      if ((cover[g] ?? 0) <= 0.5 || (item[o * 4 + 3] ?? 0) <= 0.05 * 255) continue
+      let d = 0
+      for (let c = 0; c < 3; c++) d = Math.max(d, Math.abs((item[o * 4 + c] ?? 0) - (base.planes[c]?.[g] ?? 0)))
+      if (d < threshold) kill[o] = 1
+    }
+  }
+  const opened = dilate(erode(kill, w, h, 1), w, h, 1)
+  const out = Uint8ClampedArray.from(item)
+  let removed = 0
+  for (let i = 0; i < opened.length; i++) if (opened[i] && kill[i]) removed++
+  if (removed === 0) return { item: out, removed }
+  // 開いたあとで、もとの印の所だけ（開くと太ることがあるので）。縁はなめらかに
+  const sel = new Uint8Array(w * h)
+  for (let i = 0; i < sel.length; i++) sel[i] = opened[i] && kill[i] ? 1 : 0
+  const soft = gaussianBlur(toFloat(sel), w, h, 1)
+  for (let i = 0; i < sel.length; i++) {
+    const s = sel[i] ? 1 : clamp(soft[i] ?? 0, 0, 1)
+    if (s > 0) out[i * 4 + 3] = Math.round((out[i * 4 + 3] ?? 0) * (1 - s))
+  }
+  return { item: out, removed }
+}

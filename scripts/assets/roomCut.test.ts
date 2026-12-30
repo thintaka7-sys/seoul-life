@@ -2,10 +2,12 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { parseAssetConfig, pctOverlap } from './config.ts'
 import {
+  DEFAULT_COVER_CUT,
   DEFAULT_ROOM_CUT,
   alignedBox,
   closeMask,
   components,
+  cutCover,
   cutRoomItem,
   dilate,
   erode,
@@ -14,6 +16,7 @@ import {
   gaussianBlur,
   padLayer,
   rankFilter,
+  removeCoverFragments,
   type RGBPlanes,
 } from './roomCut.ts'
 
@@ -236,13 +239,32 @@ describe('切り出しの設定（assets.config.json の roomCut）', () => {
   const balance = JSON.parse(readFileSync('src/data/game/balance.json', 'utf8')) as { room: { slots: { id: string; kind: string; x: number; y: number; layer: number }[] } }
   const roomCut = raw['roomCut'] as Record<string, unknown> & { slots: Record<string, unknown> }
 
-  it('部屋の6か所すべてに範囲があり、ラグの場所だけが、いちばん下に敷く物', () => {
-    expect(Object.keys(config.roomCut.slots).sort()).toEqual(balance.room.slots.map((s) => s.id).sort())
-    for (const s of balance.room.slots) expect(config.roomCut.slots[s.id]?.bottom).toBe(s.kind === 'rug')
+  const furnitureSlots = balance.room.slots.filter((s) => s.kind !== 'cover')
+  const coverSlots = balance.room.slots.filter((s) => s.kind === 'cover')
+
+  it('部屋の6か所すべてに範囲があり、ラグの場所だけが、いちばん下に敷く物。布団・カーテンの2か所は covers に範囲がある（Phase 10）', () => {
+    expect(Object.keys(config.roomCut.slots).sort()).toEqual(furnitureSlots.map((s) => s.id).sort())
+    for (const s of furnitureSlots) expect(config.roomCut.slots[s.id]?.bottom).toBe(s.kind === 'rug')
+    expect(Object.keys(config.roomCut.covers).sort()).toEqual(['bedding', 'curtain'])
+    expect(coverSlots.map((s) => s.id).sort()).toEqual(['bedding', 'curtain'])
+  })
+
+  it('布団・カーテンの印（balance.json の x・y）は、その限界の中。小さな絵の範囲・限界は探す範囲の中。知らない値は止める', () => {
+    for (const s of coverSlots) {
+      const c = config.roomCut.covers[s.id]
+      expect(c !== undefined && s.x > c.limit[0] && s.x < c.limit[2] && s.y > c.limit[1] && s.y < c.limit[3], s.id).toBe(true)
+    }
+    const covers = roomCut['covers'] as Record<string, Record<string, unknown>>
+    expect(() => parseAssetConfig({ ...raw, roomCut: { ...roomCut, covers: { ...covers, bedding: { ...covers['bedding'], thumb: [0, 0, 100, 100] } } } })).toThrow(/thumb/)
+    expect(() => parseAssetConfig({ ...raw, roomCut: { ...roomCut, covers: { ...covers, rug: covers['bedding'] } } })).toThrow(/家具の場所/)
+    expect(() => parseAssetConfig({ ...raw, roomCut: { ...roomCut, coverParams: { blur: 1 } } })).toThrow(/切り出しの値ではありません/)
+    expect(() => parseAssetConfig({ ...raw, roomCut: { ...roomCut, items: { desk: { coverFix: 'no' } } } })).toThrow(/coverFix/)
+    expect(parseAssetConfig({ ...raw, roomCut: { ...roomCut, items: { desk: { coverFix: false } } } }).roomCut.items['desk']).toEqual({ coverFix: false })
+    expect(config.roomCut.fragment).toEqual({ threshold: 18, warn: 1500 })
   })
 
   it('部屋に描き込んだ絵がまだない家具の仮の絵（balance.json の場所の x・y）は、その場所の目安の範囲の中', () => {
-    for (const s of balance.room.slots) {
+    for (const s of furnitureSlots) {
       const guide = config.roomCut.slots[s.id]?.guide
       expect(guide !== undefined && s.x > guide[0] && s.x < guide[2] && s.y > guide[1] && s.y < guide[3], s.id).toBe(true)
     }
@@ -272,5 +294,89 @@ describe('切り出しの設定（assets.config.json の roomCut）', () => {
     expect(parseAssetConfig({ ...raw, roomCut: { ...roomCut, items: { desk: { smallHole: 10, fill: [[1, 2, 3, 4]] } } } }).roomCut.items['desk']).toEqual({ smallHole: 10, fill: [[1, 2, 3, 4]] })
     expect(() => parseAssetConfig({ ...raw, roomCut: { ...roomCut, items: { desk: { fill: [[5, 2, 3, 4]] } } } })).toThrow(/左 < 右/)
     expect(() => parseAssetConfig({ ...raw, roomCut: { ...roomCut, items: { desk: { fill: [] } } } })).toThrow(/fill/)
+  })
+})
+
+describe('布団・カーテンの重ね絵（cutCover）と、家具のかけらの直し（removeCoverFragments）。Phase 10', () => {
+  const CURTAIN: Color = [245, 245, 240]
+  const GREEN: Color = [150, 185, 150]
+  /** 元の部屋に、白いカーテン（x 20〜59・y 10〜109）を描いた絵 */
+  function withCurtain(color: Color, x1 = 60): RGBPlanes {
+    const img = room(150)
+    for (let y = 10; y < 110; y++) for (let x = 20; x < x1; x++) set(img, x, y, color)
+    return img
+  }
+  const all = { x0: 0, y0: 0, x1: S, y1: S }
+
+  it('描き替えた所だけを切り出す。新しい色で、中は濃さ 1、まわりは透明', () => {
+    const base = withCurtain(CURTAIN)
+    const cut = cutCover(base, withCurtain(GREEN), { x0: 5, y0: 2, x1: 90, y1: 130 })
+    expect(cut).not.toBeNull()
+    if (cut === null) return
+    expect(cut.touchesSearchEdge).toBe(false)
+    expect(cut.box.x0).toBeLessThanOrEqual(20)
+    expect(cut.box.x1).toBeGreaterThanOrEqual(60)
+    expect(cut.box.x1).toBeLessThan(70)
+    const w = cut.box.x1 - cut.box.x0
+    const o = (50 - cut.box.y0) * w + (40 - cut.box.x0)
+    expect(cut.alpha[o]).toBeCloseTo(1, 2)
+    expect([cut.item[o * 4], cut.item[o * 4 + 1], cut.item[o * 4 + 2]]).toEqual(GREEN)
+    expect(cut.alpha[(cut.box.y1 - cut.box.y0 - 1) * w]).toBeLessThan(0.05)
+    expect(cut.pixels).toBeGreaterThan(3500)
+  })
+
+  it('新しいカーテンが元より細いときも、元のカーテンが見えていた所をおおう（そこは描き替えた絵の壁の色）', () => {
+    const base = withCurtain(CURTAIN)
+    const cut = cutCover(base, withCurtain(GREEN, 45), { x0: 5, y0: 2, x1: 90, y1: 130 })
+    if (cut === null) throw new Error('切り出せませんでした')
+    const w = cut.box.x1 - cut.box.x0
+    const o = (50 - cut.box.y0) * w + (52 - cut.box.x0)
+    expect(cut.alpha[o]).toBeCloseTo(1, 2)
+    expect([cut.item[o * 4], cut.item[o * 4 + 1], cut.item[o * 4 + 2]]).toEqual(WALL)
+  })
+
+  it('同じ絵なら null。探す範囲の端まで続いていれば、そのことを返す', () => {
+    const base = withCurtain(CURTAIN)
+    expect(cutCover(base, withCurtain(CURTAIN), all)).toBeNull()
+    expect(cutCover(base, withCurtain(GREEN), { x0: 30, y0: 2, x1: 90, y1: 130 })?.touchesSearchEdge).toBe(true)
+  })
+
+  it('家具の本体のうち、重ね絵の所で元の部屋とほぼ同じ色の画素（元のカーテンのかけら）だけを透明にする', () => {
+    const base = withCurtain(CURTAIN)
+    const cut = cutCover(base, withCurtain(GREEN), { x0: 5, y0: 2, x1: 90, y1: 130 })
+    if (cut === null) throw new Error('切り出せませんでした')
+    const cover = new Float32Array(S * S)
+    const bw = cut.box.x1 - cut.box.x0
+    for (let y = cut.box.y0; y < cut.box.y1; y++) for (let x = cut.box.x0; x < cut.box.x1; x++) cover[y * S + x] = cut.alpha[(y - cut.box.y0) * bw + (x - cut.box.x0)] ?? 0
+    // 家具（x 40〜79・y 60〜99）：茶色の本体。左上の 8×8（カーテンの中）に元のカーテンの色のかけら、
+    // 右の x 70〜79（カーテンの外の壁）にも、壁と同じ色の所（家具の一部のつもり。カーテンの外なので消さない）、1画素だけの点（消さない）
+    const box = { x0: 40, y0: 60, x1: 80, y1: 100 }
+    const w = 40
+    const item = new Uint8ClampedArray(w * 40 * 4)
+    for (let y = 0; y < 40; y++) {
+      for (let x = 0; x < w; x++) {
+        const o = (y * w + x) * 4
+        const c: Color = x < 8 && y < 8 ? CURTAIN : x >= 30 ? WALL : x === 15 && y === 20 ? CURTAIN : [120, 80, 50]
+        item.set([...c, 255], o)
+      }
+    }
+    const { item: fixed, removed } = removeCoverFragments(item, box, base, cover, 18)
+    // 8×8 のかけら（開くと、角の1画素は残る）
+    expect(removed).toBeGreaterThanOrEqual(60)
+    expect(removed).toBeLessThanOrEqual(64)
+    const alphaAt = (x: number, y: number) => fixed[((y - box.y0) * w + (x - box.x0)) * 4 + 3]
+    expect(alphaAt(42, 62)).toBe(0)
+    expect(alphaAt(55, 80)).toBe(255)
+    expect(alphaAt(55, 80)).toBe(255)
+    expect(alphaAt(75, 80)).toBe(255)
+    // 1画素だけの点は残す
+    expect(alphaAt(55, 80)).toBe(255)
+    expect(fixed[((20 * w + 15) * 4) + 3]).toBeGreaterThan(200)
+    // 重ね絵がなければ、何もしない
+    expect(removeCoverFragments(item, box, base, new Float32Array(S * S), 18).removed).toBe(0)
+  })
+
+  it('既定の値', () => {
+    expect(DEFAULT_COVER_CUT).toEqual({ shift: 2, noise: 14, minArea: 600, close: 3, hole: 6000, feather: 1.5 })
   })
 })

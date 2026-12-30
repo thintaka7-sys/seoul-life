@@ -1042,8 +1042,16 @@ export interface RoomSlot {
   id: string
   /** 場所の名前（例：壁（左）） */
   nameJa: string
-  /** wall：壁に掛ける物。floor：床に置く物。rug：床に敷く物（いちばん下に重ねる） */
-  kind: 'wall' | 'floor' | 'rug'
+  /**
+   * wall：壁に掛ける物。floor：床に置く物。rug：床に敷く物（家具のいちばん下に重ねる）。
+   * cover：布団・カーテン（部屋の絵に描いてある物を描き替えた重ね絵。家具より下に重ねる。GAME_SPEC 6-3「部屋の模様替え」。Phase 10）
+   */
+  kind: 'wall' | 'floor' | 'rug' | 'cover'
+  /**
+   * cover の場所だけ：何も選んでいないときの、最初から部屋にある物の名前（例：乱れた布団（最初の布団））。
+   * 「部屋を飾る」で、これを選ぶと最初の物に戻る（placement からその場所を消す）
+   */
+  defaultNameJa?: string
   /** 部屋に描き込んだ絵がまだない家具の、仮の絵の中心（部屋の絵の幅・高さに対する %） */
   x: number
   y: number

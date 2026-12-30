@@ -1324,6 +1324,13 @@ describe('部屋の場所（balance.json の room。Phase 4）', () => {
     expect(result.balance.room.slots[1]).toEqual({ id: 'rug', nameJa: 'ラグ', kind: 'rug', x: 62.5, y: 76.5, layer: 1 })
   })
 
+  it('布団・カーテンの場所（kind が cover。Phase 10）は、最初の物の名前を読む', () => {
+    const cover = { id: 'bedding', nameJa: '布団', kind: 'cover', defaultNameJa: '乱れた布団（最初の布団）', x: 20, y: 61, layer: 0 }
+    const result = loadContent({ ...base, balance: { 'balance.json': { ...validBalance, room: room({ slots: [...okRoom.slots, cover] }) } } })
+    expect(result.issues).toEqual([])
+    expect(result.balance.room.slots[2]).toEqual(cover)
+  })
+
   it.each([
     [room({ movedInAfter: 'event_099' }), 'room.movedInAfter'],
     [room({ slots: [] }), 'room.slots'],
@@ -1333,6 +1340,10 @@ describe('部屋の場所（balance.json の room。Phase 4）', () => {
     [room({ slots: [slot({ kind: 'ceiling' })] }), 'room.slots[0].kind'],
     [room({ slots: [slot({ layer: -1 })] }), 'room.slots[0].layer'],
     [room({ slots: [slot({ nameJa: '벽' })] }), 'room.slots[0].nameJa'],
+    // 布団・カーテンの場所（Phase 10）：最初の物の名前が要る・ほかの場所には書かない・家具より奥
+    [room({ slots: [slot({ id: 'bedding', kind: 'cover', layer: 0 })] }), 'room.slots[0].defaultNameJa'],
+    [room({ slots: [slot({ defaultNameJa: '最初の時計' })] }), 'room.slots[0].defaultNameJa'],
+    [room({ slots: [slot(), slot({ id: 'curtain', kind: 'cover', defaultNameJa: '白いカーテン', layer: 2 })] }), 'room.slots[1].layer'],
     // 古い置き方の項目（2026-11-29 に消した。docs/PHASE4_HOME_PLAN.md 2-6）
     [room({ slots: [slot({ maxW: 8.4 })] }), 'room.slots[0].maxW'],
     [room({ slots: [slot({ behind: ['bed'] })] }), 'room.slots[0].behind'],
