@@ -51,7 +51,7 @@
 - 実装中に決めたこと：本文から探す問題の答えが2語以上（reading_019 の「산 후에」）のときは、語を順に押して選び「答える」で答える（人間が決めた。DECISIONS）
 - 報告で相談していること：灯ろうと月の形のランプは、かけらを消すと最初の見た目も少し変わる（家具の絵の中のカーテンがランプの光で描き直されているため）。花びんは範囲で直せない（花びらとカーテンの色が近い）ので、C（家具の部屋の絵の描き直し）を相談する
 - 写真：`e2e-output/p10-ch21/`（重ね絵の拡大 covers/、家具ごとの直す前と後 cover-erase/）、`e2e-output/remodel/`（組み合わせ）
-- e2e（手元の preview。2026-12-31）：playthrough --from 21（2つの幅・--shots）374・--from 1（375）2460・remodel 26・webkit --chapters 21 96・figures（grammar_041・042、320・375・1280）1026 のうち 1020（NG 6件は前からの幅320 の札）・chapters 301・phase4 196・screens 79・old-saves 25。単体テスト 1297件・typecheck・lint・build もエラーなし、`content:status --strict` は1046件すべて確認済み
+- e2e（手元の preview。2026-12-31）：playthrough --from 21（2つの幅・--shots）374・--from 1（375）2460・remodel 26・webkit --chapters 21 96・figures（grammar_041・042、320・375・1280）1026 のうち 1020（NG 6件は前からの幅320 の札）・chapters 301・phase4 196・screens 79・old-saves 25。単体テスト 1297件・typecheck・lint・build もエラーなし、`content:status --strict` は1046件すべて確認済み。公開URL（c90de58。Actions は success。1〜2分待ってから）：howto 45（`--commit c90de58`）・playthrough --from 21（2つの幅）374・remodel --no-combos 23・phase4 196・chapters 301、すべて OK
 - 次：承認を待つ。承認のあと、区切り2（第22章）の教材が届いたら計画から
 
 Phase 9 で入れたもの（くわしくは docs/archive/HANDOFF_phase9-complete.md の2章、決めたことは docs/DECISIONS.md「Phase 9 で決めたこと」）：第16〜20章（釜山の地区〔おばあさんの家・海辺・魚市場〕・映画館・家に友達を招く・先生に会う・桜の公園）、ハナのおばあさん・映画館の人の立ち絵、場面の背景 `cherry_park`、2冊目の絵本「흥부와 놀부」、図の種類「表」、図の読みの行の折り返し、基礎ドリルの一覧の並び、実績「第2部クリア」、家具10点、WebKit の e2e。第20章で第2部の物語を閉じた。
