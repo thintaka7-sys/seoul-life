@@ -59,7 +59,7 @@
 - 決めたこと（DECISIONS「Phase 10 で決めたこと」の区切り2）：もらう家具の置き場所の決まりは残し、開発者が指定した furniture_062 だけをテストの例外に（Q1）、kind のない分かれ道は作りを変えない（Q2。写真で読めたので灰色の地も付けていない）、問題集の山だけ `coverHoles: 8`（Q3。ヨッの缶には付けない）、値段・レベルは案のまま（Q4）。home_021 の間違いの返事2つのハナの表情を troubled → smile（実装中に人間が決めた）
 - 開発者が決めたこと（2027-01-01）：第23章から架空の KPOP アイドルの練習生を物語に入れる（PART3_MATERIALS_PLAN 1章。実在の名前・顔・曲などは使わない）
 - 写真：`e2e-output/p10-ch22/covers/`（カーテンとの組み合わせと拡大）、`e2e-output/roomshot22/`・`e2e-output/drillshot22/`（一時的なスクリプトで撮った部屋と基本ドリル。スクリプトはコミットしていない）、`e2e-output/playthrough/`（第22章の各段階）、`e2e-output/figures/`（grammar_043・044）
-- e2e（手元の preview。2027-01-01）：playthrough --from 22（2つの幅・--shots）346・--from 1（375）2581・remodel 26・webkit --chapters 22 100・figures（grammar_043・044、320・375・1280）1080 のうち 1074（NG 6件は前からの幅320 の札）・chapters 301・phase4 196・screens 79・old-saves 25。単体テスト 1305件・typecheck・lint・build もエラーなし、`content:status --strict` は1088件すべて確認済み、quiz-list.md を作り直した（110か所・選択肢にしない組26）
+- e2e（手元の preview。2027-01-01）：playthrough --from 22（2つの幅・--shots）346・--from 1（375）2581・remodel 26・webkit --chapters 22 100・figures（grammar_043・044、320・375・1280）1080 のうち 1074（NG 6件は前からの幅320 の札）・chapters 301・phase4 196・screens 79・old-saves 25。単体テスト 1305件・typecheck・lint・build もエラーなし、`content:status --strict` は1088件すべて確認済み、quiz-list.md を作り直した（110か所・選択肢にしない組26）。公開URL（8a8892e。Actions は success。1〜2分待ってから）：howto 45（`--commit 8a8892e`）・playthrough --from 22（2つの幅）346・remodel --no-combos 23・phase4 196・chapters 301、すべて OK
 - 次：承認を待つ。承認のあと、区切り3（第23章）の教材が届いたら計画から
 
 Phase 9 で入れたもの（くわしくは docs/archive/HANDOFF_phase9-complete.md の2章、決めたことは docs/DECISIONS.md「Phase 9 で決めたこと」）：第16〜20章（釜山の地区〔おばあさんの家・海辺・魚市場〕・映画館・家に友達を招く・先生に会う・桜の公園）、ハナのおばあさん・映画館の人の立ち絵、場面の背景 `cherry_park`、2冊目の絵本「흥부와 놀부」、図の種類「表」、図の読みの行の折り返し、基礎ドリルの一覧の並び、実績「第2部クリア」、家具10点、WebKit の e2e。第20章で第2部の物語を閉じた。
