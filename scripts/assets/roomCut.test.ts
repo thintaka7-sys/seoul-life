@@ -19,6 +19,7 @@ import {
   padLayer,
   rankFilter,
   removeCoverFragments,
+  clearCoverHoles,
   type RGBPlanes,
 } from './roomCut.ts'
 
@@ -267,6 +268,9 @@ describe('切り出しの設定（assets.config.json の roomCut）', () => {
     expect(() => parseAssetConfig({ ...raw, roomCut: { ...roomCut, items: { desk: { coverErase: [] } } } })).toThrow(/coverErase/)
     expect(() => parseAssetConfig({ ...raw, roomCut: { ...roomCut, items: { desk: { coverErase: [[22, 60, 20, 64]] } } } })).toThrow(/左 < 右/)
     expect(() => parseAssetConfig({ ...raw, roomCut: { ...roomCut, items: { desk: { coverErase: [[90, 90, 99, 99]] } } } })).toThrow(/限界/)
+    expect(parseAssetConfig({ ...raw, roomCut: { ...roomCut, items: { flower_vase: { coverHoles: 8 } } } }).roomCut.items['flower_vase']).toEqual({ coverHoles: 8 })
+    expect(() => parseAssetConfig({ ...raw, roomCut: { ...roomCut, items: { flower_vase: { coverHoles: 0 } } } })).toThrow(/coverHoles/)
+    expect(() => parseAssetConfig({ ...raw, roomCut: { ...roomCut, items: { flower_vase: { coverHoles: '8' } } } })).toThrow(/coverHoles/)
     expect(config.roomCut.fragment).toEqual({ threshold: 18, warn: 1500 })
   })
 
@@ -456,6 +460,34 @@ describe('布団・カーテンの重ね絵（cutCover）と、家具のかけ�
     expect(fixed[((35 * w + 15) * 4) + 3]).toBeGreaterThan(200)
     // 重ね絵がなければ、何もしない
     expect(removeCoverFragments(item, box, base, new Float32Array(S * S), 18).removed).toBe(0)
+  })
+
+  it('coverHoles：重ね絵の所で、元の部屋との差が小さい画素を、家具に囲まれた穴でも透明にする。差の大きい所・重ね絵の外は残す（花びんの花のすき間）', () => {
+    const base = withCurtain(CURTAIN)
+    const cover = new Float32Array(S * S)
+    for (let y = 10; y < 110; y++) for (let x = 20; x < 60; x++) cover[y * S + x] = 1
+    // 家具（x 30〜69・y 40〜59）：クリーム色の花びら。中に囲まれた 3×3 の穴（元のカーテンと差 5。消す）、1画素の穴（差 3。消す）、
+    // 差 12 の所（花びらの淡い所のつもり。残す）、カーテンの外 x 60〜（壁と同じ色。重ね絵の外なので残す）
+    const box = { x0: 30, y0: 40, x1: 70, y1: 60 }
+    const w = 40
+    const item = new Uint8ClampedArray(w * 20 * 4)
+    for (let y = 0; y < 20; y++) {
+      for (let x = 0; x < w; x++) {
+        const gx = x + box.x0
+        const hole = x >= 10 && x < 13 && y >= 8 && y < 11
+        const c: Color = hole ? [240, 245, 240] : x === 20 && y === 5 ? [245, 242, 240] : x === 5 && y === 5 ? [233, 245, 240] : gx >= 60 ? WALL : [250, 235, 200]
+        item.set([...c, 255], (y * w + x) * 4)
+      }
+    }
+    const { item: out, removed } = clearCoverHoles(item, box, base, cover, 8)
+    const alphaAt = (x: number, y: number) => out[((y - box.y0) * w + (x - box.x0)) * 4 + 3]
+    expect(removed).toBe(10)
+    expect(alphaAt(41, 49)).toBe(0)
+    expect(alphaAt(50, 45)).toBe(0)
+    expect(alphaAt(35, 45)).toBe(255)
+    expect(alphaAt(45, 50)).toBe(255)
+    expect(alphaAt(65, 50)).toBe(255)
+    expect(clearCoverHoles(item, box, base, new Float32Array(S * S), 8).removed).toBe(0)
   })
 
   it('決めた範囲（coverErase）の中で、重ね絵の濃さに応じて家具の本体を透明にする。範囲の外・重ね絵のない所は変えない', () => {

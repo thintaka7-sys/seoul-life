@@ -1008,6 +1008,35 @@ export function removeCoverFragments(item: Uint8ClampedArray, box: PxRect, base:
 }
 
 /**
+ * 布団・カーテンの所で、元の部屋とほぼ同じ画素を、**家具に囲まれた穴でも**透明にする（家具ごとの設定 coverHoles。区切り1 の承認。2026-12-31）。
+ * 花びんの花のすき間のように、家具の絵を描き直すときに「家具のほかは元の部屋に戻した」所が、切り出しで穴を埋めて家具に入ると、
+ * 新しいカーテンの上に元の白いカーテンが残る。removeCoverFragments は家具の輪郭の中の穴を消さない（本物の白い鉢などを守るため）ので、
+ * 元の部屋との差がとても小さい所（threshold 未満。JPEG の分だけ違う所）だけを、つながりを見ずに消す。
+ * cover（重ね絵の濃さのいちばん大きい値）が 0.5 を超える所だけ。1画素の点も消す（花のすき間は細いため）。縁はぼかさない（花びらを削らないため）。
+ * 最初の布団・カーテンのときは、透明にした所から元の部屋（ほぼ同じ色）が見えるので、見た目は変わらない。新しい配列と、透明にした画素の数を返す
+ */
+export function clearCoverHoles(item: Uint8ClampedArray, box: PxRect, base: RGBPlanes, cover: Float32Array, threshold: number): { item: Uint8ClampedArray; removed: number } {
+  const w = box.x1 - box.x0
+  const h = box.y1 - box.y0
+  const out = Uint8ClampedArray.from(item)
+  let removed = 0
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const o = y * w + x
+      const g = (y + box.y0) * base.width + (x + box.x0)
+      if ((cover[g] ?? 0) <= 0.5 || (out[o * 4 + 3] ?? 0) <= 0.05 * 255) continue
+      let d = 0
+      for (let c = 0; c < 3; c++) d = Math.max(d, Math.abs((out[o * 4 + c] ?? 0) - (base.planes[c]?.[g] ?? 0)))
+      if (d < threshold) {
+        out[o * 4 + 3] = 0
+        removed++
+      }
+    }
+  }
+  return { item: out, removed }
+}
+
+/**
  * 家具ごとに決めた「消す範囲」で、元の布団・カーテンのかけらを消す（区切り0 の承認の A。2026-12-31）。
  * 自動の直し（removeCoverFragments）で消えない、元の部屋と少し違う色のかけら（勉強机の、立てた本とランプのすき間など）に使う。
  * rects（元の絵の画素。部屋の絵の座標）の中で、布団・カーテンの重ね絵の濃さ cover に応じて、家具の本体を透明にする

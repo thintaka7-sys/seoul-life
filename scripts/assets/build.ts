@@ -13,7 +13,7 @@ import type { AssetManifest, ImageAsset, RoomBox, RoomCutAsset } from '../../src
 import { parseAssetConfig, pctOverlap, type AssetConfig, type PctRect } from './config.ts'
 import { findInput } from './inputFiles.ts'
 import { DEFAULT_KEY_OPTIONS, FURNITURE_KEY_OPTIONS, alignFigures, contentBox, estimateKeyColor, findCellFrames, removeBackground, removeGreenSpill, removeMagentaSpill, splitFigures, type RGBAImage } from './imageOps.ts'
-import { alignedBox, changesOutside, coverOutsideDiff, cutCover, cutRoomItem, eraseCoverRects, estimateShift, padLayer, removeCoverFragments, toPlanes, type PxRect, type RGBPlanes } from './roomCut.ts'
+import { alignedBox, changesOutside, clearCoverHoles, coverOutsideDiff, cutCover, cutRoomItem, eraseCoverRects, estimateShift, padLayer, removeCoverFragments, toPlanes, type PxRect, type RGBPlanes } from './roomCut.ts'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const { values } = parseArgs({ options: { preview: { type: 'string' } } })
@@ -349,12 +349,13 @@ if (roomBaseFile === null) {
     const thumb = await writeWebp(sharp(tcrop).resize({ width: config.furnitureSize, height: config.furnitureSize, fit: 'inside', withoutEnlargement: true }), `fur/${key}.webp`)
     manifest.roomFurniture[key] = entry
     manifest.furniture[key] = thumb
-    addUnion(result.alpha, result.box, 1)
+    // 濃さは、前に切り出した物を使うとき（下の PNG から読む）と同じ 0〜255 の値で重ねる（切り直したときと、家具のかけらの直しの結果を同じにするため）
+    const alpha8 = Uint8Array.from(result.alpha, (v) => Math.round(v * 255))
+    addUnion(alpha8, result.box, 255)
     coverHashes.push(hash)
     const prefixed = itemNotes.map((n) => `room_${key}：${n}`)
     notes.push(...prefixed)
     mkdirSync(cutCacheDir, { recursive: true })
-    const alpha8 = Uint8Array.from(result.alpha, (v) => Math.round(v * 255))
     await sharp(Buffer.from(alpha8.buffer, alpha8.byteOffset, alpha8.length), { raw: { width: bw, height: result.box.y1 - result.box.y0, channels: 1 } })
       .png()
       .toFile(alphaFile)
@@ -374,17 +375,19 @@ if (roomBaseFile === null) {
       notes.push(`room_${key}：置く場所 ${slotId} の範囲が assets.config.json の roomCut.slots にありません。取り込みません`)
       continue
     }
-    const { fill = [], coverFix = true, coverErase = [], ...itemParams } = config.roomCut.items[key] ?? {}
+    const { fill = [], coverFix = true, coverErase = [], coverHoles, ...itemParams } = config.roomCut.items[key] ?? {}
     const params = { ...config.roomCut.params, ...itemParams }
     // 布団・カーテンのかけらの直しをする家具：探す範囲が、布団・カーテンの限界と重なるもの（Phase 10 の計画の Q3）
     const fixCovers = coverFix && coverHashes.length > 0 && Object.values(config.roomCut.covers).some((c) => pctOverlap(c.limit, slot.search))
     // 家具ごとに決めた消す範囲（区切り0 の承認の A）：布団・カーテンの絵があるときだけ
     const eraseCovers = coverErase.length > 0 && coverHashes.length > 0
+    // 囲まれた穴でも、元の部屋とほぼ同じ画素を透明にする家具（区切り1。花びん）：布団・カーテンの絵があるときだけ
+    const holeCovers = coverHoles !== undefined && coverHashes.length > 0
     const hash = createHash('sha256')
       .update(cutCode)
       .update(baseBytes)
       .update(readFileSync(file))
-      .update(JSON.stringify({ slot, params, fill, width: config.backgroundWidth, quality: config.webpQuality, covers: fixCovers || eraseCovers ? coverSig : null, fix: fixCovers, erase: eraseCovers ? coverErase : null }))
+      .update(JSON.stringify({ slot, params, fill, width: config.backgroundWidth, quality: config.webpQuality, covers: fixCovers || eraseCovers || holeCovers ? coverSig : null, fix: fixCovers, erase: eraseCovers ? coverErase : null, holes: holeCovers ? coverHoles : null }))
       .digest('hex')
     const cacheFile = join(cutCacheDir, `${key}.json`)
     const cached = existsSync(cacheFile) ? (JSON.parse(readFileSync(cacheFile, 'utf8')) as CutCache) : null
@@ -454,6 +457,11 @@ if (roomBaseFile === null) {
       const erased = eraseCoverRects(itemPixels, result.box, W, coverUnion, coverErase.map((r) => pxOf(r, W, H)))
       itemPixels = erased.item
       say(`  決めた範囲（coverErase ${coverErase.length}か所）で、布団・カーテンの所のかけら：${erased.removed} 画素を透明にしました`)
+    }
+    if (holeCovers && coverUnion !== null && coverHoles !== undefined) {
+      const cleared = clearCoverHoles(itemPixels, result.box, base, coverUnion, coverHoles)
+      itemPixels = cleared.item
+      say(`  布団・カーテンの所で、元の部屋との差が ${coverHoles} 未満の画素（囲まれた穴も。coverHoles）：${cleared.removed} 画素を透明にしました`)
     }
     for (const n of itemNotes) say(`  ！ ${n}`)
 

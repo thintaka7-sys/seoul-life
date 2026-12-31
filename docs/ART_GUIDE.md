@@ -3554,6 +3554,9 @@ Edit the attached room illustration. Keep exactly the same composition, camera, 
 ```
 - 紺：〈a plain deep navy blue cloth with no pattern, with soft highlights where the afternoon light hits the folds (the tie-back bands can be white)〉。緑の小花：〈a soft sage green cloth with a small, sparse white flower pattern〉。
 
+
+**花びんの部屋の絵の直し（区切り1。2026-12-31）**：新しいカーテンの下で、`room_flower_vase` の花のすき間に元の白いカーテンが残った（Gemini が花の後ろのカーテンも描き直していて、元の部屋との差で切り出すと、すき間まで家具に入る。白い花びらとカーテンの色が近く、消す範囲〔coverErase〕では直せない）。そこで、**カーテンの範囲（布団・カーテンの絵と同じ範囲）の中で、花・つぼみ・葉・茎・花びん・台の画素だけを残し、ほかは `bg_home_room` の画素に戻した**（`content-drafts/phase10-ch21/_scripts/fix_flower_vase.py`。白い花びらはクリーム色で、Lab の b〔黄み〕が背景より高いので見分けられた）。元の絵は `content-drafts/phase10-ch21/art/room_flower_vase_orig.jpe` に残した。家具の部屋の絵が布団・カーテンの所に重なり、そこを Gemini が描き直しているときは、同じように「家具のほかは元の部屋に戻す」直しをする（家具の切り出しは、元の部屋と同じ画素を、囲まれた所でも透明にする必要がある）。
+
 ---
 
 ## 5. 保存と受け渡し

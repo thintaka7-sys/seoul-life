@@ -122,6 +122,11 @@ export interface RoomCutItemConfig extends Partial<RoomCutParams> {
    * 本・ランプ・鉢などを削らないよう、細い所は小さな四角をいくつか並べる。範囲は本物の布団・カーテンの絵で、組み合わせの写真を見て決める
    */
   coverErase?: PctRect[]
+  /**
+   * 布団・カーテンの所で、元の部屋との差がこれより小さい画素を、家具に囲まれた穴でも透明にする（区切り1。花びんの花のすき間）。
+   * 書かなければしない（ふつうは、囲まれた穴は本物の家具の部分なので残す）。0〜255 の数
+   */
+  coverHoles?: number
 }
 
 export interface CellSheetConfig {
@@ -218,7 +223,7 @@ function parseRoomCut(raw: unknown): RoomCutConfig {
     if (!/^[a-z][a-z0-9_]*$/.test(key)) throw new Error(`${where}.items の「${key}」は絵のキー（英小文字・数字・_）にしてください`)
     const at = `${where}.items.${key}`
     if (!isObj(v)) throw new Error(`${at} はオブジェクトにしてください`)
-    const { fill, coverFix, coverErase, ...rest } = v
+    const { fill, coverFix, coverErase, coverHoles, ...rest } = v
     const item: RoomCutItemConfig = parseCutParams(rest, at, null)
     if (coverFix !== undefined) {
       if (typeof coverFix !== 'boolean') throw new Error(`${at}.coverFix は true か false にしてください`)
@@ -231,6 +236,10 @@ function parseRoomCut(raw: unknown): RoomCutConfig {
     if (coverErase !== undefined) {
       if (!Array.isArray(coverErase) || coverErase.length === 0) throw new Error(`${at}.coverErase は範囲 [左, 上, 右, 下] の配列にしてください`)
       item.coverErase = coverErase.map((r, i) => pctRect(r, `${at}.coverErase[${i}]`))
+    }
+    if (coverHoles !== undefined) {
+      if (typeof coverHoles !== 'number' || !Number.isFinite(coverHoles) || coverHoles <= 0 || coverHoles > 255) throw new Error(`${at}.coverHoles は 0 より大きく 255 以下の数にしてください`)
+      item.coverHoles = coverHoles
     }
     items[key] = item
   }
