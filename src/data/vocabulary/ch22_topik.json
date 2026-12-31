@@ -1,0 +1,532 @@
+[
+  {
+    "id": "vocab_501",
+    "korean": "떨려요",
+    "pronunciation": "ットルリョヨ",
+    "japanese": "どきどきします・震えます",
+    "partOfSpeech": "verb",
+    "genre": "feelings",
+    "level": 1,
+    "example": "시험 전에는 떨려요.",
+    "examplePronunciation": "シホム ジョネヌン ットルリョヨ",
+    "exampleJapanese": "試験の前は、どきどきします。",
+    "base": {
+      "korean": "떨리다",
+      "pronunciation": "ットルリダ",
+      "japanese": "どきどきする・震える"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "떨려요",
+        "pronunciation": "ットルリョヨ",
+        "parts": [
+          "떨리",
+          "어요"
+        ],
+        "wrong": [
+          "떨리아요",
+          "떨리요"
+        ],
+        "noteJa": "ㅣ＋어요 は 여요 に縮む（마셔요 と同じ）"
+      },
+      {
+        "kind": "past",
+        "korean": "떨렸어요",
+        "pronunciation": "ットルリョッソヨ",
+        "parts": [
+          "떨리",
+          "었어요"
+        ],
+        "wrong": [
+          "떨리았어요"
+        ],
+        "noteJa": "過去の形も 리＋었 が 렸 に縮む"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第22章。試験や発表の前に、緊張や期待で胸が「どきどきする」・体が「震える」。寒さなどで体が震えるときにも使う。긴장해요（緊張します。vocab_470）より、緊張が体に表れている感じ。떨어져요（落ちます）と形が似ているので注意／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_502",
+    "korean": "쉬워요",
+    "pronunciation": "シュィウォヨ",
+    "japanese": "易しいです・簡単です",
+    "partOfSpeech": "adjective",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "이 문제는 쉬워요.",
+    "examplePronunciation": "イ ムンジェヌン シュィウォヨ",
+    "exampleJapanese": "この問題は、易しいです。",
+    "base": {
+      "korean": "쉽다",
+      "pronunciation": "シュィプタ",
+      "japanese": "易しい・簡単だ"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "쉬워요",
+        "pronunciation": "シュィウォヨ",
+        "parts": [
+          "쉽",
+          "어요"
+        ],
+        "wrong": [
+          "쉽어요",
+          "쉬어요"
+        ],
+        "noteJa": "ㅂ 不規則活用。ㅂ が 우 に変わって 워요（더워요 と同じ）。쉬어요 は「休みます」"
+      },
+      {
+        "kind": "past",
+        "korean": "쉬웠어요",
+        "pronunciation": "シュィウォッソヨ",
+        "parts": [
+          "쉽",
+          "었어요"
+        ],
+        "wrong": [
+          "쉽었어요"
+        ],
+        "noteJa": "過去の形も ㅂ が 우 に変わる"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第22章。問題や仕事が「易しい・簡単だ」。反対は 어려워요（vocab_457）。쉬어요（休みます。vocab_329）と、形も音も似ているので注意／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_503",
+    "korean": "문제",
+    "pronunciation": "ムンジェ",
+    "japanese": "問題",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "문제가 많아요.",
+    "examplePronunciation": "ムンジェガ マナヨ",
+    "exampleJapanese": "問題が多いです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第22章。漢字語で「問題」。試験の問題のほか、困ったことの「問題」にも使う（문제없어요＝問題ありません）／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_504",
+    "korean": "듣기",
+    "pronunciation": "トゥッキ",
+    "japanese": "聞き取り（試験）",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "듣기는 쉬워요.",
+    "examplePronunciation": "トゥッキヌン シュィウォヨ",
+    "exampleJapanese": "聞き取りは、易しいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第22章。듣다（聞く）＋기（〜すること）。試験の「聞き取り」。読みは［듣끼］。TOPIK I は、듣기（聞き取り）と 읽기（読解）の2つ／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_505",
+    "korean": "읽기",
+    "pronunciation": "イルッキ",
+    "japanese": "読解（試験）",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "읽기 문제가 많아요.",
+    "examplePronunciation": "イルッキ ムンジェガ マナヨ",
+    "exampleJapanese": "読解の問題が多いです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第22章。읽다（読む。vocab_448）＋기。試験の「読解」。読みは［일끼］（ㄺ は、ㄱ の前では ㄹ だけを読む）／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_506",
+    "korean": "수험표",
+    "pronunciation": "スホムピョ",
+    "japanese": "受験票",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "수험표가 어디 있어요?",
+    "examplePronunciation": "スホムピョガ オディ イッソヨ",
+    "exampleJapanese": "受験票は、どこにありますか？",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第22章。漢字語で「受験票」。試験の日は、수험표 と 신분증（身分証。vocab_322）を持って行く／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_507",
+    "korean": "교실",
+    "pronunciation": "キョシル",
+    "japanese": "教室",
+    "partOfSpeech": "noun",
+    "genre": "place",
+    "level": 1,
+    "example": "교실에 들어가요.",
+    "examplePronunciation": "キョシレ ドゥロガヨ",
+    "exampleJapanese": "教室に入ります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第22章。漢字語で「教室」。試験の日は、学校の教室が試験会場になる／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_508",
+    "korean": "휴대폰",
+    "pronunciation": "ヒュデポン",
+    "japanese": "携帯電話",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "휴대폰을 꺼요.",
+    "examplePronunciation": "ヒュデポヌル ッコヨ",
+    "exampleJapanese": "携帯電話の電源を切ります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第22章。휴대（携帯）＋폰（英語の phone）。핸드폰 とも言う。話し言葉では、短く 폰 とも言う／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_509",
+    "korean": "꺼요",
+    "pronunciation": "ッコヨ",
+    "japanese": "消します・（電源を）切ります",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "휴대폰을 꺼 주세요.",
+    "examplePronunciation": "ヒュデポヌル ッコ ジュセヨ",
+    "exampleJapanese": "携帯電話の電源を切ってください。",
+    "base": {
+      "korean": "끄다",
+      "pronunciation": "ックダ",
+      "japanese": "消す・（電源を）切る"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "꺼요",
+        "pronunciation": "ッコヨ",
+        "parts": [
+          "끄",
+          "어요"
+        ],
+        "wrong": [
+          "끄어요",
+          "까요"
+        ],
+        "noteJa": "ㅡ が消えて 어요 が付く（예뻐요・아파요 と同じ「ㅡ が消える」言葉。1音節の 끄다 は 어요）"
+      },
+      {
+        "kind": "past",
+        "korean": "껐어요",
+        "pronunciation": "ッコッソヨ",
+        "parts": [
+          "끄",
+          "었어요"
+        ],
+        "wrong": [
+          "끄었어요"
+        ],
+        "noteJa": "過去の形も ㅡ が消える"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第22章。明かりや電気製品を「消す・（電源を）切る」。휴대폰을 꺼요（携帯電話の電源を切ります）。反対は 켜요（つけます）／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_510",
+    "korean": "들어가요",
+    "pronunciation": "トゥロガヨ",
+    "japanese": "入ります",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "먼저 들어가세요.",
+    "examplePronunciation": "モンジョ ドゥロガセヨ",
+    "exampleJapanese": "お先に入ってください。",
+    "base": {
+      "korean": "들어가다",
+      "pronunciation": "トゥロガダ",
+      "japanese": "入る（入って行く）"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "들어가요",
+        "pronunciation": "トゥロガヨ",
+        "parts": [
+          "들어가",
+          "아요"
+        ],
+        "wrong": [
+          "들어가아요"
+        ],
+        "noteJa": "가 で終わるので、아요 の 아 が消える（가요 と同じ）"
+      },
+      {
+        "kind": "past",
+        "korean": "들어갔어요",
+        "pronunciation": "トゥロガッソヨ",
+        "parts": [
+          "들어가",
+          "았어요"
+        ],
+        "wrong": [
+          "들어가았어요"
+        ],
+        "noteJa": "過去の形も 가＋았 が 갔 に縮む"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第22章。中に「入る（入って行く）」。들어오세요（お入りください。vocab_440）の 들어오다 は「入って来る」。話す人のいる所へ入るなら 들어와요、話す人から離れて入るなら 들어가요／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_511",
+    "korean": "찹쌀떡",
+    "pronunciation": "チャプサルットク",
+    "japanese": "もち米のおもち（大福）",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "찹쌀떡을 먹어요.",
+    "examplePronunciation": "チャプサルットグル モゴヨ",
+    "exampleJapanese": "もち米のおもちを食べます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第22章。찹쌀（もち米）＋떡（おもち。vocab_024）。中にあんこが入った、大福のようなおもち。試験の前に、「くっつくように（受かるように）」と贈る（コラム）／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_512",
+    "korean": "엿",
+    "pronunciation": "ヨッ",
+    "japanese": "ヨッ（韓国のあめ）",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "엿은 정말 달아요.",
+    "examplePronunciation": "ヨスン ジョンマル ダラヨ",
+    "exampleJapanese": "ヨッ（韓国のあめ）は、本当に甘いです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第22章。米などから作る、韓国の昔からのあめ。べたべたとよくくっつく。試験の前に贈る（コラム）。読みは、後ろに 은・을 が付くと［여슨］［여슬］／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_513",
+    "korean": "붙어요",
+    "pronunciation": "プトヨ",
+    "japanese": "くっつきます・（試験に）受かります",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "시험에 붙었어요!",
+    "examplePronunciation": "シホメ ブトッソヨ",
+    "exampleJapanese": "試験に受かりました！",
+    "base": {
+      "korean": "붙다",
+      "pronunciation": "プッタ",
+      "japanese": "くっつく・（試験に）受かる"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "붙어요",
+        "pronunciation": "プトヨ",
+        "parts": [
+          "붙",
+          "어요"
+        ],
+        "wrong": [
+          "붙아요"
+        ],
+        "noteJa": "最後の母音が ㅜ なので 어요。読みは［부터요］"
+      },
+      {
+        "kind": "past",
+        "korean": "붙었어요",
+        "pronunciation": "プトッソヨ",
+        "parts": [
+          "붙",
+          "었어요"
+        ],
+        "wrong": [
+          "붙았어요"
+        ],
+        "noteJa": "過去の形"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第22章。物が「くっつく」。話し言葉では、試験に「受かる」の意味でもよく使う（시험에 붙어요。より改まった言い方は 합격해요〔vocab_462〕）。「試験に」は 에／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_514",
+    "korean": "떨어져요",
+    "pronunciation": "ットロジョヨ",
+    "japanese": "落ちます",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "휴대폰이 떨어졌어요.",
+    "examplePronunciation": "ヒュデポニ ットロジョッソヨ",
+    "exampleJapanese": "携帯電話が落ちました。",
+    "base": {
+      "korean": "떨어지다",
+      "pronunciation": "ットロジダ",
+      "japanese": "落ちる"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "떨어져요",
+        "pronunciation": "ットロジョヨ",
+        "parts": [
+          "떨어지",
+          "어요"
+        ],
+        "wrong": [
+          "떨어지아요",
+          "떨어지요"
+        ],
+        "noteJa": "지＋어요 は 져요 に縮む"
+      },
+      {
+        "kind": "past",
+        "korean": "떨어졌어요",
+        "pronunciation": "ットロジョッソヨ",
+        "parts": [
+          "떨어지",
+          "었어요"
+        ],
+        "wrong": [
+          "떨어지았어요"
+        ],
+        "noteJa": "過去の形も 지＋었 が 졌 に縮む"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第22章。物が「落ちる」。試験に「落ちる」にも使う（시험에 떨어져요）。反対は 붙어요。試験の前の人には、떨어지다 という言葉を使わないようにする人が多い（コラム）。떨려요（どきどきします）と形が似ているので注意／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_515",
+    "korean": "응원해요",
+    "pronunciation": "ウンウォネヨ",
+    "japanese": "応援します",
+    "partOfSpeech": "verb",
+    "genre": "feelings",
+    "level": 1,
+    "example": "제가 응원할게요!",
+    "examplePronunciation": "チェガ ウンウォナルッケヨ",
+    "exampleJapanese": "私が応援しますね！",
+    "base": {
+      "korean": "응원하다",
+      "pronunciation": "ウンウォナダ",
+      "japanese": "応援する"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "응원해요",
+        "pronunciation": "ウンウォネヨ",
+        "parts": [
+          "응원하",
+          "여요"
+        ],
+        "wrong": [
+          "응원하요"
+        ],
+        "noteJa": "하다 で終わる言葉は 해요。読みは［응워내요］"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第22章。漢字語で「応援」＋하다。人を「応援する」。スポーツの応援にも使う。タメ口で 응원할게!（応援するね！）／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_516",
+    "korean": "학교",
+    "pronunciation": "ハクキョ",
+    "japanese": "学校",
+    "partOfSpeech": "noun",
+    "genre": "place",
+    "level": 1,
+    "example": "학교에 가요.",
+    "examplePronunciation": "ハクキョエ ガヨ",
+    "exampleJapanese": "学校に行きます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第22章。漢字語で「学校」。読みは［학꾜］。韓国では、TOPIK の試験に、学校の教室を使うことが多い／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_517",
+    "korean": "시험장",
+    "pronunciation": "シホムジャン",
+    "japanese": "試験会場",
+    "partOfSpeech": "noun",
+    "genre": "place",
+    "level": 1,
+    "example": "시험장은 학교예요.",
+    "examplePronunciation": "シホムジャンウン ハクキョエヨ",
+    "exampleJapanese": "試験会場は、学校です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第22章。시험（試験。vocab_453）＋장（〜場）。「試験会場」／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_518",
+    "korean": "화장실",
+    "pronunciation": "ファジャンシル",
+    "japanese": "トイレ",
+    "partOfSpeech": "noun",
+    "genre": "place",
+    "level": 1,
+    "example": "화장실이 어디예요?",
+    "examplePronunciation": "ファジャンシリ オディエヨ",
+    "exampleJapanese": "トイレは、どこですか？",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第22章。漢字語で「化粧室」。お店・駅・学校などの「トイレ」。화장실에 가요（トイレに行きます）／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_519",
+    "korean": "조용히",
+    "pronunciation": "チョヨンヒ",
+    "japanese": "静かに",
+    "partOfSpeech": "adverb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "조용히 해 주세요.",
+    "examplePronunciation": "チョヨンヒ ヘ ジュセヨ",
+    "exampleJapanese": "静かにしてください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第22章。조용하다（静かだ。조용해요〔vocab_310〕）から作った副詞「静かに」。천천히（ゆっくり。vocab_219）と同じく、히 で終わる副詞として、形ごと覚える（하다 の言葉が、いつも 히 になるわけではない）／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_520",
+    "korean": "생각보다",
+    "pronunciation": "センガクポダ",
+    "japanese": "思ったより",
+    "partOfSpeech": "expression",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "생각보다 쉬웠어요.",
+    "examplePronunciation": "センガクポダ シュィウォッソヨ",
+    "exampleJapanese": "思ったより、易しかったです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第22章。생각（考え・思ったこと）＋보다（〜より）。「思ったより」。생각보다 어렵지 않았어요（思ったより難しくなかったです）のように使う。読みは［생각뽀다］／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_521",
+    "korean": "결과",
+    "pronunciation": "キョルグァ",
+    "japanese": "結果",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "시험 결과가 나왔어요.",
+    "examplePronunciation": "シホム ギョルグァガ ナワッソヨ",
+    "exampleJapanese": "試験の結果が出ました。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第22章。漢字語で「結果」。결과가 나와요（結果が出ます。나오다＝出てくる）／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_522",
+    "korean": "수고했어요",
+    "pronunciation": "スゴヘッソヨ",
+    "japanese": "お疲れさまでした",
+    "partOfSpeech": "expression",
+    "genre": "greeting",
+    "level": 1,
+    "example": "오늘 정말 수고했어요.",
+    "examplePronunciation": "オヌル ジョンマル スゴヘッソヨ",
+    "exampleJapanese": "今日は、本当にお疲れさまでした。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第22章。수고（苦労・骨折り）＋했어요（しました）。仕事や試験を終えた人に言う。수고하셨습니다 は、尊敬の 시 が入った、より改まったていねいな言い方（目上の人に。放送や係の人もよく使う）／確認：ChatGPT（2027-01-01）"
+  }
+]

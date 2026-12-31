@@ -1,0 +1,234 @@
+[
+  {
+    "id": "event_106",
+    "chapter": 22,
+    "location": "home",
+    "requires": [
+      "event_105"
+    ],
+    "objectiveJa": "先生と、明日の試験のことを話そう",
+    "actionJa": "授業を受ける",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "5月15日、土曜日の夕方。明日は、いよいよ TOPIK の試験です。"
+      },
+      {
+        "type": "story",
+        "id": "story_078"
+      },
+      {
+        "type": "message",
+        "textJa": "試験の言葉と、「〜しません」の長い言い方、改まった「〜します」・「〜でしょうね」の言い方を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_501",
+          "vocab_502",
+          "vocab_503",
+          "vocab_504",
+          "vocab_505",
+          "vocab_506",
+          "vocab_507",
+          "vocab_508",
+          "vocab_509",
+          "vocab_510"
+        ],
+        "grammar": [
+          "grammar_043",
+          "grammar_044"
+        ]
+      },
+      {
+        "type": "message",
+        "textJa": "先生が、試験の日の案内を見せてくれました。読んでみましょう。"
+      },
+      {
+        "type": "reading",
+        "id": "reading_020"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "明日の準備は、ばっちりです。"
+      }
+    ],
+    "notes": "教材側で作成（2027-01-01）。第22章のはじめ。5月15日（土）の夕方、ソウルの家（home）。先生とビデオ通話の授業（おはなし story_078。내일 드디어 시험이죠? → 많이 떨리겠어요〔grammar_044 ② の導入〕→ 생각보다 어렵지 않을 거예요〔grammar_043 の導入〕→ 放送のまね：지금부터 듣기 시험을 시작하겠습니다〔grammar_044 ① の導入〕→ 수험표하고 신분증, 꼭 가져가세요）→ 単語10と grammar_043・044 → 試験の案内（reading_020。notice）→ 聞き取り（listen_094）"
+  },
+  {
+    "id": "event_107",
+    "chapter": 22,
+    "location": "home",
+    "requires": [
+      "event_106"
+    ],
+    "objectiveJa": "ハナから、試験の前の贈り物をもらおう",
+    "actionJa": "玄関に出る",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "夜、玄関のチャイムが鳴りました。紙袋を持ったハナが、にこにこしながら立っています。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_511",
+          "vocab_512",
+          "vocab_513",
+          "vocab_514",
+          "vocab_515"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "background",
+        "id": "entrance"
+      },
+      {
+        "type": "conversation",
+        "id": "home_021"
+      },
+      {
+        "type": "background",
+        "id": "home"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "ハナから、ヨッ（韓国のあめ）の缶をもらいました。部屋の窓のそばに飾れます。今夜は、早く寝ましょう。"
+      }
+    ],
+    "notes": "教材側で作成（2027-01-01）。第22章。試験の前の夜、家の玄関先（背景 entrance → home。第21章の event_104 と同じ）。ハナが合格祈願の찹쌀떡と엿を持って来る（home_021。タメ口。맛있겠다! → 시험에 꼭 붙어! → 떨리지 않아? → 조금 떨려〔떨어져 は言ってはいけない〕→ 시험 후에 카페에서 같이 커피 마시고 싶어 → 엿은 창문 앞에 놓아 둬 → 응원할게! 화이팅!）→ 聞き取り（listen_095）。このイベントを終えたとき、furniture_062（엿の缶。窓のそば）をもらう（giftEvent）。窓のそばが空いていれば置かれ、空いていなければ持ち物に入る（CONTENT_FORMAT 29-2）ので、最後のメッセージは「飾れます」にした（第13章の ゆず茶 と同じ言い方）"
+  },
+  {
+    "id": "event_108",
+    "chapter": 22,
+    "location": "station",
+    "requires": [
+      "event_107"
+    ],
+    "objectiveJa": "試験会場の学校へ行って、試験を受けよう",
+    "actionJa": "地下鉄に乗る",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "5月16日、日曜日の朝。地下鉄に乗って、試験会場の学校へ向かいます。"
+      },
+      {
+        "type": "background",
+        "id": "subway"
+      },
+      {
+        "type": "message",
+        "textJa": "電車の中で、会場の言葉を確かめておきましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_516",
+          "vocab_517",
+          "vocab_518",
+          "vocab_519"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "background",
+        "id": "exam_room"
+      },
+      {
+        "type": "message",
+        "textJa": "会場の学校に着きました。3階の教室の前に、係の人が立っています。"
+      },
+      {
+        "type": "conversation",
+        "id": "station_007"
+      },
+      {
+        "type": "story",
+        "id": "story_079"
+      },
+      {
+        "type": "listening"
+      }
+    ],
+    "notes": "教材側で作成（2027-01-01）。第22章。5月16日（日）の朝。駅（station）から地下鉄（背景 subway）で、試験会場の学校へ → 単語4つ → 場面の背景を exam_room に切り替える（施設にはしない。第21章の bedding_shop と同じ）→ 教室の前で係の人（exam_staff。名札だけ）と会話（station_007。이 교실이 맞아요? → 네, 알겠습니다 → 지금 화장실에 가도 돼요?）→ 試験（おはなし story_079。放送 announcement：지금부터 듣기 시험을 시작하겠습니다 … 시험을 마치겠습니다. 수고하셨습니다）→ 聞き取り（listen_096）。「3階」は、係の人の会話（station_007）には出さず、メッセージだけ"
+  },
+  {
+    "id": "event_109",
+    "chapter": 22,
+    "location": "cafe",
+    "requires": [
+      "event_108"
+    ],
+    "objectiveJa": "カフェで、ジフンさんに試験のことを話そう",
+    "actionJa": "カフェに行く",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "お昼。いつものカフェで、ハナが手をふっています。ジフンさんも、カウンターから出てきました。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_520"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "cafe_023"
+      },
+      {
+        "type": "message",
+        "textJa": "ジフンさんの手作りケーキを、3人で食べました。"
+      }
+    ],
+    "notes": "教材側で作成（2027-01-01）。第22章。試験のあとのお昼、いつものカフェ（cafe）。ハナと一緒（ハナは会話には出ない）。ジフンと会話（cafe_023。생각보다 어렵지 않았어요 → 듣기는 쉬웠지만, 읽기는 쉽지 않았어요 → 많이 피곤하겠어요 → 제가 만든 케이크 → 맛있겠어요! 잘 먹겠습니다!）"
+  },
+  {
+    "id": "event_110",
+    "chapter": 22,
+    "location": "home",
+    "requires": [
+      "event_109"
+    ],
+    "objectiveJa": "先生に、試験のことを話そう",
+    "actionJa": "授業を受ける",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "夜。先生とのビデオ通話の時間です。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_521",
+          "vocab_522"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "story",
+        "id": "story_080"
+      },
+      {
+        "type": "column",
+        "id": "column_022"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "chapterEnd",
+        "textJa": "第22章「TOPIK の試験」、クリアです！「〜しません」の長い言い方と、改まった「〜します」・「〜でしょうね」の言い方を覚えました。カタログに、問題集の山が並びました。結果の発表は、6月24日です。"
+      }
+    ],
+    "notes": "教材側で作成（2027-01-01）。第22章の終わり。その夜、ソウルの家（home）。単語2つ → 先生とビデオ通話でふり返り（おはなし story_080。시험 수고했어요! → 생각보다 어렵지 않았어요 → 결과는 6월 24일에 나와요 → 다음 수업에서 만나요）→ コラム column_022（TOPIK と、試験の日のヨッ）→ 聞き取り（listen_097）→ 章の終わり。このあと、カタログに問題集の山（furniture_063 の afterEvent）"
+  }
+]

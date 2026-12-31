@@ -1,0 +1,1887 @@
+[
+  {
+    "id": "home_021",
+    "chapter": 22,
+    "location": "home",
+    "character": "friend",
+    "turns": [
+      {
+        "task": "「わあ、おいしそう！」と言おう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "짜잔! 내일 시험이지? 찹쌀떡하고 엿, 선물이야!",
+            "pronunciation": "ッチャジャン ネイル シホミジ チャプサルットカゴ ヨッ ソンムリヤ",
+            "japanese": "じゃーん！明日、試験でしょ？おもちと、ヨッ（韓国のあめ）のプレゼントだよ！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "짜잔",
+                "pronunciation": "ッチャジャン",
+                "japanese": "じゃーん"
+              },
+              {
+                "text": "내일",
+                "vocab": "vocab_194"
+              },
+              {
+                "text": "시험이지",
+                "vocab": "vocab_453",
+                "noteJa": "시험＋이지（〜でしょ。이죠 のタメ口）"
+              },
+              {
+                "text": "찹쌀떡하고",
+                "vocab": "vocab_511",
+                "noteJa": "찹쌀떡＋하고（〜と）。［찹쌀떠카고］"
+              },
+              {
+                "text": "엿",
+                "vocab": "vocab_512"
+              },
+              {
+                "text": "선물이야",
+                "vocab": "vocab_250",
+                "noteJa": "선물＋이야（〜だよ。이에요 のタメ口）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "와, 맛있겠다!",
+            "pronunciation": "ワ マシッケッタ",
+            "japanese": "わあ、おいしそう！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "그치? 내가 시장에서 샀어!",
+                "pronunciation": "クチ ネガ シジャンエソ サッソ",
+                "japanese": "でしょ？市場で買ったんだ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그치",
+                    "pronunciation": "クチ",
+                    "japanese": "でしょ",
+                    "noteJa": "그렇지 を短くした話し言葉"
+                  },
+                  {
+                    "text": "내가",
+                    "vocab": "vocab_129",
+                    "noteJa": "나（私）＋가 は 내가 になる"
+                  },
+                  {
+                    "text": "시장에서",
+                    "vocab": "vocab_169",
+                    "noteJa": "시장＋에서（〜で）"
+                  },
+                  {
+                    "text": "샀어",
+                    "vocab": "vocab_263",
+                    "noteJa": "사다（買う）の過去の形のタメ口"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "와, 맛있었다!",
+            "pronunciation": "ワ マシッソッタ",
+            "japanese": "（「おいしかった」になる。まだ食べていない）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 아직 안 먹었잖아! 맛있겠지?",
+                "pronunciation": "ハハ アジク アン モゴッチャナ マシッケッチ",
+                "japanese": "はは、まだ食べてないでしょ！おいしそうでしょ？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "아직",
+                    "vocab": "vocab_325"
+                  },
+                  {
+                    "text": "안",
+                    "pronunciation": "アン",
+                    "japanese": "〜ない",
+                    "noteJa": "打ち消しの 안（grammar_019）"
+                  },
+                  {
+                    "text": "먹었잖아",
+                    "vocab": "vocab_165",
+                    "noteJa": "먹다 の過去の形＋잖아（〜じゃない）。［머걷짜나］"
+                  },
+                  {
+                    "text": "맛있겠지",
+                    "vocab": "vocab_063",
+                    "noteJa": "맛있다＋겠（〜でしょう。grammar_044）＋지（〜でしょ）。「おいしそうでしょ？」。［마싣껟찌］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "와, 맛있지 않아!",
+            "pronunciation": "ワ マシッチ アナ",
+            "japanese": "（「おいしくない」になる。失礼）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "뭐?! 아직 안 먹었잖아! 하하.",
+                "pronunciation": "ムォ アジク アン モゴッチャナ ハハ",
+                "japanese": "えっ？！まだ食べてないでしょ！ははは。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "뭐",
+                    "vocab": "vocab_041",
+                    "noteJa": "ここでは「えっ？」とおどろく言い方"
+                  },
+                  {
+                    "text": "아직",
+                    "vocab": "vocab_325"
+                  },
+                  {
+                    "text": "안",
+                    "pronunciation": "アン",
+                    "japanese": "〜ない",
+                    "noteJa": "打ち消しの 안（grammar_019）"
+                  },
+                  {
+                    "text": "먹었잖아",
+                    "vocab": "vocab_165",
+                    "noteJa": "먹다 の過去の形＋잖아（〜じゃない）。［머걷짜나］"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "わあ、おいしそう！",
+          "answers": [
+            "와, 맛있겠다!",
+            "맛있겠다!",
+            "와, 맛있겠어!",
+            "맛있겠어!",
+            "와! 맛있겠다!",
+            "와, 진짜 맛있겠다!"
+          ]
+        }
+      },
+      {
+        "task": "「うん、ちょっとどきどきする」と言おう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "찹쌀떡하고 엿은 잘 붙지? 그래서 시험 전에 먹어. 시험에 꼭 붙어!",
+            "pronunciation": "チャプサルットカゴ ヨスン ジャル ブッチ クレソ シホム ジョネ モゴ シホメ ッコク プト",
+            "japanese": "おもちとヨッは、よくくっつくでしょ？だから、試験の前に食べるの。試験に、絶対受かってね！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "찹쌀떡하고",
+                "vocab": "vocab_511",
+                "noteJa": "찹쌀떡＋하고（〜と）。［찹쌀떠카고］"
+              },
+              {
+                "text": "엿은",
+                "vocab": "vocab_512",
+                "noteJa": "엿＋은。［여슨］"
+              },
+              {
+                "text": "잘",
+                "pronunciation": "チャル",
+                "japanese": "よく"
+              },
+              {
+                "text": "붙지",
+                "vocab": "vocab_513",
+                "noteJa": "붙다（くっつく）＋지（〜でしょ）。［붇찌］"
+              },
+              {
+                "text": "그래서",
+                "pronunciation": "クレソ",
+                "japanese": "だから"
+              },
+              {
+                "text": "시험 전에",
+                "vocab": "vocab_453",
+                "noteJa": "시험＋전에（〜の前に。grammar_041）"
+              },
+              {
+                "text": "먹어",
+                "vocab": "vocab_165",
+                "noteJa": "먹어요 のタメ口"
+              },
+              {
+                "text": "시험에",
+                "vocab": "vocab_453",
+                "noteJa": "시험＋에（〜に）"
+              },
+              {
+                "text": "꼭",
+                "pronunciation": "ッコク",
+                "japanese": "必ず・絶対"
+              },
+              {
+                "text": "붙어",
+                "vocab": "vocab_513",
+                "noteJa": "붙어요 のタメ口。ここでは「受かってね」"
+              }
+            ]
+          },
+          {
+            "speaker": "friend",
+            "korean": "그런데 내일 시험, 떨리지 않아?",
+            "pronunciation": "クロンデ ネイル シホム ットルリジ アナ",
+            "japanese": "ところで、明日の試験、どきどきしない？",
+            "expression": "normal",
+            "glosses": [
+              {
+                "text": "그런데",
+                "pronunciation": "クロンデ",
+                "japanese": "ところで"
+              },
+              {
+                "text": "내일",
+                "vocab": "vocab_194"
+              },
+              {
+                "text": "시험",
+                "vocab": "vocab_453"
+              },
+              {
+                "text": "떨리지 않아",
+                "vocab": "vocab_501",
+                "noteJa": "떨리다＋지 않아（〜しない。grammar_043）。않아요 のタメ口"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "응, 조금 떨려.",
+            "pronunciation": "ウン チョグム ットルリョ",
+            "japanese": "うん、ちょっとどきどきする。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "그렇지? 괜찮아, 열심히 공부했잖아!",
+                "pronunciation": "クロチ ケンチャナ ヨルッシミ ゴンブヘッチャナ",
+                "japanese": "だよね？大丈夫、一生懸命勉強したじゃない！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그렇지",
+                    "pronunciation": "クロチ",
+                    "japanese": "だよね",
+                    "noteJa": "［그러치］"
+                  },
+                  {
+                    "text": "괜찮아",
+                    "vocab": "vocab_026",
+                    "noteJa": "괜찮아요 のタメ口"
+                  },
+                  {
+                    "text": "열심히",
+                    "vocab": "vocab_460"
+                  },
+                  {
+                    "text": "공부했잖아",
+                    "vocab": "vocab_407",
+                    "noteJa": "공부하다 の過去の形＋잖아（〜じゃない）。［공부핻짜나］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응, 조금 떨어져.",
+            "pronunciation": "ウン チョグム ットロジョ",
+            "japanese": "（「ちょっと落ちる」になる）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "떨어져?! 시험 전에 그런 말은 안 돼! 떨려, 맞지?",
+                "pronunciation": "ットロジョ シホム ジョネ グロン マルン アン ドェ ットルリョ マッチ",
+                "japanese": "「落ちる」？！試験の前に、そんな言葉はだめ！「どきどきする」でしょ？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "떨어져",
+                    "vocab": "vocab_514",
+                    "noteJa": "떨어지다（落ちる）のタメ口。試験の前の人には言わない言葉（コラム）"
+                  },
+                  {
+                    "text": "시험 전에",
+                    "vocab": "vocab_453",
+                    "noteJa": "시험＋전에（〜の前に。grammar_041）"
+                  },
+                  {
+                    "text": "그런",
+                    "pronunciation": "クロン",
+                    "japanese": "そんな"
+                  },
+                  {
+                    "text": "말은",
+                    "pronunciation": "マルン",
+                    "japanese": "言葉は",
+                    "noteJa": "말（言葉）＋은"
+                  },
+                  {
+                    "text": "안 돼",
+                    "pronunciation": "アン ドェ",
+                    "japanese": "だめ",
+                    "noteJa": "안 돼요（だめです）のタメ口"
+                  },
+                  {
+                    "text": "떨려",
+                    "vocab": "vocab_501",
+                    "noteJa": "떨려요 のタメ口"
+                  },
+                  {
+                    "text": "맞지",
+                    "vocab": "vocab_420",
+                    "noteJa": "맞다＋지（〜でしょ）。［맏찌］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응, 조금 떨리지 않아.",
+            "pronunciation": "ウン チョグム ットルリジ アナ",
+            "japanese": "（「ちょっと、どきどきしない」になる。「うん」と合わない）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "응? 떨려, 안 떨려? 하하.",
+                "pronunciation": "ウン ットルリョ アン ットルリョ ハハ",
+                "japanese": "うん？どきどきするの、しないの？ははは。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "응",
+                    "vocab": "vocab_130"
+                  },
+                  {
+                    "text": "떨려",
+                    "vocab": "vocab_501",
+                    "noteJa": "떨려요 のタメ口"
+                  },
+                  {
+                    "text": "안 떨려",
+                    "vocab": "vocab_501",
+                    "noteJa": "안（〜しない。grammar_019）＋떨려"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "うん、ちょっとどきどきする",
+          "answers": [
+            "응, 조금 떨려.",
+            "조금 떨려.",
+            "응, 좀 떨려.",
+            "응. 조금 떨려.",
+            "응, 조금 떨려!",
+            "응, 진짜 조금 떨려."
+          ]
+        }
+      },
+      {
+        "task": "「試験の後に、カフェで一緒にコーヒーを飲みたい！」と言おう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "내일 시험 끝난 후에 뭐 할 거야?",
+            "pronunciation": "ネイル シホム ックンナン フエ ムォ ハル ッコヤ",
+            "japanese": "明日、試験が終わった後に、何するの？",
+            "expression": "normal",
+            "glosses": [
+              {
+                "text": "내일",
+                "vocab": "vocab_194"
+              },
+              {
+                "text": "시험",
+                "vocab": "vocab_453"
+              },
+              {
+                "text": "끝난 후에",
+                "vocab": "vocab_411",
+                "noteJa": "끝나다（終わる）＋ㄴ 후에（〜した後に。grammar_042）"
+              },
+              {
+                "text": "뭐",
+                "vocab": "vocab_041"
+              },
+              {
+                "text": "할 거야",
+                "pronunciation": "ハル ッコヤ",
+                "japanese": "するの",
+                "noteJa": "하다＋ㄹ 거야（〜するつもり。grammar_028 のタメ口）。［할 꺼야］"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "시험 후에 카페에서 같이 커피 마시고 싶어!",
+            "pronunciation": "シホム フエ カペエソ ガチ コピ マシゴ シポ",
+            "japanese": "試験の後に、カフェで一緒にコーヒーを飲みたい！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "좋아! 그럼 지훈 씨가 일하는 카페에서 만나자. 내가 지훈 씨한테도 말할게!",
+                "pronunciation": "チョア クロム ジフン ッシガ イラヌン カペエソ マンナジャ ネガ ジフン ッシハンテド マラルッケ",
+                "japanese": "いいね！じゃあ、ジフンさんが働いているカフェで会おう。私が、ジフンさんにも言っておくね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋아",
+                    "vocab": "vocab_113",
+                    "noteJa": "좋아요 のタメ口"
+                  },
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "지훈 씨가",
+                    "pronunciation": "チフン ッシガ",
+                    "japanese": "ジフンさんが",
+                    "noteJa": "지훈（カフェのジフン）＋씨（〜さん）＋가"
+                  },
+                  {
+                    "text": "일하는",
+                    "pronunciation": "イラヌン",
+                    "japanese": "働いている",
+                    "noteJa": "일하다（働く）＋는（〜する〇〇。grammar_035）。［이라는］"
+                  },
+                  {
+                    "text": "카페에서",
+                    "vocab": "vocab_023",
+                    "noteJa": "카페＋에서（〜で）"
+                  },
+                  {
+                    "text": "만나자",
+                    "vocab": "vocab_195",
+                    "noteJa": "만나다＋자（〜しよう）"
+                  },
+                  {
+                    "text": "내가",
+                    "vocab": "vocab_129",
+                    "noteJa": "나（私）＋가 は 내가 になる"
+                  },
+                  {
+                    "text": "지훈 씨한테도",
+                    "pronunciation": "チフン ッシハンテド",
+                    "japanese": "ジフンさんにも",
+                    "noteJa": "지훈 씨＋한테（〜に）＋도（〜も）"
+                  },
+                  {
+                    "text": "말할게",
+                    "vocab": "vocab_220",
+                    "noteJa": "말하다（言う）＋ㄹ게（〜するね。grammar_025 のタメ口）。［마랄께］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "시험 후에 카페에서 같이 커피 마시고 싶지 않아.",
+            "pronunciation": "シホム フエ カペエソ ガチ コピ マシゴ シプチ アナ",
+            "japanese": "（「飲みたくない」になる）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "마시고 싶지 않아? 하하, 사실은 마시고 싶지? 그럼 카페에서 만나자!",
+                "pronunciation": "マシゴ シプチ アナ ハハ サシルン マシゴ シプチ クロム カペエソ マンナジャ",
+                "japanese": "「飲みたくない」？はは、本当は飲みたいんでしょ？じゃあ、カフェで会おう！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "마시고 싶지 않아",
+                    "vocab": "vocab_166",
+                    "noteJa": "마시다＋고 싶다（〜したい）＋지 않아（〜しない。grammar_043 のタメ口）。「飲みたくない」"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "사실은",
+                    "pronunciation": "サシルン",
+                    "japanese": "本当は",
+                    "noteJa": "사실（事実）＋은"
+                  },
+                  {
+                    "text": "마시고 싶지",
+                    "vocab": "vocab_166",
+                    "noteJa": "마시다＋고 싶다（〜したい。grammar_014）＋지（〜でしょ）。［마시고 십찌］"
+                  },
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "카페에서",
+                    "vocab": "vocab_023",
+                    "noteJa": "카페＋에서（〜で）"
+                  },
+                  {
+                    "text": "만나자",
+                    "vocab": "vocab_195",
+                    "noteJa": "만나다＋자（〜しよう）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "시험 전에 카페에서 같이 커피 마시고 싶어!",
+            "pronunciation": "シホム ジョネ カペエソ ガチ コピ マシゴ シポ",
+            "japanese": "（「試験の前に」になる。試験は朝から）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "시험 전에? 시험은 아침부터야! 끝난 후에 만나자.",
+                "pronunciation": "シホム ジョネ シホムン アチムブトヤ ックンナン フエ マンナジャ",
+                "japanese": "試験の前に？試験は朝からだよ！終わった後に会おう。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "시험 전에",
+                    "vocab": "vocab_453",
+                    "noteJa": "시험＋전에（〜の前に。grammar_041）"
+                  },
+                  {
+                    "text": "시험은",
+                    "vocab": "vocab_453",
+                    "noteJa": "시험＋은"
+                  },
+                  {
+                    "text": "아침부터야",
+                    "vocab": "vocab_330",
+                    "noteJa": "아침＋부터（〜から）＋야（〜だよ）"
+                  },
+                  {
+                    "text": "끝난 후에",
+                    "vocab": "vocab_411",
+                    "noteJa": "끝나다＋ㄴ 후에（〜した後に。grammar_042）"
+                  },
+                  {
+                    "text": "만나자",
+                    "vocab": "vocab_195",
+                    "noteJa": "만나다＋자（〜しよう）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "試験の後に、カフェで一緒にコーヒーを飲みたい！",
+          "answers": [
+            "시험 후에 카페에서 같이 커피 마시고 싶어!",
+            "시험 후에 카페에서 같이 커피 마시고 싶어.",
+            "시험 끝난 후에 카페에서 같이 커피 마시고 싶어!",
+            "시험 후에 같이 카페에서 커피 마시고 싶어!",
+            "시험 후에 카페에서 커피 같이 마시고 싶어!",
+            "시험 끝나고 카페에서 같이 커피 마시고 싶어!"
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "엿은 창문 앞에 놓아 둬. 보면 힘이 날 거야!",
+            "pronunciation": "ヨスン チャンムン アペ ノア ドゥォ ポミョン ヒミ ナル ッコヤ",
+            "japanese": "ヨッは、窓の前に置いておいてね。見たら、元気が出るよ！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "엿은",
+                "vocab": "vocab_512",
+                "noteJa": "엿＋은。［여슨］"
+              },
+              {
+                "text": "창문",
+                "vocab": "vocab_434"
+              },
+              {
+                "text": "앞에",
+                "vocab": "vocab_139",
+                "noteJa": "앞（前）＋에"
+              },
+              {
+                "text": "놓아 둬",
+                "pronunciation": "ノア ドゥォ",
+                "japanese": "置いておいて",
+                "noteJa": "놓다（置く）＋아 두다（〜しておく）のタメ口。［노아 둬］"
+              },
+              {
+                "text": "보면",
+                "vocab": "vocab_196",
+                "noteJa": "보다＋면（〜たら。grammar_036）"
+              },
+              {
+                "text": "힘이",
+                "pronunciation": "ヒミ",
+                "japanese": "力が・元気が",
+                "noteJa": "힘（力）＋이"
+              },
+              {
+                "text": "날 거야",
+                "pronunciation": "ナル ッコヤ",
+                "japanese": "出るよ",
+                "noteJa": "나다（出る）＋ㄹ 거야（〜でしょう。grammar_028 のタメ口）。힘이 나다＝元気が出る"
+              }
+            ]
+          },
+          {
+            "speaker": "friend",
+            "korean": "내가 응원할게! 화이팅!",
+            "pronunciation": "ネガ ウンウォナルッケ ファイティン",
+            "japanese": "応援してるね！ファイト！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "내가",
+                "vocab": "vocab_129",
+                "noteJa": "나（私）＋가 は 내가 になる"
+              },
+              {
+                "text": "응원할게",
+                "vocab": "vocab_515",
+                "noteJa": "응원하다＋ㄹ게（〜するね。grammar_025 のタメ口）。［응워날께］"
+              },
+              {
+                "text": "화이팅",
+                "pronunciation": "ファイティン",
+                "japanese": "ファイト・がんばれ",
+                "noteJa": "英語の fighting から。応援するときの言葉"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第22章（event_107）。試験の前の夜、家の玄関（背景 entrance → home）。ハナが合格祈願の찹쌀떡と엿を持ってくる。タメ口。찹쌀떡하고 엿, 선물이야 → 맛있겠다!（-겠-。grammar_044。見て「おいしそう」。맛있었다〔過去〕・맛있지 않아〔失礼〕と区別）→ 잘 붙지? 시험에 꼭 붙어!（붙다＝くっつく・受かる）→ 떨리지 않아?（-지 않아。grammar_043）→ 응, 조금 떨려（떨어져〔落ちる〕は試験の前に言ってはいけない言葉、とハナが止める。떨리지 않아 は「うん」と合わない）→ 끝난 후에 뭐 할 거야? → 시험 후에 카페에서 같이 커피 마시고 싶어（名詞＋후에。event_109 へのつなぎ）→ 엿은 창문 앞에 놓아 둬（もらう家具 furniture_062 は窓のそば）→ 응원할게! 화이팅!。맛있겠다 は、第21章の 가볍다! と同じ、思わず言う形（-다）／確認：ChatGPT（2027-01-01）／取り込みで直した（2027-01-01。人間が承認）：間違いの返事「뭐?! 아직 안 먹었잖아! 하하.」と「떨어져?! 시험 전에 그런 말은 안 돼! 떨려, 맞지?」のハナの表情を troubled から smile に（CONTENT_FORMAT 10-4。第21章の home_019 と同じ）"
+  },
+  {
+    "id": "station_007",
+    "chapter": 22,
+    "location": "station",
+    "character": "exam_staff",
+    "turns": [
+      {
+        "task": "「はい。この教室で合っていますか」と聞こう",
+        "lines": [
+          {
+            "speaker": "exam_staff",
+            "korean": "안녕하세요. 수험표하고 신분증 좀 보여 주세요.",
+            "pronunciation": "アンニョンハセヨ スホムピョハゴ シンブンッチュン ジョム ボヨ ジュセヨ",
+            "japanese": "おはようございます。受験票と身分証を、見せてください。",
+            "expression": "normal",
+            "glosses": [
+              {
+                "text": "안녕하세요",
+                "vocab": "vocab_001"
+              },
+              {
+                "text": "수험표하고",
+                "vocab": "vocab_506",
+                "noteJa": "수험표＋하고（〜と）"
+              },
+              {
+                "text": "신분증",
+                "vocab": "vocab_322"
+              },
+              {
+                "text": "좀",
+                "pronunciation": "チョム",
+                "japanese": "ちょっと",
+                "noteJa": "たのむとき、言い方をやわらかくする言葉"
+              },
+              {
+                "text": "보여 주세요",
+                "pronunciation": "ポヨ ジュセヨ",
+                "japanese": "見せてください",
+                "noteJa": "보이다（見せる）＋어 주세요（grammar_020）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "네. 이 교실이 맞아요?",
+            "pronunciation": "ネ イ ギョシリ マジャヨ",
+            "japanese": "はい。この教室で合っていますか？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "exam_staff",
+                "korean": "네, 맞아요. 확인하겠습니다. 15번 자리에 앉으세요.",
+                "pronunciation": "ネ マジャヨ ファギナゲッスムニダ シボボン ジャリエ アンジュセヨ",
+                "japanese": "はい、合っていますよ。確認いたします。15番の席に座ってください。",
+                "expression": "normal",
+                "glosses": [
+                  {
+                    "text": "네",
+                    "vocab": "vocab_005"
+                  },
+                  {
+                    "text": "맞아요",
+                    "vocab": "vocab_420"
+                  },
+                  {
+                    "text": "확인하겠습니다",
+                    "pronunciation": "ファギナゲッスムニダ",
+                    "japanese": "確認いたします",
+                    "noteJa": "확인하다（確認する）＋겠습니다（改まって「〜します」。grammar_044）。［화기나겓씀니다］"
+                  },
+                  {
+                    "text": "15번",
+                    "vocab": "vocab_161",
+                    "noteJa": "십오 번 と読む。受験番号"
+                  },
+                  {
+                    "text": "자리에",
+                    "vocab": "vocab_292",
+                    "noteJa": "자리＋에"
+                  },
+                  {
+                    "text": "앉으세요",
+                    "vocab": "vocab_418",
+                    "noteJa": "앉다＋으세요（grammar_032）。［안즈세요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네. 이 교실이 있어요?",
+            "pronunciation": "ネ イ ギョシリ イッソヨ",
+            "japanese": "（「この教室はありますか」になる）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "exam_staff",
+                "korean": "네? 여기가 교실이에요. 15번 자리에 앉으세요.",
+                "pronunciation": "ネ ヨギガ ギョシリエヨ シボボン ジャリエ アンジュセヨ",
+                "japanese": "え？ここが教室ですよ。15番の席に座ってください。",
+                "expression": "normal",
+                "glosses": [
+                  {
+                    "text": "네",
+                    "vocab": "vocab_005",
+                    "noteJa": "ここでは「え？」と聞き返す言い方"
+                  },
+                  {
+                    "text": "여기가",
+                    "vocab": "vocab_044",
+                    "noteJa": "여기＋가"
+                  },
+                  {
+                    "text": "교실이에요",
+                    "vocab": "vocab_507",
+                    "noteJa": "교실＋이에요"
+                  },
+                  {
+                    "text": "15번",
+                    "vocab": "vocab_161",
+                    "noteJa": "십오 번 と読む。受験番号"
+                  },
+                  {
+                    "text": "자리에",
+                    "vocab": "vocab_292",
+                    "noteJa": "자리＋에"
+                  },
+                  {
+                    "text": "앉으세요",
+                    "vocab": "vocab_418",
+                    "noteJa": "앉다＋으세요（grammar_032）。［안즈세요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네. 이 교실이 맞았어요?",
+            "pronunciation": "ネ イ ギョシリ マジャッソヨ",
+            "japanese": "（過去の形になっている）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "exam_staff",
+                "korean": "하하, 네, 여기가 맞아요. 15번 자리에 앉으세요.",
+                "pronunciation": "ハハ ネ ヨギガ マジャヨ シボボン ジャリエ アンジュセヨ",
+                "japanese": "ははは、はい、ここで合っていますよ。15番の席に座ってください。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "네",
+                    "vocab": "vocab_005"
+                  },
+                  {
+                    "text": "여기가",
+                    "vocab": "vocab_044",
+                    "noteJa": "여기＋가"
+                  },
+                  {
+                    "text": "맞아요",
+                    "vocab": "vocab_420",
+                    "noteJa": "今のことなので 맞아요（맞았어요 は過去の形）"
+                  },
+                  {
+                    "text": "15번",
+                    "vocab": "vocab_161",
+                    "noteJa": "십오 번 と読む。受験番号"
+                  },
+                  {
+                    "text": "자리에",
+                    "vocab": "vocab_292",
+                    "noteJa": "자리＋에"
+                  },
+                  {
+                    "text": "앉으세요",
+                    "vocab": "vocab_418",
+                    "noteJa": "앉다＋으세요（grammar_032）。［안즈세요］"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "はい。この教室で合っていますか",
+          "answers": [
+            "네. 이 교실이 맞아요?",
+            "이 교실이 맞아요?",
+            "네, 이 교실이 맞아요?",
+            "네. 여기가 맞아요?",
+            "여기 맞아요?",
+            "네. 이 교실 맞아요?"
+          ]
+        }
+      },
+      {
+        "task": "「はい、かしこまりました」と言おう",
+        "lines": [
+          {
+            "speaker": "exam_staff",
+            "korean": "그리고 휴대폰은 꺼서 저한테 주세요.",
+            "pronunciation": "クリゴ ヒュデポヌン ッコソ ジョハンテ ジュセヨ",
+            "japanese": "それから、携帯電話は電源を切って、私に預けてください。",
+            "expression": "normal",
+            "glosses": [
+              {
+                "text": "그리고",
+                "pronunciation": "クリゴ",
+                "japanese": "それから"
+              },
+              {
+                "text": "휴대폰은",
+                "vocab": "vocab_508",
+                "noteJa": "휴대폰＋은"
+              },
+              {
+                "text": "꺼서",
+                "vocab": "vocab_509",
+                "noteJa": "끄다（消す・切る）＋어서（〜して、それから）。ㅡ が消えて 꺼서"
+              },
+              {
+                "text": "저한테",
+                "vocab": "vocab_031",
+                "noteJa": "저＋한테（〜に）"
+              },
+              {
+                "text": "주세요",
+                "pronunciation": "チュセヨ",
+                "japanese": "ください・渡してください",
+                "noteJa": "주다（あげる・渡す）＋세요"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "네, 알겠습니다.",
+            "pronunciation": "ネ アルゲッスムニダ",
+            "japanese": "はい、かしこまりました。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "exam_staff",
+                "korean": "네. 시험은 10시에 시작합니다.",
+                "pronunciation": "ネ シホムン ヨルッシエ シジャカムニダ",
+                "japanese": "はい。試験は、10時に始まります。",
+                "expression": "normal",
+                "glosses": [
+                  {
+                    "text": "네",
+                    "vocab": "vocab_005"
+                  },
+                  {
+                    "text": "시험은",
+                    "vocab": "vocab_453",
+                    "noteJa": "시험＋은"
+                  },
+                  {
+                    "text": "10시에",
+                    "vocab": "vocab_198",
+                    "noteJa": "열 시 と読む＋에。［열씨에］"
+                  },
+                  {
+                    "text": "시작합니다",
+                    "vocab": "vocab_410",
+                    "noteJa": "시작해요 の、もっと改まった言い方（습니다・ㅂ니다 の形）。［시자캄니다］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네, 모르겠습니다.",
+            "pronunciation": "ネ モルゲッスムニダ",
+            "japanese": "（「分かりません」になる）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "exam_staff",
+                "korean": "그럼 다시 말씀드릴게요. 휴대폰을 끄고 저한테 주세요.",
+                "pronunciation": "クロム ダシ マルッスムドゥリルッケヨ ヒュデポヌル ックゴ ジョハンテ ジュセヨ",
+                "japanese": "では、もう一度申し上げますね。携帯電話の電源を切って、私に預けてください。",
+                "expression": "normal",
+                "glosses": [
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "다시",
+                    "vocab": "vocab_217"
+                  },
+                  {
+                    "text": "말씀드릴게요",
+                    "pronunciation": "マルッスムドゥリルッケヨ",
+                    "japanese": "申し上げます",
+                    "noteJa": "말씀드리다（申し上げる。말하다 のへりくだった言い方）＋ㄹ게요（grammar_025）。［말씀드릴께요］"
+                  },
+                  {
+                    "text": "휴대폰을",
+                    "vocab": "vocab_508",
+                    "noteJa": "휴대폰＋을"
+                  },
+                  {
+                    "text": "끄고",
+                    "vocab": "vocab_509",
+                    "noteJa": "끄다＋고（〜して。grammar_027）"
+                  },
+                  {
+                    "text": "저한테",
+                    "vocab": "vocab_031",
+                    "noteJa": "저＋한테（〜に）"
+                  },
+                  {
+                    "text": "주세요",
+                    "pronunciation": "チュセヨ",
+                    "japanese": "ください・渡してください",
+                    "noteJa": "주다（あげる・渡す）＋세요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네, 꺼 주세요.",
+            "pronunciation": "ネ ッコ ジュセヨ",
+            "japanese": "（係の人に「切ってください」とたのんでいる）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "exam_staff",
+                "korean": "제 휴대폰이요? 하하, 제 휴대폰은 벌써 껐어요.",
+                "pronunciation": "チェ ヒュデポニヨ ハハ チェ ヒュデポヌン ボルッソ ッコッソヨ",
+                "japanese": "私の携帯電話ですか？ははは、私のは、もう切りましたよ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "제",
+                    "pronunciation": "チェ",
+                    "japanese": "私の",
+                    "noteJa": "저（私）＋의（〜の）を短くした形"
+                  },
+                  {
+                    "text": "휴대폰이요",
+                    "vocab": "vocab_508",
+                    "noteJa": "휴대폰＋이요。聞き返す言い方"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "휴대폰은",
+                    "vocab": "vocab_508",
+                    "noteJa": "휴대폰＋은"
+                  },
+                  {
+                    "text": "벌써",
+                    "vocab": "vocab_468"
+                  },
+                  {
+                    "text": "껐어요",
+                    "vocab": "vocab_509",
+                    "noteJa": "끄다 の過去の形。ㅡ が消える"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "はい、かしこまりました",
+          "answers": [
+            "네, 알겠습니다.",
+            "알겠습니다.",
+            "네. 알겠습니다.",
+            "네, 알겠어요.",
+            "알겠어요.",
+            "네, 알겠습니다!"
+          ]
+        }
+      },
+      {
+        "task": "「じゃあ、今、トイレに行ってもいいですか」と聞こう",
+        "lines": [
+          {
+            "speaker": "exam_staff",
+            "korean": "시험 중에는 화장실에 갈 수 없어요.",
+            "pronunciation": "シホム ジュンエヌン ファジャンシレ ガル ッス オプソヨ",
+            "japanese": "試験の間は、トイレに行けません。",
+            "expression": "normal",
+            "glosses": [
+              {
+                "text": "시험",
+                "vocab": "vocab_453"
+              },
+              {
+                "text": "중에는",
+                "pronunciation": "チュンエヌン",
+                "japanese": "〜の間は",
+                "noteJa": "중（〜の間・〜中）＋에는"
+              },
+              {
+                "text": "화장실에",
+                "vocab": "vocab_518",
+                "noteJa": "화장실＋에"
+              },
+              {
+                "text": "갈 수 없어요",
+                "pronunciation": "カル ッス オプソヨ",
+                "japanese": "行けません",
+                "noteJa": "가다＋ㄹ 수 없어요（〜できません。grammar_030）。［갈 쑤 업써요］"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "그럼 지금 화장실에 가도 돼요?",
+            "pronunciation": "クロム ジグム ファジャンシレ ガド ドェヨ",
+            "japanese": "じゃあ、今、トイレに行ってもいいですか？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "exam_staff",
+                "korean": "네, 다녀오세요. 9시 20분까지 교실에 들어오세요.",
+                "pronunciation": "ネ タニョオセヨ アホプシ イシップンッカジ ギョシレ ドゥロオセヨ",
+                "japanese": "はい、行ってきてください。9時20分までに、教室に入ってくださいね。",
+                "expression": "normal",
+                "glosses": [
+                  {
+                    "text": "네",
+                    "vocab": "vocab_005"
+                  },
+                  {
+                    "text": "다녀오세요",
+                    "pronunciation": "タニョオセヨ",
+                    "japanese": "行ってきてください",
+                    "noteJa": "다녀오다（行ってくる）＋세요"
+                  },
+                  {
+                    "text": "9시",
+                    "vocab": "vocab_198",
+                    "noteJa": "아홉 시 と読む"
+                  },
+                  {
+                    "text": "20분까지",
+                    "vocab": "vocab_199",
+                    "noteJa": "이십 분＋까지（〜まで）。［이십뿐까지］"
+                  },
+                  {
+                    "text": "교실에",
+                    "vocab": "vocab_507",
+                    "noteJa": "교실＋에"
+                  },
+                  {
+                    "text": "들어오세요",
+                    "vocab": "vocab_440"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "그럼 지금 화장실에 가지 않아요?",
+            "pronunciation": "クロム ジグム ファジャンシレ ガジ アナヨ",
+            "japanese": "（「行きませんか」と、係の人を誘っている）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "exam_staff",
+                "korean": "저요? 하하, 저는 괜찮아요. 지금 다녀오세요.",
+                "pronunciation": "チョヨ ハハ チョヌン ゲンチャナヨ チグム ダニョオセヨ",
+                "japanese": "私ですか？ははは、私は大丈夫です。今、行ってきてください。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "저요",
+                    "vocab": "vocab_031",
+                    "noteJa": "저＋요。聞き返す言い方"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "저는",
+                    "vocab": "vocab_031",
+                    "noteJa": "저＋는"
+                  },
+                  {
+                    "text": "괜찮아요",
+                    "vocab": "vocab_026"
+                  },
+                  {
+                    "text": "지금",
+                    "vocab": "vocab_086"
+                  },
+                  {
+                    "text": "다녀오세요",
+                    "pronunciation": "タニョオセヨ",
+                    "japanese": "行ってきてください",
+                    "noteJa": "다녀오다（行ってくる）＋세요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "그럼 지금 화장실에 가도 해요?",
+            "pronunciation": "クロム ジグム ファジャンシレ ガド ヘヨ",
+            "japanese": "（「〜してもいいですか」は 돼요 で聞く）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "exam_staff",
+                "korean": "아, 가도 돼요? 네, 지금 다녀오세요.",
+                "pronunciation": "ア カド ドェヨ ネ チグム ダニョオセヨ",
+                "japanese": "ああ、「行ってもいいですか」ですね？はい、今、行ってきてください。",
+                "expression": "normal",
+                "glosses": [
+                  {
+                    "text": "아",
+                    "pronunciation": "ア",
+                    "japanese": "ああ"
+                  },
+                  {
+                    "text": "가도 돼요",
+                    "pronunciation": "カド ドェヨ",
+                    "japanese": "行ってもいいですか",
+                    "noteJa": "가다＋아도 돼요（〜してもいいです。grammar_023）。「〜してもいいですか」は 돼요 で聞く"
+                  },
+                  {
+                    "text": "네",
+                    "vocab": "vocab_005"
+                  },
+                  {
+                    "text": "지금",
+                    "vocab": "vocab_086"
+                  },
+                  {
+                    "text": "다녀오세요",
+                    "pronunciation": "タニョオセヨ",
+                    "japanese": "行ってきてください",
+                    "noteJa": "다녀오다（行ってくる）＋세요"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "じゃあ、今、トイレに行ってもいいですか",
+          "answers": [
+            "그럼 지금 화장실에 가도 돼요?",
+            "지금 화장실에 가도 돼요?",
+            "그럼 화장실에 가도 돼요?",
+            "화장실에 가도 돼요?",
+            "그럼 지금 화장실 가도 돼요?",
+            "지금 화장실 가도 돼요?"
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "speaker": "exam_staff",
+            "korean": "화장실은 복도 끝에 있어요. 조용히 다녀오세요.",
+            "pronunciation": "ファジャンシルン ボクト ックテ イッソヨ チョヨンヒ ダニョオセヨ",
+            "japanese": "トイレは、廊下の突き当たりにあります。静かに行ってきてくださいね。",
+            "expression": "normal",
+            "glosses": [
+              {
+                "text": "화장실은",
+                "vocab": "vocab_518",
+                "noteJa": "화장실＋은"
+              },
+              {
+                "text": "복도",
+                "pronunciation": "ポクト",
+                "japanese": "廊下",
+                "noteJa": "［복또］"
+              },
+              {
+                "text": "끝에",
+                "pronunciation": "ックテ",
+                "japanese": "突き当たりに・端に",
+                "noteJa": "끝（端・終わり）＋에。［끄테］"
+              },
+              {
+                "text": "있어요",
+                "vocab": "vocab_087"
+              },
+              {
+                "text": "조용히",
+                "vocab": "vocab_519"
+              },
+              {
+                "text": "다녀오세요",
+                "pronunciation": "タニョオセヨ",
+                "japanese": "行ってきてください",
+                "noteJa": "다녀오다（行ってくる）＋세요"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第22章（event_108）。日曜日の朝、試験会場の学校（駅から地下鉄で行く。場面の背景 exam_room）。教室の前で、試験の係の人（exam_staff。名札だけ）に受験票と身分証を見せる。係の人は 해요体に、改まった -겠습니다・-ㅂ니다 がまざる（확인하겠습니다・시작합니다）。이 교실이 맞아요?（있어요〔ありますか〕・맞았어요〔過去〕と区別）→ 휴대폰은 꺼서 저한테 주세요（TOPIK では、携帯電話などは電源を切って係の人〔監督官〕に預ける。ChatGPT の確認で「かばんに入れる」から直した）→ 네, 알겠습니다（-겠-。grammar_044 ①。모르겠습니다〔分かりません〕・꺼 주세요〔係の人にたのむ〕と区別）→ 시험 중에는 화장실에 갈 수 없어요 → 지금 화장실에 가도 돼요?（grammar_023。가지 않아요〔誘う〕・가도 해요〔形〕と区別）→ 9시 20분까지 교실에 들어오세요 → 복도 끝。15번 は受験番号（십오 번）。시작합니다 の -ㅂ니다 は文法カードにせず、注釈で「もっと改まった言い方」とだけ書いた。会話の場所（location）は、イベントと同じ station にした（第21章の布団屋の会話が market なのと同じ）／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "cafe_023",
+    "chapter": 22,
+    "location": "cafe",
+    "character": "cafe_staff",
+    "turns": [
+      {
+        "task": "「思ったより、難しくなかったです」と言おう",
+        "lines": [
+          {
+            "speaker": "cafe_staff",
+            "korean": "어서 오세요! 시험 끝났어요? 어땠어요?",
+            "pronunciation": "オソ オセヨ シホム ックンナッソヨ オッテッソヨ",
+            "japanese": "いらっしゃいませ！試験、終わりましたか？どうでしたか？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "어서 오세요",
+                "vocab": "vocab_010"
+              },
+              {
+                "text": "시험",
+                "vocab": "vocab_453"
+              },
+              {
+                "text": "끝났어요",
+                "vocab": "vocab_411",
+                "noteJa": "끝나다 の過去の形"
+              },
+              {
+                "text": "어땠어요",
+                "vocab": "vocab_204",
+                "noteJa": "어때요 の過去の形「どうでしたか」。［어땓써요］"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "생각보다 어렵지 않았어요.",
+            "pronunciation": "センガクポダ オリョプチ アナッソヨ",
+            "japanese": "思ったより、難しくなかったです。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "와, 대단해요! 열심히 공부했죠.",
+                "pronunciation": "ワ テダネヨ ヨルッシミ ゴンブヘッチョ",
+                "japanese": "わあ、すごいです！一生懸命、勉強しましたもんね。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "와",
+                    "pronunciation": "ワ",
+                    "japanese": "わあ"
+                  },
+                  {
+                    "text": "대단해요",
+                    "vocab": "vocab_477"
+                  },
+                  {
+                    "text": "열심히",
+                    "vocab": "vocab_460"
+                  },
+                  {
+                    "text": "공부했죠",
+                    "vocab": "vocab_407",
+                    "noteJa": "공부하다 の過去の形＋죠（〜でしょう）。［공부핻쪼］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "생각보다 안 어렵지 않았어요.",
+            "pronunciation": "センガクポダ アン オリョプチ アナッソヨ",
+            "japanese": "（打ち消しが2つで、「難しかった」になる）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "네? 어려웠어요, 안 어려웠어요? 하하.",
+                "pronunciation": "ネ オリョウォッソヨ アン オリョウォッソヨ ハハ",
+                "japanese": "え？難しかったんですか、難しくなかったんですか？ははは。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "네",
+                    "vocab": "vocab_005",
+                    "noteJa": "ここでは「え？」と聞き返す言い方"
+                  },
+                  {
+                    "text": "어려웠어요",
+                    "vocab": "vocab_457",
+                    "noteJa": "어렵다 の過去の形"
+                  },
+                  {
+                    "text": "안 어려웠어요",
+                    "vocab": "vocab_457",
+                    "noteJa": "안（〜ない。grammar_019）＋어려웠어요"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "생각보다 어렵지 않겠어요.",
+            "pronunciation": "センガクポダ オリョプチ アンケッソヨ",
+            "japanese": "（「難しくないでしょうね」になる。試験はもう終わった）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "네? 어렵지 않겠어요? 시험은 벌써 끝났죠? 하하.",
+                "pronunciation": "ネ オリョプチ アンケッソヨ シホムン ボルッソ ックンナッチョ ハハ",
+                "japanese": "え？「難しくないでしょうね」？試験は、もう終わったんでしょう？ははは。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "네",
+                    "vocab": "vocab_005",
+                    "noteJa": "ここでは「え？」と聞き返す言い方"
+                  },
+                  {
+                    "text": "어렵지 않겠어요",
+                    "vocab": "vocab_457",
+                    "noteJa": "어렵다＋지 않다＋겠어요（〜でしょうね。grammar_044）。これからのことや、様子を思うときの形"
+                  },
+                  {
+                    "text": "시험은",
+                    "vocab": "vocab_453",
+                    "noteJa": "시험＋은"
+                  },
+                  {
+                    "text": "벌써",
+                    "vocab": "vocab_468"
+                  },
+                  {
+                    "text": "끝났죠",
+                    "vocab": "vocab_411",
+                    "noteJa": "끝나다 の過去の形＋죠（〜でしょう）。［끈낟쪼］"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "思ったより、難しくなかったです",
+          "answers": [
+            "생각보다 어렵지 않았어요.",
+            "생각보다 안 어려웠어요.",
+            "생각보다 어렵지 않았어요!",
+            "시험은 생각보다 어렵지 않았어요.",
+            "생각보다 그렇게 어렵지 않았어요.",
+            "생각보다 별로 어렵지 않았어요."
+          ]
+        }
+      },
+      {
+        "task": "「聞き取りは易しかったけど、読解は易しくなかったです」と言おう",
+        "lines": [
+          {
+            "speaker": "cafe_staff",
+            "korean": "듣기하고 읽기, 다 쉬웠어요?",
+            "pronunciation": "トゥッキハゴ イルッキ タ シュィウォッソヨ",
+            "japanese": "聞き取りと読解、どちらも易しかったですか？",
+            "expression": "normal",
+            "glosses": [
+              {
+                "text": "듣기하고",
+                "vocab": "vocab_504",
+                "noteJa": "듣기＋하고（〜と）。［듣끼하고］"
+              },
+              {
+                "text": "읽기",
+                "vocab": "vocab_505"
+              },
+              {
+                "text": "다",
+                "pronunciation": "タ",
+                "japanese": "全部・どちらも"
+              },
+              {
+                "text": "쉬웠어요",
+                "vocab": "vocab_502",
+                "noteJa": "쉽다 の過去の形。ㅂ が 우 に変わる"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "듣기는 쉬웠지만, 읽기는 쉽지 않았어요.",
+            "pronunciation": "トゥッキヌン シュィウォッチマン イルッキヌン シュィプチ アナッソヨ",
+            "japanese": "聞き取りは易しかったけど、読解は易しくなかったです。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "읽기는 문제가 많죠. 많이 피곤하겠어요.",
+                "pronunciation": "イルッキヌン ムンジェガ マンチョ マニ ピゴナゲッソヨ",
+                "japanese": "読解は、問題が多いですもんね。とても疲れたでしょうね。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "읽기는",
+                    "vocab": "vocab_505",
+                    "noteJa": "읽기＋는"
+                  },
+                  {
+                    "text": "문제가",
+                    "vocab": "vocab_503",
+                    "noteJa": "문제＋가"
+                  },
+                  {
+                    "text": "많죠",
+                    "vocab": "vocab_289",
+                    "noteJa": "많다＋죠（〜ですよね）。［만쵸］"
+                  },
+                  {
+                    "text": "많이",
+                    "vocab": "vocab_179"
+                  },
+                  {
+                    "text": "피곤하겠어요",
+                    "vocab": "vocab_317",
+                    "noteJa": "피곤하다＋겠어요（〜でしょうね。grammar_044）。［피고나게써요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "듣기는 쉽지 않았지만, 읽기는 쉬웠어요.",
+            "pronunciation": "トゥッキヌン シュィプチ アナッチマン イルッキヌン シュィウォッソヨ",
+            "japanese": "（反対になっている。「聞き取りは易しくなかったけど、読解は易しかった」）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "읽기가 쉬웠어요? 와, 정말 대단해요!",
+                "pronunciation": "イルッキガ シュィウォッソヨ ワ チョンマル デダネヨ",
+                "japanese": "読解が易しかったんですか？わあ、本当にすごいです！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "읽기가",
+                    "vocab": "vocab_505",
+                    "noteJa": "읽기＋가"
+                  },
+                  {
+                    "text": "쉬웠어요",
+                    "vocab": "vocab_502",
+                    "noteJa": "쉽다 の過去の形"
+                  },
+                  {
+                    "text": "와",
+                    "pronunciation": "ワ",
+                    "japanese": "わあ"
+                  },
+                  {
+                    "text": "정말",
+                    "vocab": "vocab_243"
+                  },
+                  {
+                    "text": "대단해요",
+                    "vocab": "vocab_477"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "듣기는 쉬웠지만, 읽기는 쉬지 않았어요.",
+            "pronunciation": "トゥッキヌン シュィウォッチマン イルッキヌン シュィジ アナッソヨ",
+            "japanese": "（쉬지 않았어요 は「休みませんでした」）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "쉬지 않았어요? 하하, 쉽지 않았어요, 맞죠?",
+                "pronunciation": "シュィジ アナッソヨ ハハ シュィプチ アナッソヨ マッチョ",
+                "japanese": "「休みませんでした」？ははは、「易しくなかったです」でしょう？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "쉬지 않았어요",
+                    "vocab": "vocab_329",
+                    "noteJa": "쉬다（休む）＋지 않았어요（〜しませんでした）"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "쉽지 않았어요",
+                    "vocab": "vocab_502",
+                    "noteJa": "쉽다（易しい）＋지 않았어요（〜くなかったです。grammar_043）。［쉽찌 아나써요］"
+                  },
+                  {
+                    "text": "맞죠",
+                    "vocab": "vocab_420",
+                    "noteJa": "맞다＋죠（〜でしょう）。［맏쪼］"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "聞き取りは易しかったけど、読解は易しくなかったです",
+          "answers": [
+            "듣기는 쉬웠지만, 읽기는 쉽지 않았어요.",
+            "듣기는 쉬웠지만 읽기는 쉽지 않았어요.",
+            "듣기는 쉬웠지만, 읽기는 안 쉬웠어요.",
+            "듣기는 쉬웠어요. 그런데 읽기는 쉽지 않았어요.",
+            "듣기는 쉬웠는데 읽기는 쉽지 않았어요.",
+            "듣기는 쉬웠지만, 읽기는 어려웠어요."
+          ]
+        }
+      },
+      {
+        "task": "「わあ、おいしそうです！いただきます！」と言おう",
+        "lines": [
+          {
+            "speaker": "cafe_staff",
+            "korean": "그래서… 이거, 제가 만든 케이크예요. 오늘은 제가 살게요!",
+            "pronunciation": "クレソ イゴ チェガ マンドゥン ケイクエヨ オヌルン ジェガ サルッケヨ",
+            "japanese": "それで…これ、私が作ったケーキです。今日は、私のおごりです！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "그래서",
+                "pronunciation": "クレソ",
+                "japanese": "それで"
+              },
+              {
+                "text": "이거",
+                "vocab": "vocab_019"
+              },
+              {
+                "text": "제가",
+                "vocab": "vocab_031",
+                "noteJa": "저（私）＋가 は 제가 になる"
+              },
+              {
+                "text": "만든",
+                "vocab": "vocab_350",
+                "noteJa": "만들다（作る）＋ㄴ（〜した。grammar_035）。ㄹ が落ちる"
+              },
+              {
+                "text": "케이크예요",
+                "vocab": "vocab_017",
+                "noteJa": "케이크＋예요"
+              },
+              {
+                "text": "오늘은",
+                "vocab": "vocab_045",
+                "noteJa": "오늘＋은"
+              },
+              {
+                "text": "살게요",
+                "vocab": "vocab_263",
+                "noteJa": "사다（買う・おごる）＋ㄹ게요（grammar_025）。「私がおごります」。［살께요］"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "와, 맛있겠어요! 잘 먹겠습니다!",
+            "pronunciation": "ワ マシッケッソヨ チャル モッケッスムニダ",
+            "japanese": "わあ、おいしそうです！いただきます！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "하하, 맛있게 드세요!",
+                "pronunciation": "ハハ マシッケ ドゥセヨ",
+                "japanese": "ははは、召し上がれ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "맛있게",
+                    "vocab": "vocab_063",
+                    "noteJa": "맛있다＋게（〜く）。［마싣께］"
+                  },
+                  {
+                    "text": "드세요",
+                    "vocab": "vocab_233"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "와, 맛있었어요! 잘 먹었습니다!",
+            "pronunciation": "ワ マシッソッソヨ チャル モゴッスムニダ",
+            "japanese": "（「おいしかったです。ごちそうさまでした」になる。まだ食べていない）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "하하, 아직 안 먹었죠! 먹기 전에는 잘 먹겠습니다, 맞죠?",
+                "pronunciation": "ハハ アジク アン モゴッチョ モクキ ジョネヌン ジャル モッケッスムニダ マッチョ",
+                "japanese": "ははは、まだ食べていないでしょう！食べる前は「いただきます」、ですよね？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "아직",
+                    "vocab": "vocab_325"
+                  },
+                  {
+                    "text": "안",
+                    "pronunciation": "アン",
+                    "japanese": "〜ない",
+                    "noteJa": "打ち消しの 안（grammar_019）"
+                  },
+                  {
+                    "text": "먹었죠",
+                    "vocab": "vocab_165",
+                    "noteJa": "먹다 の過去の形＋죠（〜でしょう）。［머걷쪼］"
+                  },
+                  {
+                    "text": "먹기 전에는",
+                    "vocab": "vocab_165",
+                    "noteJa": "먹다＋기 전에（〜する前に。grammar_041）＋는"
+                  },
+                  {
+                    "text": "잘 먹겠습니다",
+                    "vocab": "vocab_394"
+                  },
+                  {
+                    "text": "맞죠",
+                    "vocab": "vocab_420",
+                    "noteJa": "맞다＋죠（〜でしょう）。［맏쪼］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "와, 맛있지 않아요! 잘 먹겠습니다!",
+            "pronunciation": "ワ マシッチ アナヨ チャル モッケッスムニダ",
+            "japanese": "（「おいしくないです」になる。失礼）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "네?! 아직 안 먹었잖아요! 하하, 먹어 보세요.",
+                "pronunciation": "ネ アジク アン モゴッチャナヨ ハハ モゴ ボセヨ",
+                "japanese": "えっ？！まだ食べてないじゃないですか！ははは、食べてみてください。",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "네",
+                    "vocab": "vocab_005",
+                    "noteJa": "ここでは「えっ？」とおどろく言い方"
+                  },
+                  {
+                    "text": "아직",
+                    "vocab": "vocab_325"
+                  },
+                  {
+                    "text": "안",
+                    "pronunciation": "アン",
+                    "japanese": "〜ない",
+                    "noteJa": "打ち消しの 안（grammar_019）"
+                  },
+                  {
+                    "text": "먹었잖아요",
+                    "vocab": "vocab_165",
+                    "noteJa": "먹다 の過去の形＋잖아요（〜じゃないですか）。［머걷짜나요］"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "먹어 보세요",
+                    "vocab": "vocab_165",
+                    "noteJa": "먹다＋어 보세요（〜してみてください。grammar_022）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "わあ、おいしそうです！いただきます！",
+          "answers": [
+            "와, 맛있겠어요! 잘 먹겠습니다!",
+            "맛있겠어요! 잘 먹겠습니다!",
+            "와, 맛있겠어요. 잘 먹겠습니다.",
+            "와! 맛있겠어요! 잘 먹겠습니다!",
+            "정말 맛있겠어요! 잘 먹겠습니다!",
+            "와, 진짜 맛있겠어요! 잘 먹겠습니다!"
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "speaker": "cafe_staff",
+            "korean": "오늘은 푹 쉬세요. 저도 응원할게요!",
+            "pronunciation": "オヌルン プク シュィセヨ チョド ウンウォナルッケヨ",
+            "japanese": "今日は、ゆっくり休んでください。私も、応援していますね！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "오늘은",
+                "vocab": "vocab_045",
+                "noteJa": "오늘＋은"
+              },
+              {
+                "text": "푹",
+                "vocab": "vocab_328"
+              },
+              {
+                "text": "쉬세요",
+                "vocab": "vocab_329",
+                "noteJa": "쉬다＋세요（grammar_032）"
+              },
+              {
+                "text": "저도",
+                "vocab": "vocab_031",
+                "noteJa": "저＋도（〜も）"
+              },
+              {
+                "text": "응원할게요",
+                "vocab": "vocab_515",
+                "noteJa": "응원하다＋ㄹ게요（grammar_025）。［응워날께요］"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第22章（event_109）。試験のあとのお昼、いつものカフェ。ハナと一緒（ハナは会話には出ない）。ジフンは해요体。시험 어땠어요? → 생각보다 어렵지 않았어요（-지 않았어요。grammar_043。안 어렵지 않았어요〔打ち消しが2つ〕・어렵지 않겠어요〔-겠-〕と区別）→ 듣기는 쉬웠지만, 읽기는 쉽지 않았어요（-지만。grammar_027。反対の言い方・쉬지 않았어요〔休む〕と区別）→ ジフンが 많이 피곤하겠어요（-겠-。grammar_044 ②）→ 手作りのケーキ（제가 살게요）→ 와, 맛있겠어요! 잘 먹겠습니다!（맛있었어요・잘 먹었습니다〔食べた後〕・맛있지 않아요〔失礼〕と区別）→ 푹 쉬세요・응원할게요。잘 먹었습니다（ごちそうさまでした）は、まちがいの選択肢の中だけ／確認：ChatGPT（2027-01-01）"
+  }
+]

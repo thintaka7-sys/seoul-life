@@ -181,5 +181,9 @@
   {
     "id": "bedding_vendor",
     "roleJa": "布団屋の店主"
+  },
+  {
+    "id": "exam_staff",
+    "roleJa": "試験の係の人"
   }
 ]
