@@ -7,6 +7,7 @@ import {
   alignedBox,
   closeMask,
   components,
+  coverOutsideDiff,
   cutCover,
   cutRoomItem,
   dilate,
@@ -258,7 +259,7 @@ describe('切り出しの設定（assets.config.json の roomCut）', () => {
     const covers = roomCut['covers'] as Record<string, Record<string, unknown>>
     expect(() => parseAssetConfig({ ...raw, roomCut: { ...roomCut, covers: { ...covers, bedding: { ...covers['bedding'], thumb: [0, 0, 100, 100] } } } })).toThrow(/thumb/)
     expect(() => parseAssetConfig({ ...raw, roomCut: { ...roomCut, covers: { ...covers, rug: covers['bedding'] } } })).toThrow(/家具の場所/)
-    expect(() => parseAssetConfig({ ...raw, roomCut: { ...roomCut, coverParams: { blur: 1 } } })).toThrow(/切り出しの値ではありません/)
+    expect(() => parseAssetConfig({ ...raw, roomCut: { ...roomCut, coverParams: { shift: 2 } } })).toThrow(/切り出しの値ではありません/)
     expect(() => parseAssetConfig({ ...raw, roomCut: { ...roomCut, items: { desk: { coverFix: 'no' } } } })).toThrow(/coverFix/)
     expect(parseAssetConfig({ ...raw, roomCut: { ...roomCut, items: { desk: { coverFix: false } } } }).roomCut.items['desk']).toEqual({ coverFix: false })
     // 消す範囲（区切り0 の承認の A）：範囲の並び。布団・カーテンの限界と重ならない範囲は書きまちがい
@@ -371,15 +372,46 @@ describe('布団・カーテンの重ね絵（cutCover）と、家具のかけ�
     expect([cut.item[o * 4], cut.item[o * 4 + 1], cut.item[o * 4 + 2]]).toEqual(PINK)
   })
 
-  it('色合わせは探す範囲の外で決める：新しい色が元の色に寄せられない', () => {
-    // 探す範囲の外（壁・床）は同じ。範囲の中で合わせると、ピンクが元の灰色に寄る
+  it('差の小さい所（10）も、描き替えた所に入る。色は合わせず、描き替えた絵の色のまま', () => {
     const GRAY: Color = [200, 200, 210]
-    const PINK: Color = [215, 198, 206]
-    const cut = cutCover(withCurtain(GRAY), withCurtain(PINK), { x0: 5, y0: 2, x1: 90, y1: 130 })
+    const NEAR: Color = [210, 205, 214]
+    const cut = cutCover(withCurtain(GRAY), withCurtain(NEAR), { x0: 5, y0: 2, x1: 90, y1: 130 })
     if (cut === null) throw new Error('切り出せませんでした')
     const w = cut.box.x1 - cut.box.x0
     const o = (50 - cut.box.y0) * w + (40 - cut.box.x0)
-    expect([cut.item[o * 4], cut.item[o * 4 + 1], cut.item[o * 4 + 2]]).toEqual(PINK)
+    expect(cut.alpha[o]).toBeCloseTo(1, 2)
+    expect([cut.item[o * 4], cut.item[o * 4 + 1], cut.item[o * 4 + 2]]).toEqual(NEAR)
+  })
+
+  it('新しい柄の一部が元の色と同じでも（しまの布団の灰色のしまと、元の布団の影）、輪郭の中の穴は全部うめる。輪郭の縁につながるしまも透けない', () => {
+    // 新しい絵：4px おきのしま。半分のしまは元のカーテンと同じ色で、上の縁から下の縁まで続く（輪郭の外につながる）
+    const drawn = withCurtain(CURTAIN)
+    for (let y = 10; y < 110; y++) for (let x = 20; x < 60; x++) if (x % 8 < 4) set(drawn, x, y, GREEN)
+    const cut = cutCover(withCurtain(CURTAIN), drawn, { x0: 5, y0: 2, x1: 90, y1: 130 })
+    if (cut === null) throw new Error('切り出せませんでした')
+    const w = cut.box.x1 - cut.box.x0
+    for (const [x, y] of [
+      [45, 50],
+      [45, 12],
+      [45, 107],
+      [29, 60],
+    ] as const) {
+      const o = (y - cut.box.y0) * w + (x - cut.box.x0)
+      expect(cut.alpha[o], `${x},${y}`).toBeGreaterThan(0.95)
+      expect([cut.item[o * 4], cut.item[o * 4 + 1], cut.item[o * 4 + 2]], `${x},${y}`).toEqual(CURTAIN)
+    }
+  })
+
+  it('探す範囲の外が元の部屋と同じか（coverOutsideDiff）：同じなら 0%、外も描き変わっていれば、その割合', () => {
+    const base = withCurtain(CURTAIN)
+    const search = { x0: 5, y0: 2, x1: 90, y1: 130 }
+    expect(coverOutsideDiff(base, withCurtain(GREEN), search, 8)).toBe(0)
+    const drawn = withCurtain(GREEN)
+    // 外（x 100〜199 の全部）を少し明るくした（Gemini の絵を合わせただけの絵）
+    for (let y = 0; y < S; y++) for (let x = 100; x < S; x++) set(drawn, x, y, at(drawn, x, y).map((v) => v + 12) as Color)
+    const outsideCount = S * S - (90 - 5) * (130 - 2)
+    expect(coverOutsideDiff(base, drawn, search, 8)).toBeCloseTo(((100 * S) / outsideCount) * 100, 5)
+    expect(coverOutsideDiff(base, drawn, search, 20)).toBe(0)
   })
 
   it('同じ絵なら null。探す範囲の端まで続いていれば、そのことを返す', () => {
@@ -449,6 +481,6 @@ describe('布団・カーテンの重ね絵（cutCover）と、家具のかけ�
   })
 
   it('既定の値', () => {
-    expect(DEFAULT_COVER_CUT).toEqual({ shift: 2, noise: 14, minArea: 600, close: 3, hole: 6000, feather: 1.5 })
+    expect(DEFAULT_COVER_CUT).toEqual({ noise: 8, blur: 1, minArea: 1200, close: 10, feather: 1.5, outside: 1 })
   })
 })

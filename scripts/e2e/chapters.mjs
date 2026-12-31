@@ -61,8 +61,17 @@ async function answerReading(id, P) {
       const chips = await evaluate(`({ menu: document.querySelectorAll('.shop-menu .find-chip').length, lines: document.querySelectorAll('.reading__lines .find-chip').length })`)
       const other = place === 'menu' ? 'lines' : 'menu'
       check(`${P} ${id}：「${q.answer}」を探す問題では、${place === 'menu' ? 'メニュー' : '本文'}だけを押せる`, chips[place] > 0 && chips[other] === 0, JSON.stringify(chips))
-      const ok = await evaluate(`(() => { const plain = (el) => { const c = el.cloneNode(true); c.querySelectorAll('rt').forEach(r => r.remove()); return c.textContent.replace(/[\\s.,?!]/g, '') }; const b = [...document.querySelectorAll('.find-chip')].find(b => plain(b) === ${JSON.stringify(q.answer)}); if (!b) return false; b.click(); return true })()`)
-      check(`${P} ${id}：本文から「${q.answer}」を探して押せる`, ok)
+      const words = q.answer.trim().split(/\s+/)
+      if (words.length >= 2) {
+        // 答えが2語以上（Phase 10 区切り1）：本文で続いて並ぶ語を順に押して選び、「答える」
+        const ok = await evaluate(`(() => { const plain = (el) => { const c = el.cloneNode(true); c.querySelectorAll('rt').forEach(r => r.remove()); return c.textContent.replace(/[\\s.,?!]/g, '') }; const words = ${JSON.stringify(words)}; for (const line of document.querySelectorAll('.reading__find')) { const chips = [...line.querySelectorAll('.find-chip')]; const i = chips.findIndex((_, s) => words.every((w, k) => chips[s + k] !== undefined && plain(chips[s + k]) === w)); if (i >= 0) { words.forEach((_, k) => chips[i + k].click()); return true } } return false })()`)
+        await sleep(100)
+        check(`${P} ${id}：本文から「${q.answer}」（${words.length}語）を順に押して選べる`, ok && (await plainText('.find-selection__picked')).includes(q.answer))
+        await click('答える')
+      } else {
+        const ok = await evaluate(`(() => { const plain = (el) => { const c = el.cloneNode(true); c.querySelectorAll('rt').forEach(r => r.remove()); return c.textContent.replace(/[\\s.,?!]/g, '') }; const b = [...document.querySelectorAll('.find-chip')].find(b => plain(b) === ${JSON.stringify(q.answer)}); if (!b) return false; b.click(); return true })()`)
+        check(`${P} ${id}：本文から「${q.answer}」を探して押せる`, ok)
+      }
     } else if (q.type === 'choice') {
       const c = q.choices.find((x) => x.correct)
       await clickChoice(c.textJa ?? c.korean)

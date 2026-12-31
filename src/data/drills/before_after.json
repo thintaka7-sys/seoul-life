@@ -1,0 +1,123 @@
+[
+  {
+    "id": "drill_024",
+    "titleJa": "前と後",
+    "introJa": "「〜する前に」は、動詞の語幹に 기 전에 を付けます（가기 전에・먹기 전에）。「〜した後に」は、パッチムがなければ ㄴ 후에、ㄹ 以外のパッチムがあれば 은 후에 です（간 후에・먹은 후에）。ㄹ で終わる語幹は、ㄹ が落ちて ㄴ が付きます（만든 후에・논 후에）。名詞には 전에・후에 をそのまま付けます。",
+    "questionCount": 10,
+    "items": [
+      {
+        "id": "dq_393",
+        "korean": "가기 전에",
+        "pronunciation": "カギ ジョネ",
+        "japanese": "行く前に"
+      },
+      {
+        "id": "dq_394",
+        "korean": "자기 전에",
+        "pronunciation": "チャギ ジョネ",
+        "japanese": "寝る前に"
+      },
+      {
+        "id": "dq_395",
+        "korean": "먹기 전에",
+        "pronunciation": "モクキ ジョネ",
+        "japanese": "食べる前に"
+      },
+      {
+        "id": "dq_396",
+        "korean": "보기 전에",
+        "pronunciation": "ポギ ジョネ",
+        "japanese": "見る前に"
+      },
+      {
+        "id": "dq_397",
+        "korean": "만들기 전에",
+        "pronunciation": "マンドゥルギ ジョネ",
+        "japanese": "作る前に"
+      },
+      {
+        "id": "dq_398",
+        "korean": "시험 전에",
+        "pronunciation": "シホム ジョネ",
+        "japanese": "試験の前に"
+      },
+      {
+        "id": "dq_399",
+        "korean": "간 후에",
+        "pronunciation": "カン フエ",
+        "japanese": "行った後に",
+        "alternatives": [
+          "간 다음에"
+        ]
+      },
+      {
+        "id": "dq_400",
+        "korean": "본 후에",
+        "pronunciation": "ポン フエ",
+        "japanese": "見た後に",
+        "alternatives": [
+          "본 다음에"
+        ]
+      },
+      {
+        "id": "dq_401",
+        "korean": "먹은 후에",
+        "pronunciation": "モグン フエ",
+        "japanese": "食べた後に",
+        "alternatives": [
+          "먹은 다음에"
+        ]
+      },
+      {
+        "id": "dq_402",
+        "korean": "읽은 후에",
+        "pronunciation": "イルグン フエ",
+        "japanese": "読んだ後に",
+        "alternatives": [
+          "읽은 다음에"
+        ]
+      },
+      {
+        "id": "dq_403",
+        "korean": "만든 후에",
+        "pronunciation": "マンドゥン フエ",
+        "japanese": "作った後に",
+        "alternatives": [
+          "만든 다음에"
+        ]
+      },
+      {
+        "id": "dq_404",
+        "korean": "논 후에",
+        "pronunciation": "ノン フエ",
+        "japanese": "遊んだ後に",
+        "alternatives": [
+          "논 다음에"
+        ]
+      },
+      {
+        "id": "dq_405",
+        "korean": "청소한 후에",
+        "pronunciation": "チョンソハン フエ",
+        "japanese": "掃除した後に",
+        "alternatives": [
+          "청소한 다음에"
+        ]
+      },
+      {
+        "id": "dq_406",
+        "korean": "수업 후에",
+        "pronunciation": "スオプ フエ",
+        "japanese": "授業の後に"
+      },
+      {
+        "id": "dq_407",
+        "korean": "일주일 후에",
+        "pronunciation": "イルッチュイル フエ",
+        "japanese": "1週間後に"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-31）。第21章で足すテーマ（設計：「前と後」。PART3_MATERIALS_PLAN の基礎ドリル）。ほかの基本ドリルと同じく、初めから一覧に出る。図はなし（分かれ道と比べる図は grammar_042 の吹き出しにある）。-기 전에 6つ（名詞＋전에 の 시험 전에 を含む）、-(으)ㄴ 후에 9つ（ㄹ が落ちる 만든・논、名詞＋후에 の 수업 후에・일주일 후에 を含む）。-(으)ㄴ 후에 の答えは、-(으)ㄴ 다음에 も正解にした（alternatives）。살다（住む）・팔다（売る）の 산・판 は、사다（買う）・파다（掘る）と同じ形になるので入れなかった／確認：ChatGPT（2026-12-31）"
+  }
+]

@@ -15,18 +15,20 @@ import { useGlossPopup } from '../../components/useGlossPopup'
 import { content } from '../../data'
 import type { FindPlace, Reading, ReadingLine } from '../../data/types'
 import { pairReading, type FuriganaDisplay } from '../../learning/furigana/furigana'
-import { isFoundAnswer, readingPracticeQuestion, readingQuestionKey } from '../../learning/reading/reading'
+import { foundAnswerChunks, foundSelectionText, isFoundAnswer, isFoundSelection, readingPracticeQuestion, readingQuestionKey, type FoundPick } from '../../learning/reading/reading'
 import { plainSegments } from '../../components/dialogue/typewriter'
 
 const STYLE_LABELS: Record<Reading['style'], string> = { memo: 'メモ', notice: 'お知らせ', message: 'メッセージ', diary: '日記', menu: 'メニュー' }
 
-/** 本文の1文。探す問題の間は、まとまりごとに押せるようにする */
+/** 本文の1文。探す問題の間は、まとまりごとに押せるようにする（答えが2語以上なら、押して選ぶ札。もう一度押すと選ぶのをやめる） */
 function ReadingLineView({
   line,
   chapter,
   display,
   showJapanese,
   onFind,
+  picked,
+  onPick,
   onGloss,
 }: {
   line: ReadingLine
@@ -34,20 +36,29 @@ function ReadingLineView({
   display: FuriganaDisplay
   showJapanese: boolean
   onFind: ((text: string) => void) | undefined
+  /** 語を選んで答える問題の間：選んでいるまとまりの番号 */
+  picked?: ReadonlySet<number> | undefined
+  onPick?: ((index: number, text: string) => void) | undefined
   onGloss: ReturnType<typeof useGlossPopup>['onGloss']
 }) {
   const spans = useMemo(() => glossSpansOf(line.korean, line.glosses), [line])
-  if (onFind !== undefined) {
+  if (onFind !== undefined || onPick !== undefined) {
     const segments = pairReading(line.korean, line.pronunciation) ?? plainSegments(line.korean)
     const shown = display === 'tap' ? 'hide' : display
     return (
       <li className="reading__line">
         <p className="reading__find" lang="ko">
-          {segments.map((seg, i) => (
-            <button key={i} type="button" className="find-chip" onClick={() => onFind(seg.base)}>
-              <KoreanText korean={seg.base} reading={seg.ruby} display={shown} />
-            </button>
-          ))}
+          {segments.map((seg, i) =>
+            onPick !== undefined ? (
+              <button key={i} type="button" className={`find-chip${picked?.has(i) === true ? ' find-chip--picked' : ''}`} aria-pressed={picked?.has(i) === true} onClick={() => onPick(i, seg.base)}>
+                <KoreanText korean={seg.base} reading={seg.ruby} display={shown} />
+              </button>
+            ) : (
+              <button key={i} type="button" className="find-chip" onClick={() => onFind?.(seg.base)}>
+                <KoreanText korean={seg.base} reading={seg.ruby} display={shown} />
+              </button>
+            ),
+          )}
         </p>
       </li>
     )
@@ -82,6 +93,9 @@ const FIND_HINTS: Record<FindPlace, string> = {
   lines: '上の本文の中から、答えの言葉を押してください。',
 }
 
+/** 答えが2語以上の探す問題：選んだ言葉と、「答える」「選び直す」 */
+type FindSelection = { words: number; pickedText: string; onSubmit: () => void; onClear: () => void }
+
 /** 本文から探して押す問題 */
 function FindQuestion({
   questionJa,
@@ -91,6 +105,7 @@ function FindQuestion({
   result,
   explanationJa,
   answer,
+  selection,
   onNext,
   nextLabel,
 }: {
@@ -101,6 +116,7 @@ function FindQuestion({
   result: 'correct' | 'wrong' | null
   explanationJa: string | undefined
   answer: string
+  selection: FindSelection | null
   onNext: () => void
   nextLabel: string
 }) {
@@ -109,7 +125,22 @@ function FindQuestion({
       <p className="muted small">{position}</p>
       <p className="step-heading">{questionJa}</p>
       {questionKorean}
-      {result === null ? (
+      {result === null && selection !== null ? (
+        <div className="find-selection">
+          <p className="muted small">答えは{selection.words}語です。上の本文の中から、答えの語を順に押して選び、「答える」を押してください（もう一度押すと、選ぶのをやめます）。</p>
+          <p className="find-selection__picked">
+            選んだ言葉：{selection.pickedText === '' ? <span className="muted">まだありません</span> : <span lang="ko">{selection.pickedText}</span>}
+          </p>
+          <div className="find-selection__buttons">
+            <Button variant="primary" onClick={selection.onSubmit} disabled={selection.pickedText === ''}>
+              答える
+            </Button>
+            <Button onClick={selection.onClear} disabled={selection.pickedText === ''}>
+              選び直す
+            </Button>
+          </div>
+        </div>
+      ) : result === null ? (
         <p className="muted small">{FIND_HINTS[findIn]}</p>
       ) : (
         <div className="practice-feedback" aria-live="polite">
@@ -148,16 +179,30 @@ export function ReadingStep({ reading, onDone }: { reading: Reading; onDone: () 
   }
   function next() {
     setFound(null)
+    setPicks([])
     setIndex((i) => i + 1)
   }
   const finding = question?.type === 'find' && found === null
   /** 探す問題の間、押せる場所（答えがある場所だけ） */
   const findIn = finding && question.type === 'find' ? question.findIn : null
+  /** 答えが2語以上の、本文から探す問題：語を順に押して選び、「答える」で答える（Phase 10 区切り1） */
+  const choosing = findIn === 'lines' && question?.type === 'find' && foundAnswerChunks(question.answer) >= 2
+  const [picks, setPicks] = useState<FoundPick[]>([])
   function find(text: string) {
     if (question?.type !== 'find' || found !== null) return
     const ok = isFoundAnswer(question.answer, text)
     playSfx(ok ? 'correct' : 'wrong')
     setFound({ text, correct: ok })
+    if (ok) correct()
+  }
+  function pick(line: number, index: number, text: string) {
+    setPicks((ps) => (ps.some((p) => p.line === line && p.index === index) ? ps.filter((p) => !(p.line === line && p.index === index)) : [...ps, { line, index, text }]))
+  }
+  function submitPicks() {
+    if (question?.type !== 'find' || found !== null || picks.length === 0) return
+    const ok = isFoundSelection(question.answer, picks)
+    playSfx(ok ? 'correct' : 'wrong')
+    setFound({ text: foundSelectionText(picks), correct: ok })
     if (ok) correct()
   }
   const markedMenu =
@@ -181,7 +226,17 @@ export function ReadingStep({ reading, onDone }: { reading: Reading; onDone: () 
         {reading.lines.length > 0 && (
           <ul className="reading__lines">
             {reading.lines.map((line, i) => (
-              <ReadingLineView key={i} line={line} chapter={reading.chapter} display={display} showJapanese={finished} onFind={findIn === 'lines' ? find : undefined} onGloss={gloss.onGloss} />
+              <ReadingLineView
+                key={i}
+                line={line}
+                chapter={reading.chapter}
+                display={display}
+                showJapanese={finished}
+                onFind={findIn === 'lines' && !choosing ? find : undefined}
+                picked={choosing ? new Set(picks.filter((p) => p.line === i).map((p) => p.index)) : undefined}
+                onPick={choosing ? (index, text) => pick(i, index, text) : undefined}
+                onGloss={gloss.onGloss}
+              />
             ))}
           </ul>
         )}
@@ -197,6 +252,7 @@ export function ReadingStep({ reading, onDone }: { reading: Reading; onDone: () 
           result={found === null ? null : found.correct ? 'correct' : 'wrong'}
           explanationJa={question.explanationJa}
           answer={question.answer}
+          selection={choosing ? { words: foundAnswerChunks(question.answer), pickedText: foundSelectionText(picks), onSubmit: submitPicks, onClear: () => setPicks([]) } : null}
           onNext={next}
           nextLabel={nextLabel}
         />

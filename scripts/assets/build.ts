@@ -13,7 +13,7 @@ import type { AssetManifest, ImageAsset, RoomBox, RoomCutAsset } from '../../src
 import { parseAssetConfig, pctOverlap, type AssetConfig, type PctRect } from './config.ts'
 import { findInput } from './inputFiles.ts'
 import { DEFAULT_KEY_OPTIONS, FURNITURE_KEY_OPTIONS, alignFigures, contentBox, estimateKeyColor, findCellFrames, removeBackground, removeGreenSpill, removeMagentaSpill, splitFigures, type RGBAImage } from './imageOps.ts'
-import { alignedBox, changesOutside, cutCover, cutRoomItem, eraseCoverRects, estimateShift, padLayer, removeCoverFragments, toPlanes, type PxRect, type RGBPlanes } from './roomCut.ts'
+import { alignedBox, changesOutside, coverOutsideDiff, cutCover, cutRoomItem, eraseCoverRects, estimateShift, padLayer, removeCoverFragments, toPlanes, type PxRect, type RGBPlanes } from './roomCut.ts'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const { values } = parseArgs({ options: { preview: { type: 'string' } } })
@@ -285,6 +285,12 @@ if (roomBaseFile === null) {
     base ??= await readPlanes(roomBaseFile)
     const drawn = await readPlanes(file)
     const search = pxOf(cover.search, W, H)
+    // 描き替えた所の外は、元の部屋の画素にして届く（ART_GUIDE 4-22）。そうなっていない絵は、ずれを許さない切り出しで外まで拾うので取り込まない
+    const outside = coverOutsideDiff(base, drawn, search, config.roomCut.coverParams.noise)
+    if (outside > config.roomCut.coverParams.outside) {
+      notes.push(`room_${key}：探す範囲（${showRange(cover.search)}）の外が、元の部屋の絵と同じになっていません（差が ${config.roomCut.coverParams.noise} を超える画素が ${outside.toFixed(1)}%。${config.roomCut.coverParams.outside}% まで）。布団・カーテンの絵は、描き替えた所の外を元の部屋（bg_home_room）の画素にしてください（ART_GUIDE 4-22）。取り込みません`)
+      continue
+    }
     const result = cutCover(base, drawn, search, config.roomCut.coverParams)
     if (result === null) {
       notes.push(`room_${key}：描き替えた所が見つかりません（元の部屋の絵と同じに見えます）。取り込みません`)

@@ -279,9 +279,9 @@ describe('会話の検証', () => {
 
   it('章が範囲外だと除外される', () => {
     expect(issuesOf('conversations', { ...validConversation, chapter: 0 })[0]?.path).toBe('chapter')
-    expect(issuesOf('conversations', { ...validConversation, chapter: 21 })[0]?.path).toBe('chapter')
-    // 第2部（第11〜20章。Phase 8）の章は書ける
-    expect(issuesOf('conversations', { ...validConversation, chapter: 20 })).toEqual([])
+    expect(issuesOf('conversations', { ...validConversation, chapter: 27 })[0]?.path).toBe('chapter')
+    // 第3部（第21〜26章。Phase 10）の章まで書ける（章が chapters.json にあるかは content.test.ts で確かめる）
+    expect(issuesOf('conversations', { ...validConversation, chapter: 26 })).toEqual([])
   })
 
   it('freeAnswer.answers が空だと除外される', () => {

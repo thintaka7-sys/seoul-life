@@ -1,0 +1,242 @@
+[
+  {
+    "id": "event_100",
+    "chapter": 21,
+    "location": "home",
+    "requires": [
+      "event_099"
+    ],
+    "objectiveJa": "先生と、試験の前のことを話そう",
+    "actionJa": "授業を受ける",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "第3部のはじまりです。5月になって、ソウルは、もう夏のような暑さです。"
+      },
+      {
+        "type": "story",
+        "id": "story_075"
+      },
+      {
+        "type": "message",
+        "textJa": "暑さや部屋の言葉と、「〜する前に」「〜した後に」の言い方を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_481",
+          "vocab_482",
+          "vocab_483",
+          "vocab_484",
+          "vocab_485",
+          "vocab_486",
+          "vocab_487"
+        ],
+        "grammar": [
+          "grammar_041",
+          "grammar_042"
+        ]
+      },
+      {
+        "type": "message",
+        "textJa": "ハナから、返事が届きました。読んでみましょう。"
+      },
+      {
+        "type": "reading",
+        "id": "reading_019"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "明日のお昼、ハナと市場で待ち合わせです。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-31）。第21章のはじめ（第3部のはじめ）。5月はじめの金曜日の夜、ソウルの家（home）。先生とビデオ通話の授業（おはなし story_075。暑い → 冬の布団が厚くて眠れない → 引っ越してきたときの白いカーテンのまま → 시험 보기 전에 이불하고 커튼을 바꿔 보세요〔grammar_041 の導入〕→ 책상을 정리한 후에〔grammar_042 の導入〕）→ 単語7つと grammar_041・042 → ハナの返事（reading_019。市場の布団屋・明日いっしょに・보기 전에 점심・산 후에）→ 聞き取り（listen_090）"
+  },
+  {
+    "id": "event_101",
+    "chapter": 21,
+    "location": "market",
+    "requires": [
+      "event_100"
+    ],
+    "objectiveJa": "市場で、おかみさんに布団屋のことを聞こう",
+    "actionJa": "屋台に行く",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "土曜日のお昼。ハナと市場で待ち合わせて、おかみさんの屋台に来ました。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_488"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "market_008"
+      },
+      {
+        "type": "message",
+        "textJa": "トッポッキで、おなかいっぱい。1時になったら、布団屋に行ってみましょう。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-31）。第21章。土曜日のお昼、市場（market）のおかみの屋台。ハナと一緒（ハナは会話には出ない）。おかみに布団屋のことを聞く（market_008。여름 이불을 사러 왔어요 → 布団屋は昼休み → 밥을 먹은 후에 갈게요 → 몇 시에 문을 열어요? → 이불을 산 후에 또 와요）"
+  },
+  {
+    "id": "event_102",
+    "chapter": 21,
+    "location": "market",
+    "requires": [
+      "event_101"
+    ],
+    "objectiveJa": "市場の布団屋で、布団とカーテンを選ぼう",
+    "actionJa": "布団屋に行く",
+    "steps": [
+      {
+        "type": "background",
+        "id": "bedding_shop"
+      },
+      {
+        "type": "story",
+        "id": "story_076"
+      },
+      {
+        "type": "message",
+        "textJa": "色と柄の言葉と、「選ぶ」「気に入る」の言い方を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_489",
+          "vocab_490",
+          "vocab_491",
+          "vocab_492",
+          "vocab_493",
+          "vocab_494",
+          "vocab_495",
+          "vocab_496"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "market_009"
+      },
+      {
+        "type": "message",
+        "textJa": "韓国の伝統柄のキルトと、水色のカーテンを買いました。家に帰って、ハナと模様替えをしましょう。"
+      },
+      {
+        "type": "listening"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-31）。第21章。市場（market）の中の布団屋。場面の背景を bedding_shop に切り替える（施設にはしない。第20章の cherry_park と同じ）。ハナと布団屋へ（おはなし story_076。ハナが伝統柄のキルトをすすめる）→ 単語8つ → 店主（bedding_vendor。名札だけ）と会話（market_009。얇고 시원한 거 있어요? → 이 무늬가 마음에 들어요. 이걸로 할게요 → 하늘색으로 할게요）→ 買った（物は event_103 を終えたときにもらう）→ 聞き取り（listen_091・092）"
+  },
+  {
+    "id": "event_103",
+    "chapter": 21,
+    "location": "home",
+    "requires": [
+      "event_102"
+    ],
+    "objectiveJa": "ハナと、部屋の模様替えをしよう",
+    "actionJa": "家に帰る",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "ハナと一緒に、家に帰ってきました。さっそく、模様替えを始めましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_497",
+          "vocab_498",
+          "vocab_499"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "home_019"
+      },
+      {
+        "type": "message",
+        "textJa": "伝統柄のキルトと水色のカーテンが、部屋に付きました！布団とカーテンは、「部屋を飾る」で、いつでも替えられます。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-31）。第21章。家（home）でハナと模様替え（home_019。タメ口。커튼을 바꾸기 전에 먼저 창문을 청소하자 → 이 이불 진짜 가볍다・두꺼워서 더웠어 → 정리한 후에 같이 사진 찍자）。このイベントを終えたとき、furniture_056（伝統柄のキルト）と furniture_059（水色のカーテン）をもらい、布団とカーテンの場所に自動で置かれる（giftEvent。区切り0 のしくみ）。最後のメッセージは、もらって置かれたことと「部屋を飾る」で替えられることを伝える。メッセージは会話のあとに出るので、もらう前に出る。言い回しが合わなければ、Claude Code に直してもらう"
+  },
+  {
+    "id": "event_104",
+    "chapter": 21,
+    "location": "home",
+    "requires": [
+      "event_103"
+    ],
+    "objectiveJa": "お隣のスジンさんに、新しい部屋を見せよう",
+    "actionJa": "玄関に出る",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "夕方、玄関のチャイムが鳴りました。お隣のスジンさんです。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_500"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "background",
+        "id": "entrance"
+      },
+      {
+        "type": "conversation",
+        "id": "home_020"
+      },
+      {
+        "type": "background",
+        "id": "home"
+      },
+      {
+        "type": "message",
+        "textJa": "スジンさんのおかずで、夕ご飯にしましょう。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-31）。第21章。夕方、家の玄関先（背景 entrance → home。第10・18・20章と同じ）。スジンが作りすぎたおかずを持って来る（home_020。오늘 이불하고 커튼을 바꿨어요 → 방이 정말 깨끗해요 → 이사 온 후에 처음 바꿨어요 → 시험은 2주 후예요 → 시험 끝난 후에 같이 밥 먹어요）。이사 온 날, 이 방에 가구도 별로 없었죠 は、ChatGPT の確認で「何もなかった」から直した（白いカーテンはあった）"
+  },
+  {
+    "id": "event_105",
+    "chapter": 21,
+    "location": "home",
+    "requires": [
+      "event_104"
+    ],
+    "objectiveJa": "先生に、新しい部屋を見せよう",
+    "actionJa": "授業を受ける",
+    "steps": [
+      {
+        "type": "story",
+        "id": "story_077"
+      },
+      {
+        "type": "column",
+        "id": "column_021"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "chapterEnd",
+        "textJa": "第21章「部屋の模様替え」、クリアです！「〜する前に」「〜した後に」で、することの順番を話せるようになりました。カタログに、新しい布団とカーテンが並びました。試験まで、あと2週間です。"
+      }
+    ],
+    "notes": "教材側で作成（2026-12-31）。第21章の終わり。その夜、ソウルの家（home）。先生とビデオ通話で新しい部屋を見せる（おはなし story_077。이불하고 커튼을 바꾼 후에 기분이 어때요? → 시험 전에 할 일은 → 푹 자는 거예요）→ コラム column_021（韓国の布団と床暖房）→ 聞き取り（listen_093）→ 章の終わり。このあと、カタログに布団2つ・カーテン2つが並ぶ（furniture_057・058・060・061 の afterEvent）"
+  }
+]

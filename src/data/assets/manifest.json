@@ -350,6 +350,11 @@
       "width": 1080,
       "height": 1935
     },
+    "bedding_shop": {
+      "src": "assets/bg/bedding_shop.webp?v=9900f8070c",
+      "width": 1080,
+      "height": 1920
+    },
     "seoul_station": {
       "src": "assets/bg/seoul_station.webp?v=a118fefab6",
       "width": 1080,
@@ -1121,9 +1126,165 @@
       "src": "assets/fur/cherry_jar.webp?v=b1f8b33fb3",
       "width": 198,
       "height": 256
+    },
+    "bedding_quilt": {
+      "src": "assets/fur/bedding_quilt.webp?v=09bd3ce1c8",
+      "width": 256,
+      "height": 218
+    },
+    "bedding_pink": {
+      "src": "assets/fur/bedding_pink.webp?v=b171ff3cad",
+      "width": 256,
+      "height": 218
+    },
+    "bedding_stripe": {
+      "src": "assets/fur/bedding_stripe.webp?v=84fb809486",
+      "width": 256,
+      "height": 218
+    },
+    "curtain_skyblue": {
+      "src": "assets/fur/curtain_skyblue.webp?v=87d7ee96ad",
+      "width": 58,
+      "height": 256
+    },
+    "curtain_green": {
+      "src": "assets/fur/curtain_green.webp?v=ff5b6c9b06",
+      "width": 58,
+      "height": 256
+    },
+    "curtain_navy": {
+      "src": "assets/fur/curtain_navy.webp?v=1eeb909469",
+      "width": 58,
+      "height": 256
     }
   },
   "roomFurniture": {
+    "bedding_quilt": {
+      "box": {
+        "x": 0,
+        "y": 48.8372,
+        "w": 50,
+        "h": 25.5814
+      },
+      "itemBox": {
+        "x": 0,
+        "y": 49.2733,
+        "w": 48.4375,
+        "h": 23.1468
+      },
+      "item": {
+        "src": "assets/room/bedding_quilt.webp?v=49da19eac9",
+        "width": 540,
+        "height": 495
+      },
+      "shadow": null,
+      "glow": null
+    },
+    "bedding_pink": {
+      "box": {
+        "x": 0,
+        "y": 48.8372,
+        "w": 50,
+        "h": 25.5814
+      },
+      "itemBox": {
+        "x": 0,
+        "y": 49.2733,
+        "w": 48.4375,
+        "h": 23.1468
+      },
+      "item": {
+        "src": "assets/room/bedding_pink.webp?v=fc324c9d64",
+        "width": 540,
+        "height": 495
+      },
+      "shadow": null,
+      "glow": null
+    },
+    "bedding_stripe": {
+      "box": {
+        "x": 0,
+        "y": 48.8372,
+        "w": 50,
+        "h": 25.5814
+      },
+      "itemBox": {
+        "x": 0,
+        "y": 49.2733,
+        "w": 48.4375,
+        "h": 23.1105
+      },
+      "item": {
+        "src": "assets/room/bedding_stripe.webp?v=8bc12a6a39",
+        "width": 540,
+        "height": 495
+      },
+      "shadow": null,
+      "glow": null
+    },
+    "curtain_skyblue": {
+      "box": {
+        "x": 12.5,
+        "y": 11.6279,
+        "w": 66.6667,
+        "h": 48.8372
+      },
+      "itemBox": {
+        "x": 13.8021,
+        "y": 13.4084,
+        "w": 64.5182,
+        "h": 44.9491
+      },
+      "item": {
+        "src": "assets/room/curtain_skyblue.webp?v=6ac79a178c",
+        "width": 720,
+        "height": 945
+      },
+      "shadow": null,
+      "glow": null
+    },
+    "curtain_green": {
+      "box": {
+        "x": 12.5,
+        "y": 11.6279,
+        "w": 66.6667,
+        "h": 48.8372
+      },
+      "itemBox": {
+        "x": 13.8021,
+        "y": 13.4448,
+        "w": 64.5182,
+        "h": 44.8765
+      },
+      "item": {
+        "src": "assets/room/curtain_green.webp?v=8fff5a104d",
+        "width": 720,
+        "height": 945
+      },
+      "shadow": null,
+      "glow": null
+    },
+    "curtain_navy": {
+      "box": {
+        "x": 12.5,
+        "y": 11.6279,
+        "w": 66.6667,
+        "h": 48.8372
+      },
+      "itemBox": {
+        "x": 13.8021,
+        "y": 13.4084,
+        "w": 64.5182,
+        "h": 44.9491
+      },
+      "item": {
+        "src": "assets/room/curtain_navy.webp?v=84e1077e04",
+        "width": 720,
+        "height": 945
+      },
+      "shadow": null,
+      "glow": null
+    },
     "wall_clock": {
       "box": {
         "x": 4.1667,
@@ -1288,7 +1449,7 @@
         "h": 31.4317
       },
       "item": {
-        "src": "assets/room/tall_plant.webp?v=28a13a20d7",
+        "src": "assets/room/tall_plant.webp?v=569bf00e71",
         "width": 270,
         "height": 945
       },
@@ -1371,7 +1532,7 @@
         "h": 22.8198
       },
       "item": {
-        "src": "assets/room/wood_chest.webp?v=fd03212695",
+        "src": "assets/room/wood_chest.webp?v=6d70ce1f10",
         "width": 495,
         "height": 630
       },
@@ -1400,7 +1561,7 @@
         "h": 28.7064
       },
       "item": {
-        "src": "assets/room/armchair.webp?v=5e4c1d983e",
+        "src": "assets/room/armchair.webp?v=a7ed80e05f",
         "width": 540,
         "height": 720
       },
@@ -1429,7 +1590,7 @@
         "h": 22.5291
       },
       "item": {
-        "src": "assets/room/low_bookcase.webp?v=097c811975",
+        "src": "assets/room/low_bookcase.webp?v=7c4bda8da1",
         "width": 540,
         "height": 630
       },
@@ -1632,7 +1793,7 @@
         "h": 29.8328
       },
       "item": {
-        "src": "assets/room/moon_lamp.webp?v=6f1aeca4c5",
+        "src": "assets/room/moon_lamp.webp?v=a5ec8ae60e",
         "width": 270,
         "height": 810
       },
@@ -1690,7 +1851,7 @@
         "h": 19.1134
       },
       "item": {
-        "src": "assets/room/bandaji.webp?v=c9cb65c0f1",
+        "src": "assets/room/bandaji.webp?v=0cba00481a",
         "width": 495,
         "height": 540
       },
@@ -1744,7 +1905,7 @@
         "h": 25.109
       },
       "item": {
-        "src": "assets/room/guitar.webp?v=2133a0bb1e",
+        "src": "assets/room/guitar.webp?v=3d5809e16a",
         "width": 270,
         "height": 720
       },
@@ -1798,7 +1959,7 @@
         "h": 30.9593
       },
       "item": {
-        "src": "assets/room/desk.webp?v=26e5ed251d",
+        "src": "assets/room/desk.webp?v=171ea24381",
         "width": 495,
         "height": 810
       },
@@ -1827,7 +1988,7 @@
         "h": 17.1148
       },
       "item": {
-        "src": "assets/room/globe.webp?v=1416f48311",
+        "src": "assets/room/globe.webp?v=acbc1d0e25",
         "width": 225,
         "height": 540
       },
@@ -1856,7 +2017,7 @@
         "h": 26.5262
       },
       "item": {
-        "src": "assets/room/lantern.webp?v=b6b4b68b3b",
+        "src": "assets/room/lantern.webp?v=fed5245e28",
         "width": 180,
         "height": 585
       },
@@ -2022,7 +2183,7 @@
         "h": 23.7645
       },
       "item": {
-        "src": "assets/room/flower_vase.webp?v=9ef0dfd0a8",
+        "src": "assets/room/flower_vase.webp?v=96ecddb9ec",
         "width": 270,
         "height": 540
       },
@@ -2051,7 +2212,7 @@
         "h": 48.5465
       },
       "item": {
-        "src": "assets/room/coat_rack.webp?v=1c903ac3c5",
+        "src": "assets/room/coat_rack.webp?v=b2fbdca1cd",
         "width": 405,
         "height": 990
       },
@@ -2080,7 +2241,7 @@
         "h": 12.1366
       },
       "item": {
-        "src": "assets/room/snow_globe.webp?v=75f2efaf3b",
+        "src": "assets/room/snow_globe.webp?v=279218903f",
         "width": 180,
         "height": 315
       },
@@ -2130,7 +2291,7 @@
         "h": 12.3547
       },
       "item": {
-        "src": "assets/room/coffee_mill.webp?v=ad6504986d",
+        "src": "assets/room/coffee_mill.webp?v=894c0d764a",
         "width": 180,
         "height": 315
       },
@@ -2180,7 +2341,7 @@
         "h": 12.6453
       },
       "item": {
-        "src": "assets/room/yuja_tea.webp?v=945e864f65",
+        "src": "assets/room/yuja_tea.webp?v=13e8ea8ba8",
         "width": 180,
         "height": 315
       },
@@ -2234,7 +2395,7 @@
         "h": 12.2456
       },
       "item": {
-        "src": "assets/room/snowman.webp?v=5ff4818229",
+        "src": "assets/room/snowman.webp?v=1d0714873c",
         "width": 180,
         "height": 315
       },
@@ -2492,7 +2653,7 @@
         "h": 25.9448
       },
       "item": {
-        "src": "assets/room/flower_rug.webp?v=ba15dd12e4",
+        "src": "assets/room/flower_rug.webp?v=7ceb08f9aa",
         "width": 1035,
         "height": 540
       },

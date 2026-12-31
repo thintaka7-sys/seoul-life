@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Reading } from '../../data/types'
 import { judgePractice } from '../practice/judge'
-import { formatNumber, isFoundAnswer, readingPracticeQuestion, readingQuestionKey } from './reading'
+import { formatNumber, foundAnswerChunks, foundSelectionText, isFoundAnswer, isFoundSelection, readingPracticeQuestion, readingQuestionKey } from './reading'
 
 const reading: Reading = {
   id: 'reading_002',
@@ -39,6 +39,23 @@ describe('読み物の問題（GAME_SPEC 4-7）', () => {
     expect(isFoundAnswer('맛있게', '맛있게')).toBe(true)
     expect(isFoundAnswer('맛있게', '떡')).toBe(false)
     expect(isFoundAnswer('드세요', '드세요.')).toBe(true)
+  })
+
+  it('答えが2語以上の探す問題は、本文の語を選んで答える。同じ文の中で続いた語を、本文の順につなげて答えとくらべる（第21章 reading_019。Phase 10 区切り1）', () => {
+    expect(foundAnswerChunks('맛있게')).toBe(1)
+    expect(foundAnswerChunks('산 후에')).toBe(2)
+    // 「이불을 산 후에 맛있는 것도 사 가자!」の 산（1番目）・후에（2番目）
+    const san = { line: 5, index: 1, text: '산' }
+    const hue = { line: 5, index: 2, text: '후에' }
+    expect(isFoundSelection('산 후에', [san, hue])).toBe(true)
+    expect(isFoundSelection('산 후에', [hue, san])).toBe(true) // 押した順は問わない
+    expect(isFoundSelection('산 후에', [san])).toBe(false) // 足りない
+    expect(isFoundSelection('산 후에', [san, hue, { line: 5, index: 3, text: '맛있는' }])).toBe(false) // 多い
+    expect(isFoundSelection('산 후에', [san, { line: 5, index: 4, text: '후에' }])).toBe(false) // 離れている
+    expect(isFoundSelection('산 후에', [san, { line: 4, index: 2, text: '후에' }])).toBe(false) // ほかの文
+    expect(isFoundSelection('산 후에', [])).toBe(false)
+    expect(isFoundSelection('드세요', [{ line: 0, index: 2, text: '드세요.' }])).toBe(true) // 1語でも同じ決まり
+    expect(foundSelectionText([hue, san])).toBe('산 후에')
   })
 
   it('記録のキーと、値段の区切り', () => {

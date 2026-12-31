@@ -1,0 +1,510 @@
+[
+  {
+    "id": "vocab_481",
+    "korean": "여름",
+    "pronunciation": "ヨルム",
+    "japanese": "夏",
+    "partOfSpeech": "noun",
+    "genre": "time",
+    "level": 1,
+    "example": "여름에는 정말 더워요.",
+    "examplePronunciation": "ヨルメヌン ジョンマル ドウォヨ",
+    "exampleJapanese": "夏は、本当に暑いです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-31）。第21章。季節の言葉：봄（春。vocab_465）・여름（夏）・가을（秋）・겨울（冬。vocab_260）。여름에（夏に）／確認：ChatGPT（2026-12-31）"
+  },
+  {
+    "id": "vocab_482",
+    "korean": "더워요",
+    "pronunciation": "トウォヨ",
+    "japanese": "暑いです",
+    "partOfSpeech": "adjective",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "오늘은 정말 더워요.",
+    "examplePronunciation": "オヌルン ジョンマル ドウォヨ",
+    "exampleJapanese": "今日は、本当に暑いです。",
+    "base": {
+      "korean": "덥다",
+      "pronunciation": "トプタ",
+      "japanese": "暑い"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "더워요",
+        "pronunciation": "トウォヨ",
+        "parts": [
+          "덥",
+          "어요"
+        ],
+        "wrong": [
+          "덥어요",
+          "덥아요"
+        ],
+        "noteJa": "語幹の最後の ㅂ が 우 に変わり、우＋어요 が縮んで 워요（ㅂ 不規則活用。추워요 と同じ。つまずきリスト V03）"
+      },
+      {
+        "kind": "past",
+        "korean": "더웠어요",
+        "pronunciation": "トウォッソヨ",
+        "parts": [
+          "덥",
+          "었어요"
+        ],
+        "wrong": [
+          "덥었어요"
+        ],
+        "noteJa": "過去の形も ㅂ が 우 に変わる"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-31）。第21章。気温が「暑い」。反対は 추워요（寒いです。vocab_401）。物が「熱い」は 뜨거워요（vocab_288）／確認：ChatGPT（2026-12-31）"
+  },
+  {
+    "id": "vocab_483",
+    "korean": "두꺼워요",
+    "pronunciation": "トゥッコウォヨ",
+    "japanese": "厚いです",
+    "partOfSpeech": "adjective",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "겨울 이불은 두꺼워요.",
+    "examplePronunciation": "キョウル リブルン ドゥッコウォヨ",
+    "exampleJapanese": "冬の布団は、厚いです。",
+    "base": {
+      "korean": "두껍다",
+      "pronunciation": "トゥッコプタ",
+      "japanese": "厚い"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "두꺼워요",
+        "pronunciation": "トゥッコウォヨ",
+        "parts": [
+          "두껍",
+          "어요"
+        ],
+        "wrong": [
+          "두껍어요"
+        ],
+        "noteJa": "ㅂ 不規則活用。ㅂ が 우 に変わって 워요（더워요 と同じ）"
+      },
+      {
+        "kind": "past",
+        "korean": "두꺼웠어요",
+        "pronunciation": "トゥッコウォッソヨ",
+        "parts": [
+          "두껍",
+          "었어요"
+        ],
+        "wrong": [
+          "두껍었어요"
+        ],
+        "noteJa": "過去の形も ㅂ が 우 に変わる"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-31）。第21章。布団・本・服などが「厚い」。反対は 얇아요（薄いです）。例文の 겨울 이불은 は、이불 の前に ㄴ の音が入り、ㄹ のあとなので ㄹ になって［겨울리부른］／確認：ChatGPT（2026-12-31）"
+  },
+  {
+    "id": "vocab_484",
+    "korean": "얇아요",
+    "pronunciation": "ヤルバヨ",
+    "japanese": "薄いです",
+    "partOfSpeech": "adjective",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "이 이불은 얇아요.",
+    "examplePronunciation": "イ イブルン ヤルバヨ",
+    "exampleJapanese": "この布団は、薄いです。",
+    "base": {
+      "korean": "얇다",
+      "pronunciation": "ヤルッタ",
+      "japanese": "薄い"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "얇아요",
+        "pronunciation": "ヤルバヨ",
+        "parts": [
+          "얇",
+          "아요"
+        ],
+        "wrong": [
+          "얇어요"
+        ],
+        "noteJa": "最後の母音が ㅏ なので 아요。読みは［얄바요］"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-31）。第21章。布団・本・服などが「薄い」。反対は 두꺼워요（厚いです）。パッチム ㄼ は、後ろに 아요 が付くと ㅂ の音が次に移って［얄바요］。얇다 は［얄따］／確認：ChatGPT（2026-12-31）"
+  },
+  {
+    "id": "vocab_485",
+    "korean": "방",
+    "pronunciation": "パン",
+    "japanese": "部屋",
+    "partOfSpeech": "noun",
+    "genre": "place",
+    "level": 1,
+    "example": "방을 청소해요.",
+    "examplePronunciation": "パンウル チョンソヘヨ",
+    "exampleJapanese": "部屋を掃除します。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-31）。第21章。家の中の「部屋」。제 방（私の部屋）・방 청소（部屋の掃除）。방을 바꿔요 は「部屋を（別の部屋に）替えます」の意味になるので、模様替えは 이불하고 커튼을 바꿔요 のように、替える物を言う／確認：ChatGPT（2026-12-31）"
+  },
+  {
+    "id": "vocab_486",
+    "korean": "커튼",
+    "pronunciation": "コトゥン",
+    "japanese": "カーテン",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "커튼을 열어요.",
+    "examplePronunciation": "コトゥヌル ヨロヨ",
+    "exampleJapanese": "カーテンを開けます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-31）。第21章。英語の curtain から。커튼을 열어요（開けます。vocab_435）・커튼을 닫아요（閉めます）。カーテンを「つける・かける」は 달아요（달다。「甘い」の 달다〔vocab_183〕とは別の言葉）／確認：ChatGPT（2026-12-31）"
+  },
+  {
+    "id": "vocab_487",
+    "korean": "바꿔요",
+    "pronunciation": "パックォヨ",
+    "japanese": "替えます・取り替えます",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "커튼을 바꿔요.",
+    "examplePronunciation": "コトゥヌル バックォヨ",
+    "exampleJapanese": "カーテンを替えます。",
+    "base": {
+      "korean": "바꾸다",
+      "pronunciation": "パックダ",
+      "japanese": "替える・取り替える"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "바꿔요",
+        "pronunciation": "パックォヨ",
+        "parts": [
+          "바꾸",
+          "어요"
+        ],
+        "wrong": [
+          "바꾸아요",
+          "바꺼요"
+        ],
+        "noteJa": "最後の母音が ㅜ なので 어요。꾸＋어요 は 꿔요 に縮む"
+      },
+      {
+        "kind": "past",
+        "korean": "바꿨어요",
+        "pronunciation": "パックォッソヨ",
+        "parts": [
+          "바꾸",
+          "었어요"
+        ],
+        "wrong": [
+          "바꾸았어요"
+        ],
+        "noteJa": "過去の形。꾸＋었어요 は 꿨어요 に縮む"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-31）。第21章。物を「替える・取り替える」。「A を B に替える」は A를 B로 바꿔요（겨울 이불을 여름 이불로 바꿔요）。店で「交換する」ときにも使う。「（気分が）変わる」は 바뀌어요（바뀌다）／確認：ChatGPT（2026-12-31）"
+  },
+  {
+    "id": "vocab_488",
+    "korean": "사장님",
+    "pronunciation": "サジャンニム",
+    "japanese": "店主さん・社長",
+    "partOfSpeech": "noun",
+    "genre": "people",
+    "level": 1,
+    "example": "사장님, 이거 얼마예요?",
+    "examplePronunciation": "サジャンニム イゴ オルマエヨ",
+    "exampleJapanese": "店主さん、これいくらですか？",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-31）。第21章。사장（社長）＋님（〜さま）。会社の社長のほか、店の主人（店主）を呼ぶときにもよく使う。市場のおかみさんは、親しみをこめて 이모（vocab_170）と呼ぶ／確認：ChatGPT（2026-12-31）"
+  },
+  {
+    "id": "vocab_489",
+    "korean": "골라요",
+    "pronunciation": "コルラヨ",
+    "japanese": "選びます",
+    "partOfSpeech": "verb",
+    "genre": "shopping",
+    "level": 1,
+    "example": "같이 색을 골라요.",
+    "examplePronunciation": "カチ セグル ゴルラヨ",
+    "exampleJapanese": "一緒に色を選びます。",
+    "base": {
+      "korean": "고르다",
+      "pronunciation": "コルダ",
+      "japanese": "選ぶ"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "골라요",
+        "pronunciation": "コルラヨ",
+        "parts": [
+          "고르",
+          "아요"
+        ],
+        "wrong": [
+          "고르아요",
+          "고라요"
+        ],
+        "noteJa": "르 で終わる言葉は、ㅡ が消えて ㄹ が1つ増える（르 不規則活用。몰라요 と同じ。つまずきリスト V03）"
+      },
+      {
+        "kind": "past",
+        "korean": "골랐어요",
+        "pronunciation": "コルラッソヨ",
+        "parts": [
+          "고르",
+          "았어요"
+        ],
+        "wrong": [
+          "고랐어요"
+        ],
+        "noteJa": "過去の形も ㄹ が1つ増える"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-31）。第21章。いくつかの中から「選ぶ」。店の人が 골라 보세요（選んでみてください）と言う。몰라요（知りません。vocab_215）と同じ変わり方／確認：ChatGPT（2026-12-31）"
+  },
+  {
+    "id": "vocab_490",
+    "korean": "마음에 들어요",
+    "pronunciation": "マウメ ドゥロヨ",
+    "japanese": "気に入ります",
+    "partOfSpeech": "expression",
+    "genre": "shopping",
+    "level": 1,
+    "example": "이 색이 마음에 들어요.",
+    "examplePronunciation": "イ セギ マウメ ドゥロヨ",
+    "exampleJapanese": "この色が気に入っています。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-31）。第21章。마음（心）＋에（〜に）＋들어요（入ります）。「心に入る」で「気に入る」。気に入った物には 이/가 を付ける（이 색이 마음에 들어요）。을/를 は付けない。気に入らないときは 마음에 안 들어요／確認：ChatGPT（2026-12-31）"
+  },
+  {
+    "id": "vocab_491",
+    "korean": "분홍색",
+    "pronunciation": "プノンセク",
+    "japanese": "ピンク色",
+    "partOfSpeech": "noun",
+    "genre": "shopping",
+    "level": 1,
+    "example": "분홍색을 좋아해요.",
+    "examplePronunciation": "プノンセグル ジョアヘヨ",
+    "exampleJapanese": "ピンク色が好きです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-31）。第21章。분홍（桃色）＋색（色。vocab_278）。読みは［부농색］。핑크（ピンク）とも言う／確認：ChatGPT（2026-12-31）"
+  },
+  {
+    "id": "vocab_492",
+    "korean": "하늘색",
+    "pronunciation": "ハヌルッセク",
+    "japanese": "水色",
+    "partOfSpeech": "noun",
+    "genre": "shopping",
+    "level": 1,
+    "example": "하늘색 커튼이 예뻐요.",
+    "examplePronunciation": "ハヌルッセク コトゥニ イェッポヨ",
+    "exampleJapanese": "水色のカーテンが、きれいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-31）。第21章。하늘（空）＋색（色）。「空の色」で水色。読みは［하늘쌕］／確認：ChatGPT（2026-12-31）"
+  },
+  {
+    "id": "vocab_493",
+    "korean": "남색",
+    "pronunciation": "ナムセク",
+    "japanese": "紺色",
+    "partOfSpeech": "noun",
+    "genre": "shopping",
+    "level": 1,
+    "example": "남색 커튼도 있어요.",
+    "examplePronunciation": "ナムセク コトゥンド イッソヨ",
+    "exampleJapanese": "紺色のカーテンもあります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-31）。第21章。漢字語で「藍色」。濃い青。파란색（青）より暗い色／確認：ChatGPT（2026-12-31）"
+  },
+  {
+    "id": "vocab_494",
+    "korean": "줄무늬",
+    "pronunciation": "チュルムニ",
+    "japanese": "しま模様・ストライプ",
+    "partOfSpeech": "noun",
+    "genre": "shopping",
+    "level": 1,
+    "example": "줄무늬가 마음에 들어요.",
+    "examplePronunciation": "チュルムニガ マウメ ドゥロヨ",
+    "exampleJapanese": "しま模様が気に入っています。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-31）。第21章。줄（線）＋무늬（模様）。読みは［줄무니］（ㅢ は、子音のあとでは ㅣ と読む。흰색［힌색］と同じ）／確認：ChatGPT（2026-12-31）"
+  },
+  {
+    "id": "vocab_495",
+    "korean": "꽃무늬",
+    "pronunciation": "ッコンムニ",
+    "japanese": "花柄",
+    "partOfSpeech": "noun",
+    "genre": "shopping",
+    "level": 1,
+    "example": "꽃무늬 커튼은 어때요?",
+    "examplePronunciation": "ッコンムニ コトゥヌン オッテヨ",
+    "exampleJapanese": "花柄のカーテンは、どうですか？",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-31）。第21章。꽃（花。vocab_256）＋무늬（模様）。読みは［꼰무니］（꽃 のパッチムは、ㅁ の前で ㄴ の音になる）／確認：ChatGPT（2026-12-31）"
+  },
+  {
+    "id": "vocab_496",
+    "korean": "시원해요",
+    "pronunciation": "シウォネヨ",
+    "japanese": "涼しいです・さわやかです",
+    "partOfSpeech": "adjective",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "바람이 시원해요.",
+    "examplePronunciation": "パラミ シウォネヨ",
+    "exampleJapanese": "風が涼しいです。",
+    "base": {
+      "korean": "시원하다",
+      "pronunciation": "シウォナダ",
+      "japanese": "涼しい・さわやかだ"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "시원해요",
+        "pronunciation": "シウォネヨ",
+        "parts": [
+          "시원하",
+          "여요"
+        ],
+        "wrong": [
+          "시원하요"
+        ],
+        "noteJa": "하다 で終わる言葉は、하다 が 해요 になる（つまずきリスト V01）。読みは［시워내요］"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-31）。第21章。ほどよく涼しくて、気持ちがいいときに言う。寒すぎるときは 추워요。冷たい飲み物を飲んで「すっきりする」ときや、熱いスープを飲んで「体の中からすっきりする」と感じるときにも 시원해요 と言う／確認：ChatGPT（2026-12-31）"
+  },
+  {
+    "id": "vocab_497",
+    "korean": "침대",
+    "pronunciation": "チムデ",
+    "japanese": "ベッド",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "침대 위에 이불이 있어요.",
+    "examplePronunciation": "チムデ ウィエ イブリ イッソヨ",
+    "exampleJapanese": "ベッドの上に、布団があります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-31）。第21章。漢字語で「寝台」。韓国では、ベッドで寝る人も、床に布団を敷いて寝る人もいる（コラム「韓国の布団と床暖房」）／確認：ChatGPT（2026-12-31）"
+  },
+  {
+    "id": "vocab_498",
+    "korean": "먼저",
+    "pronunciation": "モンジョ",
+    "japanese": "先に・まず",
+    "partOfSpeech": "adverb",
+    "genre": "time",
+    "level": 1,
+    "example": "먼저 창문을 열어요.",
+    "examplePronunciation": "モンジョ チャンムヌル ヨロヨ",
+    "exampleJapanese": "まず、窓を開けます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-31）。第21章。順番の「先に・まず」。먼저 가세요（お先にどうぞ）・제가 먼저 할게요（私が先にやります）／確認：ChatGPT（2026-12-31）"
+  },
+  {
+    "id": "vocab_499",
+    "korean": "가벼워요",
+    "pronunciation": "カビョウォヨ",
+    "japanese": "軽いです",
+    "partOfSpeech": "adjective",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "이 이불은 정말 가벼워요.",
+    "examplePronunciation": "イ イブルン ジョンマル ガビョウォヨ",
+    "exampleJapanese": "この布団は、本当に軽いです。",
+    "base": {
+      "korean": "가볍다",
+      "pronunciation": "カビョプタ",
+      "japanese": "軽い"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "가벼워요",
+        "pronunciation": "カビョウォヨ",
+        "parts": [
+          "가볍",
+          "어요"
+        ],
+        "wrong": [
+          "가볍어요"
+        ],
+        "noteJa": "ㅂ 不規則活用。ㅂ が 우 に変わって 워요（더워요 と同じ）"
+      },
+      {
+        "kind": "past",
+        "korean": "가벼웠어요",
+        "pronunciation": "カビョウォッソヨ",
+        "parts": [
+          "가볍",
+          "었어요"
+        ],
+        "wrong": [
+          "가볍었어요"
+        ],
+        "noteJa": "過去の形も ㅂ が 우 に変わる"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-31）。第21章。物が「軽い」。反対は 무거워요（重いです）。タメ口は 가벼워。持ってみて思わず「軽い！」と言うときは、가볍다! とも言う／確認：ChatGPT（2026-12-31）"
+  },
+  {
+    "id": "vocab_500",
+    "korean": "깨끗해요",
+    "pronunciation": "ッケックテヨ",
+    "japanese": "きれいです・清潔です",
+    "partOfSpeech": "adjective",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "방이 깨끗해요.",
+    "examplePronunciation": "パンイ ッケックテヨ",
+    "exampleJapanese": "部屋がきれいです。",
+    "base": {
+      "korean": "깨끗하다",
+      "pronunciation": "ッケックタダ",
+      "japanese": "きれいだ・清潔だ"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "깨끗해요",
+        "pronunciation": "ッケックテヨ",
+        "parts": [
+          "깨끗하",
+          "여요"
+        ],
+        "wrong": [
+          "깨끗하요"
+        ],
+        "noteJa": "하다 で終わる言葉は 해요。読みは［깨끄태요］"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-31）。第21章。よごれがなくて「きれい・清潔だ」。見た目が「きれい・かわいい」は 예뻐요（vocab_269）。読みは［깨끄태요］（ㅅ＋ㅎ が ㅌ の音になる）／確認：ChatGPT（2026-12-31）"
+  }
+]

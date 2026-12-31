@@ -183,8 +183,8 @@ export type ContentKind =
   | 'orders'
   | 'books'
 
-/** 章の番号の上限（第2部の第20章まで。Phase 8） */
-const MAX_CHAPTER = 20
+/** 章の番号の上限（第3部の第26章まで。Phase 10 区切り1 の Q1 の A で、20 から一度に上げた。教材の章が chapters.json にあるかは content.test.ts で確かめる） */
+const MAX_CHAPTER = 26
 
 // ---------- 項目を確かめる小さな関数 ----------
 

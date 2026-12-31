@@ -808,21 +808,21 @@ export function padLayer(data: Uint8ClampedArray, from: PxRect, to: PxRect, chan
 // ---------- 布団・カーテン（部屋の絵に描いてある物を描き替えた重ね絵。GAME_SPEC 6-3「部屋の模様替え」。Phase 10） ----------
 
 export interface CoverCutParams {
-  /** 線が数px ずれただけの変化は無視する（cutRoomItem の shift と同じ） */
-  shift: number
-  /** これより大きい差を、描き替えた所とする */
+  /** これより大きい差（R・G・B のうち、いちばん大きい差。ぼかしたあと）を、描き替えた所とする */
   noise: number
+  /** 差をぼかす（px。JPEG のざらつきで、1画素だけ差が出た所を消す） */
+  blur: number
   /** これより小さいかたまりは捨てる（px） */
   minArea: number
-  /** すき間をふさぐ半径（px） */
+  /** すき間をふさぐ半径（px）。閉じたあと、輪郭の中の穴は大きさによらず全部うめる */
   close: number
-  /** これより小さい穴は埋める（px。新しい柄の色が、たまたま元の色と同じだった所） */
-  hole: number
   /** 縁をなめらかにする（px） */
   feather: number
+  /** 探す範囲の外で、差が noise を超える画素がこれ（%）より多い絵は、外が元の部屋と同じになっていない（取り込まない） */
+  outside: number
 }
 
-export const DEFAULT_COVER_CUT: CoverCutParams = { shift: 2, noise: 14, minArea: 600, close: 3, hole: 6000, feather: 1.5 }
+export const DEFAULT_COVER_CUT: CoverCutParams = { noise: 8, blur: 1, minArea: 1200, close: 10, feather: 1.5, outside: 1 }
 
 export interface CoverCutResult {
   /** 切り出した範囲（元の絵の画素） */
@@ -838,9 +838,52 @@ export interface CoverCutResult {
 }
 
 /**
+ * 閉じる。範囲の端の外は「描き替えていない」として扱う（そのまま閉じると、端の近くの所が端まで広がる）
+ */
+function closeInside(mask: Uint8Array, w: number, h: number, r: number): Uint8Array {
+  const p = r + 1
+  const pw = w + 2 * p
+  const ph = h + 2 * p
+  const padded = new Uint8Array(pw * ph)
+  for (let y = 0; y < h; y++) padded.set(mask.subarray(y * w, (y + 1) * w), (y + p) * pw + p)
+  const closed = closeMask(padded, pw, ph, r)
+  const out = new Uint8Array(w * h)
+  for (let y = 0; y < h; y++) out.set(closed.subarray((y + p) * pw + p, (y + p) * pw + p + w), y * w)
+  return out
+}
+
+/**
+ * 探す範囲の外で、元の部屋の絵との差（R・G・B のうち、いちばん大きい差）が noise を超える画素の割合（%）。
+ * 布団・カーテンの絵は、描き替えた所の外を元の部屋の画素にして届く（ART_GUIDE 4-22）ので、JPEG のざらつきだけならほぼ 0。
+ * Gemini の絵を合わせただけの絵（区切り0 の試し）は 5〜12%（Phase 10 区切り1。2026-12-31）
+ */
+export function coverOutsideDiff(base: RGBPlanes, drawn: RGBPlanes, search: PxRect, noise: number): number {
+  let count = 0
+  let over = 0
+  for (let y = 0; y < base.height; y++) {
+    for (let x = 0; x < base.width; x++) {
+      if (x >= search.x0 && x < search.x1 && y >= search.y0 && y < search.y1) continue
+      const i = y * base.width + x
+      count++
+      let d = 0
+      for (let c = 0; c < 3; c++) d = Math.max(d, Math.abs((drawn.planes[c as 0 | 1 | 2][i] ?? 0) - (base.planes[c as 0 | 1 | 2][i] ?? 0)))
+      if (d > noise) over++
+    }
+  }
+  return count === 0 ? 0 : (over / count) * 100
+}
+
+/**
  * base（元の部屋の絵）と drawn（布団かカーテンだけを描き替えた絵）の差から、search の範囲で、描き替えた所を切り出す。
  * 家具（cutRoomItem）とちがい、輪郭線・影・光には分けない：描き替えた所は、描き替えた絵の色のまま、部屋の絵の上に重ねる。
  * 新しい布団・カーテンの輪郭が元より小さいときも、元の物が見えていた所は差になるので、重ね絵がおおう。
+ *
+ * 描き替えた所の外は元の部屋の画素（ART_GUIDE 4-22。coverOutsideDiff で確かめる）なので、ずれを許さず、色も合わせずに、
+ * 小さな差（noise）まで拾う。閉じたあと、輪郭の中の穴は大きさによらず全部うめる（Phase 10 区切り1 の Q2 の A。2026-12-31）。
+ * それまでは、家具と同じく数px のずれを許し、穴は小さい物だけうめていた。届いた絵では、しまの布団の灰色のしまが元の布団の影の
+ * 灰色に近く「描き替えていない」になり、しまが途切れて元の布団が透けた（描き替えた所の 2〜5% が元のまま見えた）。
+ * うめすぎても、描き替えた所の外は元の部屋と同じ画素なので、見た目は変わらない。
+ * ふつうの家具の切り出し（cutRoomItem）は変えていない。
  * 2枚は同じ大きさで、ずれていないこと（呼ぶ前に確かめる）。変わった所がなければ null
  */
 export function cutCover(base: RGBPlanes, drawn: RGBPlanes, search: PxRect, params: CoverCutParams = DEFAULT_COVER_CUT): CoverCutResult | null {
@@ -849,50 +892,21 @@ export function cutCover(base: RGBPlanes, drawn: RGBPlanes, search: PxRect, para
   const H = search.y1 - search.y0
   const N = W * H
   const bg = crop(base, search).planes
-  const raw = crop(drawn, search).planes
-  // 色のずれを合わせる。探す範囲の**外**（描き替えていない所）の、差の小さい画素だけで合わせる。
-  // 範囲の中で合わせると、新しい布団の色（淡いピンク）が元の色（白・灰色）と近いので、その画素も合わせに入り、
-  // 新しい色が元の色に寄せられて、差が消えた所に穴があいた（マットレスの前の面がまだらになった。区切り0 の試し。2026-12-31）
-  const sel = new Uint8Array(base.width * base.height)
-  for (let y = 0; y < base.height; y++) {
-    for (let x = 0; x < base.width; x++) {
-      if (x >= search.x0 && x < search.x1 && y >= search.y0 && y < search.y1) continue
-      const i = y * base.width + x
-      sel[i] = Math.max(Math.abs((drawn.planes[0][i] ?? 0) - (base.planes[0][i] ?? 0)), Math.abs((drawn.planes[1][i] ?? 0) - (base.planes[1][i] ?? 0)), Math.abs((drawn.planes[2][i] ?? 0) - (base.planes[2][i] ?? 0))) < 20 ? 1 : 0
-    }
-  }
-  const im = raw.map((p, c) => {
-    const [a, b] = fitLinear(drawn.planes[c], base.planes[c], sel)
-    return p.map((v) => clamp(v * a + b, 0, 255))
-  }) as RGBPlanes['planes']
-  // 差：両方の向きで見る。(1) 新しい絵の色が、元の絵の近くの色の範囲から外れた所（新しく描いた柄・線）と、
-  // (2) 元の絵の色が、新しい絵の近くの色の範囲から外れた所（元のしわの線・影が、新しい絵では消えた所）。
-  // (1) だけだと、元のしわの線の近くでは範囲が暗い色まで広がるので、新しい白い布地が「変わっていない」になり、
-  // 重ね絵に穴があいて、元の布団のしわが透けて見えた（区切り0 の試し。2026-12-31）
-  // 色は R・G・B に、色味（R−G・B−G）を足して比べる：淡いピンクの陰と、元の灰色の陰は、明るさが近くても色味がちがう
-  // （マットレスの前の面に、元の灰色が残った。区切り0 の試し。2026-12-31）
-  const withHue = (p: RGBPlanes['planes']): Float32Array[] => [p[0], p[1], p[2], p[0].map((v, i) => v - (p[1][i] ?? 0)), p[2].map((v, i) => v - (p[1][i] ?? 0))]
-  const bgC = withHue(bg)
-  const imC = withHue(im)
-  const lo = bgC.map((p) => rankFilter(p, W, H, P.shift, 'min'))
-  const hi = bgC.map((p) => rankFilter(p, W, H, P.shift, 'max'))
-  const loN = imC.map((p) => rankFilter(p, W, H, P.shift, 'min'))
-  const hiN = imC.map((p) => rankFilter(p, W, H, P.shift, 'max'))
+  const im = crop(drawn, search).planes
   const dRaw = new Float32Array(N)
   for (let i = 0; i < N; i++) {
     let d = 0
-    for (let c = 0; c < bgC.length; c++) {
-      const v = imC[c]?.[i] ?? 0
-      const b = bgC[c]?.[i] ?? 0
-      d = Math.max(d, (lo[c]?.[i] ?? 0) - v, v - (hi[c]?.[i] ?? 0), (loN[c]?.[i] ?? 0) - b, b - (hiN[c]?.[i] ?? 0))
-    }
+    for (let c = 0; c < 3; c++) d = Math.max(d, Math.abs((im[c as 0 | 1 | 2][i] ?? 0) - (bg[c as 0 | 1 | 2][i] ?? 0)))
     dRaw[i] = d
   }
-  const d = gaussianBlur(dRaw, W, H, 1.2)
+  const d = P.blur > 0 ? gaussianBlur(dRaw, W, H, P.blur) : dRaw
   let mask: Uint8Array = new Uint8Array(N)
   for (let i = 0; i < N; i++) mask[i] = (d[i] ?? 0) > P.noise ? 1 : 0
+  // 1画素の点を消し（開く）、すき間をふさいでから（細いしまが別々のかたまりのまま捨てられないように）、小さなかたまりを捨て、穴をうめる
+  mask = dilate(erode(mask, W, H, 1), W, H, 1)
+  mask = closeInside(mask, W, H, P.close)
   mask = keepComponents(mask, W, H, 8, (_, area) => area >= P.minArea)
-  mask = fillHoles(closeMask(mask, W, H, P.close), W, H, P.hole)
+  mask = fillHoles(mask, W, H)
   if (!mask.some((v) => v)) return null
 
   let touches = false

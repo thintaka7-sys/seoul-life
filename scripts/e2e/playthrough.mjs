@@ -702,7 +702,31 @@ async function playReading(id, P) {
   }
   for (const [i, q] of reading.questions.entries()) {
     await sleep(150)
-    if (q.type === 'find') {
+    if (q.type === 'find' && q.answer.trim().split(/\s+/).length >= 2) {
+      // 答えが2語以上（第21章 reading_019 の「산 후에」。Phase 10 区切り1）：本文の語を順に押して選び、「答える」。
+      // 選んだ札に印（aria-pressed）が付き、「選んだ言葉」に出ること・もう一度押すと選ぶのをやめることも確かめる
+      const words = q.answer.trim().split(/\s+/)
+      const hint = await mainText()
+      check(`${P}：読み物 ${id}：答えが${words.length}語の探す問題は「答えは${words.length}語です」と出て、「答える」は語を選ぶまで押せない`, hint.includes(`答えは${words.length}語です`) && (await evaluate(`[...document.querySelectorAll('button')].find((b) => b.textContent.trim() === '答える')?.disabled === true`)), hint.slice(0, 300))
+      /** 本文の中で、答えの語が続いて並ぶ所の nth 番目の札を押す */
+      const pickChip = (nth) =>
+        evaluate(`(() => { const plain = (el) => { const c = el.cloneNode(true); c.querySelectorAll('rt').forEach(r => r.remove()); return c.textContent.replace(/[\\s.,?!]/g, '') }; const words = ${JSON.stringify(words)}; for (const line of document.querySelectorAll('.reading__find')) { const chips = [...line.querySelectorAll('.find-chip')]; const i = chips.findIndex((_, s) => words.every((w, k) => chips[s + k] !== undefined && plain(chips[s + k]) === w)); if (i >= 0) { chips[i + ${nth}].click(); return true } } return false })()`)
+      // 2つ目の語を先に押して、もう一度押して外す（選び直しの確かめ）
+      await pickChip(1)
+      await sleep(80)
+      const pressed1 = await evaluate(`document.querySelectorAll('.find-chip[aria-pressed="true"]').length`)
+      await pickChip(1)
+      await sleep(80)
+      const pressed0 = await evaluate(`document.querySelectorAll('.find-chip[aria-pressed="true"]').length`)
+      for (let k = 0; k < words.length; k++) {
+        await pickChip(k)
+        await sleep(80)
+      }
+      const picked = await evaluate(`document.querySelector('.find-selection__picked')?.textContent ?? ''`)
+      check(`${P}：読み物 ${id}：押した語に印が付き、もう一度押すと外れる。選んだ言葉に「${q.answer}」`, pressed1 === 1 && pressed0 === 0 && (await evaluate(`document.querySelectorAll('.find-chip[aria-pressed="true"]').length`)) === words.length && picked.includes(q.answer), JSON.stringify({ pressed1, pressed0, picked }))
+      await shot(`find-${P.split(' ')[0]}-${id}`)
+      await click('答える')
+    } else if (q.type === 'find') {
       await evaluate(`(() => { const plain = (el) => { const c = el.cloneNode(true); c.querySelectorAll('rt').forEach(r => r.remove()); return c.textContent.replace(/[\\s.,?!]/g, '') }; const b = [...document.querySelectorAll('.find-chip')].find(b => plain(b) === ${JSON.stringify(q.answer)}); if (b) b.click() })()`)
     } else if (q.type === 'choice') {
       const c = q.choices.find((x) => x.correct)

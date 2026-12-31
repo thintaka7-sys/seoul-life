@@ -3527,6 +3527,35 @@ GAME_SPEC 6-3「部屋の模様替え」の布団・カーテンの絵です。�
 
 ---
 
+### 4-23. 第21章の絵（2026-12-31）
+
+第21章「部屋の模様替え」の絵です。布団・カーテンは 4-22 の決まりで作りました（元の `bg_home_room` を1枚だけ添付し、新しいチャットで1枚ずつ）。開発者が柄を選びました（布団：韓国の伝統柄のキルト・ピンクの水玉・白と灰色のしま、カーテン：水色・緑の小花・紺）。
+
+- **合わせ方**：align_room.py で元の部屋に合わせ（外側の平均差 2.8〜3.8）、`content-drafts/phase10-ch21/_scripts/clean_cover.py` で、描き替えた所だけを残して、ほかを `bg_home_room` の画素に戻しました。描き替えた所の範囲は、布団3枚（カーテン3枚）で同じ形にそろえました（布団は部屋の 8.3％、カーテンは 7.1％。カーテンは3枚のうち2枚以上で変わった所）。しまの布団は元の布団と色が近く、差だけでは範囲が欠けたためです。
+- ピンクの水玉と緑の小花は、試し（2026-12-30。content-drafts/remodel-trial/）の絵をそのまま使いました。
+
+**場面の背景 `bg_bedding_shop`**（市場の中の小さな布団屋。第21章 event_102。施設にはしない）：`bg_market` を絵柄の見本として添付。
+
+```
+Use the attached illustration only as a style reference (same art style, line work, coloring, lighting quality and level of detail; do not copy its contents). Draw a new vertical 9:16 background for a visual novel: the front of a small bedding shop inside a traditional Korean market alley in the daytime in late spring. The shop counter and shelves are packed with neatly folded quilts and duvets in many soft colors and patterns (pastel patchwork, stripes, polka dots, solid colors), stacked pillows, rolled summer mats, and a rack with a few curtains hanging in different colors. Under a simple awning, with warm natural daylight. In the background, the market alley continues with other stalls. Eye-level view from the customer's position, with an open area of floor in the center foreground where characters can stand. No people. No readable text, no letters or numbers on signs.
+```
+
+**布団**（`bg_home_room` を添付。〈 〉の所だけ替える）：
+
+```
+Edit the attached room illustration. Keep exactly the same composition, camera, art style, line work, colors and lighting, and keep every object exactly as it is. Change ONLY the bedding on the bed: the bed is now neatly made with 〈a Korean traditional patchwork quilt (bojagi style): soft pastel squares and rectangles of pink, jade green, butter yellow, light blue and cream sewn together with fine white stitching〉, spread smoothly with the top edge folded back a little near the pillow, and the same white pillow plumped in the same place. The quilt must stay inside the current outline of the mattress and must not hang lower than the current blanket. Do not change the wooden bed frame, the headboard, the curtains, the window view, the table, the fridge, the floor or the sunlight beams. No text.
+```
+- しま：〈a smooth hotel-style duvet with thin white and light gray vertical stripes running from the pillow to the foot of the bed〉。ピンクの水玉：〈a smooth duvet in soft pastel pink with small white polka dots〉。
+
+**カーテン**（`bg_home_room` を添付）：
+
+```
+Edit the attached room illustration. Keep exactly the same composition, camera, art style, line work, colors and lighting, and keep every object exactly as it is. Change ONLY the two curtains: keep their exact shape, folds, outline, length, rings on the rod and the tie-back bands in the same place, and only change the fabric to 〈a plain light sky blue cloth with no pattern (the tie-back bands can be white)〉. The window view, bed, blanket, table, laptop, fridge, kitchen, walls, floor and sunlight beams must not change at all. No text.
+```
+- 紺：〈a plain deep navy blue cloth with no pattern, with soft highlights where the afternoon light hits the folds (the tie-back bands can be white)〉。緑の小花：〈a soft sage green cloth with a small, sparse white flower pattern〉。
+
+---
+
 ## 5. 保存と受け渡し
 
 できた画像は、次の名前で保存します。Gemini の「フルサイズでダウンロード」は JPEG（`.jpg`・`.jpeg`・`.jpe`）で保存されるようになりました。拡張子はそのまま（`.jpg`・`.jpeg`・`.jpe` のどれか）で、名前の前の部分だけ表の名前にします（例：`bg_airport.jpe`）。前に作った PNG はそのままでかまいません。PNG に変換しても画質は良くならないので、変換はいりません。
@@ -3715,6 +3744,13 @@ GAME_SPEC 6-3「部屋の模様替え」の布団・カーテンの絵です。�
 | 家具：桜色の手編みの敷物を部屋に敷いた絵（第20章） | `room_knit_rug`（.jpg・.jpeg・.jpe のどれか） |
 | 家具：桜の枝を挿した大きなつぼ（第20章） | `fur_cherry_jar`（.jpg・.jpeg・.jpe のどれか） |
 | 家具：桜の枝を挿した大きなつぼを部屋に描き込んだ絵（第20章） | `room_cherry_jar`（.jpg・.jpeg・.jpe のどれか） |
+| 場面の背景：市場の布団屋（第21章） | `bg_bedding_shop`（.jpg・.jpeg・.jpe のどれか） |
+| 布団：韓国の伝統柄のキルト（第21章。4-22） | `room_bedding_quilt`（.jpg・.jpeg・.jpe のどれか） |
+| 布団：ピンクの水玉（第21章。4-22） | `room_bedding_pink`（.jpg・.jpeg・.jpe のどれか） |
+| 布団：白と灰色のしま（第21章。4-22） | `room_bedding_stripe`（.jpg・.jpeg・.jpe のどれか） |
+| カーテン：水色（第21章。4-22） | `room_curtain_skyblue`（.jpg・.jpeg・.jpe のどれか） |
+| カーテン：緑の小花（第21章。4-22） | `room_curtain_green`（.jpg・.jpeg・.jpe のどれか） |
+| カーテン：紺（第21章。4-22） | `room_curtain_navy`（.jpg・.jpeg・.jpe のどれか） |
 - JPEG のまま受け取って加工できるようにする作業は、Claude Code に頼みます（`.jpg`・`.jpeg`・`.jpe`・`.png` のどれでも読めるようにする）。
 - 立ち絵を JPEG で作ると、緑の背景との境目が少しにじむことがあります。透明にした後の縁を、確認用の画像で確かめます。
 - 置き場所は、プロジェクトの `assets-inbox/` フォルダです。背景を透明にする処理、表情ごとの切り分け、縮小、軽い形式（WebP）への変換は、Claude Codeが行います。

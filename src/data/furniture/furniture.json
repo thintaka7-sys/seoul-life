@@ -692,5 +692,83 @@
     "vocab": "vocab_189",
     "reviewed": true,
     "notes": "教材側で作成（2026-12-29）。第20章で足す家具（PART2_MATERIALS_PLAN 5-1：桜の枝を挿した大きなつぼ。床（右手前）・買う・Lv.11・第20章のあと。開発者が「計画どおり」を選んだ）。韓国語の名前は vocab_189（항아리。つぼ・かめ）。絵は fur_cherry_jar・room_cherry_jar（クリーム白のまん丸のつぼ〔韓国の白磁の 달항아리 のような形〕に、満開の桜の枝。部屋では、クリスマスツリー〔furniture_043〕と同じ所。横 70.6〜99.9％・縦 74.2〜100％）。値段は、第19章の地図（360）より少し高い 380／確認：ChatGPT（2026-12-29）"
+  },
+  {
+    "id": "furniture_056",
+    "nameJa": "韓国の伝統柄のキルト",
+    "slot": "bedding",
+    "price": null,
+    "level": null,
+    "milestone": null,
+    "giftEvent": "event_103",
+    "image": "bedding_quilt",
+    "vocab": "vocab_432",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-31）。第21章で足す布団・カーテン（区切り0 の「部屋の模様替え」。GAME_SPEC 6-3・CONTENT_FORMAT 29章）。開発者が選んだ柄（2026-12-31）。布団（置き場所 bedding）・もらう。市場の布団屋で、ハナのすすめで選ぶ（story_076・market_009）。event_103（ハナと模様替え）を終えたときにもらい、布団の場所に自動で置かれる（giftEvent）。韓国語の名前は vocab_432（이불。第18章）。絵は room_bedding_quilt（ポジャギ〔조각보〕のつぎはぎ柄のキルト：ピンク・ひすい色・黄色・水色・クリーム色の四角を白い糸で縫い合わせたもの。ART_GUIDE 4-23）／確認：ChatGPT（2026-12-31）"
+  },
+  {
+    "id": "furniture_057",
+    "nameJa": "ピンクの水玉の布団",
+    "slot": "bedding",
+    "price": 220,
+    "level": 11,
+    "milestone": null,
+    "afterEvent": "event_105",
+    "image": "bedding_pink",
+    "vocab": "vocab_491",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-31）。第21章で足す布団・カーテン（区切り0 の「部屋の模様替え」。GAME_SPEC 6-3・CONTENT_FORMAT 29章）。開発者が選んだ柄（2026-12-31）。布団・買う・Lv.11・第21章のあと。韓国語の名前は vocab_491（분홍색。ピンク色）。絵は room_bedding_pink（淡いピンクに白い水玉の掛け布団。試し〔2026-12-30〕の絵）。値段は 200〜300 の案（DESIGN）から／確認：ChatGPT（2026-12-31）"
+  },
+  {
+    "id": "furniture_058",
+    "nameJa": "白と灰色のしまの布団",
+    "slot": "bedding",
+    "price": 240,
+    "level": 12,
+    "milestone": null,
+    "afterEvent": "event_105",
+    "image": "bedding_stripe",
+    "vocab": "vocab_494",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-31）。第21章で足す布団・カーテン（区切り0 の「部屋の模様替え」。GAME_SPEC 6-3・CONTENT_FORMAT 29章）。開発者が選んだ柄（2026-12-31）。布団・買う・Lv.12・第21章のあと。韓国語の名前は vocab_494（줄무늬。しま模様）。絵は room_bedding_stripe（白と薄い灰色の細いたてじまの、ホテルのような掛け布団）／確認：ChatGPT（2026-12-31）"
+  },
+  {
+    "id": "furniture_059",
+    "nameJa": "水色のカーテン",
+    "slot": "curtain",
+    "price": null,
+    "level": null,
+    "milestone": null,
+    "giftEvent": "event_103",
+    "image": "curtain_skyblue",
+    "vocab": "vocab_492",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-31）。第21章で足す布団・カーテン（区切り0 の「部屋の模様替え」。GAME_SPEC 6-3・CONTENT_FORMAT 29章）。開発者が選んだ柄（2026-12-31）。カーテン（置き場所 curtain）・もらう。市場の布団屋で選ぶ（market_009。하늘색으로 할게요）。event_103 を終えたときにもらい、カーテンの場所に自動で置かれる（giftEvent）。韓国語の名前は vocab_492（하늘색。水色）。絵は room_curtain_skyblue（無地の水色。留め帯は白）／確認：ChatGPT（2026-12-31）"
+  },
+  {
+    "id": "furniture_060",
+    "nameJa": "緑の小花のカーテン",
+    "slot": "curtain",
+    "price": 260,
+    "level": 12,
+    "milestone": null,
+    "afterEvent": "event_105",
+    "image": "curtain_green",
+    "vocab": "vocab_495",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-31）。第21章で足す布団・カーテン（区切り0 の「部屋の模様替え」。GAME_SPEC 6-3・CONTENT_FORMAT 29章）。開発者が選んだ柄（2026-12-31）。カーテン・買う・Lv.12・第21章のあと。韓国語の名前は vocab_495（꽃무늬。花柄）。絵は room_curtain_green（やわらかい緑に、小さな白い花の柄。試し〔2026-12-30〕の絵）／確認：ChatGPT（2026-12-31）"
+  },
+  {
+    "id": "furniture_061",
+    "nameJa": "紺のカーテン",
+    "slot": "curtain",
+    "price": 200,
+    "level": 11,
+    "milestone": null,
+    "afterEvent": "event_105",
+    "image": "curtain_navy",
+    "vocab": "vocab_493",
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-31）。第21章で足す布団・カーテン（区切り0 の「部屋の模様替え」。GAME_SPEC 6-3・CONTENT_FORMAT 29章）。開発者が選んだ柄（2026-12-31）。カーテン・買う・Lv.11・第21章のあと。韓国語の名前は vocab_493（남색。紺色）。絵は room_curtain_navy（無地の紺。ひだに午後の光のハイライト。留め帯は白）／確認：ChatGPT（2026-12-31）"
   }
 ]

@@ -1,0 +1,229 @@
+[
+  {
+    "id": "reading_019",
+    "chapter": 21,
+    "titleJa": "ハナからの返事",
+    "style": "message",
+    "lines": [
+      {
+        "korean": "시장 안에 이불 가게가 있어!",
+        "pronunciation": "シジャン アネ イブル ガゲガ イッソ",
+        "japanese": "市場の中に、布団屋があるよ！",
+        "glosses": [
+          {
+            "text": "시장",
+            "vocab": "vocab_169"
+          },
+          {
+            "text": "안에",
+            "vocab": "vocab_158",
+            "noteJa": "안（中）＋에"
+          },
+          {
+            "text": "이불 가게가",
+            "vocab": "vocab_267",
+            "noteJa": "이불（布団）＋가게（店）＋가。「布団屋」"
+          },
+          {
+            "text": "있어",
+            "vocab": "vocab_087",
+            "noteJa": "있어요 のタメ口"
+          }
+        ]
+      },
+      {
+        "korean": "여름 이불도 커튼도 다 있어.",
+        "pronunciation": "ヨルム ニブルド コトゥンド ダ イッソ",
+        "japanese": "夏の布団も、カーテンも、全部あるよ。",
+        "glosses": [
+          {
+            "text": "여름 이불도",
+            "vocab": "vocab_481",
+            "noteJa": "여름（夏）＋이불＋도（〜も）。［여름니불도］"
+          },
+          {
+            "text": "커튼도",
+            "vocab": "vocab_486",
+            "noteJa": "커튼＋도"
+          },
+          {
+            "text": "다",
+            "pronunciation": "タ",
+            "japanese": "全部"
+          },
+          {
+            "text": "있어",
+            "vocab": "vocab_087",
+            "noteJa": "있어요 のタメ口"
+          }
+        ]
+      },
+      {
+        "korean": "내일 토요일이니까 같이 가자!",
+        "pronunciation": "ネイル トヨイリニッカ ガチ ガジャ",
+        "japanese": "明日は土曜日だから、一緒に行こう！",
+        "glosses": [
+          {
+            "text": "내일",
+            "vocab": "vocab_194"
+          },
+          {
+            "text": "토요일이니까",
+            "pronunciation": "トヨイリニッカ",
+            "japanese": "土曜日だから",
+            "noteJa": "토요일（土曜日）＋이니까（〜だから。grammar_037）"
+          },
+          {
+            "text": "같이",
+            "vocab": "vocab_112"
+          },
+          {
+            "text": "가자",
+            "pronunciation": "カジャ",
+            "japanese": "行こう",
+            "noteJa": "가다＋자（〜しよう。タメ口）"
+          }
+        ]
+      },
+      {
+        "korean": "이불 보기 전에 시장에서 점심 먹자.",
+        "pronunciation": "イブル ボギ ジョネ シジャンエソ ジョムシム モクチャ",
+        "japanese": "布団を見る前に、市場でお昼を食べよう。",
+        "glosses": [
+          {
+            "text": "이불",
+            "vocab": "vocab_432"
+          },
+          {
+            "text": "보기 전에",
+            "vocab": "vocab_196",
+            "noteJa": "보다（見る）＋기 전에（〜する前に。grammar_041）"
+          },
+          {
+            "text": "시장에서",
+            "vocab": "vocab_169",
+            "noteJa": "시장＋에서（〜で）"
+          },
+          {
+            "text": "점심",
+            "vocab": "vocab_331"
+          },
+          {
+            "text": "먹자",
+            "vocab": "vocab_165",
+            "noteJa": "먹다＋자（〜しよう）。［먹짜］"
+          }
+        ]
+      },
+      {
+        "korean": "11시 반에 시장 앞에서 만나!",
+        "pronunciation": "ヨランシ バネ シジャン アペソ マンナ",
+        "japanese": "11時半に、市場の前で会おう！",
+        "glosses": [
+          {
+            "text": "11시",
+            "vocab": "vocab_198",
+            "noteJa": "열한 시 と読む。［여란 시］"
+          },
+          {
+            "text": "반에",
+            "pronunciation": "パネ",
+            "japanese": "半に",
+            "noteJa": "반（半）＋에"
+          },
+          {
+            "text": "시장",
+            "vocab": "vocab_169"
+          },
+          {
+            "text": "앞에서",
+            "vocab": "vocab_139",
+            "noteJa": "앞（前）＋에서（〜で）"
+          },
+          {
+            "text": "만나",
+            "vocab": "vocab_195",
+            "noteJa": "만나요 のタメ口"
+          }
+        ]
+      },
+      {
+        "korean": "이불을 산 후에 맛있는 것도 사 가자!",
+        "pronunciation": "イブルル サン フエ マシンヌン ゴット サ ガジャ",
+        "japanese": "布団を買った後に、おいしい物も買って帰ろう！",
+        "glosses": [
+          {
+            "text": "이불을",
+            "vocab": "vocab_432",
+            "noteJa": "이불＋을"
+          },
+          {
+            "text": "산 후에",
+            "vocab": "vocab_263",
+            "noteJa": "사다（買う）＋ㄴ 후에（〜した後に。grammar_042）"
+          },
+          {
+            "text": "맛있는 것도",
+            "vocab": "vocab_063",
+            "noteJa": "맛있다＋는（〜な。있다・없다 で終わる言葉は 는 を付ける）＋것（物）＋도（〜も）。［마신는 걷또］"
+          },
+          {
+            "text": "사 가자",
+            "pronunciation": "サ ガジャ",
+            "japanese": "買って帰ろう",
+            "noteJa": "사다（買う）＋아 가다（〜して行く）＋자（〜しよう）"
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "type": "choice",
+        "questionJa": "明日、どこで会う？",
+        "choices": [
+          {
+            "textJa": "市場の前",
+            "correct": true
+          },
+          {
+            "textJa": "布団屋の前",
+            "correct": false
+          },
+          {
+            "textJa": "ハナの家の前",
+            "correct": false
+          }
+        ],
+        "explanationJa": "시장 앞에서 만나（シジャン アペソ マンナ）は「市場の前で会おう」です。앞（前）＋에서（〜で）。時間は 11시 반（11時半）です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "布団を見る前に、何をする？",
+        "choices": [
+          {
+            "textJa": "市場でお昼を食べる",
+            "correct": true
+          },
+          {
+            "textJa": "市場でおいしい物を買う",
+            "correct": false
+          },
+          {
+            "textJa": "カーテンを見る",
+            "correct": false
+          }
+        ],
+        "explanationJa": "이불 보기 전에 시장에서 점심 먹자 は「布団を見る前に、市場でお昼を食べよう」です。보기 전에 は「見る前に」（grammar_041）。おいしい物は、布団を買った後に買います（산 후에）。"
+      },
+      {
+        "type": "find",
+        "findIn": "lines",
+        "questionJa": "「買った後に」はどれ？本文から探して押そう",
+        "answer": "산 후에",
+        "explanationJa": "산 후에（サン フエ）は「買った後に」です。사다（買う）に ㄴ 후에 を付けた形です（grammar_042）。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-31）。第21章（event_100。先生との授業のあと、主人公が「夏の布団、どこで買えばいいかな」と送ったメッセージへの、ハナの返事。style: message。ハナが送ったもの〔sent は付けない〕）。タメ口（있어・가자・먹자・만나・사 가자）。-기 전에（보기 전에）と -(으)ㄴ 후에（산 후에）を1つずつ。11시 반 は［여란 시 반］。明日（土曜日）の流れ：11時半に市場の前 → おかみの屋台でお昼（event_101）→ 布団屋（event_102）／確認：ChatGPT（2026-12-31）"
+  }
+]

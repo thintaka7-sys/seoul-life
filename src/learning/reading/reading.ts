@@ -54,3 +54,32 @@ export function readingPracticeQuestion(reading: Reading, index: number, random:
 export function isFoundAnswer(answer: string, tapped: string): boolean {
   return normalizeAnswer(textChunks(tapped).join(' ')) === normalizeAnswer(textChunks(answer).join(' '))
 }
+
+/** 答えのまとまり（空白で区切った語）の数。2つ以上なら、本文の語を順に押して選んで答える（第21章 reading_019 の「산 후에」。Phase 10 区切り1） */
+export function foundAnswerChunks(answer: string): number {
+  return textChunks(answer).length
+}
+
+/** 本文の中で選んだ語（何文目の、何番目のまとまりか） */
+export type FoundPick = { line: number; index: number; text: string }
+
+/**
+ * 語を選んで答える問題の正解か。選んだ語が同じ文の中で続いていて（押した順は問わず、本文の順に並べる）、
+ * つなげると答えと同じなら正解。1つも選んでいなければ不正解
+ */
+export function isFoundSelection(answer: string, picks: readonly FoundPick[]): boolean {
+  if (picks.length === 0) return false
+  const sorted = [...picks].sort((a, b) => a.line - b.line || a.index - b.index)
+  const first = sorted[0]
+  if (first === undefined) return false
+  const together = sorted.every((p, i) => p.line === first.line && p.index === first.index + i)
+  return together && isFoundAnswer(answer, sorted.map((p) => p.text).join(' '))
+}
+
+/** 選んだ語を本文の順に並べて、空白でつないだもの（画面の「選んだ言葉」と、まちがえたときの記録） */
+export function foundSelectionText(picks: readonly FoundPick[]): string {
+  return [...picks]
+    .sort((a, b) => a.line - b.line || a.index - b.index)
+    .map((p) => p.text)
+    .join(' ')
+}

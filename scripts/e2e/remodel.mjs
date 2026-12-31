@@ -186,6 +186,8 @@ if (coverItems.length === 0) {
     // 持ち物：小さな絵と「使っています」
     await click('持ち物')
     await sleep(300)
+    // 小さな絵が読み込まれるまで待つ（本物の絵が6つ入ると、0.3秒では読み終わらないことがある。Phase 10 区切り1）
+    await roomImagesLoaded('section[aria-label="持ち物"] .furniture-thumb')
     const items = await evaluate(`[...document.querySelectorAll('section[aria-label="持ち物"] .catalog-item')].filter((li) => ${JSON.stringify(coverItems.map((f) => f.id))}.includes(li.dataset.id)).map((li) => ({ id: li.dataset.id, text: li.innerText, img: (() => { const i = li.querySelector('.furniture-thumb img'); return i !== null && i.complete && i.naturalWidth > 0 && i.getAttribute('src').includes('assets/fur/') })() }))`)
     check(`${P} 持ち物：布団・カーテンに小さな絵（room_ から作った fur/）。使っている物は「カーテンに使っています」、しまった物は「しまってあります（布団に使えます）」`, items.length === coverItems.length && items.every((i) => i.img) && items.some((i) => i.id === cur.id && i.text.includes('カーテンに使っています')) && items.some((i) => i.id === bed.id && i.text.includes('しまってあります（布団に使えます）')), JSON.stringify(items))
     if (W === 375) await shot('375-05-items')

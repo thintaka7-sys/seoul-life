@@ -4027,6 +4027,30 @@ h2.step-heading {
   background: var(--color-warn-bg);
 }
 
+/* 答えが2語以上の探す問題で、選んでいる語（Phase 10 区切り1） */
+.find-chip--picked,
+.find-chip--picked:hover {
+  border-style: solid;
+  background: var(--color-warn-bg);
+  font-weight: 700;
+}
+
+.find-selection {
+  display: grid;
+  gap: 8px;
+}
+
+.find-selection__picked {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.find-selection__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .reading-step,
 .order-step {
   display: grid;

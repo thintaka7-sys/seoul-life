@@ -1,0 +1,2297 @@
+[
+  {
+    "id": "market_008",
+    "chapter": 21,
+    "location": "market",
+    "character": "market_vendor",
+    "turns": [
+      {
+        "task": "「夏の布団を買いに来ました」と言おう",
+        "lines": [
+          {
+            "speaker": "market_vendor",
+            "korean": "어머, 둘이 같이 왔네요! 오늘은 시장에 뭐 사러 왔어요?",
+            "pronunciation": "オモ トゥリ ガチ ワンネヨ オヌルン シジャンエ ムォ サロ ワッソヨ",
+            "japanese": "あら、ふたりで来たのね！今日は、市場に何を買いに来たんですか？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "어머",
+                "pronunciation": "オモ",
+                "japanese": "あら",
+                "noteJa": "女性がよく使う、おどろいたときの言葉"
+              },
+              {
+                "text": "둘이",
+                "vocab": "vocab_021",
+                "noteJa": "둘（2つ・ふたり）＋이。「ふたりで」"
+              },
+              {
+                "text": "같이",
+                "vocab": "vocab_112"
+              },
+              {
+                "text": "왔네요",
+                "vocab": "vocab_340",
+                "noteJa": "오다 の過去の形＋네요（grammar_033）。［완네요］"
+              },
+              {
+                "text": "오늘은",
+                "vocab": "vocab_045",
+                "noteJa": "오늘＋은"
+              },
+              {
+                "text": "시장에",
+                "vocab": "vocab_169",
+                "noteJa": "시장＋에"
+              },
+              {
+                "text": "뭐",
+                "pronunciation": "ムォ",
+                "japanese": "何"
+              },
+              {
+                "text": "사러 왔어요",
+                "vocab": "vocab_263",
+                "noteJa": "사다（買う）＋러 오다（〜しに来る。grammar_029）の過去の形"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "여름 이불을 사러 왔어요.",
+            "pronunciation": "ヨルム ニブルル サロ ワッソヨ",
+            "japanese": "夏の布団を買いに来ました。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "market_vendor",
+                "korean": "이불이요? 맞아요, 이제 덥죠!",
+                "pronunciation": "イブリヨ マジャヨ イジェ ドプチョ",
+                "japanese": "布団ですか？そうですね、もう暑いですもんね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "이불이요",
+                    "vocab": "vocab_432",
+                    "noteJa": "이불＋이요。聞き返す言い方"
+                  },
+                  {
+                    "text": "맞아요",
+                    "vocab": "vocab_420"
+                  },
+                  {
+                    "text": "이제",
+                    "pronunciation": "イジェ",
+                    "japanese": "もう・今では"
+                  },
+                  {
+                    "text": "덥죠",
+                    "vocab": "vocab_482",
+                    "noteJa": "덥다（暑い）＋죠（〜でしょう）。［덥쪼］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "여름 이불을 사고 왔어요.",
+            "pronunciation": "ヨルム ニブルル サゴ ワッソヨ",
+            "japanese": "（「買ってから来た」になる）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "market_vendor",
+                "korean": "어머, 벌써 샀어요? 그럼 오늘은 뭐 사러 왔어요?",
+                "pronunciation": "オモ ポルッソ サッソヨ クロム オヌルン ムォ サロ ワッソヨ",
+                "japanese": "あら、もう買ったんですか？じゃあ、今日は何を買いに来たの？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "어머",
+                    "pronunciation": "オモ",
+                    "japanese": "あら"
+                  },
+                  {
+                    "text": "벌써",
+                    "vocab": "vocab_468"
+                  },
+                  {
+                    "text": "샀어요",
+                    "vocab": "vocab_263",
+                    "noteJa": "사다 の過去の形"
+                  },
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "오늘은",
+                    "vocab": "vocab_045",
+                    "noteJa": "오늘＋은"
+                  },
+                  {
+                    "text": "뭐",
+                    "pronunciation": "ムォ",
+                    "japanese": "何"
+                  },
+                  {
+                    "text": "사러 왔어요",
+                    "vocab": "vocab_263",
+                    "noteJa": "사다＋러 오다（〜しに来る。grammar_029）の過去の形。「〜しに来た」は 사러"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "겨울 이불을 사러 왔어요.",
+            "pronunciation": "キョウル リブルル サロ ワッソヨ",
+            "japanese": "（冬の布団になっている）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "market_vendor",
+                "korean": "겨울 이불? 지금은 5월이에요! 하하.",
+                "pronunciation": "キョウル リブル チグムン オウォリエヨ ハハ",
+                "japanese": "冬の布団？今は5月ですよ！ははは。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "겨울 이불",
+                    "vocab": "vocab_432",
+                    "noteJa": "겨울（冬）＋이불。［겨울리불］"
+                  },
+                  {
+                    "text": "지금은",
+                    "vocab": "vocab_086",
+                    "noteJa": "지금＋은"
+                  },
+                  {
+                    "text": "5월이에요",
+                    "pronunciation": "オウォリエヨ",
+                    "japanese": "5月です",
+                    "noteJa": "오월＋이에요"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "夏の布団を買いに来ました",
+          "answers": [
+            "여름 이불을 사러 왔어요.",
+            "여름 이불 사러 왔어요.",
+            "오늘은 여름 이불을 사러 왔어요.",
+            "여름 이불을 사러 왔어요!",
+            "이모, 여름 이불을 사러 왔어요."
+          ]
+        }
+      },
+      {
+        "task": "「じゃあ、ご飯を食べた後に行きます」と言おう",
+        "lines": [
+          {
+            "speaker": "market_vendor",
+            "korean": "이불은 저쪽 이불 가게가 제일 좋아요. 사장님이 정말 친절해요.",
+            "pronunciation": "イブルン ジョッチョク イブル ガゲガ ジェイル ジョアヨ サジャンニミ ジョンマル チンジョレヨ",
+            "japanese": "布団なら、あっちの布団屋がいちばんいいですよ。店主さんが、とても親切なんです。",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "이불은",
+                "vocab": "vocab_432",
+                "noteJa": "이불＋은"
+              },
+              {
+                "text": "저쪽",
+                "pronunciation": "チョッチョク",
+                "japanese": "あっち",
+                "noteJa": "저（あの）＋쪽（〜の方）"
+              },
+              {
+                "text": "이불 가게가",
+                "vocab": "vocab_267",
+                "noteJa": "이불（布団）＋가게（店）＋가。「布団屋」"
+              },
+              {
+                "text": "제일",
+                "pronunciation": "チェイル",
+                "japanese": "いちばん"
+              },
+              {
+                "text": "좋아요",
+                "vocab": "vocab_113"
+              },
+              {
+                "text": "사장님이",
+                "vocab": "vocab_488",
+                "noteJa": "사장님＋이"
+              },
+              {
+                "text": "정말",
+                "vocab": "vocab_243"
+              },
+              {
+                "text": "친절해요",
+                "pronunciation": "チンジョレヨ",
+                "japanese": "親切です",
+                "noteJa": "漢字語で「親切」＋하다。［친저래요］"
+              }
+            ]
+          },
+          {
+            "speaker": "market_vendor",
+            "korean": "아, 그런데 이불 가게는 점심시간에 문을 닫아요.",
+            "pronunciation": "ア クロンデ イブル ガゲヌン ジョムシムッシガネ ムヌル ダダヨ",
+            "japanese": "あ、でも、布団屋はお昼休みの時間は閉まっているんですよ。",
+            "expression": "normal",
+            "glosses": [
+              {
+                "text": "아",
+                "pronunciation": "ア",
+                "japanese": "あ"
+              },
+              {
+                "text": "그런데",
+                "pronunciation": "クロンデ",
+                "japanese": "でも・ところで"
+              },
+              {
+                "text": "이불 가게는",
+                "vocab": "vocab_267",
+                "noteJa": "이불 가게（布団屋）＋는"
+              },
+              {
+                "text": "점심시간에",
+                "vocab": "vocab_331",
+                "noteJa": "점심（昼）＋시간（時間）＋에。お昼休みの時間。［점심씨가네］"
+              },
+              {
+                "text": "문을",
+                "pronunciation": "ムヌル",
+                "japanese": "ドアを・店を",
+                "noteJa": "문（ドア・門）＋을"
+              },
+              {
+                "text": "닫아요",
+                "pronunciation": "タダヨ",
+                "japanese": "閉めます",
+                "noteJa": "닫다（閉める）。문을 닫아요 で「店を閉めます」"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "그럼 밥을 먹은 후에 갈게요.",
+            "pronunciation": "クロム バブル モグン フエ ガルッケヨ",
+            "japanese": "じゃあ、ご飯を食べた後に行きます。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "market_vendor",
+                "korean": "좋아요! 그럼 떡볶이부터 드세요!",
+                "pronunciation": "チョアヨ クロム ットクポッキブト ドゥセヨ",
+                "japanese": "いいですね！じゃあ、まずはトッポッキから召し上がれ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  },
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "떡볶이부터",
+                    "vocab": "vocab_168",
+                    "noteJa": "떡볶이＋부터（〜から）"
+                  },
+                  {
+                    "text": "드세요",
+                    "vocab": "vocab_233"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "그럼 밥을 먹는 후에 갈게요.",
+            "pronunciation": "クロム バブル モンヌン フエ ガルッケヨ",
+            "japanese": "（「食べた後に」の形がまちがっている）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "market_vendor",
+                "korean": "하하, 먹는 후에? 먹은 후에, 맞죠?",
+                "pronunciation": "ハハ モンヌン フエ モグン フエ マッチョ",
+                "japanese": "ははは、「モンヌン フエ」？「モグン フエ」でしょう？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "먹는 후에",
+                    "pronunciation": "モンヌン フエ",
+                    "japanese": "（まちがった形）"
+                  },
+                  {
+                    "text": "먹은 후에",
+                    "vocab": "vocab_165",
+                    "noteJa": "먹다＋은 후에（〜した後に）。「食べた後に」は 먹은 후에（grammar_042）"
+                  },
+                  {
+                    "text": "맞죠",
+                    "vocab": "vocab_420",
+                    "noteJa": "맞다（合っている）＋죠。［맏쪼］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "그럼 밥을 먹기 전에 갈게요.",
+            "pronunciation": "クロム バブル モクキ ジョネ ガルッケヨ",
+            "japanese": "（「食べる前に」になる。布団屋は今、閉まっている）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "market_vendor",
+                "korean": "지금은 문을 닫았어요! 먹은 후에 가요.",
+                "pronunciation": "チグムン ムヌル ダダッソヨ モグン フエ ガヨ",
+                "japanese": "今は閉まっていますよ！食べた後に行きなさいな。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "지금은",
+                    "vocab": "vocab_086",
+                    "noteJa": "지금＋은"
+                  },
+                  {
+                    "text": "문을",
+                    "pronunciation": "ムヌル",
+                    "japanese": "店を"
+                  },
+                  {
+                    "text": "닫았어요",
+                    "pronunciation": "タダッソヨ",
+                    "japanese": "閉めました",
+                    "noteJa": "닫다 の過去の形。「閉まっています」"
+                  },
+                  {
+                    "text": "먹은 후에",
+                    "vocab": "vocab_165",
+                    "noteJa": "먹다＋은 후에（〜した後に）"
+                  },
+                  {
+                    "text": "가요",
+                    "pronunciation": "カヨ",
+                    "japanese": "行きなさい",
+                    "noteJa": "가다＋아요。ここでは、すすめる言い方"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "じゃあ、ご飯を食べた後に行きます",
+          "answers": [
+            "그럼 밥을 먹은 후에 갈게요.",
+            "밥을 먹은 후에 갈게요.",
+            "그럼 밥 먹은 후에 갈게요.",
+            "그럼 밥을 먹은 다음에 갈게요.",
+            "그럼 밥 먹은 다음에 갈게요.",
+            "그럼 밥을 먹고 갈게요.",
+            "그럼 밥 먹고 갈게요."
+          ]
+        }
+      },
+      {
+        "task": "「布団屋は、何時に開きますか」と聞こう",
+        "lines": [
+          {
+            "speaker": "market_vendor",
+            "korean": "자, 떡볶이 나왔어요! 맛있게 드세요!",
+            "pronunciation": "チャ ットクポッキ ナワッソヨ マシッケ ドゥセヨ",
+            "japanese": "さあ、トッポッキできましたよ！召し上がれ！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "자",
+                "pronunciation": "チャ",
+                "japanese": "さあ"
+              },
+              {
+                "text": "떡볶이",
+                "vocab": "vocab_168"
+              },
+              {
+                "text": "나왔어요",
+                "pronunciation": "ナワッソヨ",
+                "japanese": "出てきました・できました",
+                "noteJa": "나오다（出てくる）の過去の形"
+              },
+              {
+                "text": "맛있게",
+                "vocab": "vocab_063",
+                "noteJa": "맛있다＋게（〜く）。［마싣께］"
+              },
+              {
+                "text": "드세요",
+                "vocab": "vocab_233"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "이불 가게는 몇 시에 문을 열어요?",
+            "pronunciation": "イブル ガゲヌン ミョッ シエ ムヌル ヨロヨ",
+            "japanese": "布団屋は、何時に開きますか？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "market_vendor",
+                "korean": "한 시에 다시 열어요. 사장님한테 제 이야기도 해요!",
+                "pronunciation": "ハン シエ ダシ ヨロヨ サジャンニマンテ ジェ イヤギド ヘヨ",
+                "japanese": "1時に、また開きますよ。店主さんに、私のことも話してね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "한 시에",
+                    "vocab": "vocab_198",
+                    "noteJa": "한（1。固有数詞）＋시（〜時）＋에"
+                  },
+                  {
+                    "text": "다시",
+                    "pronunciation": "タシ",
+                    "japanese": "また・再び"
+                  },
+                  {
+                    "text": "열어요",
+                    "vocab": "vocab_435"
+                  },
+                  {
+                    "text": "사장님한테",
+                    "vocab": "vocab_488",
+                    "noteJa": "사장님＋한테（〜に）。［사장니만테］"
+                  },
+                  {
+                    "text": "제 이야기도",
+                    "pronunciation": "チェ イヤギド",
+                    "japanese": "私の話も",
+                    "noteJa": "제（私の）＋이야기（話）＋도（〜も）"
+                  },
+                  {
+                    "text": "해요",
+                    "pronunciation": "ヘヨ",
+                    "japanese": "してね",
+                    "noteJa": "하다＋여요。ここでは、すすめる言い方"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "이불 가게는 몇 시에 문을 닫아요?",
+            "pronunciation": "イブル ガゲヌン ミョッ シエ ムヌル ダダヨ",
+            "japanese": "（「何時に閉まりますか」になる）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "market_vendor",
+                "korean": "하하, 지금 닫았죠! 한 시에 다시 열어요.",
+                "pronunciation": "ハハ チグム ダダッチョ ハン シエ ダシ ヨロヨ",
+                "japanese": "ははは、今は閉まってるでしょ！1時に、また開きますよ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "지금",
+                    "vocab": "vocab_086"
+                  },
+                  {
+                    "text": "닫았죠",
+                    "pronunciation": "タダッチョ",
+                    "japanese": "閉まっているでしょう",
+                    "noteJa": "닫다 の過去の形＋죠。［다닫쪼］"
+                  },
+                  {
+                    "text": "한 시에",
+                    "vocab": "vocab_198",
+                    "noteJa": "한（1）＋시＋에"
+                  },
+                  {
+                    "text": "다시",
+                    "pronunciation": "タシ",
+                    "japanese": "また"
+                  },
+                  {
+                    "text": "열어요",
+                    "vocab": "vocab_435"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "이불 가게는 몇 시에서 문을 열어요?",
+            "pronunciation": "イブル ガゲヌン ミョッ シエソ ムヌル ヨロヨ",
+            "japanese": "（時間に付けるのは 에서 ではない）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "market_vendor",
+                "korean": "몇 시에서? 몇 시에, 하하! 한 시에 열어요.",
+                "pronunciation": "ミョッ シエソ ミョッ シエ ハハ ハン シエ ヨロヨ",
+                "japanese": "「何時で」？「何時に」でしょ、ははは！1時に開きますよ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "몇 시에서",
+                    "pronunciation": "ミョッ シエソ",
+                    "japanese": "（まちがった言い方）"
+                  },
+                  {
+                    "text": "몇 시에",
+                    "vocab": "vocab_203",
+                    "noteJa": "몇（何）＋시＋에。時間には 에（grammar_016）"
+                  },
+                  {
+                    "text": "한 시에",
+                    "vocab": "vocab_198",
+                    "noteJa": "한（1）＋시＋에"
+                  },
+                  {
+                    "text": "열어요",
+                    "vocab": "vocab_435"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "布団屋は、何時に開きますか",
+          "answers": [
+            "이불 가게는 몇 시에 문을 열어요?",
+            "이불 가게는 몇 시에 열어요?",
+            "이불 가게 몇 시에 문 열어요?",
+            "이불 가게는 몇 시에 다시 열어요?",
+            "몇 시에 문을 열어요?",
+            "이모, 이불 가게는 몇 시에 문을 열어요?"
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "speaker": "market_vendor",
+            "korean": "그리고 이불을 산 후에 또 와요. 김밥 싸 줄게요!",
+            "pronunciation": "クリゴ イブルル サン フエ ット ワヨ キムバプ サ ジュルッケヨ",
+            "japanese": "それから、布団を買った後に、また寄ってね。キンパ、包んであげますから！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "그리고",
+                "pronunciation": "クリゴ",
+                "japanese": "それから・そして"
+              },
+              {
+                "text": "이불을",
+                "vocab": "vocab_432",
+                "noteJa": "이불＋을"
+              },
+              {
+                "text": "산 후에",
+                "vocab": "vocab_263",
+                "noteJa": "사다（買う）＋ㄴ 후에（〜した後に。grammar_042）"
+              },
+              {
+                "text": "또",
+                "vocab": "vocab_245"
+              },
+              {
+                "text": "와요",
+                "vocab": "vocab_340",
+                "noteJa": "ここでは「来てね」と、すすめる言い方"
+              },
+              {
+                "text": "김밥",
+                "vocab": "vocab_171"
+              },
+              {
+                "text": "싸 줄게요",
+                "pronunciation": "サ ジュルッケヨ",
+                "japanese": "包んであげます",
+                "noteJa": "싸다（包む）＋아 주다（〜してあげる）＋ㄹ게요（grammar_025）。［싸 줄께요］"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-31）。第21章（event_101）。土曜日のお昼、市場のおかみの屋台（ハナと一緒。ハナは会話には出ない）。해요体。-(으)러 왔어요（grammar_029）→ 布団屋のこと（사장님。점심시간에 문을 닫아요）→ 밥을 먹은 후에 갈게요（grammar_042）と 먹는 후에・먹기 전에 の区別 → 몇 시에 문을 열어요?（時間の 에）→ 이불을 산 후에 또 와요。おかみは 이모 と呼ばれる人で、ふだんは 해요体（第7・20章と同じ）。제 이야기도 해요 は「私の店から来たと言ってね」という気持ち／確認：ChatGPT（2026-12-31）"
+  },
+  {
+    "id": "market_009",
+    "chapter": 21,
+    "location": "market",
+    "character": "bedding_vendor",
+    "turns": [
+      {
+        "task": "「はい。薄くて、涼しいのはありますか」と聞こう",
+        "lines": [
+          {
+            "speaker": "bedding_vendor",
+            "korean": "어서 오세요! 여름 이불 찾아요?",
+            "pronunciation": "オソ オセヨ ヨルム ニブル チャジャヨ",
+            "japanese": "いらっしゃいませ！夏の布団をお探しですか？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "어서 오세요",
+                "vocab": "vocab_010"
+              },
+              {
+                "text": "여름 이불",
+                "vocab": "vocab_481",
+                "noteJa": "여름（夏）＋이불（布団）。［여름니불］。이불 の前に ㄴ の音が入る"
+              },
+              {
+                "text": "찾아요",
+                "vocab": "vocab_149"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "네. 얇고 시원한 거 있어요?",
+            "pronunciation": "ネ ヤルッコ シウォナン ゴ イッソヨ",
+            "japanese": "はい。薄くて、涼しいのはありますか？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "bedding_vendor",
+                "korean": "그럼요! 이 이불 어때요? 한국 전통 무늬예요.",
+                "pronunciation": "クロムニョ イ イブル オッテヨ ハングク チョントン ムニエヨ",
+                "japanese": "もちろんです！この布団はどうですか？韓国の伝統の柄ですよ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그럼요",
+                    "pronunciation": "クロムニョ",
+                    "japanese": "もちろんです",
+                    "noteJa": "［그럼뇨］"
+                  },
+                  {
+                    "text": "이",
+                    "vocab": "vocab_124"
+                  },
+                  {
+                    "text": "이불",
+                    "vocab": "vocab_432"
+                  },
+                  {
+                    "text": "어때요",
+                    "vocab": "vocab_204"
+                  },
+                  {
+                    "text": "한국",
+                    "pronunciation": "ハングク",
+                    "japanese": "韓国"
+                  },
+                  {
+                    "text": "전통",
+                    "pronunciation": "チョントン",
+                    "japanese": "伝統",
+                    "noteJa": "漢字語で「伝統」"
+                  },
+                  {
+                    "text": "무늬예요",
+                    "pronunciation": "ムニエヨ",
+                    "japanese": "模様です・柄です",
+                    "noteJa": "무늬（模様）＋예요。［무니에요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네. 얇고 시원하는 거 있어요?",
+            "pronunciation": "ネ ヤルッコ シウォナヌン ゴ イッソヨ",
+            "japanese": "（形容詞に 는 は付けない）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "bedding_vendor",
+                "korean": "시원하는…? 시원한 거, 맞죠? 있어요!",
+                "pronunciation": "シウォナヌン シウォナン ゴ マッチョ イッソヨ",
+                "japanese": "「シウォナヌン」…？「シウォナン」の、ですよね？ありますよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "시원하는",
+                    "pronunciation": "シウォナヌン",
+                    "japanese": "（まちがった形）"
+                  },
+                  {
+                    "text": "시원한 거",
+                    "vocab": "vocab_496",
+                    "noteJa": "시원하다＋ㄴ（〜な。形容詞。grammar_024）＋거（もの）"
+                  },
+                  {
+                    "text": "맞죠",
+                    "vocab": "vocab_420",
+                    "noteJa": "맞다＋죠。［맏쪼］"
+                  },
+                  {
+                    "text": "있어요",
+                    "vocab": "vocab_087"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네. 두껍고 시원한 거 있어요?",
+            "pronunciation": "ネ トゥッコプコ シウォナン ゴ イッソヨ",
+            "japanese": "（「厚くて」になる。夏の布団には合わない）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "bedding_vendor",
+                "korean": "두꺼우면 더워요! 여름에는 얇은 게 좋아요.",
+                "pronunciation": "トゥッコウミョン ドウォヨ ヨルメヌン ヤルブン ゲ ジョアヨ",
+                "japanese": "厚いと暑いですよ！夏は、薄いのがいいですよ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "두꺼우면",
+                    "vocab": "vocab_483",
+                    "noteJa": "두껍다＋으면（〜なら。grammar_036）。ㅂ が 우 に変わる"
+                  },
+                  {
+                    "text": "더워요",
+                    "vocab": "vocab_482"
+                  },
+                  {
+                    "text": "여름에는",
+                    "vocab": "vocab_481",
+                    "noteJa": "여름＋에는"
+                  },
+                  {
+                    "text": "얇은 게",
+                    "vocab": "vocab_484",
+                    "noteJa": "얇다＋은（〜な）＋게（것이 を短くした形。「〜のが」）。［얄븐 게］"
+                  },
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "はい。薄くて、涼しいのはありますか",
+          "answers": [
+            "네. 얇고 시원한 거 있어요?",
+            "얇고 시원한 거 있어요?",
+            "네, 얇고 시원한 거 있어요?",
+            "네. 얇고 시원한 이불 있어요?",
+            "얇고 시원한 이불 있어요?",
+            "네. 얇고 시원한 것 있어요?"
+          ]
+        }
+      },
+      {
+        "task": "「この柄が気に入りました。これにします」と言おう",
+        "lines": [
+          {
+            "speaker": "bedding_vendor",
+            "korean": "얇아서 가볍고, 정말 시원해요.",
+            "pronunciation": "ヤルバソ ガビョプコ チョンマル シウォネヨ",
+            "japanese": "薄いから軽くて、本当に涼しいですよ。",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "얇아서",
+                "vocab": "vocab_484",
+                "noteJa": "얇다＋아서（〜ので。grammar_026）。［얄바서］"
+              },
+              {
+                "text": "가볍고",
+                "pronunciation": "カビョプコ",
+                "japanese": "軽くて",
+                "noteJa": "가볍다（軽い）＋고（grammar_027）。［가볍꼬］"
+              },
+              {
+                "text": "정말",
+                "vocab": "vocab_243"
+              },
+              {
+                "text": "시원해요",
+                "vocab": "vocab_496"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "이 무늬가 마음에 들어요. 이걸로 할게요.",
+            "pronunciation": "イ ムニガ マウメ ドゥロヨ イゴルロ ハルッケヨ",
+            "japanese": "この柄が気に入りました。これにします。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "bedding_vendor",
+                "korean": "좋아요! 커튼도 보세요. 하늘색, 남색, 꽃무늬도 있어요.",
+                "pronunciation": "チョアヨ コトゥンド ボセヨ ハヌルッセク ナムセク ッコンムニド イッソヨ",
+                "japanese": "いいですね！カーテンも見てください。水色、紺色、花柄もありますよ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  },
+                  {
+                    "text": "커튼도",
+                    "vocab": "vocab_486",
+                    "noteJa": "커튼＋도"
+                  },
+                  {
+                    "text": "보세요",
+                    "pronunciation": "ポセヨ",
+                    "japanese": "見てください",
+                    "noteJa": "보다＋세요"
+                  },
+                  {
+                    "text": "하늘색",
+                    "vocab": "vocab_492"
+                  },
+                  {
+                    "text": "남색",
+                    "vocab": "vocab_493"
+                  },
+                  {
+                    "text": "꽃무늬도",
+                    "vocab": "vocab_495",
+                    "noteJa": "꽃무늬＋도。［꼰무니도］"
+                  },
+                  {
+                    "text": "있어요",
+                    "vocab": "vocab_087"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "이 무늬를 마음에 들어요. 이걸로 할게요.",
+            "pronunciation": "イ ムニルル マウメ ドゥロヨ イゴルロ ハルッケヨ",
+            "japanese": "（気に入った物に付けるのは 을/를 ではない）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "bedding_vendor",
+                "korean": "무늬를…? 무늬가 마음에 들어요, 하하. 좋아요!",
+                "pronunciation": "ムニルル ムニガ マウメ ドゥロヨ ハハ チョアヨ",
+                "japanese": "「模様を」…？「模様が」気に入りました、ですね、ははは。いいですよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "무늬를",
+                    "pronunciation": "ムニルル",
+                    "japanese": "（まちがった言い方）"
+                  },
+                  {
+                    "text": "무늬가",
+                    "pronunciation": "ムニガ",
+                    "japanese": "模様が",
+                    "noteJa": "무늬＋가。마음에 들어요 の前は 이/가"
+                  },
+                  {
+                    "text": "마음에 들어요",
+                    "vocab": "vocab_490"
+                  },
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "이 무늬가 마음에 들어요. 이걸로 했어요.",
+            "pronunciation": "イ ムニガ マウメ ドゥロヨ イゴルロ ヘッソヨ",
+            "japanese": "（「これにしました」と、すんだことになる）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "bedding_vendor",
+                "korean": "했어요? 하하, 지금 고르는 거죠? 좋아요!",
+                "pronunciation": "ヘッソヨ ハハ チグム ゴルヌン ゴジョ チョアヨ",
+                "japanese": "「しました」？ははは、今選んでいるんですよね？いいですよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "했어요",
+                    "pronunciation": "ヘッソヨ",
+                    "japanese": "しました",
+                    "noteJa": "하다 の過去の形"
+                  },
+                  {
+                    "text": "지금",
+                    "vocab": "vocab_086"
+                  },
+                  {
+                    "text": "고르는 거죠",
+                    "vocab": "vocab_489",
+                    "noteJa": "고르다（選ぶ）＋는 거죠（〜しているんですよね）"
+                  },
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "この柄が気に入りました。これにします",
+          "answers": [
+            "이 무늬가 마음에 들어요. 이걸로 할게요.",
+            "이 무늬가 마음에 들어요. 이거로 할게요.",
+            "이게 마음에 들어요. 이걸로 할게요.",
+            "무늬가 마음에 들어요. 이걸로 할게요.",
+            "이 무늬가 마음에 들어요! 이걸로 할게요."
+          ]
+        }
+      },
+      {
+        "task": "「水色にします」と言おう",
+        "lines": [
+          {
+            "speaker": "bedding_vendor",
+            "korean": "커튼은 무슨 색으로 해요?",
+            "pronunciation": "コトゥヌン ムスン セグロ ヘヨ",
+            "japanese": "カーテンは、何色にしますか？",
+            "expression": "normal",
+            "glosses": [
+              {
+                "text": "커튼은",
+                "vocab": "vocab_486",
+                "noteJa": "커튼＋은"
+              },
+              {
+                "text": "무슨",
+                "vocab": "vocab_408"
+              },
+              {
+                "text": "색으로",
+                "vocab": "vocab_278",
+                "noteJa": "색＋으로（〜に。選ぶ物）"
+              },
+              {
+                "text": "해요",
+                "pronunciation": "ヘヨ",
+                "japanese": "しますか",
+                "noteJa": "하다＋여요"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "하늘색으로 할게요.",
+            "pronunciation": "ハヌルッセグロ ハルッケヨ",
+            "japanese": "水色にします。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "bedding_vendor",
+                "korean": "하늘색 커튼이 손님 방에 잘 어울릴 거예요!",
+                "pronunciation": "ハヌルッセク コトゥニ ソンニム バンエ ジャル オウルリル ッコエヨ",
+                "japanese": "水色のカーテンは、お客さんの部屋によく似合うと思いますよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하늘색",
+                    "vocab": "vocab_492"
+                  },
+                  {
+                    "text": "커튼이",
+                    "vocab": "vocab_486",
+                    "noteJa": "커튼＋이"
+                  },
+                  {
+                    "text": "손님",
+                    "vocab": "vocab_471"
+                  },
+                  {
+                    "text": "방에",
+                    "vocab": "vocab_485",
+                    "noteJa": "방＋에"
+                  },
+                  {
+                    "text": "잘",
+                    "pronunciation": "チャル",
+                    "japanese": "よく"
+                  },
+                  {
+                    "text": "어울릴 거예요",
+                    "vocab": "vocab_274",
+                    "noteJa": "어울리다（似合う）＋ㄹ 거예요（〜でしょう。grammar_028）。［어울릴 꺼에요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "하늘색에 할게요.",
+            "pronunciation": "ハヌルッセゲ ハルッケヨ",
+            "japanese": "（「〜にします」の「に」は 에 ではない）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "bedding_vendor",
+                "korean": "하늘색에…? 하늘색으로, 하하. 네!",
+                "pronunciation": "ハヌルッセゲ ハヌルッセグロ ハハ ネ",
+                "japanese": "「水色に（エ）」…？「水色に（ウロ）」ですね、ははは。はい！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하늘색에",
+                    "pronunciation": "ハヌルッセゲ",
+                    "japanese": "（まちがった言い方）"
+                  },
+                  {
+                    "text": "하늘색으로",
+                    "vocab": "vocab_492",
+                    "noteJa": "하늘색＋으로。「〜にする」の「に」は (으)로"
+                  },
+                  {
+                    "text": "네",
+                    "vocab": "vocab_005"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "하늘색으로 할까요?",
+            "pronunciation": "ハヌルッセグロ ハルッカヨ",
+            "japanese": "（「水色にしましょうか」と、相手に聞く言い方になる）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "bedding_vendor",
+                "korean": "네? 손님이 고르세요! 하하.",
+                "pronunciation": "ネ ソンニミ ゴルセヨ ハハ",
+                "japanese": "え？お客さんが選んでくださいよ！ははは。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "네",
+                    "vocab": "vocab_005"
+                  },
+                  {
+                    "text": "손님이",
+                    "vocab": "vocab_471",
+                    "noteJa": "손님＋이"
+                  },
+                  {
+                    "text": "고르세요",
+                    "vocab": "vocab_489",
+                    "noteJa": "고르다（選ぶ）＋세요"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "水色にします",
+          "answers": [
+            "하늘색으로 할게요.",
+            "하늘색 커튼으로 할게요.",
+            "하늘색으로 주세요.",
+            "하늘색 커튼 주세요.",
+            "저는 하늘색으로 할게요."
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "speaker": "bedding_vendor",
+            "korean": "감사합니다! 이불을 바꾼 후에 푹 주무세요!",
+            "pronunciation": "カムサハムニダ イブルル バックン フエ プク チュムセヨ",
+            "japanese": "ありがとうございます！布団を替えた後は、ぐっすりお休みくださいね！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "감사합니다",
+                "vocab": "vocab_002"
+              },
+              {
+                "text": "이불을",
+                "vocab": "vocab_432",
+                "noteJa": "이불＋을"
+              },
+              {
+                "text": "바꾼 후에",
+                "vocab": "vocab_487",
+                "noteJa": "바꾸다＋ㄴ 후에（〜した後に。grammar_042）"
+              },
+              {
+                "text": "푹",
+                "vocab": "vocab_328"
+              },
+              {
+                "text": "주무세요",
+                "pronunciation": "チュムセヨ",
+                "japanese": "お休みください",
+                "noteJa": "자다（寝る）の尊敬の言葉 주무시다＋세요"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-31）。第21章（event_102）。市場の布団屋（場面の背景 bedding_shop）。店主（bedding_vendor。名札だけ）と、布団とカーテンを選ぶ。해요体。얇고 시원한 거（-고＋形容詞の連体形 grammar_024。시원하는 ✕）→ 이 무늬가 마음에 들어요（이/가）・이걸로 할게요 → 하늘색으로 할게요（(으)로。할까요? との区別）。前のおはなし story_076 で、ハナが伝統柄のキルトをすすめている。買った布団とカーテンは、event_103 を終えたときにもらう（giftEvent）／確認：ChatGPT（2026-12-31）"
+  },
+  {
+    "id": "home_019",
+    "chapter": 21,
+    "location": "home",
+    "character": "friend",
+    "turns": [
+      {
+        "task": "「カーテンを替える前に、まず窓を掃除しよう」と言おう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "자, 이제 시작하자! 뭐부터 할까?",
+            "pronunciation": "チャ イジェ シジャカジャ ムォブト ハルッカ",
+            "japanese": "さあ、始めよう！何からやる？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "자",
+                "pronunciation": "チャ",
+                "japanese": "さあ"
+              },
+              {
+                "text": "이제",
+                "pronunciation": "イジェ",
+                "japanese": "さあ・いよいよ"
+              },
+              {
+                "text": "시작하자",
+                "vocab": "vocab_410",
+                "noteJa": "시작하다（始める）＋자（〜しよう）。［시자카자］"
+              },
+              {
+                "text": "뭐부터",
+                "pronunciation": "ムォブト",
+                "japanese": "何から",
+                "noteJa": "뭐（何）＋부터（〜から）"
+              },
+              {
+                "text": "할까",
+                "pronunciation": "ハルッカ",
+                "japanese": "しようか",
+                "noteJa": "하다＋ㄹ까（grammar_017 のタメ口）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "커튼을 바꾸기 전에 먼저 창문을 청소하자.",
+            "pronunciation": "コトゥヌル バックギ ジョネ モンジョ チャンムヌル チョンソハジャ",
+            "japanese": "カーテンを替える前に、まず窓を掃除しよう。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "좋아! 그럼 나는 창문을 닦을게.",
+                "pronunciation": "チョア クロム ナヌン チャンムヌル ダックルッケ",
+                "japanese": "いいね！じゃあ、私は窓を拭くね。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋아",
+                    "vocab": "vocab_113",
+                    "noteJa": "좋아요 のタメ口"
+                  },
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "나는",
+                    "vocab": "vocab_129",
+                    "noteJa": "나＋는"
+                  },
+                  {
+                    "text": "창문을",
+                    "vocab": "vocab_434",
+                    "noteJa": "창문＋을"
+                  },
+                  {
+                    "text": "닦을게",
+                    "pronunciation": "タックルッケ",
+                    "japanese": "拭くね",
+                    "noteJa": "닦다（拭く）＋을게（grammar_025 のタメ口）。［다끌께］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "커튼을 바꾼 전에 먼저 창문을 청소하자.",
+            "pronunciation": "コトゥヌル バックン ジョネ モンジョ チャンムヌル チョンソハジャ",
+            "japanese": "（「替える前に」の形がまちがっている）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "바꾼 전에? 바꾸기 전에, 하하!",
+                "pronunciation": "パックン ジョネ パックギ ジョネ ハハ",
+                "japanese": "「パックン ジョネ」？「パックギ ジョネ」でしょ、ははは！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "바꾼 전에",
+                    "pronunciation": "パックン ジョネ",
+                    "japanese": "（まちがった形）"
+                  },
+                  {
+                    "text": "바꾸기 전에",
+                    "vocab": "vocab_487",
+                    "noteJa": "바꾸다＋기 전에（〜する前に。grammar_041）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "커튼을 바꾼 후에 먼저 창문을 청소하자.",
+            "pronunciation": "コトゥヌル バックン フエ モンジョ チャンムヌル チョンソハジャ",
+            "japanese": "（「替えた後に」になる。窓は先に掃除したい）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "응? 바꾼 후에? 먼저 청소해야지!",
+                "pronunciation": "ウン パックン フエ モンジョ チョンソヘヤジ",
+                "japanese": "ん？替えた後？先に掃除しなきゃ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "응",
+                    "pronunciation": "ウン",
+                    "japanese": "ん？"
+                  },
+                  {
+                    "text": "바꾼 후에",
+                    "vocab": "vocab_487",
+                    "noteJa": "바꾸다＋ㄴ 후에（〜した後に）"
+                  },
+                  {
+                    "text": "먼저",
+                    "vocab": "vocab_498"
+                  },
+                  {
+                    "text": "청소해야지",
+                    "vocab": "vocab_433",
+                    "noteJa": "청소하다＋여야지（〜しなきゃ。grammar_031 のタメ口に近い言い方）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "カーテンを替える前に、まず窓を掃除しよう",
+          "answers": [
+            "커튼을 바꾸기 전에 먼저 창문을 청소하자.",
+            "커튼 바꾸기 전에 먼저 창문을 청소하자.",
+            "커튼을 바꾸기 전에 창문을 청소하자.",
+            "커튼을 바꾸기 전에 먼저 창문 청소하자.",
+            "커튼 바꾸기 전에 먼저 창문 청소하자.",
+            "커튼을 바꾸기 전에 먼저 창문부터 청소하자."
+          ]
+        }
+      },
+      {
+        "task": "「うん、軽い！冬の布団は、厚くて暑かった」と言おう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "창문 청소 다 했어! 이제 이불 바꾸자.",
+            "pronunciation": "チャンムン チョンソ ダ ヘッソ イジェ イブル バックジャ",
+            "japanese": "窓の掃除、終わったよ！じゃあ、布団を替えよう。",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "창문",
+                "vocab": "vocab_434"
+              },
+              {
+                "text": "청소",
+                "pronunciation": "チョンソ",
+                "japanese": "掃除",
+                "noteJa": "청소해요（vocab_433）の 청소"
+              },
+              {
+                "text": "다 했어",
+                "pronunciation": "タ ヘッソ",
+                "japanese": "全部やった・終わった",
+                "noteJa": "다（全部）＋했어（하다 の過去の形のタメ口）"
+              },
+              {
+                "text": "이제",
+                "pronunciation": "イジェ",
+                "japanese": "じゃあ・今度は"
+              },
+              {
+                "text": "이불",
+                "vocab": "vocab_432"
+              },
+              {
+                "text": "바꾸자",
+                "vocab": "vocab_487",
+                "noteJa": "바꾸다＋자（〜しよう）"
+              }
+            ]
+          },
+          {
+            "speaker": "friend",
+            "korean": "와, 이 이불 진짜 가볍다!",
+            "pronunciation": "ワ イ イブル ジンッチャ ガビョプタ",
+            "japanese": "わあ、この布団、本当に軽い！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "와",
+                "pronunciation": "ワ",
+                "japanese": "わあ"
+              },
+              {
+                "text": "이",
+                "vocab": "vocab_124"
+              },
+              {
+                "text": "이불",
+                "vocab": "vocab_432"
+              },
+              {
+                "text": "진짜",
+                "vocab": "vocab_478"
+              },
+              {
+                "text": "가볍다",
+                "vocab": "vocab_499",
+                "noteJa": "가볍다（軽い）。「軽い！」と、思ったことをそのまま言う形"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "응, 가벼워! 겨울 이불은 두꺼워서 더웠어.",
+            "pronunciation": "ウン カビョウォ キョウル リブルン ドゥッコウォソ ドウォッソ",
+            "japanese": "うん、軽い！冬の布団は、厚くて暑かった。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "맞아. 이제 밤에 푹 잘 수 있을 거야!",
+                "pronunciation": "マジャ イジェ バメ プク チャル ッス イッスル ッコヤ",
+                "japanese": "だよね。これで夜、ぐっすり眠れるはず！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "맞아",
+                    "vocab": "vocab_420",
+                    "noteJa": "맞아요 のタメ口"
+                  },
+                  {
+                    "text": "이제",
+                    "pronunciation": "イジェ",
+                    "japanese": "これで・もう"
+                  },
+                  {
+                    "text": "밤에",
+                    "pronunciation": "パメ",
+                    "japanese": "夜に",
+                    "noteJa": "밤（夜）＋에"
+                  },
+                  {
+                    "text": "푹",
+                    "vocab": "vocab_328"
+                  },
+                  {
+                    "text": "잘 수 있을 거야",
+                    "pronunciation": "チャル ッス イッスル ッコヤ",
+                    "japanese": "眠れるはず",
+                    "noteJa": "자다（寝る）＋ㄹ 수 있다（grammar_030）＋을 거야（grammar_028 のタメ口）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응, 가벼워! 겨울 이불은 두껍어서 더웠어.",
+            "pronunciation": "ウン カビョウォ キョウル リブルン ドゥッコボソ ドウォッソ",
+            "japanese": "（두껍다 の形がまちがっている）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "두껍어서? 두꺼워서, 하하!",
+                "pronunciation": "トゥッコボソ トゥッコウォソ ハハ",
+                "japanese": "「トゥッコボソ」？「トゥッコウォソ」でしょ、ははは！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "두껍어서",
+                    "pronunciation": "トゥッコボソ",
+                    "japanese": "（まちがった形）"
+                  },
+                  {
+                    "text": "두꺼워서",
+                    "vocab": "vocab_483",
+                    "noteJa": "두껍다＋어서（grammar_026）。ㅂ が 우 に変わる"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응, 가벼워! 겨울 이불은 얇아서 더웠어.",
+            "pronunciation": "ウン カビョウォ キョウル リブルン ヤルバソ ドウォッソ",
+            "japanese": "（「薄くて」になる）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "얇아서 더웠어? 하하, 반대야!",
+                "pronunciation": "ヤルバソ ドウォッソ ハハ パンデヤ",
+                "japanese": "薄くて暑かった？ははは、反対だよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "얇아서",
+                    "vocab": "vocab_484",
+                    "noteJa": "얇다＋아서"
+                  },
+                  {
+                    "text": "더웠어",
+                    "vocab": "vocab_482",
+                    "noteJa": "덥다 の過去の形のタメ口"
+                  },
+                  {
+                    "text": "반대야",
+                    "pronunciation": "パンデヤ",
+                    "japanese": "反対だよ",
+                    "noteJa": "반대（反対）＋야"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "うん、軽い！冬の布団は、厚くて暑かった",
+          "answers": [
+            "응, 가벼워! 겨울 이불은 두꺼워서 더웠어.",
+            "응, 가벼워. 겨울 이불은 두꺼워서 더웠어.",
+            "가벼워! 겨울 이불은 두꺼워서 더웠어.",
+            "응, 가볍다! 겨울 이불은 두꺼워서 더웠어.",
+            "응, 가볍네! 겨울 이불은 두꺼워서 더웠어.",
+            "응, 겨울 이불은 두꺼워서 더웠어."
+          ]
+        }
+      },
+      {
+        "task": "「片づけた後に、一緒に写真を撮ろう」と言おう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "다 바꿨다! 와, 방이 완전 달라졌어!",
+            "pronunciation": "タ バックォッタ ワ パンイ ワンジョン ダルラジョッソ",
+            "japanese": "全部替えた！わあ、部屋がすっかり変わった！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "다",
+                "pronunciation": "タ",
+                "japanese": "全部"
+              },
+              {
+                "text": "바꿨다",
+                "vocab": "vocab_487",
+                "noteJa": "바꾸다 の過去の形。「〜した！」と、そのまま言う形"
+              },
+              {
+                "text": "와",
+                "pronunciation": "ワ",
+                "japanese": "わあ"
+              },
+              {
+                "text": "방이",
+                "vocab": "vocab_485",
+                "noteJa": "방＋이"
+              },
+              {
+                "text": "완전",
+                "pronunciation": "ワンジョン",
+                "japanese": "すっかり・全然",
+                "noteJa": "話し言葉"
+              },
+              {
+                "text": "달라졌어",
+                "pronunciation": "タルラジョッソ",
+                "japanese": "変わった",
+                "noteJa": "다르다（ちがう）＋아지다（〜くなる）の過去の形。「ちがうようになった」"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "정리한 후에 같이 사진 찍자!",
+            "pronunciation": "チョンニハン フエ ガチ サジン ッチクチャ",
+            "japanese": "片づけた後に、一緒に写真を撮ろう！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "좋아! 하나, 둘, 셋, 김치~!",
+                "pronunciation": "チョア ハナ トゥル セッ キムチ",
+                "japanese": "いいね！いち、にの、さん、キムチ〜！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋아",
+                    "vocab": "vocab_113",
+                    "noteJa": "좋아요 のタメ口"
+                  },
+                  {
+                    "text": "하나",
+                    "vocab": "vocab_020"
+                  },
+                  {
+                    "text": "둘",
+                    "vocab": "vocab_021"
+                  },
+                  {
+                    "text": "셋",
+                    "pronunciation": "セッ",
+                    "japanese": "3つ"
+                  },
+                  {
+                    "text": "김치",
+                    "pronunciation": "キムチ",
+                    "japanese": "キムチ",
+                    "noteJa": "写真を撮るときのかけ声。日本の「はい、チーズ」"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "정리하은 후에 같이 사진 찍자!",
+            "pronunciation": "チョンニハウン フエ ガチ サジン ッチクチャ",
+            "japanese": "（「片づけた後に」の形がまちがっている）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "정리하은? 정리한 후에, 하하!",
+                "pronunciation": "チョンニハウン チョンニハン フエ ハハ",
+                "japanese": "「チョンニハウン」？「チョンニハン フエ」でしょ、ははは！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "정리하은",
+                    "pronunciation": "チョンニハウン",
+                    "japanese": "（まちがった形）"
+                  },
+                  {
+                    "text": "정리한 후에",
+                    "vocab": "vocab_406",
+                    "noteJa": "정리하다＋ㄴ 후에。パッチムがないので ㄴ（grammar_042）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "정리하기 후에 같이 사진 찍자!",
+            "pronunciation": "チョンニハギ フエ ガチ サジン ッチクチャ",
+            "japanese": "（「〜した後に」は 기 ではない）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "정리하기 후에? 정리한 후에, 맞지?",
+                "pronunciation": "チョンニハギ フエ チョンニハン フエ マッチ",
+                "japanese": "「チョンニハギ フエ」？「チョンニハン フエ」だよね？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "정리하기 후에",
+                    "pronunciation": "チョンニハギ フエ",
+                    "japanese": "（まちがった形）"
+                  },
+                  {
+                    "text": "정리한 후에",
+                    "vocab": "vocab_406",
+                    "noteJa": "정리하다＋ㄴ 후에。기 は 기 전에（〜する前に）で使う"
+                  },
+                  {
+                    "text": "맞지",
+                    "vocab": "vocab_420",
+                    "noteJa": "맞다＋지（〜でしょ。タメ口）。［맏찌］"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "片づけた後に、一緒に写真を撮ろう",
+          "answers": [
+            "정리한 후에 같이 사진 찍자!",
+            "정리한 후에 같이 사진 찍자.",
+            "정리한 후에 사진 찍자!",
+            "정리한 다음에 같이 사진 찍자!",
+            "정리하고 같이 사진 찍자!",
+            "정리한 후에 같이 사진을 찍자!"
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "이 사진, 선생님한테도 꼭 보여 드려!",
+            "pronunciation": "イ サジン ソンセンニマンテド ッコク ポヨ ドゥリョ",
+            "japanese": "この写真、先生にも、絶対見せてね！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "이",
+                "vocab": "vocab_124"
+              },
+              {
+                "text": "사진",
+                "vocab": "vocab_120"
+              },
+              {
+                "text": "선생님한테도",
+                "vocab": "vocab_030",
+                "noteJa": "선생님＋한테（〜に）＋도（〜も）。［선생니만테도］"
+              },
+              {
+                "text": "꼭",
+                "pronunciation": "ッコク",
+                "japanese": "必ず・絶対"
+              },
+              {
+                "text": "보여 드려",
+                "pronunciation": "ポヨ ドゥリョ",
+                "japanese": "見せて",
+                "noteJa": "보이다（見せる）＋어 드리다（〜してさしあげる。先生への敬意）のタメ口"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-31）。第21章（event_103）。家（home）で、ハナと模様替え。タメ口（第5章から、ハナとはタメ口）。커튼을 바꾸기 전에 먼저 창문을 청소하자（grammar_041。바꾼 전에 ✕・바꾼 후에 との区別）→ ハナの 가볍다!（思わず言う形）に 응, 가벼워!（タメ口）・두꺼워서 더웠어（ㅂ 不規則。두껍어서 ✕）→ 정리한 후에 같이 사진 찍자（grammar_042。정리하은 ✕・정리하기 후에 ✕）。このイベントを終えたとき、伝統柄のキルト（furniture_056）と水色のカーテン（furniture_059）をもらい、布団とカーテンの場所に自動で置かれる（区切り0 のしくみ）。완전 달라졌어 の -아/어지다 は、文法カードにせず注釈だけ（PART3_MATERIALS_PLAN）／確認：ChatGPT（2026-12-31）"
+  },
+  {
+    "id": "home_020",
+    "chapter": 21,
+    "location": "home",
+    "character": "neighbor",
+    "turns": [
+      {
+        "task": "「ありがとうございます！今日、布団とカーテンを替えました」と言おう",
+        "lines": [
+          {
+            "speaker": "neighbor",
+            "korean": "안녕하세요! 반찬을 너무 많이 만들었어요. 좀 드세요!",
+            "pronunciation": "アンニョンハセヨ パンチャヌル ノム マニ マンドゥロッソヨ チョム ドゥセヨ",
+            "japanese": "こんにちは！おかずを作りすぎちゃいました。少しどうぞ！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "안녕하세요",
+                "vocab": "vocab_001"
+              },
+              {
+                "text": "반찬을",
+                "vocab": "vocab_249",
+                "noteJa": "반찬＋을"
+              },
+              {
+                "text": "너무",
+                "pronunciation": "ノム",
+                "japanese": "あまりに・〜すぎる"
+              },
+              {
+                "text": "많이",
+                "vocab": "vocab_179"
+              },
+              {
+                "text": "만들었어요",
+                "vocab": "vocab_350",
+                "noteJa": "만들다 の過去の形"
+              },
+              {
+                "text": "좀",
+                "pronunciation": "チョム",
+                "japanese": "少し・ちょっと"
+              },
+              {
+                "text": "드세요",
+                "vocab": "vocab_233"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "고마워요! 오늘 이불하고 커튼을 바꿨어요.",
+            "pronunciation": "コマウォヨ オヌル イブラゴ コトゥヌル バックォッソヨ",
+            "japanese": "ありがとうございます！今日、布団とカーテンを替えました。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "와, 그래요? 잠깐 봐도 돼요?",
+                "pronunciation": "ワ クレヨ チャムッカン ボァド ドェヨ",
+                "japanese": "わあ、そうなんですか？ちょっと見てもいいですか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "와",
+                    "pronunciation": "ワ",
+                    "japanese": "わあ"
+                  },
+                  {
+                    "text": "그래요",
+                    "pronunciation": "クレヨ",
+                    "japanese": "そうなんですか"
+                  },
+                  {
+                    "text": "잠깐",
+                    "pronunciation": "チャムッカン",
+                    "japanese": "ちょっと・少しの間"
+                  },
+                  {
+                    "text": "봐도 돼요",
+                    "vocab": "vocab_196",
+                    "noteJa": "보다＋아도 돼요（〜してもいいです。grammar_023）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "고마워요! 오늘 이불하고 커튼이 바꿨어요.",
+            "pronunciation": "コマウォヨ オヌル イブラゴ コトゥニ バックォッソヨ",
+            "japanese": "（「〜を替える」の「を」は 이/가 ではない）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "커튼이…? 커튼을 바꿨어요, 맞죠?",
+                "pronunciation": "コトゥニ コトゥヌル バックォッソヨ マッチョ",
+                "japanese": "「カーテンが」…？「カーテンを」替えたんですよね？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "커튼이",
+                    "vocab": "vocab_486",
+                    "noteJa": "커튼＋이（〜が）"
+                  },
+                  {
+                    "text": "커튼을",
+                    "vocab": "vocab_486",
+                    "noteJa": "커튼＋을（〜を）"
+                  },
+                  {
+                    "text": "바꿨어요",
+                    "vocab": "vocab_487",
+                    "noteJa": "바꾸다 の過去の形"
+                  },
+                  {
+                    "text": "맞죠",
+                    "vocab": "vocab_420",
+                    "noteJa": "맞다＋죠"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "고마워요! 오늘 이불하고 커튼을 바꿔요.",
+            "pronunciation": "コマウォヨ オヌル イブラゴ コトゥヌル バックォヨ",
+            "japanese": "（今のこと・これからのことになる。替えたのは、もうすんだこと）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "지금 바꿔요? 제가 도와줄까요?",
+                "pronunciation": "チグム バックォヨ チェガ ドワジュルッカヨ",
+                "japanese": "今から替えるんですか？手伝いましょうか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "지금",
+                    "vocab": "vocab_086"
+                  },
+                  {
+                    "text": "바꿔요",
+                    "vocab": "vocab_487"
+                  },
+                  {
+                    "text": "제가",
+                    "pronunciation": "チェガ",
+                    "japanese": "私が",
+                    "noteJa": "저＋가 は 제가 になる"
+                  },
+                  {
+                    "text": "도와줄까요",
+                    "pronunciation": "トワジュルッカヨ",
+                    "japanese": "手伝いましょうか",
+                    "noteJa": "돕다（手伝う）＋아 주다（〜してあげる）＋ㄹ까요（grammar_017）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "ありがとうございます！今日、布団とカーテンを替えました",
+          "answers": [
+            "고마워요! 오늘 이불하고 커튼을 바꿨어요.",
+            "고마워요. 오늘 이불하고 커튼을 바꿨어요.",
+            "감사합니다! 오늘 이불하고 커튼을 바꿨어요.",
+            "고마워요! 오늘 커튼하고 이불을 바꿨어요.",
+            "고마워요! 오늘 이불하고 커튼을 바꿨어요!"
+          ]
+        }
+      },
+      {
+        "task": "「引っ越してきた後、初めて替えました」と言おう",
+        "lines": [
+          {
+            "speaker": "neighbor",
+            "korean": "와, 방이 정말 깨끗해요! 커튼 색도 예쁘네요.",
+            "pronunciation": "ワ パンイ ジョンマル ッケックテヨ コトゥン セクト イェップネヨ",
+            "japanese": "わあ、部屋が本当にきれい！カーテンの色も、すてきですね。",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "와",
+                "pronunciation": "ワ",
+                "japanese": "わあ"
+              },
+              {
+                "text": "방이",
+                "vocab": "vocab_485",
+                "noteJa": "방＋이"
+              },
+              {
+                "text": "정말",
+                "vocab": "vocab_243"
+              },
+              {
+                "text": "깨끗해요",
+                "vocab": "vocab_500"
+              },
+              {
+                "text": "커튼",
+                "vocab": "vocab_486"
+              },
+              {
+                "text": "색도",
+                "vocab": "vocab_278",
+                "noteJa": "색＋도。［색또］"
+              },
+              {
+                "text": "예쁘네요",
+                "vocab": "vocab_269",
+                "noteJa": "예쁘다＋네요（grammar_033）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "이사 온 후에 처음 바꿨어요.",
+            "pronunciation": "イサ オン フエ チョウム バックォッソヨ",
+            "japanese": "引っ越してきた後、初めて替えました。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "그래요? 이사 온 날, 이 방에 가구도 별로 없었죠.",
+                "pronunciation": "クレヨ イサ オン ナル イ バンエ ガグド ビョルロ オプソッチョ",
+                "japanese": "そうなんですか？引っ越してきた日は、この部屋に家具もあまりなかったですよね。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그래요",
+                    "pronunciation": "クレヨ",
+                    "japanese": "そうなんですか"
+                  },
+                  {
+                    "text": "이사 온 날",
+                    "vocab": "vocab_425",
+                    "noteJa": "이사（引っ越し）＋오다＋ㄴ（〜した。grammar_035）＋날（日）"
+                  },
+                  {
+                    "text": "이",
+                    "vocab": "vocab_124"
+                  },
+                  {
+                    "text": "방에",
+                    "vocab": "vocab_485",
+                    "noteJa": "방＋에"
+                  },
+                  {
+                    "text": "가구도",
+                    "pronunciation": "カグド",
+                    "japanese": "家具も",
+                    "noteJa": "가구（家具）＋도"
+                  },
+                  {
+                    "text": "별로",
+                    "pronunciation": "ピョルロ",
+                    "japanese": "あまり（〜ない）",
+                    "noteJa": "後ろに「ない」などが来る"
+                  },
+                  {
+                    "text": "없었죠",
+                    "vocab": "vocab_088",
+                    "noteJa": "없다 の過去の形＋죠。［업썯쪼］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "이사 오는 후에 처음 바꿨어요.",
+            "pronunciation": "イサ オヌン フエ チョウム バックォッソヨ",
+            "japanese": "（「来た後」の形がまちがっている）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "하하, 온 후에, 맞죠? 이사 온 후에 처음이에요?",
+                "pronunciation": "ハハ オン フエ マッチョ イサ オン フエ チョウミエヨ",
+                "japanese": "ははは、「来た後」ですよね？引っ越してきてから、初めてなんですか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "온 후에",
+                    "vocab": "vocab_340",
+                    "noteJa": "오다＋ㄴ 후에（〜した後に。grammar_042）"
+                  },
+                  {
+                    "text": "맞죠",
+                    "vocab": "vocab_420",
+                    "noteJa": "맞다＋죠"
+                  },
+                  {
+                    "text": "이사",
+                    "pronunciation": "イサ",
+                    "japanese": "引っ越し"
+                  },
+                  {
+                    "text": "처음이에요",
+                    "vocab": "vocab_046",
+                    "noteJa": "처음＋이에요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "이사 오기 전에 처음 바꿨어요.",
+            "pronunciation": "イサ オギ ジョネ チョウム バックォッソヨ",
+            "japanese": "（「引っ越してくる前に」になる）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "네? 이사 오기 전에요? 하하, 이사 온 후에죠?",
+                "pronunciation": "ネ イサ オギ ジョネヨ ハハ イサ オン フエジョ",
+                "japanese": "え？引っ越してくる前ですか？ははは、引っ越してきた後でしょう？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "네",
+                    "vocab": "vocab_005"
+                  },
+                  {
+                    "text": "이사 오기 전에요",
+                    "pronunciation": "イサ オギ ジョネヨ",
+                    "japanese": "引っ越してくる前ですか",
+                    "noteJa": "오다＋기 전에（grammar_041）＋요"
+                  },
+                  {
+                    "text": "이사 온 후에죠",
+                    "pronunciation": "イサ オン フエジョ",
+                    "japanese": "引っ越してきた後でしょう",
+                    "noteJa": "오다＋ㄴ 후에（grammar_042）＋죠"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "引っ越してきた後、初めて替えました",
+          "answers": [
+            "이사 온 후에 처음 바꿨어요.",
+            "이사 온 다음에 처음 바꿨어요.",
+            "이사 온 후에 처음으로 바꿨어요.",
+            "이사 와서 처음 바꿨어요.",
+            "이사 온 후 처음 바꿨어요.",
+            "이사 온 후에 처음 바꿨어요!"
+          ]
+        }
+      },
+      {
+        "task": "「試験は、2週間後です」と言おう",
+        "lines": [
+          {
+            "speaker": "neighbor",
+            "korean": "그런데 시험은 언제예요?",
+            "pronunciation": "クロンデ シホムン オンジェエヨ",
+            "japanese": "ところで、試験はいつですか？",
+            "expression": "normal",
+            "glosses": [
+              {
+                "text": "그런데",
+                "pronunciation": "クロンデ",
+                "japanese": "ところで"
+              },
+              {
+                "text": "시험은",
+                "vocab": "vocab_453",
+                "noteJa": "시험＋은"
+              },
+              {
+                "text": "언제예요",
+                "pronunciation": "オンジェエヨ",
+                "japanese": "いつですか",
+                "noteJa": "언제（いつ）＋예요"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "시험은 2주 후예요.",
+            "pronunciation": "シホムン イジュ フエヨ",
+            "japanese": "試験は、2週間後です。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "그럼 시험 전에 이거 먹고 힘내요!",
+                "pronunciation": "クロム シホム ジョネ イゴ モクコ ヒムネヨ",
+                "japanese": "じゃあ、試験の前に、これを食べて頑張ってくださいね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "시험 전에",
+                    "vocab": "vocab_453",
+                    "noteJa": "시험＋전에（〜の前に。grammar_041）"
+                  },
+                  {
+                    "text": "이거",
+                    "vocab": "vocab_019"
+                  },
+                  {
+                    "text": "먹고",
+                    "vocab": "vocab_165",
+                    "noteJa": "먹다＋고（〜して。grammar_027）。［먹꼬］"
+                  },
+                  {
+                    "text": "힘내요",
+                    "pronunciation": "ヒムネヨ",
+                    "japanese": "頑張ってください",
+                    "noteJa": "힘（力）＋내다（出す）。「力を出す」で「頑張る」"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "시험은 2주 전이에요.",
+            "pronunciation": "シホムン イジュ ジョニエヨ",
+            "japanese": "（「2週間前」になる）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "네? 시험이 벌써 끝났어요?",
+                "pronunciation": "ネ シホミ ボルッソ ックンナッソヨ",
+                "japanese": "え？試験、もう終わったんですか？",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "네",
+                    "vocab": "vocab_005"
+                  },
+                  {
+                    "text": "시험이",
+                    "vocab": "vocab_453",
+                    "noteJa": "시험＋이"
+                  },
+                  {
+                    "text": "벌써",
+                    "vocab": "vocab_468"
+                  },
+                  {
+                    "text": "끝났어요",
+                    "vocab": "vocab_411",
+                    "noteJa": "끝나다 の過去の形。［끈나써요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "시험은 2주 동안이에요.",
+            "pronunciation": "シホムン イジュ ドンアニエヨ",
+            "japanese": "（「2週間の間」になる）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "neighbor",
+                "korean": "네? 시험을 2주 동안 봐요? 하하.",
+                "pronunciation": "ネ シホムル イジュ ドンアン ボァヨ ハハ",
+                "japanese": "え？試験を2週間ずっと受けるんですか？ははは。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "네",
+                    "vocab": "vocab_005"
+                  },
+                  {
+                    "text": "시험을",
+                    "vocab": "vocab_453",
+                    "noteJa": "시험＋을"
+                  },
+                  {
+                    "text": "2주 동안",
+                    "pronunciation": "イジュ ドンアン",
+                    "japanese": "2週間の間",
+                    "noteJa": "이 주 と読む。동안（〜の間）"
+                  },
+                  {
+                    "text": "봐요",
+                    "vocab": "vocab_196",
+                    "noteJa": "시험을 보다 で「試験を受ける」"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "試験は、2週間後です",
+          "answers": [
+            "시험은 2주 후예요.",
+            "시험은 이 주 후예요.",
+            "2주 후예요.",
+            "이 주 후예요.",
+            "시험은 2주 후에 있어요.",
+            "시험은 이 주 후에 있어요."
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "speaker": "neighbor",
+            "korean": "시험 끝난 후에 같이 밥 먹어요. 파이팅!",
+            "pronunciation": "シホム ックンナン フエ ガチ バプ モゴヨ パイティン",
+            "japanese": "試験が終わった後に、一緒にご飯を食べましょう。ファイト！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "시험",
+                "vocab": "vocab_453"
+              },
+              {
+                "text": "끝난 후에",
+                "vocab": "vocab_411",
+                "noteJa": "끝나다＋ㄴ 후에（〜した後に。grammar_042）。［끈난 후에］"
+              },
+              {
+                "text": "같이",
+                "vocab": "vocab_112"
+              },
+              {
+                "text": "밥",
+                "vocab": "vocab_257"
+              },
+              {
+                "text": "먹어요",
+                "vocab": "vocab_165",
+                "noteJa": "ここでは「〜しましょう」と誘う言い方"
+              },
+              {
+                "text": "파이팅",
+                "pronunciation": "パイティン",
+                "japanese": "ファイト・頑張って",
+                "noteJa": "英語の fighting から。応援するときのかけ声"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2026-12-31）。第21章（event_104）。夕方、主人公の家の玄関先（背景 entrance。第10・18・20章と同じ背景）。スジンが作りすぎたおかずを持って来る。해요体。오늘 이불하고 커튼을 바꿨어요（을/를・過去の形）→ 방이 깨끗해요（新しい単語）→ 이사 온 후에 처음 바꿨어요（grammar_042。오는 후에 ✕・오기 전에 との区別）→ 시험은 2주 후예요（名詞＋후。2주 は 이 주 と読む。2주 전・2주 동안 との区別）→ 시험 끝난 후에 같이 밥 먹어요／確認：ChatGPT（2026-12-31）"
+  }
+]
