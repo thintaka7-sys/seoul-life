@@ -558,7 +558,7 @@ export type EventStep =
 export const EVENT_STEP_TYPES = ['message', 'learn', 'conversation', 'column', 'dictionary', 'dayEnd', 'background', 'story', 'reading', 'order', 'listening', 'chapterEnd', 'hangulIntro', 'book'] as const
 
 /** 施設のほかに使える、場面の背景のID（画像は docs/ART_GUIDE.md の手順で作る。画像がなければ施設の背景のまま） */
-export const SCENE_BACKGROUNDS = ['entrance', 'airport', 'taxi', 'street', 'home_moving', 'subway', 'downtown', 'clothes_shop', 'hospital_lobby', 'snow_park', 'seoul_station', 'ktx', 'cherry_park', 'bedding_shop', 'exam_room'] as const
+export const SCENE_BACKGROUNDS = ['entrance', 'airport', 'taxi', 'street', 'home_moving', 'subway', 'downtown', 'clothes_shop', 'hospital_lobby', 'snow_park', 'seoul_station', 'ktx', 'cherry_park', 'bedding_shop', 'exam_room', 'downtown_rain'] as const
 
 /** イベント：どの施設で、何を、どの順に行うか */
 export interface GameEvent {
@@ -666,6 +666,10 @@ export const BGM_IDS = ['title', 'home', 'map', 'cafe', 'study', 'story', 'conve
 export type BgmId = (typeof BGM_IDS)[number]
 
 /** おはなしで鳴らす場面の効果音のID */
+/** 通話の枠の形（scene の screen）。tv：テレビの画面（第23章の番組。Phase 10 区切り3） */
+export const CALL_SCREENS = ['tv'] as const
+export type CallScreen = (typeof CALL_SCREENS)[number]
+
 export const SCENE_SOUNDS = ['door_bell', 'cup', 'buzzer', 'page', 'car_door', 'call', 'door_chime', 'scanner', 'microwave', 'birds', 'phone_message', 'dog', 'sizzle', 'subway', 'toast'] as const
 export type SceneSound = (typeof SCENE_SOUNDS)[number]
 
@@ -687,8 +691,10 @@ export type StoryBeat =
    * - image：一枚絵のキー（cg_キー.png）。null で消す
    * - character：立ち絵を出す人（null で誰も出さない）。台詞を話すと、その人に切り替わる
    * - call：ビデオ通話の枠に出す人（null で通話を終える）
+   * - screen：call の枠の形。tv（テレビの画面。「ビデオ通話」の帯を出さない）だけ。call に人を書いた段にだけ書ける。
+   *   書かなければ、ふつうのビデオ通話の枠。call: null で枠を閉じると、一緒に消える（Phase 10 区切り3）
    */
-  | { type: 'scene'; background?: string; image?: string | null; character?: string | null; call?: string | null }
+  | { type: 'scene'; background?: string; image?: string | null; character?: string | null; call?: string | null; screen?: CallScreen }
   /** 地の文（日本語。ハングルは入れない） */
   | { type: 'narration'; textJa: string }
   /** 台詞 */

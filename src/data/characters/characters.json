@@ -185,5 +185,16 @@
   {
     "id": "exam_staff",
     "roleJa": "試験の係の人"
+  },
+  {
+    "id": "trainee",
+    "roleJa": "練習生",
+    "name": {
+      "korean": "한별",
+      "pronunciation": "ハンビョル",
+      "reviewed": true
+    },
+    "profileJa": "20歳。アイドルのデビューを目指して、芸能事務所で毎日練習している練習生。オーディション番組「夢の舞台」に出ている。まじめな努力家で、明るいムードメーカー。",
+    "themeColor": "#C2185B"
   }
 ]

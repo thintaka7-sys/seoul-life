@@ -188,10 +188,11 @@ export function StoryStep({ story, background, onDone }: StoryStepProps) {
         </button>
       </div>
 
-      {/* 一枚絵を出している間は、立ち絵もビデオ通話の枠も出さない（話す人が変わっても切り替えない）。台詞は名札と文字の窓で進む */}
+      {/* 一枚絵を出している間は、立ち絵もビデオ通話の枠も出さない（話す人が変わっても切り替えない）。台詞は名札と文字の窓で進む。
+          テレビの画面（screen: tv）を出している間は、立ち絵を出さない（テレビが立ち絵の顔に重なるため。みんなでテレビを見ている場面。Phase 10 区切り3） */}
       <div className="story__stage">
-        {cg === null && stage.call !== null && <CallFrame characterId={stage.call} expression={stage.callExpression} />}
-        {cg === null && portraitId !== null && <Portrait key={portraitId} characterId={portraitId} expression={stage.expression} className="story__portrait" />}
+        {cg === null && stage.call !== null && <CallFrame characterId={stage.call} expression={stage.callExpression} screen={stage.callScreen ?? undefined} />}
+        {cg === null && portraitId !== null && stage.callScreen !== 'tv' && <Portrait key={portraitId} characterId={portraitId} expression={stage.expression} className="story__portrait" />}
       </div>
 
       {shown?.kind === 'narration' && (

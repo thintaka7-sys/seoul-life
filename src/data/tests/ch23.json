@@ -1,0 +1,11 @@
+[
+  {
+    "id": "test_023",
+    "chapter": 23,
+    "titleJa": "第23章のテスト",
+    "questionCount": 10,
+    "passPercent": 80,
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。問題はプログラムが第23章の単語・文法・会話から作る／確認：ChatGPT（2027-01-01）"
+  }
+]

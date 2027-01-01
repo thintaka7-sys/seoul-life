@@ -1,7 +1,7 @@
 // おはなし（GAME_SPEC 3-2）の進行。画面なしでテストできる純粋な関数にする。
 // 場面（scene）・効果音（sfx）・BGM（bgm）の段階は画面に出さず、次に画面に出す段階まで進むときにまとめて反映する。
 
-import { DEFAULT_EXPRESSION, PLAYER_SPEAKER_ID, type BgmId, type Expression, type Gloss, type SceneSound, type Story, type StoryBeat, type StoryLine } from '../../data/types'
+import { DEFAULT_EXPRESSION, PLAYER_SPEAKER_ID, type BgmId, type CallScreen, type Expression, type Gloss, type SceneSound, type Story, type StoryBeat, type StoryLine } from '../../data/types'
 
 /** 舞台（背景・一枚絵・立ち絵・ビデオ通話の枠） */
 export interface StoryStage {
@@ -15,6 +15,8 @@ export interface StoryStage {
   /** ビデオ通話の枠に出している人。いなければ null */
   call: string | null
   callExpression: Expression
+  /** 通話の枠の形（tv：テレビの画面）。ふつうのビデオ通話なら null */
+  callScreen: CallScreen | null
 }
 
 /** 画面に出しているもの */
@@ -59,6 +61,8 @@ function applyHidden(state: StoryState, beat: StoryBeat): StoryState {
       if (beat.call !== undefined) {
         stage.call = beat.call
         stage.callExpression = DEFAULT_EXPRESSION
+        // 枠の形は、その段に書いたときだけ。call: null で閉じたり、次に call だけ書いたりすると、ふつうの枠に戻る
+        stage.callScreen = beat.call === null ? null : (beat.screen ?? null)
       }
       return { ...state, stage }
     }
@@ -149,7 +153,7 @@ export function startStory(story: Story, background: string): StoryState {
   const initial: StoryState = {
     beat: 0,
     reply: null,
-    stage: { background, image: null, character: null, expression: DEFAULT_EXPRESSION, call: null, callExpression: DEFAULT_EXPRESSION },
+    stage: { background, image: null, character: null, expression: DEFAULT_EXPRESSION, call: null, callExpression: DEFAULT_EXPRESSION, callScreen: null },
     bgm: story.bgm ?? null,
     sfx: null,
     log: [],

@@ -192,6 +192,15 @@
         "smile",
         "troubled"
       ]
+    },
+    {
+      "id": "trainee",
+      "sheet": "char_trainee_sheet",
+      "expressions": [
+        "normal",
+        "smile",
+        "troubled"
+      ]
     }
   ],
   "backgrounds": [
@@ -256,6 +265,7 @@
     { "id": "cherry_park", "file": "bg_cherry_park" },
     { "id": "bedding_shop", "file": "bg_bedding_shop" },
     { "id": "exam_room", "file": "bg_exam_room" },
+    { "id": "downtown_rain", "file": "bg_downtown_rain" },
     { "id": "seoul_station", "file": "bg_seoul_station" },
     { "id": "ktx", "file": "bg_ktx" },
     { "id": "grandma_house", "file": "bg_grandma_house" },
@@ -274,7 +284,8 @@
     { "id": "cinema_screen", "file": "cg_cinema_screen" },
     { "id": "housewarming_table", "file": "cg_housewarming_table" },
     { "id": "cafe_topik", "file": "cg_cafe_topik" },
-    { "id": "cherry_picnic", "file": "cg_cherry_picnic" }
+    { "id": "cherry_picnic", "file": "cg_cherry_picnic" },
+    { "id": "pass_toast", "file": "cg_pass_toast" }
   ],
   "bookWidth": 1200,
   "books": [

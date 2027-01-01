@@ -1,0 +1,117 @@
+[
+  {
+    "id": "drill_026",
+    "titleJa": "天気と季節",
+    "introJa": "季節と天気の言い方です。四季は 봄・여름・가을・겨울 です。「夏は暑いです」のように、季節の様子を言うときは 여름에는 더워요 と、에는 を付けます。雨が「やむ」は 그쳐요、「ぬれる」は 젖어요 です。",
+    "questionCount": 10,
+    "items": [
+      {
+        "id": "dq_423",
+        "korean": "봄이에요",
+        "pronunciation": "ポミエヨ",
+        "japanese": "春です"
+      },
+      {
+        "id": "dq_424",
+        "korean": "여름이에요",
+        "pronunciation": "ヨルミエヨ",
+        "japanese": "夏です"
+      },
+      {
+        "id": "dq_425",
+        "korean": "가을이에요",
+        "pronunciation": "カウリエヨ",
+        "japanese": "秋です"
+      },
+      {
+        "id": "dq_426",
+        "korean": "겨울이에요",
+        "pronunciation": "キョウリエヨ",
+        "japanese": "冬です"
+      },
+      {
+        "id": "dq_427",
+        "korean": "봄에는 따뜻해요",
+        "pronunciation": "ポメヌン ッタットゥテヨ",
+        "japanese": "春は暖かいです"
+      },
+      {
+        "id": "dq_428",
+        "korean": "여름에는 더워요",
+        "pronunciation": "ヨルメヌン ドウォヨ",
+        "japanese": "夏は暑いです"
+      },
+      {
+        "id": "dq_429",
+        "korean": "가을에는 시원해요",
+        "pronunciation": "カウレヌン シウォネヨ",
+        "japanese": "秋は涼しいです"
+      },
+      {
+        "id": "dq_430",
+        "korean": "겨울에는 추워요",
+        "pronunciation": "キョウレヌン チュウォヨ",
+        "japanese": "冬は寒いです"
+      },
+      {
+        "id": "dq_431",
+        "korean": "장마예요",
+        "pronunciation": "チャンマエヨ",
+        "japanese": "梅雨です"
+      },
+      {
+        "id": "dq_432",
+        "korean": "습해요",
+        "pronunciation": "スペヨ",
+        "japanese": "じめじめしています"
+      },
+      {
+        "id": "dq_433",
+        "korean": "비가 많이 와요",
+        "pronunciation": "ピガ マニ ワヨ",
+        "japanese": "雨がたくさん降ります",
+        "alternatives": [
+          "비 많이 와요"
+        ]
+      },
+      {
+        "id": "dq_434",
+        "korean": "우산이 필요해요",
+        "pronunciation": "ウサニ ピリョヘヨ",
+        "japanese": "傘が必要です",
+        "alternatives": [
+          "우산 필요해요"
+        ]
+      },
+      {
+        "id": "dq_435",
+        "korean": "갑자기 비가 와요",
+        "pronunciation": "カプチャギ ビガ ワヨ",
+        "japanese": "急に雨が降ります",
+        "alternatives": [
+          "갑자기 비 와요"
+        ]
+      },
+      {
+        "id": "dq_436",
+        "korean": "비가 그쳤어요",
+        "pronunciation": "ピガ グチョッソヨ",
+        "japanese": "雨がやみました",
+        "alternatives": [
+          "비 그쳤어요"
+        ]
+      },
+      {
+        "id": "dq_437",
+        "korean": "옷이 젖었어요",
+        "pronunciation": "オシ ジョジョッソヨ",
+        "japanese": "服がぬれました",
+        "alternatives": [
+          "옷 젖었어요"
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章で足すテーマ（設計：「天気と季節」。PART3_MATERIALS_PLAN の基礎ドリル）。ほかの基本ドリルと同じく、初めから一覧に出る。図はなし。四季（봄・여름・가을・겨울）、季節の様子（따뜻해요・더워요・시원해요・추워요。에는 を付ける）、梅雨と雨（장마예요・습해요・비가 많이 와요・우산이 필요해요・갑자기 비가 와요・비가 그쳤어요・옷이 젖었어요）。第14章の drill_016「天気と予定」と同じ文（눈이 와요・비가 와요・맑아요・흐려요 など）は入れなかった。話し言葉で 이/가 を落とした形を、alternatives に入れた／確認：ChatGPT（2027-01-01）"
+  }
+]

@@ -17,6 +17,7 @@ import {
   READING_STYLES,
   ORDER_KINDS,
   SCENE_SOUNDS,
+  CALL_SCREENS,
   STORY_BEAT_TYPES,
   EAR_ITEMS_MAX,
   EAR_ITEMS_MIN,
@@ -1980,7 +1981,7 @@ function checkOneTestPerChapter(tests: ChapterTest[], contentIds: Map<string, st
 
 const STORY_KEYS = ['id', 'chapter', 'titleJa', 'bgm', 'beats', 'reviewed', 'notes'] as const
 const STORY_BEAT_KEYS: Record<StoryBeat['type'], readonly string[]> = {
-  scene: ['type', 'background', 'image', 'character', 'call'],
+  scene: ['type', 'background', 'image', 'character', 'call', 'screen'],
   narration: ['type', 'textJa'],
   line: ['type', ...LINE_KEYS],
   sign: ['type', 'korean', 'pronunciation', 'japanese', 'glosses'],
@@ -2025,6 +2026,15 @@ function parseStoryBeat(value: Obj, path: string, ctx: ReferenceContext, errs: F
       if (image !== undefined) beat.image = image
       if (character !== undefined) beat.character = character
       if (call !== undefined) beat.call = call
+      if (value['screen'] !== undefined) {
+        // 枠の形は、人を出す call と一緒のときだけ書ける（call: null で閉じると消えるので、ほかの段に書いても意味がない）
+        if (typeof value['call'] !== 'string') {
+          errs.push({ path: joinPath(path, 'screen'), message: 'screen は、call に人を書いた scene にだけ書けます' })
+        } else {
+          const screen = oneOf(value, 'screen', path, errs, CALL_SCREENS)
+          if (screen !== undefined) beat.screen = screen
+        }
+      }
       return beat
     }
     case 'narration': {

@@ -144,11 +144,15 @@ function SyllableFigure({ korean, noteJa }: { korean: string; noteJa?: string })
 
 /** 比べる図で、空白で折らない短い項目の長さ（空白を含めた文字数。global.css の .compare__word--short） */
 const COMPARE_SHORT = 6
+/** 比べる図で、項目を縦に並べる長さ（空白を含めた文字数。これ以上の項目が1つでもあれば縦。global.css の .compare--stack。
+ *  第22章までの比べる図はどれも10文字以下。第23章の文の比べ〔비가 왔기 때문에 우산을 샀어요 など〕は、横に並べると幅375で1語ずつ折れて読みにくい。Phase 10 区切り3 の Q2 の A） */
+export const COMPARE_STACK = 11
 
 function CompareFigure({ items, captionJa }: { items: readonly CompareItem[]; captionJa?: string }) {
+  const stack = items.some((item) => item.korean.length >= COMPARE_STACK)
   return (
     <div className="figure figure--compare">
-      <ul className={`compare compare--${items.length}`}>
+      <ul className={`compare compare--${items.length}${stack ? ' compare--stack' : ''}`}>
         {items.map((item, i) => (
           <li key={i} className={`compare__item${item.image === undefined ? '' : ' compare__item--art'}`}>
             {item.image !== undefined && <FigureArt image={item.image} />}

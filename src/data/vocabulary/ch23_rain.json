@@ -1,0 +1,593 @@
+[
+  {
+    "id": "vocab_523",
+    "korean": "장마",
+    "pronunciation": "チャンマ",
+    "japanese": "梅雨",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "6월 말부터 장마예요.",
+    "examplePronunciation": "ユウォル マルブト ジャンマエヨ",
+    "exampleJapanese": "6月の終わりから、梅雨です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章。6月の終わりから7月の終わりごろまで、雨が多く降る時期（コラム）。장마철（梅雨の時期）・장맛비（梅雨の雨）とも言う／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_524",
+    "korean": "우산",
+    "pronunciation": "ウサン",
+    "japanese": "傘",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "우산을 가져가세요.",
+    "examplePronunciation": "ウサヌル ガジョガセヨ",
+    "exampleJapanese": "傘を持って行ってください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章。漢字語で「雨傘」。우산을 써요（傘をさします。써요 は第23章で覚える）。コンビニなどで売っている、透明なビニール傘は 비닐우산／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_525",
+    "korean": "써요",
+    "pronunciation": "ッソヨ",
+    "japanese": "（傘を）さします・書きます",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "우산을 써요.",
+    "examplePronunciation": "ウサヌル ッソヨ",
+    "exampleJapanese": "傘をさします。",
+    "base": {
+      "korean": "쓰다",
+      "pronunciation": "ッスダ",
+      "japanese": "（傘を）さす・書く・使う"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "써요",
+        "pronunciation": "ッソヨ",
+        "parts": [
+          "쓰",
+          "어요"
+        ],
+        "wrong": [
+          "쓰어요",
+          "싸요"
+        ],
+        "noteJa": "ㅡ が消えて 어요 が付く（꺼요 と同じ）"
+      },
+      {
+        "kind": "past",
+        "korean": "썼어요",
+        "pronunciation": "ッソッソヨ",
+        "parts": [
+          "쓰",
+          "었어요"
+        ],
+        "wrong": [
+          "쓰었어요"
+        ],
+        "noteJa": "過去の形も ㅡ が消える"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章。傘を「さす」のほか、字を「書く」（이름을 써요）、物やお金を「使う」、帽子を「かぶる」・めがねを「かける」も 쓰다。どの意味かは、前の言葉で分かる／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_526",
+    "korean": "습해요",
+    "pronunciation": "スペヨ",
+    "japanese": "じめじめしています・湿っぽいです",
+    "partOfSpeech": "adjective",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "장마 때는 정말 습해요.",
+    "examplePronunciation": "チャンマ ッテヌン ジョンマル スペヨ",
+    "exampleJapanese": "梅雨のときは、本当にじめじめしています。",
+    "base": {
+      "korean": "습하다",
+      "pronunciation": "スパダ",
+      "japanese": "じめじめしている・湿っぽい"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "습해요",
+        "pronunciation": "スペヨ",
+        "parts": [
+          "습하",
+          "여요"
+        ],
+        "wrong": [
+          "습하요"
+        ],
+        "noteJa": "하다 で終わる言葉は 해요（하＋여 が 해 に縮む）。読みは［스패요］"
+      },
+      {
+        "kind": "past",
+        "korean": "습했어요",
+        "pronunciation": "スペッソヨ",
+        "parts": [
+          "습하",
+          "였어요"
+        ],
+        "wrong": [
+          "습하았어요"
+        ],
+        "noteJa": "過去の形は 했어요"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章。漢字語で「湿」＋하다。空気に湿気が多くて、じめじめしている。暑さといっしょに 덥고 습해요（蒸し暑いです）と言うことが多い。読みは［스패요］（ㅂ と ㅎ がいっしょになって ㅍ の音）／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_527",
+    "korean": "필요해요",
+    "pronunciation": "ピリョヘヨ",
+    "japanese": "必要です・要ります",
+    "partOfSpeech": "adjective",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "우산이 필요해요.",
+    "examplePronunciation": "ウサニ ピリョヘヨ",
+    "exampleJapanese": "傘が必要です。",
+    "base": {
+      "korean": "필요하다",
+      "pronunciation": "ピリョハダ",
+      "japanese": "必要だ"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "필요해요",
+        "pronunciation": "ピリョヘヨ",
+        "parts": [
+          "필요하",
+          "여요"
+        ],
+        "wrong": [
+          "필요하요"
+        ],
+        "noteJa": "하다 で終わる言葉は 해요。読みは［피료해요］"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章。漢字語で「必要」＋하다。「〜が必要です」は、을/를 ではなく 이/가 を使う（우산이 필요해요）。「要りません」は 필요 없어요／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_528",
+    "korean": "가을",
+    "pronunciation": "カウル",
+    "japanese": "秋",
+    "partOfSpeech": "noun",
+    "genre": "time",
+    "level": 1,
+    "example": "가을에는 시원해요.",
+    "examplePronunciation": "カウレヌン シウォネヨ",
+    "exampleJapanese": "秋は、涼しいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章。봄（春。vocab_465）・여름（夏。vocab_481）・겨울（冬。vocab_260）とあわせて、四季の言葉がそろう（基礎ドリル「天気と季節」）／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_529",
+    "korean": "제습기",
+    "pronunciation": "チェスプキ",
+    "japanese": "除湿機",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "방에 제습기가 필요해요.",
+    "examplePronunciation": "パンエ ジェスプキガ ピリョヘヨ",
+    "exampleJapanese": "部屋に、除湿機が必要です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章。漢字語で「除湿機」。読みは［제습끼］。梅雨の時期、韓国の家でよく使う。冬に使う 가습기 は「加湿器」／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_530",
+    "korean": "다음",
+    "pronunciation": "タウム",
+    "japanese": "次・次の",
+    "partOfSpeech": "noun",
+    "genre": "time",
+    "level": 1,
+    "example": "다음에 또 만나요.",
+    "examplePronunciation": "タウメ ット マンナヨ",
+    "exampleJapanese": "今度また、会いましょう。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章。「次・次の」。다음 주（来週）・다음 달（来月）・다음에（今度・次に）／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_531",
+    "korean": "갑자기",
+    "pronunciation": "カプチャギ",
+    "japanese": "急に・突然",
+    "partOfSpeech": "adverb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "갑자기 비가 왔어요.",
+    "examplePronunciation": "カプチャギ ビガ ワッソヨ",
+    "exampleJapanese": "急に、雨が降ってきました。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章。「急に・突然」。読みは［갑짜기］／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_532",
+    "korean": "소나기",
+    "pronunciation": "ソナギ",
+    "japanese": "にわか雨・夕立",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "소나기가 와요.",
+    "examplePronunciation": "ソナギガ ワヨ",
+    "exampleJapanese": "にわか雨が降ります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章。急に強く降り、比較的短い時間でやむ雨。特に夏によく降る。梅雨（장마）の、何日も続く雨とはちがう／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_533",
+    "korean": "젖어요",
+    "pronunciation": "チョジョヨ",
+    "japanese": "ぬれます",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "옷이 다 젖었어요.",
+    "examplePronunciation": "オシ ダ ジョジョッソヨ",
+    "exampleJapanese": "服が、全部ぬれました。",
+    "base": {
+      "korean": "젖다",
+      "pronunciation": "チョッタ",
+      "japanese": "ぬれる"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "젖어요",
+        "pronunciation": "チョジョヨ",
+        "parts": [
+          "젖",
+          "어요"
+        ],
+        "wrong": [
+          "젖아요"
+        ],
+        "noteJa": "最後の母音が ㅓ なので 어요。読みは［저저요］"
+      },
+      {
+        "kind": "past",
+        "korean": "젖었어요",
+        "pronunciation": "チョジョッソヨ",
+        "parts": [
+          "젖",
+          "었어요"
+        ],
+        "wrong": [
+          "젖았어요"
+        ],
+        "noteJa": "過去の形。読みは［저저써요］"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章。雨や水で「ぬれる」。옷이 젖었어요（服がぬれました）のように、ぬれた物を 이/가 で言う／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_534",
+    "korean": "그쳐요",
+    "pronunciation": "クチョヨ",
+    "japanese": "（雨が）やみます",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "비가 그쳤어요.",
+    "examplePronunciation": "ピガ グチョッソヨ",
+    "exampleJapanese": "雨がやみました。",
+    "base": {
+      "korean": "그치다",
+      "pronunciation": "クチダ",
+      "japanese": "（雨などが）やむ"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "그쳐요",
+        "pronunciation": "クチョヨ",
+        "parts": [
+          "그치",
+          "어요"
+        ],
+        "wrong": [
+          "그치아요",
+          "그치요"
+        ],
+        "noteJa": "ㅣ＋어요 は 여요 に縮む（치＋어 が 쳐）"
+      },
+      {
+        "kind": "past",
+        "korean": "그쳤어요",
+        "pronunciation": "クチョッソヨ",
+        "parts": [
+          "그치",
+          "었어요"
+        ],
+        "wrong": [
+          "그치았어요"
+        ],
+        "noteJa": "過去の形も 치＋었 が 쳤 に縮む"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章。雨や雪が「やむ」。비가 그쳤어요（雨がやみました）／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_535",
+    "korean": "잊어버려요",
+    "pronunciation": "イジョボリョヨ",
+    "japanese": "忘れます・忘れてしまいます",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "이름을 잊어버렸어요.",
+    "examplePronunciation": "イルムル イジョボリョッソヨ",
+    "exampleJapanese": "名前を忘れてしまいました。",
+    "base": {
+      "korean": "잊어버리다",
+      "pronunciation": "イジョボリダ",
+      "japanese": "忘れる・忘れてしまう"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "잊어버려요",
+        "pronunciation": "イジョボリョヨ",
+        "parts": [
+          "잊어버리",
+          "어요"
+        ],
+        "wrong": [
+          "잊어버리아요",
+          "잊어버리요"
+        ],
+        "noteJa": "ㅣ＋어요 は 여요 に縮む"
+      },
+      {
+        "kind": "past",
+        "korean": "잊어버렸어요",
+        "pronunciation": "イジョボリョッソヨ",
+        "parts": [
+          "잊어버리",
+          "었어요"
+        ],
+        "wrong": [
+          "잊어버리았어요"
+        ],
+        "noteJa": "過去の形も 리＋었 が 렸 に縮む"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章。잊다（忘れる）＋어 버리다（〜してしまう）。「忘れてしまう」。読みは［이저버려요］。名前や約束を忘れるときに使う。傘などの持ち物を家に置いてきたときは、두고 왔어요（置いてきました）や 깜빡했어요（うっかりしました）もよく使う／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_536",
+    "korean": "오디션",
+    "pronunciation": "オディション",
+    "japanese": "オーディション",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "오디션 프로그램을 봐요.",
+    "examplePronunciation": "オディション プログレムル ブァヨ",
+    "exampleJapanese": "オーディション番組を見ます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章。英語の audition から。오디션 프로그램（オーディション番組。프로그램＝番組）／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_537",
+    "korean": "연습생",
+    "pronunciation": "ヨンスプセン",
+    "japanese": "練習生",
+    "partOfSpeech": "noun",
+    "genre": "people",
+    "level": 1,
+    "example": "한별 씨는 연습생이에요.",
+    "examplePronunciation": "ハンビョル ッシヌン ヨンスプセンイエヨ",
+    "exampleJapanese": "ハンビョルさんは、練習生です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章。漢字語で「練習生」。読みは［연습쌩］。芸能事務所で、歌やダンスを練習しながら、アイドルのデビューを目指す人／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_538",
+    "korean": "아이돌",
+    "pronunciation": "アイドル",
+    "japanese": "アイドル",
+    "partOfSpeech": "noun",
+    "genre": "people",
+    "level": 1,
+    "example": "아이돌을 좋아해요.",
+    "examplePronunciation": "アイドルル ジョアヘヨ",
+    "exampleJapanese": "アイドルが好きです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章。英語の idol から／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_539",
+    "korean": "노래",
+    "pronunciation": "ノレ",
+    "japanese": "歌",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "이 노래를 좋아해요.",
+    "examplePronunciation": "イ ノレルル ジョアヘヨ",
+    "exampleJapanese": "この歌が好きです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章。「歌」。노래해요（歌います）・노래를 불러요（歌を歌います）。노래방 は「カラオケ」／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_540",
+    "korean": "춤",
+    "pronunciation": "チュム",
+    "japanese": "ダンス・踊り",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "춤이 어려워요.",
+    "examplePronunciation": "チュミ オリョウォヨ",
+    "exampleJapanese": "ダンスは、難しいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章。「ダンス・踊り」。춤을 춰요（踊ります。추다＝踊る）／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_541",
+    "korean": "꿈",
+    "pronunciation": "ックム",
+    "japanese": "夢",
+    "partOfSpeech": "noun",
+    "genre": "feelings",
+    "level": 1,
+    "example": "꿈이 있어요.",
+    "examplePronunciation": "ックミ イッソヨ",
+    "exampleJapanese": "夢があります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章。寝て見る「夢」と、将来の「夢」の両方に使う。꿈의 무대（夢の舞台。의＝〜の。番組の名前）／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_542",
+    "korean": "성적",
+    "pronunciation": "ソンジョク",
+    "japanese": "成績",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "성적이 좋아요.",
+    "examplePronunciation": "ソンジョギ ジョアヨ",
+    "exampleJapanese": "成績がいいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章。漢字語で「成績」。試験や学校の成績（点数や級などで表す）。성적표（成績表）／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_543",
+    "korean": "점수",
+    "pronunciation": "チョムッス",
+    "japanese": "点数",
+    "partOfSpeech": "noun",
+    "genre": "number_money",
+    "level": 1,
+    "example": "점수가 어땠어요?",
+    "examplePronunciation": "チョムッスガ オッテッソヨ",
+    "exampleJapanese": "点数は、どうでしたか？",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章。漢字語で「点数」。読みは［점쑤］。「〜点」は 〜점（150점＝백오십 점）／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_544",
+    "korean": "확인해요",
+    "pronunciation": "ファギネヨ",
+    "japanese": "確認します・確かめます",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "결과를 확인해요.",
+    "examplePronunciation": "キョルグァルル ファギネヨ",
+    "exampleJapanese": "結果を確認します。",
+    "base": {
+      "korean": "확인하다",
+      "pronunciation": "ファギナダ",
+      "japanese": "確認する・確かめる"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "확인해요",
+        "pronunciation": "ファギネヨ",
+        "parts": [
+          "확인하",
+          "여요"
+        ],
+        "wrong": [
+          "확인하요"
+        ],
+        "noteJa": "하다 で終わる言葉は 해요。読みは［화기내요］"
+      },
+      {
+        "kind": "past",
+        "korean": "확인했어요",
+        "pronunciation": "ファギネッソヨ",
+        "parts": [
+          "확인하",
+          "였어요"
+        ],
+        "wrong": [
+          "확인하았어요"
+        ],
+        "noteJa": "過去の形は 했어요"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章。漢字語で「確認」＋하다。試験の結果やメッセージを「確認する・確かめる」／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_545",
+    "korean": "기뻐요",
+    "pronunciation": "キッポヨ",
+    "japanese": "うれしいです",
+    "partOfSpeech": "adjective",
+    "genre": "feelings",
+    "level": 1,
+    "example": "합격해서 정말 기뻐요.",
+    "examplePronunciation": "ハプキョケソ ジョンマル ギッポヨ",
+    "exampleJapanese": "合格して、本当にうれしいです。",
+    "base": {
+      "korean": "기쁘다",
+      "pronunciation": "キップダ",
+      "japanese": "うれしい"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "기뻐요",
+        "pronunciation": "キッポヨ",
+        "parts": [
+          "기쁘",
+          "어요"
+        ],
+        "wrong": [
+          "기쁘어요",
+          "기빠요"
+        ],
+        "noteJa": "ㅡ が消えて 어요 が付く（예뻐요 と同じ）"
+      },
+      {
+        "kind": "past",
+        "korean": "기뻤어요",
+        "pronunciation": "キッポッソヨ",
+        "parts": [
+          "기쁘",
+          "었어요"
+        ],
+        "wrong": [
+          "기쁘었어요"
+        ],
+        "noteJa": "過去の形も ㅡ が消える"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章。自分の気持ちが「うれしい」。反対は 슬퍼요（悲しいです。vocab_422）。좋아요（いいです）より、うれしい気持ちそのものを言う／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_546",
+    "korean": "계속",
+    "pronunciation": "ケソク",
+    "japanese": "ずっと・続けて",
+    "partOfSpeech": "adverb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "계속 공부할 거예요.",
+    "examplePronunciation": "ケソク コンブハル ッコエヨ",
+    "exampleJapanese": "これからも、勉強を続けるつもりです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章。漢字語で「継続」。「ずっと・続けて」。계속 비가 와요（ずっと雨が降っています）／確認：ChatGPT（2027-01-01）"
+  }
+]

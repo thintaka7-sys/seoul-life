@@ -82,6 +82,36 @@ describe('おはなしの進行', () => {
     expect(s.stage).toEqual(before)
   })
 
+  it('通話の枠の形（screen: tv）は、その段に書いたときだけ。call: null で閉じると消え、次に call だけ書くとふつうの枠に戻る（Phase 10 区切り3）', () => {
+    const tv: Story = {
+      ...story,
+      beats: [
+        { type: 'scene', character: 'friend' },
+        { type: 'scene', call: 'trainee', screen: 'tv' },
+        line('trainee', '안녕하세요!', { expression: 'smile' }),
+        line('friend', '봤지?'),
+        { type: 'scene', call: null },
+        { type: 'narration', textJa: 'テレビが消えた。' },
+        { type: 'scene', call: 'teacher' },
+        line('teacher', '안녕하세요.'),
+      ],
+    }
+    let s = startStory(tv, 'home')
+    expect(s.stage).toMatchObject({ call: 'trainee', callScreen: 'tv', character: 'friend' })
+    s = advanceStory(tv, s)
+    expect(s.stage).toMatchObject({ call: 'trainee', callScreen: 'tv', callExpression: 'smile', character: 'friend' })
+    s = advanceStory(tv, s)
+    expect(s.stage).toMatchObject({ call: null, callScreen: null })
+    s = advanceStory(tv, s)
+    expect(s.stage).toMatchObject({ call: 'teacher', callScreen: null })
+    // 今までの通話（screen を書かない）は、始めから終わりまで callScreen が null のまま
+    let plain = startStory(story, 'home')
+    for (let i = 0; i < 20 && !plain.done; i++) {
+      expect(plain.stage.callScreen).toBeNull()
+      plain = step(plain)
+    }
+  })
+
   it('最後まで進むと終わる。最後の効果音も鳴らす', () => {
     let s = startStory(story, 'home')
     for (let i = 0; i < 20 && !s.done; i++) s = step(s)

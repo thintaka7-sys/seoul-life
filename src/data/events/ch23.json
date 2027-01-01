@@ -1,0 +1,260 @@
+[
+  {
+    "id": "event_111",
+    "chapter": 23,
+    "location": "home",
+    "requires": [
+      "event_110"
+    ],
+    "objectiveJa": "先生と、梅雨の話をしよう",
+    "actionJa": "授業を受ける",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "6月14日、月曜日の夜。TOPIK の結果の発表まで、あと10日です。"
+      },
+      {
+        "type": "story",
+        "id": "story_081"
+      },
+      {
+        "type": "message",
+        "textJa": "梅雨の言葉と、「〜ので」「〜したり」の言い方を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_523",
+          "vocab_524",
+          "vocab_525",
+          "vocab_526",
+          "vocab_527",
+          "vocab_528",
+          "vocab_529",
+          "vocab_530"
+        ],
+        "grammar": [
+          "grammar_045",
+          "grammar_046"
+        ]
+      },
+      {
+        "type": "message",
+        "textJa": "ゴミを出しに行くと、建物の入り口に、管理室からのお知らせがはってありました。読んでみましょう。"
+      },
+      {
+        "type": "reading",
+        "id": "reading_021"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "傘を、玄関に用意しておきましょう。"
+      }
+    ],
+    "notes": "教材側で作成（2027-01-01）。第23章のはじめ。6月14日（月）の夜、ソウルの家（home）。先生とビデオ通話の授業（おはなし story_081。곧 장마가 시작돼요 → 비가 많이 오기 때문에 우산이 꼭 필요해요〔grammar_045 の導入〕→ 저는 집에서 영화를 보거나 책을 읽어요〔grammar_046 の導入〕→ 다음 주 목요일에 시험 결과가 나오죠?）→ 単語8と grammar_045・046 → 管理室の「梅雨の案内」（reading_021。notice）→ 聞き取り（listen_098）"
+  },
+  {
+    "id": "event_112",
+    "chapter": 23,
+    "location": "station",
+    "requires": [
+      "event_111"
+    ],
+    "objectiveJa": "繁華街へ出かけよう",
+    "actionJa": "地下鉄に乗る",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "6月17日、木曜日の午後。地下鉄に乗って、繁華街へ出かけます。"
+      },
+      {
+        "type": "background",
+        "id": "subway"
+      },
+      {
+        "type": "message",
+        "textJa": "窓の外の空が、だんだん暗くなってきました。雨の言葉を確かめておきましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_531",
+          "vocab_532",
+          "vocab_533",
+          "vocab_534",
+          "vocab_535"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "background",
+        "id": "downtown_rain"
+      },
+      {
+        "type": "story",
+        "id": "story_082"
+      },
+      {
+        "type": "background",
+        "id": "subway"
+      },
+      {
+        "type": "listening"
+      }
+    ],
+    "notes": "教材側で作成（2027-01-01）。第23章。6月17日（木）の午後。駅（station）から地下鉄（背景 subway）で繁華街へ → 単語5 → 場面の背景を downtown_rain に切り替える（施設にはしない。第22章の exam_room と同じ）→ 駅の出口で急なにわか雨（おはなし story_082。通りすがりの人 passerby：갑자기 소나기가 오네요! → 소나기는 곧 그칠 거예요）→ 地下鉄で家の近くに戻る（背景 subway）→ 聞き取り（listen_099）。このあと、コンビニで傘を買う（event_113）"
+  },
+  {
+    "id": "event_113",
+    "chapter": 23,
+    "location": "convenience_store",
+    "requires": [
+      "event_112"
+    ],
+    "objectiveJa": "コンビニで、傘を買おう",
+    "actionJa": "コンビニに入る",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "家の近くのコンビニに、走りこみました。服から、しずくがぽたぽた落ちます。"
+      },
+      {
+        "type": "conversation",
+        "id": "convenience_store_007"
+      },
+      {
+        "type": "message",
+        "textJa": "買ったばかりの小さな傘をさして、家に帰りました。"
+      }
+    ],
+    "notes": "教材側で作成（2027-01-01）。第23章。同じ日の夕方、家の近くのコンビニ（convenience_store）。ソヨンと会話（convenience_store_007。우산이 없었기 때문에 옷이 다 젖었어요 → 작은 우산 주세요. 얼마예요? → 이제 잊어버리지 않을게요）"
+  },
+  {
+    "id": "event_114",
+    "chapter": 23,
+    "location": "home",
+    "requires": [
+      "event_113"
+    ],
+    "objectiveJa": "ハナと、雨の日を過ごそう",
+    "actionJa": "玄関に出る",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "6月19日、土曜日。朝から雨です。玄関のチャイムが鳴りました。お菓子の袋を持ったハナが立っています。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_536",
+          "vocab_537",
+          "vocab_538",
+          "vocab_539",
+          "vocab_540",
+          "vocab_541"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "background",
+        "id": "entrance"
+      },
+      {
+        "type": "conversation",
+        "id": "home_022"
+      },
+      {
+        "type": "background",
+        "id": "home"
+      },
+      {
+        "type": "story",
+        "id": "story_083"
+      },
+      {
+        "type": "listening"
+      }
+    ],
+    "notes": "教材側で作成（2027-01-01）。第23章。6月19日（土）、雨の日の家（背景 entrance → home。第22章の event_107 と同じ）。ハナと会話（home_022。タメ口。집에서 영화를 보거나 책을 읽어 → 한국어가 어렵기 때문에 잘 안 봐 → 연습생이 뭐야?）→ オーディション番組「夢の舞台」を一緒に見る（おはなし story_083。練習生 한별〔trainee〕はテレビの画面の中だけ。通話の枠 call を使う）→ 聞き取り（listen_100）"
+  },
+  {
+    "id": "event_115",
+    "chapter": 23,
+    "location": "cafe",
+    "requires": [
+      "event_114"
+    ],
+    "objectiveJa": "カフェで、TOPIK の結果を見よう",
+    "actionJa": "カフェに行く",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "6月24日、木曜日の午後。いよいよ、TOPIK の結果の発表の日です。ハナは、仕事のあとで来るそうです。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_542",
+          "vocab_543",
+          "vocab_544",
+          "vocab_545"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "cafe_024"
+      },
+      {
+        "type": "story",
+        "id": "story_084"
+      },
+      {
+        "type": "listening"
+      }
+    ],
+    "notes": "教材側で作成（2027-01-01）。第23章。6月24日（木）の午後、いつものカフェ（cafe）。第112回 TOPIK の結果の発表日（2027年の予定）。単語4 → ジフンと会話（cafe_024。아직이요. 지금 확인해 볼게요 → 2급에 합격했어요! 정말 기뻐요! → 맛있는 걸 먹거나 푹 쉬고 싶어요）→ ハナが来て、お祝い（おはなし story_084。一枚絵 pass_toast。ハナから額をもらう）→ 聞き取り（listen_101）"
+  },
+  {
+    "id": "event_116",
+    "chapter": 23,
+    "location": "home",
+    "requires": [
+      "event_115"
+    ],
+    "objectiveJa": "先生に、結果を報告しよう",
+    "actionJa": "授業を受ける",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "夜。先生とのビデオ通話の時間です。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_546"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "story",
+        "id": "story_085"
+      },
+      {
+        "type": "column",
+        "id": "column_023"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "chapterEnd",
+        "textJa": "第23章「梅雨と合格発表」、クリアです！「〜ので」と「〜したり」の言い方を覚えました。TOPIK 2級、合格おめでとうございます！額に入れた成績表を、部屋の壁に飾れます。カタログに、除湿機が並びました。"
+      }
+    ],
+    "notes": "教材側で作成（2027-01-01）。第23章の終わり。その夜、ソウルの家（home）。単語1 → 先生とビデオ通話で報告（おはなし story_085。2급에 합격했어요 → 매일 꾸준히 공부했기 때문이에요 → 다음은 3급이에요 → 先生も「夢の舞台」を見ていた）→ コラム column_023（韓国の梅雨と、雨の日）→ 聞き取り（listen_102）→ 章の終わり。このイベントを終えたとき、furniture_065（額に入れた成績表。壁の右）をもらう（giftEvent）。壁の右が空いていれば置かれ、空いていなければ持ち物に入る（CONTENT_FORMAT 29-2）ので、「飾れます」にした。このあと、カタログに除湿機（furniture_064 の afterEvent）"
+  }
+]

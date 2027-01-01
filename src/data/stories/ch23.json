@@ -1,0 +1,2253 @@
+[
+  {
+    "id": "story_081",
+    "chapter": 23,
+    "titleJa": "梅雨の前に",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "6月14日、月曜日の夜。窓を開けても、むっとした空気が入ってくるだけだ。"
+      },
+      {
+        "type": "narration",
+        "textJa": "TOPIK の結果が出るのは、来週の木曜日。スマートフォンのカレンダーの6月24日に、小さな星のしるしをつけてある。"
+      },
+      {
+        "type": "sfx",
+        "id": "call"
+      },
+      {
+        "type": "scene",
+        "call": "teacher"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "안녕하세요! 요즘 날씨가 어때요?",
+        "pronunciation": "アンニョンハセヨ ヨジュム ナルッシガ オッテヨ",
+        "japanese": "こんにちは！最近、天気はどうですか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "안녕하세요",
+            "vocab": "vocab_001"
+          },
+          {
+            "text": "요즘",
+            "vocab": "vocab_242"
+          },
+          {
+            "text": "날씨가",
+            "vocab": "vocab_337",
+            "noteJa": "날씨＋가"
+          },
+          {
+            "text": "어때요",
+            "vocab": "vocab_204"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "정말 더워요!",
+            "pronunciation": "チョンマル ドウォヨ",
+            "japanese": "本当に暑いです！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "그렇죠? 한국은 곧 장마가 시작돼요.",
+                "pronunciation": "クロチョ ハンググン ゴッ チャンマガ シジャクトェヨ",
+                "japanese": "そうでしょう？韓国は、もうすぐ梅雨が始まります。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그렇죠",
+                    "pronunciation": "クロチョ",
+                    "japanese": "そうでしょう",
+                    "noteJa": "그렇다（そうだ）＋죠（〜でしょう）。［그러쵸］"
+                  },
+                  {
+                    "text": "한국은",
+                    "vocab": "vocab_029",
+                    "noteJa": "한국＋은"
+                  },
+                  {
+                    "text": "곧",
+                    "pronunciation": "コッ",
+                    "japanese": "もうすぐ"
+                  },
+                  {
+                    "text": "장마가",
+                    "pronunciation": "チャンマガ",
+                    "japanese": "梅雨が",
+                    "noteJa": "장마（梅雨。このあと覚える）＋가"
+                  },
+                  {
+                    "text": "시작돼요",
+                    "vocab": "vocab_410",
+                    "noteJa": "시작되다（始まる）。시작해요（始めます）と組になる言葉。［시작뙈요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "조금 더워요.",
+            "pronunciation": "チョグム ドウォヨ",
+            "japanese": "少し暑いです。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "그렇죠? 한국은 곧 장마가 시작돼요.",
+                "pronunciation": "クロチョ ハンググン ゴッ チャンマガ シジャクトェヨ",
+                "japanese": "そうでしょう？韓国は、もうすぐ梅雨が始まります。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그렇죠",
+                    "pronunciation": "クロチョ",
+                    "japanese": "そうでしょう",
+                    "noteJa": "그렇다（そうだ）＋죠（〜でしょう）。［그러쵸］"
+                  },
+                  {
+                    "text": "한국은",
+                    "vocab": "vocab_029",
+                    "noteJa": "한국＋은"
+                  },
+                  {
+                    "text": "곧",
+                    "pronunciation": "コッ",
+                    "japanese": "もうすぐ"
+                  },
+                  {
+                    "text": "장마가",
+                    "pronunciation": "チャンマガ",
+                    "japanese": "梅雨が",
+                    "noteJa": "장마（梅雨。このあと覚える）＋가"
+                  },
+                  {
+                    "text": "시작돼요",
+                    "vocab": "vocab_410",
+                    "noteJa": "시작되다（始まる）。시작해요（始めます）と組になる言葉。［시작뙈요］"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "장마 때는 비가 많이 오기 때문에 우산이 꼭 필요해요.",
+        "pronunciation": "チャンマ ッテヌン ビガ マニ オギ ッテムネ ウサニ ッコク ピリョヘヨ",
+        "japanese": "梅雨のときは、雨がたくさん降るので、傘が必ず必要です。",
+        "expression": "normal",
+        "glosses": [
+          {
+            "text": "장마",
+            "pronunciation": "チャンマ",
+            "japanese": "梅雨",
+            "noteJa": "このあと覚える"
+          },
+          {
+            "text": "때는",
+            "pronunciation": "ッテヌン",
+            "japanese": "ときは",
+            "noteJa": "때（とき。grammar_040）＋는"
+          },
+          {
+            "text": "비가",
+            "vocab": "vocab_339",
+            "noteJa": "비＋가"
+          },
+          {
+            "text": "많이",
+            "vocab": "vocab_179"
+          },
+          {
+            "text": "오기 때문에",
+            "vocab": "vocab_340",
+            "noteJa": "오다＋기 때문에（〜ので。このあと習う）。［오기 때무네］"
+          },
+          {
+            "text": "우산이",
+            "pronunciation": "ウサニ",
+            "japanese": "傘が",
+            "noteJa": "우산（傘。このあと覚える）＋이"
+          },
+          {
+            "text": "꼭",
+            "pronunciation": "ッコク",
+            "japanese": "必ず"
+          },
+          {
+            "text": "필요해요",
+            "pronunciation": "ピリョヘヨ",
+            "japanese": "必要です",
+            "noteJa": "このあと覚える。［피료해요］"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "아, 저는 우산이 없어요!",
+            "pronunciation": "ア チョヌン ウサニ オプソヨ",
+            "japanese": "あ、私、傘を持っていません！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 장마 때는 우산을 꼭 가지고 다니세요!",
+                "pronunciation": "ハハ チャンマ ッテヌン ウサヌル ッコク カジゴ ダニセヨ",
+                "japanese": "ははは、梅雨のときは、傘を必ず持ち歩いてくださいね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "장마",
+                    "pronunciation": "チャンマ",
+                    "japanese": "梅雨",
+                    "noteJa": "このあと覚える"
+                  },
+                  {
+                    "text": "때는",
+                    "pronunciation": "ッテヌン",
+                    "japanese": "ときは",
+                    "noteJa": "때（とき。grammar_040）＋는"
+                  },
+                  {
+                    "text": "우산을",
+                    "pronunciation": "ウサヌル",
+                    "japanese": "傘を",
+                    "noteJa": "우산（傘。このあと覚える）＋을。［우사늘］"
+                  },
+                  {
+                    "text": "꼭",
+                    "pronunciation": "ッコク",
+                    "japanese": "必ず"
+                  },
+                  {
+                    "text": "가지고 다니세요",
+                    "pronunciation": "カジゴ ダニセヨ",
+                    "japanese": "持ち歩いてください",
+                    "noteJa": "가지다（持つ）＋고 다니다（〜して回る）＋세요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "우산은 집에 있어요.",
+            "pronunciation": "ウサヌン ジベ イッソヨ",
+            "japanese": "傘は、家にあります。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 장마 때는 우산을 꼭 가지고 다니세요!",
+                "pronunciation": "ハハ チャンマ ッテヌン ウサヌル ッコク カジゴ ダニセヨ",
+                "japanese": "ははは、梅雨のときは、傘を必ず持ち歩いてくださいね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "장마",
+                    "pronunciation": "チャンマ",
+                    "japanese": "梅雨",
+                    "noteJa": "このあと覚える"
+                  },
+                  {
+                    "text": "때는",
+                    "pronunciation": "ッテヌン",
+                    "japanese": "ときは",
+                    "noteJa": "때（とき。grammar_040）＋는"
+                  },
+                  {
+                    "text": "우산을",
+                    "pronunciation": "ウサヌル",
+                    "japanese": "傘を",
+                    "noteJa": "우산（傘。このあと覚える）＋을。［우사늘］"
+                  },
+                  {
+                    "text": "꼭",
+                    "pronunciation": "ッコク",
+                    "japanese": "必ず"
+                  },
+                  {
+                    "text": "가지고 다니세요",
+                    "pronunciation": "カジゴ ダニセヨ",
+                    "japanese": "持ち歩いてください",
+                    "noteJa": "가지다（持つ）＋고 다니다（〜して回る）＋세요"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "비가 오는 날에는 뭐 해요?",
+        "pronunciation": "ピガ オヌン ナレヌン ムォ ヘヨ",
+        "japanese": "雨の日は、何をしますか？",
+        "expression": "normal",
+        "glosses": [
+          {
+            "text": "비가",
+            "vocab": "vocab_339",
+            "noteJa": "비＋가"
+          },
+          {
+            "text": "오는",
+            "vocab": "vocab_340",
+            "noteJa": "오다＋는（〜する〇〇。grammar_035）。비가 오는 날＝雨の（降る）日"
+          },
+          {
+            "text": "날에는",
+            "pronunciation": "ナレヌン",
+            "japanese": "日には",
+            "noteJa": "날（日）＋에는"
+          },
+          {
+            "text": "뭐",
+            "vocab": "vocab_041"
+          },
+          {
+            "text": "해요",
+            "pronunciation": "ヘヨ",
+            "japanese": "しますか",
+            "noteJa": "하다＋여요"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "집에서 쉬어요.",
+            "pronunciation": "チベソ シュィオヨ",
+            "japanese": "家で休みます。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "저는 집에서 영화를 보거나 책을 읽어요.",
+                "pronunciation": "チョヌン ジベソ ヨンファルル ボゴナ チェグル イルゴヨ",
+                "japanese": "私は、家で映画を見たり、本を読んだりします。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "저는",
+                    "vocab": "vocab_031",
+                    "noteJa": "저＋는"
+                  },
+                  {
+                    "text": "집에서",
+                    "vocab": "vocab_009",
+                    "noteJa": "집＋에서（〜で）"
+                  },
+                  {
+                    "text": "영화를",
+                    "vocab": "vocab_115",
+                    "noteJa": "영화＋를"
+                  },
+                  {
+                    "text": "보거나",
+                    "vocab": "vocab_196",
+                    "noteJa": "보다＋거나（〜したり。このあと習う）"
+                  },
+                  {
+                    "text": "책을",
+                    "vocab": "vocab_137",
+                    "noteJa": "책＋을。［채글］"
+                  },
+                  {
+                    "text": "읽어요",
+                    "vocab": "vocab_448"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "잘 모르겠어요.",
+            "pronunciation": "チャル モルゲッソヨ",
+            "japanese": "よく分かりません。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "저는 집에서 영화를 보거나 책을 읽어요.",
+                "pronunciation": "チョヌン ジベソ ヨンファルル ボゴナ チェグル イルゴヨ",
+                "japanese": "私は、家で映画を見たり、本を読んだりします。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "저는",
+                    "vocab": "vocab_031",
+                    "noteJa": "저＋는"
+                  },
+                  {
+                    "text": "집에서",
+                    "vocab": "vocab_009",
+                    "noteJa": "집＋에서（〜で）"
+                  },
+                  {
+                    "text": "영화를",
+                    "vocab": "vocab_115",
+                    "noteJa": "영화＋를"
+                  },
+                  {
+                    "text": "보거나",
+                    "vocab": "vocab_196",
+                    "noteJa": "보다＋거나（〜したり。このあと習う）"
+                  },
+                  {
+                    "text": "책을",
+                    "vocab": "vocab_137",
+                    "noteJa": "책＋을。［채글］"
+                  },
+                  {
+                    "text": "읽어요",
+                    "vocab": "vocab_448"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "그리고 다음 주 목요일에 시험 결과가 나오죠?",
+        "pronunciation": "クリゴ ダウム ジュ モギョイレ シホム ギョルグァガ ナオジョ",
+        "japanese": "それから、来週の木曜日に、試験の結果が出ますよね？",
+        "expression": "normal",
+        "glosses": [
+          {
+            "text": "그리고",
+            "pronunciation": "クリゴ",
+            "japanese": "それから"
+          },
+          {
+            "text": "다음 주",
+            "pronunciation": "タウム ジュ",
+            "japanese": "来週",
+            "noteJa": "다음（次。第23章で覚える）＋주（週）"
+          },
+          {
+            "text": "목요일에",
+            "pronunciation": "モギョイレ",
+            "japanese": "木曜日に",
+            "noteJa": "목요일（木曜日）＋에。［모교이레］"
+          },
+          {
+            "text": "시험",
+            "vocab": "vocab_453"
+          },
+          {
+            "text": "결과가",
+            "vocab": "vocab_521",
+            "noteJa": "결과＋가"
+          },
+          {
+            "text": "나오죠",
+            "pronunciation": "ナオジョ",
+            "japanese": "出ますよね",
+            "noteJa": "나오다（出てくる）＋죠（〜ですよね）"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "네… 벌써 떨려요.",
+            "pronunciation": "ネ ポルッソ ットルリョヨ",
+            "japanese": "はい…。もう、どきどきしています。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "괜찮을 거예요. 그럼 오늘은 장마하고 날씨에 관한 단어를 공부해요!",
+                "pronunciation": "ケンチャヌル ッコエヨ クロム オヌルン ジャンマハゴ ナルッシエ グァナン ダノルル ゴンブヘヨ",
+                "japanese": "きっと大丈夫ですよ。では今日は、梅雨と天気の単語を勉強しましょう！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "괜찮을 거예요",
+                    "vocab": "vocab_026",
+                    "noteJa": "괜찮다＋을 거예요（〜でしょう。grammar_028）。［괜차늘 꺼에요］"
+                  },
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197",
+                    "noteJa": "ここでは「では」"
+                  },
+                  {
+                    "text": "오늘은",
+                    "vocab": "vocab_045",
+                    "noteJa": "오늘＋은"
+                  },
+                  {
+                    "text": "장마하고",
+                    "pronunciation": "チャンマハゴ",
+                    "japanese": "梅雨と",
+                    "noteJa": "장마（梅雨。このあと覚える）＋하고（〜と）"
+                  },
+                  {
+                    "text": "날씨에 관한",
+                    "vocab": "vocab_337",
+                    "noteJa": "날씨＋에 관한（〜に関する）。［날씨에 과난］"
+                  },
+                  {
+                    "text": "단어를",
+                    "pronunciation": "タノルル",
+                    "japanese": "単語を",
+                    "noteJa": "단어（単語）＋를。［다너를］"
+                  },
+                  {
+                    "text": "공부해요",
+                    "vocab": "vocab_407",
+                    "noteJa": "ここでは「〜しましょう」と、さそう言い方"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네! 빨리 알고 싶어요.",
+            "pronunciation": "ネ ッパルリ アルゴ シポヨ",
+            "japanese": "はい！早く知りたいです。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "괜찮을 거예요. 그럼 오늘은 장마하고 날씨에 관한 단어를 공부해요!",
+                "pronunciation": "ケンチャヌル ッコエヨ クロム オヌルン ジャンマハゴ ナルッシエ グァナン ダノルル ゴンブヘヨ",
+                "japanese": "きっと大丈夫ですよ。では今日は、梅雨と天気の単語を勉強しましょう！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "괜찮을 거예요",
+                    "vocab": "vocab_026",
+                    "noteJa": "괜찮다＋을 거예요（〜でしょう。grammar_028）。［괜차늘 꺼에요］"
+                  },
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197",
+                    "noteJa": "ここでは「では」"
+                  },
+                  {
+                    "text": "오늘은",
+                    "vocab": "vocab_045",
+                    "noteJa": "오늘＋은"
+                  },
+                  {
+                    "text": "장마하고",
+                    "pronunciation": "チャンマハゴ",
+                    "japanese": "梅雨と",
+                    "noteJa": "장마（梅雨。このあと覚える）＋하고（〜と）"
+                  },
+                  {
+                    "text": "날씨에 관한",
+                    "vocab": "vocab_337",
+                    "noteJa": "날씨＋에 관한（〜に関する）。［날씨에 과난］"
+                  },
+                  {
+                    "text": "단어를",
+                    "pronunciation": "タノルル",
+                    "japanese": "単語を",
+                    "noteJa": "단어（単語）＋를。［다너를］"
+                  },
+                  {
+                    "text": "공부해요",
+                    "vocab": "vocab_407",
+                    "noteJa": "ここでは「〜しましょう」と、さそう言い方"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "先生が、画面の向こうで、傘の絵を描いた紙を見せてくれた。雨の季節の授業が始まる。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章のはじめ（event_111）。2027年6月14日（月）の夜、ソウルの家（home）。第22章（5月16日）から約1か月。先生とビデオ通話（요즘 날씨가 어때요? → 곧 장마가 시작돼요 → 장마 때는 비가 많이 오기 때문에 우산이 꼭 필요해요〔-기 때문에 の導入〕→ 우산을 꼭 가지고 다니세요 → 비가 오는 날에는 뭐 해요? → 저는 집에서 영화를 보거나 책을 읽어요〔-거나 の導入〕→ 다음 주 목요일에 시험 결과가 나오죠?〔6月24日〕）→ このあと単語と grammar_045・046 → 読み物 reading_021。ソウル（中部）の梅雨入りは、平年 6月25日ごろ（1991〜2020年の平年値）。まだ覚えていない言葉は、読み・意味つきの注釈（このあと覚える）／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "story_082",
+    "chapter": 23,
+    "titleJa": "急なにわか雨",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "downtown_rain"
+      },
+      {
+        "type": "narration",
+        "textJa": "6月17日、木曜日の午後。繁華街で用事をすませて、地下鉄の駅の出口まで来たときだった。"
+      },
+      {
+        "type": "narration",
+        "textJa": "空が急に暗くなったかと思うと、大つぶの雨が、いっせいに歩道をたたき始めた。にわか雨だ。"
+      },
+      {
+        "type": "narration",
+        "textJa": "かばんの中を探す。……ない。先生に言われたばかりなのに、傘を家に置いてきてしまった。"
+      },
+      {
+        "type": "line",
+        "speaker": "passerby",
+        "korean": "갑자기 소나기가 오네요!",
+        "pronunciation": "カプチャギ ソナギガ オネヨ",
+        "japanese": "急に、にわか雨ですね！",
+        "glosses": [
+          {
+            "text": "갑자기",
+            "vocab": "vocab_531"
+          },
+          {
+            "text": "소나기가",
+            "vocab": "vocab_532",
+            "noteJa": "소나기＋가"
+          },
+          {
+            "text": "오네요",
+            "vocab": "vocab_340",
+            "noteJa": "오다＋네요（grammar_033）"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "네. 우산을 집에 두고 왔어요….",
+            "pronunciation": "ネ ウサヌル ジベ ドゥゴ ワッソヨ",
+            "japanese": "はい。傘を家に置いてきてしまいました……。",
+            "reply": [
+              {
+                "speaker": "passerby",
+                "korean": "소나기는 곧 그칠 거예요. 지하철역 안에서 잠깐 기다리세요.",
+                "pronunciation": "ソナギヌン ゴッ クチル ッコエヨ チハチョルリョク アネソ ジャムッカン ギダリセヨ",
+                "japanese": "にわか雨は、すぐにやむと思いますよ。地下鉄の駅の中で、少し待ってください。",
+                "glosses": [
+                  {
+                    "text": "소나기는",
+                    "vocab": "vocab_532",
+                    "noteJa": "소나기＋는"
+                  },
+                  {
+                    "text": "곧",
+                    "pronunciation": "コッ",
+                    "japanese": "すぐに・もうすぐ"
+                  },
+                  {
+                    "text": "그칠 거예요",
+                    "vocab": "vocab_534",
+                    "noteJa": "그치다（やむ）＋ㄹ 거예요（〜でしょう。grammar_028）。［그칠 꺼에요］"
+                  },
+                  {
+                    "text": "지하철역",
+                    "vocab": "vocab_210",
+                    "noteJa": "지하철（地下鉄）＋역（駅）。［지하철력］"
+                  },
+                  {
+                    "text": "안에서",
+                    "pronunciation": "アネソ",
+                    "japanese": "中で",
+                    "noteJa": "안（中）＋에서。［아네서］"
+                  },
+                  {
+                    "text": "잠깐",
+                    "pronunciation": "チャムッカン",
+                    "japanese": "少しの間"
+                  },
+                  {
+                    "text": "기다리세요",
+                    "vocab": "vocab_323",
+                    "noteJa": "기다리다＋세요（grammar_032）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네. 옷이 다 젖었어요.",
+            "pronunciation": "ネ オシ ダ ジョジョッソヨ",
+            "japanese": "はい。服が全部ぬれました。",
+            "reply": [
+              {
+                "speaker": "passerby",
+                "korean": "소나기는 곧 그칠 거예요. 지하철역 안에서 잠깐 기다리세요.",
+                "pronunciation": "ソナギヌン ゴッ クチル ッコエヨ チハチョルリョク アネソ ジャムッカン ギダリセヨ",
+                "japanese": "にわか雨は、すぐにやむと思いますよ。地下鉄の駅の中で、少し待ってください。",
+                "glosses": [
+                  {
+                    "text": "소나기는",
+                    "vocab": "vocab_532",
+                    "noteJa": "소나기＋는"
+                  },
+                  {
+                    "text": "곧",
+                    "pronunciation": "コッ",
+                    "japanese": "すぐに・もうすぐ"
+                  },
+                  {
+                    "text": "그칠 거예요",
+                    "vocab": "vocab_534",
+                    "noteJa": "그치다（やむ）＋ㄹ 거예요（〜でしょう。grammar_028）。［그칠 꺼에요］"
+                  },
+                  {
+                    "text": "지하철역",
+                    "vocab": "vocab_210",
+                    "noteJa": "지하철（地下鉄）＋역（駅）。［지하철력］"
+                  },
+                  {
+                    "text": "안에서",
+                    "pronunciation": "アネソ",
+                    "japanese": "中で",
+                    "noteJa": "안（中）＋에서。［아네서］"
+                  },
+                  {
+                    "text": "잠깐",
+                    "pronunciation": "チャムッカン",
+                    "japanese": "少しの間"
+                  },
+                  {
+                    "text": "기다리세요",
+                    "vocab": "vocab_323",
+                    "noteJa": "기다리다＋세요（grammar_032）"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "駅の階段の下で、しばらく雨をながめていた。でも、雨はなかなかやまない。"
+      },
+      {
+        "type": "narration",
+        "textJa": "しかたなく、地下鉄に乗った。家の近くの駅で降りても、外はまだ雨。駅の近くのコンビニまで、走ろう。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章（event_112）。6月17日（木）の午後、繁華街の地下鉄の駅の出口（場面の背景 downtown_rain。bg_downtown と同じ構図の雨の日。施設にはしない）。急なにわか雨（소나기。梅雨の前の夏の雨）。傘を家に忘れた（story_081 で先生に言われたばかり）。通りすがりの人（passerby。名札だけ）：갑자기 소나기가 오네요! → 우산을 집에 두고 왔어요・옷이 다 젖었어요 → 소나기는 곧 그칠 거예요. 지하철역 안에서 잠깐 기다리세요 → 雨がやまないので、地下鉄で家の近くに戻り、コンビニへ（event_113 へのつなぎ）。このイベントの learn（갑자기・소나기・젖어요・그쳐요・잊어버려요）は、このおはなしの前／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "story_083",
+    "chapter": 23,
+    "titleJa": "夢の舞台",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "scene",
+        "character": "friend"
+      },
+      {
+        "type": "narration",
+        "textJa": "ハナがリモコンを押すと、テレビの画面が明るくなった。きらきらした舞台に、番組の名前が大きく映る。「夢の舞台」だ。"
+      },
+      {
+        "type": "line",
+        "speaker": "announcement",
+        "korean": "꿈의 무대! 오늘도 연습생들의 무대가 시작됩니다!",
+        "pronunciation": "ックメ ムデ オヌルド ヨンスプセンドゥレ ムデガ シジャクトェムニダ",
+        "japanese": "夢の舞台！今日も、練習生たちのステージが始まります！",
+        "glosses": [
+          {
+            "text": "꿈의",
+            "vocab": "vocab_541",
+            "noteJa": "꿈（夢）＋의（〜の）。의 は［에］と読む。［꾸메］"
+          },
+          {
+            "text": "무대",
+            "pronunciation": "ムデ",
+            "japanese": "舞台・ステージ"
+          },
+          {
+            "text": "오늘도",
+            "vocab": "vocab_045",
+            "noteJa": "오늘＋도（〜も）"
+          },
+          {
+            "text": "연습생들의",
+            "vocab": "vocab_537",
+            "noteJa": "연습생＋들（〜たち）＋의（〜の）。［연습쌩드레］"
+          },
+          {
+            "text": "무대가",
+            "pronunciation": "ムデガ",
+            "japanese": "ステージが",
+            "noteJa": "무대（舞台）＋가"
+          },
+          {
+            "text": "시작됩니다",
+            "vocab": "vocab_410",
+            "noteJa": "시작되다（始まる）の、とても改まった言い方（ㅂ니다）。［시작뙴니다］"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "나왔다! 저 사람이 한별 씨야!",
+        "pronunciation": "ナワッタ チョ サラミ ハンビョル ッシヤ",
+        "japanese": "出た！あの人が、ハンビョルさんだよ！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "나왔다",
+            "pronunciation": "ナワッタ",
+            "japanese": "出た",
+            "noteJa": "나오다（出てくる）の過去の形＋다。思わず言う形"
+          },
+          {
+            "text": "저",
+            "pronunciation": "チョ",
+            "japanese": "あの"
+          },
+          {
+            "text": "사람이",
+            "vocab": "vocab_033",
+            "noteJa": "사람＋이。［사라미］"
+          },
+          {
+            "text": "한별 씨야",
+            "pronunciation": "ハンビョル ッシヤ",
+            "japanese": "ハンビョルさんだよ",
+            "noteJa": "한별 씨＋야（〜だよ）"
+          }
+        ]
+      },
+      {
+        "type": "scene",
+        "call": "trainee",
+        "screen": "tv"
+      },
+      {
+        "type": "line",
+        "speaker": "trainee",
+        "korean": "안녕하세요! 연습생 한별입니다.",
+        "pronunciation": "アンニョンハセヨ ヨンスプセン ハンビョリムニダ",
+        "japanese": "こんにちは！練習生の、ハンビョルです。",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "안녕하세요",
+            "vocab": "vocab_001"
+          },
+          {
+            "text": "연습생",
+            "vocab": "vocab_537"
+          },
+          {
+            "text": "한별입니다",
+            "pronunciation": "ハンビョリムニダ",
+            "japanese": "ハンビョルです",
+            "noteJa": "한별＋입니다（이에요 の、とても改まった言い方）。［한벼림니다］"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "trainee",
+        "korean": "춤은 아직 어렵지만, 매일 열심히 연습하고 있어요.",
+        "pronunciation": "チュムン アジク オリョプチマン メイル ヨルッシミ ヨンスパゴ イッソヨ",
+        "japanese": "ダンスはまだ難しいけれど、毎日一生懸命、練習しています。",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "춤은",
+            "vocab": "vocab_540",
+            "noteJa": "춤＋은。［추믄］"
+          },
+          {
+            "text": "아직",
+            "vocab": "vocab_325"
+          },
+          {
+            "text": "어렵지만",
+            "vocab": "vocab_457",
+            "noteJa": "어렵다＋지만（〜けれど。grammar_027）。［어렵찌만］"
+          },
+          {
+            "text": "매일",
+            "pronunciation": "メイル",
+            "japanese": "毎日"
+          },
+          {
+            "text": "열심히",
+            "vocab": "vocab_460"
+          },
+          {
+            "text": "연습하고 있어요",
+            "pronunciation": "ヨンスパゴ イッソヨ",
+            "japanese": "練習しています",
+            "noteJa": "연습하다（練習する）＋고 있어요（grammar_034）。［연스파고 이써요］"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "trainee",
+        "korean": "꿈의 무대에서 꼭 노래하고 싶어요!",
+        "pronunciation": "ックメ ムデエソ ッコク ノレハゴ シポヨ",
+        "japanese": "夢の舞台で、必ず歌いたいです！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "꿈의",
+            "vocab": "vocab_541",
+            "noteJa": "꿈＋의（〜の）。［꾸메］"
+          },
+          {
+            "text": "무대에서",
+            "pronunciation": "ムデエソ",
+            "japanese": "舞台で",
+            "noteJa": "무대（舞台）＋에서"
+          },
+          {
+            "text": "꼭",
+            "pronunciation": "ッコク",
+            "japanese": "必ず"
+          },
+          {
+            "text": "노래하고 싶어요",
+            "vocab": "vocab_539",
+            "noteJa": "노래하다（歌う）＋고 싶어요（〜したいです。grammar_014）"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "音楽が始まった。まっすぐな歌声が、部屋いっぱいに広がる。ダンスのとちゅうで、少しだけステップをまちがえた。"
+      },
+      {
+        "type": "narration",
+        "textJa": "でも、ハンビョルは、ぱっと笑顔になって、そのまま最後まで歌いきった。"
+      },
+      {
+        "type": "scene",
+        "call": null
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "봤지? 실수해도 항상 웃기 때문에 한별 씨가 좋아!",
+        "pronunciation": "プァッチ シルッスヘド ハンサン ウッキ ッテムネ ハンビョル ッシガ ジョア",
+        "japanese": "見たでしょ？まちがえても、いつも笑っているから、ハンビョルさんが好きなの！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "봤지",
+            "vocab": "vocab_196",
+            "noteJa": "보다 の過去の形＋지（〜でしょ）。［봗찌］"
+          },
+          {
+            "text": "실수해도",
+            "pronunciation": "シルッスヘド",
+            "japanese": "まちがえても",
+            "noteJa": "실수하다（まちがえる・失敗する）＋여도（〜しても。grammar_023 の 아도/어도）。［실쑤해도］"
+          },
+          {
+            "text": "항상",
+            "pronunciation": "ハンサン",
+            "japanese": "いつも"
+          },
+          {
+            "text": "웃기 때문에",
+            "pronunciation": "ウッキ ッテムネ",
+            "japanese": "笑うから",
+            "noteJa": "웃다（笑う）＋기 때문에（〜ので。grammar_045）。［욷끼 때무네］"
+          },
+          {
+            "text": "한별 씨가",
+            "pronunciation": "ハンビョル ッシガ",
+            "japanese": "ハンビョルさんが",
+            "noteJa": "한별 씨＋가"
+          },
+          {
+            "text": "좋아",
+            "vocab": "vocab_113",
+            "noteJa": "좋아요 のタメ口。〇〇가 좋아＝〇〇が好き"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "노래 진짜 잘해!",
+            "pronunciation": "ノレ ジンッチャ ジャレ",
+            "japanese": "歌、本当に上手だね！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "그치? 다음 주에 투표가 있어. 우리도 같이 응원하자!",
+                "pronunciation": "クチ タウム ジュエ トゥピョガ イッソ ウリド ガチ ウンウォナジャ",
+                "japanese": "でしょ？来週、投票があるの。私たちも一緒に応援しよう！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그치",
+                    "pronunciation": "クチ",
+                    "japanese": "でしょ",
+                    "noteJa": "그렇지 を短くした話し言葉"
+                  },
+                  {
+                    "text": "다음 주에",
+                    "pronunciation": "タウム ジュエ",
+                    "japanese": "来週",
+                    "noteJa": "다음（次。第23章で覚える）＋주（週）＋에"
+                  },
+                  {
+                    "text": "투표가",
+                    "pronunciation": "トゥピョガ",
+                    "japanese": "投票が",
+                    "noteJa": "투표（投票）＋가。視聴者の投票で、次に進む練習生が決まる"
+                  },
+                  {
+                    "text": "있어",
+                    "vocab": "vocab_087",
+                    "noteJa": "있어요 のタメ口"
+                  },
+                  {
+                    "text": "우리도",
+                    "vocab": "vocab_125",
+                    "noteJa": "우리＋도（〜も）"
+                  },
+                  {
+                    "text": "같이",
+                    "vocab": "vocab_112"
+                  },
+                  {
+                    "text": "응원하자",
+                    "vocab": "vocab_515",
+                    "noteJa": "응원하다＋자（〜しよう）。［응워나자］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "나도 한별 씨가 좋아!",
+            "pronunciation": "ナド ハンビョル ッシガ ジョア",
+            "japanese": "私も、ハンビョルさんが好き！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "그치? 다음 주에 투표가 있어. 우리도 같이 응원하자!",
+                "pronunciation": "クチ タウム ジュエ トゥピョガ イッソ ウリド ガチ ウンウォナジャ",
+                "japanese": "でしょ？来週、投票があるの。私たちも一緒に応援しよう！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그치",
+                    "pronunciation": "クチ",
+                    "japanese": "でしょ",
+                    "noteJa": "그렇지 を短くした話し言葉"
+                  },
+                  {
+                    "text": "다음 주에",
+                    "pronunciation": "タウム ジュエ",
+                    "japanese": "来週",
+                    "noteJa": "다음（次。第23章で覚える）＋주（週）＋에"
+                  },
+                  {
+                    "text": "투표가",
+                    "pronunciation": "トゥピョガ",
+                    "japanese": "投票が",
+                    "noteJa": "투표（投票）＋가。視聴者の投票で、次に進む練習生が決まる"
+                  },
+                  {
+                    "text": "있어",
+                    "vocab": "vocab_087",
+                    "noteJa": "있어요 のタメ口"
+                  },
+                  {
+                    "text": "우리도",
+                    "vocab": "vocab_125",
+                    "noteJa": "우리＋도（〜も）"
+                  },
+                  {
+                    "text": "같이",
+                    "vocab": "vocab_112"
+                  },
+                  {
+                    "text": "응원하자",
+                    "vocab": "vocab_515",
+                    "noteJa": "응원하다＋자（〜しよう）。［응워나자］"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "気がつくと、ハナと一緒に、画面に向かって手をたたいていた。"
+      },
+      {
+        "type": "narration",
+        "textJa": "窓の外は、まだ雨。でも、雨の日も悪くない。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章（event_114 の後半）。6月19日（土）、雨の日の家（home）。ハナと一緒に、オーディション番組「夢の舞台」（꿈의 무대。架空）を見る。練習生 한별（trainee。架空の人物）は、テレビの画面の中だけ（通話の枠 call を、テレビの画面として使う。{type: scene, call: trainee, screen: tv}。screen: tv は区切り3の計画 Q1 で決めた形で、「ビデオ通話」の帯を出さずテレビの枠にする）。司会の声は announcement。한별 の台詞：연습생 한별입니다（입니다 は注釈だけ）→ 춤은 아직 어렵지만, 매일 열심히 연습하고 있어요 → 꿈의 무대에서 꼭 노래하고 싶어요!（まじめな努力家）→ 歌のとちゅうでステップをまちがえても笑顔（明るいムードメーカー）→ ハナ：실수해도 항상 웃기 때문에 한별 씨가 좋아!（-기 때문에。grammar_045）→ 다음 주에 투표가 있어. 같이 응원하자! → 主人公も巻きこまれて好きになる（開発者が決めた流れ）。実在のアイドル・グループ・番組・曲の名前や歌詞は使わない。歌の中身は書かない／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "story_084",
+    "chapter": 23,
+    "titleJa": "おめでとう！",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "cafe"
+      },
+      {
+        "type": "sfx",
+        "id": "door_bell"
+      },
+      {
+        "type": "narration",
+        "textJa": "カフェのドアのベルが鳴って、傘を持ったハナが、走りこんできた。"
+      },
+      {
+        "type": "scene",
+        "character": "friend"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "합격했어? 진짜? 축하해!",
+        "pronunciation": "ハプキョケッソ チンッチャ チュカヘ",
+        "japanese": "合格したの？本当？おめでとう！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "합격했어",
+            "vocab": "vocab_462",
+            "noteJa": "합격하다 の過去の形のタメ口。［합껴캐써］"
+          },
+          {
+            "text": "진짜",
+            "vocab": "vocab_478"
+          },
+          {
+            "text": "축하해",
+            "vocab": "vocab_255",
+            "noteJa": "축하해요 のタメ口"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "고마워! 정말 기뻐!",
+            "pronunciation": "コマウォ チョンマル ギッポ",
+            "japanese": "ありがとう！本当にうれしい！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 오늘은 축하 파티야!",
+                "pronunciation": "ハハ オヌルン チュカ パティヤ",
+                "japanese": "ははは、今日はお祝いパーティーだよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "오늘은",
+                    "vocab": "vocab_045",
+                    "noteJa": "오늘＋은"
+                  },
+                  {
+                    "text": "축하",
+                    "pronunciation": "チュカ",
+                    "japanese": "お祝い",
+                    "noteJa": "축하해요（おめでとうございます）の 축하。［추카］"
+                  },
+                  {
+                    "text": "파티야",
+                    "pronunciation": "パティヤ",
+                    "japanese": "パーティーだよ",
+                    "noteJa": "파티（英語の party）＋야（〜だよ）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응! 하나 씨 덕분이야.",
+            "pronunciation": "ウン ハナ ッシ ドクプニヤ",
+            "japanese": "うん！ハナさんのおかげだよ。",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 오늘은 축하 파티야!",
+                "pronunciation": "ハハ オヌルン チュカ パティヤ",
+                "japanese": "ははは、今日はお祝いパーティーだよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "오늘은",
+                    "vocab": "vocab_045",
+                    "noteJa": "오늘＋은"
+                  },
+                  {
+                    "text": "축하",
+                    "pronunciation": "チュカ",
+                    "japanese": "お祝い",
+                    "noteJa": "축하해요（おめでとうございます）の 축하。［추카］"
+                  },
+                  {
+                    "text": "파티야",
+                    "pronunciation": "パティヤ",
+                    "japanese": "パーティーだよ",
+                    "noteJa": "파티（英語の party）＋야（〜だよ）"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "ジフンさんが、ろうそくを1本立てた、いちごのケーキを運んできた。"
+      },
+      {
+        "type": "scene",
+        "image": "pass_toast"
+      },
+      {
+        "type": "line",
+        "speaker": "cafe_staff",
+        "korean": "합격 축하해요! 케이크는 서비스예요.",
+        "pronunciation": "ハプキョク チュカヘヨ ケイクヌン ソビスエヨ",
+        "japanese": "合格、おめでとうございます！ケーキは、サービスです。",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "합격",
+            "pronunciation": "ハプキョク",
+            "japanese": "合格",
+            "noteJa": "합격해요 の 합격。［합껵］"
+          },
+          {
+            "text": "축하해요",
+            "vocab": "vocab_255"
+          },
+          {
+            "text": "케이크는",
+            "vocab": "vocab_017",
+            "noteJa": "케이크＋는"
+          },
+          {
+            "text": "서비스예요",
+            "vocab": "vocab_187",
+            "noteJa": "서비스＋예요"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "자, 건배!",
+        "pronunciation": "チャ コンベ",
+        "japanese": "さあ、乾杯！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "자",
+            "pronunciation": "チャ",
+            "japanese": "さあ"
+          },
+          {
+            "text": "건배",
+            "vocab": "vocab_254"
+          }
+        ]
+      },
+      {
+        "type": "sfx",
+        "id": "toast"
+      },
+      {
+        "type": "narration",
+        "textJa": "カチン。いちごラテとアイスコーヒーのグラスが、軽く鳴った。窓の外では、雨がしとしと降り続いている。"
+      },
+      {
+        "type": "scene",
+        "image": null
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "점수는 몇 점이야?",
+        "pronunciation": "チョムッスヌン ミョッ チョミヤ",
+        "japanese": "点数は、何点？",
+        "expression": "normal",
+        "glosses": [
+          {
+            "text": "점수는",
+            "vocab": "vocab_543",
+            "noteJa": "점수＋는。［점쑤는］"
+          },
+          {
+            "text": "몇 점이야",
+            "vocab": "vocab_203",
+            "noteJa": "몇（いくつ）＋점（〜点）＋이야。［멷 쩌미야］"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "152점이야!",
+            "pronunciation": "ペゴシビジョミヤ",
+            "japanese": "152点だよ！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "와, 2급은 140점부터지? 진짜 대단해!",
+                "pronunciation": "ワ イグブン ペクサシプチョムブトジ チンッチャ デダネ",
+                "japanese": "わあ、2級は140点からでしょ？本当にすごい！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "와",
+                    "pronunciation": "ワ",
+                    "japanese": "わあ"
+                  },
+                  {
+                    "text": "2급은",
+                    "vocab": "vocab_455",
+                    "noteJa": "이 급（2級）＋은。［이그븐］"
+                  },
+                  {
+                    "text": "140점부터지",
+                    "vocab": "vocab_543",
+                    "noteJa": "백사십 점＋부터（〜から）＋지（〜でしょ）。점（〜点）は 점수 の 점。［백싸십쩜부터지］"
+                  },
+                  {
+                    "text": "진짜",
+                    "vocab": "vocab_478"
+                  },
+                  {
+                    "text": "대단해",
+                    "vocab": "vocab_477",
+                    "noteJa": "대단해요 のタメ口"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "152점! 읽기는 조금 어려웠어.",
+            "pronunciation": "ペゴシビジョム イルッキヌン ジョグム オリョウォッソ",
+            "japanese": "152点！読解は、ちょっと難しかった。",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "와, 2급은 140점부터지? 진짜 대단해!",
+                "pronunciation": "ワ イグブン ペクサシプチョムブトジ チンッチャ デダネ",
+                "japanese": "わあ、2級は140点からでしょ？本当にすごい！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "와",
+                    "pronunciation": "ワ",
+                    "japanese": "わあ"
+                  },
+                  {
+                    "text": "2급은",
+                    "vocab": "vocab_455",
+                    "noteJa": "이 급（2級）＋은。［이그븐］"
+                  },
+                  {
+                    "text": "140점부터지",
+                    "vocab": "vocab_543",
+                    "noteJa": "백사십 점＋부터（〜から）＋지（〜でしょ）。점（〜点）は 점수 の 점。［백싸십쩜부터지］"
+                  },
+                  {
+                    "text": "진짜",
+                    "vocab": "vocab_478"
+                  },
+                  {
+                    "text": "대단해",
+                    "vocab": "vocab_477",
+                    "noteJa": "대단해요 のタメ口"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "ハナが、かばんから、リボンのかかった平たい包みを出した。開けると、明るい木の額だった。"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "그리고 이거, 선물이야. 액자에 성적표를 넣어서 방에 걸어!",
+        "pronunciation": "クリゴ イゴ ソンムリヤ エクチャエ ソンジョクピョルル ノオソ バンエ ゴロ",
+        "japanese": "それから、これ、プレゼント。額に成績表を入れて、部屋に飾ってね！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "그리고",
+            "pronunciation": "クリゴ",
+            "japanese": "それから"
+          },
+          {
+            "text": "이거",
+            "vocab": "vocab_019"
+          },
+          {
+            "text": "선물이야",
+            "vocab": "vocab_250",
+            "noteJa": "선물＋이야（〜だよ）"
+          },
+          {
+            "text": "액자에",
+            "vocab": "vocab_134",
+            "noteJa": "액자（額）＋에。［액짜에］"
+          },
+          {
+            "text": "성적표를",
+            "vocab": "vocab_542",
+            "noteJa": "성적（成績）＋표（表）＋를"
+          },
+          {
+            "text": "넣어서",
+            "pronunciation": "ノオソ",
+            "japanese": "入れて",
+            "noteJa": "넣다（入れる）＋어서（〜して、それから）。［너어서］"
+          },
+          {
+            "text": "방에",
+            "vocab": "vocab_485",
+            "noteJa": "방＋에"
+          },
+          {
+            "text": "걸어",
+            "pronunciation": "コロ",
+            "japanese": "かけてね・飾ってね",
+            "noteJa": "걸다（〈壁に〉かける）のタメ口"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "와, 고마워! 오늘 바로 넣을게!",
+            "pronunciation": "ワ コマウォ オヌル バロ ノウルッケ",
+            "japanese": "わあ、ありがとう！今日、すぐに入れるね！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "응! 매일 보면 힘이 날 거야.",
+                "pronunciation": "ウン メイル ボミョン ヒミ ナル ッコヤ",
+                "japanese": "うん！毎日見たら、元気が出るよ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "응",
+                    "vocab": "vocab_130"
+                  },
+                  {
+                    "text": "매일",
+                    "pronunciation": "メイル",
+                    "japanese": "毎日"
+                  },
+                  {
+                    "text": "보면",
+                    "vocab": "vocab_196",
+                    "noteJa": "보다＋면（〜たら。grammar_036）"
+                  },
+                  {
+                    "text": "힘이",
+                    "pronunciation": "ヒミ",
+                    "japanese": "力が・元気が",
+                    "noteJa": "힘（力）＋이"
+                  },
+                  {
+                    "text": "날 거야",
+                    "pronunciation": "ナル ッコヤ",
+                    "japanese": "出るよ",
+                    "noteJa": "나다（出る）＋ㄹ 거야（grammar_028 のタメ口）。힘이 나다＝元気が出る"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "고마워! 방 벽에 걸게!",
+            "pronunciation": "コマウォ パン ビョゲ ゴルッケ",
+            "japanese": "ありがとう！部屋の壁にかけるね！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "응! 매일 보면 힘이 날 거야.",
+                "pronunciation": "ウン メイル ボミョン ヒミ ナル ッコヤ",
+                "japanese": "うん！毎日見たら、元気が出るよ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "응",
+                    "vocab": "vocab_130"
+                  },
+                  {
+                    "text": "매일",
+                    "pronunciation": "メイル",
+                    "japanese": "毎日"
+                  },
+                  {
+                    "text": "보면",
+                    "vocab": "vocab_196",
+                    "noteJa": "보다＋면（〜たら。grammar_036）"
+                  },
+                  {
+                    "text": "힘이",
+                    "pronunciation": "ヒミ",
+                    "japanese": "力が・元気が",
+                    "noteJa": "힘（力）＋이"
+                  },
+                  {
+                    "text": "날 거야",
+                    "pronunciation": "ナル ッコヤ",
+                    "japanese": "出るよ",
+                    "noteJa": "나다（出る）＋ㄹ 거야（grammar_028 のタメ口）。힘이 나다＝元気が出る"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "雨は、まだやまない。でも、心の中は、すっかり晴れていた。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章（event_115 の後半）。6月24日（木）、いつものカフェ（cafe）。cafe_024 のあと、ハナが走ってくる。합격했어? 축하해! → 축하 파티 → ジフンが、ろうそくを立てたいちごのケーキを持ってくる（一枚絵 pass_toast。cg_cafe_topik と同じ窓ぎわのテーブル。雨の日。ハナ・ジフンは手とそでだけ）→ 합격 축하해요! 케이크는 서비스예요 → 건배! → 점수는 몇 점이야? → 152점（TOPIK I は200点満点で、140点以上が2級）→ ハナから額（액자）をもらう：성적표를 넣어서 방에 걸어! → 매일 보면 힘이 날 거야。額に入れた成績表は、event_116 でもらう家具（furniture_065。壁の右）／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "story_085",
+    "chapter": 23,
+    "titleJa": "先生への報告",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "その夜。ハナにもらった額を机に置いて、先生との通話を待つ。"
+      },
+      {
+        "type": "sfx",
+        "id": "call"
+      },
+      {
+        "type": "scene",
+        "call": "teacher"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "결과 나왔죠? 어땠어요?",
+        "pronunciation": "キョルグァ ナワッチョ オッテッソヨ",
+        "japanese": "結果、出ましたよね？どうでしたか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "결과",
+            "vocab": "vocab_521"
+          },
+          {
+            "text": "나왔죠",
+            "pronunciation": "ナワッチョ",
+            "japanese": "出ましたよね",
+            "noteJa": "나오다 の過去の形＋죠。［나왇쪼］"
+          },
+          {
+            "text": "어땠어요",
+            "vocab": "vocab_204",
+            "noteJa": "어때요 の過去の形「どうでしたか」。［어땓써요］"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "2급에 합격했어요!",
+            "pronunciation": "イグベ ハプキョケッソヨ",
+            "japanese": "2級に合格しました！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "와, 축하해요! 정말 잘했어요!",
+                "pronunciation": "ワ チュカヘヨ チョンマル ジャレッソヨ",
+                "japanese": "わあ、おめでとうございます！本当によくがんばりましたね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "와",
+                    "pronunciation": "ワ",
+                    "japanese": "わあ"
+                  },
+                  {
+                    "text": "축하해요",
+                    "vocab": "vocab_255"
+                  },
+                  {
+                    "text": "정말",
+                    "vocab": "vocab_243"
+                  },
+                  {
+                    "text": "잘했어요",
+                    "pronunciation": "チャレッソヨ",
+                    "japanese": "よくできました",
+                    "noteJa": "잘（よく）＋했어요（しました）。［자래써요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "합격했어요! 정말 기뻐요!",
+            "pronunciation": "ハプキョケッソヨ チョンマル ギッポヨ",
+            "japanese": "合格しました！本当にうれしいです！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "와, 축하해요! 정말 잘했어요!",
+                "pronunciation": "ワ チュカヘヨ チョンマル ジャレッソヨ",
+                "japanese": "わあ、おめでとうございます！本当によくがんばりましたね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "와",
+                    "pronunciation": "ワ",
+                    "japanese": "わあ"
+                  },
+                  {
+                    "text": "축하해요",
+                    "vocab": "vocab_255"
+                  },
+                  {
+                    "text": "정말",
+                    "vocab": "vocab_243"
+                  },
+                  {
+                    "text": "잘했어요",
+                    "pronunciation": "チャレッソヨ",
+                    "japanese": "よくできました",
+                    "noteJa": "잘（よく）＋했어요（しました）。［자래써요］"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "성적은 어땠어요?",
+        "pronunciation": "ソンジョグン オッテッソヨ",
+        "japanese": "成績は、どうでしたか？",
+        "expression": "normal",
+        "glosses": [
+          {
+            "text": "성적은",
+            "vocab": "vocab_542",
+            "noteJa": "성적＋은。［성저근］"
+          },
+          {
+            "text": "어땠어요",
+            "vocab": "vocab_204",
+            "noteJa": "어때요 の過去の形"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "듣기는 좋았지만, 읽기는 조금 어려웠어요.",
+            "pronunciation": "トゥッキヌン ジョアッチマン イルッキヌン ジョグム オリョウォッソヨ",
+            "japanese": "聞き取りはよかったけれど、読解は少し難しかったです。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "잘했어요. 매일 꾸준히 공부했기 때문이에요.",
+                "pronunciation": "チャレッソヨ メイル ックジュニ ゴンブヘッキ ッテムニエヨ",
+                "japanese": "よくがんばりましたね。毎日こつこつ勉強してきたからですね。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "잘했어요",
+                    "pronunciation": "チャレッソヨ",
+                    "japanese": "よくできました",
+                    "noteJa": "［자래써요］"
+                  },
+                  {
+                    "text": "매일",
+                    "pronunciation": "メイル",
+                    "japanese": "毎日"
+                  },
+                  {
+                    "text": "꾸준히",
+                    "pronunciation": "ックジュニ",
+                    "japanese": "こつこつと",
+                    "noteJa": "꾸준하다（こつこつ続ける）から作った副詞。［꾸주니］"
+                  },
+                  {
+                    "text": "공부했기 때문이에요",
+                    "vocab": "vocab_407",
+                    "noteJa": "공부하다 の過去の形＋기 때문이에요（〜からです。grammar_045 を、文の終わりに使った形）。［공부핻끼 때무니에요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "152점이었어요.",
+            "pronunciation": "ペゴシビジョミオッソヨ",
+            "japanese": "152点でした。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "잘했어요. 매일 꾸준히 공부했기 때문이에요.",
+                "pronunciation": "チャレッソヨ メイル ックジュニ ゴンブヘッキ ッテムニエヨ",
+                "japanese": "よくがんばりましたね。毎日こつこつ勉強してきたからですね。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "잘했어요",
+                    "pronunciation": "チャレッソヨ",
+                    "japanese": "よくできました",
+                    "noteJa": "［자래써요］"
+                  },
+                  {
+                    "text": "매일",
+                    "pronunciation": "メイル",
+                    "japanese": "毎日"
+                  },
+                  {
+                    "text": "꾸준히",
+                    "pronunciation": "ックジュニ",
+                    "japanese": "こつこつと",
+                    "noteJa": "꾸준하다（こつこつ続ける）から作った副詞。［꾸주니］"
+                  },
+                  {
+                    "text": "공부했기 때문이에요",
+                    "vocab": "vocab_407",
+                    "noteJa": "공부하다 の過去の形＋기 때문이에요（〜からです。grammar_045 を、文の終わりに使った形）。［공부핻끼 때무니에요］"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "다음은 3급이에요. 앞으로도 계속 같이 공부해요!",
+        "pronunciation": "タウムン サムグビエヨ アプロド ゲソク カチ ゴンブヘヨ",
+        "japanese": "次は、3級ですね。これからも、ずっと一緒に勉強しましょう！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "다음은",
+            "vocab": "vocab_530",
+            "noteJa": "다음＋은"
+          },
+          {
+            "text": "3급이에요",
+            "vocab": "vocab_455",
+            "noteJa": "삼 급（3級）＋이에요。［삼그비에요］"
+          },
+          {
+            "text": "앞으로도",
+            "pronunciation": "アプロド",
+            "japanese": "これからも",
+            "noteJa": "앞으로（これから）＋도（〜も）。［아프로도］"
+          },
+          {
+            "text": "계속",
+            "vocab": "vocab_546"
+          },
+          {
+            "text": "같이",
+            "vocab": "vocab_112"
+          },
+          {
+            "text": "공부해요",
+            "vocab": "vocab_407",
+            "noteJa": "ここでは「勉強しましょう」"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "네! 계속 열심히 할게요!",
+            "pronunciation": "ネ ケソク ヨルッシミ ハルッケヨ",
+            "japanese": "はい！これからも、一生懸命がんばります！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "좋아요! 같이 열심히 해요.",
+                "pronunciation": "チョアヨ カチ ヨルッシミ ヘヨ",
+                "japanese": "いいですね！一緒にがんばりましょう。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  },
+                  {
+                    "text": "같이",
+                    "vocab": "vocab_112"
+                  },
+                  {
+                    "text": "열심히",
+                    "vocab": "vocab_460"
+                  },
+                  {
+                    "text": "해요",
+                    "pronunciation": "ヘヨ",
+                    "japanese": "しましょう",
+                    "noteJa": "하다＋여요。ここでは、さそう言い方。열심히 해요＝がんばりましょう"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네, 다음에도 꼭 합격할게요!",
+            "pronunciation": "ネ タウメド ッコク ハプキョカルッケヨ",
+            "japanese": "はい、次も必ず合格します！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "좋아요! 같이 열심히 해요.",
+                "pronunciation": "チョアヨ カチ ヨルッシミ ヘヨ",
+                "japanese": "いいですね！一緒にがんばりましょう。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  },
+                  {
+                    "text": "같이",
+                    "vocab": "vocab_112"
+                  },
+                  {
+                    "text": "열심히",
+                    "vocab": "vocab_460"
+                  },
+                  {
+                    "text": "해요",
+                    "pronunciation": "ヘヨ",
+                    "japanese": "しましょう",
+                    "noteJa": "하다＋여요。ここでは、さそう言い方。열심히 해요＝がんばりましょう"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "그런데 요즘 비가 자주 오죠? 비 오는 날에는 뭐 해요?",
+        "pronunciation": "クロンデ ヨジュム ビガ ジャジュ オジョ ピ オヌン ナレヌン ムォ ヘヨ",
+        "japanese": "ところで、最近、よく雨が降りますよね？雨の日は、何をしていますか？",
+        "expression": "normal",
+        "glosses": [
+          {
+            "text": "그런데",
+            "pronunciation": "クロンデ",
+            "japanese": "ところで"
+          },
+          {
+            "text": "요즘",
+            "vocab": "vocab_242"
+          },
+          {
+            "text": "비가",
+            "vocab": "vocab_339",
+            "noteJa": "비＋가"
+          },
+          {
+            "text": "자주",
+            "pronunciation": "チャジュ",
+            "japanese": "よく・しょっちゅう"
+          },
+          {
+            "text": "오죠",
+            "vocab": "vocab_340",
+            "noteJa": "오다＋죠（〜でしょう）"
+          },
+          {
+            "text": "비",
+            "vocab": "vocab_339"
+          },
+          {
+            "text": "오는",
+            "vocab": "vocab_340",
+            "noteJa": "오다＋는（grammar_035）。비 오는 날＝雨の（降る）日"
+          },
+          {
+            "text": "날에는",
+            "pronunciation": "ナレヌン",
+            "japanese": "日には",
+            "noteJa": "날（日）＋에는"
+          },
+          {
+            "text": "뭐",
+            "vocab": "vocab_041"
+          },
+          {
+            "text": "해요",
+            "pronunciation": "ヘヨ",
+            "japanese": "しますか",
+            "noteJa": "하다＋여요"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "집에서 영화를 보거나 책을 읽어요.",
+            "pronunciation": "チベソ ヨンファルル ボゴナ チェグル イルゴヨ",
+            "japanese": "家で、映画を見たり、本を読んだりします。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "좋네요! 저는 요즘 꿈의 무대라는 오디션 프로그램을 봐요.",
+                "pronunciation": "チョンネヨ チョヌン ヨジュム ックメ ムデラヌン オディション プログレムル ブァヨ",
+                "japanese": "いいですね！私は最近、「夢の舞台」というオーディション番組を見ています。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋네요",
+                    "vocab": "vocab_113",
+                    "noteJa": "좋다＋네요（grammar_033）。［존네요］"
+                  },
+                  {
+                    "text": "저는",
+                    "vocab": "vocab_031",
+                    "noteJa": "저＋는"
+                  },
+                  {
+                    "text": "요즘",
+                    "vocab": "vocab_242"
+                  },
+                  {
+                    "text": "꿈의",
+                    "vocab": "vocab_541",
+                    "noteJa": "꿈（夢）＋의（〜の）。［꾸메］"
+                  },
+                  {
+                    "text": "무대라는",
+                    "pronunciation": "ムデラヌン",
+                    "japanese": "舞台という",
+                    "noteJa": "무대（舞台）＋라는（〜という）"
+                  },
+                  {
+                    "text": "오디션",
+                    "vocab": "vocab_536"
+                  },
+                  {
+                    "text": "프로그램을",
+                    "pronunciation": "プログレムル",
+                    "japanese": "番組を",
+                    "noteJa": "프로그램（番組）＋을"
+                  },
+                  {
+                    "text": "봐요",
+                    "vocab": "vocab_196"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "하나 씨하고 오디션 프로그램을 봐요.",
+            "pronunciation": "ハナ ッシハゴ オディション プログレムル ブァヨ",
+            "japanese": "ハナさんと、オーディション番組を見ます。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "아, 혹시 꿈의 무대요? 저도 가끔 봐요!",
+                "pronunciation": "ア ホクシ ックメ ムデヨ チョド ガックム ブァヨ",
+                "japanese": "あ、もしかして「夢の舞台」ですか？私も、ときどき見ていますよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "아",
+                    "pronunciation": "ア",
+                    "japanese": "あ"
+                  },
+                  {
+                    "text": "혹시",
+                    "pronunciation": "ホクシ",
+                    "japanese": "もしかして",
+                    "noteJa": "［혹씨］"
+                  },
+                  {
+                    "text": "꿈의",
+                    "vocab": "vocab_541",
+                    "noteJa": "꿈（夢）＋의（〜の）。［꾸메］"
+                  },
+                  {
+                    "text": "무대요",
+                    "pronunciation": "ムデヨ",
+                    "japanese": "舞台ですか",
+                    "noteJa": "무대（舞台）＋요。聞き返す言い方"
+                  },
+                  {
+                    "text": "저도",
+                    "vocab": "vocab_031",
+                    "noteJa": "저＋도（〜も）"
+                  },
+                  {
+                    "text": "가끔",
+                    "pronunciation": "カックム",
+                    "japanese": "ときどき"
+                  },
+                  {
+                    "text": "봐요",
+                    "vocab": "vocab_196"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "한별 씨, 노래를 정말 잘하죠?",
+        "pronunciation": "ハンビョル ッシ ノレルル ジョンマル ジャラジョ",
+        "japanese": "ハンビョルさん、歌が本当に上手ですよね？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "한별 씨",
+            "pronunciation": "ハンビョル ッシ",
+            "japanese": "ハンビョルさん",
+            "noteJa": "「夢の舞台」に出ている練習生"
+          },
+          {
+            "text": "노래를",
+            "vocab": "vocab_539",
+            "noteJa": "노래＋를"
+          },
+          {
+            "text": "정말",
+            "vocab": "vocab_243"
+          },
+          {
+            "text": "잘하죠",
+            "pronunciation": "チャラジョ",
+            "japanese": "上手ですよね",
+            "noteJa": "잘하다（上手だ）＋죠（〜ですよね）。［자라조］"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "네! 저도 한별 씨를 응원해요!",
+            "pronunciation": "ネ チョド ハンビョル ッシルル ウンウォネヨ",
+            "japanese": "はい！私も、ハンビョルさんを応援しています！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 그럼 다음 주에 같이 응원해요! 오늘은 푹 쉬세요.",
+                "pronunciation": "ハハ クロム ダウム ジュエ ガチ ウンウォネヨ オヌルン プク シュィセヨ",
+                "japanese": "ははは、じゃあ来週、一緒に応援しましょう！今日は、ゆっくり休んでくださいね。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "다음 주에",
+                    "vocab": "vocab_530",
+                    "noteJa": "다음（次）＋주（週）＋에。「来週」"
+                  },
+                  {
+                    "text": "같이",
+                    "vocab": "vocab_112"
+                  },
+                  {
+                    "text": "응원해요",
+                    "vocab": "vocab_515",
+                    "noteJa": "ここでは「応援しましょう」"
+                  },
+                  {
+                    "text": "오늘은",
+                    "vocab": "vocab_045",
+                    "noteJa": "오늘＋은"
+                  },
+                  {
+                    "text": "푹",
+                    "vocab": "vocab_328"
+                  },
+                  {
+                    "text": "쉬세요",
+                    "vocab": "vocab_329",
+                    "noteJa": "쉬다＋세요（grammar_032）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네, 하나 씨가 제일 좋아하는 연습생이에요.",
+            "pronunciation": "ネ ハナ ッシガ ジェイル ジョアハヌン ヨンスプセンイエヨ",
+            "japanese": "はい、ハナさんがいちばん好きな練習生です。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 그럼 다음 주에 같이 응원해요! 오늘은 푹 쉬세요.",
+                "pronunciation": "ハハ クロム ダウム ジュエ ガチ ウンウォネヨ オヌルン プク シュィセヨ",
+                "japanese": "ははは、じゃあ来週、一緒に応援しましょう！今日は、ゆっくり休んでくださいね。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "다음 주에",
+                    "vocab": "vocab_530",
+                    "noteJa": "다음（次）＋주（週）＋에。「来週」"
+                  },
+                  {
+                    "text": "같이",
+                    "vocab": "vocab_112"
+                  },
+                  {
+                    "text": "응원해요",
+                    "vocab": "vocab_515",
+                    "noteJa": "ここでは「応援しましょう」"
+                  },
+                  {
+                    "text": "오늘은",
+                    "vocab": "vocab_045",
+                    "noteJa": "오늘＋은"
+                  },
+                  {
+                    "text": "푹",
+                    "vocab": "vocab_328"
+                  },
+                  {
+                    "text": "쉬세요",
+                    "vocab": "vocab_329",
+                    "noteJa": "쉬다＋세요（grammar_032）"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "scene",
+        "call": null
+      },
+      {
+        "type": "narration",
+        "textJa": "通話を切って、ホームページで成績証明書を発行して、印刷した。ハナにもらった額に入れて、壁にかけて、しばらくながめる。"
+      },
+      {
+        "type": "narration",
+        "textJa": "窓の外では、雨の音が続いている。明日から、ソウルも梅雨入りらしい。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章の終わり（event_116）。6月24日（木）の夜、ソウルの家（home）。先生とビデオ通話で報告（결과 나왔죠? → 2급에 합격했어요 → 축하해요! 잘했어요 → 성적은 어땠어요? → 매일 꾸준히 공부했기 때문이에요〔-기 때문이에요。文の終わりの形は注釈だけ。ChatGPT の確認で、계속 から 꾸준히 に直した〕→ 다음은 3급이에요. 앞으로도 계속 같이 공부해요〔3級からは TOPIK II〕→ 계속 열심히 할게요 → 비 오는 날에는 뭐 해요? → 보거나 읽어요／오디션 프로그램 → 先生も「夢の舞台」を見ていた → 한별 씨, 노래를 정말 잘하죠?）→ 成績表を額に入れて壁にかける（このイベントを終えたときに、furniture_065 をもらう）→ 明日から梅雨入り（ソウルの平年の梅雨入りは 6月25日ごろ）→ このあとコラム column_023・聞き取り・章の終わり／確認：ChatGPT（2027-01-01）"
+  }
+]

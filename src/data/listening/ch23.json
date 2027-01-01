@@ -1,0 +1,107 @@
+[
+  {
+    "id": "listen_098",
+    "afterEvent": "event_111",
+    "korean": "비가 오기 때문에 우산이 필요해요.",
+    "pronunciation": "ピガ オギ ッテムネ ウサニ ピリョヘヨ",
+    "japanese": "雨が降るので、傘が必要です。",
+    "distractors": [
+      {
+        "korean": "눈이 오기 때문에 우산이 필요해요.",
+        "pronunciation": "ヌニ オギ ッテムネ ウサニ ピリョヘヨ",
+        "japanese": "雪が降るので、傘が必要です。"
+      },
+      {
+        "korean": "비가 오기 전에 우산이 필요해요.",
+        "pronunciation": "ピガ オギ ジョネ ウサニ ピリョヘヨ",
+        "japanese": "雨が降る前に、傘が必要です。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章。비（雨）と 눈（雪）、기 때문에（〜ので）と 기 전에（〜する前に。grammar_041）の聞き分け／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "listen_099",
+    "afterEvent": "event_112",
+    "korean": "갑자기 소나기가 왔어요.",
+    "pronunciation": "カプチャギ ソナギガ ワッソヨ",
+    "japanese": "急に、にわか雨が降りました。",
+    "distractors": [
+      {
+        "korean": "갑자기 눈이 왔어요.",
+        "pronunciation": "カプチャギ ヌニ ワッソヨ",
+        "japanese": "急に、雪が降りました。"
+      },
+      {
+        "korean": "갑자기 비가 그쳤어요.",
+        "pronunciation": "カプチャギ ビガ グチョッソヨ",
+        "japanese": "急に、雨がやみました。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章。소나기（にわか雨）と 눈（雪）、왔어요（降りました）と 그쳤어요（やみました）の聞き分け／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "listen_100",
+    "afterEvent": "event_114",
+    "korean": "주말에는 영화를 보거나 책을 읽어요.",
+    "pronunciation": "チュマレヌン ヨンファルル ボゴナ チェグル イルゴヨ",
+    "japanese": "週末は、映画を見たり、本を読んだりします。",
+    "distractors": [
+      {
+        "korean": "주말에는 영화를 보고 책을 읽어요.",
+        "pronunciation": "チュマレヌン ヨンファルル ボゴ チェグル イルゴヨ",
+        "japanese": "週末は、映画を見て、本を読みます。"
+      },
+      {
+        "korean": "주말에는 노래를 듣거나 책을 읽어요.",
+        "pronunciation": "チュマレヌン ノレルル ドゥッコナ チェグル イルゴヨ",
+        "japanese": "週末は、歌を聞いたり、本を読んだりします。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章。보거나（見たり）と 보고（見て）、영화를 보다（映画を見る）と 노래를 듣다（歌を聞く）の聞き分け／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "listen_101",
+    "afterEvent": "event_115",
+    "korean": "2급에 합격했어요.",
+    "pronunciation": "イグベ ハプキョケッソヨ",
+    "japanese": "2級に合格しました。",
+    "distractors": [
+      {
+        "korean": "3급에 합격했어요.",
+        "pronunciation": "サムグベ ハプキョケッソヨ",
+        "japanese": "3級に合格しました。"
+      },
+      {
+        "korean": "2급에 떨어졌어요.",
+        "pronunciation": "イグベ ットロジョッソヨ",
+        "japanese": "2級に落ちました。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章。2급（이 급）と 3급（삼 급）、합격했어요（合格しました）と 떨어졌어요（落ちました）の聞き分け／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "listen_102",
+    "afterEvent": "event_116",
+    "korean": "계속 비가 와요.",
+    "pronunciation": "ケソク ピガ ワヨ",
+    "japanese": "ずっと雨が降っています。",
+    "distractors": [
+      {
+        "korean": "계속 눈이 와요.",
+        "pronunciation": "ケソク ヌニ ワヨ",
+        "japanese": "ずっと雪が降っています。"
+      },
+      {
+        "korean": "다음 주에 비가 와요.",
+        "pronunciation": "タウム ジュエ ビガ ワヨ",
+        "japanese": "来週、雨が降ります。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章。계속（ずっと）と 다음 주에（来週）、비（雨）と 눈（雪）の聞き分け／確認：ChatGPT（2027-01-01）"
+  }
+]

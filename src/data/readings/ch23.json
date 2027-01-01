@@ -1,0 +1,243 @@
+[
+  {
+    "id": "reading_021",
+    "chapter": 23,
+    "titleJa": "梅雨の案内",
+    "style": "notice",
+    "lines": [
+      {
+        "korean": "다음 주부터 장마가 시작될 거예요.",
+        "pronunciation": "タウム ジュブト ジャンマガ シジャクトェル ッコエヨ",
+        "japanese": "来週から、梅雨が始まるでしょう。",
+        "glosses": [
+          {
+            "text": "다음 주부터",
+            "vocab": "vocab_530",
+            "noteJa": "다음（次）＋주（週）＋부터（〜から）。「来週から」"
+          },
+          {
+            "text": "장마가",
+            "vocab": "vocab_523",
+            "noteJa": "장마＋가"
+          },
+          {
+            "text": "시작될 거예요",
+            "vocab": "vocab_410",
+            "noteJa": "시작되다（始まる）＋ㄹ 거예요（〜でしょう。grammar_028）。［시작뙬 꺼에요］"
+          }
+        ]
+      },
+      {
+        "korean": "비가 많이 오기 때문에 길이 미끄러워요.",
+        "pronunciation": "ピガ マニ オギ ッテムネ ギリ ミックロウォヨ",
+        "japanese": "雨がたくさん降るので、道がすべりやすいです。",
+        "glosses": [
+          {
+            "text": "비가",
+            "vocab": "vocab_339",
+            "noteJa": "비＋가"
+          },
+          {
+            "text": "많이",
+            "vocab": "vocab_179"
+          },
+          {
+            "text": "오기 때문에",
+            "vocab": "vocab_340",
+            "noteJa": "오다＋기 때문에（〜ので。grammar_045）"
+          },
+          {
+            "text": "길이",
+            "vocab": "vocab_142",
+            "noteJa": "길＋이。［기리］"
+          },
+          {
+            "text": "미끄러워요",
+            "pronunciation": "ミックロウォヨ",
+            "japanese": "すべりやすいです",
+            "noteJa": "미끄럽다（すべりやすい）。ㅂ が 우 に変わる（더워요 と同じ）"
+          }
+        ]
+      },
+      {
+        "korean": "밖에 나갈 때는 우산을 꼭 가져가세요.",
+        "pronunciation": "パッケ ナガル ッテヌン ウサヌル ッコク カジョガセヨ",
+        "japanese": "外に出るときは、傘を必ず持って行ってください。",
+        "glosses": [
+          {
+            "text": "밖에",
+            "vocab": "vocab_159",
+            "noteJa": "밖（外）＋에。［바께］"
+          },
+          {
+            "text": "나갈 때는",
+            "pronunciation": "ナガル ッテヌン",
+            "japanese": "出るときは",
+            "noteJa": "나가다（出る）＋ㄹ 때（〜するとき。grammar_040）＋는"
+          },
+          {
+            "text": "우산을",
+            "vocab": "vocab_524",
+            "noteJa": "우산＋을。［우사늘］"
+          },
+          {
+            "text": "꼭",
+            "pronunciation": "ッコク",
+            "japanese": "必ず"
+          },
+          {
+            "text": "가져가세요",
+            "vocab": "vocab_428",
+            "noteJa": "가져가다＋세요（grammar_032）"
+          }
+        ]
+      },
+      {
+        "korean": "비가 올 때는 창문을 꼭 닫아 주세요.",
+        "pronunciation": "ピガ オル ッテヌン チャンムヌル ッコク タダ ジュセヨ",
+        "japanese": "雨が降るときは、窓を必ず閉めてください。",
+        "glosses": [
+          {
+            "text": "비가",
+            "vocab": "vocab_339",
+            "noteJa": "비＋가"
+          },
+          {
+            "text": "올 때는",
+            "vocab": "vocab_340",
+            "noteJa": "오다＋ㄹ 때（〜するとき。grammar_040）＋는"
+          },
+          {
+            "text": "창문을",
+            "vocab": "vocab_434",
+            "noteJa": "창문＋을"
+          },
+          {
+            "text": "꼭",
+            "pronunciation": "ッコク",
+            "japanese": "必ず"
+          },
+          {
+            "text": "닫아 주세요",
+            "pronunciation": "タダ ジュセヨ",
+            "japanese": "閉めてください",
+            "noteJa": "닫다（閉める）＋아 주세요（grammar_020）。［다다 주세요］"
+          }
+        ]
+      },
+      {
+        "korean": "방이 습하기 때문에 빨래가 잘 안 말라요.",
+        "pronunciation": "パンイ スパギ ッテムネ ッパルレガ ジャル アン マルラヨ",
+        "japanese": "部屋がじめじめしているので、洗濯物がなかなか乾きません。",
+        "glosses": [
+          {
+            "text": "방이",
+            "vocab": "vocab_485",
+            "noteJa": "방＋이"
+          },
+          {
+            "text": "습하기 때문에",
+            "vocab": "vocab_526",
+            "noteJa": "습하다 の語幹 습하＋기 때문에（grammar_045）。［스파기 때무네］"
+          },
+          {
+            "text": "빨래가",
+            "pronunciation": "ッパルレガ",
+            "japanese": "洗濯物が",
+            "noteJa": "빨래（洗濯・洗濯物）＋가"
+          },
+          {
+            "text": "잘 안",
+            "pronunciation": "チャル アン",
+            "japanese": "なかなか〜ない",
+            "noteJa": "잘（よく）＋안（〜ない。grammar_019）"
+          },
+          {
+            "text": "말라요",
+            "pronunciation": "マルラヨ",
+            "japanese": "乾きます",
+            "noteJa": "마르다（乾く）の語幹 마르 に 아요 が付くと、르 が ㄹ라 に変わって 말라요"
+          }
+        ]
+      },
+      {
+        "korean": "제습기를 쓰거나 에어컨을 켜세요.",
+        "pronunciation": "チェスプキルル ッスゴナ エオコヌル キョセヨ",
+        "japanese": "除湿機を使ったり、エアコンをつけたりしてください。",
+        "glosses": [
+          {
+            "text": "제습기를",
+            "vocab": "vocab_529",
+            "noteJa": "제습기＋를。［제습끼를］"
+          },
+          {
+            "text": "쓰거나",
+            "vocab": "vocab_525",
+            "noteJa": "쓰다＋거나（〜したり・〜か。grammar_046）。ここでは「使う」の意味"
+          },
+          {
+            "text": "에어컨을",
+            "pronunciation": "エオコヌル",
+            "japanese": "エアコンを",
+            "noteJa": "에어컨（英語の air conditioner から）＋을"
+          },
+          {
+            "text": "켜세요",
+            "pronunciation": "キョセヨ",
+            "japanese": "つけてください",
+            "noteJa": "켜다（〈電気を〉つける）＋세요。꺼요（消します）の反対"
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "type": "choice",
+        "questionJa": "どうして、道に気をつける？",
+        "choices": [
+          {
+            "textJa": "雨で、すべりやすいから",
+            "correct": true
+          },
+          {
+            "textJa": "工事をしているから",
+            "correct": false
+          },
+          {
+            "textJa": "人が多いから",
+            "correct": false
+          }
+        ],
+        "explanationJa": "비가 많이 오기 때문에 길이 미끄러워요 は「雨がたくさん降るので、道がすべりやすいです」です。기 때문에 は「〜ので」です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "部屋がじめじめしているときは、どうする？",
+        "choices": [
+          {
+            "textJa": "除湿機を使うか、エアコンをつける",
+            "correct": true
+          },
+          {
+            "textJa": "窓を開ける",
+            "correct": false
+          },
+          {
+            "textJa": "洗濯物を外に干す",
+            "correct": false
+          }
+        ],
+        "explanationJa": "제습기를 쓰거나 에어컨을 켜세요 は「除湿機を使ったり、エアコンをつけたりしてください」です。거나 は「〜したり・〜か」です。雨が降るときは、窓は閉めます（창문을 꼭 닫아 주세요）。"
+      },
+      {
+        "type": "find",
+        "findIn": "lines",
+        "questionJa": "「使ったり」はどれ？本文から探して押そう",
+        "answer": "쓰거나",
+        "explanationJa": "쓰거나（ッスゴナ）は「使ったり・使うか」です。쓰다（使う）の語幹 쓰 に 거나 を付けた形です。쓰다 は、傘を「さす」ときにも使います。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第23章（event_111。建物の入り口にはってある、管理室からの「梅雨の案内」。style: notice）。해요体（案内のていねいな言い方）。-기 때문에（grammar_045）を2回（오기 때문에・습하기 때문에）、-거나（grammar_046）を1回（쓰거나）。-ㄹ 때（grammar_040）・-아 주세요（grammar_020）も使った。미끄러워요・말라요・에어컨・켜세요・빨래 は注釈だけ。제습기 は、このあとカタログで買える家具（furniture_064）につながる。探す問題の答えは 쓰거나（「〜ので」は 오기 때문에・습하기 때문에 の2つあるので、探す問題にしなかった）／確認：ChatGPT（2027-01-01）"
+  }
+]

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { Expression } from '../data/types'
+import type { CallScreen, Expression } from '../data/types'
 import { characterColors } from './dialogue/characterColors'
 import { NamePlate } from './dialogue/NamePlate'
 import { Portrait } from './scene/Portrait'
@@ -10,8 +10,19 @@ export const TEACHER_ID = 'teacher'
 /**
  * ビデオ通話の枠（オンライン授業）。枠は画面の作りで描き、中に立ち絵の顔と肩のあたりを出す。
  * size：story はおはなしの画面の上、mini は学習画面の説明の横に置く小さな枠
+ * screen：tv なら、テレビの画面（「ビデオ通話」の帯を出さず、黒い縁と台。番組名などの文字も出さない。Phase 10 区切り3）
  */
-export function CallFrame({ characterId = TEACHER_ID, expression = 'normal', size = 'story' }: { characterId?: string; expression?: Expression; size?: 'story' | 'mini' }) {
+export function CallFrame({ characterId = TEACHER_ID, expression = 'normal', size = 'story', screen }: { characterId?: string; expression?: Expression; size?: 'story' | 'mini'; screen?: CallScreen }) {
+  if (screen === 'tv') {
+    return (
+      <div className={`call-frame call-frame--${size} call-frame--tv`} style={characterColors(characterId)} aria-label="テレビの画面">
+        <div className="call-frame__video">
+          <Portrait characterId={characterId} expression={expression} className="call-frame__portrait" />
+        </div>
+        <span className="call-frame__stand" aria-hidden="true" />
+      </div>
+    )
+  }
   return (
     <div className={`call-frame call-frame--${size}`} style={characterColors(characterId)} aria-label="ビデオ通話">
       {size === 'story' && (

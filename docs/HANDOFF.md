@@ -3,7 +3,7 @@
 新しいチャットの Claude Code が、これを読めば続きから作業できるようにするためのメモです。
 仕様書（GAME_SPEC.md）・CLAUDE.md・docs/CONTENT_FORMAT.md に書いてあることは繰り返しません。
 
-- 最終更新：2027-01-01（**Phase 10「第3部（第21〜26章）」の途中：区切り2（第22章「TOPIK の試験」）は 2027-01-01 に承認。次は区切り3（第23章）。教材が届いたら計画から**）。Phase 9 は 2026-12-30 に完了（人間が承認）。Phase 9 の間の引き継ぎメモの全文（区切り0〜5・検証の準備・検証のあとの直し〔BUG-019・020〕の記録、e2e の結果の移り変わり）は docs/archive/HANDOFF_phase9-complete.md、Phase 9 で決めたことは docs/DECISIONS.md「Phase 9 で決めたこと」「Phase 9 の前の見直しで決めたこと」。その前の Phase は docs/archive/HANDOFF_phase8-complete.md・HANDOFF_phase7-complete.md・HANDOFF_phase6-complete.md
+- 最終更新：2027-01-01（**Phase 10「第3部（第21〜26章）」の途中：区切り3（第23章「梅雨と合格発表」）を実装して報告。承認待ち**）。Phase 9 は 2026-12-30 に完了（人間が承認）。Phase 9 の間の引き継ぎメモの全文（区切り0〜5・検証の準備・検証のあとの直し〔BUG-019・020〕の記録、e2e の結果の移り変わり）は docs/archive/HANDOFF_phase9-complete.md、Phase 9 で決めたことは docs/DECISIONS.md「Phase 9 で決めたこと」「Phase 9 の前の見直しで決めたこと」。その前の Phase は docs/archive/HANDOFF_phase8-complete.md・HANDOFF_phase7-complete.md・HANDOFF_phase6-complete.md
 - 更新のきまり：Phase が完了したら（人間の承認後）、このファイルを更新してコミットする（CLAUDE.md）。**このファイルには、今の状態・毎回守る決まり・次にやること・先送りの課題だけを書く**。Phase の途中の記録が長くなったら、完了のときに docs/archive/ に移す
 - **新しいチャットで最初に読むところ**：このファイルの全部 → GAME_SPEC.md の冒頭・1章・12章（今の Phase）。ほかは4章の索引から、作業に関わるものだけ読む
 - 文中の「2章「…」」「3章「…」」（移したファイルの中や表の中の古い書き方）は、分ける前の章の番号：2章は docs/DECISIONS.md、3章は docs/PROCEDURES.md、5章・6章は docs/archive/HANDOFF_phase6-complete.md
@@ -15,22 +15,22 @@
 | 項目 | 内容 |
 |---|---|
 | 完了した Phase | Phase 0〜6（6「仕上げ・公開」は 2026-12-16 承認）、7「AI会話」（2026-12-18、見送りで完了。docs/AI_CONVERSATION.md「Phase 7 の結論」）、8「第2部の前半（第11〜15章）」（2026-12-27 承認。QA_REPORT の記録は docs/archive/QA_REPORT_phase8.md）、**9「第2部の後半（第16〜20章）」（2026-12-30 承認。Antigravity の検証（2026-12-30）はゲーム本体の不具合なし。e2e のスクリプトの不具合 BUG-019・020（Low）を直し、再検証（2026-12-30）で合格。第16〜20章は開発者が iPhone で確かめた。QA_REPORT「Phase 9 完了の記録」）** |
-| 今の Phase | **Phase 10「第3部（第21〜26章）」**（2026-12-30 に計画を承認。Q1〜Q10 はすべて推奨の A。決めたことは docs/DECISIONS.md「Phase 10 で決めたこと」）。**区切り0（部屋の模様替えのしくみ）は 2026-12-31 に承認**。**区切り1（第21章）も 2026-12-31 に承認**。**区切り2（第22章）も 2027-01-01 に承認**（2章） |
+| 今の Phase | **Phase 10「第3部（第21〜26章）」**（2026-12-30 に計画を承認。Q1〜Q10 はすべて推奨の A。決めたことは docs/DECISIONS.md「Phase 10 で決めたこと」）。**区切り0（部屋の模様替えのしくみ）は 2026-12-31 に承認**。**区切り1（第21章）も 2026-12-31 に承認**。**区切り2（第22章）も 2027-01-01 に承認**。**区切り3（第23章）は 2027-01-01 に実装して報告。承認待ち**（2章） |
 | 公開URL | https://thintaka7-sys.github.io/seoul-life/ （main に push すると GitHub Actions が検査・ビルド・公開する）。検索サイトには載せない（docs/DECISIONS.md）。いま push を止める約束はない（Phase 9 の検証・再検証の間の約束は、完了で外した） |
 | 最新のコミット | `git log -1` で確認 |
 | 画面に出しているバージョン | タイトル画面に「開発版」の表示はない（Phase 6 の完了のときに消した。e2e phase4 が確かめる）。**版の番号は設定の画面のいちばん下**（「版 2026-12-27・4a9f4dd」の形。最後のコミットの日付と番号。build のときに `vite.config.ts` が git から入れる。手元でコミットしていない変更があると番号に「+」） |
-| 仕様書 | GAME_SPEC.md **v2.44**（2027-01-01。v2.44：第22章を入れた・もらう家具の置き場所の決まりの例外（開発者の指定）。v2.43（2026-12-31）：第21章を入れた・重ね絵の切り出しの直し・家具ごとの消す範囲（6-3）。v2.42（2026-12-30）：第3部（第21〜26章）と Phase 10・6-3「部屋の模様替え」。教材担当の計画 docs/PART3_MATERIALS_PLAN.md。v2.41（2026-12-29）：第20章を入れた・基礎ドリルの一覧の並び（4-9）・図の読みの行の折り返し（4-11）・実績「第2部クリア」。v2.40：第19章を入れた・先生が大田に住む（2-3）・2冊目の絵本を 흥부와 놀부 に。v2.39：乾杯の効果音・規約で認められた音素材（10-4）。v2.38：第18章を入れた・送ったメッセージの読み物。v2.37：映画館の曲・施設の「もう一度遊ぶ」の章分け。v2.36：第17章を入れた。v2.35：第16章を入れた。v2.34：釜山を新しいマップに。v2.33：Phase 9 区切り0。v2.29：12章の Phase 0〜7 は一覧にし、全文は docs/archive/GAME_SPEC_phase0-7.md。v2.30：4-2 のまちがいの選択肢。v2.31：4-3 の文法カードの吹き出し。v2.32：4-2 のまちがいの選択肢どうしの重なり）。第20章までの中身はゲームに入っている（第2部の章がそろった）。第16〜20章は Phase 9。v2.22 からの変更履歴は18章、v2.21 までは docs/archive/GAME_SPEC_CHANGELOG.md |
-| 単体テスト | 81ファイル・1305件（すべて成功。2027-01-01。Phase 10 区切り2） |
+| 仕様書 | GAME_SPEC.md **v2.45**（2027-01-01。v2.45：第23章を入れた・おはなしの scene に screen（テレビの画面）・長い項目の比べる図は縦に並べる。v2.44：第22章を入れた・もらう家具の置き場所の決まりの例外（開発者の指定）。v2.43（2026-12-31）：第21章を入れた・重ね絵の切り出しの直し・家具ごとの消す範囲（6-3）。v2.42（2026-12-30）：第3部（第21〜26章）と Phase 10・6-3「部屋の模様替え」。教材担当の計画 docs/PART3_MATERIALS_PLAN.md。v2.41（2026-12-29）：第20章を入れた・基礎ドリルの一覧の並び（4-9）・図の読みの行の折り返し（4-11）・実績「第2部クリア」。v2.40：第19章を入れた・先生が大田に住む（2-3）・2冊目の絵本を 흥부와 놀부 に。v2.39：乾杯の効果音・規約で認められた音素材（10-4）。v2.38：第18章を入れた・送ったメッセージの読み物。v2.37：映画館の曲・施設の「もう一度遊ぶ」の章分け。v2.36：第17章を入れた。v2.35：第16章を入れた。v2.34：釜山を新しいマップに。v2.33：Phase 9 区切り0。v2.29：12章の Phase 0〜7 は一覧にし、全文は docs/archive/GAME_SPEC_phase0-7.md。v2.30：4-2 のまちがいの選択肢。v2.31：4-3 の文法カードの吹き出し。v2.32：4-2 のまちがいの選択肢どうしの重なり）。第20章までの中身はゲームに入っている（第2部の章がそろった）。第16〜20章は Phase 9。v2.22 からの変更履歴は18章、v2.21 までは docs/archive/GAME_SPEC_CHANGELOG.md |
+| 単体テスト | 82ファイル・1320件（すべて成功。2027-01-01。Phase 10 区切り3） |
 | ブラウザでの確認 | `scripts/e2e/` の18本（Phase 9 区切り0 で webkit を足した。これだけ開発用の playwright-core を使う。Phase 10 区切り0 で remodel〔布団・カーテン〕を足した）（docs/PROCEDURES.md「ブラウザでの確認」、使い方と件数は `scripts/e2e/README.md`）。**Phase 9 完了のとき（2026-12-30）の結果は下の「Phase 9 完了のときの e2e」**。Phase 9 の間の結果の移り変わりは docs/archive/HANDOFF_phase9-complete.md の1章・2章 |
 | QA_REPORT.md | Phase 9 まで、すべての不具合（BUG-001〜020）が再検証OK。Phase 9 の記録（検証結果・再検証結果・Phase 8 と 9 の完了の記録）は docs/archive/QA_REPORT_phase9.md に移した（手順は docs/archive/QA_PHASE9.md・QA_PHASE9_RECHECK.md）。**次の不具合の番号は BUG-021** |
 | セーブデータ | **v9**（`seoul-life:save`。`src/storage/saveData.ts`）・設定 **v9**（`seoul-life:settings`）。Phase 8・9 では形を変えていない。形を変えるときは確認を取る（3章） |
 
 **Phase 9 完了のときの e2e**（2026-12-30）：ゲーム本体（src・public など）は、Antigravity が検証した a2c6e65 から変わっていない（そのあとは e2e のスクリプトと文書だけ）。そこで、全部の本を流したのは Antigravity の検証（公開URL a2c6e65。QA_PHASE9.md の (A) 20本。ゲーム本体の不具合なし。落ちた3本は e2e の BUG-019・020）と、直したあとの再検証（公開URL 297684b。phase3 124×2・playthrough --from 10 --to 10 --order reverse 356・--from 20 --to 20 --order reverse 394・--from 1（単独）4650・基本の流れ 28、すべて OK）。完了の作業（記録を移した 510cac7）のあとは、手元の preview で qa-saves 117（qa/phase9-saves）・howto 45（`--commit 510cac7`）・chapters 301・playthrough --from 20（2つの幅）402、すべて OK。単体テスト 1264件・typecheck・lint・build もエラーなし、`content:status --strict` は1002件すべて確認済み。公開URL（510cac7。Actions は success）：howto 45（`--commit 510cac7`。版の番号も OK）・chapters 301、すべて OK。e2e のゆらぎ：howto の「ブラウザの「戻る」：タイトル画面から開いた遊び方を閉じて、タイトル画面に戻る」が1度だけ落ちた（2026-12-30、公開URL 297684b。流し直すと 45/45。詳しい出力は残していない）。また落ちたら scripts/e2e/README.md「ゆらぎの記録」に書く
 
-**中身（第1〜22章）**
-- 章：`src/data/chapters/chapters.json`（第1〜22章。第21章は Phase 10 区切り1、第22章は区切り2）、イベント `src/data/events/`（event_001〜110。event_003 は欠番なので計109件）。章ごとの施設・人物・場面の背景は GAME_SPEC 5章・2-3・6-1、第11〜15章の仕組み（服屋は施設にしない・eventOnly の注文・場面の背景の切り替え・すべて終えたときの言葉 `allDoneJa` など）は docs/DECISIONS.md「Phase 8 で決めたこと」、第16章からは「Phase 9 で決めたこと」
-- 教材の件数（2027-01-01。第22章を入れた。`src/data/content.test.ts` の「教材の件数」で確かめている）：単語522・文法44・会話84・イベント109・おはなし80・読み物20・リスニング97・コラム22・基礎ドリル25テーマ・章末テスト22・家具63点（カタログ43〔布団・カーテンの4点・第22章の問題集の山を含む〕・節目4・物語の中でもらう16〔第21章の布団・カーテン各1・第22章のヨッの缶を含む〕）・絵本2・選択肢にしない組26・実績26。すべて reviewed: true（`npm run content:status -- --strict` で1088件すべて確認済み（2027-01-01））
-- 施設15（自宅・カフェ・コンビニ・本屋・公園・駅は「家の近く」、市場・薬局・ポジャンマチャ・大きなカフェ・病院・映画館は「繁華街」、おばあさんの家・海辺・魚市場は「釜山」）、地区3、人物22（名前と立ち絵があるのは 윤하나・이수진・정민호・한지훈・장서연・서현우・강미옥・오윤재・백준영・이수아・최은정・김동현・박순자・조성민 の14人。名札だけは taxi_driver・airport_staff・passerby・receptionist・fish_vendor・bedding_vendor（第21章の布団屋）・exam_staff（第22章の試験の係の人）、声だけは announcement）
+**中身（第1〜23章）**
+- 章：`src/data/chapters/chapters.json`（第1〜23章。第21章は Phase 10 区切り1、第22章は区切り2、第23章は区切り3）、イベント `src/data/events/`（event_001〜116。event_003 は欠番なので計115件）。章ごとの施設・人物・場面の背景は GAME_SPEC 5章・2-3・6-1、第11〜15章の仕組み（服屋は施設にしない・eventOnly の注文・場面の背景の切り替え・すべて終えたときの言葉 `allDoneJa` など）は docs/DECISIONS.md「Phase 8 で決めたこと」、第16章からは「Phase 9 で決めたこと」
+- 教材の件数（2027-01-01。第23章を入れた。`src/data/content.test.ts` の「教材の件数」で確かめている）：単語546・文法46・会話87・イベント115・おはなし85・読み物21・リスニング102・コラム23・基礎ドリル26テーマ・章末テスト23・家具65点（カタログ44〔布団・カーテンの4点・第22章の問題集の山・第23章の除湿機を含む〕・節目4・物語の中でもらう17〔第21章の布団・カーテン各1・第22章のヨッの缶・第23章の額に入れた成績表を含む〕）・絵本2・選択肢にしない組29・実績26。すべて reviewed: true（`npm run content:status -- --strict` で1137件すべて確認済み（2027-01-01））
+- 施設15（自宅・カフェ・コンビニ・本屋・公園・駅は「家の近く」、市場・薬局・ポジャンマチャ・大きなカフェ・病院・映画館は「繁華街」、おばあさんの家・海辺・魚市場は「釜山」）、地区3、人物23（名前と立ち絵があるのは 윤하나・이수진・정민호・한지훈・장서연・서현우・강미옥・오윤재・백준영・이수아・최은정・김동현・박순자・조성민・한별（第23章の練習生）の15人。名札だけは taxi_driver・airport_staff・passerby・receptionist・fish_vendor・bedding_vendor（第21章の布団屋）・exam_staff（第22章の試験の係の人）、声だけは announcement）
 - 確認状況の一覧は `npm run content:status`（`--strict` で reviewed: false があれば終了コード 1）
 
 ---
@@ -61,6 +61,14 @@
 - 写真：`e2e-output/p10-ch22/covers/`（カーテンとの組み合わせと拡大）、`e2e-output/roomshot22/`・`e2e-output/drillshot22/`（一時的なスクリプトで撮った部屋と基本ドリル。スクリプトはコミットしていない）、`e2e-output/playthrough/`（第22章の各段階）、`e2e-output/figures/`（grammar_043・044）
 - e2e（手元の preview。2027-01-01）：playthrough --from 22（2つの幅・--shots）346・--from 1（375）2581・remodel 26・webkit --chapters 22 100・figures（grammar_043・044、320・375・1280）1080 のうち 1074（NG 6件は前からの幅320 の札）・chapters 301・phase4 196・screens 79・old-saves 25。単体テスト 1305件・typecheck・lint・build もエラーなし、`content:status --strict` は1088件すべて確認済み、quiz-list.md を作り直した（110か所・選択肢にしない組26）。公開URL（8a8892e。Actions は success。1〜2分待ってから）：howto 45（`--commit 8a8892e`）・playthrough --from 22（2つの幅）346・remodel --no-combos 23・phase4 196・chapters 301、すべて OK
 - 次：区切り3（第23章）。教材が届いたら、計画から（計画 → 承認 → 実装 → 報告）
+
+区切り3（第23章「梅雨と合格発表」。2027-01-01。content-inbox/phase10-ch23。計画を承認：Q1〜Q4 はすべて A。**実装して報告。承認待ち**）：
+- 入れたもの：第23章の教材（イベント event_111〜116・会話 convenience_store_007・home_022・cafe_024・文法 grammar_045・046・読み物 reading_021〔梅雨のお知らせ。「쓰거나」を本文から探す〕・基礎ドリル「天気と季節」drill_026・選択肢にしない組 pair_027〜029 など）、練習生のハンビョル（trainee。立ち絵あり）、場面の背景 `downtown_rain`（event_112 の中だけ）、一枚絵 `pass_toast`、家具2（除湿機 furniture_064＝event_116 のあとカタログで 360・Lv.13。加湿器と同じ床の右手前・額に入れた成績表 furniture_065＝event_116 でもらう。開発者の指定で壁の右）
+- 作ったもの：おはなしの scene の `screen`（`"tv"` だけ。`call` と一緒のときだけ）。通話の枠をテレビの画面として出す（帯・文字なし、黒い縁と台）。テレビを出している間は立ち絵を出さない（ハナの顔に重なったため）。比べる図で11文字以上の項目があれば縦に並べる（`COMPARE_STACK`）
+- 決めたこと：DECISIONS「Phase 10 で決めたこと」の区切り3
+- 写真：`e2e-output/ch23shots/`（テレビの枠 tv-*・先生の通話 call-*・一枚絵 cg-*）、`e2e-output/roomshot23/`（「部屋を飾る」の部屋の絵・除湿機の下の端・額の拡大・組み合わせ16枚）、`e2e-output/p10-ch23/`（立ち絵の3つの表情・比べる図の直す前と後）、`e2e-output/playthrough/`（第23章の各段階・bg-back-*-event_112・hud-done）、`e2e-output/figures/`（grammar_045・046）。一時的なスクリプトはコミットしていない
+- e2e（手元の preview。2027-01-01）：playthrough --from 23（2つの幅・--shots）394・--from 1（375）2725・remodel 26・webkit --chapters 23 104・figures（grammar_045・046、320・375・1280）1128 のうち 1122（NG 6件は前からの幅320 の札）・chapters 301・phase4 196・screens 79・old-saves 25。単体テスト 1320件・typecheck・lint・build もエラーなし、`content:status --strict` は1137件すべて確認済み、quiz-list.md を作り直した（115か所・選択肢にしない組29）。公開URL：PUBRESULT
+- 次：承認を待つ。承認のあと、区切り4（第24章）の教材が届いたら計画から
 
 Phase 9 で入れたもの（くわしくは docs/archive/HANDOFF_phase9-complete.md の2章、決めたことは docs/DECISIONS.md「Phase 9 で決めたこと」）：第16〜20章（釜山の地区〔おばあさんの家・海辺・魚市場〕・映画館・家に友達を招く・先生に会う・桜の公園）、ハナのおばあさん・映画館の人の立ち絵、場面の背景 `cherry_park`、2冊目の絵本「흥부와 놀부」、図の種類「表」、図の読みの行の折り返し、基礎ドリルの一覧の並び、実績「第2部クリア」、家具10点、WebKit の e2e。第20章で第2部の物語を閉じた。
 

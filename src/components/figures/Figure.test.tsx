@@ -118,3 +118,19 @@ describe('表の図（table。Phase 9 区切り0）', () => {
     expect(s).toContain('<span lang="ko">먹다</span>')
   })
 })
+
+describe('比べる図（compare）', () => {
+  const item = (korean: string) => ({ korean, pronunciation: 'ア' })
+  it('項目がどれも10文字以下なら、今までどおり横に並べる（縦の印を付けない）', () => {
+    const out = html({ type: 'compare', items: [item('영화를 보고 있어요'), item('시험을 볼 거예요')] })
+    expect(out).toContain('class="compare compare--2"')
+    expect(out).not.toContain('compare--stack')
+  })
+
+  it('11文字以上の項目が1つでもあれば、縦に並べる（Phase 10 区切り3 の Q2 の A）', () => {
+    const out = html({ type: 'compare', items: [item('비가 와서 우산을 샀어요'), item('비가 왔기 때문에 우산을 샀어요')] })
+    expect(out).toContain('class="compare compare--2 compare--stack"')
+    expect(html({ type: 'compare', items: [item('추워요'), item('12345678901')] })).toContain('compare--stack')
+    expect(html({ type: 'compare', items: [item('추워요'), item('1234567890')] })).not.toContain('compare--stack')
+  })
+})

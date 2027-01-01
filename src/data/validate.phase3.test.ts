@@ -491,6 +491,18 @@ describe('おはなし（20章）', () => {
     expect(scene({ background: 'cafe' }).issues).toEqual([])
   })
 
+  it('通話の枠の形（screen）は tv だけで、call に人を書いた段にだけ書ける（Phase 10 区切り3）', () => {
+    const scene = (beat: Record<string, unknown>) => load({ ...validStory, beats: [{ type: 'scene', ...beat }, { type: 'narration', textJa: 'a' }] })
+    const ok = scene({ call: 'teacher', screen: 'tv' })
+    expect(ok.issues).toEqual([])
+    expect(ok.stories[0]?.beats[0]).toEqual({ type: 'scene', call: 'teacher', screen: 'tv' })
+    expect(scene({ call: 'teacher' }).stories[0]?.beats[0]).toEqual({ type: 'scene', call: 'teacher' })
+    expect(scene({ call: 'teacher', screen: 'radio' }).stories).toEqual([])
+    expect(scene({ call: null, screen: 'tv' }).stories).toEqual([])
+    expect(scene({ background: 'home', screen: 'tv' }).stories).toEqual([])
+    expect(scene({ background: 'home', screen: 'tv' }).issues.map((i) => i.message)).toContain('screen は、call に人を書いた scene にだけ書けます')
+  })
+
   it('地の文にハングルは入れない。選択肢は2つ以上で、反応が必須。効果音・BGM は決まったキーだけ', () => {
     const one = (beat: unknown) => load({ ...validStory, beats: [{ type: 'narration', textJa: 'a' }, beat] }).stories
     expect(one({ type: 'narration', textJa: '「안녕」と言った' })).toEqual([])

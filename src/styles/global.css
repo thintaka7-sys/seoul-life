@@ -2948,6 +2948,43 @@ h2.step-heading {
   object-position: top;
 }
 
+/* テレビの画面（scene の screen: tv。第23章の番組。Phase 10 区切り3）。「ビデオ通話」の帯は出さず、黒い太めの縁と、下に小さな台を付ける。
+   番組名などの文字は出さない。画面の中は、舞台らしい暗い紫からピンクの色。テレビを出している間は立ち絵を出さないので、通話の枠より大きくする */
+.story__stage .call-frame--tv.call-frame--story {
+  top: 12px;
+  width: min(84%, 340px);
+}
+
+.call-frame--tv {
+  position: relative;
+  overflow: visible;
+  margin-bottom: 14px;
+  border: 6px solid #15171c;
+  border-radius: 8px;
+  background: #15171c;
+}
+
+.call-frame--tv .call-frame__video {
+  border-radius: 2px;
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(160deg, #2f2750, #6e3a66 60%, #a04c72);
+}
+
+.call-frame--tv .call-frame__portrait {
+  width: 92%;
+}
+
+.call-frame__stand {
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  width: 34%;
+  height: 8px;
+  translate: -50% 0;
+  border-radius: 0 0 6px 6px;
+  background: #15171c;
+}
+
 .teacher-says {
   display: grid;
   gap: 6px;
@@ -3372,6 +3409,18 @@ h2.step-heading {
 
 .compare--3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* 長い項目（11文字以上。文の比べ）がある比べる図は、項目を縦に並べ、あいだに点線を引く（Phase 10 区切り3 の Q2 の A。Figure.tsx の COMPARE_STACK） */
+.compare--stack,
+.compare--3.compare--stack {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.compare--stack > .compare__item + .compare__item {
+  padding-top: 10px;
+  border-top: 1px dashed #d8c9b0;
 }
 
 .compare__item {
