@@ -67,7 +67,7 @@
 - 作ったもの：おはなしの scene の `screen`（`"tv"` だけ。`call` と一緒のときだけ）。通話の枠をテレビの画面として出す（帯・文字なし、黒い縁と台）。テレビを出している間は立ち絵を出さない（ハナの顔に重なったため）。比べる図で11文字以上の項目があれば縦に並べる（`COMPARE_STACK`）
 - 決めたこと：DECISIONS「Phase 10 で決めたこと」の区切り3
 - 写真：`e2e-output/ch23shots/`（テレビの枠 tv-*・先生の通話 call-*・一枚絵 cg-*）、`e2e-output/roomshot23/`（「部屋を飾る」の部屋の絵・除湿機の下の端・額の拡大・組み合わせ16枚）、`e2e-output/p10-ch23/`（立ち絵の3つの表情・比べる図の直す前と後）、`e2e-output/playthrough/`（第23章の各段階・bg-back-*-event_112・hud-done）、`e2e-output/figures/`（grammar_045・046）。一時的なスクリプトはコミットしていない
-- e2e（手元の preview。2027-01-01）：playthrough --from 23（2つの幅・--shots）394・--from 1（375）2725・remodel 26・webkit --chapters 23 104・figures（grammar_045・046、320・375・1280）1128 のうち 1122（NG 6件は前からの幅320 の札）・chapters 301・phase4 196・screens 79・old-saves 25。単体テスト 1320件・typecheck・lint・build もエラーなし、`content:status --strict` は1137件すべて確認済み、quiz-list.md を作り直した（115か所・選択肢にしない組29）。公開URL：PUBRESULT
+- e2e（手元の preview。2027-01-01）：playthrough --from 23（2つの幅・--shots）394・--from 1（375）2725・remodel 26・webkit --chapters 23 104・figures（grammar_045・046、320・375・1280）1128 のうち 1122（NG 6件は前からの幅320 の札）・chapters 301・phase4 196・screens 79・old-saves 25。単体テスト 1320件・typecheck・lint・build もエラーなし、`content:status --strict` は1137件すべて確認済み、quiz-list.md を作り直した（115か所・選択肢にしない組29）。公開URL（9d9d85c。Actions は success。1〜2分待ってから）：howto 45（`--commit 9d9d85c`）・playthrough --from 23（2つの幅）394・remodel --no-combos 23・phase4 196・chapters 301、すべて OK
 - 次：承認を待つ。承認のあと、区切り4（第24章）の教材が届いたら計画から
 
 Phase 9 で入れたもの（くわしくは docs/archive/HANDOFF_phase9-complete.md の2章、決めたことは docs/DECISIONS.md「Phase 9 で決めたこと」）：第16〜20章（釜山の地区〔おばあさんの家・海辺・魚市場〕・映画館・家に友達を招く・先生に会う・桜の公園）、ハナのおばあさん・映画館の人の立ち絵、場面の背景 `cherry_park`、2冊目の絵本「흥부와 놀부」、図の種類「表」、図の読みの行の折り返し、基礎ドリルの一覧の並び、実績「第2部クリア」、家具10点、WebKit の e2e。第20章で第2部の物語を閉じた。
