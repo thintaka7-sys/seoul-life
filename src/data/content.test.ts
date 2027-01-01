@@ -1772,6 +1772,24 @@ describe('第25章（Phase 10 区切り5）', () => {
     expect(seen).toEqual(['friend', 'grandmother', 'announcement(tv)', 'trainee(tv)', 'announcement(tv)', 'trainee(tv)', 'grandmother', 'friend', 'friend'])
   })
 
+  it('story_095：おばあさんは釜山に残るので、背景を KTX にする前に立ち絵を消す（character: null。区切り5 の報告のあとの教材の直し）。KTX とソウルの家では、おばあさんの立ち絵を出さない', () => {
+    const st = story('story_095')
+    if (st === undefined) throw new Error('story_095 がない')
+    const ktx = st.beats.findIndex((x) => x.type === 'scene' && x.background === 'ktx')
+    expect(st.beats[ktx - 1]).toEqual({ type: 'scene', character: null })
+    let s = startStory(st, 'grandma_house')
+    const seen = new Map<string, Set<string | null>>()
+    for (let i = 0; i < 100 && !s.done; i++) {
+      const shown = currentShown(st, s)
+      seen.set(s.stage.background, (seen.get(s.stage.background) ?? new Set()).add(s.stage.character))
+      s = shown?.kind === 'choice' ? chooseInStory(st, s, 0) : advanceStory(st, s)
+    }
+    expect(s.done).toBe(true)
+    expect(seen.get('grandma_house')?.has('grandmother')).toBe(true)
+    expect([...(seen.get('ktx') ?? [])]).toEqual([null])
+    expect(seen.get('home')?.has('grandmother')).toBe(false)
+  })
+
   it('会話は cafe_026（ジフン）・grandma_house_004（おばあさん）・busan_beach_002（ハナ）。新しい人物はいない', () => {
     const talks = Object.fromEntries(['cafe_026', 'grandma_house_004', 'busan_beach_002'].map((id) => [id, [findConversation(id)?.location, findConversation(id)?.character]]))
     expect(talks).toEqual({ cafe_026: ['cafe', 'cafe_staff'], grandma_house_004: ['grandma_house', 'grandmother'], busan_beach_002: ['busan_beach', 'friend'] })

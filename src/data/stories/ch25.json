@@ -1718,6 +1718,10 @@
       },
       {
         "type": "scene",
+        "character": null
+      },
+      {
+        "type": "scene",
         "background": "ktx"
       },
       {

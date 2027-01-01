@@ -3,7 +3,7 @@
 新しいチャットの Claude Code が、これを読めば続きから作業できるようにするためのメモです。
 仕様書（GAME_SPEC.md）・CLAUDE.md・docs/CONTENT_FORMAT.md に書いてあることは繰り返しません。
 
-- 最終更新：2027-01-02（**Phase 10「第3部（第21〜26章）」の途中：区切り5（第25章「釜山で秋夕」）を実装して報告（人間の承認待ち）。区切り4（第24章）は 2027-01-02 に承認**）。Phase 9 は 2026-12-30 に完了（人間が承認）。Phase 9 の間の引き継ぎメモの全文（区切り0〜5・検証の準備・検証のあとの直し〔BUG-019・020〕の記録、e2e の結果の移り変わり）は docs/archive/HANDOFF_phase9-complete.md、Phase 9 で決めたことは docs/DECISIONS.md「Phase 9 で決めたこと」「Phase 9 の前の見直しで決めたこと」。その前の Phase は docs/archive/HANDOFF_phase8-complete.md・HANDOFF_phase7-complete.md・HANDOFF_phase6-complete.md
+- 最終更新：2027-01-02（**Phase 10「第3部（第21〜26章）」の途中：区切り5（第25章「釜山で秋夕」）は 2027-01-02 に承認。次は区切り6（第26章）。教材が届いたら計画から**）。Phase 9 は 2026-12-30 に完了（人間が承認）。Phase 9 の間の引き継ぎメモの全文（区切り0〜5・検証の準備・検証のあとの直し〔BUG-019・020〕の記録、e2e の結果の移り変わり）は docs/archive/HANDOFF_phase9-complete.md、Phase 9 で決めたことは docs/DECISIONS.md「Phase 9 で決めたこと」「Phase 9 の前の見直しで決めたこと」。その前の Phase は docs/archive/HANDOFF_phase8-complete.md・HANDOFF_phase7-complete.md・HANDOFF_phase6-complete.md
 - 更新のきまり：Phase が完了したら（人間の承認後）、このファイルを更新してコミットする（CLAUDE.md）。**このファイルには、今の状態・毎回守る決まり・次にやること・先送りの課題だけを書く**。Phase の途中の記録が長くなったら、完了のときに docs/archive/ に移す
 - **新しいチャットで最初に読むところ**：このファイルの全部 → GAME_SPEC.md の冒頭・1章・12章（今の Phase）。ほかは4章の索引から、作業に関わるものだけ読む
 - 文中の「2章「…」」「3章「…」」（移したファイルの中や表の中の古い書き方）は、分ける前の章の番号：2章は docs/DECISIONS.md、3章は docs/PROCEDURES.md、5章・6章は docs/archive/HANDOFF_phase6-complete.md
@@ -15,12 +15,12 @@
 | 項目 | 内容 |
 |---|---|
 | 完了した Phase | Phase 0〜6（6「仕上げ・公開」は 2026-12-16 承認）、7「AI会話」（2026-12-18、見送りで完了。docs/AI_CONVERSATION.md「Phase 7 の結論」）、8「第2部の前半（第11〜15章）」（2026-12-27 承認。QA_REPORT の記録は docs/archive/QA_REPORT_phase8.md）、**9「第2部の後半（第16〜20章）」（2026-12-30 承認。Antigravity の検証（2026-12-30）はゲーム本体の不具合なし。e2e のスクリプトの不具合 BUG-019・020（Low）を直し、再検証（2026-12-30）で合格。第16〜20章は開発者が iPhone で確かめた。QA_REPORT「Phase 9 完了の記録」）** |
-| 今の Phase | **Phase 10「第3部（第21〜26章）」**（2026-12-30 に計画を承認。Q1〜Q10 はすべて推奨の A。決めたことは docs/DECISIONS.md「Phase 10 で決めたこと」）。**区切り0（部屋の模様替えのしくみ）は 2026-12-31 に承認**。**区切り1（第21章）も 2026-12-31 に承認**。**区切り2（第22章）も 2027-01-01 に承認**。**区切り3（第23章）も 2027-01-01 に承認**。**区切り4（第24章）も 2027-01-02 に承認**。**区切り5（第25章）は実装して報告（承認待ち）**（2章） |
+| 今の Phase | **Phase 10「第3部（第21〜26章）」**（2026-12-30 に計画を承認。Q1〜Q10 はすべて推奨の A。決めたことは docs/DECISIONS.md「Phase 10 で決めたこと」）。**区切り0（部屋の模様替えのしくみ）は 2026-12-31 に承認**。**区切り1（第21章）も 2026-12-31 に承認**。**区切り2（第22章）も 2027-01-01 に承認**。**区切り3（第23章）も 2027-01-01 に承認**。**区切り4（第24章）も 2027-01-02 に承認**。**区切り5（第25章）も 2027-01-02 に承認**（2章） |
 | 公開URL | https://thintaka7-sys.github.io/seoul-life/ （main に push すると GitHub Actions が検査・ビルド・公開する）。検索サイトには載せない（docs/DECISIONS.md）。いま push を止める約束はない（Phase 9 の検証・再検証の間の約束は、完了で外した） |
 | 最新のコミット | `git log -1` で確認 |
 | 画面に出しているバージョン | タイトル画面に「開発版」の表示はない（Phase 6 の完了のときに消した。e2e phase4 が確かめる）。**版の番号は設定の画面のいちばん下**（「版 2026-12-27・4a9f4dd」の形。最後のコミットの日付と番号。build のときに `vite.config.ts` が git から入れる。手元でコミットしていない変更があると番号に「+」） |
 | 仕様書 | GAME_SPEC.md **v2.47**（2027-01-02。v2.47：第25章を入れた・第25章の釜山への行き方の書き方を教材に合わせた。v2.46：第24章を入れた。v2.45：第23章を入れた・おはなしの scene に screen（テレビの画面）・長い項目の比べる図は縦に並べる。v2.44：第22章を入れた・もらう家具の置き場所の決まりの例外（開発者の指定）。v2.43（2026-12-31）：第21章を入れた・重ね絵の切り出しの直し・家具ごとの消す範囲（6-3）。v2.42（2026-12-30）：第3部（第21〜26章）と Phase 10・6-3「部屋の模様替え」。教材担当の計画 docs/PART3_MATERIALS_PLAN.md。v2.41（2026-12-29）：第20章を入れた・基礎ドリルの一覧の並び（4-9）・図の読みの行の折り返し（4-11）・実績「第2部クリア」。v2.40：第19章を入れた・先生が大田に住む（2-3）・2冊目の絵本を 흥부와 놀부 に。v2.39：乾杯の効果音・規約で認められた音素材（10-4）。v2.38：第18章を入れた・送ったメッセージの読み物。v2.37：映画館の曲・施設の「もう一度遊ぶ」の章分け。v2.36：第17章を入れた。v2.35：第16章を入れた。v2.34：釜山を新しいマップに。v2.33：Phase 9 区切り0。v2.29：12章の Phase 0〜7 は一覧にし、全文は docs/archive/GAME_SPEC_phase0-7.md。v2.30：4-2 のまちがいの選択肢。v2.31：4-3 の文法カードの吹き出し。v2.32：4-2 のまちがいの選択肢どうしの重なり）。第20章までの中身はゲームに入っている（第2部の章がそろった）。第16〜20章は Phase 9。v2.22 からの変更履歴は18章、v2.21 までは docs/archive/GAME_SPEC_CHANGELOG.md |
-| 単体テスト | 82ファイル・1338件（すべて成功。2027-01-02。Phase 10 区切り5） |
+| 単体テスト | 82ファイル・1339件（すべて成功。2027-01-02。Phase 10 区切り5 の承認のときの教材の直しのあと） |
 | ブラウザでの確認 | `scripts/e2e/` の18本（Phase 9 区切り0 で webkit を足した。これだけ開発用の playwright-core を使う。Phase 10 区切り0 で remodel〔布団・カーテン〕を足した）（docs/PROCEDURES.md「ブラウザでの確認」、使い方と件数は `scripts/e2e/README.md`）。**Phase 9 完了のとき（2026-12-30）の結果は下の「Phase 9 完了のときの e2e」**。Phase 9 の間の結果の移り変わりは docs/archive/HANDOFF_phase9-complete.md の1章・2章 |
 | QA_REPORT.md | Phase 9 まで、すべての不具合（BUG-001〜020）が再検証OK。Phase 9 の記録（検証結果・再検証結果・Phase 8 と 9 の完了の記録）は docs/archive/QA_REPORT_phase9.md に移した（手順は docs/archive/QA_PHASE9.md・QA_PHASE9_RECHECK.md）。**次の不具合の番号は BUG-021** |
 | セーブデータ | **v9**（`seoul-life:save`。`src/storage/saveData.ts`）・設定 **v9**（`seoul-life:settings`）。Phase 8・9 では形を変えていない。形を変えるときは確認を取る（3章） |
@@ -78,13 +78,14 @@
 - e2e（手元の preview。2027-01-01）：playthrough --from 24（2つの幅・--shots）372・--from 1（375）2855・remodel 26・webkit --chapters 24 104・figures（grammar_047・048、320・375・1280）1188 のうち 1182（NG 6件は前からの幅320 の札）・chapters 301・phase4 196・screens 79・old-saves 25。単体テスト 1329件・typecheck・lint・build もエラーなし、`content:status --strict` は1186件すべて確認済み、quiz-list.md を作り直した（120か所・選択肢にしない組33）。公開URL（4a33397。Actions は success。1〜2分待ってから）：howto 45（`--commit 4a33397`）・playthrough --from 24（2つの幅）372・remodel --no-combos 23・phase4 196・chapters 301、すべて OK
 - 次：区切り5（第25章）。教材が届いたら、計画から（計画 → 承認 → 実装 → 報告）
 
-区切り5（第25章「釜山で秋夕」。2027-01-02。content-inbox/phase10-ch25。計画を承認：Q1〜Q4 はすべて A。**実装して報告（人間の承認待ち）**）：
+区切り5（第25章「釜山で秋夕」。2027-01-02。content-inbox/phase10-ch25。計画を承認：Q1〜Q4 はすべて A。**2027-01-02 に承認**。写真を見て、入れたものはこのままで完了。承認の前に、教材の直し〔story_095 で、背景を KTX にする前におばあさんの立ち絵を消す。content-inbox/phase10-ch25-fix〕を入れ、KTX とソウルの家の写真を撮り直した）：
 - 入れたもの：第25章の教材（イベント event_122〜127・会話 cafe_026・grandma_house_004・busan_beach_002・文法 grammar_049〔比べる図と変化の段階の図〕・050〔比べる図と表の図〕・読み物 reading_023〔ハナのメモ。「빚어요」を本文から探す〕・基礎ドリル「秋夕の言葉」drill_028・選択肢にしない組 pair_034〜037 など）、一枚絵 `songpyeon_table`、家具2（떡살 furniture_068＝event_127 でもらう。開発者の指定で壁の左・ハンビョルの応援うちわ furniture_069＝壁の右。event_127 のあとカタログで 260・Lv.15）。新しい人物・施設・場面の背景はない。ソウル駅の event_124 のおはなしで KTX に切り替えて釜山の地区へ（第15章と同じ形）、海辺の event_126 の中で背景をおばあさんの家に切り替えて、テレビの枠で決勝を見る（story_094）、帰りは story_095 の中で KTX → ソウルの家
 - 作ったもの：新しい仕組みはない。e2e の playthrough の「声だけの話者の台詞では人影を出さない」の確かめから、テレビ・通話の枠の中の絵を除いた（story_094 で、テレビにハンビョルが映っている間に放送が話すため。ゲームは決まりどおり）
 - 決めたこと：DECISIONS「Phase 10 で決めたこと」の区切り5（第25章は第3部の最後の章ではない・떡살は壁の左・応援うちわは 260・Lv.15・GAME_SPEC 5章の釜山への行き方の書き方）
 - 写真：`e2e-output/ch25shots/`（ソウル駅と KTX station-*・ktx-*-story_092、釜山のマップ map-*-busan-event_125・ソウルのマップの釜山に「● 目標」map-*-seoul-after-event_124、一枚絵 cg-*、決勝の夜 final-*-1〜5〔テレビの前のおばあさん・テレビの放送・テレビのハンビョル・閉じたあとのおばあさん・ハナ〕、終えたあとの海辺 beach-back-*、帰りの KTX と家 ktx-*-story_095・home-*、章を終えたあとのソウルのマップ map-*-done-seoul、会話 conv-375-*・読み物 reading-375-*・文法カード grammar-*・基本ドリル drill-*・章の終わり chapter-end-*・HUD hud-done-*）、`e2e-output/roomshot25/`（「部屋を飾る」の部屋の絵・떡살×カーテン4とひもの拡大・×布団4・うちわ×カーテン4と拡大・×窓のそばの家具15・カタログの絵の拡大）、`e2e-output/remodel/combos/furniture_068_tteoksal.png`・`furniture_069_cheer_fan.png`。一時的なスクリプトはコミットしていない
 - e2e（手元の preview。2027-01-02）：playthrough --from 25（2つの幅・--shots）410・--from 1（375）3002・remodel 26・webkit --chapters 25 106・figures（grammar_049・050、320・375・1280）1248 のうち 1242（NG 6件は前からの幅320 の札）・chapters 301・phase4 196・screens 79・old-saves 25。単体テスト 1338件・typecheck・lint・build もエラーなし、`content:status --strict` は1237件すべて確認済み、quiz-list.md を作り直した（126か所・選択肢にしない組37）。公開URL（659e99b。Actions は success。1〜2分待ってから）：howto 45（`--commit 659e99b`）・playthrough --from 25（2つの幅）410・remodel --no-combos 23・phase4 196・chapters 301、すべて OK
-- 次：人間の承認のあと、区切り6（第26章。第3部と初級を閉じる・実績「初級クリア」）。教材が届いたら、計画から
+- 承認のときの直し（2027-01-02）：story_095 の背景 ktx の段の直前に `{"type": "scene", "character": null}` を1つ足した教材に置きかえた（教材担当の見落とし。韓国語・日本語は変えていない）。単体テストに、story_095 を進めて KTX とソウルの家でおばあさんの立ち絵を出さないことの確かめを足した（1339件）。写真 `e2e-output/ch25shots/ktx-{375,1280}-story_095.png`・`home-{375,1280}-story_095.png` を撮り直した（ch25shots 30/30）。playthrough --from 25（2つの幅）410
+- 次：区切り6（第26章。第3部と初級を閉じる・実績「初級クリア」）。教材が届いたら、計画から（計画 → 承認 → 実装 → 報告）
 
 Phase 9 で入れたもの（くわしくは docs/archive/HANDOFF_phase9-complete.md の2章、決めたことは docs/DECISIONS.md「Phase 9 で決めたこと」）：第16〜20章（釜山の地区〔おばあさんの家・海辺・魚市場〕・映画館・家に友達を招く・先生に会う・桜の公園）、ハナのおばあさん・映画館の人の立ち絵、場面の背景 `cherry_park`、2冊目の絵本「흥부와 놀부」、図の種類「表」、図の読みの行の折り返し、基礎ドリルの一覧の並び、実績「第2部クリア」、家具10点、WebKit の e2e。第20章で第2部の物語を閉じた。
 
