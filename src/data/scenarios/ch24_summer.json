@@ -1,0 +1,2214 @@
+[
+  {
+    "id": "cafe_025",
+    "chapter": 24,
+    "location": "cafe",
+    "character": "cafe_staff",
+    "turns": [
+      {
+        "task": "「アイスアメリカーノにします」と答えよう",
+        "lines": [
+          {
+            "speaker": "cafe_staff",
+            "korean": "어서 오세요! 오늘도 정말 덥네요. 뭐 마실래요?",
+            "pronunciation": "オソ オセヨ オヌルド ジョンマル ドムネヨ ムォ マシルレヨ",
+            "japanese": "いらっしゃいませ！今日も本当に暑いですね。何を飲みますか？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "어서 오세요",
+                "vocab": "vocab_010"
+              },
+              {
+                "text": "오늘도",
+                "vocab": "vocab_045",
+                "noteJa": "오늘＋도（〜も）"
+              },
+              {
+                "text": "정말",
+                "vocab": "vocab_243"
+              },
+              {
+                "text": "덥네요",
+                "vocab": "vocab_482",
+                "noteJa": "덥다＋네요（〜ですね。grammar_033）。［덤네요］"
+              },
+              {
+                "text": "뭐",
+                "vocab": "vocab_041"
+              },
+              {
+                "text": "마실래요",
+                "vocab": "vocab_166",
+                "noteJa": "마시다＋ㄹ래요（〜する？。grammar_047）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "아이스 아메리카노 마실래요.",
+            "pronunciation": "アイス アメリカノ マシルレヨ",
+            "japanese": "アイスアメリカーノにします。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "네, 시원한 거 바로 드릴게요!",
+                "pronunciation": "ネ シウォナン ゴ バロ ドゥリルッケヨ",
+                "japanese": "はい、冷たいのを、すぐお持ちしますね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "네",
+                    "vocab": "vocab_005"
+                  },
+                  {
+                    "text": "시원한 거",
+                    "vocab": "vocab_496",
+                    "noteJa": "시원하다＋ㄴ（〜な。grammar_024）＋거（もの）"
+                  },
+                  {
+                    "text": "바로",
+                    "pronunciation": "パロ",
+                    "japanese": "すぐに"
+                  },
+                  {
+                    "text": "드릴게요",
+                    "pronunciation": "トゥリルッケヨ",
+                    "japanese": "さしあげますね",
+                    "noteJa": "드리다（さしあげる）＋ㄹ게요（grammar_025）。［드릴께요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "아이스 아메리카노 마셨어요.",
+            "pronunciation": "アイス アメリカノ マショッソヨ",
+            "japanese": "（「飲みました」になる。これから飲むものを言う）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "네? 벌써 마셨어요? 하하, 오늘은 뭐 마실래요?",
+                "pronunciation": "ネ ポルッソ マショッソヨ ハハ オヌルン ムォ マシルレヨ",
+                "japanese": "え？もう飲んだんですか？ははは、今日は何を飲みますか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "네",
+                    "vocab": "vocab_005",
+                    "noteJa": "ここでは「え？」と聞き返す言い方"
+                  },
+                  {
+                    "text": "벌써",
+                    "vocab": "vocab_468"
+                  },
+                  {
+                    "text": "마셨어요",
+                    "vocab": "vocab_166",
+                    "noteJa": "마시다 の過去の形"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "오늘은",
+                    "vocab": "vocab_045",
+                    "noteJa": "오늘＋은"
+                  },
+                  {
+                    "text": "뭐",
+                    "vocab": "vocab_041"
+                  },
+                  {
+                    "text": "마실래요",
+                    "vocab": "vocab_166",
+                    "noteJa": "마시다＋ㄹ래요（grammar_047）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "아이스 아메리카노 마실래요?",
+            "pronunciation": "アイス アメリカノ マシルレヨ",
+            "japanese": "（「飲みますか？」と相手に聞く形になる。自分が飲みたいものは ? を付けずに言う）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "저요? 하하, 저는 괜찮아요. 아이스 아메리카노 마실 거죠?",
+                "pronunciation": "チョヨ ハハ チョヌン ゲンチャナヨ アイス アメリカノ マシル ッコジョ",
+                "japanese": "私ですか？ははは、私は大丈夫です。アイスアメリカーノを飲むんですよね？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "저요",
+                    "vocab": "vocab_031",
+                    "noteJa": "저＋요。「私ですか」と聞き返す言い方"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "저는",
+                    "vocab": "vocab_031",
+                    "noteJa": "저＋는"
+                  },
+                  {
+                    "text": "괜찮아요",
+                    "vocab": "vocab_026"
+                  },
+                  {
+                    "text": "아이스",
+                    "vocab": "vocab_025"
+                  },
+                  {
+                    "text": "아메리카노",
+                    "vocab": "vocab_013"
+                  },
+                  {
+                    "text": "마실 거죠",
+                    "vocab": "vocab_166",
+                    "noteJa": "마시다＋ㄹ 거죠（〜するんですよね。grammar_028）。［마실 꺼죠］"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "アイスアメリカーノにします",
+          "answers": [
+            "아이스 아메리카노 마실래요.",
+            "아이스 아메리카노 마실게요.",
+            "저는 아이스 아메리카노 마실래요.",
+            "아이스 아메리카노 주세요.",
+            "아이스 아메리카노요."
+          ]
+        }
+      },
+      {
+        "task": "「明日は初伏なので、一緒に参鶏湯を食べませんか」と誘おう",
+        "lines": [
+          {
+            "speaker": "cafe_staff",
+            "korean": "그런데 내일이 초복이죠? 하나 씨가 삼계탕 얘기를 했어요.",
+            "pronunciation": "クロンデ ネイリ チョボギジョ ハナ ッシガ サムゲタン イェギルル ヘッソヨ",
+            "japanese": "ところで、明日は初伏ですよね？ハナさんが、参鶏湯の話をしていました。",
+            "expression": "normal",
+            "glosses": [
+              {
+                "text": "그런데",
+                "pronunciation": "クロンデ",
+                "japanese": "ところで"
+              },
+              {
+                "text": "내일이",
+                "vocab": "vocab_194",
+                "noteJa": "내일＋이"
+              },
+              {
+                "text": "초복이죠",
+                "vocab": "vocab_547",
+                "noteJa": "초복（初伏。복날 の1日目）＋이죠（〜ですよね）。［초보기죠］"
+              },
+              {
+                "text": "하나 씨가",
+                "pronunciation": "ハナ ッシガ",
+                "japanese": "ハナさんが",
+                "noteJa": "씨（〜さん）＋가"
+              },
+              {
+                "text": "삼계탕",
+                "vocab": "vocab_548"
+              },
+              {
+                "text": "얘기를",
+                "pronunciation": "イェギルル",
+                "japanese": "話を",
+                "noteJa": "얘기（話。이야기 を短くした形）＋를"
+              },
+              {
+                "text": "했어요",
+                "pronunciation": "ヘッソヨ",
+                "japanese": "しました",
+                "noteJa": "하다 の過去の形"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "네. 내일 초복인데 같이 삼계탕 먹을래요?",
+            "pronunciation": "ネ ネイル チョボギンデ ガチ サムゲタン モグルレヨ",
+            "japanese": "はい。明日は初伏なので、一緒に参鶏湯を食べませんか？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "좋아요! 시장 근처에 유명한 식당이 있어요. 거기 갈래요?",
+                "pronunciation": "チョアヨ シジャン グンチョエ ユミョンハン シクタンイ イッソヨ コギ ガルレヨ",
+                "japanese": "いいですね！市場の近くに、有名な食堂がありますよ。そこに行きますか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  },
+                  {
+                    "text": "시장",
+                    "vocab": "vocab_169"
+                  },
+                  {
+                    "text": "근처에",
+                    "vocab": "vocab_555",
+                    "noteJa": "근처＋에（〜に）"
+                  },
+                  {
+                    "text": "유명한",
+                    "vocab": "vocab_450",
+                    "noteJa": "유명하다＋ㄴ（〜な。grammar_024）"
+                  },
+                  {
+                    "text": "식당이",
+                    "vocab": "vocab_556",
+                    "noteJa": "식당＋이。［식땅이］"
+                  },
+                  {
+                    "text": "있어요",
+                    "vocab": "vocab_087"
+                  },
+                  {
+                    "text": "거기",
+                    "vocab": "vocab_146"
+                  },
+                  {
+                    "text": "갈래요",
+                    "pronunciation": "カルレヨ",
+                    "japanese": "行きますか",
+                    "noteJa": "가다＋ㄹ래요（grammar_047）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네. 내일 초복이는데 같이 삼계탕 먹을래요?",
+            "pronunciation": "ネ ネイル チョボギヌンデ ガチ サムゲタン モグルレヨ",
+            "japanese": "（名詞には 는데 ではなく 인데 を付ける）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "하하, 초복인데요? 좋아요! 같이 먹어요.",
+                "pronunciation": "ハハ チョボギンデヨ チョアヨ カチ モゴヨ",
+                "japanese": "ははは、「初伏なので」ですね？いいですよ！一緒に食べましょう。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "초복인데요",
+                    "vocab": "vocab_547",
+                    "noteJa": "초복＋인데（名詞には 인데。grammar_048）＋요"
+                  },
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  },
+                  {
+                    "text": "같이",
+                    "vocab": "vocab_112"
+                  },
+                  {
+                    "text": "먹어요",
+                    "vocab": "vocab_165",
+                    "noteJa": "ここでは「食べましょう」と、さそう言い方"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네. 내일 초복인데 같이 삼계탕 먹었어요?",
+            "pronunciation": "ネ ネイル チョボギンデ ガチ サムゲタン モゴッソヨ",
+            "japanese": "（「食べましたか」になる。明日のことを誘う）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "네? 먹었어요? 내일이죠? 하하, 좋아요! 같이 먹어요.",
+                "pronunciation": "ネ モゴッソヨ ネイリジョ ハハ チョアヨ カチ モゴヨ",
+                "japanese": "え？食べましたか？明日ですよね？ははは、いいですよ！一緒に食べましょう。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "네",
+                    "vocab": "vocab_005",
+                    "noteJa": "ここでは「え？」と聞き返す言い方"
+                  },
+                  {
+                    "text": "먹었어요",
+                    "vocab": "vocab_165",
+                    "noteJa": "먹다 の過去の形"
+                  },
+                  {
+                    "text": "내일이죠",
+                    "vocab": "vocab_194",
+                    "noteJa": "내일＋이죠（〜ですよね）"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  },
+                  {
+                    "text": "같이",
+                    "vocab": "vocab_112"
+                  },
+                  {
+                    "text": "먹어요",
+                    "vocab": "vocab_165",
+                    "noteJa": "ここでは「食べましょう」と、さそう言い方"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "はい。明日は初伏なので、一緒に参鶏湯を食べませんか",
+          "answers": [
+            "네. 내일 초복인데 같이 삼계탕 먹을래요?",
+            "내일 초복인데 같이 삼계탕 먹을래요?",
+            "네. 내일 초복인데 우리 같이 삼계탕 먹을래요?",
+            "네. 내일 초복인데 삼계탕 같이 먹을래요?",
+            "내일 초복인데 삼계탕 같이 먹을래요?"
+          ]
+        }
+      },
+      {
+        "task": "「人が多いので、予約しましょうか」と聞こう",
+        "lines": [
+          {
+            "speaker": "cafe_staff",
+            "korean": "거기는 삼계탕이 정말 맛있어요. 그런데 복날에는 사람이 정말 많아요.",
+            "pronunciation": "コギヌン サムゲタンイ ジョンマル マシッソヨ クロンデ ボンナレヌン サラミ ジョンマル マナヨ",
+            "japanese": "そこは、参鶏湯が本当においしいんです。でも、伏日には、人が本当に多いんですよ。",
+            "expression": "normal",
+            "glosses": [
+              {
+                "text": "거기는",
+                "vocab": "vocab_146",
+                "noteJa": "거기＋는"
+              },
+              {
+                "text": "삼계탕이",
+                "vocab": "vocab_548",
+                "noteJa": "삼계탕＋이"
+              },
+              {
+                "text": "정말",
+                "vocab": "vocab_243"
+              },
+              {
+                "text": "맛있어요",
+                "vocab": "vocab_063"
+              },
+              {
+                "text": "그런데",
+                "pronunciation": "クロンデ",
+                "japanese": "でも・ところで"
+              },
+              {
+                "text": "복날에는",
+                "vocab": "vocab_547",
+                "noteJa": "복날＋에는（〜には）。［봉나레는］"
+              },
+              {
+                "text": "사람이",
+                "vocab": "vocab_033",
+                "noteJa": "사람＋이。［사라미］"
+              },
+              {
+                "text": "많아요",
+                "vocab": "vocab_289",
+                "noteJa": "［마나요］"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "사람이 많은데 예약할까요?",
+            "pronunciation": "サラミ マヌンデ イェヤカルッカヨ",
+            "japanese": "人が多いので、予約しましょうか？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "좋아요! 제가 예약할게요.",
+                "pronunciation": "チョアヨ チェガ イェヤカルッケヨ",
+                "japanese": "いいですね！私が予約しておきますね。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  },
+                  {
+                    "text": "제가",
+                    "vocab": "vocab_031",
+                    "noteJa": "저（私）＋가 は 제가 になる"
+                  },
+                  {
+                    "text": "예약할게요",
+                    "vocab": "vocab_557",
+                    "noteJa": "예약하다＋ㄹ게요（grammar_025）。［예야칼께요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "사람이 없는데 예약할까요?",
+            "pronunciation": "サラミ オムヌンデ イェヤカルッカヨ",
+            "japanese": "（「人がいないので」になる。話と合わない）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "네? 복날에는 사람이 많아요! 하하, 그래서 예약할게요.",
+                "pronunciation": "ネ ポンナレヌン サラミ マナヨ ハハ クレソ イェヤカルッケヨ",
+                "japanese": "え？伏日には、人が多いんですよ！ははは、だから予約しておきますね。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "네",
+                    "vocab": "vocab_005",
+                    "noteJa": "ここでは「え？」と聞き返す言い方"
+                  },
+                  {
+                    "text": "복날에는",
+                    "vocab": "vocab_547",
+                    "noteJa": "복날＋에는。［봉나레는］"
+                  },
+                  {
+                    "text": "사람이",
+                    "vocab": "vocab_033",
+                    "noteJa": "사람＋이"
+                  },
+                  {
+                    "text": "많아요",
+                    "vocab": "vocab_289",
+                    "noteJa": "［마나요］"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "그래서",
+                    "pronunciation": "クレソ",
+                    "japanese": "だから"
+                  },
+                  {
+                    "text": "예약할게요",
+                    "vocab": "vocab_557",
+                    "noteJa": "예약하다＋ㄹ게요（grammar_025）。［예야칼께요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "사람이 많은데 예약했어요.",
+            "pronunciation": "サラミ マヌンデ イェヤケッソヨ",
+            "japanese": "（「予約しました」と伝える文になる。ここでは、これから予約するか聞く）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "네? 벌써 예약했어요? 정말요?",
+                "pronunciation": "ネ ポルッソ イェヤケッソヨ チョンマルリョ",
+                "japanese": "え？もう予約したんですか？本当ですか？",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "네",
+                    "vocab": "vocab_005",
+                    "noteJa": "ここでは「え？」と聞き返す言い方"
+                  },
+                  {
+                    "text": "벌써",
+                    "vocab": "vocab_468"
+                  },
+                  {
+                    "text": "예약했어요",
+                    "vocab": "vocab_557",
+                    "noteJa": "예약하다 の過去の形"
+                  },
+                  {
+                    "text": "정말요",
+                    "vocab": "vocab_243",
+                    "noteJa": "정말＋요。「本当ですか」。［정말료］"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "人が多いので、予約しましょうか",
+          "answers": [
+            "사람이 많은데 예약할까요?",
+            "사람이 많은데 제가 예약할까요?",
+            "사람이 많은데 예약해요?",
+            "사람이 많은데 미리 예약할까요?",
+            "그럼 사람이 많은데 예약할까요?"
+          ]
+        }
+      },
+      {
+        "task": "「夕方6時に、市場の前で会いましょう」と言おう",
+        "lines": [
+          {
+            "speaker": "cafe_staff",
+            "korean": "그럼 몇 시에 만날래요?",
+            "pronunciation": "クロム ミョッ シエ マンナルレヨ",
+            "japanese": "じゃあ、何時に会いますか？",
+            "expression": "normal",
+            "glosses": [
+              {
+                "text": "그럼",
+                "vocab": "vocab_197"
+              },
+              {
+                "text": "몇 시에",
+                "vocab": "vocab_203",
+                "noteJa": "몇（何）＋시（〜時）＋에。［멷 씨에］"
+              },
+              {
+                "text": "만날래요",
+                "vocab": "vocab_195",
+                "noteJa": "만나다＋ㄹ래요（grammar_047）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "저녁 6시에 시장 앞에서 만나요.",
+            "pronunciation": "チョニョク ヨソッシエ シジャン アペソ マンナヨ",
+            "japanese": "夕方6時に、市場の前で会いましょう。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "좋아요. 내일 봐요!",
+                "pronunciation": "チョアヨ ネイル ボァヨ",
+                "japanese": "いいですね。また明日！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  },
+                  {
+                    "text": "내일",
+                    "vocab": "vocab_194"
+                  },
+                  {
+                    "text": "봐요",
+                    "vocab": "vocab_196",
+                    "noteJa": "ここでは「会いましょう」"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "저녁 6시에 시장 앞에서 만났어요.",
+            "pronunciation": "チョニョク ヨソッシエ シジャン アペソ マンナッソヨ",
+            "japanese": "（「会いました」になる。明日のことを言う）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "하하, 내일 만나는 거죠? 좋아요!",
+                "pronunciation": "ハハ ネイル マンナヌン ゴジョ チョアヨ",
+                "japanese": "ははは、明日会うんですよね？いいですよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "내일",
+                    "vocab": "vocab_194"
+                  },
+                  {
+                    "text": "만나는 거죠",
+                    "vocab": "vocab_195",
+                    "noteJa": "만나다＋는 거죠（〜するんですよね）"
+                  },
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "저녁 6시에 시장 앞에 만나요.",
+            "pronunciation": "チョニョク ヨソッシエ シジャン アペ マンナヨ",
+            "japanese": "（場所で会うときは 에 ではなく 에서）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "시장 앞에서, 맞죠? 좋아요. 내일 봐요!",
+                "pronunciation": "シジャン アペソ マッチョ チョアヨ ネイル ボァヨ",
+                "japanese": "「市場の前で」ですよね？いいですよ。また明日！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "시장",
+                    "vocab": "vocab_169"
+                  },
+                  {
+                    "text": "앞에서",
+                    "vocab": "vocab_139",
+                    "noteJa": "앞（前）＋에서（〜で。会う場所には 에서。grammar_018）"
+                  },
+                  {
+                    "text": "맞죠",
+                    "vocab": "vocab_420",
+                    "noteJa": "맞다＋죠（〜でしょう）。［맏쪼］"
+                  },
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  },
+                  {
+                    "text": "내일",
+                    "vocab": "vocab_194"
+                  },
+                  {
+                    "text": "봐요",
+                    "vocab": "vocab_196",
+                    "noteJa": "ここでは「会いましょう」"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "夕方6時に、市場の前で会いましょう",
+          "answers": [
+            "저녁 6시에 시장 앞에서 만나요.",
+            "저녁 여섯 시에 시장 앞에서 만나요.",
+            "6시에 시장 앞에서 만나요.",
+            "저녁 6시에 시장 앞에서 만날래요.",
+            "저녁 6시에 시장 앞에서 만나요!"
+          ]
+        }
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章（event_118。7月19日〔月〕の午後、いつものカフェ〔cafe〕）。ジフンと会話。해요体。뭐 마실래요?（-(으)ㄹ래요。grammar_047）→ 아이스 아메리카노 마실래요 → 내일 초복인데 같이 삼계탕 먹을래요?（-는데＋-(으)ㄹ래요。grammar_048・047）→ 시장 근처에 유명한 식당이 있어요. 거기 갈래요? → 사람이 많은데 예약할까요?（-는데＋-(으)ㄹ까요。grammar_017）→ 몇 시에 만날래요? → 저녁 6시에 시장 앞에서 만나요（에서 만나요。grammar_018）。초복 は注釈だけ（복날 の1日目）。얘기 は注釈だけ／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "market_010",
+    "chapter": 24,
+    "location": "market",
+    "character": "restaurant_staff",
+    "turns": [
+      {
+        "task": "「参鶏湯を3つください」と注文しよう",
+        "lines": [
+          {
+            "speaker": "restaurant_staff",
+            "korean": "주문하시겠어요?",
+            "pronunciation": "チュムナシゲッソヨ",
+            "japanese": "ご注文は、お決まりですか？",
+            "glosses": [
+              {
+                "text": "주문하시겠어요",
+                "vocab": "vocab_302",
+                "noteJa": "주문（注文）＋하다＋시（尊敬）＋겠（grammar_044）＋어요。お店の人のていねいな言い方。［주무나시게써요］"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "삼계탕 세 그릇 주세요.",
+            "pronunciation": "サムゲタン セ グルッ チュセヨ",
+            "japanese": "参鶏湯を3つください。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "restaurant_staff",
+                "korean": "네, 삼계탕 세 그릇이요. 잠깐만 기다리세요.",
+                "pronunciation": "ネ サムゲタン セ グルシヨ チャムッカンマン ギダリセヨ",
+                "japanese": "はい、参鶏湯を3つですね。少々お待ちください。",
+                "glosses": [
+                  {
+                    "text": "네",
+                    "vocab": "vocab_005"
+                  },
+                  {
+                    "text": "삼계탕",
+                    "vocab": "vocab_548"
+                  },
+                  {
+                    "text": "세 그릇이요",
+                    "vocab": "vocab_558",
+                    "noteJa": "세（3つの）＋그릇（器。料理を数えるときにも使う）＋이요。［세 그르시요］"
+                  },
+                  {
+                    "text": "잠깐만",
+                    "pronunciation": "チャムッカンマン",
+                    "japanese": "少しだけ"
+                  },
+                  {
+                    "text": "기다리세요",
+                    "vocab": "vocab_323",
+                    "noteJa": "기다리다＋세요（grammar_032）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "삼계탕 세 잔 주세요.",
+            "pronunciation": "サムゲタン セ ジャン ジュセヨ",
+            "japanese": "（잔 は飲み物を数える言葉。料理は 그릇）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "restaurant_staff",
+                "korean": "세 잔이요? 하하, 삼계탕은 잔이 아니라 그릇으로 세요. 세 그릇, 맞죠?",
+                "pronunciation": "セ ジャニヨ ハハ サムゲタンウン ジャニ アニラ グルスロ セヨ セ グルッ マッチョ",
+                "japanese": "「3杯」ですか？ははは、参鶏湯は「杯」ではなく、「器」で数えるんですよ。3つですよね？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "세 잔이요",
+                    "vocab": "vocab_022",
+                    "noteJa": "세（3つの）＋잔（〜杯。飲み物）＋이요"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "삼계탕은",
+                    "vocab": "vocab_548",
+                    "noteJa": "삼계탕＋은"
+                  },
+                  {
+                    "text": "잔이 아니라",
+                    "vocab": "vocab_022",
+                    "noteJa": "잔＋이 아니라（〜ではなく）"
+                  },
+                  {
+                    "text": "그릇으로",
+                    "vocab": "vocab_558",
+                    "noteJa": "그릇＋으로（〜で）。［그르스로］"
+                  },
+                  {
+                    "text": "세요",
+                    "pronunciation": "セヨ",
+                    "japanese": "数えます",
+                    "noteJa": "세다（数える）＋어요"
+                  },
+                  {
+                    "text": "세 그릇",
+                    "vocab": "vocab_558",
+                    "noteJa": "세（3つの）＋그릇"
+                  },
+                  {
+                    "text": "맞죠",
+                    "vocab": "vocab_420",
+                    "noteJa": "맞다＋죠（〜でしょう）。［맏쪼］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "삼계탕 세 명 주세요.",
+            "pronunciation": "サムゲタン セ ミョン ジュセヨ",
+            "japanese": "（명 は人を数える言葉）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "restaurant_staff",
+                "korean": "세 명이요? 하하, 세 분이 드실 거죠? 삼계탕 세 그릇, 맞죠?",
+                "pronunciation": "セ ミョンイヨ ハハ セ ブニ ドゥシル ッコジョ サムゲタン セ グルッ マッチョ",
+                "japanese": "「3人」ですか？ははは、3名様で召し上がるんですよね？参鶏湯を3つ、ですよね？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "세 명이요",
+                    "vocab": "vocab_429",
+                    "noteJa": "세（3つの）＋명（〜人）＋이요"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "세 분이",
+                    "pronunciation": "セ ブニ",
+                    "japanese": "3名様が",
+                    "noteJa": "분（〜名様。명 のていねいな言い方）＋이"
+                  },
+                  {
+                    "text": "드실 거죠",
+                    "pronunciation": "トゥシル ッコジョ",
+                    "japanese": "召し上がるんですよね",
+                    "noteJa": "드시다（召し上がる）＋ㄹ 거죠（〜するんですよね。grammar_028）。［드실 꺼죠］"
+                  },
+                  {
+                    "text": "삼계탕",
+                    "vocab": "vocab_548"
+                  },
+                  {
+                    "text": "세 그릇",
+                    "vocab": "vocab_558",
+                    "noteJa": "세（3つの）＋그릇"
+                  },
+                  {
+                    "text": "맞죠",
+                    "vocab": "vocab_420",
+                    "noteJa": "맞다＋죠（〜でしょう）。［맏쪼］"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "参鶏湯を3つください",
+          "answers": [
+            "삼계탕 세 그릇 주세요.",
+            "삼계탕 세 그릇 부탁해요.",
+            "삼계탕 세 그릇이요.",
+            "삼계탕 세 그릇 주세요!",
+            "여기 삼계탕 세 그릇 주세요."
+          ]
+        }
+      },
+      {
+        "task": "「初めて食べるけど、何から食べますか」と聞こう",
+        "lines": [
+          {
+            "speaker": "restaurant_staff",
+            "korean": "여기 있어요. 뜨거운데 조심하세요!",
+            "pronunciation": "ヨギ イッソヨ ットゥゴウンデ ジョシマセヨ",
+            "japanese": "お待たせしました。熱いので、気をつけてくださいね！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "여기 있어요",
+                "vocab": "vocab_044",
+                "noteJa": "「ここにあります」。物を渡すときの言い方"
+              },
+              {
+                "text": "뜨거운데",
+                "vocab": "vocab_288",
+                "noteJa": "뜨겁다 の ㅂ が 우 に変わり、ㄴ데 が付いた形（〜ので。grammar_048）"
+              },
+              {
+                "text": "조심하세요",
+                "vocab": "vocab_442",
+                "noteJa": "조심하다＋세요（grammar_032）。［조시마세요］"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "처음 먹는데, 뭐부터 먹어요?",
+            "pronunciation": "チョウム モンヌンデ ムォブト モゴヨ",
+            "japanese": "初めて食べるけど、何から食べますか？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "restaurant_staff",
+                "korean": "먼저 국물을 드셔 보세요. 소금은 여기 있어요.",
+                "pronunciation": "モンジョ グンムルル ドゥショ ボセヨ ソグムン ヨギ イッソヨ",
+                "japanese": "まず、スープを飲んでみてください。塩は、ここにありますよ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "먼저",
+                    "vocab": "vocab_498"
+                  },
+                  {
+                    "text": "국물을",
+                    "vocab": "vocab_560",
+                    "noteJa": "국물＋을。［궁무를］"
+                  },
+                  {
+                    "text": "드셔 보세요",
+                    "pronunciation": "トゥショ ボセヨ",
+                    "japanese": "召し上がってみてください",
+                    "noteJa": "드시다（召し上がる）＋어 보세요（〜してみてください。grammar_022）"
+                  },
+                  {
+                    "text": "소금은",
+                    "vocab": "vocab_561",
+                    "noteJa": "소금＋은"
+                  },
+                  {
+                    "text": "여기",
+                    "vocab": "vocab_044"
+                  },
+                  {
+                    "text": "있어요",
+                    "vocab": "vocab_087"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "처음 먹은데, 뭐부터 먹어요?",
+            "pronunciation": "チョウム モグンデ ムォブト モゴヨ",
+            "japanese": "（動詞には 은데 ではなく 는데 を付ける）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "restaurant_staff",
+                "korean": "아, 처음 드시는 거예요? 먼저 국물을 드셔 보세요.",
+                "pronunciation": "ア チョウム ドゥシヌン ゴエヨ モンジョ グンムルル ドゥショ ボセヨ",
+                "japanese": "あ、初めて召し上がるんですか？まず、スープを飲んでみてください。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "아",
+                    "pronunciation": "ア",
+                    "japanese": "あ"
+                  },
+                  {
+                    "text": "처음",
+                    "vocab": "vocab_046"
+                  },
+                  {
+                    "text": "드시는 거예요",
+                    "pronunciation": "トゥシヌン ゴエヨ",
+                    "japanese": "召し上がるんですか",
+                    "noteJa": "드시다（召し上がる）＋는 거예요（〜するんですか）"
+                  },
+                  {
+                    "text": "먼저",
+                    "vocab": "vocab_498"
+                  },
+                  {
+                    "text": "국물을",
+                    "vocab": "vocab_560",
+                    "noteJa": "국물＋을。［궁무를］"
+                  },
+                  {
+                    "text": "드셔 보세요",
+                    "pronunciation": "トゥショ ボセヨ",
+                    "japanese": "召し上がってみてください",
+                    "noteJa": "드시다＋어 보세요（grammar_022）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "처음 먹었는데, 뭐부터 먹어요?",
+            "pronunciation": "チョウム モゴンヌンデ ムォブト モゴヨ",
+            "japanese": "（「初めて食べたけど」になり、これから食べる場面に合わない）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "restaurant_staff",
+                "korean": "네? 벌써 드셨어요? 하하, 지금 처음 드시는 거죠? 먼저 국물을 드셔 보세요.",
+                "pronunciation": "ネ ポルッソ ドゥショッソヨ ハハ チグム チョウム ドゥシヌン ゴジョ モンジョ グンムルル ドゥショ ボセヨ",
+                "japanese": "え？もう召し上がったんですか？ははは、今、初めて召し上がるんですよね？まず、スープを飲んでみてください。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "네",
+                    "vocab": "vocab_005",
+                    "noteJa": "ここでは「え？」と聞き返す言い方"
+                  },
+                  {
+                    "text": "벌써",
+                    "vocab": "vocab_468"
+                  },
+                  {
+                    "text": "드셨어요",
+                    "pronunciation": "トゥショッソヨ",
+                    "japanese": "召し上がりました",
+                    "noteJa": "드시다（召し上がる）の過去の形"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "지금",
+                    "vocab": "vocab_086"
+                  },
+                  {
+                    "text": "처음",
+                    "vocab": "vocab_046"
+                  },
+                  {
+                    "text": "드시는 거죠",
+                    "pronunciation": "トゥシヌン ゴジョ",
+                    "japanese": "召し上がるんですよね",
+                    "noteJa": "드시다＋는 거죠（〜するんですよね）"
+                  },
+                  {
+                    "text": "먼저",
+                    "vocab": "vocab_498"
+                  },
+                  {
+                    "text": "국물을",
+                    "vocab": "vocab_560",
+                    "noteJa": "국물＋을。［궁무를］"
+                  },
+                  {
+                    "text": "드셔 보세요",
+                    "pronunciation": "トゥショ ボセヨ",
+                    "japanese": "召し上がってみてください",
+                    "noteJa": "드시다＋어 보세요（grammar_022）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "初めて食べるけど、何から食べますか",
+          "answers": [
+            "처음 먹는데, 뭐부터 먹어요?",
+            "처음 먹는데 뭐부터 먹어요?",
+            "삼계탕은 처음 먹는데, 뭐부터 먹어요?",
+            "처음 먹는데, 뭐부터 먹으면 돼요?",
+            "저는 처음 먹는데, 뭐부터 먹어요?"
+          ]
+        }
+      },
+      {
+        "task": "「スープが本当においしいです！」と言おう",
+        "lines": [
+          {
+            "speaker": "restaurant_staff",
+            "korean": "어때요? 소금은 조금만 넣으세요.",
+            "pronunciation": "オッテヨ ソグムン ジョグムマン ノウセヨ",
+            "japanese": "どうですか？塩は、少しだけ入れてくださいね。",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "어때요",
+                "vocab": "vocab_204"
+              },
+              {
+                "text": "소금은",
+                "vocab": "vocab_561",
+                "noteJa": "소금＋은"
+              },
+              {
+                "text": "조금만",
+                "vocab": "vocab_180",
+                "noteJa": "조금＋만（〜だけ）"
+              },
+              {
+                "text": "넣으세요",
+                "pronunciation": "ノウセヨ",
+                "japanese": "入れてください",
+                "noteJa": "넣다（入れる）＋으세요（grammar_032）。ㅎ は読まない。［너으세요］"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "국물이 정말 맛있어요!",
+            "pronunciation": "クンムリ ジョンマル マシッソヨ",
+            "japanese": "スープが本当においしいです！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "restaurant_staff",
+                "korean": "감사합니다! 천천히 드세요.",
+                "pronunciation": "カムサハムニダ チョンチョニ ドゥセヨ",
+                "japanese": "ありがとうございます！ごゆっくりどうぞ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "감사합니다",
+                    "vocab": "vocab_002"
+                  },
+                  {
+                    "text": "천천히",
+                    "vocab": "vocab_219"
+                  },
+                  {
+                    "text": "드세요",
+                    "vocab": "vocab_233"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "소금이 정말 맛있어요!",
+            "pronunciation": "ソグミ ジョンマル マシッソヨ",
+            "japanese": "（「塩がおいしい」になる）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "restaurant_staff",
+                "korean": "소금이요? 하하, 국물이 정말 맛있죠? 천천히 드세요.",
+                "pronunciation": "ソグミヨ ハハ クンムリ ジョンマル マシッチョ チョンチョニ ドゥセヨ",
+                "japanese": "「塩」ですか？ははは、スープが本当においしいんですよね？ごゆっくりどうぞ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "소금이요",
+                    "vocab": "vocab_561",
+                    "noteJa": "소금＋이요。聞き返す言い方"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "국물이",
+                    "vocab": "vocab_560",
+                    "noteJa": "국물＋이。［궁무리］"
+                  },
+                  {
+                    "text": "정말",
+                    "vocab": "vocab_243"
+                  },
+                  {
+                    "text": "맛있죠",
+                    "vocab": "vocab_063",
+                    "noteJa": "맛있다＋죠（〜でしょう）。［마싣쪼］"
+                  },
+                  {
+                    "text": "천천히",
+                    "vocab": "vocab_219"
+                  },
+                  {
+                    "text": "드세요",
+                    "vocab": "vocab_233"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "국물이 정말 차가워요!",
+            "pronunciation": "クンムリ ジョンマル チャガウォヨ",
+            "japanese": "（「冷たいです」になる。参鶏湯は熱い）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "restaurant_staff",
+                "korean": "네? 차가워요? 하하, 아주 뜨거운데요? 조심하세요!",
+                "pronunciation": "ネ チャガウォヨ ハハ アジュ ットゥゴウンデヨ チョシマセヨ",
+                "japanese": "え？冷たいですか？ははは、とても熱いですよ？気をつけてくださいね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "네",
+                    "vocab": "vocab_005",
+                    "noteJa": "ここでは「え？」と聞き返す言い方"
+                  },
+                  {
+                    "text": "차가워요",
+                    "vocab": "vocab_287"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "아주",
+                    "pronunciation": "アジュ",
+                    "japanese": "とても"
+                  },
+                  {
+                    "text": "뜨거운데요",
+                    "vocab": "vocab_288",
+                    "noteJa": "뜨겁다 の ㅂ が 우 に変わり、ㄴ데요 が付いた形（grammar_048）。「熱いんですけど」"
+                  },
+                  {
+                    "text": "조심하세요",
+                    "vocab": "vocab_442",
+                    "noteJa": "조심하다＋세요。［조시마세요］"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "スープが本当においしいです！",
+          "answers": [
+            "국물이 정말 맛있어요!",
+            "국물이 정말 맛있어요.",
+            "국물이 진짜 맛있어요!",
+            "국물이 너무 맛있어요!",
+            "와, 국물이 정말 맛있어요!"
+          ]
+        }
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章（event_119。7月20日〔火〕、初伏の夕方、市場〔market〕の近くの参鶏湯の店。場面の背景 samgyetang_shop）。店の人（restaurant_staff。名札だけ）と会話。해요体。삼계탕 세 그릇 주세요（그릇 で数える。잔・명 との違い）→ 뜨거운데 조심하세요（-는데。形容詞の (으)ㄴ데〔ㅂ→운데〕。grammar_048）→ 처음 먹는데, 뭐부터 먹어요?（動詞の 는데。뭐＋부터〈〜から〉）→ 먼저 국물을 드셔 보세요（드시다＋어 보세요）→ 국물이 정말 맛있어요!。주문하시겠어요?・드셔 보세요・넣으세요 は注釈だけ／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "park_007",
+    "chapter": 24,
+    "location": "park",
+    "character": "trainee",
+    "turns": [
+      {
+        "task": "「ライブが本当にすてきでした」と言おう",
+        "lines": [
+          {
+            "speaker": "trainee",
+            "korean": "와 주셔서 감사합니다! 오늘 공연 어땠어요?",
+            "pronunciation": "ワ ジュショソ ガムサハムニダ オヌル ゴンヨン オッテッソヨ",
+            "japanese": "来てくださって、ありがとうございます！今日のライブ、どうでしたか？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "와 주셔서",
+                "pronunciation": "ワ ジュショソ",
+                "japanese": "来てくださって",
+                "noteJa": "오다（来る）＋아 주시다（〜してくださる）＋어서（〜して）"
+              },
+              {
+                "text": "감사합니다",
+                "vocab": "vocab_002"
+              },
+              {
+                "text": "오늘",
+                "vocab": "vocab_045"
+              },
+              {
+                "text": "공연",
+                "vocab": "vocab_565"
+              },
+              {
+                "text": "어땠어요",
+                "vocab": "vocab_204",
+                "noteJa": "어떻다 の過去の形。「どうでしたか」。［어때써요］"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "공연이 정말 멋있었어요!",
+            "pronunciation": "コンヨニ ジョンマル モシッソッソヨ",
+            "japanese": "ライブが本当にすてきでした！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "trainee",
+                "korean": "정말요? 감사합니다! 너무 기뻐요.",
+                "pronunciation": "チョンマルリョ カムサハムニダ ノム ギッポヨ",
+                "japanese": "本当ですか？ありがとうございます！すごくうれしいです。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "정말요",
+                    "vocab": "vocab_243",
+                    "noteJa": "정말＋요。「本当ですか」。［정말료］"
+                  },
+                  {
+                    "text": "감사합니다",
+                    "vocab": "vocab_002"
+                  },
+                  {
+                    "text": "너무",
+                    "pronunciation": "ノム",
+                    "japanese": "とても"
+                  },
+                  {
+                    "text": "기뻐요",
+                    "vocab": "vocab_545"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "공연이 정말 맛있었어요!",
+            "pronunciation": "コンヨニ ジョンマル マシッソッソヨ",
+            "japanese": "（맛있다 は「おいしい」。ライブには 멋있다）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "trainee",
+                "korean": "하하, 맛있었어요? 공연은 먹는 게 아니에요! 그래도 감사합니다!",
+                "pronunciation": "ハハ マシッソッソヨ コンヨヌン モンヌン ゲ アニエヨ クレド ガムサハムニダ",
+                "japanese": "ははは、「おいしかった」ですか？ライブは食べるものじゃないですよ！でも、ありがとうございます！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "맛있었어요",
+                    "vocab": "vocab_063",
+                    "noteJa": "맛있다 の過去の形"
+                  },
+                  {
+                    "text": "공연은",
+                    "vocab": "vocab_565",
+                    "noteJa": "공연＋은"
+                  },
+                  {
+                    "text": "먹는 게",
+                    "vocab": "vocab_165",
+                    "noteJa": "먹다＋는（〜する）＋게（것이 の話し言葉）。［멍는 게］"
+                  },
+                  {
+                    "text": "아니에요",
+                    "pronunciation": "アニエヨ",
+                    "japanese": "〜ではありません"
+                  },
+                  {
+                    "text": "그래도",
+                    "pronunciation": "クレド",
+                    "japanese": "でも・それでも"
+                  },
+                  {
+                    "text": "감사합니다",
+                    "vocab": "vocab_002"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "공연이 정말 멋있을 거예요!",
+            "pronunciation": "コンヨニ ジョンマル モシッスル ッコエヨ",
+            "japanese": "（「すてきでしょう」になる。ライブはもう終わった）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "trainee",
+                "korean": "네? 공연은 벌써 끝났어요. 하하, 어땠어요?",
+                "pronunciation": "ネ コンヨヌン ボルッソ ックンナッソヨ ハハ オッテッソヨ",
+                "japanese": "え？ライブはもう終わりましたよ。ははは、どうでしたか？",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "네",
+                    "vocab": "vocab_005",
+                    "noteJa": "ここでは「え？」と聞き返す言い方"
+                  },
+                  {
+                    "text": "공연은",
+                    "vocab": "vocab_565",
+                    "noteJa": "공연＋은"
+                  },
+                  {
+                    "text": "벌써",
+                    "vocab": "vocab_468"
+                  },
+                  {
+                    "text": "끝났어요",
+                    "vocab": "vocab_411",
+                    "noteJa": "끝나다 の過去の形。［끈나써요］"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "어땠어요",
+                    "vocab": "vocab_204",
+                    "noteJa": "어떻다 の過去の形"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "ライブが本当にすてきでした！",
+          "answers": [
+            "공연이 정말 멋있었어요!",
+            "공연이 정말 멋있었어요.",
+            "공연이 진짜 멋있었어요!",
+            "공연 정말 멋있었어요!",
+            "오늘 공연 정말 멋있었어요!"
+          ]
+        }
+      },
+      {
+        "task": "「私の友達です。ハンビョルさんのファンです」と言おう",
+        "lines": [
+          {
+            "speaker": "trainee",
+            "korean": "그런데 옆에 계신 분은… 괜찮으세요?",
+            "pronunciation": "クロンデ ヨペ ゲシン ブヌン ケンチャヌセヨ",
+            "japanese": "ところで、隣の方は……大丈夫ですか？",
+            "expression": "troubled",
+            "glosses": [
+              {
+                "text": "그런데",
+                "pronunciation": "クロンデ",
+                "japanese": "ところで"
+              },
+              {
+                "text": "옆에",
+                "vocab": "vocab_141",
+                "noteJa": "옆（となり）＋에。［여페］"
+              },
+              {
+                "text": "계신",
+                "pronunciation": "ケシン",
+                "japanese": "いらっしゃる",
+                "noteJa": "계시다（いらっしゃる）＋ㄴ（〜する）"
+              },
+              {
+                "text": "분은",
+                "pronunciation": "プヌン",
+                "japanese": "方は",
+                "noteJa": "분（方。사람 のていねいな言い方）＋은"
+              },
+              {
+                "text": "괜찮으세요",
+                "vocab": "vocab_026",
+                "noteJa": "괜찮다＋으세요（ていねいに聞く言い方。grammar_032）。［괜차느세요］"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "제 친구예요. 한별 씨 팬이에요.",
+            "pronunciation": "チェ チングエヨ ハンビョル ッシ ペニエヨ",
+            "japanese": "私の友達です。ハンビョルさんのファンです。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "trainee",
+                "korean": "와, 정말요? 고마워요!",
+                "pronunciation": "ワ チョンマルリョ コマウォヨ",
+                "japanese": "わあ、本当ですか？ありがとうございます！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "와",
+                    "pronunciation": "ワ",
+                    "japanese": "わあ"
+                  },
+                  {
+                    "text": "정말요",
+                    "vocab": "vocab_243",
+                    "noteJa": "정말＋요。［정말료］"
+                  },
+                  {
+                    "text": "고마워요",
+                    "vocab": "vocab_335"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "제 친구예요. 한별 씨 가수예요.",
+            "pronunciation": "チェ チングエヨ ハンビョル ッシ ガスエヨ",
+            "japanese": "（「ハンビョルさんは歌手です」という意味になる）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "trainee",
+                "korean": "가수요? 하하, 저는 아직 연습생이에요. 친구분은 제 팬이에요?",
+                "pronunciation": "カスヨ ハハ チョヌン アジク ヨンスプセンイエヨ チングブヌン ジェ ペニエヨ",
+                "japanese": "「歌手」ですか？ははは、私はまだ練習生ですよ。お友達は、私のファンですか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "가수요",
+                    "vocab": "vocab_564",
+                    "noteJa": "가수＋요。聞き返す言い方"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "저는",
+                    "vocab": "vocab_031",
+                    "noteJa": "저＋는"
+                  },
+                  {
+                    "text": "아직",
+                    "vocab": "vocab_325"
+                  },
+                  {
+                    "text": "연습생이에요",
+                    "vocab": "vocab_537",
+                    "noteJa": "연습생＋이에요"
+                  },
+                  {
+                    "text": "친구분은",
+                    "vocab": "vocab_049",
+                    "noteJa": "친구＋분（方）＋은。「お友達は」"
+                  },
+                  {
+                    "text": "제",
+                    "vocab": "vocab_031",
+                    "noteJa": "저（私）＋의 は 제 になる"
+                  },
+                  {
+                    "text": "팬이에요",
+                    "vocab": "vocab_566",
+                    "noteJa": "팬＋이에요。［패니에요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "제 가족이에요. 한별 씨 팬이에요.",
+            "pronunciation": "チェ ガジョギエヨ ハンビョル ッシ ペニエヨ",
+            "japanese": "（「私の家族です」になる。ハナは友達）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "trainee",
+                "korean": "가족이요? 하하, 친구죠? 아무튼 고마워요!",
+                "pronunciation": "カジョギヨ ハハ チングジョ アムトゥン ゴマウォヨ",
+                "japanese": "「家族」ですか？ははは、お友達ですよね？とにかく、ありがとうございます！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "가족이요",
+                    "vocab": "vocab_126",
+                    "noteJa": "가족＋이요。聞き返す言い方"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "친구죠",
+                    "vocab": "vocab_049",
+                    "noteJa": "친구＋죠（〜でしょう）"
+                  },
+                  {
+                    "text": "아무튼",
+                    "pronunciation": "アムトゥン",
+                    "japanese": "とにかく"
+                  },
+                  {
+                    "text": "고마워요",
+                    "vocab": "vocab_335"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "私の友達です。ハンビョルさんのファンです",
+          "answers": [
+            "제 친구예요. 한별 씨 팬이에요.",
+            "제 친구예요. 한별 씨 팬이에요!",
+            "친구예요. 한별 씨 팬이에요.",
+            "제 친구예요, 한별 씨 팬이에요.",
+            "제 친구인데 한별 씨 팬이에요."
+          ]
+        }
+      },
+      {
+        "task": "「暑いので、冷たいもの飲みませんか」と、飲み物をわたそう",
+        "lines": [
+          {
+            "speaker": "trainee",
+            "korean": "오늘 정말 더웠어요. 계속 노래하고 춤췄어요.",
+            "pronunciation": "オヌル ジョンマル ドウォッソヨ ケソク ノレハゴ チュムチュォッソヨ",
+            "japanese": "今日は、本当に暑かったです。ずっと歌って、踊っていました。",
+            "expression": "normal",
+            "glosses": [
+              {
+                "text": "오늘",
+                "vocab": "vocab_045"
+              },
+              {
+                "text": "정말",
+                "vocab": "vocab_243"
+              },
+              {
+                "text": "더웠어요",
+                "vocab": "vocab_482",
+                "noteJa": "덥다 の過去の形"
+              },
+              {
+                "text": "계속",
+                "vocab": "vocab_546"
+              },
+              {
+                "text": "노래하고",
+                "vocab": "vocab_539",
+                "noteJa": "노래하다（歌う）＋고（〜して）"
+              },
+              {
+                "text": "춤췄어요",
+                "vocab": "vocab_540",
+                "noteJa": "춤추다（踊る。춤＋추다）の過去の形"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "더운데 시원한 거 마실래요?",
+            "pronunciation": "トウンデ シウォナン ゴ マシルレヨ",
+            "japanese": "暑いので、冷たいもの飲みませんか？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "trainee",
+                "korean": "우와, 감사합니다! 정말 시원해요.",
+                "pronunciation": "ウワ カムサハムニダ チョンマル シウォネヨ",
+                "japanese": "わあ、ありがとうございます！本当に冷たいです。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "우와",
+                    "pronunciation": "ウワ",
+                    "japanese": "わあ"
+                  },
+                  {
+                    "text": "감사합니다",
+                    "vocab": "vocab_002"
+                  },
+                  {
+                    "text": "정말",
+                    "vocab": "vocab_243"
+                  },
+                  {
+                    "text": "시원해요",
+                    "vocab": "vocab_496",
+                    "noteJa": "ここでは「冷たくて気持ちいい」"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "더운데 뜨거운 거 마실래요?",
+            "pronunciation": "トウンデ ットゥゴウン ゴ マシルレヨ",
+            "japanese": "（「熱いもの」になる。暑い夜に合わない）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "trainee",
+                "korean": "뜨거운 거요? 하하, 지금은 시원한 게 좋아요!",
+                "pronunciation": "ットゥゴウン ゴヨ ハハ チグムン シウォナン ゲ ジョアヨ",
+                "japanese": "「熱いもの」ですか？ははは、今は冷たいものがいいです！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "뜨거운 거요",
+                    "vocab": "vocab_288",
+                    "noteJa": "뜨겁다＋운（〜な）＋거＋요"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "지금은",
+                    "vocab": "vocab_086",
+                    "noteJa": "지금＋은"
+                  },
+                  {
+                    "text": "시원한 게",
+                    "vocab": "vocab_496",
+                    "noteJa": "시원하다＋ㄴ＋게（것이 の話し言葉）"
+                  },
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "더운데 시원한 거 마셨어요?",
+            "pronunciation": "トウンデ シウォナン ゴ マショッソヨ",
+            "japanese": "（「飲みましたか」になる。今、わたす）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "trainee",
+                "korean": "아직 안 마셨어요. 어? 이거 저한테 주는 거예요?",
+                "pronunciation": "アジク アン マショッソヨ オ イゴ ジョハンテ ジュヌン ゴエヨ",
+                "japanese": "まだ飲んでいません。あれ？これ、私にくれるんですか？",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "아직",
+                    "vocab": "vocab_325"
+                  },
+                  {
+                    "text": "안",
+                    "vocab": "vocab_158"
+                  },
+                  {
+                    "text": "마셨어요",
+                    "vocab": "vocab_166",
+                    "noteJa": "마시다 の過去の形"
+                  },
+                  {
+                    "text": "어",
+                    "pronunciation": "オ",
+                    "japanese": "あれ？"
+                  },
+                  {
+                    "text": "이거",
+                    "vocab": "vocab_019"
+                  },
+                  {
+                    "text": "저한테",
+                    "vocab": "vocab_031",
+                    "noteJa": "저（私）＋한테（〜に）"
+                  },
+                  {
+                    "text": "주는 거예요",
+                    "vocab": "vocab_354",
+                    "noteJa": "주다＋는 거예요（〜するんですか）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "暑いので、冷たいもの飲みませんか",
+          "answers": [
+            "더운데 시원한 거 마실래요?",
+            "더운데 시원한 거 드실래요?",
+            "날씨가 더운데 시원한 거 마실래요?",
+            "오늘 더운데 시원한 거 마실래요?",
+            "더운데 이거 마실래요?"
+          ]
+        }
+      },
+      {
+        "task": "「はい！サインもしてください」と言おう",
+        "lines": [
+          {
+            "speaker": "trainee",
+            "korean": "그럼 우리 같이 사진 찍을래요?",
+            "pronunciation": "クロム ウリ ガチ サジン ッチグルレヨ",
+            "japanese": "じゃあ、みんなで一緒に写真を撮りませんか？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "그럼",
+                "vocab": "vocab_197"
+              },
+              {
+                "text": "우리",
+                "vocab": "vocab_125",
+                "noteJa": "ここでは「私たち・みんなで」"
+              },
+              {
+                "text": "같이",
+                "vocab": "vocab_112"
+              },
+              {
+                "text": "사진",
+                "vocab": "vocab_120"
+              },
+              {
+                "text": "찍을래요",
+                "vocab": "vocab_402",
+                "noteJa": "찍다＋을래요（grammar_047）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "네! 사인도 해 주세요.",
+            "pronunciation": "ネ サインド ヘ ジュセヨ",
+            "japanese": "はい！サインもしてください。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "trainee",
+                "korean": "물론이죠! 어디에 사인해 드릴까요?",
+                "pronunciation": "ムルロニジョ オディエ サイネ ドゥリルッカヨ",
+                "japanese": "もちろんです！どこにサインしましょうか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "물론이죠",
+                    "pronunciation": "ムルロニジョ",
+                    "japanese": "もちろんです",
+                    "noteJa": "물론（もちろん）＋이죠"
+                  },
+                  {
+                    "text": "어디에",
+                    "vocab": "vocab_123",
+                    "noteJa": "어디＋에"
+                  },
+                  {
+                    "text": "사인해 드릴까요",
+                    "vocab": "vocab_567",
+                    "noteJa": "사인하다＋아/어 드리다（〜してさしあげる。하다 は 해 になる）＋ㄹ까요（grammar_017）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네! 사인도 해 드릴게요.",
+            "pronunciation": "ネ サインド ヘ ドゥリルッケヨ",
+            "japanese": "（「サインしてあげます」になる。サインするのはハンビョル）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "trainee",
+                "korean": "하하, 제가 해 드릴게요! 어디에 할까요?",
+                "pronunciation": "ハハ チェガ ヘ ドゥリルッケヨ オディエ ハルッカヨ",
+                "japanese": "ははは、私がしてあげますね！どこにしましょうか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "제가",
+                    "vocab": "vocab_031",
+                    "noteJa": "저（私）＋가 は 제가 になる"
+                  },
+                  {
+                    "text": "해 드릴게요",
+                    "pronunciation": "ヘ ドゥリルッケヨ",
+                    "japanese": "してさしあげますね",
+                    "noteJa": "하다＋아/어 드리다（해 드리다）＋ㄹ게요（grammar_025）"
+                  },
+                  {
+                    "text": "어디에",
+                    "vocab": "vocab_123",
+                    "noteJa": "어디＋에"
+                  },
+                  {
+                    "text": "할까요",
+                    "pronunciation": "ハルッカヨ",
+                    "japanese": "しましょうか",
+                    "noteJa": "하다＋ㄹ까요（grammar_017）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "아니요! 사인도 해 주세요.",
+            "pronunciation": "アニヨ サインド ヘ ジュセヨ",
+            "japanese": "（「いいえ」になる。写真は撮りたい）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "trainee",
+                "korean": "아니요? 사진은 싫어요? 하하, 농담이죠?",
+                "pronunciation": "アニヨ サジヌン シロヨ ハハ ノンダミジョ",
+                "japanese": "「いいえ」？写真はいやですか？ははは、冗談ですよね？",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "아니요",
+                    "vocab": "vocab_006"
+                  },
+                  {
+                    "text": "사진은",
+                    "vocab": "vocab_120",
+                    "noteJa": "사진＋은"
+                  },
+                  {
+                    "text": "싫어요",
+                    "vocab": "vocab_182",
+                    "noteJa": "싫다（いやだ）。［시러요］"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "농담이죠",
+                    "pronunciation": "ノンダミジョ",
+                    "japanese": "冗談ですよね",
+                    "noteJa": "농담（冗談）＋이죠"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "はい！サインもしてください",
+          "answers": [
+            "네! 사인도 해 주세요.",
+            "네. 사인도 해 주세요.",
+            "좋아요! 사인도 해 주세요.",
+            "네! 그리고 사인도 해 주세요.",
+            "네! 그리고 사인해 주세요."
+          ]
+        }
+      },
+      {
+        "task": "「必ず見ます。応援します！」と言おう",
+        "lines": [
+          {
+            "speaker": "trainee",
+            "korean": "9월에 결승 무대가 있는데, 꼭 봐 주세요!",
+            "pronunciation": "クウォレ ギョルッスン ムデガ インヌンデ ッコク プァ ジュセヨ",
+            "japanese": "9月に決勝のステージがあるので、ぜひ見てくださいね！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "9월에",
+                "pronunciation": "クウォレ",
+                "japanese": "9月に",
+                "noteJa": "구월（9月）＋에"
+              },
+              {
+                "text": "결승",
+                "pronunciation": "キョルッスン",
+                "japanese": "決勝",
+                "noteJa": "漢字語「決勝」。［결씅］"
+              },
+              {
+                "text": "무대가",
+                "pronunciation": "ムデガ",
+                "japanese": "ステージが",
+                "noteJa": "무대（舞台・ステージ）＋가。番組の名前の 꿈의 무대 の 무대"
+              },
+              {
+                "text": "있는데",
+                "vocab": "vocab_087",
+                "noteJa": "있다＋는데（〜ので。grammar_048）。［인는데］"
+              },
+              {
+                "text": "꼭",
+                "pronunciation": "ッコク",
+                "japanese": "ぜひ・必ず"
+              },
+              {
+                "text": "봐 주세요",
+                "vocab": "vocab_196",
+                "noteJa": "보다＋아 주세요（grammar_020）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "꼭 볼게요. 응원할게요!",
+            "pronunciation": "ッコク ポルッケヨ ウンウォナルッケヨ",
+            "japanese": "必ず見ます。応援します！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "trainee",
+                "korean": "고마워요! 힘이 나요. 오늘 정말 즐거웠어요!",
+                "pronunciation": "コマウォヨ ヒミ ナヨ オヌル ジョンマル ジュルゴウォッソヨ",
+                "japanese": "ありがとうございます！元気が出ます。今日は、本当に楽しかったです！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "고마워요",
+                    "vocab": "vocab_335"
+                  },
+                  {
+                    "text": "힘이 나요",
+                    "pronunciation": "ヒミ ナヨ",
+                    "japanese": "元気が出ます",
+                    "noteJa": "힘（力）＋이＋나다（出る）"
+                  },
+                  {
+                    "text": "오늘",
+                    "vocab": "vocab_045"
+                  },
+                  {
+                    "text": "정말",
+                    "vocab": "vocab_243"
+                  },
+                  {
+                    "text": "즐거웠어요",
+                    "pronunciation": "チュルゴウォッソヨ",
+                    "japanese": "楽しかったです",
+                    "noteJa": "즐겁다（楽しい）の過去の形。ㅂ が 우 に変わる"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "꼭 봤어요. 응원했어요!",
+            "pronunciation": "ッコク ポァッソヨ ウンウォネッソヨ",
+            "japanese": "（「見ました・応援しました」になる。決勝は9月）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "trainee",
+                "korean": "네? 결승은 9월이에요. 하하, 볼게요, 맞죠?",
+                "pronunciation": "ネ キョルッスンウン グウォリエヨ ハハ ポルッケヨ マッチョ",
+                "japanese": "え？決勝は9月ですよ。ははは、「見ます」ですよね？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "네",
+                    "vocab": "vocab_005",
+                    "noteJa": "ここでは「え？」と聞き返す言い方"
+                  },
+                  {
+                    "text": "결승은",
+                    "pronunciation": "キョルッスンウン",
+                    "japanese": "決勝は",
+                    "noteJa": "결승＋은"
+                  },
+                  {
+                    "text": "9월이에요",
+                    "pronunciation": "クウォリエヨ",
+                    "japanese": "9月です",
+                    "noteJa": "구월＋이에요"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "볼게요",
+                    "vocab": "vocab_196",
+                    "noteJa": "보다＋ㄹ게요（grammar_025）。［볼께요］"
+                  },
+                  {
+                    "text": "맞죠",
+                    "vocab": "vocab_420",
+                    "noteJa": "맞다＋죠（〜でしょう）。［맏쪼］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "꼭 볼래요? 응원할래요?",
+            "pronunciation": "ッコク ポルレヨ ウンウォナルレヨ",
+            "japanese": "（「見ますか？」と聞き返す形になる）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "trainee",
+                "korean": "하하, 저한테 물어보시는 거예요? 저는 무대에서 노래할게요!",
+                "pronunciation": "ハハ チョハンテ ムロボシヌン ゴエヨ チョヌン ムデエソ ノレハルッケヨ",
+                "japanese": "ははは、私に聞いているんですか？私は、ステージで歌いますよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "저한테",
+                    "vocab": "vocab_031",
+                    "noteJa": "저（私）＋한테（〜に）"
+                  },
+                  {
+                    "text": "물어보시는 거예요",
+                    "pronunciation": "ムロボシヌン ゴエヨ",
+                    "japanese": "お聞きになっているんですか",
+                    "noteJa": "물어보다（たずねる）＋시（尊敬）＋는 거예요（〜するんですか）"
+                  },
+                  {
+                    "text": "저는",
+                    "vocab": "vocab_031",
+                    "noteJa": "저＋는"
+                  },
+                  {
+                    "text": "무대에서",
+                    "pronunciation": "ムデエソ",
+                    "japanese": "ステージで",
+                    "noteJa": "무대（舞台・ステージ）＋에서"
+                  },
+                  {
+                    "text": "노래할게요",
+                    "vocab": "vocab_539",
+                    "noteJa": "노래하다（歌う）＋ㄹ게요（grammar_025）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "必ず見ます。応援します！",
+          "answers": [
+            "꼭 볼게요. 응원할게요!",
+            "꼭 볼게요. 응원할게요.",
+            "꼭 볼게요! 응원할게요!",
+            "꼭 볼게요. 열심히 응원할게요!",
+            "네, 꼭 볼게요. 응원할게요!"
+          ]
+        }
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章（event_120。7月20日〔火〕の夜9時ごろ、公園〔park〕→ 夜の漢江の公園〔場面の背景 hangang_night。第20章の cherry_park と同じ形〕）。練習生 한별（trainee）と会話。ライブのあと。해요体。공연 어땠어요? → 노래가 정말 멋있었어요（멋있다 と 맛있다）→ 제 친구예요. 한별 씨 팬이에요（ハナは緊張して話せない）→ 더운데 시원한 거 마실래요?（-는데＋-(으)ㄹ래요。コンビニで買っておいた飲み物をわたす）→ 같이 사진 찍을래요?（ハンビョルから）→ 사인해 주세요 → 9월에 결승 무대가 있는데, 꼭 봐 주세요!（第25章の決勝につながる）→ 꼭 볼게요. 응원할게요!。결승・무대・와 주셔서・물론이죠 は注釈だけ。実在のアイドル・曲の名前は使わない／確認：ChatGPT（2027-01-01）"
+  }
+]

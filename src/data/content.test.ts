@@ -10,6 +10,7 @@ import { grammarBubbleIssues } from './grammarLimits'
 import { chapterTestKeys, chapterTurnIds, testSettings } from '../game/tests/chapterTest'
 import { formKeysOf } from '../learning/forms/forms'
 import { allDoneText } from '../game/events/objective'
+import { advanceStory, chooseInStory, currentShown, startStory } from '../game/story/storyRunner'
 import { settleGrowth } from '../game/progression/growth'
 import { createNewSave } from '../storage/saveData'
 import { textChunks } from '../learning/gloss/chunks'
@@ -121,8 +122,8 @@ describe('data/ の実データ', () => {
   })
 })
 
-describe('教材の件数（第23章まで）', () => {
-  it('単語546・文法46・会話87・イベント115・おはなし85・読み物21・リスニング102・コラム23・ドリル26・章末テスト23・家具65', () => {
+describe('教材の件数（第24章まで）', () => {
+  it('単語570・文法48・会話90・イベント120・おはなし90・読み物22・リスニング107・コラム24・ドリル27・章末テスト24・家具67', () => {
     expect({
       vocabulary: content.vocabulary.length,
       grammar: content.grammar.length,
@@ -135,7 +136,7 @@ describe('教材の件数（第23章まで）', () => {
       drills: content.drills.length,
       chapterTests: content.chapterTests.length,
       furniture: content.furniture.length,
-    }).toEqual({ vocabulary: 546, grammar: 46, conversations: 87, events: 115, stories: 85, readings: 21, listening: 102, columns: 23, drills: 26, chapterTests: 23, furniture: 65 })
+    }).toEqual({ vocabulary: 570, grammar: 48, conversations: 90, events: 120, stories: 90, readings: 22, listening: 107, columns: 24, drills: 27, chapterTests: 24, furniture: 67 })
   })
 
   it('第11章で足したもの（Phase 8 区切り1）：服屋の店員 백준영（立ち絵）、場面の背景 clothes_shop、服屋の品物の絵、色と服・位置の図の絵', () => {
@@ -327,9 +328,9 @@ describe('教材の件数（第23章まで）', () => {
 })
 
 describe('家具と部屋（Phase 4 区切り3）', () => {
-  it('家具は65点（カタログ44点・節目専用4点・物語でもらう17点。第4章でお菓子のかご furniture_022、第5章でギター furniture_023・写真の額 furniture_024、第6章で勉強机 furniture_025・地球儀 furniture_026、第7章で灯ろう furniture_027・つぼ furniture_028、第8章でカレンダー furniture_029・ござ furniture_030、第9章でクマのぬいぐるみ furniture_031・薬箱 furniture_032、第10章で花びん furniture_033・コートハンガー furniture_034、第11章でスノードーム furniture_035・電気ストーブ furniture_036、第12章でコーヒーミル furniture_037・黒板 furniture_038、第13章でゆず茶 furniture_039・温水マット furniture_040、第14章で雪だるま furniture_041・ガーランド furniture_042・ツリー furniture_043、第15章で列車の模型 furniture_044・スーツケース furniture_045、第16章で座布団 furniture_046・波の絵の額 furniture_047、第17章で映画のポスター furniture_048・ポップコーンの機械 furniture_049、第18章でトイレットペーパーの包み furniture_050・花柄のラグ furniture_051、第19章で絵本と本のかご furniture_052・韓国の地図 furniture_053、第20章で桜色の手編みの敷物 furniture_054・桜の枝を挿した大きなつぼ furniture_055、第21章で布団3つ furniture_056〜058・カーテン3つ furniture_059〜061〔キルトと水色のカーテンはもらう〕、第22章でヨッの缶 furniture_062〔もらう〕・TOPIK の問題集の山 furniture_063、第23章で除湿機 furniture_064・額に入れた成績表 furniture_065〔もらう〕を足した）。どの場所にも、カタログで買える家具がある', () => {
-    expect(content.furniture).toHaveLength(65)
-    expect(content.furniture.filter((f) => f.milestone === null && f.giftEvent === undefined)).toHaveLength(44)
+  it('家具は67点（カタログ46点・節目専用4点・物語でもらう17点。第4章でお菓子のかご furniture_022、第5章でギター furniture_023・写真の額 furniture_024、第6章で勉強机 furniture_025・地球儀 furniture_026、第7章で灯ろう furniture_027・つぼ furniture_028、第8章でカレンダー furniture_029・ござ furniture_030、第9章でクマのぬいぐるみ furniture_031・薬箱 furniture_032、第10章で花びん furniture_033・コートハンガー furniture_034、第11章でスノードーム furniture_035・電気ストーブ furniture_036、第12章でコーヒーミル furniture_037・黒板 furniture_038、第13章でゆず茶 furniture_039・温水マット furniture_040、第14章で雪だるま furniture_041・ガーランド furniture_042・ツリー furniture_043、第15章で列車の模型 furniture_044・スーツケース furniture_045、第16章で座布団 furniture_046・波の絵の額 furniture_047、第17章で映画のポスター furniture_048・ポップコーンの機械 furniture_049、第18章でトイレットペーパーの包み furniture_050・花柄のラグ furniture_051、第19章で絵本と本のかご furniture_052・韓国の地図 furniture_053、第20章で桜色の手編みの敷物 furniture_054・桜の枝を挿した大きなつぼ furniture_055、第21章で布団3つ furniture_056〜058・カーテン3つ furniture_059〜061〔キルトと水色のカーテンはもらう〕、第22章でヨッの缶 furniture_062〔もらう〕・TOPIK の問題集の山 furniture_063、第23章で除湿機 furniture_064・額に入れた成績表 furniture_065〔もらう〕、第24章で扇風機 furniture_066・竹夫人 furniture_067 を足した）。どの場所にも、カタログで買える家具がある', () => {
+    expect(content.furniture).toHaveLength(67)
+    expect(content.furniture.filter((f) => f.milestone === null && f.giftEvent === undefined)).toHaveLength(46)
     expect(content.furniture.filter((f) => f.giftEvent !== undefined).map((f) => f.id)).toEqual(['furniture_024', 'furniture_031', 'furniture_033', 'furniture_035', 'furniture_037', 'furniture_039', 'furniture_042', 'furniture_045', 'furniture_046', 'furniture_050', 'furniture_051', 'furniture_052', 'furniture_054', 'furniture_056', 'furniture_059', 'furniture_062', 'furniture_065'])
     // 布団・カーテンの場所（kind が cover。Phase 10）は、第21章のあとに並ぶので除く
     for (const slot of content.balance.room.slots.filter((s) => s.kind !== 'cover')) {
@@ -456,7 +457,7 @@ describe('家具と部屋（Phase 4 区切り3）', () => {
     expect(shared('vocab_077')).toEqual(['furniture_016', 'furniture_017', 'furniture_020'])
     expect(shared('vocab_065')).toEqual(['furniture_002', 'furniture_048'])
     expect(shared('vocab_189')).toEqual(['furniture_028', 'furniture_055'])
-    expect(new Set(content.furniture.map((f) => f.vocab)).size).toBe(59)
+    expect(new Set(content.furniture.map((f) => f.vocab)).size).toBe(61)
   })
 
   it('節目専用の家具は 7・30・50・100 日（docs/PHASE4_HOME_PLAN.md）', () => {
@@ -700,6 +701,10 @@ describe('施設の画面に立つ人（区切り4 のあとの直し）', () =>
       // event_114 は背景を玄関に切り替えてからハナと話すので部屋に立たない。event_111・116 は会話がない
       event_113: 'store_clerk',
       event_115: 'cafe_staff',
+      // 第24章：event_118 はカフェのジフン。event_119 は最初に背景を参鶏湯の店に切り替えてから店の人（名札だけ）と話すので、市場の画面には働いているおかみが立つ（第21章の event_102 と同じ）。
+      // event_120 は背景を夜の漢江に切り替えてからハンビョルと話すので、公園の画面には立たない（公園には働いている人がいない）。event_117・121 は会話がない
+      event_118: 'cafe_staff',
+      event_119: 'market_vendor',
     }
     for (const e of content.events) expect(at(e.location, e.id), e.id).toBe(expected[e.id] ?? null)
   })
@@ -720,14 +725,16 @@ describe('施設の画面に立つ人（区切り4 のあとの直し）', () =>
       ['fish_vendor', 'silhouette'],
       ['bedding_vendor', 'silhouette'],
       ['exam_staff', 'silhouette'],
+      ['restaurant_staff', 'silhouette'],
     ])
     expect(content.characters.find((c) => c.id === 'announcement')?.roleJa).toBe('放送')
   })
 })
 
 describe('第2部（Phase 8）の準備', () => {
-  it('すべてのイベントを終えたときの言葉は、ゲームに入っているいちばん後ろの章の allDoneJa（Q5。第23章まで入った今は第23章の言葉。第10〜22章の言葉は残す）', () => {
-    expect(allDoneText(content.chapters, content.events)).toBe('TOPIK 2級に合格しました！続きの章は準備中です。好きな場所で遊び直せます')
+  it('すべてのイベントを終えたときの言葉は、ゲームに入っているいちばん後ろの章の allDoneJa（Q5。第24章まで入った今は第24章の言葉。第10〜23章の言葉は残す）', () => {
+    expect(allDoneText(content.chapters, content.events)).toBe('ハンビョルのライブを見に行きました！続きの章は準備中です。好きな場所で遊び直せます')
+    expect(content.chapters.find((c) => c.chapter === 23)?.allDoneJa).toBe('TOPIK 2級に合格しました！続きの章は準備中です。好きな場所で遊び直せます')
     expect(content.chapters.find((c) => c.chapter === 22)?.allDoneJa).toBe('初めての TOPIK を受けました！続きの章は準備中です。好きな場所で遊び直せます')
     expect(content.chapters.find((c) => c.chapter === 21)?.allDoneJa).toBe('布団とカーテンを替えて、部屋が新しくなりました！続きの章は準備中です。好きな場所で遊び直せます')
     expect(content.chapters.find((c) => c.chapter === 20)?.allDoneJa).toBe('韓国に来て半年。桜の下で、みんなとこれまでをふり返りました！好きな場所で、いつでも遊び直せます')
@@ -1015,10 +1022,10 @@ describe('第18章（Phase 9 区切り3）', () => {
     for (const id of ['grammar_036', 'grammar_037']) expect(content.grammar.find((g) => g.id === id)?.answerNoteJa, id).toBeTruthy()
   })
 
-  it('案内の読み物 reading_016 は、主人公が送ったメッセージ（sent。区切り3 の Q3 の A）。ほかのメッセージの読み物は、受け取ったメッセージのまま（第20章のハナのメッセージ reading_018・第21章のハナの返事 reading_019 も受け取ったもの）', () => {
+  it('案内の読み物 reading_016 は、主人公が送ったメッセージ（sent。区切り3 の Q3 の A）。ほかのメッセージの読み物は、受け取ったメッセージのまま（第20章のハナのメッセージ reading_018・第21章のハナの返事 reading_019・第24章のハナのメッセージ reading_022 も受け取ったもの）', () => {
     expect(content.readings.find((r) => r.id === 'reading_016')).toMatchObject({ style: 'message', sent: true })
     expect(content.readings.filter((r) => r.sent === true).map((r) => r.id)).toEqual(['reading_016'])
-    expect(content.readings.filter((r) => r.style === 'message' && r.sent !== true).map((r) => r.id)).toEqual(['reading_006', 'reading_008', 'reading_009', 'reading_010', 'reading_018', 'reading_019'])
+    expect(content.readings.filter((r) => r.style === 'message' && r.sent !== true).map((r) => r.id)).toEqual(['reading_006', 'reading_008', 'reading_009', 'reading_010', 'reading_018', 'reading_019', 'reading_022'])
   })
 
   it('基本ドリル drill_020「〜たら」がある（図なし）', () => {
@@ -1509,7 +1516,7 @@ describe('第23章（Phase 10 区切り3）', () => {
     expect(talks).toEqual({ convenience_store_007: ['convenience_store', 'store_clerk'], home_022: ['home', 'friend'], cafe_024: ['cafe', 'cafe_staff'] })
   })
 
-  it('練習生は story_083 のテレビの画面の中だけ（call: trainee・screen: tv → call: null）。司会の声は放送（announcement）。先生の通話（story_081・085）は screen を書かない', () => {
+  it('第23章の練習生は story_083 のテレビの画面の中だけ（call: trainee・screen: tv → call: null。第24章では本人として story_089 に出る）。司会の声は放送（announcement）。先生の通話（story_081・085）は screen を書かない', () => {
     const b = beats('story_083')
     const open = b.findIndex((x) => x.type === 'scene' && x.call === 'trainee')
     const close = b.findIndex((x) => x.type === 'scene' && x.call === null)
@@ -1521,7 +1528,7 @@ describe('第23章（Phase 10 区切り3）', () => {
     expect(b.some((x) => x.type === 'line' && x.speaker === 'announcement')).toBe(true)
     const tvScenes = content.stories.flatMap((st) => st.beats.filter((x) => x.type === 'scene' && x.screen !== undefined).map(() => st.id))
     expect(tvScenes).toEqual(['story_083'])
-    const speakersElsewhere = content.stories.filter((st) => st.id !== 'story_083').some((st) => st.beats.some((x) => (x.type === 'line' && x.speaker === 'trainee') || (x.type === 'scene' && (x.character === 'trainee' || x.call === 'trainee'))))
+    const speakersElsewhere = content.stories.filter((st) => st.chapter === 23 && st.id !== 'story_083').some((st) => st.beats.some((x) => (x.type === 'line' && x.speaker === 'trainee') || (x.type === 'scene' && (x.character === 'trainee' || x.call === 'trainee'))))
     expect(speakersElsewhere).toBe(false)
     for (const id of ['story_081', 'story_085']) {
       expect(beats(id).some((x) => x.type === 'scene' && x.call === 'teacher' && x.screen === undefined), id).toBe(true)
@@ -1564,5 +1571,129 @@ describe('第23章（Phase 10 区切り3）', () => {
     expect(pair('pair_027')).toEqual(['vocab_542', 'vocab_543'])
     expect(pair('pair_028')).toEqual(['vocab_339', 'vocab_532'])
     expect(pair('pair_029')).toEqual(['vocab_113', 'vocab_545'])
+  })
+})
+
+describe('第24章（Phase 10 区切り4）', () => {
+  const event = (id: string) => content.events.find((e) => e.id === id)
+  const story = (id: string) => content.stories.find((st) => st.id === id)
+  const beats = (id: string) => story(id)?.beats ?? []
+  const find = (id: string) => content.furniture.find((f) => f.id === id)
+  const bgSteps = (id: string) => (event(id)?.steps ?? []).flatMap((s) => (s.type === 'background' ? [s.id] : []))
+  const order = (id: string) => (event(id)?.steps ?? []).flatMap((s) => (s.type === 'background' ? [`bg:${s.id}`] : s.type === 'conversation' ? [`conv:${s.id}`] : s.type === 'story' ? [`story:${s.id}`] : []))
+
+  it('第24章は自宅・カフェ・市場・公園だけ（新しい施設はない）。event_117 は第23章の最後のイベントのあと。章の言葉', () => {
+    expect([...new Set(content.events.filter((e) => e.chapter === 24).map((e) => e.location))]).toEqual(['home', 'cafe', 'market', 'park'])
+    expect(event('event_117')?.requires).toEqual(['event_116'])
+    expect(content.chapters.find((c) => c.chapter === 24)).toMatchObject({
+      titleJa: '夏の暑さと参鶏湯',
+      goalJa: '「〜する？」と「〜けど・〜ので」の言い方を使って、誘ったり、理由を先に言ったりできる。',
+      allDoneJa: 'ハンビョルのライブを見に行きました！続きの章は準備中です。好きな場所で遊び直せます',
+    })
+    const end = event('event_121')?.steps.at(-1)
+    expect(end?.type).toBe('chapterEnd')
+    expect(end?.type === 'chapterEnd' ? end.textJa : '').toContain('カタログに、扇風機と竹夫人が並びました。')
+  })
+
+  it('場面の背景 samgyetang_shop（参鶏湯の店）は event_119 の中だけ（店 → 市場に戻す）。おはなし story_087 も samgyetang_shop。市場のふだんの背景は market のまま', () => {
+    expect(content.events.filter((e) => e.steps.some((s) => s.type === 'background' && s.id === 'samgyetang_shop')).map((e) => e.id)).toEqual(['event_119'])
+    expect(order('event_119')).toEqual(['bg:samgyetang_shop', 'story:story_087', 'conv:market_010', 'story:story_088', 'bg:market'])
+    expect(event('event_119')?.location).toBe('market')
+    expect(beats('story_087')[0]).toEqual({ type: 'scene', background: 'samgyetang_shop' })
+    expect(assets.backgrounds['samgyetang_shop']).toBeDefined()
+    expect(backgroundImage('market')).not.toBe(backgroundImage('samgyetang_shop'))
+  })
+
+  it('場面の背景 hangang_night（夜の漢江）は event_120 の中だけ（漢江 → 公園に戻す。第20章の cherry_park と同じ形）。おはなし story_089 も hangang_night', () => {
+    expect(content.events.filter((e) => e.steps.some((s) => s.type === 'background' && s.id === 'hangang_night')).map((e) => e.id)).toEqual(['event_120'])
+    expect(order('event_120')).toEqual(['bg:hangang_night', 'story:story_089', 'conv:park_007', 'bg:park'])
+    expect(bgSteps('event_120').at(-1)).toBe('park')
+    expect(event('event_120')?.location).toBe('park')
+    expect(beats('story_089')[0]).toEqual({ type: 'scene', background: 'hangang_night' })
+    expect(assets.backgrounds['hangang_night']).toBeDefined()
+    expect(backgroundImage('park')).not.toBe(backgroundImage('hangang_night'))
+  })
+
+  it('新しい人物は参鶏湯の店の人（restaurant_staff。名札だけ）。会話は cafe_025（ジフン）・market_010（店の人）・park_007（ハンビョル）', () => {
+    const staff = findCharacter('restaurant_staff')
+    expect(staff?.roleJa).toBe('参鶏湯の店の人')
+    expect(figureOf(staff)).toBe('silhouette')
+    const talks = Object.fromEntries(['cafe_025', 'market_010', 'park_007'].map((id) => [id, [findConversation(id)?.location, findConversation(id)?.character]]))
+    expect(talks).toEqual({ cafe_025: ['cafe', 'cafe_staff'], market_010: ['market', 'restaurant_staff'], park_007: ['park', 'trainee'] })
+  })
+
+  it('ハンビョルは story_089 で本人として出る（テレビの枠なし・立ち絵あり。第23章のテレビの間だけ立ち絵を隠す動きは出ない）', () => {
+    const st = story('story_089')
+    if (st === undefined) throw new Error('story_089 がない')
+    expect(st.beats.some((x) => x.type === 'scene' && x.character === 'trainee')).toBe(true)
+    expect(st.beats.some((x) => x.type === 'scene' && (x.call !== undefined || x.screen !== undefined))).toBe(false)
+    let s = startStory(st, 'park')
+    let traineeLines = 0
+    for (let i = 0; i < 100 && !s.done; i++) {
+      const shown = currentShown(st, s)
+      if (shown?.kind === 'line' && shown.line.speaker === 'trainee') {
+        traineeLines++
+        // 立ち絵が出る条件（StoryStep）：場面の人物に立ち絵があり、テレビの枠を出していない
+        expect(s.stage).toMatchObject({ background: 'hangang_night', character: 'trainee', call: null, callScreen: null, image: null })
+        expect(assets.characters[s.stage.character ?? '']).toBeDefined()
+      }
+      s = shown?.kind === 'choice' ? chooseInStory(st, s, 0) : advanceStory(st, s)
+    }
+    expect(s.done).toBe(true)
+    expect(traineeLines).toBe(2)
+    // テレビの枠は、今も story_083 だけ
+    expect(content.stories.flatMap((x) => x.beats.filter((b) => b.type === 'scene' && b.screen !== undefined).map(() => x.id))).toEqual(['story_083'])
+    const talk = findConversation('park_007')
+    const exprs = new Set(talk?.turns.flatMap((t) => t.lines.filter((l) => l.speaker === 'trainee').map((l) => l.expression)))
+    for (const e of ['normal', 'smile', 'troubled'] as const) {
+      expect(exprs.has(e), e).toBe(true)
+      expect(assets.characters['trainee']?.[e], e).toBeDefined()
+    }
+  })
+
+  it('一枚絵 samgyetang_table は story_088（参鶏湯の店）で出して、消す。効果音は call（story_086・090）・phone_message（story_088・090）', () => {
+    const b = beats('story_088')
+    const shown = b.findIndex((x) => x.type === 'scene' && x.image === 'samgyetang_table')
+    expect(shown).toBeGreaterThanOrEqual(0)
+    expect(shown).toBeLessThan(b.findIndex((x) => x.type === 'scene' && x.image === null))
+    expect(assets.cg['samgyetang_table']).toBeDefined()
+    const sfx = (id: string) => beats(id).flatMap((x) => (x.type === 'sfx' ? [x.id] : []))
+    expect({ s086: sfx('story_086'), s087: sfx('story_087'), s088: sfx('story_088'), s089: sfx('story_089'), s090: sfx('story_090') }).toEqual({ s086: ['call'], s087: [], s088: ['phone_message'], s089: [], s090: ['call', 'phone_message'] })
+    for (const id of ['story_086', 'story_090']) expect(beats(id).some((x) => x.type === 'scene' && x.call === 'teacher' && x.screen === undefined), id).toBe(true)
+  })
+
+  it('家具：扇風機（furniture_066）は窓のそば・竹夫人（furniture_067）は床の左手前。どちらも event_121 のあとカタログで買える（扇風機 380・竹夫人 300・Lv.14。区切り4 の Q1 の A）。絵がある', () => {
+    expect(find('furniture_066')).toMatchObject({ slot: 'window', afterEvent: 'event_121', image: 'fan', vocab: 'vocab_569', price: 380, level: 14, milestone: null })
+    expect(find('furniture_067')).toMatchObject({ slot: 'floor_left', afterEvent: 'event_121', image: 'jukbuin', vocab: 'vocab_570', price: 300, level: 14, milestone: null })
+    for (const key of ['fan', 'jukbuin']) {
+      expect(assets.furniture[key], key).toBeDefined()
+      expect(assets.roomFurniture[key], key).toBeDefined()
+    }
+  })
+
+  it('文法カード grammar_047（〜(으)ㄹ래요）はパッチムの分かれ道と比べる図、grammar_048（〜는데）は言葉の種類の分かれ道（どちらも吹き出しの形）', () => {
+    const figs = (id: string) => content.grammar.find((x) => x.id === id)?.bubbles?.flatMap((b) => b.figures ?? [])
+    expect(figs('grammar_047')?.map((f) => f.type)).toEqual(['branch', 'compare'])
+    expect(figs('grammar_048')?.map((f) => f.type)).toEqual(['branch'])
+    const branch47 = figs('grammar_047')?.[0]
+    const branch48 = figs('grammar_048')?.[0]
+    expect(branch47?.type === 'branch' ? [branch47.kind, branch47.routes.length] : null).toEqual(['batchim', 3])
+    expect(branch48?.type === 'branch' ? [branch48.kind, branch48.routes.length] : null).toEqual([undefined, 3])
+  })
+
+  it('読み物 reading_022 はハナからのメッセージ（受け取ったもの）。「먹을래」を本文から探す。基本ドリル「誘う言い方」（drill_027。15問・図なし）。選択肢にしない組 pair_030〜033', () => {
+    const reading = content.readings.find((r) => r.id === 'reading_022')
+    expect(reading).toMatchObject({ chapter: 24, style: 'message' })
+    expect(reading?.sent).toBeUndefined()
+    expect(reading?.questions.some((q) => q.type === 'find' && q.answer === '먹을래')).toBe(true)
+    const drill = content.drills.find((d) => d.id === 'drill_027')
+    expect(drill).toMatchObject({ titleJa: '誘う言い方' })
+    expect(drill?.items).toHaveLength(15)
+    expect(drill?.figures).toBeUndefined()
+    const pair = (id: string) => [...(content.confusables.find((p) => p.id === id)?.words ?? [])].sort()
+    expect(pair('pair_030')).toEqual(['vocab_538', 'vocab_564'])
+    expect(pair('pair_031')).toEqual(['vocab_332', 'vocab_551'])
+    expect(pair('pair_032')).toEqual(['vocab_267', 'vocab_556'])
+    expect(pair('pair_033')).toEqual(['vocab_287', 'vocab_496'])
   })
 })

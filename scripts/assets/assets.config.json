@@ -266,6 +266,8 @@
     { "id": "bedding_shop", "file": "bg_bedding_shop" },
     { "id": "exam_room", "file": "bg_exam_room" },
     { "id": "downtown_rain", "file": "bg_downtown_rain" },
+    { "id": "samgyetang_shop", "file": "bg_samgyetang_shop" },
+    { "id": "hangang_night", "file": "bg_hangang_night" },
     { "id": "seoul_station", "file": "bg_seoul_station" },
     { "id": "ktx", "file": "bg_ktx" },
     { "id": "grandma_house", "file": "bg_grandma_house" },
@@ -285,7 +287,8 @@
     { "id": "housewarming_table", "file": "cg_housewarming_table" },
     { "id": "cafe_topik", "file": "cg_cafe_topik" },
     { "id": "cherry_picnic", "file": "cg_cherry_picnic" },
-    { "id": "pass_toast", "file": "cg_pass_toast" }
+    { "id": "pass_toast", "file": "cg_pass_toast" },
+    { "id": "samgyetang_table", "file": "cg_samgyetang_table" }
   ],
   "bookWidth": 1200,
   "books": [

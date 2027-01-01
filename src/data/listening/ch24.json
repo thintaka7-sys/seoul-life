@@ -1,0 +1,107 @@
+[
+  {
+    "id": "listen_103",
+    "afterEvent": "event_117",
+    "korean": "밤에도 더워요.",
+    "pronunciation": "パメド ドウォヨ",
+    "japanese": "夜も暑いです。",
+    "distractors": [
+      {
+        "korean": "밤에도 추워요.",
+        "pronunciation": "パメド チュウォヨ",
+        "japanese": "夜も寒いです。"
+      },
+      {
+        "korean": "아침에도 더워요.",
+        "pronunciation": "アチメド ドウォヨ",
+        "japanese": "朝も暑いです。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章。밤（夜）と 아침（朝）、더워요（暑いです）と 추워요（寒いです）の聞き分け／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "listen_104",
+    "afterEvent": "event_118",
+    "korean": "사람이 많은데 예약할까요?",
+    "pronunciation": "サラミ マヌンデ イェヤカルッカヨ",
+    "japanese": "人が多いので、予約しましょうか？",
+    "distractors": [
+      {
+        "korean": "사람이 많은데 예약했어요.",
+        "pronunciation": "サラミ マヌンデ イェヤケッソヨ",
+        "japanese": "人が多いので、予約しました。"
+      },
+      {
+        "korean": "사람이 없는데 예약할까요?",
+        "pronunciation": "サラミ オムヌンデ イェヤカルッカヨ",
+        "japanese": "人がいないので、予約しましょうか？"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章。많은데（多いので）と 없는데（いないので）、예약할까요（予約しましょうか）と 예약했어요（予約しました）の聞き分け／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "listen_105",
+    "afterEvent": "event_119",
+    "korean": "삼계탕 세 그릇 주세요.",
+    "pronunciation": "サムゲタン セ グルッ チュセヨ",
+    "japanese": "参鶏湯を3つください。",
+    "distractors": [
+      {
+        "korean": "삼계탕 두 그릇 주세요.",
+        "pronunciation": "サムゲタン ドゥ グルッ チュセヨ",
+        "japanese": "参鶏湯を2つください。"
+      },
+      {
+        "korean": "떡국 세 그릇 주세요.",
+        "pronunciation": "ットックク セ グルッ チュセヨ",
+        "japanese": "トックク（お雑煮）を3つください。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章。세（3つの）と 두（2つの）、삼계탕 と 떡국（第16章）の聞き分け／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "listen_106",
+    "afterEvent": "event_120",
+    "korean": "같이 사진 찍을래요?",
+    "pronunciation": "カチ サジン ッチグルレヨ",
+    "japanese": "一緒に写真を撮りませんか？",
+    "distractors": [
+      {
+        "korean": "같이 사진 찍었어요?",
+        "pronunciation": "カチ サジン ッチゴッソヨ",
+        "japanese": "一緒に写真を撮りましたか？"
+      },
+      {
+        "korean": "같이 노래 들을래요?",
+        "pronunciation": "カチ ノレ ドゥルルレヨ",
+        "japanese": "一緒に歌を聞きませんか？"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章。찍을래요（撮りませんか）と 찍었어요（撮りましたか）、사진（写真）と 노래（歌）の聞き分け。들을래요 は 듣다（聞く）の形／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "listen_107",
+    "afterEvent": "event_121",
+    "korean": "선풍기를 켜요.",
+    "pronunciation": "ソンプンギルル キョヨ",
+    "japanese": "扇風機をつけます。",
+    "distractors": [
+      {
+        "korean": "선풍기를 꺼요.",
+        "pronunciation": "ソンプンギルル ッコヨ",
+        "japanese": "扇風機を消します。"
+      },
+      {
+        "korean": "에어컨을 켜요.",
+        "pronunciation": "エオコヌル キョヨ",
+        "japanese": "エアコンをつけます。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章。켜요（つけます）と 꺼요（消します。第22章）、선풍기（扇風機）と 에어컨（エアコン）の聞き分け／確認：ChatGPT（2027-01-01）"
+  }
+]

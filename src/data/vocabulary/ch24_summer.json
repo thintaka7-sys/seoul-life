@@ -1,0 +1,504 @@
+[
+  {
+    "id": "vocab_547",
+    "korean": "복날",
+    "pronunciation": "ポンナル",
+    "japanese": "伏日（夏のいちばん暑いころの日）",
+    "partOfSpeech": "noun",
+    "genre": "time",
+    "level": 1,
+    "example": "오늘은 복날이에요.",
+    "examplePronunciation": "オヌルン ボンナリエヨ",
+    "exampleJapanese": "今日は、伏日です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章。夏のいちばん暑いころの3つの日（초복・중복・말복。あわせて 삼복）。暦で決まり、年ごとに日が変わる（2027年は 7月20日・30日・8月9日）。読みは［봉날］（ㄱ が ㄴ の前で ㅇ の音）／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_548",
+    "korean": "삼계탕",
+    "pronunciation": "サムゲタン",
+    "japanese": "参鶏湯（サムゲタン）",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "복날에는 삼계탕을 먹어요.",
+    "examplePronunciation": "ポンナレヌン サムゲタンウル モゴヨ",
+    "exampleJapanese": "伏日には、参鶏湯を食べます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章。漢字語で「参鶏湯」。若い鶏に、もち米・高麗人参（인삼）・なつめ・にんにくを入れて煮たスープ（コラム）。読みは［삼게탕］／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_549",
+    "korean": "닭",
+    "pronunciation": "タク",
+    "japanese": "鶏・鶏肉",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "닭이 정말 맛있어요.",
+    "examplePronunciation": "タルギ ジョンマル マシッソヨ",
+    "exampleJapanese": "鶏肉が、本当においしいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章。鳥の「にわとり」と、その肉（鶏肉）。닭 だけのときの読みは［닥］、닭이 は［달기］（ㄺ の ㄹ と ㄱ の両方が聞こえる）。鶏肉は 닭고기 とも言う／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_550",
+    "korean": "땀",
+    "pronunciation": "ッタム",
+    "japanese": "汗",
+    "partOfSpeech": "noun",
+    "genre": "body_health",
+    "level": 1,
+    "example": "땀이 많이 나요.",
+    "examplePronunciation": "ッタミ マニ ナヨ",
+    "exampleJapanese": "汗がたくさん出ます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章。「汗が出る」は 땀이 나요（열이 나요〈熱が出る〉と同じ 나다）／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_551",
+    "korean": "밤",
+    "pronunciation": "パム",
+    "japanese": "夜",
+    "partOfSpeech": "noun",
+    "genre": "time",
+    "level": 1,
+    "example": "밤에도 더워요.",
+    "examplePronunciation": "パメド ドウォヨ",
+    "exampleJapanese": "夜も暑いです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章。저녁（夕方・夕食。vocab_332）より遅い時間。아침・점심・저녁・밤 で一日の時間がそろう／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_552",
+    "korean": "자요",
+    "pronunciation": "チャヨ",
+    "japanese": "寝ます・眠ります",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "오늘은 일찍 자요.",
+    "examplePronunciation": "オヌルン イルッチク チャヨ",
+    "exampleJapanese": "今日は、早く寝ます。",
+    "base": {
+      "korean": "자다",
+      "pronunciation": "チャダ",
+      "japanese": "寝る・眠る"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "자요",
+        "pronunciation": "チャヨ",
+        "parts": [
+          "자",
+          "아요"
+        ],
+        "wrong": [
+          "자아요"
+        ],
+        "noteJa": "語幹が 아 で終わるので、아요 の 아 が重なって 자요"
+      },
+      {
+        "kind": "past",
+        "korean": "잤어요",
+        "pronunciation": "チャッソヨ",
+        "parts": [
+          "자",
+          "았어요"
+        ],
+        "wrong": [
+          "자았어요"
+        ],
+        "noteJa": "過去の形も 아 が重なって 잤어요"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章。「寝る・眠る」。目上の人には 주무세요（vocab_386。第16章）を使う。잘 자요（よく眠ります・おやすみ〈友だちに〉）／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_553",
+    "korean": "켜요",
+    "pronunciation": "キョヨ",
+    "japanese": "（電気・エアコンなどを）つけます",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "에어컨을 켜요.",
+    "examplePronunciation": "エオコヌル キョヨ",
+    "exampleJapanese": "エアコンをつけます。",
+    "base": {
+      "korean": "켜다",
+      "pronunciation": "キョダ",
+      "japanese": "（電気などを）つける"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "켜요",
+        "pronunciation": "キョヨ",
+        "parts": [
+          "켜",
+          "어요"
+        ],
+        "wrong": [
+          "켜어요"
+        ],
+        "noteJa": "語幹が ㅕ で終わるので、어요 の 어 が重なって 켜요 になる"
+      },
+      {
+        "kind": "past",
+        "korean": "켰어요",
+        "pronunciation": "キョッソヨ",
+        "parts": [
+          "켜",
+          "었어요"
+        ],
+        "wrong": [
+          "켜었어요"
+        ],
+        "noteJa": "過去の形も 켰어요"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章。電気・エアコン・テレビなどを「つける」。反対は 꺼요（消します。vocab_509。第22章）／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_554",
+    "korean": "에어컨",
+    "pronunciation": "エオコン",
+    "japanese": "エアコン",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "에어컨이 시원해요.",
+    "examplePronunciation": "エオコニ シウォネヨ",
+    "exampleJapanese": "エアコンが涼しいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章。英語の air conditioner を短くした言葉。에어컨을 켜요（エアコンをつけます）／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_555",
+    "korean": "근처",
+    "pronunciation": "クンチョ",
+    "japanese": "近く・近所",
+    "partOfSpeech": "noun",
+    "genre": "place",
+    "level": 1,
+    "example": "집 근처에 공원이 있어요.",
+    "examplePronunciation": "チプ クンチョエ ゴンウォニ イッソヨ",
+    "exampleJapanese": "家の近くに、公園があります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章。漢字語で「近処」。〈場所〉 근처에（〜の近くに）。옆（となり。vocab_141）より広く、そのあたり／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_556",
+    "korean": "식당",
+    "pronunciation": "シクタン",
+    "japanese": "食堂・レストラン",
+    "partOfSpeech": "noun",
+    "genre": "place",
+    "level": 1,
+    "example": "이 식당은 유명해요.",
+    "examplePronunciation": "イ シクタンウン ユミョンヘヨ",
+    "exampleJapanese": "この食堂は、有名です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章。漢字語で「食堂」。ご飯を食べる店。読みは［식땅］。가게（店。vocab_267）の一つ／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_557",
+    "korean": "예약해요",
+    "pronunciation": "イェヤケヨ",
+    "japanese": "予約します",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "식당을 예약했어요.",
+    "examplePronunciation": "シクタンウル イェヤケッソヨ",
+    "exampleJapanese": "食堂を予約しました。",
+    "base": {
+      "korean": "예약하다",
+      "pronunciation": "イェヤカダ",
+      "japanese": "予約する"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "예약해요",
+        "pronunciation": "イェヤケヨ",
+        "parts": [
+          "예약하",
+          "여요"
+        ],
+        "wrong": [
+          "예약하요"
+        ],
+        "noteJa": "하다 で終わる言葉は 해요（하＋여 が 해 に縮む）。読みは［예야캐요］"
+      },
+      {
+        "kind": "past",
+        "korean": "예약했어요",
+        "pronunciation": "イェヤケッソヨ",
+        "parts": [
+          "예약하",
+          "였어요"
+        ],
+        "wrong": [
+          "예약하았어요"
+        ],
+        "noteJa": "過去の形は 했어요。読みは［예야캐써요］"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章。漢字語で「予約」＋하다。読みは［예야캐요］（ㄱ と ㅎ がいっしょになって ㅋ の音）／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_558",
+    "korean": "그릇",
+    "pronunciation": "クルッ",
+    "japanese": "器・〜杯（器に入った料理を数える）",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "삼계탕 두 그릇 주세요.",
+    "examplePronunciation": "サムゲタン ドゥ グルッ チュセヨ",
+    "exampleJapanese": "参鶏湯を2つください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章。ご飯やスープを入れる「器」。器に入った料理を数えるときも使う（한 그릇・두 그릇・세 그릇）。飲み物は 잔（vocab_022）。読みは［그륻］／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_559",
+    "korean": "인삼",
+    "pronunciation": "インサム",
+    "japanese": "高麗人参",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "이게 인삼이에요.",
+    "examplePronunciation": "イゲ インサミエヨ",
+    "exampleJapanese": "これが、高麗人参です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章。漢字語で「人参」。韓国で 인삼 は高麗人参のこと（野菜のにんじんは 당근）。삼계탕 の 삼 も、인삼 の 삼／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_560",
+    "korean": "국물",
+    "pronunciation": "クンムル",
+    "japanese": "スープ・汁",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "국물이 정말 맛있어요.",
+    "examplePronunciation": "クンムリ ジョンマル マシッソヨ",
+    "exampleJapanese": "スープが、本当においしいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章。국（スープ）＋물（水）。料理の汁の部分。読みは［궁물］（ㄱ が ㅁ の前で ㅇ の音）／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_561",
+    "korean": "소금",
+    "pronunciation": "ソグム",
+    "japanese": "塩",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "소금 주세요.",
+    "examplePronunciation": "ソグム ジュセヨ",
+    "exampleJapanese": "塩をください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章。삼계탕 は、食べる人が自分で塩を入れて、味を決めることが多い／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_562",
+    "korean": "배불러요",
+    "pronunciation": "ペブルロヨ",
+    "japanese": "おなかがいっぱいです",
+    "partOfSpeech": "adjective",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "아, 배불러요!",
+    "examplePronunciation": "ア ペブルロヨ",
+    "exampleJapanese": "ああ、おなかがいっぱいです！",
+    "base": {
+      "korean": "배부르다",
+      "pronunciation": "ペブルダ",
+      "japanese": "おなかがいっぱいだ"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "배불러요",
+        "pronunciation": "ペブルロヨ",
+        "parts": [
+          "배부르",
+          "어요"
+        ],
+        "wrong": [
+          "배부러요",
+          "배부르어요"
+        ],
+        "noteJa": "르 で終わる言葉は、르 の前に ㄹ が付き、르 が 러 に変わる（第23章の 말라요 と同じ仲間）"
+      },
+      {
+        "kind": "past",
+        "korean": "배불렀어요",
+        "pronunciation": "ペブルロッソヨ",
+        "parts": [
+          "배부르",
+          "었어요"
+        ],
+        "wrong": [
+          "배부렀어요"
+        ],
+        "noteJa": "過去の形も同じで、부르 が 불렀 になる"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章。배（おなか。vocab_225）＋부르다（満ちる）。反対は 배고파요（おなかがすきました。vocab_164）／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_563",
+    "korean": "한강",
+    "pronunciation": "ハンガン",
+    "japanese": "漢江（ハンガン）",
+    "partOfSpeech": "noun",
+    "genre": "place",
+    "level": 1,
+    "example": "밤에 한강에 가요.",
+    "examplePronunciation": "パメ ハンガンエ ガヨ",
+    "exampleJapanese": "夜、漢江に行きます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章。漢字語で「漢江」。ソウルのまん中を流れる大きな川。川ぞいに公園が多い（한강공원）／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_564",
+    "korean": "가수",
+    "pronunciation": "カス",
+    "japanese": "歌手",
+    "partOfSpeech": "noun",
+    "genre": "people",
+    "level": 1,
+    "example": "제 꿈은 가수예요.",
+    "examplePronunciation": "チェ ックムン ガスエヨ",
+    "exampleJapanese": "私の夢は、歌手です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章。漢字語で「歌手」。아이돌（アイドル。vocab_538）も、歌手の一つ／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_565",
+    "korean": "공연",
+    "pronunciation": "コンヨン",
+    "japanese": "公演・ライブ",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "공연이 정말 좋았어요.",
+    "examplePronunciation": "コンヨニ ジョンマル ジョアッソヨ",
+    "exampleJapanese": "ライブが、本当によかったです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章。漢字語で「公演」。コンサート・劇・路上ライブなど。路上ライブは 버스킹 とも言う／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_566",
+    "korean": "팬",
+    "pronunciation": "ペン",
+    "japanese": "ファン",
+    "partOfSpeech": "noun",
+    "genre": "people",
+    "level": 1,
+    "example": "저는 그 가수 팬이에요.",
+    "examplePronunciation": "チョヌン グ ガス ペニエヨ",
+    "exampleJapanese": "私は、その歌手のファンです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章。英語の fan から。〈人〉 팬이에요（〜のファンです）／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_567",
+    "korean": "사인",
+    "pronunciation": "サイン",
+    "japanese": "サイン",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "사인해 주세요.",
+    "examplePronunciation": "サイネ ジュセヨ",
+    "exampleJapanese": "サインしてください。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章。英語の sign から。有名な人に書いてもらうサイン。사인해요（サインします）・사인해 주세요（サインしてください）／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_568",
+    "korean": "멋있어요",
+    "pronunciation": "モシッソヨ",
+    "japanese": "かっこいいです・すてきです",
+    "partOfSpeech": "adjective",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "노래가 정말 멋있어요.",
+    "examplePronunciation": "ノレガ ジョンマル モシッソヨ",
+    "exampleJapanese": "歌が、本当にすてきです。",
+    "base": {
+      "korean": "멋있다",
+      "pronunciation": "モシッタ",
+      "japanese": "かっこいい・すてきだ"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "멋있어요",
+        "pronunciation": "モシッソヨ",
+        "parts": [
+          "멋있",
+          "어요"
+        ],
+        "wrong": [
+          "멋있아요"
+        ],
+        "noteJa": "있다 で終わる言葉は 어요。読みは［머시써요］"
+      },
+      {
+        "kind": "past",
+        "korean": "멋있었어요",
+        "pronunciation": "モシッソッソヨ",
+        "parts": [
+          "멋있",
+          "었어요"
+        ],
+        "wrong": [
+          "멋있았어요"
+        ],
+        "noteJa": "過去の形。読みは［머시써써요］"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章。멋（かっこよさ）＋있다。人・歌・服・景色などに使う。맛있어요（おいしい。vocab_063）と形が似ているので注意／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_569",
+    "korean": "선풍기",
+    "pronunciation": "ソンプンギ",
+    "japanese": "扇風機",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "선풍기를 켜요.",
+    "examplePronunciation": "ソンプンギルル キョヨ",
+    "exampleJapanese": "扇風機をつけます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章。漢字語で「扇風機」。カタログで買える家具（furniture_066）の名前／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "vocab_570",
+    "korean": "죽부인",
+    "pronunciation": "チュクプイン",
+    "japanese": "竹夫人（竹で編んだ抱き枕）",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "죽부인은 시원해요.",
+    "examplePronunciation": "チュクプイヌン シウォネヨ",
+    "exampleJapanese": "竹夫人は、涼しいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章。漢字語で「竹夫人」。細く割った竹で編んだ、筒の形の抱き枕。夏の夜に抱いて寝ると、風が通って涼しい。読みは［죽뿌인］。カタログで買える家具（furniture_067）の名前／確認：ChatGPT（2027-01-01）"
+  }
+]

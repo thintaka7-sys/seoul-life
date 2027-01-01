@@ -382,6 +382,16 @@
       "width": 1080,
       "height": 1935
     },
+    "samgyetang_shop": {
+      "src": "assets/bg/samgyetang_shop.webp?v=7a6e74998a",
+      "width": 1080,
+      "height": 1920
+    },
+    "hangang_night": {
+      "src": "assets/bg/hangang_night.webp?v=c6c129a3d8",
+      "width": 1080,
+      "height": 1920
+    },
     "seoul_station": {
       "src": "assets/bg/seoul_station.webp?v=a118fefab6",
       "width": 1080,
@@ -503,6 +513,11 @@
     },
     "pass_toast": {
       "src": "assets/cg/pass_toast.webp?v=e1c1a8b54f",
+      "width": 1080,
+      "height": 1920
+    },
+    "samgyetang_table": {
+      "src": "assets/cg/samgyetang_table.webp?v=59583046cf",
       "width": 1080,
       "height": 1920
     }
@@ -1178,6 +1193,16 @@
       "src": "assets/fur/score_frame.webp?v=13dec0c3c5",
       "width": 151,
       "height": 256
+    },
+    "fan": {
+      "src": "assets/fur/fan.webp?v=3a4de5f3fb",
+      "width": 90,
+      "height": 256
+    },
+    "jukbuin": {
+      "src": "assets/fur/jukbuin.webp?v=363c735214",
+      "width": 256,
+      "height": 175
     },
     "bedding_quilt": {
       "src": "assets/fur/bedding_quilt.webp?v=09bd3ce1c8",
@@ -2929,6 +2954,56 @@
         "src": "assets/room/score_frame_shadow.webp?v=96b7442676",
         "width": 180,
         "height": 225
+      },
+      "glow": null
+    },
+    "fan": {
+      "box": {
+        "x": 70.8333,
+        "y": 39.5349,
+        "w": 16.6667,
+        "h": 23.2558
+      },
+      "itemBox": {
+        "x": 73.763,
+        "y": 41.5334,
+        "w": 11.0026,
+        "h": 19.6221
+      },
+      "item": {
+        "src": "assets/room/fan.webp?v=88838b6c79",
+        "width": 180,
+        "height": 450
+      },
+      "shadow": {
+        "src": "assets/room/fan_shadow.webp?v=2d098cb904",
+        "width": 180,
+        "height": 450
+      },
+      "glow": null
+    },
+    "jukbuin": {
+      "box": {
+        "x": 4.1667,
+        "y": 76.7442,
+        "w": 41.6667,
+        "h": 18.6047
+      },
+      "itemBox": {
+        "x": 6.3802,
+        "y": 76.9259,
+        "w": 38.4115,
+        "h": 14.7892
+      },
+      "item": {
+        "src": "assets/room/jukbuin.webp?v=feef782df0",
+        "width": 450,
+        "height": 360
+      },
+      "shadow": {
+        "src": "assets/room/jukbuin_shadow.webp?v=84dbefd15c",
+        "width": 450,
+        "height": 360
       },
       "glow": null
     }

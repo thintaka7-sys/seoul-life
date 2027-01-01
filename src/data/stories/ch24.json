@@ -1,0 +1,1872 @@
+[
+  {
+    "id": "story_086",
+    "chapter": 24,
+    "titleJa": "暑い夏と伏日",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "7月15日、木曜日の夜。窓を全部開けても、風がほとんど入ってこない。"
+      },
+      {
+        "type": "narration",
+        "textJa": "この部屋には、まだ扇風機もない。ノートで顔をあおぎながら、パソコンの前に座った。"
+      },
+      {
+        "type": "sfx",
+        "id": "call"
+      },
+      {
+        "type": "scene",
+        "call": "teacher"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "안녕하세요! 요즘 정말 덥죠?",
+        "pronunciation": "アンニョンハセヨ ヨジュム ジョンマル ドプチョ",
+        "japanese": "こんにちは！最近、本当に暑いでしょう？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "안녕하세요",
+            "vocab": "vocab_001"
+          },
+          {
+            "text": "요즘",
+            "vocab": "vocab_242"
+          },
+          {
+            "text": "정말",
+            "vocab": "vocab_243"
+          },
+          {
+            "text": "덥죠",
+            "vocab": "vocab_482",
+            "noteJa": "덥다＋죠（〜でしょう）。［덥쪼］"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "네, 정말 더워요!",
+            "pronunciation": "ネ チョンマル ドウォヨ",
+            "japanese": "はい、本当に暑いです！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 다음 주 화요일은 초복이에요. 복날의 첫날이에요.",
+                "pronunciation": "ハハ タウム ジュ ファヨイルン チョボギエヨ ポンナレ チョンナリエヨ",
+                "japanese": "ははは、来週の火曜日は、初伏です。伏日の、最初の日ですよ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "다음 주",
+                    "vocab": "vocab_346"
+                  },
+                  {
+                    "text": "화요일은",
+                    "pronunciation": "ファヨイルン",
+                    "japanese": "火曜日は",
+                    "noteJa": "화요일（火曜日）＋은"
+                  },
+                  {
+                    "text": "초복이에요",
+                    "pronunciation": "チョボギエヨ",
+                    "japanese": "初伏です",
+                    "noteJa": "초복（初伏）＋이에요。복날 の1日目"
+                  },
+                  {
+                    "text": "복날의",
+                    "pronunciation": "ポンナレ",
+                    "japanese": "伏日の",
+                    "noteJa": "복날（伏日。このあと覚える）＋의（〜の）。의 は［에］と読む。［봉나레］"
+                  },
+                  {
+                    "text": "첫날이에요",
+                    "pronunciation": "チョンナリエヨ",
+                    "japanese": "最初の日です",
+                    "noteJa": "첫（最初の）＋날（日）＋이에요。［천나리에요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네, 조금 더워요.",
+            "pronunciation": "ネ チョグム ドウォヨ",
+            "japanese": "はい、少し暑いです。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 다음 주 화요일은 초복이에요. 복날의 첫날이에요.",
+                "pronunciation": "ハハ タウム ジュ ファヨイルン チョボギエヨ ポンナレ チョンナリエヨ",
+                "japanese": "ははは、来週の火曜日は、初伏です。伏日の、最初の日ですよ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "다음 주",
+                    "vocab": "vocab_346"
+                  },
+                  {
+                    "text": "화요일은",
+                    "pronunciation": "ファヨイルン",
+                    "japanese": "火曜日は",
+                    "noteJa": "화요일（火曜日）＋은"
+                  },
+                  {
+                    "text": "초복이에요",
+                    "pronunciation": "チョボギエヨ",
+                    "japanese": "初伏です",
+                    "noteJa": "초복（初伏）＋이에요。복날 の1日目"
+                  },
+                  {
+                    "text": "복날의",
+                    "pronunciation": "ポンナレ",
+                    "japanese": "伏日の",
+                    "noteJa": "복날（伏日。このあと覚える）＋의（〜の）。의 は［에］と読む。［봉나레］"
+                  },
+                  {
+                    "text": "첫날이에요",
+                    "pronunciation": "チョンナリエヨ",
+                    "japanese": "最初の日です",
+                    "noteJa": "첫（最初の）＋날（日）＋이에요。［천나리에요］"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "한국에서는 복날에 삼계탕을 먹어요.",
+        "pronunciation": "ハングゲソヌン ボンナレ サムゲタンウル モゴヨ",
+        "japanese": "韓国では、伏日に参鶏湯を食べます。",
+        "expression": "normal",
+        "glosses": [
+          {
+            "text": "한국에서는",
+            "vocab": "vocab_029",
+            "noteJa": "한국＋에서는（〜では）。［한구게서는］"
+          },
+          {
+            "text": "복날에",
+            "pronunciation": "ポンナレ",
+            "japanese": "伏日に",
+            "noteJa": "복날（伏日。このあと覚える）＋에。［봉나레］"
+          },
+          {
+            "text": "삼계탕을",
+            "pronunciation": "サムゲタンウル",
+            "japanese": "参鶏湯を",
+            "noteJa": "삼계탕（参鶏湯。このあと覚える）＋을"
+          },
+          {
+            "text": "먹어요",
+            "vocab": "vocab_165"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "参鶏湯は、若い鶏を丸ごと煮た、熱いスープの料理だと、先生が教えてくれた。"
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "네? 뜨거운 음식을 먹어요?",
+            "pronunciation": "ネ ットゥゴウン ウムシグル モゴヨ",
+            "japanese": "え？熱い料理を食べるんですか？",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "네. 날씨가 더운데 뜨거운 삼계탕을 먹어요. 재미있죠?",
+                "pronunciation": "ネ ナルッシガ ドウンデ ットゥゴウン サムゲタンウル モゴヨ チェミイッチョ",
+                "japanese": "はい。暑いけど、熱い参鶏湯を食べるんです。おもしろいでしょう？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "네",
+                    "vocab": "vocab_005"
+                  },
+                  {
+                    "text": "날씨가",
+                    "vocab": "vocab_337",
+                    "noteJa": "날씨＋가"
+                  },
+                  {
+                    "text": "더운데",
+                    "vocab": "vocab_482",
+                    "noteJa": "덥다 の ㅂ が 우 に変わり、ㄴ데 が付いた形（〜けど。このあと習う）"
+                  },
+                  {
+                    "text": "뜨거운",
+                    "vocab": "vocab_288",
+                    "noteJa": "뜨겁다＋운（〜な。grammar_024）"
+                  },
+                  {
+                    "text": "삼계탕을",
+                    "pronunciation": "サムゲタンウル",
+                    "japanese": "参鶏湯を",
+                    "noteJa": "삼계탕（参鶏湯。このあと覚える）＋을"
+                  },
+                  {
+                    "text": "먹어요",
+                    "vocab": "vocab_165"
+                  },
+                  {
+                    "text": "재미있죠",
+                    "vocab": "vocab_244",
+                    "noteJa": "재미있다＋죠（〜でしょう）。［재미읻쪼］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "정말요?",
+            "pronunciation": "チョンマルリョ",
+            "japanese": "本当ですか？",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "네. 날씨가 더운데 뜨거운 삼계탕을 먹어요. 재미있죠?",
+                "pronunciation": "ネ ナルッシガ ドウンデ ットゥゴウン サムゲタンウル モゴヨ チェミイッチョ",
+                "japanese": "はい。暑いけど、熱い参鶏湯を食べるんです。おもしろいでしょう？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "네",
+                    "vocab": "vocab_005"
+                  },
+                  {
+                    "text": "날씨가",
+                    "vocab": "vocab_337",
+                    "noteJa": "날씨＋가"
+                  },
+                  {
+                    "text": "더운데",
+                    "vocab": "vocab_482",
+                    "noteJa": "덥다 の ㅂ が 우 に変わり、ㄴ데 が付いた形（〜けど。このあと習う）"
+                  },
+                  {
+                    "text": "뜨거운",
+                    "vocab": "vocab_288",
+                    "noteJa": "뜨겁다＋운（〜な。grammar_024）"
+                  },
+                  {
+                    "text": "삼계탕을",
+                    "pronunciation": "サムゲタンウル",
+                    "japanese": "参鶏湯を",
+                    "noteJa": "삼계탕（参鶏湯。このあと覚える）＋을"
+                  },
+                  {
+                    "text": "먹어요",
+                    "vocab": "vocab_165"
+                  },
+                  {
+                    "text": "재미있죠",
+                    "vocab": "vocab_244",
+                    "noteJa": "재미있다＋죠（〜でしょう）。［재미읻쪼］"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "더운 날에 뜨거운 음식을 먹으면 힘이 나요.",
+        "pronunciation": "トウン ナレ ットゥゴウン ウムシグル モグミョン ヒミ ナヨ",
+        "japanese": "暑い日に熱い料理を食べると、元気が出るんです。",
+        "expression": "normal",
+        "glosses": [
+          {
+            "text": "더운",
+            "vocab": "vocab_482",
+            "noteJa": "덥다＋운（〜な。grammar_024。ㅂ が 우 に変わる）"
+          },
+          {
+            "text": "날에",
+            "pronunciation": "ナレ",
+            "japanese": "日に",
+            "noteJa": "날（日）＋에"
+          },
+          {
+            "text": "뜨거운",
+            "vocab": "vocab_288",
+            "noteJa": "뜨겁다＋운（〜な）"
+          },
+          {
+            "text": "음식을",
+            "vocab": "vocab_167",
+            "noteJa": "음식＋을。［음시글］"
+          },
+          {
+            "text": "먹으면",
+            "vocab": "vocab_165",
+            "noteJa": "먹다＋으면（〜すると。grammar_036）"
+          },
+          {
+            "text": "힘이 나요",
+            "pronunciation": "ヒミ ナヨ",
+            "japanese": "元気が出ます",
+            "noteJa": "힘（力）＋이＋나다（出る）"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "話を聞いているうちに、なんだか、おなかがすいてきた。"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "그럼 다음 수업은 수요일인데, 몇 시에 할래요?",
+        "pronunciation": "クロム ダウム スオブン スヨイリンデ ミョッ シエ ハルレヨ",
+        "japanese": "では、次の授業は水曜日ですが、何時にしますか？",
+        "expression": "normal",
+        "glosses": [
+          {
+            "text": "그럼",
+            "vocab": "vocab_197",
+            "noteJa": "ここでは「それで・では」"
+          },
+          {
+            "text": "다음",
+            "vocab": "vocab_530"
+          },
+          {
+            "text": "수업은",
+            "pronunciation": "スオブン",
+            "japanese": "授業は",
+            "noteJa": "수업（授業）＋은。［수어븐］"
+          },
+          {
+            "text": "수요일인데",
+            "pronunciation": "スヨイリンデ",
+            "japanese": "水曜日ですが",
+            "noteJa": "수요일（水曜日）＋인데（〜ですが。このあと習う）"
+          },
+          {
+            "text": "몇 시에",
+            "vocab": "vocab_203",
+            "noteJa": "몇（何）＋시（〜時）＋에。［멷 씨에］"
+          },
+          {
+            "text": "할래요",
+            "pronunciation": "ハルレヨ",
+            "japanese": "しますか",
+            "noteJa": "하다＋ㄹ래요（〜する？。このあと習う）"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "저녁 8시에 할래요.",
+            "pronunciation": "チョニョク ヨドルッシエ ハルレヨ",
+            "japanese": "夜8時にします。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "좋아요. 그럼 오늘은 여름에 관한 단어를 공부해요!",
+                "pronunciation": "チョアヨ クロム オヌルン ヨルメ グァナン ダノルル ゴンブヘヨ",
+                "japanese": "いいですよ。では今日は、夏の単語を勉強しましょう！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  },
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197",
+                    "noteJa": "ここでは「では」"
+                  },
+                  {
+                    "text": "오늘은",
+                    "vocab": "vocab_045",
+                    "noteJa": "오늘＋은"
+                  },
+                  {
+                    "text": "여름에 관한",
+                    "vocab": "vocab_481",
+                    "noteJa": "여름＋에 관한（〜に関する）。［여르메 과난］"
+                  },
+                  {
+                    "text": "단어를",
+                    "pronunciation": "タノルル",
+                    "japanese": "単語を",
+                    "noteJa": "단어（単語）＋를。［다너를］"
+                  },
+                  {
+                    "text": "공부해요",
+                    "vocab": "vocab_407",
+                    "noteJa": "ここでは「勉強しましょう」と、一緒にするようにさそう言い方"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "저녁 7시에 할래요.",
+            "pronunciation": "チョニョク イルゴプシエ ハルレヨ",
+            "japanese": "夜7時にします。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "좋아요. 그럼 오늘은 여름에 관한 단어를 공부해요!",
+                "pronunciation": "チョアヨ クロム オヌルン ヨルメ グァナン ダノルル ゴンブヘヨ",
+                "japanese": "いいですよ。では今日は、夏の単語を勉強しましょう！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋아요",
+                    "vocab": "vocab_113"
+                  },
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197",
+                    "noteJa": "ここでは「では」"
+                  },
+                  {
+                    "text": "오늘은",
+                    "vocab": "vocab_045",
+                    "noteJa": "오늘＋은"
+                  },
+                  {
+                    "text": "여름에 관한",
+                    "vocab": "vocab_481",
+                    "noteJa": "여름＋에 관한（〜に関する）。［여르메 과난］"
+                  },
+                  {
+                    "text": "단어를",
+                    "pronunciation": "タノルル",
+                    "japanese": "単語を",
+                    "noteJa": "단어（単語）＋를。［다너를］"
+                  },
+                  {
+                    "text": "공부해요",
+                    "vocab": "vocab_407",
+                    "noteJa": "ここでは「勉強しましょう」と、一緒にするようにさそう言い方"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "scene",
+        "call": null
+      },
+      {
+        "type": "narration",
+        "textJa": "通話を切るとき、先生が画面の向こうで、うちわであおぐまねをして笑った。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章のはじめ（event_117）。2027年7月15日（木）の夜、ソウルの家（home）。第23章（6月24日）から約3週間。先生とビデオ通話（요즘 정말 덥죠? → 다음 주 화요일은 초복이에요〔2027年の초복は7月20日〕→ 복날에 삼계탕을 먹어요 → 날씨가 더운데 뜨거운 삼계탕을 먹어요〔grammar_048 の導入〕→ 더운 날에 뜨거운 음식을 먹으면 힘이 나요 → 다음 수업은 수요일인데, 몇 시에 할래요?〔grammar_048・047 の導入〕→ 저녁 8시에 할래요〔先生のまねをして言う〕）。복날・삼계탕 は、このあとの単語で覚える。この部屋には、まだ扇風機がない（章の終わりでカタログに並ぶ扇風機につながる）／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "story_087",
+    "chapter": 24,
+    "titleJa": "参鶏湯の店",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "samgyetang_shop"
+      },
+      {
+        "type": "narration",
+        "textJa": "7月20日、火曜日。初伏の夕方。市場の前でハナ・ジフンと会って、参鶏湯の店まで歩いた。"
+      },
+      {
+        "type": "narration",
+        "textJa": "店の前には、長い列ができていた。でも、ジフンが予約してくれていたので、すぐに中に入れた。"
+      },
+      {
+        "type": "scene",
+        "character": "friend"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "와, 사람 진짜 많다! 지훈 씨, 예약해 줘서 고마워요.",
+        "pronunciation": "ワ サラム ジンッチャ マンタ チフン ッシ イェヤケ ジュォソ ゴマウォヨ",
+        "japanese": "わあ、人が本当に多い！ジフンさん、予約してくれてありがとうございます。",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "와",
+            "pronunciation": "ワ",
+            "japanese": "わあ"
+          },
+          {
+            "text": "사람",
+            "vocab": "vocab_033"
+          },
+          {
+            "text": "진짜",
+            "vocab": "vocab_478"
+          },
+          {
+            "text": "많다",
+            "vocab": "vocab_289",
+            "noteJa": "많다（多い）。思わず言う形。［만타］"
+          },
+          {
+            "text": "지훈 씨",
+            "pronunciation": "チフン ッシ",
+            "japanese": "ジフンさん"
+          },
+          {
+            "text": "예약해 줘서",
+            "vocab": "vocab_557",
+            "noteJa": "예약하다＋아/어 주다（〜してくれる。하다 は 해 になる）＋어서（〜して）"
+          },
+          {
+            "text": "고마워요",
+            "vocab": "vocab_335"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "cafe_staff",
+        "korean": "하하, 복날에는 예약이 꼭 필요해요.",
+        "pronunciation": "ハハ ポンナレヌン イェヤギ ッコク ピリョヘヨ",
+        "japanese": "ははは、伏日には、予約が絶対に必要なんです。",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "하하",
+            "pronunciation": "ハハ",
+            "japanese": "ははは"
+          },
+          {
+            "text": "복날에는",
+            "vocab": "vocab_547",
+            "noteJa": "복날＋에는（〜には）。［봉나레는］"
+          },
+          {
+            "text": "예약이",
+            "vocab": "vocab_557",
+            "noteJa": "예약（予約）＋이。［예야기］"
+          },
+          {
+            "text": "꼭",
+            "pronunciation": "ッコク",
+            "japanese": "必ず・絶対に"
+          },
+          {
+            "text": "필요해요",
+            "vocab": "vocab_527"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "restaurant_staff",
+        "korean": "어서 오세요! 세 분이세요? 이쪽으로 앉으세요.",
+        "pronunciation": "オソ オセヨ セ ブニセヨ イッチョグロ アンジュセヨ",
+        "japanese": "いらっしゃいませ！3名様ですか？こちらへおかけください。",
+        "glosses": [
+          {
+            "text": "어서 오세요",
+            "vocab": "vocab_010"
+          },
+          {
+            "text": "세 분이세요",
+            "pronunciation": "セ ブニセヨ",
+            "japanese": "3名様ですか",
+            "noteJa": "세（3つの）＋분（〜名様。명 のていねいな言い方）＋이세요"
+          },
+          {
+            "text": "이쪽으로",
+            "pronunciation": "イッチョグロ",
+            "japanese": "こちらへ",
+            "noteJa": "이쪽（こちら）＋으로（〜へ）。［이쪼그로］"
+          },
+          {
+            "text": "앉으세요",
+            "vocab": "vocab_418",
+            "noteJa": "앉다＋으세요（grammar_032）。［안즈세요］"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "店の中は、エアコンがよくきいていて、ひんやりしていた。奥の厨房で、大きな鍋から湯気が上がっている。"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "에어컨이 있어서 시원하다!",
+        "pronunciation": "エオコニ イッソソ シウォナダ",
+        "japanese": "エアコンがあって、涼しい！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "에어컨이",
+            "vocab": "vocab_554",
+            "noteJa": "에어컨＋이"
+          },
+          {
+            "text": "있어서",
+            "vocab": "vocab_087",
+            "noteJa": "있다＋어서（〜して・〜ので。grammar_026）"
+          },
+          {
+            "text": "시원하다",
+            "vocab": "vocab_496",
+            "noteJa": "시원하다（涼しい）。思わず言う形"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "응, 진짜 시원하다!",
+            "pronunciation": "ウン チンッチャ シウォナダ",
+            "japanese": "うん、本当に涼しい！",
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "삼계탕은 처음이죠? 주문은 직접 해 보세요!",
+                "pronunciation": "サムゲタンウン チョウミジョ チュムヌン ジクチョプ ヘ ボセヨ",
+                "japanese": "参鶏湯は、初めてですよね？注文は、自分でしてみてください！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "삼계탕은",
+                    "vocab": "vocab_548",
+                    "noteJa": "삼계탕＋은"
+                  },
+                  {
+                    "text": "처음이죠",
+                    "vocab": "vocab_046",
+                    "noteJa": "처음＋이죠（〜ですよね）"
+                  },
+                  {
+                    "text": "주문은",
+                    "vocab": "vocab_302",
+                    "noteJa": "주문＋은。［주무는］"
+                  },
+                  {
+                    "text": "직접",
+                    "vocab": "vocab_444",
+                    "noteJa": "ここでは「自分で」"
+                  },
+                  {
+                    "text": "해 보세요",
+                    "pronunciation": "ヘ ボセヨ",
+                    "japanese": "してみてください",
+                    "noteJa": "하다＋아/어 보세요（하다 は 해 になる。grammar_022）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "나 배고파!",
+            "pronunciation": "ナ ベゴパ",
+            "japanese": "おなかすいた！",
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "하하, 그럼 빨리 주문해요! 주문은 직접 해 보세요!",
+                "pronunciation": "ハハ クロム ッパルリ ジュムネヨ チュムヌン ジクチョプ ヘ ボセヨ",
+                "japanese": "ははは、じゃあ、早く注文しましょう！注文は、自分でしてみてください！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197"
+                  },
+                  {
+                    "text": "빨리",
+                    "pronunciation": "ッパルリ",
+                    "japanese": "早く"
+                  },
+                  {
+                    "text": "주문해요",
+                    "vocab": "vocab_302",
+                    "noteJa": "주문（注文）＋하다。ここでは「注文しましょう」。［주무내요］"
+                  },
+                  {
+                    "text": "주문은",
+                    "vocab": "vocab_302",
+                    "noteJa": "주문＋은。［주무는］"
+                  },
+                  {
+                    "text": "직접",
+                    "vocab": "vocab_444",
+                    "noteJa": "ここでは「自分で」"
+                  },
+                  {
+                    "text": "해 보세요",
+                    "pronunciation": "ヘ ボセヨ",
+                    "japanese": "してみてください",
+                    "noteJa": "하다＋아/어 보세요（하다 は 해 になる。grammar_022）"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "テーブルの上には、銀色のはしとスプーン。メニューを見ると、一番上に参鶏湯があった。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章（event_119 の前半）。7月20日（火）、초복の夕方、市場（market）の近くの参鶏湯の店（場面の背景 samgyetang_shop。施設にはしない。第21章の bedding_shop と同じ形）。店の前の長い列 → ジフンが予約していた（event_118 の cafe_025：사람이 많은데 예약할까요? → 제가 예약할게요）→ ハナ：예약해 줘서 고마워요 → 店の人（restaurant_staff。名札だけ）：세 분이세요? 이쪽으로 앉으세요 → 에어컨이 있어서 시원하다 → ジフン：주문은 직접 해 보세요!（このあと会話 market_010 で注文する）。ハナとジフンは 해요体、ハナと主人公はタメ口／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "story_088",
+    "chapter": 24,
+    "titleJa": "初伏の参鶏湯",
+    "beats": [
+      {
+        "type": "scene",
+        "image": "samgyetang_table"
+      },
+      {
+        "type": "narration",
+        "textJa": "土鍋の中で、白いスープがぐつぐつと音を立てている。鶏のおなかの中には、もち米がぎっしりつまっていた。"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "뜨거운데 정말 맛있어!",
+        "pronunciation": "ットゥゴウンデ ジョンマル マシッソ",
+        "japanese": "熱いけど、本当においしい！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "뜨거운데",
+            "vocab": "vocab_288",
+            "noteJa": "뜨겁다 の ㅂ が 우 に変わり、ㄴ데 が付いた形（〜けど。grammar_048）"
+          },
+          {
+            "text": "정말",
+            "vocab": "vocab_243"
+          },
+          {
+            "text": "맛있어",
+            "vocab": "vocab_063",
+            "noteJa": "맛있어요 のタメ口"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "cafe_staff",
+        "korean": "이열치열이에요. 더운 날에는 뜨거운 국물이 좋아요.",
+        "pronunciation": "イヨルチヨリエヨ トウン ナレヌン ットゥゴウン グンムリ ジョアヨ",
+        "japanese": "以熱治熱（熱をもって熱を治める）ですよ。暑い日には、熱いスープがいいんです。",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "이열치열이에요",
+            "pronunciation": "イヨルチヨリエヨ",
+            "japanese": "以熱治熱です",
+            "noteJa": "漢字語「以熱治熱」＋이에요。暑いときに熱い物を食べて、元気を出すという言葉"
+          },
+          {
+            "text": "더운",
+            "vocab": "vocab_482",
+            "noteJa": "덥다＋운（〜な）"
+          },
+          {
+            "text": "날에는",
+            "pronunciation": "ナレヌン",
+            "japanese": "日には",
+            "noteJa": "날（日）＋에는"
+          },
+          {
+            "text": "뜨거운",
+            "vocab": "vocab_288",
+            "noteJa": "뜨겁다＋운（〜な）"
+          },
+          {
+            "text": "국물이",
+            "vocab": "vocab_560",
+            "noteJa": "국물＋이。［궁무리］"
+          },
+          {
+            "text": "좋아요",
+            "vocab": "vocab_113"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "땀이 많이 나요!",
+            "pronunciation": "ッタミ マニ ナヨ",
+            "japanese": "汗がたくさん出ます！",
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "하하, 그렇죠? 인삼도 들어 있어서 힘이 나요.",
+                "pronunciation": "ハハ クロチョ インサムド ドゥロ イッソソ ヒミ ナヨ",
+                "japanese": "ははは、そうでしょう？高麗人参も入っているから、元気が出るんです。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "그렇죠",
+                    "pronunciation": "クロチョ",
+                    "japanese": "そうでしょう",
+                    "noteJa": "그렇다（そうだ）＋죠（〜でしょう）。［그러쵸］"
+                  },
+                  {
+                    "text": "인삼도",
+                    "vocab": "vocab_559",
+                    "noteJa": "인삼＋도（〜も）"
+                  },
+                  {
+                    "text": "들어 있어서",
+                    "pronunciation": "トゥロ イッソソ",
+                    "japanese": "入っているので",
+                    "noteJa": "들다（入る）＋어 있다（〜している〈様子〉）＋어서（〜ので。grammar_026）。［드러 이써서］"
+                  },
+                  {
+                    "text": "힘이 나요",
+                    "pronunciation": "ヒミ ナヨ",
+                    "japanese": "元気が出ます",
+                    "noteJa": "힘（力）＋이＋나다（出る）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "국물이 정말 맛있어요!",
+            "pronunciation": "クンムリ ジョンマル マシッソヨ",
+            "japanese": "スープが本当においしいです！",
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "하하, 그렇죠? 인삼도 들어 있어서 힘이 나요.",
+                "pronunciation": "ハハ クロチョ インサムド ドゥロ イッソソ ヒミ ナヨ",
+                "japanese": "ははは、そうでしょう？高麗人参も入っているから、元気が出るんです。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "그렇죠",
+                    "pronunciation": "クロチョ",
+                    "japanese": "そうでしょう",
+                    "noteJa": "그렇다（そうだ）＋죠（〜でしょう）。［그러쵸］"
+                  },
+                  {
+                    "text": "인삼도",
+                    "vocab": "vocab_559",
+                    "noteJa": "인삼＋도（〜も）"
+                  },
+                  {
+                    "text": "들어 있어서",
+                    "pronunciation": "トゥロ イッソソ",
+                    "japanese": "入っているので",
+                    "noteJa": "들다（入る）＋어 있다（〜している〈様子〉）＋어서（〜ので。grammar_026）。［드러 이써서］"
+                  },
+                  {
+                    "text": "힘이 나요",
+                    "pronunciation": "ヒミ ナヨ",
+                    "japanese": "元気が出ます",
+                    "noteJa": "힘（力）＋이＋나다（出る）"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "あっという間に、土鍋は空っぽになった。"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "아, 배불러!",
+        "pronunciation": "ア ペブルロ",
+        "japanese": "ああ、おなかいっぱい！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "아",
+            "pronunciation": "ア",
+            "japanese": "ああ"
+          },
+          {
+            "text": "배불러",
+            "vocab": "vocab_562",
+            "noteJa": "배불러요 のタメ口"
+          }
+        ]
+      },
+      {
+        "type": "scene",
+        "image": null
+      },
+      {
+        "type": "sfx",
+        "id": "phone_message"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "어? 잠깐만! 한별 씨가 SNS에 글을 올렸어!",
+        "pronunciation": "オ チャムッカンマン ハンビョル ッシガ エスエネセ グルル オルリョッソ",
+        "japanese": "あれ？ちょっと待って！ハンビョルさんが、SNSに投稿したよ！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "어",
+            "pronunciation": "オ",
+            "japanese": "あれ？"
+          },
+          {
+            "text": "잠깐만",
+            "pronunciation": "チャムッカンマン",
+            "japanese": "ちょっと待って"
+          },
+          {
+            "text": "한별 씨가",
+            "pronunciation": "ハンビョル ッシガ",
+            "japanese": "ハンビョルさんが"
+          },
+          {
+            "text": "SNS에",
+            "pronunciation": "エスエネセ",
+            "japanese": "SNSに",
+            "noteJa": "에스엔에스 と読む＋에。［에스에네세］"
+          },
+          {
+            "text": "글을",
+            "pronunciation": "クルル",
+            "japanese": "文を・投稿を",
+            "noteJa": "글（書いたもの・文）＋을。［그를］"
+          },
+          {
+            "text": "올렸어",
+            "pronunciation": "オルリョッソ",
+            "japanese": "上げた",
+            "noteJa": "올리다（〈インターネットに〉上げる）の過去の形。タメ口"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "오늘 밤 9시에 한강에서 공연이 있어! 같이 갈래?",
+        "pronunciation": "オヌル バム アホプシエ ハンガンエソ ゴンヨニ イッソ カチ ガルレ",
+        "japanese": "今夜9時に、漢江でライブがあるの！一緒に行く？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "오늘",
+            "vocab": "vocab_045"
+          },
+          {
+            "text": "밤",
+            "vocab": "vocab_551"
+          },
+          {
+            "text": "9시에",
+            "vocab": "vocab_198",
+            "noteJa": "아홉 시 と読む。［아홉 씨에］"
+          },
+          {
+            "text": "한강에서",
+            "pronunciation": "ハンガンエソ",
+            "japanese": "漢江で",
+            "noteJa": "한강（漢江。このあと覚える）＋에서"
+          },
+          {
+            "text": "공연이",
+            "pronunciation": "コンヨニ",
+            "japanese": "ライブが",
+            "noteJa": "공연（公演・ライブ。このあと覚える）＋이"
+          },
+          {
+            "text": "있어",
+            "vocab": "vocab_087",
+            "noteJa": "있어요 のタメ口"
+          },
+          {
+            "text": "같이",
+            "vocab": "vocab_112"
+          },
+          {
+            "text": "갈래",
+            "pronunciation": "カルレ",
+            "japanese": "行く？",
+            "noteJa": "가다＋ㄹ래（〜する？。grammar_047 のタメ口）"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "응, 같이 가자!",
+            "pronunciation": "ウン カチ ガジャ",
+            "japanese": "うん、一緒に行こう！",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "야호! 지훈 씨도 같이 갈래요?",
+                "pronunciation": "ヤホ チフン ッシド ガチ ガルレヨ",
+                "japanese": "やった！ジフンさんも、一緒に行きますか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "야호",
+                    "pronunciation": "ヤホ",
+                    "japanese": "やった"
+                  },
+                  {
+                    "text": "지훈 씨도",
+                    "pronunciation": "チフン ッシド",
+                    "japanese": "ジフンさんも",
+                    "noteJa": "지훈 씨＋도（〜も）"
+                  },
+                  {
+                    "text": "같이",
+                    "vocab": "vocab_112"
+                  },
+                  {
+                    "text": "갈래요",
+                    "pronunciation": "カルレヨ",
+                    "japanese": "行きますか",
+                    "noteJa": "가다＋ㄹ래요（〜する？。grammar_047）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "좋아! 나도 갈래.",
+            "pronunciation": "チョア ナド ガルレ",
+            "japanese": "いいよ！私も行く。",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "야호! 지훈 씨도 같이 갈래요?",
+                "pronunciation": "ヤホ チフン ッシド ガチ ガルレヨ",
+                "japanese": "やった！ジフンさんも、一緒に行きますか？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "야호",
+                    "pronunciation": "ヤホ",
+                    "japanese": "やった"
+                  },
+                  {
+                    "text": "지훈 씨도",
+                    "pronunciation": "チフン ッシド",
+                    "japanese": "ジフンさんも",
+                    "noteJa": "지훈 씨＋도（〜も）"
+                  },
+                  {
+                    "text": "같이",
+                    "vocab": "vocab_112"
+                  },
+                  {
+                    "text": "갈래요",
+                    "pronunciation": "カルレヨ",
+                    "japanese": "行きますか",
+                    "noteJa": "가다＋ㄹ래요（〜する？。grammar_047）"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "cafe_staff",
+        "korean": "저는 내일 아침 일찍 가게 문을 열어야 해요. 두 분 재미있게 보고 오세요!",
+        "pronunciation": "チョヌン ネイル アチム イルッチク カゲ ムヌル ヨロヤ ヘヨ トゥ ブン ジェミイッケ ボゴ オセヨ",
+        "japanese": "私は、明日の朝早く、お店を開けなければならないんです。2人で、楽しんできてくださいね！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "저는",
+            "vocab": "vocab_031",
+            "noteJa": "저＋는"
+          },
+          {
+            "text": "내일",
+            "vocab": "vocab_194"
+          },
+          {
+            "text": "아침",
+            "vocab": "vocab_330"
+          },
+          {
+            "text": "일찍",
+            "vocab": "vocab_378"
+          },
+          {
+            "text": "가게",
+            "vocab": "vocab_267"
+          },
+          {
+            "text": "문을",
+            "pronunciation": "ムヌル",
+            "japanese": "ドアを",
+            "noteJa": "문（ドア・門）＋을。가게 문을 열다＝店を開ける"
+          },
+          {
+            "text": "열어야 해요",
+            "vocab": "vocab_435",
+            "noteJa": "열다（開ける）＋어야 해요（〜しなければなりません。grammar_031）"
+          },
+          {
+            "text": "두 분",
+            "pronunciation": "トゥ ブン",
+            "japanese": "お二人",
+            "noteJa": "두（2つの）＋분（方。사람 のていねいな言い方）"
+          },
+          {
+            "text": "재미있게",
+            "vocab": "vocab_244",
+            "noteJa": "재미있다＋게（〜く）。［재미읻께］"
+          },
+          {
+            "text": "보고 오세요",
+            "vocab": "vocab_196",
+            "noteJa": "보다＋고（〜して）＋오다＋세요（grammar_032）。「見てきてください」"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "ジフンにお礼を言って、店を出た。外はまだ明るくて、むっとした空気が顔にあたる。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章（event_119 の後半。会話 market_010 のあと）。参鶏湯の店のテーブル（一枚絵 samgyetang_table。ART_GUIDE の決まりで、ハナ〔空色の半そで〕・ジフン〔白いシャツ〕・主人公は手とそでだけ）。뜨거운데 정말 맛있어!（-는데「〜けど」。grammar_048）→ ジフン：이열치열이에요（注釈だけ）→ 땀이 많이 나요 → 인삼도 들어 있어요 → 배불러! → ハナのスマートフォンにハンビョルの投稿：오늘 밤 9시에 한강에서 공연이 있어! 같이 갈래?（-(으)ㄹ래 のタメ口）→ ジフンは 내일 아침 일찍 가게 문을 열어야 해요（-아야 해요）で帰る。한강・공연 は、このあと event_120 の単語で覚える。SNS・글・올리다 は注釈だけ／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "story_089",
+    "chapter": 24,
+    "titleJa": "漢江の路上ライブ",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "hangang_night"
+      },
+      {
+        "type": "narration",
+        "textJa": "夜9時。漢江の公園に着くと、川からの風が、昼の暑さを少しだけ運んでいってくれた。"
+      },
+      {
+        "type": "narration",
+        "textJa": "来る途中のコンビニで、冷たい飲み物を3本買っておいた。ハナの分と、自分の分と……もう1本は、念のため。"
+      },
+      {
+        "type": "narration",
+        "textJa": "マイクスタンドのまわりには、もうたくさんの人が集まっている。"
+      },
+      {
+        "type": "scene",
+        "character": "trainee"
+      },
+      {
+        "type": "line",
+        "speaker": "trainee",
+        "korean": "안녕하세요! 연습생 한별입니다.",
+        "pronunciation": "アンニョンハセヨ ヨンスプセン ハンビョリムニダ",
+        "japanese": "こんにちは！練習生の、ハンビョルです。",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "안녕하세요",
+            "vocab": "vocab_001"
+          },
+          {
+            "text": "연습생",
+            "vocab": "vocab_537"
+          },
+          {
+            "text": "한별입니다",
+            "pronunciation": "ハンビョリムニダ",
+            "japanese": "ハンビョルです",
+            "noteJa": "한별＋입니다（이에요 の、とても改まった言い方）。［한벼림니다］"
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "speaker": "trainee",
+        "korean": "오늘 정말 더운데, 와 주셔서 감사합니다!",
+        "pronunciation": "オヌル ジョンマル ドウンデ ワ ジュショソ ガムサハムニダ",
+        "japanese": "今日は本当に暑いですが、来てくださって、ありがとうございます！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "오늘",
+            "vocab": "vocab_045"
+          },
+          {
+            "text": "정말",
+            "vocab": "vocab_243"
+          },
+          {
+            "text": "더운데",
+            "vocab": "vocab_482",
+            "noteJa": "덥다 の ㅂ が 우 に変わり、ㄴ데 が付いた形（〜けど。grammar_048）"
+          },
+          {
+            "text": "와 주셔서",
+            "pronunciation": "ワ ジュショソ",
+            "japanese": "来てくださって",
+            "noteJa": "오다（来る）＋아 주시다（〜してくださる）＋어서（〜して）"
+          },
+          {
+            "text": "감사합니다",
+            "vocab": "vocab_002"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "ハンビョルが歌い始めた。明るくて、少しだけ切ないメロディー。サビに合わせて、軽やかにステップを踏む。"
+      },
+      {
+        "type": "scene",
+        "character": "friend"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "한별 씨, 최고!",
+        "pronunciation": "ハンビョル ッシ チェゴ",
+        "japanese": "ハンビョルさん、最高！",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "한별 씨",
+            "pronunciation": "ハンビョル ッシ",
+            "japanese": "ハンビョルさん"
+          },
+          {
+            "text": "최고",
+            "pronunciation": "チェゴ",
+            "japanese": "最高",
+            "noteJa": "漢字語「最高」"
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "曲が終わると、大きな拍手がわき起こった。ハナは、両手を胸の前でぎゅっと握ったまま、目をうるませている。"
+      },
+      {
+        "type": "narration",
+        "textJa": "ライブのあと、ハンビョルが、集まった人たちに一人ずつあいさつをしながら、こちらへ歩いてきた。"
+      },
+      {
+        "type": "line",
+        "speaker": "friend",
+        "korean": "어떡해… 한별 씨가 와… 나 아무 말도 못 하겠어….",
+        "pronunciation": "オットケ ハンビョル ッシガ ワ ナ アム マルド モッ ハゲッソ",
+        "japanese": "どうしよう……ハンビョルさんが来る……私、何も言えそうにない……。",
+        "expression": "troubled",
+        "glosses": [
+          {
+            "text": "어떡해",
+            "pronunciation": "オットケ",
+            "japanese": "どうしよう",
+            "noteJa": "［어떠캐］"
+          },
+          {
+            "text": "한별 씨가",
+            "pronunciation": "ハンビョル ッシガ",
+            "japanese": "ハンビョルさんが"
+          },
+          {
+            "text": "와",
+            "vocab": "vocab_340",
+            "noteJa": "오다 のタメ口。「来る」"
+          },
+          {
+            "text": "나",
+            "vocab": "vocab_129"
+          },
+          {
+            "text": "아무 말도",
+            "pronunciation": "アム マルド",
+            "japanese": "何も",
+            "noteJa": "아무（何の）＋말（言葉）＋도。あとに打ち消しが来て「何も〜ない」"
+          },
+          {
+            "text": "못 하겠어",
+            "pronunciation": "モッ ハゲッソ",
+            "japanese": "できそうにない",
+            "noteJa": "못（〜できない。grammar_019）＋하다＋겠어（grammar_044）。［모 타게써］"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "괜찮아! 내가 말할게.",
+            "pronunciation": "ケンチャナ ネガ マラルッケ",
+            "japanese": "大丈夫！私が話すよ。",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "응… 고마워.",
+                "pronunciation": "ウン コマウォ",
+                "japanese": "うん……ありがとう。",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "응",
+                    "vocab": "vocab_130"
+                  },
+                  {
+                    "text": "고마워",
+                    "vocab": "vocab_132"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "괜찮아! 같이 가자.",
+            "pronunciation": "ケンチャナ カチ ガジャ",
+            "japanese": "大丈夫！一緒に行こう。",
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "응… 고마워.",
+                "pronunciation": "ウン コマウォ",
+                "japanese": "うん……ありがとう。",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "응",
+                    "vocab": "vocab_130"
+                  },
+                  {
+                    "text": "고마워",
+                    "vocab": "vocab_132"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章（event_120 の前半）。7月20日（火）の夜9時、漢江の公園（場面の背景 hangang_night。公園〔park〕のイベントの中で切り替える。第20章の cherry_park と同じ形）。来る途中のコンビニで、冷たい飲み物を3本買っておいた（このあとの会話 park_007 で、ハンビョルにわたす）。練習生 한별（trainee）が本人として初めて出る（立ち絵。テレビの枠は使わない）。오늘 정말 더운데, 와 주셔서 감사합니다!（-는데。grammar_048）→ オリジナルの曲とダンス（歌詞・曲名は書かない）→ ハナ：한별 씨, 최고! → ライブのあと、ハナは緊張して話せない：어떡해… 나 아무 말도 못 하겠어….。実在のアイドル・グループ・番組・曲の名前や歌詞は使わない／確認：ChatGPT（2027-01-01）"
+  },
+  {
+    "id": "story_090",
+    "chapter": 24,
+    "titleJa": "先生に報告",
+    "beats": [
+      {
+        "type": "scene",
+        "background": "home"
+      },
+      {
+        "type": "narration",
+        "textJa": "7月21日、水曜日の夜。昨日の写真を、何度も見返してしまう。"
+      },
+      {
+        "type": "sfx",
+        "id": "call"
+      },
+      {
+        "type": "scene",
+        "call": "teacher"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "안녕하세요! 어제 초복이었죠? 삼계탕 먹었어요?",
+        "pronunciation": "アンニョンハセヨ オジェ チョボギオッチョ サムゲタン モゴッソヨ",
+        "japanese": "こんにちは！昨日は初伏でしたよね？参鶏湯、食べましたか？",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "안녕하세요",
+            "vocab": "vocab_001"
+          },
+          {
+            "text": "어제",
+            "vocab": "vocab_238"
+          },
+          {
+            "text": "초복이었죠",
+            "pronunciation": "チョボギオッチョ",
+            "japanese": "初伏でしたよね",
+            "noteJa": "초복（初伏）＋이었죠（〜でしたよね）。［초보기얻쪼］"
+          },
+          {
+            "text": "삼계탕",
+            "vocab": "vocab_548"
+          },
+          {
+            "text": "먹었어요",
+            "vocab": "vocab_165",
+            "noteJa": "먹다 の過去の形"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "네! 뜨거웠는데 정말 맛있었어요.",
+            "pronunciation": "ネ ットゥゴウォンヌンデ ジョンマル マシッソッソヨ",
+            "japanese": "はい！熱かったけど、本当においしかったです。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 다행이에요. 땀도 많이 났죠?",
+                "pronunciation": "ハハ タヘンイエヨ ッタムド マニ ナッチョ",
+                "japanese": "ははは、よかったです。汗も、たくさん出たでしょう？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "다행이에요",
+                    "vocab": "vocab_423"
+                  },
+                  {
+                    "text": "땀도",
+                    "vocab": "vocab_550",
+                    "noteJa": "땀＋도（〜も）"
+                  },
+                  {
+                    "text": "많이",
+                    "vocab": "vocab_179"
+                  },
+                  {
+                    "text": "났죠",
+                    "pronunciation": "ナッチョ",
+                    "japanese": "出たでしょう",
+                    "noteJa": "나다（出る）の過去の形＋죠（〜でしょう）。［낟쪼］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네! 국물이 정말 맛있었어요.",
+            "pronunciation": "ネ クンムリ ジョンマル マシッソッソヨ",
+            "japanese": "はい！スープが、本当においしかったです。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "하하, 다행이에요. 땀도 많이 났죠?",
+                "pronunciation": "ハハ タヘンイエヨ ッタムド マニ ナッチョ",
+                "japanese": "ははは、よかったです。汗も、たくさん出たでしょう？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "다행이에요",
+                    "vocab": "vocab_423"
+                  },
+                  {
+                    "text": "땀도",
+                    "vocab": "vocab_550",
+                    "noteJa": "땀＋도（〜も）"
+                  },
+                  {
+                    "text": "많이",
+                    "vocab": "vocab_179"
+                  },
+                  {
+                    "text": "났죠",
+                    "pronunciation": "ナッチョ",
+                    "japanese": "出たでしょう",
+                    "noteJa": "나다（出る）の過去の形＋죠（〜でしょう）。［낟쪼］"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "何を話す？",
+        "choices": [
+          {
+            "korean": "그리고 한강에서 한별 씨를 만났어요!",
+            "pronunciation": "クリゴ ハンガンエソ ハンビョル ッシルル マンナッソヨ",
+            "japanese": "それから、漢江でハンビョルさんに会いました！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "정말요? 부러워요! 저도 한별 씨 팬이에요.",
+                "pronunciation": "チョンマルリョ プロウォヨ チョド ハンビョル ッシ ペニエヨ",
+                "japanese": "本当ですか？うらやましいです！私も、ハンビョルさんのファンなんですよ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "정말요",
+                    "vocab": "vocab_243",
+                    "noteJa": "정말＋요。「本当ですか」。［정말료］"
+                  },
+                  {
+                    "text": "부러워요",
+                    "pronunciation": "プロウォヨ",
+                    "japanese": "うらやましいです",
+                    "noteJa": "부럽다（うらやましい）。ㅂ が 우 に変わる"
+                  },
+                  {
+                    "text": "저도",
+                    "vocab": "vocab_031",
+                    "noteJa": "저＋도（〜も）"
+                  },
+                  {
+                    "text": "한별 씨",
+                    "pronunciation": "ハンビョル ッシ",
+                    "japanese": "ハンビョルさん"
+                  },
+                  {
+                    "text": "팬이에요",
+                    "vocab": "vocab_566",
+                    "noteJa": "팬＋이에요。［패니에요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "그리고 한별 씨 공연을 봤어요!",
+            "pronunciation": "クリゴ ハンビョル ッシ ゴンヨヌル ボァッソヨ",
+            "japanese": "それから、ハンビョルさんのライブを見ました！",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "정말요? 부러워요! 저도 한별 씨 팬이에요.",
+                "pronunciation": "チョンマルリョ プロウォヨ チョド ハンビョル ッシ ペニエヨ",
+                "japanese": "本当ですか？うらやましいです！私も、ハンビョルさんのファンなんですよ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "정말요",
+                    "vocab": "vocab_243",
+                    "noteJa": "정말＋요。「本当ですか」。［정말료］"
+                  },
+                  {
+                    "text": "부러워요",
+                    "pronunciation": "プロウォヨ",
+                    "japanese": "うらやましいです",
+                    "noteJa": "부럽다（うらやましい）。ㅂ が 우 に変わる"
+                  },
+                  {
+                    "text": "저도",
+                    "vocab": "vocab_031",
+                    "noteJa": "저＋도（〜も）"
+                  },
+                  {
+                    "text": "한별 씨",
+                    "pronunciation": "ハンビョル ッシ",
+                    "japanese": "ハンビョルさん"
+                  },
+                  {
+                    "text": "팬이에요",
+                    "vocab": "vocab_566",
+                    "noteJa": "팬＋이에요。［패니에요］"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "ハンビョルと撮った写真を画面に映すと、先生は「わあ」と声を上げて、身を乗り出した。"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "그런데 요즘 밤에도 더운데, 잠은 잘 자요?",
+        "pronunciation": "クロンデ ヨジュム バメド ドウンデ チャムン ジャル ジャヨ",
+        "japanese": "ところで、最近は夜も暑いけど、よく眠れていますか？",
+        "expression": "normal",
+        "glosses": [
+          {
+            "text": "그런데",
+            "pronunciation": "クロンデ",
+            "japanese": "ところで"
+          },
+          {
+            "text": "요즘",
+            "vocab": "vocab_242"
+          },
+          {
+            "text": "밤에도",
+            "vocab": "vocab_551",
+            "noteJa": "밤＋에도（〜にも）。［바메도］"
+          },
+          {
+            "text": "더운데",
+            "vocab": "vocab_482",
+            "noteJa": "덥다 の ㅂ が 우 に変わり、ㄴ데 が付いた形（〜けど。grammar_048）"
+          },
+          {
+            "text": "잠은",
+            "pronunciation": "チャムン",
+            "japanese": "睡眠は",
+            "noteJa": "잠（眠り）＋은"
+          },
+          {
+            "text": "잘",
+            "pronunciation": "チャル",
+            "japanese": "よく"
+          },
+          {
+            "text": "자요",
+            "vocab": "vocab_552",
+            "noteJa": "ここでは「眠れていますか」"
+          }
+        ]
+      },
+      {
+        "type": "choice",
+        "promptJa": "どう答える？",
+        "choices": [
+          {
+            "korean": "아니요, 더워서 잘 못 자요.",
+            "pronunciation": "アニヨ トウォソ ジャル モッ チャヨ",
+            "japanese": "いいえ、暑くて、よく眠れません。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "그럼 선풍기를 켜거나 죽부인을 안고 자 보세요. 시원해요.",
+                "pronunciation": "クロム ソンプンギルル キョゴナ ジュクプイヌル アンッコ ジャ ボセヨ シウォネヨ",
+                "japanese": "では、扇風機をつけたり、竹夫人を抱いて寝たりしてみてください。涼しいですよ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197",
+                    "noteJa": "ここでは「では」"
+                  },
+                  {
+                    "text": "선풍기를",
+                    "vocab": "vocab_569",
+                    "noteJa": "선풍기＋를"
+                  },
+                  {
+                    "text": "켜거나",
+                    "vocab": "vocab_553",
+                    "noteJa": "켜다＋거나（〜したり・〜か。grammar_046）"
+                  },
+                  {
+                    "text": "죽부인을",
+                    "vocab": "vocab_570",
+                    "noteJa": "죽부인＋을。［죽뿌이늘］"
+                  },
+                  {
+                    "text": "안고",
+                    "pronunciation": "アンッコ",
+                    "japanese": "抱いて",
+                    "noteJa": "안다（抱く）＋고（〜して）。［안꼬］"
+                  },
+                  {
+                    "text": "자 보세요",
+                    "vocab": "vocab_552",
+                    "noteJa": "자다（寝る）＋아 보세요（〜してみてください。grammar_022）"
+                  },
+                  {
+                    "text": "시원해요",
+                    "vocab": "vocab_496"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "아니요, 에어컨을 켜도 더워요.",
+            "pronunciation": "アニヨ エオコヌル キョド ドウォヨ",
+            "japanese": "いいえ、エアコンをつけても暑いです。",
+            "reply": [
+              {
+                "speaker": "teacher",
+                "korean": "그럼 선풍기를 켜거나 죽부인을 안고 자 보세요. 시원해요.",
+                "pronunciation": "クロム ソンプンギルル キョゴナ ジュクプイヌル アンッコ ジャ ボセヨ シウォネヨ",
+                "japanese": "では、扇風機をつけたり、竹夫人を抱いて寝たりしてみてください。涼しいですよ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "그럼",
+                    "vocab": "vocab_197",
+                    "noteJa": "ここでは「では」"
+                  },
+                  {
+                    "text": "선풍기를",
+                    "vocab": "vocab_569",
+                    "noteJa": "선풍기＋를"
+                  },
+                  {
+                    "text": "켜거나",
+                    "vocab": "vocab_553",
+                    "noteJa": "켜다＋거나（〜したり・〜か。grammar_046）"
+                  },
+                  {
+                    "text": "죽부인을",
+                    "vocab": "vocab_570",
+                    "noteJa": "죽부인＋을。［죽뿌이늘］"
+                  },
+                  {
+                    "text": "안고",
+                    "pronunciation": "アンッコ",
+                    "japanese": "抱いて",
+                    "noteJa": "안다（抱く）＋고（〜して）。［안꼬］"
+                  },
+                  {
+                    "text": "자 보세요",
+                    "vocab": "vocab_552",
+                    "noteJa": "자다（寝る）＋아 보세요（〜してみてください。grammar_022）"
+                  },
+                  {
+                    "text": "시원해요",
+                    "vocab": "vocab_496"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "narration",
+        "textJa": "竹夫人は、竹で編んだ、筒の形の抱き枕らしい。先生が画面の向こうで、何かを抱きしめるまねをしてみせた。"
+      },
+      {
+        "type": "line",
+        "speaker": "teacher",
+        "korean": "더위 먹지 마세요! 다음 수업에서 또 만나요.",
+        "pronunciation": "トウィ モクチ マセヨ タウム スオベソ ット マンナヨ",
+        "japanese": "夏バテしないでくださいね！次の授業で、また会いましょう。",
+        "expression": "smile",
+        "glosses": [
+          {
+            "text": "더위",
+            "pronunciation": "トウィ",
+            "japanese": "暑さ",
+            "noteJa": "덥다（暑い）から作った名詞"
+          },
+          {
+            "text": "먹지 마세요",
+            "vocab": "vocab_165",
+            "noteJa": "먹다＋지 마세요（〜しないでください）。더위를 먹다＝暑さにやられる・夏バテする"
+          },
+          {
+            "text": "다음",
+            "vocab": "vocab_530"
+          },
+          {
+            "text": "수업에서",
+            "pronunciation": "スオベソ",
+            "japanese": "授業で",
+            "noteJa": "수업（授業）＋에서"
+          },
+          {
+            "text": "또",
+            "vocab": "vocab_245"
+          },
+          {
+            "text": "만나요",
+            "vocab": "vocab_195"
+          }
+        ]
+      },
+      {
+        "type": "scene",
+        "call": null
+      },
+      {
+        "type": "sfx",
+        "id": "phone_message"
+      },
+      {
+        "type": "narration",
+        "textJa": "ハナから、メッセージが届いた。昨日、ハンビョルと3人で撮った写真だ。みんな、汗だくで笑っている。"
+      },
+      {
+        "type": "narration",
+        "textJa": "9月の決勝まで、あと2か月。韓国の夏は、まだ始まったばかりだ。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章の終わり（event_121）。7月21日（水）の夜、ソウルの家（home）。先生とビデオ通話の授業（story_086 で決めた水曜日の授業）。어제 초복이었죠? 삼계탕 먹었어요? → 뜨거웠는데 정말 맛있었어요（-는데 の過去。grammar_048）→ 그리고 한강에서 한별 씨를 만났어요! → 先生：부러워요! 저도 한별 씨 팬이에요（第23章で先生も番組を見ていた）→ 요즘 밤에도 더운데, 잘 자요? → 선풍기를 켜거나 죽부인을 써 보세요（-거나 の復習。このあとカタログに扇風機・竹夫人）→ 더위 먹지 마세요!（注釈だけ）→ ハナから写真。9月の決勝（第25章）につなげる／確認：ChatGPT（2027-01-01）"
+  }
+]

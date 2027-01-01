@@ -581,10 +581,14 @@ for (const [W, H] of [
     if (z !== 1) await viewport(W, H, W < 600)
   }
 
-  // 物語とつながる家具：そのイベントを終えたら、カタログに並ぶ（レベルが届いていれば買える。ギターは Lv.5 なので、経験値を多めにする）
+  // 物語とつながる家具：そのイベントを終えたら、カタログに並ぶ（レベルが届いていれば買える）。
+  // 経験値は、物語とつながる家具のいちばん高い Lv. に届く量にする（balance.json の levels から。第24章の扇風機・竹夫人は Lv.14 で、前の 5000 では Lv.13 だった。Phase 10 区切り4）
   const GIFT_FURN = furnitureData.filter((f) => f.giftEvent !== undefined)
+  const topLevel = Math.max(...furnitureData.filter((f) => f.afterEvent !== undefined && typeof f.level === 'number').map((f) => f.level))
+  const { thresholds, stepAfter } = balance.levels
+  const storyXp = topLevel <= thresholds.length ? thresholds[topLevel - 1] : thresholds.at(-1) + stepAfter * (topLevel - thresholds.length)
   const storyDone = [...CH1, ...furnitureData.filter((f) => f.afterEvent !== undefined).map((f) => f.afterEvent), ...GIFT_FURN.map((f) => f.giftEvent)]
-  await freshStart({ settings: { ...FAST_SETTINGS, lastExportAt: new Date().toISOString() }, save: settled({ progress: { completedEvents: storyDone }, stats: { xp: 5000, coins: 500, levelShown: 99 } }) })
+  await freshStart({ settings: { ...FAST_SETTINGS, lastExportAt: new Date().toISOString() }, save: settled({ progress: { completedEvents: storyDone }, stats: { xp: storyXp, coins: 500, levelShown: 99 } }) })
   await b.continueToHome()
   await sleep(300)
   await click('部屋を飾る（家具）')

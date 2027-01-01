@@ -1,0 +1,170 @@
+[
+  {
+    "id": "reading_022",
+    "chapter": 24,
+    "titleJa": "ハナからの参鶏湯のさそい",
+    "style": "message",
+    "lines": [
+      {
+        "korean": "다음 주 화요일이 초복이야!",
+        "pronunciation": "タウム ジュ ファヨイリ チョボギヤ",
+        "japanese": "来週の火曜日は、初伏だよ！",
+        "glosses": [
+          {
+            "text": "다음 주",
+            "vocab": "vocab_346"
+          },
+          {
+            "text": "화요일이",
+            "pronunciation": "ファヨイリ",
+            "japanese": "火曜日が",
+            "noteJa": "화요일（火曜日）＋이"
+          },
+          {
+            "text": "초복이야",
+            "vocab": "vocab_547",
+            "noteJa": "초복（初伏。복날 の1日目）＋이야（〜だよ）。［초보기야］"
+          }
+        ]
+      },
+      {
+        "korean": "삼계탕 먹어 봤어?",
+        "pronunciation": "サムゲタン モゴ ボァッソ",
+        "japanese": "参鶏湯、食べたことある？",
+        "glosses": [
+          {
+            "text": "삼계탕",
+            "vocab": "vocab_548"
+          },
+          {
+            "text": "먹어 봤어",
+            "vocab": "vocab_165",
+            "noteJa": "먹다＋어 보다（〜してみる。grammar_022）の過去の形。「食べたことある？」。タメ口"
+          }
+        ]
+      },
+      {
+        "korean": "날씨가 더운데 같이 삼계탕 먹을래?",
+        "pronunciation": "ナルッシガ ドウンデ ガチ サムゲタン モグルレ",
+        "japanese": "暑いけど、一緒に参鶏湯食べない？",
+        "glosses": [
+          {
+            "text": "날씨가",
+            "vocab": "vocab_337",
+            "noteJa": "날씨＋가"
+          },
+          {
+            "text": "더운데",
+            "vocab": "vocab_482",
+            "noteJa": "덥다 の ㅂ が 우 に変わり、ㄴ데 が付いた形（〜けど・〜ので。grammar_048）"
+          },
+          {
+            "text": "같이",
+            "vocab": "vocab_112"
+          },
+          {
+            "text": "삼계탕",
+            "vocab": "vocab_548"
+          },
+          {
+            "text": "먹을래",
+            "vocab": "vocab_165",
+            "noteJa": "먹다＋을래（〜する？。grammar_047 のタメ口）"
+          }
+        ]
+      },
+      {
+        "korean": "맛있고 힘도 나!",
+        "pronunciation": "マシッコ ヒムド ナ",
+        "japanese": "おいしいし、元気も出るよ！",
+        "glosses": [
+          {
+            "text": "맛있고",
+            "vocab": "vocab_063",
+            "noteJa": "맛있다＋고（〜し。grammar_027）。［마싣꼬］"
+          },
+          {
+            "text": "힘도",
+            "pronunciation": "ヒムド",
+            "japanese": "元気も",
+            "noteJa": "힘（力・元気）＋도"
+          },
+          {
+            "text": "나",
+            "pronunciation": "ナ",
+            "japanese": "出るよ",
+            "noteJa": "나다（出る）のタメ口"
+          }
+        ]
+      },
+      {
+        "korean": "지훈 씨한테도 물어봐 줘!",
+        "pronunciation": "チフン ッシハンテド ムロボァ ジュォ",
+        "japanese": "ジフンさんにも聞いてみて！",
+        "glosses": [
+          {
+            "text": "지훈 씨한테도",
+            "pronunciation": "チフン ッシハンテド",
+            "japanese": "ジフンさんにも",
+            "noteJa": "지훈 씨＋한테（〜に）＋도（〜も）"
+          },
+          {
+            "text": "물어봐 줘",
+            "pronunciation": "ムロボァ ジュォ",
+            "japanese": "聞いてみて",
+            "noteJa": "물어보다（たずねる）＋아/어 주다（〜してくれる）。タメ口のお願い"
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "type": "choice",
+        "questionJa": "初伏は、いつ？",
+        "choices": [
+          {
+            "textJa": "来週の火曜日",
+            "correct": true
+          },
+          {
+            "textJa": "今週の火曜日",
+            "correct": false
+          },
+          {
+            "textJa": "来週の水曜日",
+            "correct": false
+          }
+        ],
+        "explanationJa": "다음 주 화요일이 초복이야 は「来週の火曜日は、初伏だよ」です。다음 주 は「来週」、화요일 は「火曜日」です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "ハナは、何をしようと言っている？",
+        "choices": [
+          {
+            "textJa": "一緒に参鶏湯を食べる",
+            "correct": true
+          },
+          {
+            "textJa": "一緒にかき氷を食べる",
+            "correct": false
+          },
+          {
+            "textJa": "一緒に市場で買い物をする",
+            "correct": false
+          }
+        ],
+        "explanationJa": "같이 삼계탕 먹을래? は「一緒に参鶏湯食べない？」です。먹을래? は、相手の気持ちを聞いて誘う言い方です。"
+      },
+      {
+        "type": "find",
+        "findIn": "lines",
+        "questionJa": "「食べない？」はどれ？本文から探して押そう",
+        "answer": "먹을래",
+        "explanationJa": "먹을래（モグルレ）は「食べる？・食べない？」です。먹다 の語幹 먹 に 을래 を付けた形で、을래요 のタメ口です。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-01）。第24章（event_117。先生との授業のあとに届いた、ハナからのメッセージ。style: message。受け取ったメッセージ）。タメ口。다음 주 화요일이 초복이야 → 삼계탕 먹어 봤어?（-어 보다の過去）→ 날씨가 더운데 같이 삼계탕 먹을래?（-는데＋-(으)ㄹ래。grammar_048・047）→ 맛있고 힘도 나! → 지훈 씨한테도 물어봐 줘!（このあと event_118 で、主人公がジフンを誘う）。主人公の返事は、イベントのメッセージで「いいよ！」と書く（sent は読み物全体に付く項目なので、返事の行は入れない）。초복・물어보다 は注釈だけ。探す問題の答えは 먹을래／確認：ChatGPT（2027-01-01）"
+  }
+]
