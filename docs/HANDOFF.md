@@ -3,7 +3,7 @@
 新しいチャットの Claude Code が、これを読めば続きから作業できるようにするためのメモです。
 仕様書（GAME_SPEC.md）・CLAUDE.md・docs/CONTENT_FORMAT.md に書いてあることは繰り返しません。
 
-- 最終更新：2027-01-01（**Phase 10「第3部（第21〜26章）」の途中：区切り3（第23章「梅雨と合格発表」）を実装して報告。承認待ち**）。Phase 9 は 2026-12-30 に完了（人間が承認）。Phase 9 の間の引き継ぎメモの全文（区切り0〜5・検証の準備・検証のあとの直し〔BUG-019・020〕の記録、e2e の結果の移り変わり）は docs/archive/HANDOFF_phase9-complete.md、Phase 9 で決めたことは docs/DECISIONS.md「Phase 9 で決めたこと」「Phase 9 の前の見直しで決めたこと」。その前の Phase は docs/archive/HANDOFF_phase8-complete.md・HANDOFF_phase7-complete.md・HANDOFF_phase6-complete.md
+- 最終更新：2027-01-01（**Phase 10「第3部（第21〜26章）」の途中：区切り3（第23章「梅雨と合格発表」）は 2027-01-01 に承認。次は区切り4（第24章）。教材が届いたら計画から**）。Phase 9 は 2026-12-30 に完了（人間が承認）。Phase 9 の間の引き継ぎメモの全文（区切り0〜5・検証の準備・検証のあとの直し〔BUG-019・020〕の記録、e2e の結果の移り変わり）は docs/archive/HANDOFF_phase9-complete.md、Phase 9 で決めたことは docs/DECISIONS.md「Phase 9 で決めたこと」「Phase 9 の前の見直しで決めたこと」。その前の Phase は docs/archive/HANDOFF_phase8-complete.md・HANDOFF_phase7-complete.md・HANDOFF_phase6-complete.md
 - 更新のきまり：Phase が完了したら（人間の承認後）、このファイルを更新してコミットする（CLAUDE.md）。**このファイルには、今の状態・毎回守る決まり・次にやること・先送りの課題だけを書く**。Phase の途中の記録が長くなったら、完了のときに docs/archive/ に移す
 - **新しいチャットで最初に読むところ**：このファイルの全部 → GAME_SPEC.md の冒頭・1章・12章（今の Phase）。ほかは4章の索引から、作業に関わるものだけ読む
 - 文中の「2章「…」」「3章「…」」（移したファイルの中や表の中の古い書き方）は、分ける前の章の番号：2章は docs/DECISIONS.md、3章は docs/PROCEDURES.md、5章・6章は docs/archive/HANDOFF_phase6-complete.md
@@ -15,7 +15,7 @@
 | 項目 | 内容 |
 |---|---|
 | 完了した Phase | Phase 0〜6（6「仕上げ・公開」は 2026-12-16 承認）、7「AI会話」（2026-12-18、見送りで完了。docs/AI_CONVERSATION.md「Phase 7 の結論」）、8「第2部の前半（第11〜15章）」（2026-12-27 承認。QA_REPORT の記録は docs/archive/QA_REPORT_phase8.md）、**9「第2部の後半（第16〜20章）」（2026-12-30 承認。Antigravity の検証（2026-12-30）はゲーム本体の不具合なし。e2e のスクリプトの不具合 BUG-019・020（Low）を直し、再検証（2026-12-30）で合格。第16〜20章は開発者が iPhone で確かめた。QA_REPORT「Phase 9 完了の記録」）** |
-| 今の Phase | **Phase 10「第3部（第21〜26章）」**（2026-12-30 に計画を承認。Q1〜Q10 はすべて推奨の A。決めたことは docs/DECISIONS.md「Phase 10 で決めたこと」）。**区切り0（部屋の模様替えのしくみ）は 2026-12-31 に承認**。**区切り1（第21章）も 2026-12-31 に承認**。**区切り2（第22章）も 2027-01-01 に承認**。**区切り3（第23章）は 2027-01-01 に実装して報告。承認待ち**（2章） |
+| 今の Phase | **Phase 10「第3部（第21〜26章）」**（2026-12-30 に計画を承認。Q1〜Q10 はすべて推奨の A。決めたことは docs/DECISIONS.md「Phase 10 で決めたこと」）。**区切り0（部屋の模様替えのしくみ）は 2026-12-31 に承認**。**区切り1（第21章）も 2026-12-31 に承認**。**区切り2（第22章）も 2027-01-01 に承認**。**区切り3（第23章）も 2027-01-01 に承認**（2章） |
 | 公開URL | https://thintaka7-sys.github.io/seoul-life/ （main に push すると GitHub Actions が検査・ビルド・公開する）。検索サイトには載せない（docs/DECISIONS.md）。いま push を止める約束はない（Phase 9 の検証・再検証の間の約束は、完了で外した） |
 | 最新のコミット | `git log -1` で確認 |
 | 画面に出しているバージョン | タイトル画面に「開発版」の表示はない（Phase 6 の完了のときに消した。e2e phase4 が確かめる）。**版の番号は設定の画面のいちばん下**（「版 2026-12-27・4a9f4dd」の形。最後のコミットの日付と番号。build のときに `vite.config.ts` が git から入れる。手元でコミットしていない変更があると番号に「+」） |
@@ -62,13 +62,13 @@
 - e2e（手元の preview。2027-01-01）：playthrough --from 22（2つの幅・--shots）346・--from 1（375）2581・remodel 26・webkit --chapters 22 100・figures（grammar_043・044、320・375・1280）1080 のうち 1074（NG 6件は前からの幅320 の札）・chapters 301・phase4 196・screens 79・old-saves 25。単体テスト 1305件・typecheck・lint・build もエラーなし、`content:status --strict` は1088件すべて確認済み、quiz-list.md を作り直した（110か所・選択肢にしない組26）。公開URL（8a8892e。Actions は success。1〜2分待ってから）：howto 45（`--commit 8a8892e`）・playthrough --from 22（2つの幅）346・remodel --no-combos 23・phase4 196・chapters 301、すべて OK
 - 次：区切り3（第23章）。教材が届いたら、計画から（計画 → 承認 → 実装 → 報告）
 
-区切り3（第23章「梅雨と合格発表」。2027-01-01。content-inbox/phase10-ch23。計画を承認：Q1〜Q4 はすべて A。**実装して報告。承認待ち**）：
+区切り3（第23章「梅雨と合格発表」。2027-01-01。content-inbox/phase10-ch23。計画を承認：Q1〜Q4 はすべて A。**2027-01-01 に承認**。写真を見て、入れたものはこのままで完了。テレビを出している間は立ち絵を出さない変更・比べる図を縦に並べて点線で分ける形も了承）：
 - 入れたもの：第23章の教材（イベント event_111〜116・会話 convenience_store_007・home_022・cafe_024・文法 grammar_045・046・読み物 reading_021〔梅雨のお知らせ。「쓰거나」を本文から探す〕・基礎ドリル「天気と季節」drill_026・選択肢にしない組 pair_027〜029 など）、練習生のハンビョル（trainee。立ち絵あり）、場面の背景 `downtown_rain`（event_112 の中だけ）、一枚絵 `pass_toast`、家具2（除湿機 furniture_064＝event_116 のあとカタログで 360・Lv.13。加湿器と同じ床の右手前・額に入れた成績表 furniture_065＝event_116 でもらう。開発者の指定で壁の右）
 - 作ったもの：おはなしの scene の `screen`（`"tv"` だけ。`call` と一緒のときだけ）。通話の枠をテレビの画面として出す（帯・文字なし、黒い縁と台）。テレビを出している間は立ち絵を出さない（ハナの顔に重なったため）。比べる図で11文字以上の項目があれば縦に並べる（`COMPARE_STACK`）
 - 決めたこと：DECISIONS「Phase 10 で決めたこと」の区切り3
 - 写真：`e2e-output/ch23shots/`（テレビの枠 tv-*・先生の通話 call-*・一枚絵 cg-*）、`e2e-output/roomshot23/`（「部屋を飾る」の部屋の絵・除湿機の下の端・額の拡大・組み合わせ16枚）、`e2e-output/p10-ch23/`（立ち絵の3つの表情・比べる図の直す前と後）、`e2e-output/playthrough/`（第23章の各段階・bg-back-*-event_112・hud-done）、`e2e-output/figures/`（grammar_045・046）。一時的なスクリプトはコミットしていない
 - e2e（手元の preview。2027-01-01）：playthrough --from 23（2つの幅・--shots）394・--from 1（375）2725・remodel 26・webkit --chapters 23 104・figures（grammar_045・046、320・375・1280）1128 のうち 1122（NG 6件は前からの幅320 の札）・chapters 301・phase4 196・screens 79・old-saves 25。単体テスト 1320件・typecheck・lint・build もエラーなし、`content:status --strict` は1137件すべて確認済み、quiz-list.md を作り直した（115か所・選択肢にしない組29）。公開URL（9d9d85c。Actions は success。1〜2分待ってから）：howto 45（`--commit 9d9d85c`）・playthrough --from 23（2つの幅）394・remodel --no-combos 23・phase4 196・chapters 301、すべて OK
-- 次：承認を待つ。承認のあと、区切り4（第24章）の教材が届いたら計画から
+- 次：区切り4（第24章）。教材が届いたら、計画から（計画 → 承認 → 実装 → 報告）
 
 Phase 9 で入れたもの（くわしくは docs/archive/HANDOFF_phase9-complete.md の2章、決めたことは docs/DECISIONS.md「Phase 9 で決めたこと」）：第16〜20章（釜山の地区〔おばあさんの家・海辺・魚市場〕・映画館・家に友達を招く・先生に会う・桜の公園）、ハナのおばあさん・映画館の人の立ち絵、場面の背景 `cherry_park`、2冊目の絵本「흥부와 놀부」、図の種類「表」、図の読みの行の折り返し、基礎ドリルの一覧の並び、実績「第2部クリア」、家具10点、WebKit の e2e。第20章で第2部の物語を閉じた。
 
@@ -165,6 +165,7 @@ Phase 9 で入れたもの（くわしくは docs/archive/HANDOFF_phase9-complet
 
 | 課題 | 今の動き | いつ決めるか |
 |---|---|---|
+| 家の画面（施設の画面）で、壁の高い所の家具（額など）と床の手前の家具（除湿機など）が、上のパネルと下のメニューに隠れる（2027-01-01、Phase 10 区切り3 の写真で見つけた。前からの作りで、ほかの家具も同じ） | 変えていない。部屋の絵の全体は「部屋を飾る」の画面で見える | 開発者が気になると言ったとき、または第3部が終わったとき |
 | e2e のゆらぎ（たまに落ちて、単独で流し直すと通るもの） | これまでの6件（screens・note の止まり、phase3 の1件欠け、44px、phase4 のラグの印、phase2 のハングルの音、ページが勝手に見えなくなる）は scripts/e2e/README.md「ゆらぎの記録」に移した（2026-12-27。文はそのまま） | また起きたら、その表に書き足し、表の「いつ決めるか」のとおりにする |
 | 検証の手順書の「尊敬の言葉」のドリルの図の書き方（Antigravity の Phase 9 検証の改善提案。docs/archive/QA_REPORT_phase9.md「Phase 9 検証結果」7章） | docs/archive/QA_PHASE9.md の B8 の手順2 に「「尊敬の言葉」は表の図が出る」とあるが、教材 `src/data/drills/honorific.json` の `notes` のとおり、このドリルには図がない（特別な言葉の表は grammar_032 の吹き出しにある）。画面も説明の文だけで、ゲームと教材は決まりどおり。手順書の書きまちがい。QA_PHASE9.md は検証に使った手順書なので書き換えていない | 次の Phase の検証の手順書を作るときに、ドリルの図の有無を教材（`figures`・`notes`）から書き写す |
 | 幅320 で、札を重ねた絵の図の札が重なる・絵からはみ出す（2026-12-27、BUG-018 の直しで e2e figures を `--widths 320,375,1280` で流して見つけた） | 6件：grammar_011 の位置の絵（앞／왼쪽・뒤／왼쪽の重なり、옆・안・밖・오른쪽 のはみ出し）、drill_009 の位置の絵（뒤／왼쪽、오른쪽 のはみ出し）、drill_012 の体の絵（팔／손）、drill_013 の色の絵（빨간색／파란색）。幅375・1280 では重ならない（figures の決まりの幅）。札の位置は教材の値（%）で、絵が小さくなると札の文字の大きさは変わらないため | **開発者の判断でそのまま**（2026-12-27、Phase 8 の完了のとき）。幅320 の端末で困ると言われたら、札の文字を小さくする・教材の札の位置を直す などを考える |
