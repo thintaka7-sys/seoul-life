@@ -1,0 +1,2134 @@
+[
+  {
+    "id": "cafe_026",
+    "chapter": 25,
+    "location": "cafe",
+    "character": "cafe_staff",
+    "turns": [
+      {
+        "task": "「ハナさんのおばあさんの家に、行くことになりました」と答えよう",
+        "lines": [
+          {
+            "speaker": "cafe_staff",
+            "korean": "어서 오세요! 곧 추석이네요. 추석 연휴에 뭐 해요?",
+            "pronunciation": "オソ オセヨ コッ チュソギネヨ チュソク ヨニュエ ムォ ヘヨ",
+            "japanese": "いらっしゃいませ！もうすぐ秋夕ですね。秋夕の連休に、何をしますか？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "어서 오세요",
+                "vocab": "vocab_010"
+              },
+              {
+                "text": "곧",
+                "pronunciation": "コッ",
+                "japanese": "もうすぐ"
+              },
+              {
+                "text": "추석이네요",
+                "vocab": "vocab_571",
+                "noteJa": "추석＋이네요（〜ですね。grammar_033）。［추서기네요］"
+              },
+              {
+                "text": "추석",
+                "vocab": "vocab_571"
+              },
+              {
+                "text": "연휴에",
+                "vocab": "vocab_364",
+                "noteJa": "연휴＋에"
+              },
+              {
+                "text": "뭐",
+                "vocab": "vocab_041"
+              },
+              {
+                "text": "해요",
+                "pronunciation": "ヘヨ",
+                "japanese": "します"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "하나 씨 할머니 댁에 가게 됐어요.",
+            "pronunciation": "ハナ ッシ ハルモニ デゲ ガゲ ドェッソヨ",
+            "japanese": "ハナさんのおばあさんの家に、行くことになりました。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "와, 부산이요? 좋네요! 저는 대구에 가요. 고향이에요!",
+                "pronunciation": "ワ プサニヨ チョンネヨ チョヌン デグエ ガヨ コヒャンイエヨ",
+                "japanese": "わあ、釜山ですか？いいですね！私は、大邱に帰ります。ふるさとなんです！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "와",
+                    "pronunciation": "ワ",
+                    "japanese": "わあ"
+                  },
+                  {
+                    "text": "부산이요",
+                    "pronunciation": "プサニヨ",
+                    "japanese": "釜山ですか",
+                    "noteJa": "부산（釜山）＋이요"
+                  },
+                  {
+                    "text": "좋네요",
+                    "vocab": "vocab_113",
+                    "noteJa": "좋다＋네요（grammar_033）。［존네요］"
+                  },
+                  {
+                    "text": "저는",
+                    "vocab": "vocab_031",
+                    "noteJa": "저＋는"
+                  },
+                  {
+                    "text": "대구에",
+                    "pronunciation": "テグエ",
+                    "japanese": "大邱に",
+                    "noteJa": "대구（大邱。韓国の南東の大きな町）＋에"
+                  },
+                  {
+                    "text": "가요",
+                    "pronunciation": "カヨ",
+                    "japanese": "行きます"
+                  },
+                  {
+                    "text": "고향이에요",
+                    "vocab": "vocab_365",
+                    "noteJa": "고향＋이에요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "하나 씨 할머니 댁에 가게 했어요.",
+            "pronunciation": "ハナ ッシ ハルモニ デゲ ガゲ ヘッソヨ",
+            "japanese": "（되다 ではなく 하다 になっている。「そうなった」は 게 됐어요）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "하하, 가게 됐어요? 할머니 댁은 부산이죠?",
+                "pronunciation": "ハハ カゲ ドェッソヨ ハルモニ デグン ブサニジョ",
+                "japanese": "ははは、「行くことになりました」ですね？おばあさんのお宅は、釜山ですよね？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "가게 됐어요",
+                    "pronunciation": "カゲ ドェッソヨ",
+                    "japanese": "行くことになりました",
+                    "noteJa": "가다＋게 됐어요（〜することになりました。grammar_049）"
+                  },
+                  {
+                    "text": "할머니",
+                    "vocab": "vocab_366"
+                  },
+                  {
+                    "text": "댁은",
+                    "vocab": "vocab_385",
+                    "noteJa": "댁＋은。［대근］"
+                  },
+                  {
+                    "text": "부산이죠",
+                    "pronunciation": "プサニジョ",
+                    "japanese": "釜山ですよね",
+                    "noteJa": "부산＋이죠（〜ですよね。grammar_050）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "하나 씨 할머니 댁에 갔어요.",
+            "pronunciation": "ハナ ッシ ハルモニ デゲ ガッソヨ",
+            "japanese": "（「行きました」になる。秋夕は、まだこれから）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "네? 벌써 부산에 갔어요? 추석 연휴는 다음 주예요!",
+                "pronunciation": "ネ ポルッソ ブサネ ガッソヨ チュソク ヨニュヌン ダウム ジュエヨ",
+                "japanese": "え？もう釜山に行ったんですか？秋夕の連休は、来週ですよ！",
+                "expression": "troubled",
+                "glosses": [
+                  {
+                    "text": "네",
+                    "vocab": "vocab_005",
+                    "noteJa": "ここでは「え？」と聞き返す言い方"
+                  },
+                  {
+                    "text": "벌써",
+                    "vocab": "vocab_468"
+                  },
+                  {
+                    "text": "부산에",
+                    "pronunciation": "プサネ",
+                    "japanese": "釜山に"
+                  },
+                  {
+                    "text": "갔어요",
+                    "pronunciation": "カッソヨ",
+                    "japanese": "行きました",
+                    "noteJa": "가다 の過去の形"
+                  },
+                  {
+                    "text": "추석",
+                    "vocab": "vocab_571"
+                  },
+                  {
+                    "text": "연휴는",
+                    "vocab": "vocab_364",
+                    "noteJa": "연휴＋는"
+                  },
+                  {
+                    "text": "다음 주예요",
+                    "vocab": "vocab_346",
+                    "noteJa": "다음 주＋예요"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "ハナさんのおばあさんの家に、行くことになりました",
+          "answers": [
+            "하나 씨 할머니 댁에 가게 됐어요.",
+            "저는 하나 씨 할머니 댁에 가게 됐어요.",
+            "하나 씨 할머니 집에 가게 됐어요.",
+            "부산에 있는 하나 씨 할머니 댁에 가게 됐어요.",
+            "추석에 하나 씨 할머니 댁에 가게 됐어요."
+          ]
+        }
+      },
+      {
+        "task": "「秋夕の夜9時に、生放送があります」と答えよう",
+        "lines": [
+          {
+            "speaker": "cafe_staff",
+            "korean": "그런데 한별 씨 결승은 언제예요?",
+            "pronunciation": "クロンデ ハンビョル ッシ ギョルッスンウン オンジェエヨ",
+            "japanese": "ところで、ハンビョルさんの決勝は、いつですか？",
+            "expression": "normal",
+            "glosses": [
+              {
+                "text": "그런데",
+                "pronunciation": "クロンデ",
+                "japanese": "ところで"
+              },
+              {
+                "text": "한별 씨",
+                "pronunciation": "ハンビョル ッシ",
+                "japanese": "ハンビョルさん"
+              },
+              {
+                "text": "결승은",
+                "vocab": "vocab_575",
+                "noteJa": "결승＋은。［결씅은］"
+              },
+              {
+                "text": "언제예요",
+                "vocab": "vocab_193",
+                "noteJa": "언제＋예요"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "추석 밤 9시에 생방송이 있어요.",
+            "pronunciation": "チュソク パム アホプシエ センバンソンイ イッソヨ",
+            "japanese": "秋夕の夜9時に、生放送があります。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "와, 추석 밤에 생방송이요? 저도 꼭 볼게요!",
+                "pronunciation": "ワ チュソク パメ センバンソンイヨ チョド ッコク ポルッケヨ",
+                "japanese": "わあ、秋夕の夜に生放送ですか？私も、必ず見ますね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "와",
+                    "pronunciation": "ワ",
+                    "japanese": "わあ"
+                  },
+                  {
+                    "text": "추석",
+                    "vocab": "vocab_571"
+                  },
+                  {
+                    "text": "밤에",
+                    "vocab": "vocab_551",
+                    "noteJa": "밤＋에。［바메］"
+                  },
+                  {
+                    "text": "생방송이요",
+                    "vocab": "vocab_576",
+                    "noteJa": "생방송＋이요"
+                  },
+                  {
+                    "text": "저도",
+                    "vocab": "vocab_031",
+                    "noteJa": "저＋도（〜も）"
+                  },
+                  {
+                    "text": "꼭",
+                    "pronunciation": "ッコク",
+                    "japanese": "必ず"
+                  },
+                  {
+                    "text": "볼게요",
+                    "vocab": "vocab_196",
+                    "noteJa": "보다＋ㄹ게요（grammar_025）。［볼께요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "추석 밤 9시에 생방송이 있었어요.",
+            "pronunciation": "チュソク パム アホプシエ センバンソンイ イッソッソヨ",
+            "japanese": "（「ありました」になる。決勝は、これから）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "네? 벌써 끝났어요? 하하, 추석은 다음 주죠?",
+                "pronunciation": "ネ ポルッソ ックンナッソヨ ハハ チュソグン ダウム ジュジョ",
+                "japanese": "え？もう終わったんですか？ははは、秋夕は来週でしょう？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "네",
+                    "vocab": "vocab_005",
+                    "noteJa": "ここでは「え？」と聞き返す言い方"
+                  },
+                  {
+                    "text": "벌써",
+                    "vocab": "vocab_468"
+                  },
+                  {
+                    "text": "끝났어요",
+                    "vocab": "vocab_411",
+                    "noteJa": "끝나다 の過去の形。［끈나써요］"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "추석은",
+                    "vocab": "vocab_571",
+                    "noteJa": "추석＋은"
+                  },
+                  {
+                    "text": "다음 주죠",
+                    "vocab": "vocab_346",
+                    "noteJa": "다음 주＋죠（〜でしょう。grammar_050）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "추석 밤 9시에 생방송이 없어요.",
+            "pronunciation": "チュソク パム アホプシエ センバンソンイ オプソヨ",
+            "japanese": "（「ありません」になる）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "네? 생방송이 없어요? 하하, 결승은 생방송이죠?",
+                "pronunciation": "ネ センバンソンイ オプソヨ ハハ キョルッスンウン センバンソンイジョ",
+                "japanese": "え？生放送がないんですか？ははは、決勝は生放送でしょう？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "네",
+                    "vocab": "vocab_005",
+                    "noteJa": "ここでは「え？」と聞き返す言い方"
+                  },
+                  {
+                    "text": "생방송이",
+                    "vocab": "vocab_576",
+                    "noteJa": "생방송＋이"
+                  },
+                  {
+                    "text": "없어요",
+                    "vocab": "vocab_088"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "결승은",
+                    "vocab": "vocab_575",
+                    "noteJa": "결승＋은"
+                  },
+                  {
+                    "text": "생방송이죠",
+                    "vocab": "vocab_576",
+                    "noteJa": "생방송＋이죠（〜でしょう。grammar_050）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "秋夕の夜9時に、生放送があります",
+          "answers": [
+            "추석 밤 9시에 생방송이 있어요.",
+            "추석 밤 아홉 시에 생방송이 있어요.",
+            "추석 날 밤 9시에 생방송이 있어요.",
+            "추석 밤 9시에 생방송해요.",
+            "추석 밤 9시에 생방송이에요."
+          ]
+        }
+      },
+      {
+        "task": "「優勝したら、デビューすることになります！」と答えよう",
+        "lines": [
+          {
+            "speaker": "cafe_staff",
+            "korean": "한별 씨가 우승하면 어떻게 돼요?",
+            "pronunciation": "ハンビョル ッシガ ウスンハミョン オットケ ドェヨ",
+            "japanese": "ハンビョルさんが優勝したら、どうなるんですか？",
+            "expression": "normal",
+            "glosses": [
+              {
+                "text": "한별 씨가",
+                "pronunciation": "ハンビョル ッシガ",
+                "japanese": "ハンビョルさんが"
+              },
+              {
+                "text": "우승하면",
+                "vocab": "vocab_577",
+                "noteJa": "우승하다＋면（〜したら。grammar_036）"
+              },
+              {
+                "text": "어떻게",
+                "pronunciation": "オットケ",
+                "japanese": "どう・どのように",
+                "noteJa": "［어떠케］"
+              },
+              {
+                "text": "돼요",
+                "pronunciation": "トェヨ",
+                "japanese": "なります",
+                "noteJa": "되다（なる）＋어요"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "우승하면 데뷔하게 돼요!",
+            "pronunciation": "ウスンハミョン デブィハゲ ドェヨ",
+            "japanese": "優勝したら、デビューすることになります！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "와, 정말요? 저도 한별 씨 응원할게요!",
+                "pronunciation": "ワ チョンマルリョ チョド ハンビョル ッシ ウンウォナルッケヨ",
+                "japanese": "わあ、本当ですか？私も、ハンビョルさんを応援しますね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "와",
+                    "pronunciation": "ワ",
+                    "japanese": "わあ"
+                  },
+                  {
+                    "text": "정말요",
+                    "vocab": "vocab_243",
+                    "noteJa": "정말＋요。「本当ですか」。［정말료］"
+                  },
+                  {
+                    "text": "저도",
+                    "vocab": "vocab_031",
+                    "noteJa": "저＋도"
+                  },
+                  {
+                    "text": "한별 씨",
+                    "pronunciation": "ハンビョル ッシ",
+                    "japanese": "ハンビョルさん"
+                  },
+                  {
+                    "text": "응원할게요",
+                    "vocab": "vocab_515",
+                    "noteJa": "응원하다＋ㄹ게요（grammar_025）。［응워날께요］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "우승하면 데뷔했어요!",
+            "pronunciation": "ウスンハミョン デブィヘッソヨ",
+            "japanese": "（「デビューしました」になる。これからのこと）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "네? 데뷔했어요? 하하, 결승은 다음 주예요!",
+                "pronunciation": "ネ テブィヘッソヨ ハハ キョルッスンウン ダウム ジュエヨ",
+                "japanese": "え？デビューしたんですか？ははは、決勝は来週ですよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "네",
+                    "vocab": "vocab_005",
+                    "noteJa": "ここでは「え？」と聞き返す言い方"
+                  },
+                  {
+                    "text": "데뷔했어요",
+                    "vocab": "vocab_578",
+                    "noteJa": "데뷔하다 の過去の形"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "결승은",
+                    "vocab": "vocab_575",
+                    "noteJa": "결승＋은"
+                  },
+                  {
+                    "text": "다음 주예요",
+                    "vocab": "vocab_346",
+                    "noteJa": "다음 주＋예요"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "우승하면 데뷔하게 해요!",
+            "pronunciation": "ウスンハミョン デブィハゲ ヘヨ",
+            "japanese": "（되다 ではなく 하다 になっている。「そうなる」は 게 돼요）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "하하, 데뷔하게 해요? 아, 데뷔하게 돼요! 와, 정말 좋겠네요!",
+                "pronunciation": "ハハ テブィハゲ ヘヨ ア テブィハゲ ドェヨ ワ チョンマル ジョケンネヨ",
+                "japanese": "ははは、「デビューさせます」？あ、「デビューすることになります」ですね！わあ、それは本当にいいですね！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "데뷔하게 해요",
+                    "vocab": "vocab_578",
+                    "noteJa": "데뷔하다＋게 하다（〜させる）。ここでは「デビューさせます」になってしまう"
+                  },
+                  {
+                    "text": "아",
+                    "pronunciation": "ア",
+                    "japanese": "あ"
+                  },
+                  {
+                    "text": "데뷔하게 돼요",
+                    "vocab": "vocab_578",
+                    "noteJa": "데뷔하다＋게 돼요（〜することになります。grammar_049）"
+                  },
+                  {
+                    "text": "와",
+                    "pronunciation": "ワ",
+                    "japanese": "わあ"
+                  },
+                  {
+                    "text": "정말",
+                    "vocab": "vocab_243"
+                  },
+                  {
+                    "text": "좋겠네요",
+                    "vocab": "vocab_113",
+                    "noteJa": "좋다＋겠（〜でしょう。grammar_044）＋네요。「それはいいですね」。［조켄네요］"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "優勝したら、デビューすることになります！",
+          "answers": [
+            "우승하면 데뷔하게 돼요!",
+            "우승하면 데뷔하게 돼요.",
+            "한별 씨가 우승하면 데뷔하게 돼요!",
+            "우승하면 가수로 데뷔하게 돼요!"
+          ]
+        }
+      },
+      {
+        "task": "「ありがとう。ジフンさんも、よい秋夕を」と言おう",
+        "lines": [
+          {
+            "speaker": "cafe_staff",
+            "korean": "그럼 부산에서 추석 잘 보내세요!",
+            "pronunciation": "クロム ブサネソ チュソク チャル ボネセヨ",
+            "japanese": "では、釜山で、よい秋夕をお過ごしください！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "그럼",
+                "vocab": "vocab_197",
+                "noteJa": "ここでは「では」"
+              },
+              {
+                "text": "부산에서",
+                "pronunciation": "プサネソ",
+                "japanese": "釜山で",
+                "noteJa": "부산＋에서"
+              },
+              {
+                "text": "추석 잘 보내세요",
+                "vocab": "vocab_579"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "고마워요. 지훈 씨도 추석 잘 보내세요!",
+            "pronunciation": "コマウォヨ チフン ッシド チュソク チャル ボネセヨ",
+            "japanese": "ありがとうございます。ジフンさんも、よい秋夕を！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "고마워요! 한별 씨 결승, 같이 응원해요!",
+                "pronunciation": "コマウォヨ ハンビョル ッシ ギョルッスン カチ ウンウォネヨ",
+                "japanese": "ありがとうございます！ハンビョルさんの決勝、一緒に応援しましょう！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "고마워요",
+                    "vocab": "vocab_335"
+                  },
+                  {
+                    "text": "한별 씨",
+                    "pronunciation": "ハンビョル ッシ",
+                    "japanese": "ハンビョルさん"
+                  },
+                  {
+                    "text": "결승",
+                    "vocab": "vocab_575"
+                  },
+                  {
+                    "text": "같이",
+                    "vocab": "vocab_112"
+                  },
+                  {
+                    "text": "응원해요",
+                    "vocab": "vocab_515",
+                    "noteJa": "ここでは「応援しましょう」"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "고마워요. 지훈 씨도 새해 복 많이 받으세요!",
+            "pronunciation": "コマウォヨ チフン ッシド セヘ ボン マニ バドゥセヨ",
+            "japanese": "（お正月のあいさつになる）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "하하, 새해는 아직 멀었어요! 지금은 추석이죠?",
+                "pronunciation": "ハハ セヘヌン アジク モロッソヨ チグムン チュソギジョ",
+                "japanese": "ははは、新年はまだまだ先ですよ！今は秋夕でしょう？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "새해는",
+                    "pronunciation": "セヘヌン",
+                    "japanese": "新年は",
+                    "noteJa": "새해（新年）＋는"
+                  },
+                  {
+                    "text": "아직",
+                    "vocab": "vocab_325"
+                  },
+                  {
+                    "text": "멀었어요",
+                    "pronunciation": "モロッソヨ",
+                    "japanese": "まだ先です",
+                    "noteJa": "멀다（遠い）の過去の形。「まだまだ先だ」と言うときの言い方"
+                  },
+                  {
+                    "text": "지금은",
+                    "vocab": "vocab_086",
+                    "noteJa": "지금＋은"
+                  },
+                  {
+                    "text": "추석이죠",
+                    "vocab": "vocab_571",
+                    "noteJa": "추석＋이죠（〜でしょう。grammar_050）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "고마워요. 지훈 씨도 안녕히 주무세요!",
+            "pronunciation": "コマウォヨ チフン ッシド アンニョンヒ ジュムセヨ",
+            "japanese": "（寝る前のあいさつになる）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "cafe_staff",
+                "korean": "하하, 지금은 낮이에요! 아직 안 자요.",
+                "pronunciation": "ハハ チグムン ナジエヨ アジク アン ジャヨ",
+                "japanese": "ははは、今は昼ですよ！まだ寝ませんよ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "지금은",
+                    "vocab": "vocab_086",
+                    "noteJa": "지금＋은"
+                  },
+                  {
+                    "text": "낮이에요",
+                    "pronunciation": "ナジエヨ",
+                    "japanese": "昼です",
+                    "noteJa": "낮（昼）＋이에요"
+                  },
+                  {
+                    "text": "아직",
+                    "vocab": "vocab_325"
+                  },
+                  {
+                    "text": "안 자요",
+                    "vocab": "vocab_552",
+                    "noteJa": "안（〜しない。grammar_019）＋자요"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "ありがとう。ジフンさんも、よい秋夕を",
+          "answers": [
+            "고마워요. 지훈 씨도 추석 잘 보내세요!",
+            "감사합니다. 지훈 씨도 추석 잘 보내세요!",
+            "고마워요. 지훈 씨도 즐거운 추석 보내세요!",
+            "네, 고마워요. 지훈 씨도 추석 잘 보내세요!"
+          ]
+        }
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章（event_123。9月10日〔金〕の午後、いつものカフェ〔cafe〕）。ジフンと会話。해요体。추석 연휴에 뭐 해요? → 하나 씨 할머니 댁에 가게 됐어요（-게 되다。grammar_049）→ 한별 씨 결승은 언제예요? → 추석 밤 9시에 생방송이 있어요 → 한별 씨가 우승하면 어떻게 돼요? → 우승하면 데뷔하게 돼요!（これからのことは 게 돼요）→ 추석 잘 보내세요 → 지훈 씨도 추석 잘 보내세요!。ジフンの고향は大邱（この章で決めた）。곧・대구・어떻게・낮 は注釈だけ。まちがいの選択肢：게 했어요（되다 ではなく 하다）・갔어요（もう行った）・있었어요／없어요・데뷔했어요・게 해요・新年のあいさつ・寝る前のあいさつ／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "grandma_house_004",
+    "chapter": 25,
+    "location": "grandma_house",
+    "character": "grandmother",
+    "turns": [
+      {
+        "task": "「ソンピョンは、秋夕に食べますよね？」と確かめよう",
+        "lines": [
+          {
+            "speaker": "grandmother",
+            "korean": "자, 오늘은 송편 만들자!",
+            "pronunciation": "チャ オヌルン ソンピョン マンドゥルジャ",
+            "japanese": "さあ、今日はソンピョンを作ろう！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "자",
+                "pronunciation": "チャ",
+                "japanese": "さあ"
+              },
+              {
+                "text": "오늘은",
+                "vocab": "vocab_045",
+                "noteJa": "오늘＋은"
+              },
+              {
+                "text": "송편",
+                "vocab": "vocab_573"
+              },
+              {
+                "text": "만들자",
+                "vocab": "vocab_350",
+                "noteJa": "만들다＋자（〜しよう。タメ口のさそう言い方）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "네! 송편은 추석에 먹죠?",
+            "pronunciation": "ネ ソンピョヌン チュソゲ モクチョ",
+            "japanese": "はい！ソンピョンは、秋夕に食べますよね？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "하모! 추석에는 송편이제.",
+                "pronunciation": "ハモ チュソゲヌン ソンピョニジェ",
+                "japanese": "そうだよ！秋夕には、ソンピョンだよね。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하모",
+                    "pronunciation": "ハモ",
+                    "japanese": "そうだよ・もちろん",
+                    "noteJa": "釜山の言葉。ソウルの言葉では 그럼・맞아"
+                  },
+                  {
+                    "text": "추석에는",
+                    "vocab": "vocab_571",
+                    "noteJa": "추석＋에는（〜には）。［추서게는］"
+                  },
+                  {
+                    "text": "송편이제",
+                    "vocab": "vocab_573",
+                    "noteJa": "송편＋이（이다）＋제（〜だよね。釜山の言葉）。ソウルの言葉では 송편이지（grammar_050 の 이죠 のタメ口）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네! 송편은 추석에 먹네요?",
+            "pronunciation": "ネ ソンピョヌン チュソゲ モンネヨ",
+            "japanese": "（「食べるんですね」と、今気づいた言い方になる。知っていることを確かめるのは 죠）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "하하, 니 몰랐나? 추석에는 송편 묵제!",
+                "pronunciation": "ハハ ニ モルランナ チュソゲヌン ソンピョン ムクチェ",
+                "japanese": "ははは、知らなかったのかい？秋夕には、ソンピョンを食べるんだよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "니",
+                    "pronunciation": "ニ",
+                    "japanese": "あんた",
+                    "noteJa": "釜山の言葉。ソウルの言葉では 너（君）"
+                  },
+                  {
+                    "text": "몰랐나",
+                    "vocab": "vocab_215",
+                    "noteJa": "모르다 の過去＋나（釜山の言葉の問い。ソウルの言葉では 몰랐니?）。［몰란나］"
+                  },
+                  {
+                    "text": "추석에는",
+                    "vocab": "vocab_571",
+                    "noteJa": "추석＋에는"
+                  },
+                  {
+                    "text": "송편",
+                    "vocab": "vocab_573"
+                  },
+                  {
+                    "text": "묵제",
+                    "pronunciation": "ムクチェ",
+                    "japanese": "食べるよね",
+                    "noteJa": "묵다（食べる。釜山の言葉）＋제（〜だよね。釜山の言葉）。ソウルの言葉では 먹지。［묵쩨］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "네! 송편은 추석에 먹었죠?",
+            "pronunciation": "ネ ソンピョヌン チュソゲ モゴッチョ",
+            "japanese": "（「食べましたよね？」になる。秋夕は明日）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "아이다, 추석은 내일이다! 내일 같이 묵자.",
+                "pronunciation": "アイダ チュソグン ネイリダ ネイル ガチ ムクチャ",
+                "japanese": "いやいや、秋夕は明日だよ！明日、一緒に食べよう。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "아이다",
+                    "pronunciation": "アイダ",
+                    "japanese": "ちがうよ・いやいや",
+                    "noteJa": "釜山の言葉。ソウルの言葉では 아니야"
+                  },
+                  {
+                    "text": "추석은",
+                    "vocab": "vocab_571",
+                    "noteJa": "추석＋은"
+                  },
+                  {
+                    "text": "내일이다",
+                    "vocab": "vocab_194",
+                    "noteJa": "내일＋이다（〜だ）"
+                  },
+                  {
+                    "text": "내일",
+                    "vocab": "vocab_194"
+                  },
+                  {
+                    "text": "같이",
+                    "vocab": "vocab_112"
+                  },
+                  {
+                    "text": "묵자",
+                    "pronunciation": "ムクチャ",
+                    "japanese": "食べよう",
+                    "noteJa": "釜山の言葉。ソウルの言葉では 먹자（食べよう）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "ソンピョンは、秋夕に食べますよね？",
+          "answers": [
+            "송편은 추석에 먹죠?",
+            "네! 송편은 추석에 먹죠?",
+            "송편은 추석에 먹지요?",
+            "할머니, 송편은 추석에 먹죠?",
+            "송편은 추석에 먹는 거죠?"
+          ]
+        }
+      },
+      {
+        "task": "「ごまと、はちみつを入れます」と答えよう",
+        "lines": [
+          {
+            "speaker": "grandmother",
+            "korean": "안에 뭐 넣을래? 깨도 있고, 콩도 있다.",
+            "pronunciation": "アネ ムォ ノウルレ ッケド イッコ コンド イッタ",
+            "japanese": "中に、何を入れる？ごまもあるし、豆もあるよ。",
+            "expression": "normal",
+            "glosses": [
+              {
+                "text": "안에",
+                "vocab": "vocab_158",
+                "noteJa": "안（中）＋에"
+              },
+              {
+                "text": "뭐",
+                "vocab": "vocab_041"
+              },
+              {
+                "text": "넣을래",
+                "vocab": "vocab_586",
+                "noteJa": "넣다＋을래（〜する？。grammar_047 のタメ口）。［너을래］"
+              },
+              {
+                "text": "깨도",
+                "vocab": "vocab_583",
+                "noteJa": "깨＋도（〜も）"
+              },
+              {
+                "text": "있고",
+                "vocab": "vocab_087",
+                "noteJa": "있다＋고（〜し。grammar_027）。［읻꼬］"
+              },
+              {
+                "text": "콩도",
+                "vocab": "vocab_585",
+                "noteJa": "콩＋도"
+              },
+              {
+                "text": "있다",
+                "vocab": "vocab_087",
+                "noteJa": "ある（言い切りの形。年上の人が年下の人に言う）。［읻따］"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "깨하고 꿀을 넣을래요.",
+            "pronunciation": "ッケハゴ ックルル ノウルレヨ",
+            "japanese": "ごまと、はちみつを入れます。",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "좋다! 깨하고 꿀이 제일 맛있제.",
+                "pronunciation": "チョタ ッケハゴ ックリ ジェイル マシッチェ",
+                "japanese": "いいね！ごまとはちみつが、いちばんおいしいよね。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋다",
+                    "vocab": "vocab_113",
+                    "noteJa": "좋다（いい）。年上の人が年下の人に言う形。［조타］"
+                  },
+                  {
+                    "text": "깨하고",
+                    "vocab": "vocab_583",
+                    "noteJa": "깨＋하고（〜と）"
+                  },
+                  {
+                    "text": "꿀이",
+                    "vocab": "vocab_584",
+                    "noteJa": "꿀＋이。［꾸리］"
+                  },
+                  {
+                    "text": "제일",
+                    "vocab": "vocab_295"
+                  },
+                  {
+                    "text": "맛있제",
+                    "vocab": "vocab_063",
+                    "noteJa": "맛있다＋제（〜だよね。釜山の言葉。ソウルの言葉では 맛있지）。［마싣쩨］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "깨하고 꿀을 먹을래요.",
+            "pronunciation": "ッケハゴ ックルル モグルレヨ",
+            "japanese": "（「食べます」になる。中に入れるものを言う）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "아이고, 지금 묵으면 안 된다! 안에 넣어라.",
+                "pronunciation": "アイゴ チグム ムグミョン アン ドェンダ アネ ノオラ",
+                "japanese": "あらまあ、今食べたらだめだよ！中に入れなさい。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "아이고",
+                    "pronunciation": "アイゴ",
+                    "japanese": "あらまあ",
+                    "noteJa": "驚いたり、喜んだりしたときの声。年配の人がよく言う"
+                  },
+                  {
+                    "text": "지금",
+                    "vocab": "vocab_086"
+                  },
+                  {
+                    "text": "묵으면",
+                    "pronunciation": "ムグミョン",
+                    "japanese": "食べたら",
+                    "noteJa": "묵다（食べる。釜山の言葉）＋으면（〜したら。grammar_036）。ソウルの言葉では 먹으면"
+                  },
+                  {
+                    "text": "안 된다",
+                    "pronunciation": "アン ドェンダ",
+                    "japanese": "だめだ",
+                    "noteJa": "안 되다（だめだ）の言い切りの形"
+                  },
+                  {
+                    "text": "안에",
+                    "vocab": "vocab_158",
+                    "noteJa": "안＋에"
+                  },
+                  {
+                    "text": "넣어라",
+                    "vocab": "vocab_586",
+                    "noteJa": "넣다＋어라（〜しなさい。年上の人が年下の人に言う）。［너어라］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "깨하고 꿀을 넣었어요.",
+            "pronunciation": "ッケハゴ ックルル ノオッソヨ",
+            "japanese": "（「入れました」になる。これから入れるものを言う）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "아직 안 넣었다! 지금 넣어라.",
+                "pronunciation": "アジク アン ノオッタ チグム ノオラ",
+                "japanese": "まだ入れてないよ！今、入れなさい。",
+                "expression": "normal",
+                "glosses": [
+                  {
+                    "text": "아직",
+                    "vocab": "vocab_325"
+                  },
+                  {
+                    "text": "안",
+                    "pronunciation": "アン",
+                    "japanese": "〜ない",
+                    "noteJa": "안（〜しない。grammar_019）"
+                  },
+                  {
+                    "text": "넣었다",
+                    "vocab": "vocab_586",
+                    "noteJa": "넣다 の過去の言い切りの形。［너얻따］"
+                  },
+                  {
+                    "text": "지금",
+                    "vocab": "vocab_086"
+                  },
+                  {
+                    "text": "넣어라",
+                    "vocab": "vocab_586",
+                    "noteJa": "넣다＋어라（〜しなさい）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "ごまと、はちみつを入れます",
+          "answers": [
+            "깨하고 꿀을 넣을래요.",
+            "깨하고 꿀 넣을래요.",
+            "깨와 꿀을 넣을래요.",
+            "깨랑 꿀을 넣을래요.",
+            "저는 깨하고 꿀을 넣을래요."
+          ]
+        }
+      },
+      {
+        "task": "「おばあさん、この形で合ってますよね？」と確かめよう",
+        "lines": [
+          {
+            "speaker": "grandmother",
+            "korean": "이제 반달 모양으로 빚어 봐라.",
+            "pronunciation": "イジェ バンダル モヤンウロ ビジョ ボァラ",
+            "japanese": "さあ、半月の形に、作ってごらん。",
+            "expression": "normal",
+            "glosses": [
+              {
+                "text": "이제",
+                "pronunciation": "イジェ",
+                "japanese": "さあ・今から"
+              },
+              {
+                "text": "반달",
+                "vocab": "vocab_589"
+              },
+              {
+                "text": "모양으로",
+                "vocab": "vocab_588",
+                "noteJa": "모양＋으로（〜に）"
+              },
+              {
+                "text": "빚어 봐라",
+                "vocab": "vocab_587",
+                "noteJa": "빚다＋어 보다（〜してみる。grammar_022）の「〜しなさい」の形（봐라＝보아라）。「作ってごらん」"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "할머니, 이 모양 맞죠?",
+            "pronunciation": "ハルモニ イ モヤン マッチョ",
+            "japanese": "おばあさん、この形で合っていますよね？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "하모, 맞다! 아이고, 예쁘게 잘 빚네.",
+                "pronunciation": "ハモ マッタ アイゴ イェップゲ ジャル ビンネ",
+                "japanese": "そうそう、合ってるよ！あらまあ、きれいに上手に作るねえ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하모",
+                    "pronunciation": "ハモ",
+                    "japanese": "そうだよ・もちろん",
+                    "noteJa": "釜山の言葉。ソウルの言葉では 그럼・맞아"
+                  },
+                  {
+                    "text": "맞다",
+                    "vocab": "vocab_420",
+                    "noteJa": "맞다（合っている）。［맏따］"
+                  },
+                  {
+                    "text": "아이고",
+                    "pronunciation": "アイゴ",
+                    "japanese": "あらまあ",
+                    "noteJa": "驚いたり、喜んだりしたときの声。年配の人がよく言う"
+                  },
+                  {
+                    "text": "예쁘게",
+                    "vocab": "vocab_269",
+                    "noteJa": "예쁘다＋게（〜く）"
+                  },
+                  {
+                    "text": "잘",
+                    "pronunciation": "チャル",
+                    "japanese": "上手に"
+                  },
+                  {
+                    "text": "빚네",
+                    "vocab": "vocab_587",
+                    "noteJa": "빚다＋네（〜ねえ。grammar_033 のタメ口）。［빈네］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "할머니, 이 모양 예쁘죠?",
+            "pronunciation": "ハルモニ イ モヤン イェップジョ",
+            "japanese": "（「きれいでしょう？」になる。合っているかを確かめる）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "하하, 예쁘다! 근데 맞나? 좀 크다.",
+                "pronunciation": "ハハ イェップダ クンデ マンナ チョム クダ",
+                "japanese": "ははは、きれいだよ！でも、合ってるかい？ちょっと大きいね。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "예쁘다",
+                    "vocab": "vocab_269",
+                    "noteJa": "예쁘다（きれいだ）の言い切りの形"
+                  },
+                  {
+                    "text": "근데",
+                    "pronunciation": "クンデ",
+                    "japanese": "でも",
+                    "noteJa": "그런데 の話し言葉"
+                  },
+                  {
+                    "text": "맞나",
+                    "vocab": "vocab_420",
+                    "noteJa": "맞다＋나（釜山の言葉の問い）。［만나］"
+                  },
+                  {
+                    "text": "좀",
+                    "pronunciation": "チョム",
+                    "japanese": "ちょっと"
+                  },
+                  {
+                    "text": "크다",
+                    "vocab": "vocab_272",
+                    "noteJa": "크다（大きい）の言い切りの形"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "할머니, 이 모양 맞이죠?",
+            "pronunciation": "ハルモニ イ モヤン マジジョ",
+            "japanese": "（語幹 맞 に、そのまま 죠 を付ける。맞이죠 ✕）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "뭐라꼬? 하하, 맞제, 맞다!",
+                "pronunciation": "ムォラッコ ハハ マッチェ マッタ",
+                "japanese": "なんだって？ははは、合ってるよ、合ってる！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "뭐라꼬",
+                    "pronunciation": "ムォラッコ",
+                    "japanese": "なんだって",
+                    "noteJa": "釜山の言葉。ソウルの言葉では 뭐라고?"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "맞제",
+                    "vocab": "vocab_420",
+                    "noteJa": "맞다＋제（〜だよね。釜山の言葉）。［맏쩨］"
+                  },
+                  {
+                    "text": "맞다",
+                    "vocab": "vocab_420",
+                    "noteJa": "맞다（合っている）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "おばあさん、この形で合ってますよね？",
+          "answers": [
+            "할머니, 이 모양 맞죠?",
+            "할머니, 이 모양 맞지요?",
+            "할머니, 이렇게 하는 거 맞죠?",
+            "할머니, 이 모양이 맞죠?",
+            "이 모양 맞죠?"
+          ]
+        }
+      },
+      {
+        "task": "「20分後に、食べられますよね？」と確かめよう",
+        "lines": [
+          {
+            "speaker": "grandmother",
+            "korean": "자, 이제 찌자. 한 20분이다.",
+            "pronunciation": "チャ イジェ ッチジャ ハン イシップニダ",
+            "japanese": "さあ、蒸そう。20分くらいだよ。",
+            "expression": "normal",
+            "glosses": [
+              {
+                "text": "자",
+                "pronunciation": "チャ",
+                "japanese": "さあ"
+              },
+              {
+                "text": "이제",
+                "pronunciation": "イジェ",
+                "japanese": "さあ・今から"
+              },
+              {
+                "text": "찌자",
+                "vocab": "vocab_590",
+                "noteJa": "찌다（蒸す）＋자（〜しよう。タメ口）"
+              },
+              {
+                "text": "한",
+                "pronunciation": "ハン",
+                "japanese": "〜くらい",
+                "noteJa": "数の前の 한 は「だいたい」"
+              },
+              {
+                "text": "20분이다",
+                "pronunciation": "イシップニダ",
+                "japanese": "20分だ",
+                "noteJa": "20분（20分）＋이다（〜だ）。［이십뿌니다］"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "20분 후에 먹을 수 있죠?",
+            "pronunciation": "イシップン フエ モグル ッス イッチョ",
+            "japanese": "20分後に、食べられますよね？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "하모! 20분 후에 같이 묵자.",
+                "pronunciation": "ハモ イシップン フエ ガチ ムクチャ",
+                "japanese": "そうだよ！20分後に、一緒に食べよう。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하모",
+                    "pronunciation": "ハモ",
+                    "japanese": "そうだよ・もちろん",
+                    "noteJa": "釜山の言葉。ソウルの言葉では 그럼・맞아"
+                  },
+                  {
+                    "text": "20분",
+                    "pronunciation": "イシップン",
+                    "japanese": "20分"
+                  },
+                  {
+                    "text": "후에",
+                    "pronunciation": "フエ",
+                    "japanese": "後に",
+                    "noteJa": "후（後）＋에。20분 후에（20分後に）"
+                  },
+                  {
+                    "text": "같이",
+                    "vocab": "vocab_112"
+                  },
+                  {
+                    "text": "묵자",
+                    "pronunciation": "ムクチャ",
+                    "japanese": "食べよう",
+                    "noteJa": "釜山の言葉。ソウルの言葉では 먹자（食べよう）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "20분 전에 먹을 수 있죠?",
+            "pronunciation": "イシップン ジョネ モグル ッス イッチョ",
+            "japanese": "（「20分前に」になる）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "아이다, 20분 후에 묵자!",
+                "pronunciation": "アイダ イシップン フエ ムクチャ",
+                "japanese": "ちがうよ、20分後に食べよう！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "아이다",
+                    "pronunciation": "アイダ",
+                    "japanese": "ちがうよ・いやいや",
+                    "noteJa": "釜山の言葉。ソウルの言葉では 아니야"
+                  },
+                  {
+                    "text": "20분",
+                    "pronunciation": "イシップン",
+                    "japanese": "20分"
+                  },
+                  {
+                    "text": "후에",
+                    "pronunciation": "フエ",
+                    "japanese": "後に",
+                    "noteJa": "후（後）＋에"
+                  },
+                  {
+                    "text": "묵자",
+                    "pronunciation": "ムクチャ",
+                    "japanese": "食べよう",
+                    "noteJa": "釜山の言葉。ソウルの言葉では 먹자（食べよう）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "20분 후에 먹을 수 없죠?",
+            "pronunciation": "イシップン フエ モグル ッス オプチョ",
+            "japanese": "（「食べられないですよね？」になる）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "grandmother",
+                "korean": "아이다, 묵을 수 있다! 걱정 마라.",
+                "pronunciation": "アイダ ムグル ッス イッタ コクチョン マラ",
+                "japanese": "いやいや、食べられるよ！心配しないで。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "아이다",
+                    "pronunciation": "アイダ",
+                    "japanese": "ちがうよ・いやいや",
+                    "noteJa": "釜山の言葉。ソウルの言葉では 아니야"
+                  },
+                  {
+                    "text": "묵을 수 있다",
+                    "pronunciation": "ムグル ッス イッタ",
+                    "japanese": "食べられる",
+                    "noteJa": "釜山の言葉の 묵다（食べる）＋을 수 있다（〜できる。grammar_030）"
+                  },
+                  {
+                    "text": "걱정 마라",
+                    "pronunciation": "コクチョン マラ",
+                    "japanese": "心配しないで",
+                    "noteJa": "걱정（心配）＋말다（〜しない）の、年上の人が年下の人に言う形"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "20分後に、食べられますよね？",
+          "answers": [
+            "20분 후에 먹을 수 있죠?",
+            "이십 분 후에 먹을 수 있죠?",
+            "20분 후에 먹을 수 있지요?",
+            "할머니, 20분 후에 먹을 수 있죠?",
+            "20분 뒤에 먹을 수 있죠?"
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "speaker": "grandmother",
+            "korean": "자, 다 됐다! 아이고, 참 예쁘다.",
+            "pronunciation": "チャ タ ドェッタ アイゴ チャム イェップダ",
+            "japanese": "さあ、できた！あらまあ、本当にきれいだねえ。",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "자",
+                "pronunciation": "チャ",
+                "japanese": "さあ"
+              },
+              {
+                "text": "다",
+                "pronunciation": "タ",
+                "japanese": "すっかり・全部"
+              },
+              {
+                "text": "됐다",
+                "pronunciation": "トェッタ",
+                "japanese": "できた",
+                "noteJa": "되다（なる・できあがる）の過去の言い切りの形。［됃따］"
+              },
+              {
+                "text": "아이고",
+                "pronunciation": "アイゴ",
+                "japanese": "あらまあ",
+                "noteJa": "驚いたり、喜んだりしたときの声。年配の人がよく言う"
+              },
+              {
+                "text": "참",
+                "pronunciation": "チャム",
+                "japanese": "本当に"
+              },
+              {
+                "text": "예쁘다",
+                "vocab": "vocab_269",
+                "noteJa": "예쁘다（きれいだ）の言い切りの形"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章（event_125。9月14日〔火〕、추석の前の日の午後、釜山のおばあさんの家〔grandma_house〕）。おばあさんと송편を作る。おばあさんは釜山の言葉のタメ口（하모・아이다・묵자・니・몰랐나・뭐라꼬・맞나。第16章と同じく、少しだけ）、主人公は해요体。-죠（grammar_050）の練習：송편은 추석에 먹죠? → 깨하고 꿀을 넣을래요（grammar_047 の復習）→ 할머니, 이 모양 맞죠? → 20분 후에 먹을 수 있죠?。おばあさんの 이제・맛있제・먹제・맞제 は、죠 の釜山の言葉（제）。まちがいの選択肢：먹네요?（今気づいた言い方）・먹었죠?・먹을래요・넣었어요・예쁘죠?・맞이죠・20분 전에・먹을 수 없죠?。솔잎（松の葉）は、おはなしと読み物で出す／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "busan_beach_002",
+    "chapter": 25,
+    "location": "busan_beach",
+    "character": "friend",
+    "turns": [
+      {
+        "task": "「わあ、月が本当に明るいよね？」と言おう（タメ口）",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "와, 달이 떴다! 바다 위를 봐 봐!",
+            "pronunciation": "ワ タリ ットッタ パダ ウィルル ボァ ボァ",
+            "japanese": "わあ、月が出た！海の上を見て見て！",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "와",
+                "pronunciation": "ワ",
+                "japanese": "わあ"
+              },
+              {
+                "text": "달이",
+                "vocab": "vocab_591",
+                "noteJa": "달＋이。［다리］"
+              },
+              {
+                "text": "떴다",
+                "pronunciation": "ットッタ",
+                "japanese": "出た・昇った",
+                "noteJa": "뜨다（〔月や日が〕昇る）の過去の言い切りの形"
+              },
+              {
+                "text": "바다",
+                "vocab": "vocab_381"
+              },
+              {
+                "text": "위를",
+                "vocab": "vocab_153",
+                "noteJa": "위（上）＋를"
+              },
+              {
+                "text": "봐 봐",
+                "vocab": "vocab_196",
+                "noteJa": "보다＋아 보다 のタメ口。「見て見て」"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "와, 달이 정말 밝지?",
+            "pronunciation": "ワ タリ ジョンマル バクチ",
+            "japanese": "わあ、月が本当に明るいよね？",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "응! 이렇게 큰 달은 처음 봐.",
+                "pronunciation": "ウン イロケ クン ダルン チョウム ボァ",
+                "japanese": "うん！こんなに大きい月、初めて見るよ。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "응",
+                    "vocab": "vocab_130"
+                  },
+                  {
+                    "text": "이렇게",
+                    "pronunciation": "イロケ",
+                    "japanese": "こんなに",
+                    "noteJa": "［이러케］"
+                  },
+                  {
+                    "text": "큰",
+                    "vocab": "vocab_272",
+                    "noteJa": "크다＋ㄴ（〜な。grammar_024）"
+                  },
+                  {
+                    "text": "달은",
+                    "vocab": "vocab_591",
+                    "noteJa": "달＋은。［다른］"
+                  },
+                  {
+                    "text": "처음",
+                    "vocab": "vocab_046"
+                  },
+                  {
+                    "text": "봐",
+                    "vocab": "vocab_196",
+                    "noteJa": "보다 のタメ口"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "와, 달이 정말 밝았지?",
+            "pronunciation": "ワ タリ ジョンマル バルガッチ",
+            "japanese": "（「明るかったよね？」になる。今、見ている月のこと）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "응? 지금도 밝아! 하하.",
+                "pronunciation": "ウン チグムド バルガ ハハ",
+                "japanese": "うん？今も明るいよ！ははは。",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "응",
+                    "vocab": "vocab_130",
+                    "noteJa": "ここでは「うん？」"
+                  },
+                  {
+                    "text": "지금도",
+                    "vocab": "vocab_086",
+                    "noteJa": "지금＋도（〜も）"
+                  },
+                  {
+                    "text": "밝아",
+                    "vocab": "vocab_592",
+                    "noteJa": "밝다 のタメ口。［발가］"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "와, 달이 정말 밝네요!",
+            "pronunciation": "ワ タリ ジョンマル バンネヨ",
+            "japanese": "（ていねいな言い方になっている。ハナには、タメ口で）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 왜 존댓말이야? 밝지?",
+                "pronunciation": "ハハ ウェ ジョンデンマリヤ パクチ",
+                "japanese": "ははは、なんで敬語なの？明るいよね？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "왜",
+                    "vocab": "vocab_320"
+                  },
+                  {
+                    "text": "존댓말이야",
+                    "pronunciation": "チョンデンマリヤ",
+                    "japanese": "敬語なの",
+                    "noteJa": "존댓말（ていねいな言葉。반말 の反対）＋이야。［존댄마리야］"
+                  },
+                  {
+                    "text": "밝지",
+                    "vocab": "vocab_592",
+                    "noteJa": "밝다＋지（〜よね。grammar_050 のタメ口）。［박찌］"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "わあ、月が本当に明るいよね？",
+          "answers": [
+            "와, 달이 정말 밝지?",
+            "달이 정말 밝지?",
+            "와, 달이 진짜 밝지?",
+            "와, 보름달이 정말 밝지?",
+            "와, 달 정말 밝지?"
+          ]
+        }
+      },
+      {
+        "task": "「うん！ハンビョルさんを、好きになったよ」と答えよう（タメ口）",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "그런데 너도 이제 한별 씨 팬이지?",
+            "pronunciation": "クロンデ ノド イジェ ハンビョル ッシ ペニジ",
+            "japanese": "ところで、あなたももう、ハンビョルさんのファンでしょ？",
+            "expression": "smile",
+            "glosses": [
+              {
+                "text": "그런데",
+                "pronunciation": "クロンデ",
+                "japanese": "ところで"
+              },
+              {
+                "text": "너도",
+                "pronunciation": "ノド",
+                "japanese": "君も",
+                "noteJa": "너（君）＋도。タメ口"
+              },
+              {
+                "text": "이제",
+                "pronunciation": "イジェ",
+                "japanese": "もう・今では"
+              },
+              {
+                "text": "한별 씨",
+                "pronunciation": "ハンビョル ッシ",
+                "japanese": "ハンビョルさん"
+              },
+              {
+                "text": "팬이지",
+                "vocab": "vocab_566",
+                "noteJa": "팬＋이지（〜でしょ。grammar_050 のタメ口）"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "응! 한별 씨를 좋아하게 됐어!",
+            "pronunciation": "ウン ハンビョル ッシルル ジョアハゲ ドェッソ",
+            "japanese": "うん！ハンビョルさんを、好きになったよ！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 나 때문이지? 너무 좋다!",
+                "pronunciation": "ハハ ナ ッテムニジ ノム ジョタ",
+                "japanese": "ははは、私のせいでしょ？すごくうれしい！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "나",
+                    "vocab": "vocab_129"
+                  },
+                  {
+                    "text": "때문이지",
+                    "pronunciation": "ッテムニジ",
+                    "japanese": "〜のせいでしょ",
+                    "noteJa": "때문（〜のため・〜のせい。grammar_045 の 때문）＋이지（〜でしょ）"
+                  },
+                  {
+                    "text": "너무",
+                    "pronunciation": "ノム",
+                    "japanese": "すごく・とても"
+                  },
+                  {
+                    "text": "좋다",
+                    "vocab": "vocab_113",
+                    "noteJa": "좋다（うれしい・いい）の言い切りの形。［조타］"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응! 한별 씨를 좋아하게 했어!",
+            "pronunciation": "ウン ハンビョル ッシルル ジョアハゲ ヘッソ",
+            "japanese": "（되다 ではなく 하다 になっている。「〜するようになった」は 게 됐어）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "하하, 좋아하게 됐어? 나 때문이지?",
+                "pronunciation": "ハハ チョアハゲ ドェッソ ナ ッテムニジ",
+                "japanese": "ははは、「好きになった」ね？私のせいでしょ？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "좋아하게 됐어",
+                    "vocab": "vocab_181",
+                    "noteJa": "좋아하다＋게 됐어（〜するようになった。grammar_049 のタメ口）"
+                  },
+                  {
+                    "text": "나",
+                    "vocab": "vocab_129"
+                  },
+                  {
+                    "text": "때문이지",
+                    "pronunciation": "ッテムニジ",
+                    "japanese": "〜のせいでしょ",
+                    "noteJa": "때문＋이지"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응! 한별 씨를 좋아했어!",
+            "pronunciation": "ウン ハンビョル ッシルル ジョアヘッソ",
+            "japanese": "（「好きだった」になる。今も好き）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "좋아했어? 지금은 아니야? 하하, 지금도 좋아하지?",
+                "pronunciation": "チョアヘッソ チグムン アニヤ ハハ チグムド ジョアハジ",
+                "japanese": "好きだった？今は、ちがうの？ははは、今も好きでしょ？",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "좋아했어",
+                    "vocab": "vocab_181",
+                    "noteJa": "좋아하다 の過去のタメ口"
+                  },
+                  {
+                    "text": "지금은",
+                    "vocab": "vocab_086",
+                    "noteJa": "지금＋은"
+                  },
+                  {
+                    "text": "아니야",
+                    "vocab": "vocab_131",
+                    "noteJa": "아니다（ちがう）のタメ口"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "지금도",
+                    "vocab": "vocab_086",
+                    "noteJa": "지금＋도"
+                  },
+                  {
+                    "text": "좋아하지",
+                    "vocab": "vocab_181",
+                    "noteJa": "좋아하다＋지（〜でしょ。grammar_050 のタメ口）"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "うん！ハンビョルさんを、好きになったよ",
+          "answers": [
+            "응! 한별 씨를 좋아하게 됐어!",
+            "응, 한별 씨를 좋아하게 됐어.",
+            "응! 한별 씨 좋아하게 됐어!",
+            "응! 나도 한별 씨를 좋아하게 됐어!",
+            "응! 한별 씨가 좋아졌어!"
+          ]
+        }
+      },
+      {
+        "task": "「うん、祈ったよ！ハンビョルさんの優勝！」と答えよう",
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "추석에는 보름달을 보면서 소원을 빌어. 너도 소원 빌었어?",
+            "pronunciation": "チュソゲヌン ボルムッタルル ボミョンソ ソウォヌル ビロ ノド ソウォン ビロッソ",
+            "japanese": "秋夕には、満月を見ながら願い事をするの。あなたも、願い事した？",
+            "expression": "normal",
+            "glosses": [
+              {
+                "text": "추석에는",
+                "vocab": "vocab_571",
+                "noteJa": "추석＋에는"
+              },
+              {
+                "text": "보름달을",
+                "vocab": "vocab_574",
+                "noteJa": "보름달＋을。［보름따를］"
+              },
+              {
+                "text": "보면서",
+                "vocab": "vocab_196",
+                "noteJa": "보다＋면서（〜しながら）"
+              },
+              {
+                "text": "소원을",
+                "vocab": "vocab_593",
+                "noteJa": "소원＋을。［소워늘］"
+              },
+              {
+                "text": "빌어",
+                "vocab": "vocab_594",
+                "noteJa": "빌다 のタメ口"
+              },
+              {
+                "text": "너도",
+                "pronunciation": "ノド",
+                "japanese": "君も",
+                "noteJa": "너＋도"
+              },
+              {
+                "text": "소원",
+                "vocab": "vocab_593"
+              },
+              {
+                "text": "빌었어",
+                "vocab": "vocab_594",
+                "noteJa": "빌다 の過去のタメ口"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "korean": "응, 빌었어! 한별 씨 우승!",
+            "pronunciation": "ウン ピロッソ ハンビョル ッシ ウスン",
+            "japanese": "うん、祈ったよ！ハンビョルさんの優勝！",
+            "correct": true,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "나도 같은 소원이야! 한별 씨, 꼭 우승해!",
+                "pronunciation": "ナド ガトゥン ソウォニヤ ハンビョル ッシ ッコク ウスンヘ",
+                "japanese": "私も、同じ願い事だよ！ハンビョルさん、絶対に優勝して！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "나도",
+                    "vocab": "vocab_129",
+                    "noteJa": "나＋도"
+                  },
+                  {
+                    "text": "같은",
+                    "pronunciation": "カトゥン",
+                    "japanese": "同じ",
+                    "noteJa": "같다（同じだ）＋은（〜な）。［가튼］"
+                  },
+                  {
+                    "text": "소원이야",
+                    "vocab": "vocab_593",
+                    "noteJa": "소원＋이야（〜だよ）"
+                  },
+                  {
+                    "text": "한별 씨",
+                    "pronunciation": "ハンビョル ッシ",
+                    "japanese": "ハンビョルさん"
+                  },
+                  {
+                    "text": "꼭",
+                    "pronunciation": "ッコク",
+                    "japanese": "必ず・絶対に"
+                  },
+                  {
+                    "text": "우승해",
+                    "vocab": "vocab_577",
+                    "noteJa": "우승하다 のタメ口（ここでは「優勝して！」）"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응, 빌 거야! 한별 씨 우승!",
+            "pronunciation": "ウン ピル ッコヤ ハンビョル ッシ ウスン",
+            "japanese": "（「祈るつもり」になる。もう祈ったことを言う）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "아직이야? 하하, 빨리 빌어!",
+                "pronunciation": "アジギヤ ハハ ッパルリ ビロ",
+                "japanese": "まだなの？ははは、早く願い事して！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "아직이야",
+                    "vocab": "vocab_325",
+                    "noteJa": "아직＋이야。「まだなの」"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "빨리",
+                    "pronunciation": "ッパルリ",
+                    "japanese": "早く"
+                  },
+                  {
+                    "text": "빌어",
+                    "vocab": "vocab_594",
+                    "noteJa": "ここでは「祈って」"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "korean": "응, 밝았어! 한별 씨 우승!",
+            "pronunciation": "ウン パルガッソ ハンビョル ッシ ウスン",
+            "japanese": "（밝다 は「明るい」。願い事は 빌다）",
+            "correct": false,
+            "reply": [
+              {
+                "speaker": "friend",
+                "korean": "밝았어? 하하, 소원 말이야!",
+                "pronunciation": "パルガッソ ハハ ソウォン マリヤ",
+                "japanese": "明るかった？ははは、願い事のことだよ！",
+                "expression": "smile",
+                "glosses": [
+                  {
+                    "text": "밝았어",
+                    "vocab": "vocab_592",
+                    "noteJa": "밝다 の過去のタメ口。［발가써］"
+                  },
+                  {
+                    "text": "하하",
+                    "pronunciation": "ハハ",
+                    "japanese": "ははは"
+                  },
+                  {
+                    "text": "소원",
+                    "vocab": "vocab_593"
+                  },
+                  {
+                    "text": "말이야",
+                    "pronunciation": "マリヤ",
+                    "japanese": "〜のことだよ",
+                    "noteJa": "말（言葉）＋이야。「〜のことを言っているんだよ」"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "freeAnswer": {
+          "prompt": "うん、祈ったよ！ハンビョルさんの優勝！",
+          "answers": [
+            "응, 빌었어! 한별 씨 우승!",
+            "응, 빌었어. 한별 씨 우승!",
+            "응! 소원 빌었어! 한별 씨 우승!",
+            "응, 소원 빌었어! 한별 씨 우승!",
+            "응, 빌었어! 한별 씨의 우승!"
+          ]
+        }
+      },
+      {
+        "lines": [
+          {
+            "speaker": "friend",
+            "korean": "아, 벌써 8시 반이야! 빨리 가자. 9시에 생방송이야!",
+            "pronunciation": "ア ポルッソ ヨドルッシ バニヤ ッパルリ ガジャ アホプシエ センバンソンイヤ",
+            "japanese": "あ、もう8時半！早く帰ろう。9時に生放送だよ！",
+            "expression": "troubled",
+            "glosses": [
+              {
+                "text": "아",
+                "pronunciation": "ア",
+                "japanese": "あ"
+              },
+              {
+                "text": "벌써",
+                "vocab": "vocab_468"
+              },
+              {
+                "text": "8시",
+                "pronunciation": "ヨドルッシ",
+                "japanese": "8時"
+              },
+              {
+                "text": "반이야",
+                "vocab": "vocab_200",
+                "noteJa": "반（半）＋이야"
+              },
+              {
+                "text": "빨리",
+                "pronunciation": "ッパルリ",
+                "japanese": "早く"
+              },
+              {
+                "text": "가자",
+                "pronunciation": "カジャ",
+                "japanese": "行こう",
+                "noteJa": "가다＋자（〜しよう。タメ口）"
+              },
+              {
+                "text": "9시에",
+                "pronunciation": "アホプシエ",
+                "japanese": "9時に"
+              },
+              {
+                "text": "생방송이야",
+                "vocab": "vocab_576",
+                "noteJa": "생방송＋이야"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章（event_126。9月15日〔水〕、추석の夕方、海辺〔busan_beach〕）。ハナと会話。タメ口。海辺の背景は昼の絵なので、「夕方、海の上に月が昇ってきた」ころにした（추석の満月は日の入りのころに昇る）。와, 달이 정말 밝지?（-죠 のタメ口 -지。grammar_050）→ 응! 한별 씨를 좋아하게 됐어!（-게 되다 のタメ口。grammar_049。第23章の「ハナに巻き込まれて自分も好きになる」）→ 응, 빌었어! 한별 씨 우승! → 빨리 가자. 9시에 생방송이야!（このあと、おばあさんの家のテレビで決勝を見る）。떴다・이렇게・같은・때문이지・말이야・존댓말 は注釈だけ。まちがいの選択肢：밝았지?・밝네요!（ていねい）・좋아하게 했어・좋아했어・빌 거야・밝았어／確認：ChatGPT（2027-01-02）"
+  }
+]

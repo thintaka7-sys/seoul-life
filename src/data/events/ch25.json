@@ -1,0 +1,267 @@
+[
+  {
+    "id": "event_122",
+    "chapter": 25,
+    "location": "home",
+    "requires": [
+      "event_121"
+    ],
+    "objectiveJa": "先生と、秋夕の話をしよう",
+    "actionJa": "授業を受ける",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "9月に入りました。第25章のはじまりです。"
+      },
+      {
+        "type": "story",
+        "id": "story_091"
+      },
+      {
+        "type": "message",
+        "textJa": "秋夕の言葉と、「〜することになる」の言い方を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_571",
+          "vocab_572",
+          "vocab_573",
+          "vocab_574"
+        ],
+        "grammar": [
+          "grammar_049"
+        ]
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "ジフンさんのカフェで、秋夕の予定を話しましょう。"
+      }
+    ],
+    "notes": "教材側で作成（2027-01-02）。第25章のはじめ。9月2日（木）の夜、ソウルの家（home）。先生とビデオ通話の授業（おはなし story_091。이제 좀 시원하죠? → 곧 추석이네요! 추석 연휴에 뭐 해요? → 그럼 부산에 가게 됐네요〔grammar_049 の導入〕→ 추석은 한국의 큰 명절이에요 → 한별 씨 결승도 추석이죠?）→ 単語4と grammar_049 → 聞き取り（listen_108）"
+  },
+  {
+    "id": "event_123",
+    "chapter": 25,
+    "location": "cafe",
+    "requires": [
+      "event_122"
+    ],
+    "objectiveJa": "カフェで、ジフンと秋夕の話をしよう",
+    "actionJa": "カフェに行く",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "9月10日、金曜日の午後。いつものカフェに来ました。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_575",
+          "vocab_576",
+          "vocab_577",
+          "vocab_578",
+          "vocab_579"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "cafe_026"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "ジフンさんは、秋夕に、ふるさとの大邱へ帰るそうです。来週はいよいよ、秋夕の連休です。"
+      }
+    ],
+    "notes": "教材側で作成（2027-01-02）。第25章。9月10日（金）の午後、いつものカフェ（cafe）。単語5 → ジフンと会話（cafe_026。추석 연휴에 뭐 해요? → 하나 씨 할머니 댁에 가게 됐어요 → 추석 밤 9시에 생방송이 있어요 → 우승하면 데뷔하게 돼요! → 지훈 씨도 추석 잘 보내세요!）→ 聞き取り（listen_109）"
+  },
+  {
+    "id": "event_124",
+    "chapter": 25,
+    "location": "station",
+    "requires": [
+      "event_123"
+    ],
+    "objectiveJa": "ハナと、KTX で釜山へ行こう",
+    "actionJa": "KTX に乗る",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "9月14日、火曜日。秋夕の連休の1日目です。朝早く、ハナとソウル駅で待ち合わせました。"
+      },
+      {
+        "type": "story",
+        "id": "story_092"
+      },
+      {
+        "type": "message",
+        "textJa": "駅で聞いた言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_580",
+          "vocab_581"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "KTX は、もうすぐ釜山に着きます。おばあさんの家へ行きましょう。"
+      }
+    ],
+    "notes": "教材側で作成（2027-01-02）。第25章。9月14日（火）、추석の連休の1日目の朝。駅（station）。おはなし story_092（人でいっぱいのソウル駅〔場面の背景 seoul_station〕→ ハナの手作りの応援うちわ → KTX〔場面の背景 ktx〕）→ 単語2 → 聞き取り（listen_110）。第15章の event_072（KTX で釜山へ）と同じく、このあとの event_125 は釜山のおばあさんの家（grandma_house。第15章で開いている）"
+  },
+  {
+    "id": "event_125",
+    "chapter": 25,
+    "location": "grandma_house",
+    "requires": [
+      "event_124"
+    ],
+    "objectiveJa": "おばあさんと、ソンピョンを作ろう",
+    "actionJa": "おばあさんに会う",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "釜山に着きました。秋夕の前の日です。"
+      },
+      {
+        "type": "story",
+        "id": "story_093"
+      },
+      {
+        "type": "message",
+        "textJa": "ソンピョンを作る言葉と、「〜でしょう・〜ですよね」の言い方を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_582",
+          "vocab_583",
+          "vocab_584",
+          "vocab_585",
+          "vocab_586",
+          "vocab_587",
+          "vocab_588",
+          "vocab_589",
+          "vocab_590"
+        ],
+        "grammar": [
+          "grammar_050"
+        ]
+      },
+      {
+        "type": "conversation",
+        "id": "grandma_house_004"
+      },
+      {
+        "type": "message",
+        "textJa": "ソンピョンが蒸し上がりました。ハナが、おばあさんの作り方を、スマートフォンにメモしています。読んでみましょう。"
+      },
+      {
+        "type": "reading",
+        "id": "reading_023"
+      },
+      {
+        "type": "listening"
+      }
+    ],
+    "notes": "教材側で作成（2027-01-02）。第25章。9月14日（火）の午後、釜山のおばあさんの家（grandma_house）。おはなし story_093（おばあさんと再会 → 송편づくり。一枚絵 songpyeon_table）→ 単語9と grammar_050 → おばあさんと会話（grandma_house_004。송편은 추석에 먹죠? → 깨하고 꿀을 넣을래요 → 할머니, 이 모양 맞죠? → 20분 후에 먹을 수 있죠?）→ 読み物（reading_023。memo：할머니의 송편 만들기）→ 聞き取り（listen_111）"
+  },
+  {
+    "id": "event_126",
+    "chapter": 25,
+    "location": "busan_beach",
+    "requires": [
+      "event_125"
+    ],
+    "objectiveJa": "秋夕の夜、ハンビョルの決勝を見よう",
+    "actionJa": "海辺へ行く",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "9月15日、水曜日。今日は秋夕です。夕方、ハナと海辺に来ました。海の上に、大きな月が昇ってきます。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_591",
+          "vocab_592",
+          "vocab_593",
+          "vocab_594"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "busan_beach_002"
+      },
+      {
+        "type": "background",
+        "id": "grandma_house"
+      },
+      {
+        "type": "story",
+        "id": "story_094"
+      },
+      {
+        "type": "background",
+        "id": "busan_beach"
+      },
+      {
+        "type": "column",
+        "id": "column_025"
+      },
+      {
+        "type": "listening"
+      }
+    ],
+    "notes": "教材側で作成（2027-01-02）。第25章。9月15日（水）、추석の夕方〜夜。海辺（busan_beach。背景は昼の絵なので「夕方、海の上に月が昇ってきた」ころにした）。単語4 → ハナと会話（busan_beach_002。와, 달이 정말 밝지? → 응! 한별 씨를 좋아하게 됐어! → 응, 빌었어! 한별 씨 우승! → 9시에 생방송이야!）→ 場面の背景を grandma_house に切り替える（施設の背景を場面の背景に使う。これまでの段 background の id は、場面の背景か施設ID）→ おはなし story_094（おばあさんの家のテレビで決勝の生放送。ハンビョルが優勝して、데뷔하게 됐어요!）→ 海辺のふだんの背景に戻す → コラム column_025（秋夕とソンピョン）→ 聞き取り（listen_112）"
+  },
+  {
+    "id": "event_127",
+    "chapter": 25,
+    "location": "grandma_house",
+    "requires": [
+      "event_126"
+    ],
+    "objectiveJa": "おばあさんにあいさつして、ソウルへ帰ろう",
+    "actionJa": "おばあさんと話す",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "9月16日、木曜日。帰る日の朝です。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_595"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "story",
+        "id": "story_095"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "chapterEnd",
+        "textJa": "第25章「釜山で秋夕」、クリアです！「〜することになる」と「〜でしょう・〜ですよね」の言い方を覚えました。おばあさんからトクサルをもらいました。ハンビョルの応援うちわが、カタログに並びました。"
+      }
+    ],
+    "notes": "教材側で作成（2027-01-02）。第25章の終わり。9月16日（木）、帰る日の朝。おばあさんの家（grandma_house）。単語1（떡살。家具の名前）→ おはなし story_095（おばあさんから떡살をもらう〔家具 furniture_068〕→ KTX → その夜、ソウルの家で先生とビデオ通話。한별 씨가 데뷔하게 됐죠? → 다음 달이면 한국에 온 지 1년이죠?〔第26章へ〕）→ 聞き取り（listen_113）→ 章の終わり。このあと、カタログにハンビョルの応援うちわ（furniture_069。afterEvent）。第16章の event_078（釜山の最後）と同じく、章の終わりは釜山の施設"
+  }
+]

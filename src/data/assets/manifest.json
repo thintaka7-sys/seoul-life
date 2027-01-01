@@ -520,6 +520,11 @@
       "src": "assets/cg/samgyetang_table.webp?v=59583046cf",
       "width": 1080,
       "height": 1920
+    },
+    "songpyeon_table": {
+      "src": "assets/cg/songpyeon_table.webp?v=6f35eabf11",
+      "width": 1080,
+      "height": 1920
     }
   },
   "books": {
@@ -1203,6 +1208,16 @@
       "src": "assets/fur/jukbuin.webp?v=363c735214",
       "width": 256,
       "height": 175
+    },
+    "tteoksal": {
+      "src": "assets/fur/tteoksal.webp?v=af4bd02e8e",
+      "width": 56,
+      "height": 256
+    },
+    "cheer_fan": {
+      "src": "assets/fur/cheer_fan.webp?v=99ebf6dda7",
+      "width": 183,
+      "height": 256
     },
     "bedding_quilt": {
       "src": "assets/fur/bedding_quilt.webp?v=09bd3ce1c8",
@@ -3004,6 +3019,60 @@
         "src": "assets/room/jukbuin_shadow.webp?v=84dbefd15c",
         "width": 450,
         "height": 360
+      },
+      "glow": null
+    },
+    "tteoksal": {
+      "box": {
+        "x": 4.1667,
+        "y": 23.2558,
+        "w": 12.5,
+        "h": 18.6047
+      },
+      "itemBox": {
+        "x": 7.0964,
+        "y": 24.4549,
+        "w": 6.9661,
+        "h": 15.6977
+      },
+      "item": {
+        "src": "assets/room/tteoksal.webp?v=ca1acd30ce",
+        "width": 135,
+        "height": 360
+      },
+      "shadow": {
+        "src": "assets/room/tteoksal_shadow.webp?v=86ef99fb3b",
+        "width": 135,
+        "height": 360
+      },
+      "glow": {
+        "src": "assets/room/tteoksal_glow.webp?v=7ce5cc713a",
+        "width": 135,
+        "height": 360
+      }
+    },
+    "cheer_fan": {
+      "box": {
+        "x": 75,
+        "y": 18.6047,
+        "w": 16.6667,
+        "h": 9.3023
+      },
+      "itemBox": {
+        "x": 78.0599,
+        "y": 19.4041,
+        "w": 9.9609,
+        "h": 8.1759
+      },
+      "item": {
+        "src": "assets/room/cheer_fan.webp?v=11136bec54",
+        "width": 180,
+        "height": 180
+      },
+      "shadow": {
+        "src": "assets/room/cheer_fan_shadow.webp?v=9dd30c1273",
+        "width": 180,
+        "height": 180
       },
       "glow": null
     }

@@ -1,0 +1,128 @@
+[
+  {
+    "id": "listen_108",
+    "afterEvent": "event_122",
+    "korean": "추석에 부산에 가게 됐어요.",
+    "pronunciation": "チュソゲ ブサネ ガゲ ドェッソヨ",
+    "japanese": "秋夕に、釜山へ行くことになりました。",
+    "distractors": [
+      {
+        "korean": "추석에 부산에 갔어요.",
+        "pronunciation": "チュソゲ ブサネ ガッソヨ",
+        "japanese": "秋夕に、釜山へ行きました。"
+      },
+      {
+        "korean": "설날에 부산에 가게 됐어요.",
+        "pronunciation": "ソルラレ ブサネ ガゲ ドェッソヨ",
+        "japanese": "お正月に、釜山へ行くことになりました。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章。가게 됐어요（行くことになりました）と 갔어요（行きました）、추석 と 설날（お正月。第15章）の聞き分け／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "listen_109",
+    "afterEvent": "event_123",
+    "korean": "추석 밤 9시에 생방송이 있어요.",
+    "pronunciation": "チュソク パム アホプシエ センバンソンイ イッソヨ",
+    "japanese": "秋夕の夜9時に、生放送があります。",
+    "distractors": [
+      {
+        "korean": "추석 밤 8시에 생방송이 있어요.",
+        "pronunciation": "チュソク パム ヨドルッシエ センバンソンイ イッソヨ",
+        "japanese": "秋夕の夜8時に、生放送があります。"
+      },
+      {
+        "korean": "추석 아침 9시에 생방송이 있어요.",
+        "pronunciation": "チュソク アチム アホプシエ センバンソンイ イッソヨ",
+        "japanese": "秋夕の朝9時に、生放送があります。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章。9시（アホプシ）と 8시（ヨドルッシ）、밤（夜）と 아침（朝）の聞き分け／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "listen_110",
+    "afterEvent": "event_124",
+    "korean": "역이 정말 복잡해요.",
+    "pronunciation": "ヨギ ジョンマル ボクチャペヨ",
+    "japanese": "駅が、本当に混んでいます。",
+    "distractors": [
+      {
+        "korean": "역이 정말 조용해요.",
+        "pronunciation": "ヨギ ジョンマル ジョヨンヘヨ",
+        "japanese": "駅が、本当に静かです。"
+      },
+      {
+        "korean": "길이 정말 복잡해요.",
+        "pronunciation": "キリ ジョンマル ボクチャペヨ",
+        "japanese": "道が、本当に混んでいます。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章。복잡해요（混んでいます）と 조용해요（静かです。第12章）、역（駅）と 길（道）の聞き分け／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "listen_111",
+    "afterEvent": "event_125",
+    "korean": "반달 모양으로 빚어요.",
+    "pronunciation": "パンダル モヤンウロ ビジョヨ",
+    "japanese": "半月の形に作ります。",
+    "distractors": [
+      {
+        "korean": "반달 모양으로 쪄요.",
+        "pronunciation": "パンダル モヤンウロ ッチョヨ",
+        "japanese": "半月の形に蒸します。"
+      },
+      {
+        "korean": "보름달 모양으로 빚어요.",
+        "pronunciation": "ポルムッタル モヤンウロ ビジョヨ",
+        "japanese": "満月の形に作ります。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章。빚어요（形づくります）と 쪄요（蒸します）、반달（半月）と 보름달（満月）の聞き分け／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "listen_112",
+    "afterEvent": "event_126",
+    "korean": "달이 정말 밝죠?",
+    "pronunciation": "タリ ジョンマル バクチョ",
+    "japanese": "月が、本当に明るいでしょう？",
+    "distractors": [
+      {
+        "korean": "달이 정말 밝네요.",
+        "pronunciation": "タリ ジョンマル バンネヨ",
+        "japanese": "月が、本当に明るいですね。"
+      },
+      {
+        "korean": "별이 정말 밝죠?",
+        "pronunciation": "ピョリ ジョンマル バクチョ",
+        "japanese": "星が、本当に明るいでしょう？"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章。밝죠（明るいでしょう。grammar_050）と 밝네요（明るいですね。grammar_033）、달（月）と 별（星）の聞き分け。별 は 한별 の 별／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "listen_113",
+    "afterEvent": "event_127",
+    "korean": "할머니, 또 올게요.",
+    "pronunciation": "ハルモニ ット オルッケヨ",
+    "japanese": "おばあさん、また来ます。",
+    "distractors": [
+      {
+        "korean": "할머니, 또 갈게요.",
+        "pronunciation": "ハルモニ ット ガルッケヨ",
+        "japanese": "おばあさん、また行きます。"
+      },
+      {
+        "korean": "할머니, 잘 쓸게요.",
+        "pronunciation": "ハルモニ チャル ッスルッケヨ",
+        "japanese": "おばあさん、大切に使います。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章。올게요（来ます）と 갈게요（行きます）、또（また）と 잘（よく・大切に）の聞き分け／確認：ChatGPT（2027-01-02）"
+  }
+]

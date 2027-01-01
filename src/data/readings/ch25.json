@@ -1,0 +1,226 @@
+[
+  {
+    "id": "reading_023",
+    "chapter": 25,
+    "titleJa": "ハナが書いた、ソンピョンの作り方",
+    "style": "memo",
+    "lines": [
+      {
+        "korean": "할머니의 송편 만들기",
+        "pronunciation": "ハルモニエ ソンピョン マンドゥルギ",
+        "japanese": "おばあちゃんの、ソンピョン作り",
+        "glosses": [
+          {
+            "text": "할머니의",
+            "vocab": "vocab_366",
+            "noteJa": "할머니＋의（〜の）。［할머니에］"
+          },
+          {
+            "text": "송편",
+            "vocab": "vocab_573"
+          },
+          {
+            "text": "만들기",
+            "vocab": "vocab_350",
+            "noteJa": "만들다＋기（〜すること）。「作り方」"
+          }
+        ]
+      },
+      {
+        "korean": "먼저 반죽을 동그랗게 만들어요.",
+        "pronunciation": "モンジョ バンジュグル ドングラケ マンドゥロヨ",
+        "japanese": "まず、生地を丸くします。",
+        "glosses": [
+          {
+            "text": "먼저",
+            "vocab": "vocab_498"
+          },
+          {
+            "text": "반죽을",
+            "vocab": "vocab_582",
+            "noteJa": "반죽＋을。［반주글］"
+          },
+          {
+            "text": "동그랗게",
+            "pronunciation": "トングラケ",
+            "japanese": "丸く",
+            "noteJa": "동그랗다（丸い）＋게（〜く）。［동그라케］"
+          },
+          {
+            "text": "만들어요",
+            "vocab": "vocab_350",
+            "noteJa": "ここでは「〜にします」"
+          }
+        ]
+      },
+      {
+        "korean": "가운데에 깨와 꿀을 넣어요. 콩도 좋아요.",
+        "pronunciation": "カウンデエ ッケワ ックルル ノオヨ コンド ジョアヨ",
+        "japanese": "真ん中に、ごまとはちみつを入れます。豆もいいです。",
+        "glosses": [
+          {
+            "text": "가운데에",
+            "vocab": "vocab_409",
+            "noteJa": "가운데＋에"
+          },
+          {
+            "text": "깨와",
+            "vocab": "vocab_583",
+            "noteJa": "깨＋와（〜と）"
+          },
+          {
+            "text": "꿀을",
+            "vocab": "vocab_584",
+            "noteJa": "꿀＋을。［꾸를］"
+          },
+          {
+            "text": "넣어요",
+            "vocab": "vocab_586"
+          },
+          {
+            "text": "콩도",
+            "vocab": "vocab_585",
+            "noteJa": "콩＋도（〜も）"
+          },
+          {
+            "text": "좋아요",
+            "vocab": "vocab_113"
+          }
+        ]
+      },
+      {
+        "korean": "반달 모양으로 예쁘게 빚어요.",
+        "pronunciation": "パンダル モヤンウロ イェップゲ ビジョヨ",
+        "japanese": "半月の形に、きれいに作ります。",
+        "glosses": [
+          {
+            "text": "반달",
+            "vocab": "vocab_589"
+          },
+          {
+            "text": "모양으로",
+            "vocab": "vocab_588",
+            "noteJa": "모양＋으로（〜に）"
+          },
+          {
+            "text": "예쁘게",
+            "vocab": "vocab_269",
+            "noteJa": "예쁘다＋게（〜く）"
+          },
+          {
+            "text": "빚어요",
+            "vocab": "vocab_587"
+          }
+        ]
+      },
+      {
+        "korean": "솔잎을 깔고 20분 쪄요.",
+        "pronunciation": "ソルリプル ッカルゴ イシップン ッチョヨ",
+        "japanese": "松の葉を敷いて、20分蒸します。",
+        "glosses": [
+          {
+            "text": "솔잎을",
+            "pronunciation": "ソルリプル",
+            "japanese": "松の葉を",
+            "noteJa": "솔（松）＋잎（葉）＋을。［솔리플］"
+          },
+          {
+            "text": "깔고",
+            "pronunciation": "ッカルゴ",
+            "japanese": "敷いて",
+            "noteJa": "깔다（敷く）＋고（〜して）"
+          },
+          {
+            "text": "20분",
+            "pronunciation": "イシップン",
+            "japanese": "20分"
+          },
+          {
+            "text": "쪄요",
+            "vocab": "vocab_590"
+          }
+        ]
+      },
+      {
+        "korean": "다 찐 후에 먹어요. 정말 맛있죠?",
+        "pronunciation": "タ ッチン フエ モゴヨ チョンマル マシッチョ",
+        "japanese": "蒸し終わったあとで食べます。本当においしいでしょう？",
+        "glosses": [
+          {
+            "text": "다",
+            "pronunciation": "タ",
+            "japanese": "すっかり",
+            "noteJa": "ここでは「すっかり」"
+          },
+          {
+            "text": "찐 후에",
+            "vocab": "vocab_590",
+            "noteJa": "찌다（蒸す）＋ㄴ 후에（〜した後に。grammar_042）"
+          },
+          {
+            "text": "먹어요",
+            "vocab": "vocab_165"
+          },
+          {
+            "text": "정말",
+            "vocab": "vocab_243"
+          },
+          {
+            "text": "맛있죠",
+            "vocab": "vocab_063",
+            "noteJa": "맛있다＋죠（〜でしょう。grammar_050）。［마싣쪼］"
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "type": "choice",
+        "questionJa": "ソンピョンの真ん中に、何を入れる？",
+        "choices": [
+          {
+            "textJa": "ごまとはちみつ",
+            "correct": true
+          },
+          {
+            "textJa": "ごまとキムチ",
+            "correct": false
+          },
+          {
+            "textJa": "はちみつとチーズ",
+            "correct": false
+          }
+        ],
+        "explanationJa": "가운데에 깨와 꿀을 넣어요 は「真ん中に、ごまとはちみつを入れます」です。깨 は「ごま」、꿀 は「はちみつ」です。콩（豆）もいいと書いてあります。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "何分、蒸す？",
+        "choices": [
+          {
+            "textJa": "20分",
+            "correct": true
+          },
+          {
+            "textJa": "10分",
+            "correct": false
+          },
+          {
+            "textJa": "30分",
+            "correct": false
+          }
+        ],
+        "explanationJa": "솔잎을 깔고 20분 쪄요 は「松の葉を敷いて、20分蒸します」です。쪄요 は「蒸します」です。"
+      },
+      {
+        "type": "find",
+        "findIn": "lines",
+        "questionJa": "「（手で形を）作ります」はどれ？本文から探して押そう",
+        "answer": "빚어요",
+        "explanationJa": "빚어요（ピジョヨ）は、生地を手で丸めたり押したりして、形を作ることです。송편 や 만두（ギョーザ）に使います。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章（event_125。おばあさんと송편を作ったあと、ハナがスマホのメモに書いた、おばあさんの송편の作り方。style: memo）。해요体の手順書き。할머니의 송편 만들기 → 먼저 반죽을 동그랗게 만들어요 → 가운데에 깨와 꿀을 넣어요. 콩도 좋아요 → 반달 모양으로 예쁘게 빚어요 → 솔잎을 깔고 20분 쪄요 → 다 찐 후에 먹어요. 정말 맛있죠?（grammar_042・050）。동그랗다・솔잎・깔다 は注釈だけ。探す問題の答えは 빚어요／確認：ChatGPT（2027-01-02）"
+  }
+]

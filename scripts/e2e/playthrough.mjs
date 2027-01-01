@@ -1136,7 +1136,8 @@ async function playEvent(ev, W) {
       if (SHOTS && ev.chapter >= FROM) await shot(`step-${W}-${ev.id}-${String(a.step).padStart(2, '0')}-${step.type}`)
     }
     // 場面の背景・おはなしの名札を、段階を進めるたびに記録する
-    const look = await evaluate(`(() => ({ bg: document.querySelector('.backdrop__sharp')?.getAttribute('src') ?? '', plates: [...document.querySelectorAll('.story .nameplate')].map((n) => n.textContent.trim()), figure: !!document.querySelector('.story .portrait'), sfx: performance.getEntriesByType('resource').map((e) => e.name).filter((n) => n.includes('/audio/sfx/')) }))()`)
+    // 声だけの話者の人影は、場面に立つ絵だけで見る。テレビ・通話の枠の中の絵（call-frame__portrait）は除く（第25章の story_094 では、テレビにハンビョルが映っている間に放送が話す。Phase 10 区切り5）
+    const look = await evaluate(`(() => ({ bg: document.querySelector('.backdrop__sharp')?.getAttribute('src') ?? '', plates: [...document.querySelectorAll('.story .nameplate')].map((n) => n.textContent.trim()), figure: !!document.querySelector('.story .portrait:not(.call-frame__portrait)'), sfx: performance.getEntriesByType('resource').map((e) => e.name).filter((n) => n.includes('/audio/sfx/')) }))()`)
     const bgKey = Object.entries(bgManifest).find(([, v]) => look.bg.endsWith(v.src))?.[0]
     if (bgKey !== undefined && bgSeen.at(-1) !== bgKey) bgSeen.push(bgKey)
     for (const plate of look.plates) platesSeen.add(plate)

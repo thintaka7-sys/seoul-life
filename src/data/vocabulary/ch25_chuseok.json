@@ -1,0 +1,616 @@
+[
+  {
+    "id": "vocab_571",
+    "korean": "추석",
+    "pronunciation": "チュソク",
+    "japanese": "秋夕（チュソク。旧暦の8月15日の祝日）",
+    "partOfSpeech": "noun",
+    "genre": "time",
+    "level": 1,
+    "example": "추석에 부산에 가요.",
+    "examplePronunciation": "チュソゲ ブサネ ガヨ",
+    "exampleJapanese": "秋夕に、釜山へ行きます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章。漢字語で「秋夕」。旧暦の8月15日。설날（お正月。vocab_363）と並ぶ、韓国の大きな名節。前の日・当日・次の日の3日が休み（2027年は 9月14日〜16日。当日は 9月15日）。한가위 とも言う。読みは 추석에［추서게］／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_572",
+    "korean": "명절",
+    "pronunciation": "ミョンジョル",
+    "japanese": "名節（お正月・秋夕などの、昔からの大きな祝日）",
+    "partOfSpeech": "noun",
+    "genre": "time",
+    "level": 1,
+    "example": "설날과 추석은 큰 명절이에요.",
+    "examplePronunciation": "ソルラルグァ チュソグン クン ミョンジョリエヨ",
+    "exampleJapanese": "お正月と秋夕は、大きな名節です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章。漢字語で「名節」。昔からの大きな祝日。설날 と 추석 が、二つの大きな名節。명절에는 고향（vocab_365）에 가는 사람이 많아요／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_573",
+    "korean": "송편",
+    "pronunciation": "ソンピョン",
+    "japanese": "ソンピョン（秋夕に食べる、半月の形のお餅）",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "추석에는 송편을 먹어요.",
+    "examplePronunciation": "チュソゲヌン ソンピョヌル モゴヨ",
+    "exampleJapanese": "秋夕には、ソンピョンを食べます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章。米の粉の生地に、ごま・豆・栗などを入れて、半月の形にし、松の葉（솔잎）を敷いて蒸したお餅（コラム）。송（松）＋편（餅）。떡（お餅。vocab_024）の一つ／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_574",
+    "korean": "보름달",
+    "pronunciation": "ポルムッタル",
+    "japanese": "満月",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "추석에는 보름달을 봐요.",
+    "examplePronunciation": "チュソゲヌン ボルムッタルル ボァヨ",
+    "exampleJapanese": "秋夕には、満月を見ます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章。보름（旧暦の15日）＋달（月）。読みは［보름딸］。추석 の満月は、一年でいちばん明るく丸い月だと言われる／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_575",
+    "korean": "결승",
+    "pronunciation": "キョルッスン",
+    "japanese": "決勝",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "결승은 추석 밤이에요.",
+    "examplePronunciation": "キョルッスンウン チュソク パミエヨ",
+    "exampleJapanese": "決勝は、秋夕の夜です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章。漢字語で「決勝」。読みは［결씅］。결승 무대（決勝の舞台）／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_576",
+    "korean": "생방송",
+    "pronunciation": "センバンソン",
+    "japanese": "生放送",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "밤 9시에 생방송이 있어요.",
+    "examplePronunciation": "パム アホプシエ センバンソンイ イッソヨ",
+    "exampleJapanese": "夜9時に、生放送があります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章。漢字語で「生放送」。생（生）＋방송（放送）／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_577",
+    "korean": "우승해요",
+    "pronunciation": "ウスンヘヨ",
+    "japanese": "優勝します",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "한별 씨가 우승했어요!",
+    "examplePronunciation": "ハンビョル ッシガ ウスンヘッソヨ",
+    "exampleJapanese": "ハンビョルさんが、優勝しました！",
+    "base": {
+      "korean": "우승하다",
+      "pronunciation": "ウスンハダ",
+      "japanese": "優勝する"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "우승해요",
+        "pronunciation": "ウスンヘヨ",
+        "parts": [
+          "우승하",
+          "여요"
+        ],
+        "wrong": [
+          "우승하요"
+        ],
+        "noteJa": "하다 で終わる言葉は 해요（하＋여 が 해 に縮む）"
+      },
+      {
+        "kind": "past",
+        "korean": "우승했어요",
+        "pronunciation": "ウスンヘッソヨ",
+        "parts": [
+          "우승하",
+          "였어요"
+        ],
+        "wrong": [
+          "우승하았어요"
+        ],
+        "noteJa": "過去の形は 했어요"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章。漢字語で「優勝」＋하다。ㅇ のあとの ㅎ は残して読む（ウスンヘヨ）／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_578",
+    "korean": "데뷔해요",
+    "pronunciation": "テブィヘヨ",
+    "japanese": "デビューします",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "한별 씨가 가수로 데뷔해요.",
+    "examplePronunciation": "ハンビョル ッシガ ガスロ デブィヘヨ",
+    "exampleJapanese": "ハンビョルさんが、歌手としてデビューします。",
+    "base": {
+      "korean": "데뷔하다",
+      "pronunciation": "テブィハダ",
+      "japanese": "デビューする"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "데뷔해요",
+        "pronunciation": "テブィヘヨ",
+        "parts": [
+          "데뷔하",
+          "여요"
+        ],
+        "wrong": [
+          "데뷔하요"
+        ],
+        "noteJa": "하다 で終わる言葉は 해요（하＋여 が 해 に縮む）"
+      },
+      {
+        "kind": "past",
+        "korean": "데뷔했어요",
+        "pronunciation": "テブィヘッソヨ",
+        "parts": [
+          "데뷔하",
+          "였어요"
+        ],
+        "wrong": [
+          "데뷔하았어요"
+        ],
+        "noteJa": "過去の形は 했어요"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章。英語の debut から。歌手・俳優などが、初めて仕事として舞台に立つこと。뷔 は ㅂ＋ㅟ（唇を丸めて「ブィ」）／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_579",
+    "korean": "추석 잘 보내세요",
+    "pronunciation": "チュソク チャル ボネセヨ",
+    "japanese": "よい秋夕を（お過ごしください）",
+    "partOfSpeech": "expression",
+    "genre": "greeting",
+    "level": 1,
+    "example": "선생님, 추석 잘 보내세요!",
+    "examplePronunciation": "ソンセンニム チュソク チャル ボネセヨ",
+    "exampleJapanese": "先生、よい秋夕をお過ごしください！",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章。추석＋잘（よく）＋보내세요（過ごしてください。보내다）。秋夕の前に、別れるときに言うあいさつ。お正月には 새해 복 많이 받으세요（vocab_360）。주말 잘 보내세요（よい週末を）のようにも言う／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_580",
+    "korean": "복잡해요",
+    "pronunciation": "ポクチャペヨ",
+    "japanese": "混んでいます・ややこしいです",
+    "partOfSpeech": "adjective",
+    "genre": "place",
+    "level": 1,
+    "example": "역이 정말 복잡해요.",
+    "examplePronunciation": "ヨギ ジョンマル ボクチャペヨ",
+    "exampleJapanese": "駅が、本当に混んでいます。",
+    "base": {
+      "korean": "복잡하다",
+      "pronunciation": "ポクチャパダ",
+      "japanese": "混んでいる・ややこしい"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "복잡해요",
+        "pronunciation": "ポクチャペヨ",
+        "parts": [
+          "복잡하",
+          "여요"
+        ],
+        "wrong": [
+          "복잡하요"
+        ],
+        "noteJa": "하다 で終わる言葉は 해요。読みは［복짜패요］"
+      },
+      {
+        "kind": "past",
+        "korean": "복잡했어요",
+        "pronunciation": "ポクチャペッソヨ",
+        "parts": [
+          "복잡하",
+          "였어요"
+        ],
+        "wrong": [
+          "복잡하았어요"
+        ],
+        "noteJa": "過去の形は 했어요。読みは［복짜패써요］"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章。漢字語で「複雑」＋하다。人や車が多くて混んでいる、ややこしい。読みは［복짜패요］。명절에는 길이 복잡해요（名節には、道が混みます）／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_581",
+    "korean": "부채",
+    "pronunciation": "プチェ",
+    "japanese": "うちわ・扇子",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "부채가 시원해요.",
+    "examplePronunciation": "プチェガ シウォネヨ",
+    "exampleJapanese": "うちわが、涼しいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章。手であおぐ、うちわや扇子。응원 부채（応援うちわ）。カタログで買える家具（furniture_069）の名前／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_582",
+    "korean": "반죽",
+    "pronunciation": "パンジュク",
+    "japanese": "（粉をこねた）生地",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "반죽을 만들어요.",
+    "examplePronunciation": "パンジュグル マンドゥロヨ",
+    "exampleJapanese": "生地を作ります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章。粉に水を入れて、こねたもの。송편・빵・만두（ギョーザ）などの生地／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_583",
+    "korean": "깨",
+    "pronunciation": "ッケ",
+    "japanese": "ごま",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "송편에 깨를 넣어요.",
+    "examplePronunciation": "ソンピョネ ッケルル ノオヨ",
+    "exampleJapanese": "ソンピョンに、ごまを入れます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章。ごま。송편 の中に入れる、いちばん人気の具（はちみつや砂糖と合わせる）。고소해요（香ばしいです）は、ごまや油のいいにおいを言う言葉／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_584",
+    "korean": "꿀",
+    "pronunciation": "ックル",
+    "japanese": "はちみつ",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "꿀이 달아요.",
+    "examplePronunciation": "ックリ ダラヨ",
+    "exampleJapanese": "はちみつが、甘いです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章。はちみつ。꿀맛（とてもおいしい味）という言い方もある／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_585",
+    "korean": "콩",
+    "pronunciation": "コン",
+    "japanese": "豆",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "저는 콩을 좋아해요.",
+    "examplePronunciation": "チョヌン コンウル ジョアヘヨ",
+    "exampleJapanese": "私は、豆が好きです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章。豆。송편 の中に入れる具の一つ。콩 の ㅋ は、強い息で言う音／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_586",
+    "korean": "넣어요",
+    "pronunciation": "ノオヨ",
+    "japanese": "入れます",
+    "partOfSpeech": "verb",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "가운데에 꿀을 넣어요.",
+    "examplePronunciation": "カウンデエ ックルル ノオヨ",
+    "exampleJapanese": "真ん中に、はちみつを入れます。",
+    "base": {
+      "korean": "넣다",
+      "pronunciation": "ノタ",
+      "japanese": "入れる"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "넣어요",
+        "pronunciation": "ノオヨ",
+        "parts": [
+          "넣",
+          "어요"
+        ],
+        "wrong": [
+          "넣아요"
+        ],
+        "noteJa": "最後の母音が ㅓ なので 어요。ㅎ は読まない（［너어요］）"
+      },
+      {
+        "kind": "past",
+        "korean": "넣었어요",
+        "pronunciation": "ノオッソヨ",
+        "parts": [
+          "넣",
+          "었어요"
+        ],
+        "wrong": [
+          "넣았어요"
+        ],
+        "noteJa": "過去の形。［너어써요］"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章。中に入れる。〈物〉을/를 넣어요。読みは［너어요］（パッチム ㅎ は、母音の前で読まない）。넣어 주세요（入れてください）／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_587",
+    "korean": "빚어요",
+    "pronunciation": "ピジョヨ",
+    "japanese": "（お餅やギョーザを）手で形づくります",
+    "partOfSpeech": "verb",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "송편을 빚어요.",
+    "examplePronunciation": "ソンピョヌル ビジョヨ",
+    "exampleJapanese": "ソンピョンを（手で）作ります。",
+    "base": {
+      "korean": "빚다",
+      "pronunciation": "ピッタ",
+      "japanese": "（こねて）形を作る"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "빚어요",
+        "pronunciation": "ピジョヨ",
+        "parts": [
+          "빚",
+          "어요"
+        ],
+        "wrong": [
+          "빚아요"
+        ],
+        "noteJa": "最後の母音が ㅣ なので 어요。読みは［비저요］"
+      },
+      {
+        "kind": "past",
+        "korean": "빚었어요",
+        "pronunciation": "ピジョッソヨ",
+        "parts": [
+          "빚",
+          "었어요"
+        ],
+        "wrong": [
+          "빚았어요"
+        ],
+        "noteJa": "過去の形。［비저써요］"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章。生地を手で丸めたり押したりして、形を作ること（こねるのは 반죽해요）。송편・만두（ギョーザ）に使う。만들어요（作ります。vocab_350）よりも、手で形を作ることをはっきり言う／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_588",
+    "korean": "모양",
+    "pronunciation": "モヤン",
+    "japanese": "形",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "반달 모양이에요.",
+    "examplePronunciation": "パンダル モヤンイエヨ",
+    "exampleJapanese": "半月の形です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章。漢字語で「模様」。この言葉では「形」という意味で使う。〈形〉 모양으로（〜の形に）。하트 모양（ハートの形）・별 모양（星の形）／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_589",
+    "korean": "반달",
+    "pronunciation": "パンダル",
+    "japanese": "半月（半分の月）",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "송편은 반달 모양이에요.",
+    "examplePronunciation": "ソンピョヌン バンダル モヤンイエヨ",
+    "exampleJapanese": "ソンピョンは、半月の形です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章。반（半分。vocab_200）＋달（月。このあと覚える）。송편 は、ふつう반달の形に作る／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_590",
+    "korean": "쪄요",
+    "pronunciation": "ッチョヨ",
+    "japanese": "蒸します",
+    "partOfSpeech": "verb",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "송편을 20분 쪄요.",
+    "examplePronunciation": "ソンピョヌル イシップン ッチョヨ",
+    "exampleJapanese": "ソンピョンを、20分蒸します。",
+    "base": {
+      "korean": "찌다",
+      "pronunciation": "ッチダ",
+      "japanese": "蒸す"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "쪄요",
+        "pronunciation": "ッチョヨ",
+        "parts": [
+          "찌",
+          "어요"
+        ],
+        "wrong": [
+          "찌아요"
+        ],
+        "noteJa": "ㅣ と ㅓ がくっついて ㅕ になる（마셔요 と同じ）"
+      },
+      {
+        "kind": "past",
+        "korean": "쪘어요",
+        "pronunciation": "ッチョッソヨ",
+        "parts": [
+          "찌",
+          "었어요"
+        ],
+        "wrong": [
+          "찌았어요"
+        ],
+        "noteJa": "過去の形。ㅣ と ㅓ がくっついて 쪘"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章。湯気で、蒸して火を通す。송편 は、松の葉（솔잎）を敷いて蒸す。ㅉ は、のどをしめて強く言う音／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_591",
+    "korean": "달",
+    "pronunciation": "タル",
+    "japanese": "月（空の月）",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "달이 정말 커요.",
+    "examplePronunciation": "タリ ジョンマル コヨ",
+    "exampleJapanese": "月が、本当に大きいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章。空の月。한 달（1か月。vocab_240）の 달 と同じ形・読み。ここでは空の月。보름달（満月）・반달（半月）／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_592",
+    "korean": "밝아요",
+    "pronunciation": "パルガヨ",
+    "japanese": "明るいです",
+    "partOfSpeech": "adjective",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "오늘 밤은 달이 밝아요.",
+    "examplePronunciation": "オヌル バムン ダリ バルガヨ",
+    "exampleJapanese": "今夜は、月が明るいです。",
+    "base": {
+      "korean": "밝다",
+      "pronunciation": "パクタ",
+      "japanese": "明るい"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "밝아요",
+        "pronunciation": "パルガヨ",
+        "parts": [
+          "밝",
+          "아요"
+        ],
+        "wrong": [
+          "밝어요"
+        ],
+        "noteJa": "最後の母音が ㅏ なので 아요。読みは［발가요］（ㄺ の ㄹ は前に残り、ㄱ は次の音に移る。ㄹ と ㄱ の両方が聞こえる）"
+      },
+      {
+        "kind": "past",
+        "korean": "밝았어요",
+        "pronunciation": "パルガッソヨ",
+        "parts": [
+          "밝",
+          "았어요"
+        ],
+        "wrong": [
+          "밝었어요"
+        ],
+        "noteJa": "過去の形。［발가써요］"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章。光が多くて明るい。밝다 だけのときの読みは［박따］、밝아요 は［발가요］。맑아요（晴れています。vocab_341）と形が似ているので注意／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_593",
+    "korean": "소원",
+    "pronunciation": "ソウォン",
+    "japanese": "願い事・願い",
+    "partOfSpeech": "noun",
+    "genre": "feelings",
+    "level": 1,
+    "example": "소원을 빌어요.",
+    "examplePronunciation": "ソウォヌル ビロヨ",
+    "exampleJapanese": "願い事をします。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章。漢字語で「所願」。소원을 빌어요（願い事をする）。추석 の満月に、願い事をする人が多い／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_594",
+    "korean": "빌어요",
+    "pronunciation": "ピロヨ",
+    "japanese": "祈ります・（願い事を）します",
+    "partOfSpeech": "verb",
+    "genre": "feelings",
+    "level": 1,
+    "example": "보름달에 소원을 빌어요.",
+    "examplePronunciation": "ポルムッタレ ソウォヌル ビロヨ",
+    "exampleJapanese": "満月に、願い事をします。",
+    "base": {
+      "korean": "빌다",
+      "pronunciation": "ピルダ",
+      "japanese": "祈る・願う"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "빌어요",
+        "pronunciation": "ピロヨ",
+        "parts": [
+          "빌",
+          "어요"
+        ],
+        "wrong": [
+          "빌아요"
+        ],
+        "noteJa": "最後の母音が ㅣ なので 어요"
+      },
+      {
+        "kind": "past",
+        "korean": "빌었어요",
+        "pronunciation": "ピロッソヨ",
+        "parts": [
+          "빌",
+          "었어요"
+        ],
+        "wrong": [
+          "빌았어요"
+        ],
+        "noteJa": "過去の形"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章。願いがかなうように祈る。소원을 빌어요 の形でよく使う／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_595",
+    "korean": "떡살",
+    "pronunciation": "ットクサル",
+    "japanese": "餅の模様の型（トクサル）",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "떡살로 떡에 모양을 찍어요.",
+    "examplePronunciation": "ットクサルロ ットゲ モヤンウル ッチゴヨ",
+    "exampleJapanese": "トクサルで、お餅に模様をつけます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第25章。お餅（절편 など）の表面に押して、花などの模様をつける型。木や陶磁器で作る（木の物には、長い板に模様がいくつも彫ってある物もある）。一つの言葉として覚える。読みは［떡쌀］。カタログの家具（furniture_068）の名前／確認：ChatGPT（2027-01-02）"
+  }
+]
