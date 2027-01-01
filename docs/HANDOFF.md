@@ -75,7 +75,7 @@
 - 作ったもの：新しい仕組みはない（SCENE_BACKGROUNDS に2つ足しただけ）。e2e の phase4 の経験値を、物語とつながる家具のいちばん高い Lv. から計算するようにした
 - 決めたこと：DECISIONS「Phase 10 で決めたこと」の区切り4（扇風機とカーテン・竹夫人とラグは直しが要らない〔計画の前に試して、人間が了解〕）
 - 写真：`e2e-output/ch24shots/`（参鶏湯の店 shop-*・一枚絵 cg-*・夜の漢江とハンビョル hangang-*・park_007 の3つの表情・終えたあとの市場と公園 market-back-*・park-back-*・会話 conv-375-*・読み物 reading-375-*・文法カード grammar-*・基本ドリル drill-*・HUD hud-done-*）、`e2e-output/roomshot24/`（「部屋を飾る」の部屋の絵・扇風機×カーテン4と頭の拡大・竹夫人×布団4・ラグ7とすきまの拡大・カタログの絵の拡大）、`e2e-output/remodel/combos/furniture_066_fan.png`。一時的なスクリプトはコミットしていない
-- e2e（手元の preview。2027-01-01）：playthrough --from 24（2つの幅・--shots）372・--from 1（375）2855・remodel 26・webkit --chapters 24 104・figures（grammar_047・048、320・375・1280）1188 のうち 1182（NG 6件は前からの幅320 の札）・chapters 301・phase4 196・screens 79・old-saves 25。単体テスト 1329件・typecheck・lint・build もエラーなし、`content:status --strict` は1186件すべて確認済み、quiz-list.md を作り直した（120か所・選択肢にしない組33）
+- e2e（手元の preview。2027-01-01）：playthrough --from 24（2つの幅・--shots）372・--from 1（375）2855・remodel 26・webkit --chapters 24 104・figures（grammar_047・048、320・375・1280）1188 のうち 1182（NG 6件は前からの幅320 の札）・chapters 301・phase4 196・screens 79・old-saves 25。単体テスト 1329件・typecheck・lint・build もエラーなし、`content:status --strict` は1186件すべて確認済み、quiz-list.md を作り直した（120か所・選択肢にしない組33）。公開URL（4a33397。Actions は success。1〜2分待ってから）：howto 45（`--commit 4a33397`）・playthrough --from 24（2つの幅）372・remodel --no-combos 23・phase4 196・chapters 301、すべて OK
 - 次：人間の承認のあと、区切り5（第25章）。教材が届いたら、計画から
 
 Phase 9 で入れたもの（くわしくは docs/archive/HANDOFF_phase9-complete.md の2章、決めたことは docs/DECISIONS.md「Phase 9 で決めたこと」）：第16〜20章（釜山の地区〔おばあさんの家・海辺・魚市場〕・映画館・家に友達を招く・先生に会う・桜の公園）、ハナのおばあさん・映画館の人の立ち絵、場面の背景 `cherry_park`、2冊目の絵本「흥부와 놀부」、図の種類「表」、図の読みの行の折り返し、基礎ドリルの一覧の並び、実績「第2部クリア」、家具10点、WebKit の e2e。第20章で第2部の物語を閉じた。
