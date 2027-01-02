@@ -46,6 +46,15 @@ if (!Number.isInteger(FROM) || FROM < 1 || !Number.isInteger(TO) || TO < FROM ||
 
 // ---------- 教材（データの並び順は、ファイル名順 → ファイルの中の順。ゲームと同じ） ----------
 const readJson = (p) => JSON.parse(readFileSync(new URL(`../../src/data/${p}`, import.meta.url), 'utf8'))
+// レベル（GAME_SPEC 7-2。src/game/progression/level.ts と同じ計算）：表（balance.json の levels.thresholds）の最後より先は、stepAfter ずつ増える。
+// 表は Lv.15 まで。Lv.16 の家具（第26章のハンビョルのペンライト。Phase 10 区切り6）で初めて表の外に出た（それまでの表の数だけ数える書き方では Lv.15 と出ていた）
+const LEVELS = readJson('game/balance.json').levels
+const thresholdOf = (level) => (level <= 1 ? 0 : (LEVELS.thresholds[level - 1] ?? LEVELS.thresholds.at(-1) + (level - LEVELS.thresholds.length) * LEVELS.stepAfter))
+const levelOfXp = (xp) => {
+  let level = 1
+  while (thresholdOf(level + 1) <= xp) level++
+  return level
+}
 const readDir = (d) =>
   readdirSync(new URL(`../../src/data/${d}/`, import.meta.url))
     .filter((f) => f.endsWith('.json'))
@@ -248,8 +257,7 @@ async function bgmRequested(track, ms = 10000) {
  * 足す量は、まだ持っていないカタログの家具をすべて買えるだけ（いちばん高いレベルの経験値・値段の合計のコイン）
  */
 async function dumpFurnitureExtra(save) {
-  const thresholds = readJson('game/balance.json').levels.thresholds
-  const levelOf = (xp) => thresholds.filter((t) => xp >= t).length
+  const levelOf = levelOfXp
   const top = furniture.filter((f) => f.price !== null && f.level !== null).sort((a, b) => b.level - a.level || b.price - a.price)[0]
   const level = levelOf(save.stats.xp)
   const canBuy = level >= top.level && save.stats.coins >= top.price
@@ -257,7 +265,7 @@ async function dumpFurnitureExtra(save) {
   if (canBuy) return
   const catalog = furniture.filter((f) => f.price !== null && f.level !== null && save.home.owned[f.id] === undefined)
   const extra = structuredClone(save)
-  extra.stats.xp = Math.max(save.stats.xp, thresholds[Math.max(...catalog.map((f) => f.level)) - 1])
+  extra.stats.xp = Math.max(save.stats.xp, thresholdOf(Math.max(...catalog.map((f) => f.level))))
   extra.stats.coins = Math.max(save.stats.coins, catalog.reduce((sum, f) => sum + f.price, 0))
   const path = writeExport(SAVE_POINTS_DIR, FURNITURE_EXTRA.file, extra)
   console.log(`セーブデータを書き出した：${path}（${FURNITURE_EXTRA.ja}。Lv.${level} → Lv.${levelOf(extra.stats.xp)}（経験値 ${save.stats.xp} → ${extra.stats.xp}）・コイン ${save.stats.coins} → ${extra.stats.coins}）`)
@@ -317,11 +325,10 @@ async function dumpNoteRetry(W) {
  */
 async function dumpFurnitureAll(W, final) {
   if (SAVE_POINTS_DIR === null || savePointsDone.has(FURNITURE_ALL.file) || savePointsWidth !== W) return
-  const thresholds = readJson('game/balance.json').levels.thresholds
-  const levelOf = (xp) => thresholds.filter((t) => xp >= t).length
+  const levelOf = levelOfXp
   const targets = FURNITURE_ALL.buy.map((id) => furniture.find((f) => f.id === id))
   const start = structuredClone(final)
-  const needXp = thresholds[Math.max(...targets.map((f) => f.level)) - 1]
+  const needXp = thresholdOf(Math.max(...targets.map((f) => f.level)))
   const needCoins = targets.reduce((sum, f) => sum + f.price, 0)
   const added = { xp: Math.max(0, needXp - start.stats.xp), coins: Math.max(0, needCoins - start.stats.coins) }
   start.stats.xp += added.xp
@@ -829,8 +836,7 @@ async function checkStoryFurniture(ev, P) {
   // 買えるか（レベル・コイン）。はじめから通しで遊んだとき（--from 1）は、第19章からの家具を、その章のころのレベル・コインで買えることを確かめる
   // （第19章の韓国の地図は、初めての Lv.11 の家具。Phase 9 区切り4）。第18章までの家具と、途中の章から始めたとき（作ったセーブデータ）は記録だけ
   const { stats } = await saved()
-  const thresholds = readJson('game/balance.json').levels.thresholds
-  const level = thresholds.filter((t) => stats.xp >= t).length
+  const level = levelOfXp(stats.xp)
   for (const f of items.filter((x) => x.price !== null && x.level !== null)) {
     const kind = await evaluate(`(document.querySelector('.catalog-item[data-id="${f.id}"]')?.className.match(/catalog-item--(\\w+)/) ?? [])[1] ?? null`)
     const note = `Lv.${level}（経験値 ${stats.xp}）・コイン ${stats.coins}。${f.nameJa} は Lv.${f.level}・${f.price}コイン。カタログでは ${kind}`
@@ -1097,6 +1103,9 @@ async function playEvent(ev, W) {
   let teacherCalled = false
   // おはなしで場面に立った人（第20章で、ハナのおばあさんが釜山の外のソウルの公園に立つ。Phase 9 区切り5）
   const storyStood = new Set()
+  // おはなしで、通話・テレビの枠を出したか・枠と一緒に立ち絵を出したか（枠を出している間は立ち絵を出さない。テレビは Phase 10 区切り3、ふつうの通話の枠は区切り6 の Q1 の A）
+  let callFrameSeen = false
+  let callWithPortrait = false
   let sfxTapped = false
   const voiceOnlyRoles = [...characters.values()].filter((c) => c.voiceOnly === true).map((c) => c.roleJa)
   let draft = false
@@ -1144,7 +1153,9 @@ async function playEvent(ev, W) {
     for (const name of look.sfx) sfxLoaded.add(name.split('?')[0])
     if (look.figure && look.plates.some((p) => voiceOnlyRoles.includes(p))) voiceWithFigure = true
     if (step.type === 'story') {
-      const t = await evaluate(`({ stood: document.querySelector('.story .story__portrait')?.dataset.character ?? null, called: document.querySelector('.story .call-frame__portrait')?.dataset.character === 'teacher' })`)
+      const t = await evaluate(`({ stood: document.querySelector('.story .story__portrait')?.dataset.character ?? null, called: document.querySelector('.story .call-frame__portrait')?.dataset.character === 'teacher', frame: !!document.querySelector('.story__stage .call-frame') })`)
+      if (t.frame) callFrameSeen = true
+      if (t.frame && t.stood !== null) callWithPortrait = true
       if (t.stood === 'teacher') teacherStood = true
       if (t.stood !== null) storyStood.add(t.stood)
       if (t.called) teacherCalled = true
@@ -1282,7 +1293,9 @@ async function playEvent(ev, W) {
     if (!events.filter((e) => e.chapter === ev.chapter).every((e) => after.progress.completedEvents.includes(e.id))) continue
     const named = await waitFor(`[...document.querySelectorAll('.toast')].some((t) => t.textContent.includes(${JSON.stringify(`「${a.titleJa}」`)}))`, 4000)
     check(`${P}：第${ev.chapter}章を終えたので、実績「${a.titleJa}」を達成し、知らせに出す`, after.achievements[a.id] !== undefined && named, await toast())
+    if (SHOTS && ev.chapter >= FROM) await shot(`achievement-${W}-${ev.id}-${a.id}`)
   }
+  if (callFrameSeen) check(`${P}：おはなしで通話・テレビの枠を出している間は、立ち絵を出さない（枠を閉じると戻る）`, !callWithPortrait)
   const expectedCg = cgOfEvent(ev)
   if (expectedCg.length > 0) {
     check(`${P}：おはなしの一枚絵（${expectedCg.join('・')}）を、画面いっぱいに出す`, expectedCg.every((k) => cgSeen.has(k)) && cgSeen.size === expectedCg.length, [...cgSeen].join('・'))
@@ -1299,6 +1312,7 @@ async function playEvent(ev, W) {
   // 場所がふさがっていれば、置いてある家具はそのまま（第11章のスノードームは、第10章でもらった花びんと同じ窓のそば）
   for (const item of furniture.filter((f) => f.giftEvent === ev.id)) {
     check(`${P}：「🎁 家具「${item.nameJa}」をもらいました」と知らせる`, (await toast()).includes(`🎁 家具「${item.nameJa}」をもらいました`), await toast())
+    if (SHOTS && ev.chapter >= FROM) await shot(`gift-${W}-${ev.id}-${item.id}`)
     const empty = placementBefore[item.slot] === undefined
     const placed = after.home.placement[item.slot] === item.id
     check(

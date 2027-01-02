@@ -1,0 +1,128 @@
+[
+  {
+    "id": "listen_114",
+    "afterEvent": "event_128",
+    "korean": "이제 한국 생활에 익숙한 것 같아요.",
+    "pronunciation": "イジェ ハングク センファレ イクスカン ゴッ カタヨ",
+    "japanese": "もう、韓国の生活に慣れているみたいです。",
+    "distractors": [
+      {
+        "korean": "이제 한국 생활에 익숙해요.",
+        "pronunciation": "イジェ ハングク センファレ イクスケヨ",
+        "japanese": "もう、韓国の生活に慣れています。"
+      },
+      {
+        "korean": "이제 한국 음식에 익숙한 것 같아요.",
+        "pronunciation": "イジェ ハングク ウムシゲ イクスカン ゴッ カタヨ",
+        "japanese": "もう、韓国の食べ物に慣れているみたいです。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第26章。익숙한 것 같아요（慣れているみたいです。grammar_051）と 익숙해요（慣れています）、생활（生活）と 음식（食べ物）の聞き分け／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "listen_115",
+    "afterEvent": "event_129",
+    "korean": "토요일에 우리 집에 놀러 오세요.",
+    "pronunciation": "トヨイレ ウリ ジベ ノルロ オセヨ",
+    "japanese": "土曜日に、うちに遊びに来てください。",
+    "distractors": [
+      {
+        "korean": "토요일에 우리 집에 놀러 가세요.",
+        "pronunciation": "トヨイレ ウリ ジベ ノルロ ガセヨ",
+        "japanese": "土曜日に、うちに遊びに行ってください。"
+      },
+      {
+        "korean": "토요일에 카페에 놀러 오세요.",
+        "pronunciation": "トヨイレ カペエ ノルロ オセヨ",
+        "japanese": "土曜日に、カフェに遊びに来てください。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第26章。놀러 오세요（遊びに来てください）と 놀러 가세요（遊びに行ってください）、우리 집（うち）と 카페（カフェ）の聞き分け／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "listen_116",
+    "afterEvent": "event_130",
+    "korean": "비가 올 것 같아요.",
+    "pronunciation": "ピガ オル ッコッ カタヨ",
+    "japanese": "雨が降りそうです。",
+    "distractors": [
+      {
+        "korean": "비가 온 것 같아요.",
+        "pronunciation": "ピガ オン ゴッ カタヨ",
+        "japanese": "雨が降ったみたいです。"
+      },
+      {
+        "korean": "눈이 올 것 같아요.",
+        "pronunciation": "ヌニ オル ッコッ カタヨ",
+        "japanese": "雪が降りそうです。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第26章。올 것 같아요（これから）と 온 것 같아요（したこと）。grammar_051 の表。비（雨）と 눈（雪）の聞き分け／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "listen_117",
+    "afterEvent": "event_131",
+    "korean": "방에 러그를 깔아요.",
+    "pronunciation": "パンエ ルグルル ッカラヨ",
+    "japanese": "部屋に、ラグを敷きます。",
+    "distractors": [
+      {
+        "korean": "방에 이불을 깔아요.",
+        "pronunciation": "パンエ イブルル ッカラヨ",
+        "japanese": "部屋に、布団を敷きます。"
+      },
+      {
+        "korean": "방에 커튼을 달아요.",
+        "pronunciation": "パンエ コトゥヌル ダラヨ",
+        "japanese": "部屋に、カーテンをつけます。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第26章。러그（ラグ）と 이불（布団。第21章）、깔아요（敷きます）と 달아요（つけます。第21章）の聞き分け／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "listen_118",
+    "afterEvent": "event_132",
+    "korean": "응원봉을 흔들어요.",
+    "pronunciation": "ウンウォンボンウル フンドゥロヨ",
+    "japanese": "ペンライトを振ります。",
+    "distractors": [
+      {
+        "korean": "손을 흔들어요.",
+        "pronunciation": "ソヌル フンドゥロヨ",
+        "japanese": "手を振ります。"
+      },
+      {
+        "korean": "응원봉을 사요.",
+        "pronunciation": "ウンウォンボンウル サヨ",
+        "japanese": "ペンライトを買います。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第26章。응원봉（ペンライト）と 손（手）、흔들어요（振ります）と 사요（買います）の聞き分け／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "listen_119",
+    "afterEvent": "event_133",
+    "korean": "다음 목표는 중급이에요.",
+    "pronunciation": "タウム モクピョヌン ジュングビエヨ",
+    "japanese": "次の目標は、中級です。",
+    "distractors": [
+      {
+        "korean": "다음 목표는 초급이에요.",
+        "pronunciation": "タウム モクピョヌン チョグビエヨ",
+        "japanese": "次の目標は、初級です。"
+      },
+      {
+        "korean": "다음 시험은 중급이에요.",
+        "pronunciation": "タウム シホムン ジュングビエヨ",
+        "japanese": "次の試験は、中級です。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第26章。중급（中級）と 초급（初級）、목표（目標）と 시험（試験。第22章）の聞き分け／確認：ChatGPT（2027-01-02）"
+  }
+]

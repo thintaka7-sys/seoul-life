@@ -1,0 +1,244 @@
+[
+  {
+    "id": "event_128",
+    "chapter": 26,
+    "location": "home",
+    "requires": [
+      "event_127"
+    ],
+    "objectiveJa": "先生と、1年の話をしよう",
+    "actionJa": "授業を受ける",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "10月になりました。第26章のはじまりです。第3部の最後の章です。"
+      },
+      {
+        "type": "story",
+        "id": "story_096"
+      },
+      {
+        "type": "message",
+        "textJa": "「〜みたいです・〜ようです」の言い方と、1年の言葉を覚えましょう。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_596",
+          "vocab_597",
+          "vocab_598",
+          "vocab_599",
+          "vocab_600",
+          "vocab_601"
+        ],
+        "grammar": [
+          "grammar_051"
+        ]
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "ジフンさんのカフェで、パーティーに誘いましょう。"
+      }
+    ],
+    "notes": "教材側で作成（2027-01-02）。第26章のはじめ。10月1日（金）の夜、ソウルの家（home）。先生とビデオ通話の授業とハナのメッセージ（おはなし story_096。한국에 온 지 1년이 지났죠? → 지금은 한국 생활에 정말 익숙한 것 같아요〔grammar_051 の導入〕→ 다음 주 토요일은 한글날이에요 → ハナ：한글날에 너네 집에서 1년 파티 하자! 한별 씨 뮤직비디오도 그날 저녁 6시에 공개돼!）→ 単語6と grammar_051 → 聞き取り（listen_114）。第25章の event_127 のあと"
+  },
+  {
+    "id": "event_129",
+    "chapter": 26,
+    "location": "cafe",
+    "requires": [
+      "event_128"
+    ],
+    "objectiveJa": "カフェで、ジフンをパーティーに誘おう",
+    "actionJa": "カフェに行く",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "10月4日、月曜日。開天節（10月3日）の振替休日です。いつものカフェに来ました。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_602",
+          "vocab_603",
+          "vocab_604"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "cafe_027"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "ジフンさんが、いちごのケーキを持って来てくれることになりました。"
+      }
+    ],
+    "notes": "教材側で作成（2027-01-02）。第26章。10月4日（月。開天節〔10月3日・日〕の代替公休日）の午後、いつものカフェ（cafe）。単語3 → ジフンと会話（cafe_027。토요일에 우리 집에 놀러 오세요! → 한국에 온 지 1년이 돼서, 파티를 해요 → 딸기 케이크가 좋은 것 같아요 → 하나 씨는 일찍 올 것 같아요）→ 聞き取り（listen_115）"
+  },
+  {
+    "id": "event_130",
+    "chapter": 26,
+    "location": "market",
+    "requires": [
+      "event_129"
+    ],
+    "objectiveJa": "市場で、パーティーの買い物をしよう",
+    "actionJa": "市場に行く",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "10月8日、金曜日の夕方。パーティーは、明日です。市場へ、買い物に来ました。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_605",
+          "vocab_606"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "conversation",
+        "id": "market_011"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "message",
+        "textJa": "おかみさんが、店を閉めてから、パーティーに来てくれることになりました。"
+      }
+    ],
+    "notes": "教材側で作成（2027-01-02）。第26章。10月8日（金）の夕方、市場（market）。単語2 → おかみさんと会話（market_011。내일 파티가 있어서, 장 보러 왔어요 → 여섯 명쯤 올 것 같아요 → 친구들이 이 부침개를 좋아할 것 같아요 → 이모도 내일 놀러 오세요! → おかみ：비가 올 것 같아요）→ 聞き取り（listen_116）。第20章の market_007（花見のキンパ）とちがい、注文（order）はない"
+  },
+  {
+    "id": "event_131",
+    "chapter": 26,
+    "location": "home",
+    "requires": [
+      "event_130"
+    ],
+    "objectiveJa": "ハングルの日、家でパーティーの準備をしよう",
+    "actionJa": "ハナを迎える",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "10月9日、土曜日。ハングルの日。パーティーの日です。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_607",
+          "vocab_608"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "story",
+        "id": "story_097"
+      },
+      {
+        "type": "conversation",
+        "id": "home_023"
+      },
+      {
+        "type": "listening"
+      }
+    ],
+    "notes": "教材側で作成（2027-01-02）。第26章。10月9日（土）、한글날の朝〜午後。ソウルの家（home）。単語2 → おはなし story_097（ハナから紅葉色のラグ〔家具 furniture_070。もらう〕）→ スジンと会話（home_023。와, 맛있을 것 같아요! → 하나 씨가 준 선물이에요 → 지금은 조금 잘하는 것 같아요）→ 聞き取り（listen_117）。スジンは家の中に来る（第20章の event_096 のように entrance の背景にはしない）"
+  },
+  {
+    "id": "event_132",
+    "chapter": 26,
+    "location": "home",
+    "requires": [
+      "event_131"
+    ],
+    "objectiveJa": "みんなと、1年のお祝いをしよう",
+    "actionJa": "パーティーを始める",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "夕方になりました。もうすぐ6時です。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_609",
+          "vocab_610",
+          "vocab_611"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "story",
+        "id": "story_098"
+      },
+      {
+        "type": "conversation",
+        "id": "home_024"
+      },
+      {
+        "type": "listening"
+      }
+    ],
+    "notes": "教材側で作成（2027-01-02）。第26章。10月9日（土）の夕方、ソウルの家（home）。単語3 → おはなし story_098（ジフン・おかみが来る → 一枚絵 cake_toast で乾杯 → 6時、ハンビョルのデビュー曲のミュージックビデオ〔テレビの枠〕→ おばあさんからビデオ通話）→ ハナと会話（home_024。응, 정말 좋은 것 같아! → 인기가 정말 많을 것 같아! → 1년이 정말 빨리 지난 것 같아）→ 聞き取り（listen_118）"
+  },
+  {
+    "id": "event_133",
+    "chapter": 26,
+    "location": "home",
+    "requires": [
+      "event_132"
+    ],
+    "objectiveJa": "先生と、韓国での1年をふり返ろう",
+    "actionJa": "授業を受ける",
+    "steps": [
+      {
+        "type": "message",
+        "textJa": "夜になりました。みんなが帰って、部屋が静かになりました。"
+      },
+      {
+        "type": "learn",
+        "vocabulary": [
+          "vocab_612",
+          "vocab_613",
+          "vocab_614",
+          "vocab_615"
+        ],
+        "grammar": []
+      },
+      {
+        "type": "story",
+        "id": "story_099"
+      },
+      {
+        "type": "message",
+        "textJa": "その夜、1年の日記を書きました。読んでみましょう。"
+      },
+      {
+        "type": "reading",
+        "id": "reading_024"
+      },
+      {
+        "type": "column",
+        "id": "column_026"
+      },
+      {
+        "type": "listening"
+      },
+      {
+        "type": "chapterEnd",
+        "textJa": "第26章「韓国生活1年」、クリアです！「〜みたいです・〜ようです」の言い方と、これまでの言い方を組み合わせて、1年をふり返りました。これで、初級の韓国語を、ひととおり学びました。韓国での1年、本当におつかれさまでした！ハナから紅葉色のラグをもらいました。ハンビョルのペンライトが、カタログに並びました。"
+      }
+    ],
+    "notes": "教材側で作成（2027-01-02）。第26章の終わり・第3部の終わり。10月9日（土）の夜、ソウルの家（home）。単語4 → おはなし story_099（先生と1年をふり返る〔1년 동안 정말 잘했어요. 이제 초급 한국어는 다 배웠어요 → 좋은 추억이 정말 많은 것 같아요 → 다음 목표는 뭐예요?〕→ ナレーションで第3部の物語と初級を閉じる）→ 読み物（reading_024。日記）→ コラム（column_026。한글날）→ 聞き取り（listen_119）→ 章の終わり。実績「初級クリア」（GAME_SPEC 5章 第26章）は、このイベントを終えたとき"
+  }
+]

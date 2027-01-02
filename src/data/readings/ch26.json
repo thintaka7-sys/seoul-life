@@ -1,0 +1,314 @@
+[
+  {
+    "id": "reading_024",
+    "chapter": 26,
+    "titleJa": "韓国に来て1年の日記",
+    "style": "diary",
+    "lines": [
+      {
+        "korean": "10월 9일 토요일, 한글날",
+        "pronunciation": "シウォル グイル トヨイル ハングルラル",
+        "japanese": "10月9日、土曜日、ハングルの日",
+        "glosses": [
+          {
+            "text": "10월",
+            "pronunciation": "シウォル",
+            "japanese": "10月",
+            "noteJa": "［시월］"
+          },
+          {
+            "text": "9일",
+            "pronunciation": "クイル",
+            "japanese": "9日"
+          },
+          {
+            "text": "토요일",
+            "pronunciation": "トヨイル",
+            "japanese": "土曜日"
+          },
+          {
+            "text": "한글날",
+            "vocab": "vocab_596"
+          }
+        ]
+      },
+      {
+        "korean": "오늘은 한국 생활 1년 축하 파티를 했어요.",
+        "pronunciation": "オヌルン ハングク センファル イルリョン チュカ パティルル ヘッソヨ",
+        "japanese": "今日は、韓国生活1年のお祝いパーティーをしました。",
+        "glosses": [
+          {
+            "text": "오늘은",
+            "vocab": "vocab_045",
+            "noteJa": "오늘＋은"
+          },
+          {
+            "text": "한국",
+            "vocab": "vocab_029"
+          },
+          {
+            "text": "생활",
+            "vocab": "vocab_241"
+          },
+          {
+            "text": "1년",
+            "pronunciation": "イルリョン",
+            "japanese": "1年"
+          },
+          {
+            "text": "축하",
+            "vocab": "vocab_255",
+            "noteJa": "축하해요 の 축하（お祝い）。［추카］"
+          },
+          {
+            "text": "파티를",
+            "vocab": "vocab_348",
+            "noteJa": "파티＋를"
+          },
+          {
+            "text": "했어요",
+            "pronunciation": "ヘッソヨ",
+            "japanese": "しました",
+            "noteJa": "하다 の過去の形"
+          }
+        ]
+      },
+      {
+        "korean": "하나 씨, 지훈 씨, 수진 씨, 시장 이모가 우리 집에 왔어요.",
+        "pronunciation": "ハナ ッシ チフン ッシ スジン ッシ シジャン イモガ ウリ ジベ ワッソヨ",
+        "japanese": "ハナさん、ジフンさん、スジンさん、市場のおかみさんが、うちに来ました。",
+        "glosses": [
+          {
+            "text": "하나 씨",
+            "pronunciation": "ハナ ッシ",
+            "japanese": "ハナさん"
+          },
+          {
+            "text": "지훈 씨",
+            "pronunciation": "チフン ッシ",
+            "japanese": "ジフンさん"
+          },
+          {
+            "text": "수진 씨",
+            "pronunciation": "スジン ッシ",
+            "japanese": "スジンさん"
+          },
+          {
+            "text": "시장",
+            "vocab": "vocab_169"
+          },
+          {
+            "text": "이모가",
+            "vocab": "vocab_170",
+            "noteJa": "이모＋가。市場のおかみさんを、親しみをこめて呼ぶ言い方（第7章）"
+          },
+          {
+            "text": "우리",
+            "vocab": "vocab_125"
+          },
+          {
+            "text": "집에",
+            "vocab": "vocab_009",
+            "noteJa": "집＋에"
+          },
+          {
+            "text": "왔어요",
+            "vocab": "vocab_340",
+            "noteJa": "오다 の過去の形"
+          }
+        ]
+      },
+      {
+        "korean": "하나 씨가 단풍색 러그를 선물로 줬어요.",
+        "pronunciation": "ハナ ッシガ ダンプンセク ルグルル ソンムルロ ジュォッソヨ",
+        "japanese": "ハナさんが、紅葉の色のラグを、プレゼントにくれました。",
+        "glosses": [
+          {
+            "text": "하나 씨가",
+            "pronunciation": "ハナ ッシガ",
+            "japanese": "ハナさんが"
+          },
+          {
+            "text": "단풍색",
+            "vocab": "vocab_607",
+            "noteJa": "단풍＋색（色）"
+          },
+          {
+            "text": "러그를",
+            "vocab": "vocab_077",
+            "noteJa": "러그＋를"
+          },
+          {
+            "text": "선물로",
+            "vocab": "vocab_250",
+            "noteJa": "선물＋로（〜として）。［선물로］"
+          },
+          {
+            "text": "줬어요",
+            "vocab": "vocab_354",
+            "noteJa": "주다 の過去の形"
+          }
+        ]
+      },
+      {
+        "korean": "저녁 6시에 한별 씨 뮤직비디오를 다 같이 봤어요. 정말 감동했어요.",
+        "pronunciation": "チョニョク ヨソッシエ ハンビョル ッシ ミュジクピディオルル ダ ガチ ボァッソヨ チョンマル ガムドンヘッソヨ",
+        "japanese": "夕方6時に、ハンビョルさんのミュージックビデオを、みんなで見ました。本当に感動しました。",
+        "glosses": [
+          {
+            "text": "저녁",
+            "vocab": "vocab_332"
+          },
+          {
+            "text": "6시에",
+            "pronunciation": "ヨソッシエ",
+            "japanese": "6時に",
+            "noteJa": "［여섣씨에］"
+          },
+          {
+            "text": "한별 씨",
+            "pronunciation": "ハンビョル ッシ",
+            "japanese": "ハンビョルさん"
+          },
+          {
+            "text": "뮤직비디오를",
+            "vocab": "vocab_600",
+            "noteJa": "뮤직비디오＋를"
+          },
+          {
+            "text": "다 같이",
+            "vocab": "vocab_473"
+          },
+          {
+            "text": "봤어요",
+            "vocab": "vocab_196",
+            "noteJa": "보다 の過去の形"
+          },
+          {
+            "text": "정말",
+            "vocab": "vocab_243"
+          },
+          {
+            "text": "감동했어요",
+            "vocab": "vocab_611",
+            "noteJa": "감동하다 の過去の形"
+          }
+        ]
+      },
+      {
+        "korean": "1년이 정말 빨리 지난 것 같아요.",
+        "pronunciation": "イルリョニ ジョンマル ッパルリ ジナン ゴッ カタヨ",
+        "japanese": "1年が、本当に早く過ぎたみたいです。",
+        "glosses": [
+          {
+            "text": "1년이",
+            "pronunciation": "イルリョニ",
+            "japanese": "1年が"
+          },
+          {
+            "text": "정말",
+            "vocab": "vocab_243"
+          },
+          {
+            "text": "빨리",
+            "pronunciation": "ッパルリ",
+            "japanese": "早く"
+          },
+          {
+            "text": "지난 것 같아요",
+            "vocab": "vocab_597",
+            "noteJa": "지나다＋ㄴ 것 같아요（〜したみたいです。grammar_051）"
+          }
+        ]
+      },
+      {
+        "korean": "여기 사람들이 정말 소중해요. 다음 목표는 중급이에요!",
+        "pronunciation": "ヨギ サラムドゥリ ジョンマル ソジュンヘヨ タウム モクピョヌン ジュングビエヨ",
+        "japanese": "ここの人たちが、本当に大切です。次の目標は、中級です！",
+        "glosses": [
+          {
+            "text": "여기",
+            "vocab": "vocab_044"
+          },
+          {
+            "text": "사람들이",
+            "vocab": "vocab_033",
+            "noteJa": "사람＋들（〜たち）＋이"
+          },
+          {
+            "text": "정말",
+            "vocab": "vocab_243"
+          },
+          {
+            "text": "소중해요",
+            "vocab": "vocab_615"
+          },
+          {
+            "text": "다음",
+            "vocab": "vocab_530"
+          },
+          {
+            "text": "목표는",
+            "vocab": "vocab_614",
+            "noteJa": "목표＋는"
+          },
+          {
+            "text": "중급이에요",
+            "pronunciation": "チュングビエヨ",
+            "japanese": "中級です",
+            "noteJa": "중급（中級）＋이에요。초급（初級）の次"
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "type": "choice",
+        "questionJa": "紅葉の色のラグをくれたのは、だれ？",
+        "choices": [
+          {
+            "textJa": "ハナさん",
+            "correct": true
+          },
+          {
+            "textJa": "ジフンさん",
+            "correct": false
+          },
+          {
+            "textJa": "スジンさん",
+            "correct": false
+          }
+        ],
+        "explanationJa": "하나 씨가 단풍색 러그를 선물로 줬어요 は「ハナさんが、紅葉の色のラグを、プレゼントにくれました」です。"
+      },
+      {
+        "type": "choice",
+        "questionJa": "ハンビョルのミュージックビデオを、何時に見た？",
+        "choices": [
+          {
+            "textJa": "夕方6時",
+            "correct": true
+          },
+          {
+            "textJa": "夜9時",
+            "correct": false
+          },
+          {
+            "textJa": "朝10時",
+            "correct": false
+          }
+        ],
+        "explanationJa": "저녁 6시에 한별 씨 뮤직비디오를 다 같이 봤어요 は「夕方6時に、ハンビョルさんのミュージックビデオを、みんなで見ました」です。저녁 は「夕方」、6시 は「6時」です。"
+      },
+      {
+        "type": "find",
+        "findIn": "lines",
+        "questionJa": "「大切です」はどれ？本文から探して押そう",
+        "answer": "소중해요",
+        "explanationJa": "소중해요（ソジュンヘヨ）は「大切です」です。人・物・時間などが、かけがえなく大切なことを言います。"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第26章（event_133。パーティーの夜、主人公が書いた日記。style: diary）。해요体。10월 9일 토요일, 한글날 → 오늘은 한국 생활 1년 축하 파티를 했어요 → 하나 씨, 지훈 씨, 수진 씨, 시장 이모가 우리 집에 왔어요 → 하나 씨가 단풍색 러그를 선물로 줬어요 → 저녁 6시에 한별 씨 뮤직비디오를 다 같이 봤어요. 정말 감동했어요 → 1년이 정말 빨리 지난 것 같아요（grammar_051）→ 여기 사람들이 정말 소중해요. 다음 목표는 중급이에요!。중급 は注釈だけ。探す問題の答えは 소중해요／確認：ChatGPT（2027-01-02）"
+  }
+]

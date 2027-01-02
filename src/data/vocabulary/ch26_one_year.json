@@ -1,0 +1,589 @@
+[
+  {
+    "id": "vocab_596",
+    "korean": "한글날",
+    "pronunciation": "ハングルラル",
+    "japanese": "ハングルの日（10月9日の祝日）",
+    "partOfSpeech": "noun",
+    "genre": "time",
+    "level": 1,
+    "example": "10월 9일은 한글날이에요.",
+    "examplePronunciation": "シウォル グイルン ハングルラリエヨ",
+    "exampleJapanese": "10月9日は、ハングルの日です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第26章。한글（ハングル。vocab_048）＋날（日）。ハングルを作って広めたことを記念する日で、祝日（コラム）。読みは［한글랄］（ㄹ の次の ㄴ は ㄹ の音になる）。2027年の한글날は土曜日／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_597",
+    "korean": "지나요",
+    "pronunciation": "チナヨ",
+    "japanese": "（時が）過ぎます・通り過ぎます",
+    "partOfSpeech": "verb",
+    "genre": "time",
+    "level": 1,
+    "example": "벌써 1년이 지났어요.",
+    "examplePronunciation": "ポルッソ イルリョニ ジナッソヨ",
+    "exampleJapanese": "もう1年が過ぎました。",
+    "base": {
+      "korean": "지나다",
+      "pronunciation": "チナダ",
+      "japanese": "過ぎる"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "지나요",
+        "pronunciation": "チナヨ",
+        "parts": [
+          "지나",
+          "아요"
+        ],
+        "wrong": [
+          "지나아요"
+        ],
+        "noteJa": "語幹が ㅏ で終わるので、아 が重なって消える（가요 と同じ）"
+      },
+      {
+        "kind": "past",
+        "korean": "지났어요",
+        "pronunciation": "チナッソヨ",
+        "parts": [
+          "지나",
+          "았어요"
+        ],
+        "wrong": [
+          "지나았어요"
+        ],
+        "noteJa": "過去の形。語幹の最後の 나 と 았 が、1つの 났 にまとまる"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第26章。時間が過ぎる、場所を通り過ぎる。시간이 지나요（時間が過ぎます）・1년이 지났어요（1年が過ぎました）。지나가요（過ぎていきます）とも言う／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_598",
+    "korean": "그동안",
+    "pronunciation": "クドンアン",
+    "japanese": "これまで・その間",
+    "partOfSpeech": "noun",
+    "genre": "time",
+    "level": 1,
+    "example": "그동안 정말 고마웠어요.",
+    "examplePronunciation": "クドンアン ジョンマル ゴマウォッソヨ",
+    "exampleJapanese": "これまで、本当にありがとうございました。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第26章。그（その）＋동안（〜の間。vocab_327）。「今までずっと」の気持ちで、お礼やあいさつによく使う。그동안 잘 지냈어요?（その間、元気でしたか？）／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_599",
+    "korean": "익숙해요",
+    "pronunciation": "イクスケヨ",
+    "japanese": "慣れています",
+    "partOfSpeech": "adjective",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "이제 한국 생활에 익숙해요.",
+    "examplePronunciation": "イジェ ハングク センファレ イクスケヨ",
+    "exampleJapanese": "もう、韓国の生活に慣れています。",
+    "base": {
+      "korean": "익숙하다",
+      "pronunciation": "イクスカダ",
+      "japanese": "慣れている"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "익숙해요",
+        "pronunciation": "イクスケヨ",
+        "parts": [
+          "익숙하",
+          "여요"
+        ],
+        "wrong": [
+          "익숙하요"
+        ],
+        "noteJa": "하다 で終わる言葉は 해요。読みは［익쑤캐요］"
+      },
+      {
+        "kind": "past",
+        "korean": "익숙했어요",
+        "pronunciation": "イクスケッソヨ",
+        "parts": [
+          "익숙하",
+          "였어요"
+        ],
+        "wrong": [
+          "익숙하았어요"
+        ],
+        "noteJa": "過去の形は 했어요"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第26章。〈こと〉에 익숙해요（〜に慣れています）。読みは［익쑤캐요］（ㄱ の次の ㅅ は濃い音、ㄱ と ㅎ がくっついて ㅋ）／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_600",
+    "korean": "뮤직비디오",
+    "pronunciation": "ミュジクピディオ",
+    "japanese": "ミュージックビデオ",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "뮤직비디오를 같이 봐요.",
+    "examplePronunciation": "ミュジクピディオルル ガチ ボァヨ",
+    "exampleJapanese": "ミュージックビデオを、一緒に見ます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第26章。英語の music video から。読みは［뮤직삐디오］。歌の映像。데뷔곡 뮤직비디오（デビュー曲のミュージックビデオ）／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_601",
+    "korean": "공개돼요",
+    "pronunciation": "コンゲドェヨ",
+    "japanese": "公開されます",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "뮤직비디오가 6시에 공개돼요.",
+    "examplePronunciation": "ミュジクピディオガ ヨソッシエ ゴンゲドェヨ",
+    "exampleJapanese": "ミュージックビデオが、6時に公開されます。",
+    "base": {
+      "korean": "공개되다",
+      "pronunciation": "コンゲドェダ",
+      "japanese": "公開される"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "공개돼요",
+        "pronunciation": "コンゲドェヨ",
+        "parts": [
+          "공개되",
+          "어요"
+        ],
+        "wrong": [
+          "공개되요"
+        ],
+        "noteJa": "ㅚ と ㅓ がくっついて ㅙ になる（돼요。第25章の 됐어요 と同じ）"
+      },
+      {
+        "kind": "past",
+        "korean": "공개됐어요",
+        "pronunciation": "コンゲドェッソヨ",
+        "parts": [
+          "공개되",
+          "었어요"
+        ],
+        "wrong": [
+          "공개됬어요"
+        ],
+        "noteJa": "過去の形。됬어요 と書くのは、まちがい"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第26章。漢字語で「公開」＋되다（〜される）。映画・歌・映像などが、みんなに見せられること／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_602",
+    "korean": "놀러 와요",
+    "pronunciation": "ノルロ ワヨ",
+    "japanese": "遊びに来ます",
+    "partOfSpeech": "expression",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "토요일에 우리 집에 놀러 와요.",
+    "examplePronunciation": "トヨイレ ウリ ジベ ノルロ ワヨ",
+    "exampleJapanese": "土曜日に、うちに遊びに来てください。",
+    "base": {
+      "korean": "놀러 오다",
+      "pronunciation": "ノルロ オダ",
+      "japanese": "遊びに来る"
+    },
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第26章。놀다（遊ぶ。vocab_347）＋러（〜しに）＋오다（来る）。人を家に招くときの言い方。ていねいに誘うときは 놀러 오세요（遊びに来てください）。これまでの会話の注釈でも、何度か出ている／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_603",
+    "korean": "가져와요",
+    "pronunciation": "カジョワヨ",
+    "japanese": "持って来ます",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "케이크는 제가 가져올게요.",
+    "examplePronunciation": "ケイクヌン ジェガ ガジョオルッケヨ",
+    "exampleJapanese": "ケーキは、私が持って来ます。",
+    "base": {
+      "korean": "가져오다",
+      "pronunciation": "カジョオダ",
+      "japanese": "持って来る"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "가져와요",
+        "pronunciation": "カジョワヨ",
+        "parts": [
+          "가져오",
+          "아요"
+        ],
+        "wrong": [
+          "가져오아요"
+        ],
+        "noteJa": "ㅗ と ㅏ がくっついて ㅘ になる（와요 と同じ）"
+      },
+      {
+        "kind": "past",
+        "korean": "가져왔어요",
+        "pronunciation": "カジョワッソヨ",
+        "parts": [
+          "가져오",
+          "았어요"
+        ],
+        "wrong": [
+          "가져오았어요"
+        ],
+        "noteJa": "過去の形"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第26章。가져가요（持って行きます。vocab_428）の反対。話している人のいる所へ持って来る。제가 가져올게요（私が持って来ます）／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_604",
+    "korean": "기대돼요",
+    "pronunciation": "キデドェヨ",
+    "japanese": "楽しみです",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "토요일이 정말 기대돼요!",
+    "examplePronunciation": "トヨイリ ジョンマル ギデドェヨ",
+    "exampleJapanese": "土曜日が、本当に楽しみです！",
+    "base": {
+      "korean": "기대되다",
+      "pronunciation": "キデドェダ",
+      "japanese": "楽しみだ・期待される"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "기대돼요",
+        "pronunciation": "キデドェヨ",
+        "parts": [
+          "기대되",
+          "어요"
+        ],
+        "wrong": [
+          "기대되요"
+        ],
+        "noteJa": "ㅚ と ㅓ がくっついて ㅙ になる（돼요）"
+      },
+      {
+        "kind": "past",
+        "korean": "기대됐어요",
+        "pronunciation": "キデドェッソヨ",
+        "parts": [
+          "기대되",
+          "었어요"
+        ],
+        "wrong": [
+          "기대됬어요"
+        ],
+        "noteJa": "過去の形"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第26章。漢字語で「期待」＋되다。これからのことが楽しみで、わくわくするときの言い方。〈こと〉이/가 기대돼요／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_605",
+    "korean": "장 봐요",
+    "pronunciation": "チャン ボァヨ",
+    "japanese": "（食べ物の）買い物をします",
+    "partOfSpeech": "expression",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "시장에서 장을 봐요.",
+    "examplePronunciation": "シジャンエソ ジャンウル ボァヨ",
+    "exampleJapanese": "市場で、買い物をします。",
+    "base": {
+      "korean": "장을 보다",
+      "pronunciation": "チャンウル ボダ",
+      "japanese": "（食べ物の）買い物をする"
+    },
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第26章。장（市場。ここでは、市場での買い出し）＋보다。市場に限らず、スーパーなどで、料理の材料など、毎日の食べ物を買うこと。장 보러 가요（買い物に行きます）。장（〜枚。vocab_375）とは別の言葉／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_606",
+    "korean": "부침개",
+    "pronunciation": "プチムゲ",
+    "japanese": "チヂミ（生地に野菜などを入れて、平たく焼いた料理）",
+    "partOfSpeech": "noun",
+    "genre": "food_drink",
+    "level": 1,
+    "example": "비 오는 날에는 부침개를 먹어요.",
+    "examplePronunciation": "ピ オヌン ナレヌン ブチムゲルル モゴヨ",
+    "exampleJapanese": "雨の日には、チヂミを食べます。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第26章。小麦粉の生地に、ねぎ・キムチ・海鮮などを入れて、薄く焼いたもの。전 とも言う。パーティーや名節によく作る。読みは［부침개］／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_607",
+    "korean": "단풍",
+    "pronunciation": "タンプン",
+    "japanese": "紅葉",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "가을에는 단풍이 예뻐요.",
+    "examplePronunciation": "カウレヌン ダンプンイ イェッポヨ",
+    "exampleJapanese": "秋には、紅葉がきれいです。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第26章。漢字語で「丹楓」。秋に赤や黄色になる葉。단풍 구경（紅葉狩り）。家具「紅葉色のラグ」（furniture_070）の名前／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_608",
+    "korean": "깔아요",
+    "pronunciation": "ッカラヨ",
+    "japanese": "敷きます",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "방에 러그를 깔아요.",
+    "examplePronunciation": "パンエ ルグルル ッカラヨ",
+    "exampleJapanese": "部屋に、ラグを敷きます。",
+    "base": {
+      "korean": "깔다",
+      "pronunciation": "ッカルダ",
+      "japanese": "敷く"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "깔아요",
+        "pronunciation": "ッカラヨ",
+        "parts": [
+          "깔",
+          "아요"
+        ],
+        "wrong": [
+          "깔어요"
+        ],
+        "noteJa": "最後の母音が ㅏ なので 아요"
+      },
+      {
+        "kind": "past",
+        "korean": "깔았어요",
+        "pronunciation": "ッカラッソヨ",
+        "parts": [
+          "깔",
+          "았어요"
+        ],
+        "wrong": [
+          "깔었어요"
+        ],
+        "noteJa": "過去の形"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第26章。ラグ・布団・ござなどを、床に広げる。第20章のおばあさんの 방에 깔아라（部屋に敷きなさい）、第25章のメモの 솔잎을 깔고（松の葉を敷いて）でも出た／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_609",
+    "korean": "응원봉",
+    "pronunciation": "ウンウォンボン",
+    "japanese": "ペンライト（応援用の光る棒）",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "응원봉을 흔들어요.",
+    "examplePronunciation": "ウンウォンボンウル フンドゥロヨ",
+    "exampleJapanese": "ペンライトを振ります。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第26章。응원（応援。vocab_515）＋봉（棒）。コンサートで、ファンが振る光る棒。カタログで買える家具「ハンビョルのペンライト」（furniture_071）の名前／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_610",
+    "korean": "흔들어요",
+    "pronunciation": "フンドゥロヨ",
+    "japanese": "振ります・揺らします",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "손을 흔들어요.",
+    "examplePronunciation": "ソヌル フンドゥロヨ",
+    "exampleJapanese": "手を振ります。",
+    "base": {
+      "korean": "흔들다",
+      "pronunciation": "フンドゥルダ",
+      "japanese": "振る・揺らす"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "흔들어요",
+        "pronunciation": "フンドゥロヨ",
+        "parts": [
+          "흔들",
+          "어요"
+        ],
+        "wrong": [
+          "흔들아요"
+        ],
+        "noteJa": "最後の母音が ㅡ なので 어요"
+      },
+      {
+        "kind": "past",
+        "korean": "흔들었어요",
+        "pronunciation": "フンドゥロッソヨ",
+        "parts": [
+          "흔들",
+          "었어요"
+        ],
+        "wrong": [
+          "흔들았어요"
+        ],
+        "noteJa": "過去の形"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第26章。손을 흔들어요（手を振ります）・응원봉을 흔들어요（ペンライトを振ります）／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_611",
+    "korean": "감동해요",
+    "pronunciation": "カムドンヘヨ",
+    "japanese": "感動します",
+    "partOfSpeech": "verb",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "노래를 듣고 감동했어요.",
+    "examplePronunciation": "ノレルル ドゥッコ ガムドンヘッソヨ",
+    "exampleJapanese": "歌を聞いて、感動しました。",
+    "base": {
+      "korean": "감동하다",
+      "pronunciation": "カムドンハダ",
+      "japanese": "感動する"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "감동해요",
+        "pronunciation": "カムドンヘヨ",
+        "parts": [
+          "감동하",
+          "여요"
+        ],
+        "wrong": [
+          "감동하요"
+        ],
+        "noteJa": "하다 で終わる言葉は 해요"
+      },
+      {
+        "kind": "past",
+        "korean": "감동했어요",
+        "pronunciation": "カムドンヘッソヨ",
+        "parts": [
+          "감동하",
+          "였어요"
+        ],
+        "wrong": [
+          "감동하았어요"
+        ],
+        "noteJa": "過去の形は 했어요"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第26章。漢字語で「感動」＋하다。ㅇ のあとの ㅎ は残して読む（カムドンヘヨ）。정말 감동이에요（本当に感動です）とも言う／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_612",
+    "korean": "추억",
+    "pronunciation": "チュオク",
+    "japanese": "思い出",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "한국에서 좋은 추억이 많이 생겼어요.",
+    "examplePronunciation": "ハングゲソ ジョウン チュオギ マニ センギョッソヨ",
+    "exampleJapanese": "韓国で、いい思い出がたくさんできました。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第26章。漢字語で「追憶」。楽しかったこと・大切なことの思い出。좋은 추억（いい思い出）。기억나요（覚えています。vocab_469）の 기억（記憶）とは別の言葉／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_613",
+    "korean": "초급",
+    "pronunciation": "チョグプ",
+    "japanese": "初級",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "초급 한국어를 다 배웠어요.",
+    "examplePronunciation": "チョグプ ハングゴルル ダ ベウォッソヨ",
+    "exampleJapanese": "初級の韓国語を、全部習いました。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第26章。漢字語で「初級」。初級の次は 중급（中級）、その次は 고급（上級）。TOPIK の 1・2級が初級／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_614",
+    "korean": "목표",
+    "pronunciation": "モクピョ",
+    "japanese": "目標",
+    "partOfSpeech": "noun",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "다음 목표는 중급이에요.",
+    "examplePronunciation": "タウム モクピョヌン ジュングビエヨ",
+    "exampleJapanese": "次の目標は、中級です。",
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第26章。漢字語で「目標」。読みは［목표］（ㄱ の次の ㅍ は、強い息のまま）。올해 목표（今年の目標）／確認：ChatGPT（2027-01-02）"
+  },
+  {
+    "id": "vocab_615",
+    "korean": "소중해요",
+    "pronunciation": "ソジュンヘヨ",
+    "japanese": "大切です",
+    "partOfSpeech": "adjective",
+    "genre": "daily_life",
+    "level": 1,
+    "example": "여기 사람들이 정말 소중해요.",
+    "examplePronunciation": "ヨギ サラムドゥリ ジョンマル ソジュンヘヨ",
+    "exampleJapanese": "ここの人たちが、本当に大切です。",
+    "base": {
+      "korean": "소중하다",
+      "pronunciation": "ソジュンハダ",
+      "japanese": "大切だ"
+    },
+    "forms": [
+      {
+        "kind": "present",
+        "korean": "소중해요",
+        "pronunciation": "ソジュンヘヨ",
+        "parts": [
+          "소중하",
+          "여요"
+        ],
+        "wrong": [
+          "소중하요"
+        ],
+        "noteJa": "하다 で終わる言葉は 해요"
+      },
+      {
+        "kind": "past",
+        "korean": "소중했어요",
+        "pronunciation": "ソジュンヘッソヨ",
+        "parts": [
+          "소중하",
+          "였어요"
+        ],
+        "wrong": [
+          "소중하았어요"
+        ],
+        "noteJa": "過去の形は 했어요"
+      }
+    ],
+    "reviewed": true,
+    "notes": "教材側で作成（2027-01-02）。第26章。漢字語で「所重」＋하다。人・物・時間などが、かけがえなく大切なこと。소중한 친구（大切な友だち。grammar_024）／確認：ChatGPT（2027-01-02）"
+  }
+]

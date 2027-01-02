@@ -525,6 +525,11 @@
       "src": "assets/cg/songpyeon_table.webp?v=6f35eabf11",
       "width": 1080,
       "height": 1920
+    },
+    "cake_toast": {
+      "src": "assets/cg/cake_toast.webp?v=1d10057d84",
+      "width": 1080,
+      "height": 1920
     }
   },
   "books": {
@@ -1216,6 +1221,16 @@
     },
     "cheer_fan": {
       "src": "assets/fur/cheer_fan.webp?v=99ebf6dda7",
+      "width": 183,
+      "height": 256
+    },
+    "autumn_rug": {
+      "src": "assets/fur/autumn_rug.webp?v=cc8a7fc140",
+      "width": 256,
+      "height": 146
+    },
+    "penlight": {
+      "src": "assets/fur/penlight.webp?v=2ae44feea2",
       "width": 183,
       "height": 256
     },
@@ -3075,6 +3090,64 @@
         "height": 180
       },
       "glow": null
+    },
+    "autumn_rug": {
+      "box": {
+        "x": 4.1667,
+        "y": 58.1395,
+        "w": 95.8333,
+        "h": 30.2326
+      },
+      "itemBox": {
+        "x": 6.4453,
+        "y": 60.1744,
+        "w": 93.5547,
+        "h": 25.6177
+      },
+      "item": {
+        "src": "assets/room/autumn_rug.webp?v=3ca231a5b5",
+        "width": 1035,
+        "height": 585
+      },
+      "shadow": {
+        "src": "assets/room/autumn_rug_shadow.webp?v=708cb19cbf",
+        "width": 1035,
+        "height": 585
+      },
+      "glow": {
+        "src": "assets/room/autumn_rug_glow.webp?v=e67bf10b43",
+        "width": 1035,
+        "height": 585
+      }
+    },
+    "penlight": {
+      "box": {
+        "x": 70.8333,
+        "y": 46.5116,
+        "w": 16.6667,
+        "h": 16.2791
+      },
+      "itemBox": {
+        "x": 70.8984,
+        "y": 47.4564,
+        "w": 13.8672,
+        "h": 13.0814
+      },
+      "item": {
+        "src": "assets/room/penlight.webp?v=3b56e0edcc",
+        "width": 180,
+        "height": 315
+      },
+      "shadow": {
+        "src": "assets/room/penlight_shadow.webp?v=b2d34faa03",
+        "width": 180,
+        "height": 315
+      },
+      "glow": {
+        "src": "assets/room/penlight_glow.webp?v=fc9c6b98b8",
+        "width": 180,
+        "height": 315
+      }
     }
   }
 }
