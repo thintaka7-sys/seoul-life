@@ -58,6 +58,12 @@ export interface AssetConfig {
 
 /** 部屋の絵に対する範囲（%）：[左, 上, 右, 下] */
 export type PctRect = [number, number, number, number]
+/** 多角形（部屋の絵の % の点 [横, 縦] を3つ以上） */
+export interface PctPolygon {
+  polygon: [number, number][]
+}
+/** 家具ごとの設定 fill の1つ：長方形 [左, 上, 右, 下] か、多角形 { "polygon": [[横, 縦], …] } */
+export type PctFill = PctRect | PctPolygon
 
 export interface RoomCutSlotConfig {
   /** 目安（docs/ART_GUIDE.md 4-5-2 の表。Gemini に伝える範囲）。家具がはみ出したら知らせる */
@@ -113,9 +119,11 @@ export interface RoomCutItemConfig extends Partial<RoomCutParams> {
   /**
    * 埋める範囲（部屋の絵の % で [左, 上, 右, 下]。いくつでも）。家具の色が元の部屋とほぼ同じで、穴や途切れになった所に使う
    * （例：机のいすの座面が床と同じ色。灯ろうの支柱が巾木と同じ色）。範囲の中では、元の部屋と違う所を家具にし、
-   * 範囲にすっかり収まる、家具に囲まれた穴を埋める
+   * 範囲にすっかり収まる、家具に囲まれた穴を埋める。
+   * 多角形 { "polygon": [[横, 縦], …] }（%）も書ける。多角形の中はすべて家具にし、布団・カーテンのかけらの直しでも削らない
+   * （白い天板が白いカーテンにかかるときなど、差では形がとれない所。縁の線をたどって決める。Phase 10 区切り6 の直し）
    */
-  fill?: PctRect[]
+  fill?: PctFill[]
   /**
    * 布団・カーテンのかけらを消す範囲（部屋の絵の % で [左, 上, 右, 下]。いくつでも。区切り0 の承認の A）。
    * 自動の直しで消えないかけらに使う。範囲の中で、布団・カーテンの重ね絵のある所だけ、家具の本体を透明にする。
@@ -161,6 +169,19 @@ function pctRect(v: unknown, where: string): PctRect {
   const [x0, y0, x1, y1] = v as PctRect
   if (!(x0 < x1 && y0 < y1)) throw new Error(`${where} は 左 < 右、上 < 下 にしてください`)
   return [x0, y0, x1, y1]
+}
+
+function pctFill(v: unknown, where: string): PctFill {
+  if (!isObj(v)) return pctRect(v, where)
+  const { polygon, ...rest } = v
+  if (Object.keys(rest).length > 0) throw new Error(`${where} の多角形は { "polygon": [[横, 縦], …] } だけにしてください`)
+  if (!Array.isArray(polygon) || polygon.length < 3) throw new Error(`${where}.polygon は点 [横, 縦]（0〜100）を3つ以上にしてください`)
+  return {
+    polygon: polygon.map((p: unknown, i) => {
+      if (!Array.isArray(p) || p.length !== 2 || !p.every((n) => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 100)) throw new Error(`${where}.polygon[${i}] は 0〜100 の数2つ [横, 縦] にしてください`)
+      return [p[0] as number, p[1] as number]
+    }),
+  }
 }
 
 const inside = (a: PctRect, b: PctRect) => a[0] >= b[0] && a[1] >= b[1] && a[2] <= b[2] && a[3] <= b[3]
@@ -230,8 +251,8 @@ function parseRoomCut(raw: unknown): RoomCutConfig {
       item.coverFix = coverFix
     }
     if (fill !== undefined) {
-      if (!Array.isArray(fill) || fill.length === 0) throw new Error(`${at}.fill は範囲 [左, 上, 右, 下] の配列にしてください`)
-      item.fill = fill.map((r, i) => pctRect(r, `${at}.fill[${i}]`))
+      if (!Array.isArray(fill) || fill.length === 0) throw new Error(`${at}.fill は範囲 [左, 上, 右, 下] か多角形 { "polygon": … } の配列にしてください`)
+      item.fill = fill.map((r, i) => pctFill(r, `${at}.fill[${i}]`))
     }
     if (coverErase !== undefined) {
       if (!Array.isArray(coverErase) || coverErase.length === 0) throw new Error(`${at}.coverErase は範囲 [左, 上, 右, 下] の配列にしてください`)

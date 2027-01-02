@@ -3122,32 +3122,28 @@
     },
     "penlight": {
       "box": {
-        "x": 70.8333,
+        "x": 66.6667,
         "y": 46.5116,
-        "w": 16.6667,
+        "w": 20.8333,
         "h": 16.2791
       },
       "itemBox": {
-        "x": 70.8984,
+        "x": 70.8333,
         "y": 47.4564,
-        "w": 13.8672,
+        "w": 13.9323,
         "h": 13.0814
       },
       "item": {
-        "src": "assets/room/penlight.webp?v=3b56e0edcc",
-        "width": 180,
+        "src": "assets/room/penlight.webp?v=8394afa2ab",
+        "width": 225,
         "height": 315
       },
       "shadow": {
-        "src": "assets/room/penlight_shadow.webp?v=b2d34faa03",
-        "width": 180,
+        "src": "assets/room/penlight_shadow.webp?v=ef2400011b",
+        "width": 225,
         "height": 315
       },
-      "glow": {
-        "src": "assets/room/penlight_glow.webp?v=fc9c6b98b8",
-        "width": 180,
-        "height": 315
-      }
+      "glow": null
     }
   }
 }

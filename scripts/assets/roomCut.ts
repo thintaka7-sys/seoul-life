@@ -24,6 +24,64 @@ export interface PxRect {
   y1: number
 }
 
+/** 多角形（元の絵の画素の点 [x, y] を3つ以上。画素の中心が中にあるかで決める） */
+export interface PxPolygon {
+  points: readonly (readonly [number, number])[]
+}
+
+/** 家具ごとの設定 fill の1つ：長方形（範囲の中で、元の部屋と違う所を家具にする）か、多角形（中をすべて家具にする） */
+export type FillArea = PxRect | PxPolygon
+
+export const isPolygon = (f: FillArea): f is PxPolygon => 'points' in f
+
+/**
+ * 多角形の中の画素を 1 にした、rect の大きさの印（偶奇の規則。画素の中心 (x+0.5, y+0.5) で決める。中心が左の辺の上なら中、右の辺の上なら外）。
+ * 家具ごとの設定 fill の多角形に使う（Phase 10 区切り6 の直し。白い天板が白いカーテンにかかる所は、差では形がとれないため）
+ */
+export function polygonMask(points: PxPolygon['points'], rect: PxRect): Uint8Array {
+  const w = rect.x1 - rect.x0
+  const h = rect.y1 - rect.y0
+  const out = new Uint8Array(Math.max(0, w * h))
+  const n = points.length
+  for (let y = 0; y < h; y++) {
+    const py = rect.y0 + y + 0.5
+    const xs: number[] = []
+    for (let i = 0; i < n; i++) {
+      const a = points[i]
+      const b = points[(i + 1) % n]
+      if (a === undefined || b === undefined) continue
+      if (a[1] <= py === b[1] <= py) continue
+      xs.push(a[0] + ((py - a[1]) / (b[1] - a[1])) * (b[0] - a[0]))
+    }
+    xs.sort((p, q) => p - q)
+    for (let k = 0; k + 1 < xs.length; k += 2) {
+      const from = Math.max(0, Math.ceil((xs[k] ?? 0) - 0.5 - rect.x0))
+      const to = Math.min(w - 1, Math.ceil((xs[k + 1] ?? 0) - 0.5 - rect.x0) - 1)
+      for (let x = from; x <= to; x++) out[y * w + x] = 1
+    }
+  }
+  return out
+}
+
+/**
+ * 多角形の中の画素の不透明さを、かけらの直しの前（orig）に戻す。多角形は「ここは家具」と決めた所なので、
+ * 布団・カーテンのかけらの直し（元の部屋と色の近い所を透明にする）で削らない（白い天板の縁が白いカーテンの上で削られたため。Phase 10 区切り6 の直し）。
+ * item・orig は box の大きさの RGBA。新しい配列と、戻した画素の数を返す
+ */
+export function restoreInsidePolygons(item: Uint8ClampedArray, orig: Uint8ClampedArray, box: PxRect, polygons: readonly PxPolygon[]): { item: Uint8ClampedArray; restored: number } {
+  const out = Uint8ClampedArray.from(item)
+  let restored = 0
+  for (const p of polygons) {
+    const mask = polygonMask(p.points, box)
+    for (let i = 0; i < mask.length; i++) {
+      if (!mask[i] || out[i * 4 + 3] === orig[i * 4 + 3]) continue
+      out[i * 4 + 3] = orig[i * 4 + 3] ?? 0
+      restored++
+    }
+  }
+  return { item: out, restored }
+}
+
 export interface RoomCutParams {
   /** 線が数px ずれただけの変化は無視する（元の絵の、この半径の範囲の色に収まれば差なし） */
   shift: number
@@ -409,9 +467,9 @@ function saturatePlanes(planes: RGBPlanes['planes'], k: number): void {
 /**
  * base（元の部屋の絵）と drawn（家具を描き込んだ絵）の差から、search の範囲で家具・影・光を切り出す。
  * 2枚は同じ大きさで、ずれていないこと（呼ぶ前に確かめる）。変わった所がなければ null。
- * fill（元の絵の画素の範囲）：家具の色が元の部屋とほぼ同じで、穴や途切れになる所を埋める範囲（家具ごとの設定。下の 3c）
+ * fill（元の絵の画素の範囲か多角形）：家具の色が元の部屋とほぼ同じで、穴や途切れになる所を埋める範囲（家具ごとの設定。下の 3c）
  */
-export function cutRoomItem(base: RGBPlanes, drawn: RGBPlanes, search: PxRect, params: RoomCutParams = DEFAULT_ROOM_CUT, fill: readonly PxRect[] = []): RoomCutResult | null {
+export function cutRoomItem(base: RGBPlanes, drawn: RGBPlanes, search: PxRect, params: RoomCutParams = DEFAULT_ROOM_CUT, fill: readonly FillArea[] = []): RoomCutResult | null {
   const P = params
   const M = 32
   const work: PxRect = { x0: Math.max(0, search.x0 - M), y0: Math.max(0, search.y0 - M), x1: Math.min(base.width, search.x1 + M), y1: Math.min(base.height, search.y1 + M) }
@@ -537,7 +595,13 @@ export function cutRoomItem(base: RGBPlanes, drawn: RGBPlanes, search: PxRect, p
   // 3c) 埋める範囲（家具ごとの設定 fill）：家具の色が元の部屋とほぼ同じ所は「変わっていない」とされ、穴や途切れになる
   // （机のいすの座面が床と同じ色、灯ろうの支柱が巾木と同じ色）。範囲の中では、元の部屋と違う所を家具にし、
   // 範囲にすっかり収まる、家具に囲まれた穴を埋める。範囲の外は変えない（脚の間など、本当に向こうが見える所を残すため）
+  // 多角形のときは、中をすべて家具にする（縁の線をたどって形を決めた所。白い天板が白いカーテンにかかるときなど。Phase 10 区切り6 の直し）
   for (const f of fill) {
+    if (isPolygon(f)) {
+      const mask = polygonMask(f.points, work)
+      for (let i = 0; i < N; i++) if (mask[i]) obj[i] = 1
+      continue
+    }
     const fx0 = clamp(f.x0 - work.x0, 0, W)
     const fy0 = clamp(f.y0 - work.y0, 0, H)
     const fx1 = clamp(f.x1 - work.x0, 0, W)

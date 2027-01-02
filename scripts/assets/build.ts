@@ -10,10 +10,10 @@ import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import sharp, { type Sharp } from 'sharp'
 import type { AssetManifest, ImageAsset, RoomBox, RoomCutAsset } from '../../src/data/types.ts'
-import { parseAssetConfig, pctOverlap, type AssetConfig, type PctRect } from './config.ts'
+import { parseAssetConfig, pctOverlap, type AssetConfig, type PctFill, type PctRect } from './config.ts'
 import { findInput } from './inputFiles.ts'
 import { DEFAULT_KEY_OPTIONS, FURNITURE_KEY_OPTIONS, alignFigures, contentBox, estimateKeyColor, findCellFrames, removeBackground, removeGreenSpill, removeMagentaSpill, splitFigures, type RGBAImage } from './imageOps.ts'
-import { alignedBox, changesOutside, clearCoverHoles, coverOutsideDiff, cutCover, cutRoomItem, eraseCoverRects, estimateShift, padLayer, removeCoverFragments, toPlanes, type PxRect, type RGBPlanes } from './roomCut.ts'
+import { alignedBox, changesOutside, clearCoverHoles, coverOutsideDiff, cutCover, cutRoomItem, eraseCoverRects, estimateShift, isPolygon, padLayer, removeCoverFragments, restoreInsidePolygons, toPlanes, type FillArea, type PxRect, type RGBPlanes } from './roomCut.ts'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const { values } = parseArgs({ options: { preview: { type: 'string' } } })
@@ -180,6 +180,8 @@ const pctOf = (r: PxRect, w: number, h: number): RoomBox => ({ x: round4((r.x0 /
 const pxOf = (p: PctRect, w: number, h: number): PxRect => ({ x0: Math.round((p[0] / 100) * w), y0: Math.round((p[1] / 100) * h), x1: Math.round((p[2] / 100) * w), y1: Math.round((p[3] / 100) * h) })
 const showPct = (r: PxRect, w: number, h: number) =>
   `x ${((r.x0 / w) * 100).toFixed(1)}〜${((r.x1 / w) * 100).toFixed(1)}%・y ${((r.y0 / h) * 100).toFixed(1)}〜${((r.y1 / h) * 100).toFixed(1)}%`
+/** 家具ごとの設定 fill の1つを、元の絵の画素に */
+const fillPxOf = (f: PctFill, w: number, h: number): FillArea => ('polygon' in f ? { points: f.polygon.map(([x, y]) => [(x / 100) * w, (y / 100) * h] as const) } : pxOf(f, w, h))
 const showRange = (p: PctRect) => `x ${p[0]}〜${p[2]}%・y ${p[1]}〜${p[3]}%`
 /** 限界からのはみ出しを認める量（%。元の絵で5画素ほど。接する場所どうしの家具が、同じ高さで接するため） */
 const LIMIT_TOLERANCE = 0.2
@@ -408,12 +410,13 @@ if (roomBaseFile === null) {
     base ??= await readPlanes(roomBaseFile)
     const drawn = await readPlanes(file)
     const search = pxOf(slot.search, W, H)
+    const fillAreas = fill.map((f) => fillPxOf(f, W, H))
     const result = cutRoomItem(
       base,
       drawn,
       search,
       params,
-      fill.map((r) => pxOf(r, W, H)),
+      fillAreas,
     )
     if (result === null || result.itemBox === null) {
       notes.push(`room_${key}：家具が見つかりません（元の部屋の絵と同じに見えます）。取り込みません`)
@@ -462,6 +465,13 @@ if (roomBaseFile === null) {
       const cleared = clearCoverHoles(itemPixels, result.box, base, coverUnion, coverHoles)
       itemPixels = cleared.item
       say(`  布団・カーテンの所で、元の部屋との差が ${coverHoles} 未満の画素（囲まれた穴も。coverHoles）：${cleared.removed} 画素を透明にしました`)
+    }
+    // fill の多角形の中は「ここは家具」と決めた所なので、かけらの直しで削った所を戻す（Phase 10 区切り6 の直し）
+    const polygons = fillAreas.filter(isPolygon)
+    if (polygons.length > 0 && itemPixels !== result.item) {
+      const kept = restoreInsidePolygons(itemPixels, result.item, result.box, polygons)
+      itemPixels = kept.item
+      if (kept.restored > 0) say(`  fill の多角形の中で、かけらの直しで透明にした ${kept.restored} 画素を、家具に戻しました`)
     }
     for (const n of itemNotes) say(`  ！ ${n}`)
 

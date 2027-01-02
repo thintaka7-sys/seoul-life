@@ -17,7 +17,9 @@ import {
   fillHoles,
   gaussianBlur,
   padLayer,
+  polygonMask,
   rankFilter,
+  restoreInsidePolygons,
   removeCoverFragments,
   clearCoverHoles,
   type RGBPlanes,
@@ -171,6 +173,24 @@ describe('部屋に描き込んだ家具を切り出す', () => {
     expect(alphaAt(cutRoomItem(room(), img, ALL, SMALL, [{ x0: 82, y0: 100, x1: 110, y1: 130 }]), 100, 117)).toBe(0)
   })
 
+  it('埋める範囲（fill）の多角形：中はすべて家具にする（元の部屋と同じ色で、外につながる所も）。外は変えない（Phase 10 区切り6 の直し）', () => {
+    // 箱の左下の角（輪郭線ごと）を、元の部屋と同じ色にする（白い天板の左下が、白いカーテンと同じ色だったように）。外につながるので、長方形の fill では埋まらない
+    const img = drawn()
+    const base = room().planes
+    for (let y = 106; y < 130; y++) for (let x = 80; x < 100; x++) for (let k = 0; k < 3; k++) (img.planes[k] as Float32Array)[y * S + x] = Math.min(255, (base[k]?.[y * S + x] ?? 0) * 1.01 + 2)
+    const alphaAt = (r: ReturnType<typeof cutRoomItem>, x: number, y: number) => {
+      if (r === null) throw new Error('切り出せていない')
+      return r.item[((y - r.box.y0) * (r.box.x1 - r.box.x0) + (x - r.box.x0)) * 4 + 3]
+    }
+    expect(alphaAt(cutRoomItem(room(), img, ALL, SMALL, [{ x0: 80, y0: 100, x1: 100, y1: 130 }]), 85, 120)).toBe(0)
+    const poly = cutRoomItem(room(), img, ALL, SMALL, [{ points: [[80, 100], [100, 100], [100, 130], [80, 130]] }])
+    expect(alphaAt(poly, 85, 120)).toBe(255)
+    expect(alphaAt(poly, 84, 125)).toBe(255)
+    expect(alphaAt(poly, 110, 117)).toBe(255)
+    if (poly === null) throw new Error('切り出せていない')
+    expect(poly.box.x0).toBeGreaterThanOrEqual(76)
+  })
+
   it('何も描き込まれていなければ null', () => {
     expect(cutRoomItem(room(), room(), ALL, SMALL)).toBeNull()
   })
@@ -200,6 +220,27 @@ describe('切り出しの道具', () => {
     expect(fillHoles(ring, W, W)[4 * W + 4]).toBe(1)
     expect(fillHoles(ring, W, W)[0]).toBe(0)
     expect(fillHoles(ring, W, W, 8)[4 * W + 4]).toBe(0)
+  })
+
+  it('多角形の中の画素（画素の中心で決める。範囲をずらしても同じ）', () => {
+    const tri = [[0, 0], [8, 0], [0, 8]] as const
+    const m = polygonMask(tri, { x0: 0, y0: 0, x1: W, y1: W })
+    // 行 y の中心 y+0.5 では、x+0.5 < 7.5-y の画素が中（辺のちょうど上の中心は、右の辺なら外）
+    expect(Array.from({ length: W }, (_, y) => m.slice(y * W, y * W + W).reduce((a, b) => a + b, 0))).toEqual([7, 6, 5, 4, 3, 2, 1, 0, 0])
+    const shifted = polygonMask(tri.map(([x, y]) => [x + 100, y + 50] as const), { x0: 100, y0: 50, x1: 100 + W, y1: 50 + W })
+    expect(Array.from(shifted)).toEqual(Array.from(m))
+    // 範囲の外にはみ出す多角形も、範囲の中だけ
+    expect(polygonMask([[-5, -5], [20, -5], [20, 20], [-5, 20]], { x0: 0, y0: 0, x1: 3, y1: 2 }).every((v) => v === 1)).toBe(true)
+  })
+
+  it('多角形の中だけ、かけらの直しで透明にした所を戻す', () => {
+    const w = 4
+    const orig = new Uint8ClampedArray(w * w * 4).fill(255)
+    const item = Uint8ClampedArray.from(orig)
+    for (let i = 0; i < w * w; i++) item[i * 4 + 3] = 0
+    const { item: out, restored } = restoreInsidePolygons(item, orig, { x0: 10, y0: 10, x1: 14, y1: 14 }, [{ points: [[10, 10], [12, 10], [12, 14], [10, 14]] }])
+    expect(restored).toBe(8)
+    expect(Array.from({ length: w * w }, (_, i) => out[i * 4 + 3])).toEqual([255, 255, 0, 0, 255, 255, 0, 0, 255, 255, 0, 0, 255, 255, 0, 0])
   })
 
   it('つながった所ごとに数える（4方向・8方向）', () => {
@@ -305,6 +346,11 @@ describe('切り出しの設定（assets.config.json の roomCut）', () => {
     expect(parseAssetConfig({ ...raw, roomCut: { ...roomCut, items: { desk: { smallHole: 10, fill: [[1, 2, 3, 4]] } } } }).roomCut.items['desk']).toEqual({ smallHole: 10, fill: [[1, 2, 3, 4]] })
     expect(() => parseAssetConfig({ ...raw, roomCut: { ...roomCut, items: { desk: { fill: [[5, 2, 3, 4]] } } } })).toThrow(/左 < 右/)
     expect(() => parseAssetConfig({ ...raw, roomCut: { ...roomCut, items: { desk: { fill: [] } } } })).toThrow(/fill/)
+    const poly = { polygon: [[1, 2], [3, 2], [3, 4]] }
+    expect(parseAssetConfig({ ...raw, roomCut: { ...roomCut, items: { desk: { fill: [[1, 2, 3, 4], poly] } } } }).roomCut.items['desk']).toEqual({ fill: [[1, 2, 3, 4], poly] })
+    expect(() => parseAssetConfig({ ...raw, roomCut: { ...roomCut, items: { desk: { fill: [{ polygon: [[1, 2], [3, 2]] }] } } } })).toThrow(/3つ以上/)
+    expect(() => parseAssetConfig({ ...raw, roomCut: { ...roomCut, items: { desk: { fill: [{ polygon: [[1, 2], [3, 2], [3, 120]] }] } } } })).toThrow(/polygon\[2\]/)
+    expect(() => parseAssetConfig({ ...raw, roomCut: { ...roomCut, items: { desk: { fill: [{ polygon: [[1, 2], [3, 2], [3, 4]], rect: 1 }] } } } })).toThrow(/だけ/)
   })
 })
 
